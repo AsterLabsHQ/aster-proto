@@ -8,7 +8,7 @@ package identityv1
 
 import (
 	v1 "github.com/AsterLabsHQ/aster-proto/business/identity/v1"
-	_ "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
+	_ "github.com/AsterLabsHQ/aster-proto/common/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -2014,7 +2014,7 @@ var File_business_support_agent_identity_v1_models_proto protoreflect.FileDescri
 
 const file_business_support_agent_identity_v1_models_proto_rawDesc = "" +
 	"\n" +
-	"/business/support/agent/identity/v1/models.proto\x12\x11aster.identity.v1\x1a!business/identity/v1/models.proto\x1a\x1fopenapi/common/v1/options.proto\"\xbd\x01\n" +
+	"/business/support/agent/identity/v1/models.proto\x12\x11aster.identity.v1\x1a!business/identity/v1/models.proto\x1a\x17common/v1/options.proto\"\xbd\x01\n" +
 	"\x0fRuntimeMetadata\x12@\n" +
 	"\trequestId\x18\x01 \x01(\tB\x1d\xd2\xf3\x18\x19\b\x01\x1a\x15Same as X-Request-ID.H\x00R\trequestId\x88\x01\x01\x12C\n" +
 	"\n" +

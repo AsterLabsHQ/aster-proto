@@ -7,8 +7,8 @@
 package planningv1
 
 import (
-	_ "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
-	v1 "github.com/AsterLabsHQ/aster-proto/openapi/planning/v1"
+	v1 "github.com/AsterLabsHQ/aster-proto/common/planning/v1"
+	_ "github.com/AsterLabsHQ/aster-proto/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -25,7 +25,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Symbols defined in public import of openapi/planning/v1/baselines.proto.
+// Symbols defined in public import of common/planning/v1/baselines.proto.
 
 type GetRecordPlanDraftRequest = v1.GetRecordPlanDraftRequest
 type SaveRecordPlanDraftRequest = v1.SaveRecordPlanDraftRequest
@@ -284,7 +284,7 @@ var File_business_planning_v1_baselines_proto protoreflect.FileDescriptor
 
 const file_business_planning_v1_baselines_proto_rawDesc = "" +
 	"\n" +
-	"$business/planning/v1/baselines.proto\x12\x11aster.planning.v1\x1a#openapi/planning/v1/baselines.proto\x1a!business/planning/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a openapi/planning/v1/models.proto\x1a\x1fopenapi/common/v1/options.proto\"\xf9\x01\n" +
+	"$business/planning/v1/baselines.proto\x12\x11aster.planning.v1\x1a\"common/planning/v1/baselines.proto\x1a!business/planning/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fcommon/planning/v1/models.proto\x1a\x17common/v1/options.proto\"\xf9\x01\n" +
 	"\x1fCreateRecordPlanBaselineRequest\x12<\n" +
 	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x127\n" +
 	"\brecordId\x18\x02 \x01(\tB\x16\xd2\xf3\x18\x12:\x04\x18\x01 \x01b\n" +

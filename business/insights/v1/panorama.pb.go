@@ -7,7 +7,7 @@
 package insightsv1
 
 import (
-	v1 "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
+	v1 "github.com/AsterLabsHQ/aster-proto/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -1189,7 +1189,7 @@ var File_business_insights_v1_panorama_proto protoreflect.FileDescriptor
 
 const file_business_insights_v1_panorama_proto_rawDesc = "" +
 	"\n" +
-	"#business/insights/v1/panorama.proto\x12\x11aster.insights.v1\x1a!business/insights/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1eopenapi/common/v1/models.proto\x1a\x1fopenapi/common/v1/options.proto\"\x1a\n" +
+	"#business/insights/v1/panorama.proto\x12\x11aster.insights.v1\x1a!business/insights/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x16common/v1/models.proto\x1a\x17common/v1/options.proto\"\x1a\n" +
 	"\x18ListPanoramaViewsRequest\"W\n" +
 	"\x16ListPanoramaViewsReply\x12=\n" +
 	"\x05items\x18\x01 \x03(\v2\x1f.aster.insights.v1.PanoramaViewB\x06\xd2\xf3\x18\x02\b\x01R\x05items\"U\n" +

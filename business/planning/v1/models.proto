@@ -4,9 +4,9 @@ package aster.planning.v1;
 
 import "business/common/v1/models.proto";
 import "google/protobuf/struct.proto";
-import "openapi/common/v1/models.proto";
-import "openapi/planning/v1/models.proto";
-import "openapi/common/v1/options.proto";
+import "common/v1/models.proto";
+import public "common/planning/v1/models.proto";
+import "common/v1/options.proto";
 
 option go_package = "github.com/AsterLabsHQ/aster-proto/business/planning/v1;planningv1";
 
@@ -161,24 +161,6 @@ message RecordPlanSettings {
   repeated RecordPlanMilestone milestones = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"maxItems\":100}" }];
 }
 
-message PlanSettingsRevision {
-  option (aster.common.v1.model) = { component: true description: "Opaque complete plan settings revision, bound to the caller and current workflow pin." layout: VALUE };
-
-  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[a-f0-9]{64}$\"}" }];
-}
-
-message PlanActivityRevision {
-  option (aster.common.v1.model) = { component: true description: "Opaque caller-scoped revision bound to a named plan activity and its visible dependencies." layout: VALUE };
-
-  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[a-f0-9]{64}$\"}" }];
-}
-
-message ScheduleRevision {
-  option (aster.common.v1.model) = { component: true description: "Opaque proof for an exact task or workflow node edit. Read scheduleRevision from the target\nactivity on the plan or its scheduling scope and send it unchanged as expectedScheduleRevision\nwith the same schedule in preview and apply. It binds the member, tenant, project, plan root,\nactivity, workflow, settings, calendar and the plan's scheduling inputs, including durations,\ndependencies and task-to-node bindings. Changes to unrelated custom fields do not invalidate it.\nA stale draft returns 409 stale_record_plan_schedule_draft. Reload before previewing again.\nThis proof grants no permissions. Both preview and apply require current authority.\n" layout: VALUE };
-
-  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[a-f0-9]{64}$\"}" }];
-}
-
 message ScheduleScopeRevision {
   option (aster.common.v1.model) = { component: true description: "Caller-bound proof for the complete authorized joint scheduling scope. Read scopeRevision\nfrom schedule-scope, then submit it as expectedScopeRevision alongside the target row's\nexpectedScheduleRevision for an exact joint change. It covers all selected plans, including\npeer schedules and durations, activity links, date rules and the shared calendar. Changes\nto another plan or to the links between plans require rediscovery and a fresh preview.\nSingle-plan changes do not use this proof.\n" layout: VALUE };
 
@@ -216,18 +198,6 @@ message UpdateRecordNodePersonalPlanInput {
   optional string revision = 2 [(aster.common.v1.member) = { required: 2 alias: "NodePersonalPlanRevision" }];
   aster.common.v1.NodeScheduleMode mode = 3;
   ScheduleValue schedule = 4;
-}
-
-message NodePersonalPlanRevision {
-  option (aster.common.v1.model) = { component: true description: "Opaque revision of the personal planning projection for this caller, work item, and node. Reuse the value returned by the latest read for this caller." layout: VALUE };
-
-  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[a-f0-9]{64}$\"}" }];
-}
-
-message RecordTaskNodeBindingRevision {
-  option (aster.common.v1.model) = { component: true description: "Opaque caller-bound revision of the exact task binding in the current parent workflow instance." layout: VALUE };
-
-  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[a-f0-9]{64}$\"}" }];
 }
 
 message RecordPlanScheduleOptions {
@@ -273,12 +243,6 @@ message RecordPlanScheduleExactSchedule {
   optional string startDate = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"date\"}" }];
   optional string dueDate = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"format\":\"date\"}" }];
   optional int64 estimateMinutes = 3 [(aster.common.v1.member) = { rules: "{\"minimum\":0,\"maximum\":525600}" }];
-}
-
-message RecordPlanDraftRevision {
-  option (aster.common.v1.model) = { component: true description: "Opaque revision bound to the work item and caller's visible draft. Use it unchanged as a precondition for draft commands." layout: VALUE };
-
-  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"minLength\":64,\"maxLength\":64,\"pattern\":\"^[a-f0-9]{64}$\"}" }];
 }
 
 message UpdateRecordPlanBaselineInput {
@@ -373,12 +337,6 @@ message ReplaceProjectCrossProjectDateRuleBindingsInput {
   optional int64 expectedRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "ProjectCrossProjectDateRuleBindingsRevision" }];
   optional int64 expectedConfigRevision = 2 [(aster.common.v1.member) = { alias: "Revision" }];
   aster.common.v1.ProjectCrossProjectDateRuleBindingList bindings = 3 [(aster.common.v1.member) = { required: 2 }];
-}
-
-message PendingDateRuleRevision {
-  option (aster.common.v1.model) = { component: true description: "Opaque revision of the pending entry and current pinned defaults for the administrator who read it." layout: VALUE };
-
-  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$\"}" }];
 }
 
 message CrossProjectPlanScheduleDuration {

@@ -7,8 +7,8 @@
 package insightsv1
 
 import (
-	v11 "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
-	v1 "github.com/AsterLabsHQ/aster-proto/openapi/insights/v1"
+	v1 "github.com/AsterLabsHQ/aster-proto/common/insights/v1"
+	v11 "github.com/AsterLabsHQ/aster-proto/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -25,7 +25,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Symbols defined in public import of openapi/insights/v1/charts.proto.
+// Symbols defined in public import of common/insights/v1/charts.proto.
 
 type ListPanoramaMetricChartsRequest = v1.ListPanoramaMetricChartsRequest
 type ListPanoramaMetricChartsReply = v1.ListPanoramaMetricChartsReply
@@ -1094,7 +1094,7 @@ var File_business_insights_v1_charts_proto protoreflect.FileDescriptor
 
 const file_business_insights_v1_charts_proto_rawDesc = "" +
 	"\n" +
-	"!business/insights/v1/charts.proto\x12\x11aster.insights.v1\x1a openapi/insights/v1/charts.proto\x1a!business/insights/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1eopenapi/common/v1/models.proto\x1a openapi/insights/v1/models.proto\x1a\x1fopenapi/common/v1/options.proto\"\xa4\x01\n" +
+	"!business/insights/v1/charts.proto\x12\x11aster.insights.v1\x1a\x1fcommon/insights/v1/charts.proto\x1a!business/insights/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x16common/v1/models.proto\x1a\x1fcommon/insights/v1/models.proto\x1a\x17common/v1/options.proto\"\xa4\x01\n" +
 	"\x1bQueryPanoramaMetricsRequest\x12;\n" +
 	"\x06viewId\x18\x01 \x01(\tB\x1e\xd2\xf3\x18\x1a:\x14\x12\x0ePanoramaViewId\x18\x01 \x01b\x02IdH\x00R\x06viewId\x88\x01\x01\x12=\n" +
 	"\x04body\x18\x02 \x01(\v2).aster.common.v1.PanoramaMetricQueryInputR\x04bodyB\t\n" +

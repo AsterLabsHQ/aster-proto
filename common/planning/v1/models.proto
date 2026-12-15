@@ -1,0 +1,867 @@
+syntax = "proto3";
+
+package aster.planning.v1;
+
+import "google/protobuf/struct.proto";
+import "common/v1/models.proto";
+import "common/v1/options.proto";
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/common/planning/v1;planningv1";
+
+message PlanSettingsRevision {
+  option (aster.common.v1.model) = { component: true description: "Opaque complete plan settings revision, bound to the caller and current workflow pin." layout: VALUE };
+
+  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[a-f0-9]{64}$\"}" }];
+}
+
+message PlanActivityRevision {
+  option (aster.common.v1.model) = { component: true description: "Opaque caller-scoped revision bound to a named plan activity and its visible dependencies." layout: VALUE };
+
+  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[a-f0-9]{64}$\"}" }];
+}
+
+message ScheduleRevision {
+  option (aster.common.v1.model) = { component: true description: "Opaque proof for an exact task or workflow node edit. Read scheduleRevision from the target\nactivity on the plan or its scheduling scope and send it unchanged as expectedScheduleRevision\nwith the same schedule in preview and apply. It binds the member, tenant, project, plan root,\nactivity, workflow, settings, calendar and the plan's scheduling inputs, including durations,\ndependencies and task-to-node bindings. Changes to unrelated custom fields do not invalidate it.\nA stale draft returns 409 stale_record_plan_schedule_draft. Reload before previewing again.\nThis proof grants no permissions. Both preview and apply require current authority.\n" layout: VALUE };
+
+  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[a-f0-9]{64}$\"}" }];
+}
+
+message NodePersonalPlanRevision {
+  option (aster.common.v1.model) = { component: true description: "Opaque revision of the personal planning projection for this caller, work item, and node. Reuse the value returned by the latest read for this caller." layout: VALUE };
+
+  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[a-f0-9]{64}$\"}" }];
+}
+
+message RecordTaskNodeBindingRevision {
+  option (aster.common.v1.model) = { component: true description: "Opaque caller-bound revision of the exact task binding in the current parent workflow instance." layout: VALUE };
+
+  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[a-f0-9]{64}$\"}" }];
+}
+
+message RecordPlanDraftRevision {
+  option (aster.common.v1.model) = { component: true description: "Opaque revision bound to the work item and caller's visible draft. Use it unchanged as a precondition for draft commands." layout: VALUE };
+
+  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"minLength\":64,\"maxLength\":64,\"pattern\":\"^[a-f0-9]{64}$\"}" }];
+}
+
+message PendingDateRuleRevision {
+  option (aster.common.v1.model) = { component: true description: "Opaque revision of the pending entry and current pinned defaults for the administrator who read it." layout: VALUE };
+
+  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$\"}" }];
+}
+
+message RecordPlanNodeSchedule {
+  option (aster.common.v1.model) = { component: true description: "A pinned milestone node accepts only schedule.dueDate. Omit its entry to clear the due date. A saved due date cannot precede the latest due date of an active task assigned to that node." rules: "{\"additionalProperties\":false}" };
+
+  optional string nodeId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  aster.common.v1.Schedule schedule = 2 [(aster.common.v1.member) = { required: 2 }];
+}
+
+message RecordPlanMilestone {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string title = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minLength\":1,\"maxLength\":200}" }];
+  optional string date = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"date\"}" }];
+}
+
+message RecordPlanSettingsView {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string revision = 1 [(aster.common.v1.member) = { description: "Complete replacement revision returned only to an active tenant administrator who is also a direct project administrator." alias: "PlanSettingsRevision" }];
+  repeated RecordPlanNodeSchedule nodeSchedules = 2 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":50}" }];
+  repeated RecordPlanMilestone milestones = 3 [(aster.common.v1.member) = { required: 2 rules: "{\"maxItems\":100}" }];
+}
+
+message RecordNodePersonalPlan {
+  option (aster.common.v1.model) = { component: true rules: "{\"if\":{\"properties\":{\"mode\":{\"const\":\"dynamic\"}}},\"then\":{\"required\":[\"dynamic\"]}}" };
+
+  aster.common.v1.NodeScheduleMode mode = 1 [(aster.common.v1.member) = { required: 1 }];
+  aster.common.v1.NodeScheduleMode configuredMode = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string recordRevision = 3 [(aster.common.v1.member) = { required: 3 alias: "WorkItemRevision" }];
+  optional string revision = 4 [(aster.common.v1.member) = { required: 4 alias: "NodePersonalPlanRevision" }];
+  NodeScheduleProjection summary = 5 [(aster.common.v1.member) = { description: "Saved node total, active contributors' summary, or effective dynamic estimate and saved dates, depending on mode." }];
+  NodeScheduleProjection ownSchedule = 6 [(aster.common.v1.member) = { description: "The caller's saved personal schedule or calculated allocation when available." }];
+  RecordNodeDynamicPlan dynamic = 7;
+  optional bool canEditOwn = 8 [(aster.common.v1.member) = { required: 5 }];
+  optional bool canChangeMode = 9 [(aster.common.v1.member) = { required: 6 }];
+  optional int64 contributorCount = 10 [(aster.common.v1.member) = { required: 7 description: "Active owners with saved personal schedules in per-person mode." rules: "{\"minimum\":0}" }];
+}
+
+message NodeScheduleProjection {
+  option (aster.common.v1.model) = { component: true description: "Schedule read projection. A calculated estimate can exceed the individual input limit." rules: "{\"additionalProperties\":false}" };
+
+  optional string startDate = 1 [(aster.common.v1.member) = { rules: "{\"format\":\"date\"}" }];
+  optional string dueDate = 2 [(aster.common.v1.member) = { rules: "{\"format\":\"date\"}" }];
+  optional int64 estimateMinutes = 3 [(aster.common.v1.member) = { rules: "{\"minimum\":0}" }];
+}
+
+message RecordNodeDynamicPlan {
+  option (aster.common.v1.model) = { component: true description: "Estimates and counts derived from this caller's visible active node tasks. Values are integer minutes. Present in dynamic mode." rules: "{\"additionalProperties\":false}" };
+
+  optional int64 visibleTaskCount = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":0}" }];
+  optional int64 participantCount = 2 [(aster.common.v1.member) = { required: 2 description: "Active task assignees outside the effective node owner set." rules: "{\"minimum\":0}" }];
+  optional int64 baselineEstimateMinutes = 3 [(aster.common.v1.member) = { description: "Saved node estimate. Omitted when no estimate is configured." rules: "{\"minimum\":0}" }];
+  optional int64 taskEstimateMinutes = 4 [(aster.common.v1.member) = { required: 3 description: "Sum of the recorded estimates on visible tasks." rules: "{\"minimum\":0}" }];
+  optional int64 allocatedEstimateMinutes = 5 [(aster.common.v1.member) = { required: 4 rules: "{\"minimum\":0}" }];
+  optional int64 unallocatedEstimateMinutes = 6 [(aster.common.v1.member) = { required: 5 rules: "{\"minimum\":0}" }];
+  optional int64 overAllocatedEstimateMinutes = 7 [(aster.common.v1.member) = { required: 6 description: "Visible task estimate in excess of a configured baseline." rules: "{\"minimum\":0}" }];
+}
+
+message RecordNodeTasks {
+  option (aster.common.v1.model) = { component: true };
+
+  repeated RecordNodeTask items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":100}" }];
+  optional bool truncated = 2 [(aster.common.v1.member) = { description: "More visible tasks exist than the list can return." }];
+  optional bool canManage = 3 [(aster.common.v1.member) = { required: 2 }];
+}
+
+message RecordNodeTask {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string title = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string typeId = 3 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
+  optional string status = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional string bindingRevision = 5 [(aster.common.v1.member) = { required: 5 alias: "RecordTaskNodeBindingRevision" }];
+  optional bool canMove = 6 [(aster.common.v1.member) = { description: "Advisory permission to change this task's node binding." }];
+  repeated aster.common.v1.Id assigneeIds = 7;
+  aster.common.v1.Schedule schedule = 8;
+}
+
+message RecordTaskNodeBinding {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string taskId = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string nodeId = 2 [(aster.common.v1.member) = { alias: "Id" }];
+  optional string bindingRevision = 3 [(aster.common.v1.member) = { required: 2 alias: "RecordTaskNodeBindingRevision" }];
+}
+
+message SetRecordTaskNodeInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  message NodeIdValue {
+    option (aster.common.v1.model) = { layout: ONE_OF };
+
+    oneof variant {
+      string id = 1 [(aster.common.v1.member) = { alias: "Id" }];
+      google.protobuf.NullValue null = 2 [(aster.common.v1.member) = { null_value: true }];
+    }
+  }
+
+  optional string bindingRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "RecordTaskNodeBindingRevision" }];
+  NodeIdValue nodeId = 2 [(aster.common.v1.member) = { required: 2 }];
+}
+
+message RecordPlanPlannedDurationChange {
+  option (aster.common.v1.model) = { component: true description: "Save an instance planned duration as an explicit workday count. Send an empty object to clear the override. The pinned baseline and estimated effort are independent." rules: "{\"additionalProperties\":false}" };
+
+  optional int64 workdays = 1 [(aster.common.v1.member) = { rules: "{\"minimum\":1,\"maximum\":366}" }];
+}
+
+message RecordPlanDraftDeliverables {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  message LinksItemValue {
+    option (aster.common.v1.model) = { implicit_object: true rules: "{\"unevaluatedProperties\":false}" };
+
+    message Fields2Value {
+      repeated aster.common.v1.WorkItemId targetIds = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":100,\"uniqueItems\":true}" }];
+    }
+
+    aster.common.v1.ProjectPlanDeliverableRelation projectPlanDeliverableRelation = 1 [(aster.common.v1.member) = { all_of: 1 }];
+    Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
+  }
+
+  aster.common.v1.Values fields = 1 [(aster.common.v1.member) = { description: "Sparse changes to configured fields, with null clearing one value." }];
+  repeated LinksItemValue links = 2 [(aster.common.v1.member) = { description: "Stage changes to the readable active targets of each included relation and direction. An empty targetIds array clears the readable targets. Existing unreadable targets are preserved." rules: "{\"maxItems\":40}" }];
+}
+
+message RecordPlanDeliverableOptions {
+  option (aster.common.v1.model) = { component: true };
+
+  message FieldsItemValue {
+    option (aster.common.v1.model) = { implicit_object: true };
+
+    message Fields2Value {
+      aster.common.v1.FieldValue value = 1;
+      optional bool canEdit = 2 [(aster.common.v1.member) = { required: 1 }];
+    }
+
+    aster.common.v1.Field field = 1 [(aster.common.v1.member) = { all_of: 1 }];
+    Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
+  }
+
+  message RelationsItemValue {
+    option (aster.common.v1.model) = { implicit_object: true };
+
+    message Fields2Value {
+      message TargetsItemValue {
+        optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+        optional string typeId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+        optional string title = 3 [(aster.common.v1.member) = { required: 3 }];
+        optional string status = 4 [(aster.common.v1.member) = { required: 4 }];
+        optional int64 revision = 5 [(aster.common.v1.member) = { required: 5 alias: "Revision" }];
+      }
+
+      optional string name = 1 [(aster.common.v1.member) = { required: 1 }];
+      optional string targetTypeId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+      repeated TargetsItemValue targets = 3 [(aster.common.v1.member) = { required: 3 description: "Active linked work items readable by the caller, including any read permission required by the relation selector." rules: "{\"maxItems\":100}" }];
+      optional bool canEdit = 4 [(aster.common.v1.member) = { required: 4 description: "The caller can stage link changes in the plan draft. Publish authority is evaluated separately." }];
+    }
+
+    aster.common.v1.ProjectPlanDeliverableRelation projectPlanDeliverableRelation = 1 [(aster.common.v1.member) = { all_of: 1 }];
+    Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
+  }
+
+  repeated FieldsItemValue fields = 1;
+  repeated RelationsItemValue relations = 2;
+}
+
+message RecordPlanGeneratedDeliverable {
+  option (aster.common.v1.model) = { component: true rules: "{\"dependentRequired\":{\"requireConclusion\":[\"requireCompletion\",\"conclusionNodeId\"]}}" };
+
+  enum StatusCategoryKind {
+    STATUS_CATEGORY_UNSPECIFIED = 0;
+    STATUS_CATEGORY_TODO = 1 [(aster.common.v1.spelling) = "todo"];
+    STATUS_CATEGORY_IN_PROGRESS = 2 [(aster.common.v1.spelling) = "in_progress"];
+    STATUS_CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
+  }
+
+  enum RequireConclusionKind {
+    REQUIRE_CONCLUSION_UNSPECIFIED = 0;
+    REQUIRE_CONCLUSION_NOT_FAILED = 1 [(aster.common.v1.spelling) = "not_failed"];
+    REQUIRE_CONCLUSION_PASSED = 2 [(aster.common.v1.spelling) = "passed"];
+  }
+
+  enum GateStateKind {
+    GATE_STATE_UNSPECIFIED = 0;
+    GATE_STATE_SATISFIED = 1 [(aster.common.v1.spelling) = "satisfied"];
+    GATE_STATE_PENDING = 2 [(aster.common.v1.spelling) = "pending"];
+    GATE_STATE_UNMET = 3 [(aster.common.v1.spelling) = "unmet"];
+    GATE_STATE_TRIMMED = 4 [(aster.common.v1.spelling) = "trimmed"];
+  }
+
+  message ConclusionValue {
+    enum OutcomeKind {
+      OUTCOME_UNSPECIFIED = 0;
+      OUTCOME_PASSED = 1 [(aster.common.v1.spelling) = "passed"];
+      OUTCOME_FAILED = 2 [(aster.common.v1.spelling) = "failed"];
+      OUTCOME_NEUTRAL = 3 [(aster.common.v1.spelling) = "neutral"];
+    }
+
+    optional string nodeId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+    optional string nodeName = 2 [(aster.common.v1.member) = { required: 2 }];
+    optional string optionId = 3 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
+    optional string optionName = 4 [(aster.common.v1.member) = { required: 4 }];
+    optional OutcomeKind outcome = 5 [(aster.common.v1.member) = { required: 5 }];
+    optional bool blocked = 6;
+  }
+
+  optional string bindingId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional int64 sourceConfigRevision = 2 [(aster.common.v1.member) = { required: 2 alias: "Revision" }];
+  optional string recordId = 3 [(aster.common.v1.member) = { required: 3 alias: "WorkItemId" }];
+  optional string typeId = 4 [(aster.common.v1.member) = { required: 4 alias: "Id" }];
+  optional string title = 5 [(aster.common.v1.member) = { required: 5 }];
+  optional string status = 6 [(aster.common.v1.member) = { required: 6 }];
+  optional string statusName = 7;
+  optional StatusCategoryKind statusCategory = 8;
+  optional bool requireCompletion = 9 [(aster.common.v1.member) = { description: "Indicates that this generated work item must complete before its originating activity can complete." }];
+  optional string elementKey = 10 [(aster.common.v1.member) = { description: "Pinned library key when the generated binding comes from the review element library." alias: "Id" }];
+  optional string conclusionNodeId = 11 [(aster.common.v1.member) = { description: "Pinned node that supplies the review element's overall conclusion. Omitted when its details are restricted." alias: "Id" }];
+  optional RequireConclusionKind requireConclusion = 12 [(aster.common.v1.member) = { description: "Conclusion requirement pinned when this element was generated. Omitted when there is no conclusion requirement or the evidence is restricted." }];
+  optional GateStateKind gateState = 13 [(aster.common.v1.member) = { description: "Satisfied means the element is complete and any required conclusion is accepted. Pending means the element is incomplete or its required conclusion is pending. Unmet means a completed conclusion does not satisfy the requirement, or the element is archived while still attached, so it can no longer satisfy completion. Trimmed means an element is in the recycle bin and excluded from completion checks. Omitted if the required conclusion is unreadable." }];
+  optional bool archived = 14 [(aster.common.v1.member) = { description: "Present and true when the element was archived while still attached. It still gates its originating node." }];
+  ConclusionValue conclusion = 15 [(aster.common.v1.member) = { description: "The overall conclusion of the configured conclusion node's current attempt in the generated work item's initially pinned workflow version. The property is present once that attempt has a readable overall conclusion, including when a blocked conclusion keeps its node active." }];
+}
+
+message RecordPlanDraftEdit {
+  option (aster.common.v1.model) = { component: true description: "Omitted cells are left alone. An empty cell object clears the value. Revert removes a staged cell from the draft." rules: "{\"additionalProperties\":false}" };
+
+  message DatesValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string startDate = 1 [(aster.common.v1.member) = { rules: "{\"format\":\"date\"}" }];
+    optional string dueDate = 2 [(aster.common.v1.member) = { rules: "{\"format\":\"date\"}" }];
+  }
+
+  message EstimateValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional int64 minutes = 1 [(aster.common.v1.member) = { rules: "{\"minimum\":0,\"maximum\":525600}" }];
+  }
+
+  message RevertItemValue {
+    option (aster.common.v1.model) = { layout: VALUE };
+
+    enum ValueKind {
+      VALUE_UNSPECIFIED = 0;
+      VALUE_DATES = 1 [(aster.common.v1.spelling) = "dates"];
+      VALUE_ESTIMATE = 2 [(aster.common.v1.spelling) = "estimate"];
+      VALUE_PLANNED_DURATION = 3 [(aster.common.v1.spelling) = "plannedDuration"];
+      VALUE_ASSIGNEES = 4 [(aster.common.v1.spelling) = "assignees"];
+      VALUE_DEPENDENCIES = 5 [(aster.common.v1.spelling) = "dependencies"];
+      VALUE_DELIVERABLES = 6 [(aster.common.v1.spelling) = "deliverables"];
+    }
+
+    optional ValueKind value = 1;
+  }
+
+  optional string rowId = 1 [(aster.common.v1.member) = { required: 1 alias: "PlanActivityId" }];
+  DatesValue dates = 2;
+  EstimateValue estimate = 3;
+  RecordPlanPlannedDurationChange plannedDuration = 4;
+  repeated aster.common.v1.Id assignees = 5 [(aster.common.v1.member) = { description: "Replace task assignees or the explicit assignees of a manual node. An empty list clears the assignments. Role-linked nodes keep their workflow role assignments." rules: "{\"uniqueItems\":true}" }];
+  repeated PlanActivityDependency dependencies = 6 [(aster.common.v1.member) = { description: "Replace configurable incoming dependencies for this activity. The workflow routing graph is unchanged. Omitted scheduleLinked enables date linkage." rules: "{\"maxItems\":100}" }];
+  RecordPlanDraftDeliverables deliverables = 7;
+  repeated RevertItemValue revert = 8 [(aster.common.v1.member) = { rules: "{\"maxItems\":6,\"uniqueItems\":true}" }];
+}
+
+message RecordPlanDraft {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string revision = 1 [(aster.common.v1.member) = { required: 1 alias: "RecordPlanDraftRevision" }];
+  optional bool canEdit = 2 [(aster.common.v1.member) = { required: 2 description: "Indicates whether the caller can edit authorized parts of the draft." }];
+  optional bool canPublish = 3 [(aster.common.v1.member) = { required: 3 description: "Indicates whether the caller is a live tenant administrator and direct project administrator authorized to preview and publish the complete draft." }];
+  optional bool canReset = 4 [(aster.common.v1.member) = { required: 4 description: "Indicates whether the caller is authorized to discard the complete draft as a direct project administrator." }];
+  map<string, string> deliverableTargetTitles = 5 [(aster.common.v1.member) = { description: "Current titles of authorized work items referenced by staged deliverables, keyed by work item ID." rules: "{\"propertyNames\":{\"$ref\":\"#/components/schemas/WorkItemId\"}}" }];
+  repeated RecordPlanDraftEdit changes = 6 [(aster.common.v1.member) = { required: 5 rules: "{\"maxItems\":551}" }];
+}
+
+message SaveRecordPlanDraftInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string revision = 1 [(aster.common.v1.member) = { required: 1 alias: "RecordPlanDraftRevision" }];
+  repeated RecordPlanDraftEdit changes = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minItems\":1,\"maxItems\":551}" }];
+}
+
+message RecordPlanDraftReviewInput {
+  option (aster.common.v1.model) = { component: true };
+
+  enum DirectionKind {
+    DIRECTION_UNSPECIFIED = 0;
+    DIRECTION_FORWARD = 1 [(aster.common.v1.spelling) = "forward"];
+    DIRECTION_BACKWARD = 2 [(aster.common.v1.spelling) = "backward"];
+  }
+
+  optional string revision = 1 [(aster.common.v1.member) = { required: 1 alias: "RecordPlanDraftRevision" }];
+  optional DirectionKind direction = 2 [(aster.common.v1.member) = { description: "Omit for direct publication of staged values. When supplied, solve affected dates together in this direction." }];
+}
+
+message RecordPlanDraftPreview {
+  option (aster.common.v1.model) = { component: true implicit_object: true };
+
+  message Fields2Value {
+    message ChangesItemValue {
+      RecordPlanDraftEdit before = 1 [(aster.common.v1.member) = { required: 1 }];
+      RecordPlanDraftEdit after = 2 [(aster.common.v1.member) = { required: 2 }];
+    }
+
+    optional string revision = 1 [(aster.common.v1.member) = { required: 1 alias: "RecordPlanDraftRevision" }];
+    repeated ChangesItemValue changes = 2 [(aster.common.v1.member) = { description: "Authorized before and after values of staged assignees, dependencies and deliverables. Date, effort and duration results are in items." }];
+  }
+
+  RecordPlanSchedulePreview recordPlanSchedulePreview = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
+}
+
+message RecordPlanDraftPublishResult {
+  option (aster.common.v1.model) = { component: true implicit_object: true };
+
+  message Fields2Value {
+    optional string revision = 1 [(aster.common.v1.member) = { required: 1 alias: "RecordPlanDraftRevision" }];
+    RecordPlanBaselineSummary baseline = 2;
+  }
+
+  RecordPlanScheduleApplyResult recordPlanScheduleApplyResult = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
+}
+
+message CreateRecordPlanBaselineInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string name = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":1,\"maxLength\":60}" }];
+  optional string description = 2 [(aster.common.v1.member) = { rules: "{\"maxLength\":500}" }];
+}
+
+message RecordPlanBaselineSummary {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemId" }];
+  optional string name = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minLength\":1,\"maxLength\":60}" }];
+  optional string description = 4 [(aster.common.v1.member) = { rules: "{\"maxLength\":500}" }];
+  optional string createdAt = 5 [(aster.common.v1.member) = { required: 4 rules: "{\"format\":\"date-time\"}" }];
+  optional string createdByMemberId = 6 [(aster.common.v1.member) = { alias: "Id" }];
+  optional string updatedAt = 7 [(aster.common.v1.member) = { required: 5 rules: "{\"format\":\"date-time\"}" }];
+}
+
+message RecordPlanBaselineList {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional bool enabled = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional bool canEdit = 2 [(aster.common.v1.member) = { required: 2 }];
+  repeated RecordPlanBaselineSummary items = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"maxItems\":10}" }];
+}
+
+message RecordPlanBaselineRow {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum KindKind {
+    KIND_UNSPECIFIED = 0;
+    KIND_WORK_ITEM = 1 [(aster.common.v1.spelling) = "work_item"];
+    KIND_NODE = 2 [(aster.common.v1.spelling) = "node"];
+    KIND_TASK = 3 [(aster.common.v1.spelling) = "task"];
+    KIND_MILESTONE = 4 [(aster.common.v1.spelling) = "milestone"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional KindKind kind = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string parentId = 3;
+  optional string recordId = 4 [(aster.common.v1.member) = { required: 3 alias: "WorkItemId" }];
+  optional string nodeId = 5 [(aster.common.v1.member) = { alias: "Id" }];
+  optional string milestoneId = 6 [(aster.common.v1.member) = { alias: "Id" }];
+  optional bool isMilestone = 7;
+  optional string title = 8 [(aster.common.v1.member) = { required: 4 }];
+  aster.common.v1.Schedule schedule = 9;
+  optional int64 plannedDurationWorkdays = 10 [(aster.common.v1.member) = { rules: "{\"minimum\":1,\"maximum\":366}" }];
+  repeated aster.common.v1.Id assigneeIds = 11;
+  repeated string predecessorIds = 12;
+  repeated PlanTaskDependency taskDependencies = 13;
+  repeated PlanActivityDependency activityDependencies = 14;
+}
+
+message RecordPlanBaseline {
+  option (aster.common.v1.model) = { component: true implicit_object: true };
+
+  message Fields2Value {
+    repeated RecordPlanBaselineRow rows = 1 [(aster.common.v1.member) = { required: 1 }];
+    optional bool partial = 2 [(aster.common.v1.member) = { description: "True when the caller's read scope is permission-filtered or a snapshotted record has been permanently purged." }];
+  }
+
+  RecordPlanBaselineSummary recordPlanBaselineSummary = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
+}
+
+message CompareRecordPlanBaselinesInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  message RowKindsItemValue {
+    option (aster.common.v1.model) = { layout: VALUE };
+
+    enum ValueKind {
+      VALUE_UNSPECIFIED = 0;
+      VALUE_WORK_ITEM = 1 [(aster.common.v1.spelling) = "work_item"];
+      VALUE_NODE = 2 [(aster.common.v1.spelling) = "node"];
+      VALUE_TASK = 3 [(aster.common.v1.spelling) = "task"];
+      VALUE_MILESTONE = 4 [(aster.common.v1.spelling) = "milestone"];
+    }
+
+    optional ValueKind value = 1;
+  }
+
+  optional string baselineId = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string targetBaselineId = 2 [(aster.common.v1.member) = { description: "Optional second baseline to compare against. Omit to compare against the current live plan." alias: "WorkItemId" }];
+  optional bool changedOnly = 3;
+  optional int64 minVarianceWorkdays = 4 [(aster.common.v1.member) = { rules: "{\"minimum\":0}" }];
+  repeated RowKindsItemValue rowKinds = 5 [(aster.common.v1.member) = { rules: "{\"maxItems\":4,\"uniqueItems\":true}" }];
+}
+
+message RecordPlanBaselineCompareRow {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum KindKind {
+    KIND_UNSPECIFIED = 0;
+    KIND_WORK_ITEM = 1 [(aster.common.v1.spelling) = "work_item"];
+    KIND_NODE = 2 [(aster.common.v1.spelling) = "node"];
+    KIND_TASK = 3 [(aster.common.v1.spelling) = "task"];
+    KIND_MILESTONE = 4 [(aster.common.v1.spelling) = "milestone"];
+  }
+
+  enum StatusKind {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_ADDED = 1 [(aster.common.v1.spelling) = "added"];
+    STATUS_REMOVED = 2 [(aster.common.v1.spelling) = "removed"];
+    STATUS_CHANGED = 3 [(aster.common.v1.spelling) = "changed"];
+    STATUS_UNCHANGED = 4 [(aster.common.v1.spelling) = "unchanged"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional KindKind kind = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string parentId = 3;
+  optional string recordId = 4 [(aster.common.v1.member) = { required: 3 alias: "WorkItemId" }];
+  optional string nodeId = 5 [(aster.common.v1.member) = { alias: "Id" }];
+  optional string milestoneId = 6 [(aster.common.v1.member) = { alias: "Id" }];
+  optional bool isMilestone = 7;
+  optional string title = 8 [(aster.common.v1.member) = { required: 4 }];
+  optional StatusKind status = 9 [(aster.common.v1.member) = { required: 5 }];
+  aster.common.v1.Schedule baseSchedule = 10;
+  aster.common.v1.Schedule targetSchedule = 11;
+  optional int64 baseDurationWorkdays = 12 [(aster.common.v1.member) = { rules: "{\"minimum\":1}" }];
+  optional int64 targetDurationWorkdays = 13 [(aster.common.v1.member) = { rules: "{\"minimum\":1}" }];
+  optional int64 startVarianceWorkdays = 14;
+  optional int64 dueVarianceWorkdays = 15;
+  optional int64 durationVarianceWorkdays = 16;
+  optional int64 estimateMinutesDelta = 17;
+  optional bool assigneesChanged = 18 [(aster.common.v1.member) = { required: 6 }];
+  repeated aster.common.v1.Id baseAssigneeIds = 19;
+  repeated aster.common.v1.Id targetAssigneeIds = 20;
+}
+
+message RecordPlanBaselineCompareSummary {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional int64 delayedRowCount = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":0}" }];
+  optional int64 aheadRowCount = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":0}" }];
+  optional int64 addedRowCount = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minimum\":0}" }];
+  optional int64 removedRowCount = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"minimum\":0}" }];
+  optional int64 changedRowCount = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"minimum\":0}" }];
+  optional int64 unchangedRowCount = 6 [(aster.common.v1.member) = { required: 6 rules: "{\"minimum\":0}" }];
+  optional string baseProjectEndDate = 7 [(aster.common.v1.member) = { rules: "{\"format\":\"date\"}" }];
+  optional string targetProjectEndDate = 8 [(aster.common.v1.member) = { rules: "{\"format\":\"date\"}" }];
+  optional int64 projectEndVarianceWorkdays = 9;
+}
+
+message RecordPlanBaselineCompareResult {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  RecordPlanBaselineSummary baseBaseline = 1 [(aster.common.v1.member) = { required: 1 }];
+  RecordPlanBaselineSummary targetBaseline = 2;
+  RecordPlanBaselineCompareSummary summary = 3 [(aster.common.v1.member) = { required: 2 }];
+  repeated RecordPlanBaselineCompareRow rows = 4 [(aster.common.v1.member) = { required: 3 }];
+  optional bool partial = 5 [(aster.common.v1.member) = { description: "True when the caller's read scope is permission-filtered, the live plan is truncated, or a snapshotted record has been permanently purged." }];
+}
+
+message RecordPlanSchedulePreview {
+  option (aster.common.v1.model) = { component: true description: "For direct scheduling, previewHash binds the request and scheduling snapshot, including\ndependencies, durations, settings and calendar. It excludes unrelated storage revisions.\nShared draft publication still checks storage revisions. Apply checks authority and\nrecomputes the hash under lock. For 409 stale_record_plan_schedule_preview, read the plan\nand preview again before submitting.\n" };
+
+  optional string previewHash = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"pattern\":\"^[a-f0-9]{64}$\"}" }];
+  optional int64 calendarRevision = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkCalendarRevision" }];
+  optional int64 planRevision = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minimum\":0}" }];
+  repeated RecordPlanScheduleItem items = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"maxItems\":551}" }];
+}
+
+message RecordPlanScheduleItem {
+  option (aster.common.v1.model) = { component: true };
+
+  enum KindKind {
+    KIND_UNSPECIFIED = 0;
+    KIND_TASK = 1 [(aster.common.v1.spelling) = "task"];
+    KIND_NODE = 2 [(aster.common.v1.spelling) = "node"];
+  }
+
+  enum MilestonePhaseKind {
+    MILESTONE_PHASE_UNSPECIFIED = 0;
+    MILESTONE_PHASE_BEFORE = 1 [(aster.common.v1.spelling) = "before"];
+    MILESTONE_PHASE_ANCHOR = 2 [(aster.common.v1.spelling) = "anchor"];
+    MILESTONE_PHASE_AFTER = 3 [(aster.common.v1.spelling) = "after"];
+  }
+
+  enum ReasonKind {
+    REASON_UNSPECIFIED = 0;
+    REASON_REQUESTED = 1 [(aster.common.v1.spelling) = "requested"];
+    REASON_DEPENDENCY = 2 [(aster.common.v1.spelling) = "dependency"];
+    REASON_NODE_TASK_CONTAINMENT = 3 [(aster.common.v1.spelling) = "node_task_containment"];
+  }
+
+  optional string rowId = 1 [(aster.common.v1.member) = { required: 1 alias: "PlanActivityId" }];
+  optional string title = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional KindKind kind = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional bool isMilestone = 4 [(aster.common.v1.member) = { description: "A milestone node is fixed and its returned schedule contains a due date only." }];
+  aster.common.v1.Schedule current = 5;
+  aster.common.v1.Schedule schedule = 6 [(aster.common.v1.member) = { required: 4 }];
+  optional int64 workdays = 7 [(aster.common.v1.member) = { rules: "{\"minimum\":1,\"maximum\":366}" }];
+  optional int64 baseDurationWorkdays = 8 [(aster.common.v1.member) = { rules: "{\"minimum\":1,\"maximum\":366}" }];
+  optional int64 plannedDurationWorkdays = 9 [(aster.common.v1.member) = { rules: "{\"minimum\":1,\"maximum\":366}" }];
+  optional bool plannedDurationChanged = 10 [(aster.common.v1.member) = { description: "The proposed result changes the saved planned duration. When true and plannedDurationWorkdays is absent, the override will be cleared." }];
+  optional bool fixed = 11 [(aster.common.v1.member) = { required: 5 }];
+  optional bool changed = 12 [(aster.common.v1.member) = { required: 6 }];
+  optional MilestonePhaseKind milestonePhase = 13 [(aster.common.v1.member) = { description: "A row's segment when planning around a fixed milestone." }];
+  optional ReasonKind reason = 14 [(aster.common.v1.member) = { description: "Identifies a single-activity change or an adjustment attributable to node coverage." }];
+  repeated aster.common.v1.PlanActivityId relatedRowIds = 15 [(aster.common.v1.member) = { description: "Immediate affected references in the chosen traversal direction or the tasks bounding an expanded node." rules: "{\"uniqueItems\":true,\"maxItems\":550}" }];
+}
+
+message RecordPlanScheduleApplyResult {
+  option (aster.common.v1.model) = { component: true };
+
+  optional int64 calendarRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkCalendarRevision" }];
+  optional int64 planRevision = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":0}" }];
+  optional int64 changedCount = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minimum\":0,\"maximum\":551}" }];
+  optional string applicationId = 4 [(aster.common.v1.member) = { description: "Receipt for undoing a successful application. Present only on apply when at least one activity changed." rules: "{\"format\":\"uuid\"}" }];
+}
+
+message RecordPlanDateRule {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string sourceRowId = 1 [(aster.common.v1.member) = { required: 1 alias: "PlanActivityId" }];
+  aster.common.v1.PlanRuleDateEndpoint sourceDate = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string targetRowId = 3 [(aster.common.v1.member) = { required: 3 alias: "PlanActivityId" }];
+  aster.common.v1.PlanRuleDateEndpoint targetDate = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional int64 offsetWorkdays = 5 [(aster.common.v1.member) = { alias: "PlanRuleWorkdayOffset" }];
+}
+
+message CrossProjectPlanEndpoint {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string projectId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string rootRecordId = 2 [(aster.common.v1.member) = { required: 2 description: "The plan root used to locate this activity in the project." alias: "WorkItemId" }];
+  optional string activityId = 3 [(aster.common.v1.member) = { required: 3 alias: "PlanActivityId" }];
+}
+
+message CrossProjectPlanDependency {
+  option (aster.common.v1.model) = { component: true description: "A dependency endpoint uses the top-level plan root for a task or the record that owns a pinned workflow node." rules: "{\"additionalProperties\":false}" };
+
+  enum KindKind {
+    KIND_UNSPECIFIED = 0;
+    KIND_FINISH_TO_START = 1 [(aster.common.v1.spelling) = "finish_to_start"];
+    KIND_FINISH_TO_FINISH = 2 [(aster.common.v1.spelling) = "finish_to_finish"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
+  CrossProjectPlanEndpoint target = 2 [(aster.common.v1.member) = { required: 2 }];
+  CrossProjectPlanEndpoint predecessor = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional KindKind kind = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional bool scheduleLinked = 5 [(aster.common.v1.member) = { required: 5 description: "Whether this dependency participates in cross-project date calculations." }];
+}
+
+message UpdateCrossProjectPlanDependencyInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"if\":{\"required\":[\"remove\"],\"properties\":{\"remove\":{\"const\":true}}},\"then\":{\"not\":{\"anyOf\":[{\"required\":[\"kind\"]},{\"required\":[\"scheduleLinked\"]}]}},\"else\":{\"required\":[\"kind\"]}}" };
+
+  enum KindKind {
+    KIND_UNSPECIFIED = 0;
+    KIND_FINISH_TO_START = 1 [(aster.common.v1.spelling) = "finish_to_start"];
+    KIND_FINISH_TO_FINISH = 2 [(aster.common.v1.spelling) = "finish_to_finish"];
+  }
+
+  optional string revision = 1 [(aster.common.v1.member) = { required: 1 description: "Current target activityRevision from the plan." alias: "PlanActivityRevision" }];
+  optional string targetId = 2 [(aster.common.v1.member) = { required: 2 alias: "PlanActivityId" }];
+  CrossProjectPlanEndpoint predecessor = 3 [(aster.common.v1.member) = { required: 3 description: "Uses the top-level plan root for a task or the record that owns a pinned workflow node." }];
+  optional KindKind kind = 4;
+  optional bool remove = 5 [(aster.common.v1.member) = { rules: "{\"default\":false}" }];
+  optional bool scheduleLinked = 6 [(aster.common.v1.member) = { description: "Controls date linkage. Omission preserves the existing setting or leaves a new dependency unlinked." }];
+}
+
+message CrossProjectPlanDateRule {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum SourceDateKind {
+    SOURCE_DATE_UNSPECIFIED = 0;
+    SOURCE_DATE_START = 1 [(aster.common.v1.spelling) = "start"];
+    SOURCE_DATE_FINISH = 2 [(aster.common.v1.spelling) = "finish"];
+  }
+
+  enum TargetDateKind {
+    TARGET_DATE_UNSPECIFIED = 0;
+    TARGET_DATE_START = 1 [(aster.common.v1.spelling) = "start"];
+    TARGET_DATE_FINISH = 2 [(aster.common.v1.spelling) = "finish"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
+  CrossProjectPlanEndpoint target = 2 [(aster.common.v1.member) = { required: 2 }];
+  CrossProjectPlanEndpoint source = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional SourceDateKind sourceDate = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional TargetDateKind targetDate = 5 [(aster.common.v1.member) = { required: 5 }];
+  optional int64 offsetWorkdays = 6 [(aster.common.v1.member) = { required: 6 rules: "{\"minimum\":-366,\"maximum\":366}" }];
+}
+
+message UpdateCrossProjectPlanDateRuleInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"if\":{\"required\":[\"remove\"],\"properties\":{\"remove\":{\"const\":true}}},\"then\":{\"not\":{\"anyOf\":[{\"required\":[\"offsetWorkdays\"]},{\"required\":[\"plans\"]}]}},\"else\":{\"required\":[\"offsetWorkdays\",\"plans\"]}}" };
+
+  enum SourceDateKind {
+    SOURCE_DATE_UNSPECIFIED = 0;
+    SOURCE_DATE_START = 1 [(aster.common.v1.spelling) = "start"];
+    SOURCE_DATE_FINISH = 2 [(aster.common.v1.spelling) = "finish"];
+  }
+
+  enum TargetDateKind {
+    TARGET_DATE_UNSPECIFIED = 0;
+    TARGET_DATE_START = 1 [(aster.common.v1.spelling) = "start"];
+    TARGET_DATE_FINISH = 2 [(aster.common.v1.spelling) = "finish"];
+  }
+
+  optional string revision = 1 [(aster.common.v1.member) = { required: 1 description: "Current target activityRevision from the plan." alias: "PlanActivityRevision" }];
+  optional string targetId = 2 [(aster.common.v1.member) = { required: 2 alias: "PlanActivityId" }];
+  CrossProjectPlanEndpoint source = 3 [(aster.common.v1.member) = { required: 3 description: "Reference activity in a different project. Task endpoints use the top-level plan root. Node endpoints use the record that owns the pinned node." }];
+  optional SourceDateKind sourceDate = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional TargetDateKind targetDate = 5 [(aster.common.v1.member) = { required: 5 }];
+  optional int64 offsetWorkdays = 6 [(aster.common.v1.member) = { description: "Signed workday offset using the tenant calendar. A workday starts at its opening and finishes at its closing. A zero offset from finish to start uses the next workday. Set requests must include this field, including when its value is zero." rules: "{\"minimum\":-366,\"maximum\":366}" }];
+  optional bool remove = 7 [(aster.common.v1.member) = { rules: "{\"default\":false}" }];
+  repeated CrossProjectPlanReference plans = 8 [(aster.common.v1.member) = { description: "Complete connected set of distinct plan roots, including both rule endpoints. Must satisfy the joint scheduling scope and activity limits." rules: "{\"minItems\":2,\"maxItems\":8,\"uniqueItems\":true}" }];
+}
+
+message CrossProjectPlanReference {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string projectId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemId" }];
+}
+
+message ApplyRecordPlanCrossProjectDateRulePresetsInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string revision = 1 [(aster.common.v1.member) = { required: 1 description: "Current revision of the local root work item." alias: "WorkItemRevision" }];
+  repeated RecordPlanCrossProjectDateRulePresetBinding bindings = 2 [(aster.common.v1.member) = { required: 2 description: "One binding per distinct peer key in the pinned workflow." rules: "{\"minItems\":1,\"maxItems\":16,\"uniqueItems\":true}" }];
+  repeated CrossProjectPlanReference plans = 3 [(aster.common.v1.member) = { required: 3 description: "Complete connected plan scope after the new rules are applied, including the local and peer plan roots." rules: "{\"minItems\":2,\"maxItems\":8,\"uniqueItems\":true}" }];
+}
+
+message RecordPlanCrossProjectDateRulePresetBinding {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string key = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string projectId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string rootRecordId = 3 [(aster.common.v1.member) = { required: 3 alias: "WorkItemId" }];
+  optional string activityId = 4 [(aster.common.v1.member) = { required: 4 alias: "PlanActivityId" }];
+  optional string revision = 5 [(aster.common.v1.member) = { required: 5 description: "Current peer activityRevision from its plan." alias: "PlanActivityRevision" }];
+}
+
+message RecordPlanCrossProjectDateRulePresetsResult {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string recordId = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string revision = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemRevision" }];
+  optional int64 changedCount = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minimum\":0,\"maximum\":80}" }];
+}
+
+message PlanActivityDependency {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum KindKind {
+    KIND_UNSPECIFIED = 0;
+    KIND_FINISH_TO_START = 1 [(aster.common.v1.spelling) = "finish_to_start"];
+    KIND_FINISH_TO_FINISH = 2 [(aster.common.v1.spelling) = "finish_to_finish"];
+  }
+
+  optional string predecessorId = 1 [(aster.common.v1.member) = { required: 1 alias: "PlanActivityId" }];
+  optional KindKind kind = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional bool scheduleLinked = 3 [(aster.common.v1.member) = { description: "Whether the edge participates in plan date calculations. Plan reads return this value. On update, omission preserves the existing value or enables date linkage on a new edge." }];
+}
+
+message PlanTaskDependency {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum KindKind {
+    KIND_UNSPECIFIED = 0;
+    KIND_FINISH_TO_START = 1 [(aster.common.v1.spelling) = "finish_to_start"];
+    KIND_FINISH_TO_FINISH = 2 [(aster.common.v1.spelling) = "finish_to_finish"];
+  }
+
+  optional string predecessorId = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional KindKind kind = 2 [(aster.common.v1.member) = { required: 2 description: "Requires the predecessor to finish before the dependent task starts or finishes, respectively." }];
+  optional bool scheduleLinked = 3 [(aster.common.v1.member) = { description: "Whether the edge participates in plan date calculations. Plan reads return this value. On update, omission preserves the existing value or enables date linkage on a new edge." }];
+}
+
+message RecordPlan {
+  option (aster.common.v1.model) = { component: true };
+
+  message PendingCrossProjectDateRulesValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string since = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"date-time\"}" }];
+    optional bool needsReview = 2 [(aster.common.v1.member) = { required: 2 description: "The workflow or project bindings have changed since the defaults were deferred." }];
+    optional string revision = 3 [(aster.common.v1.member) = { required: 3 alias: "PendingDateRuleRevision" }];
+  }
+
+  message RowsItemValue {
+    option (aster.common.v1.model) = { rules: "{\"dependentRequired\":{\"elementsTotal\":[\"elementsSatisfied\",\"elementsBlocking\"],\"elementsSatisfied\":[\"elementsTotal\",\"elementsBlocking\"],\"elementsBlocking\":[\"elementsTotal\",\"elementsSatisfied\"]},\"allOf\":[{\"if\":{\"required\":[\"elementsTotal\"]},\"then\":{\"properties\":{\"kind\":{\"const\":\"node\"}}}}]}" };
+
+    enum KindKind {
+      KIND_UNSPECIFIED = 0;
+      KIND_WORK_ITEM = 1 [(aster.common.v1.spelling) = "work_item"];
+      KIND_TASK = 2 [(aster.common.v1.spelling) = "task"];
+      KIND_NODE = 3 [(aster.common.v1.spelling) = "node"];
+      KIND_MILESTONE = 4 [(aster.common.v1.spelling) = "milestone"];
+    }
+
+    enum StatusCategoryKind {
+      STATUS_CATEGORY_UNSPECIFIED = 0;
+      STATUS_CATEGORY_TODO = 1 [(aster.common.v1.spelling) = "todo"];
+      STATUS_CATEGORY_IN_PROGRESS = 2 [(aster.common.v1.spelling) = "in_progress"];
+      STATUS_CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
+    }
+
+    optional string id = 1 [(aster.common.v1.member) = { required: 1 description: "Plan row key. Distinct from the underlying work item or node ID." }];
+    optional string parentId = 2 [(aster.common.v1.member) = { description: "Parent plan row key." }];
+    optional string recordId = 3 [(aster.common.v1.member) = { required: 2 alias: "WorkItemId" }];
+    optional string recordRevision = 4 [(aster.common.v1.member) = { description: "Caller-scoped revision of a work item or task. Node rows omit this property." alias: "WorkItemRevision" }];
+    optional string activityRevision = 5 [(aster.common.v1.member) = { description: "Caller-scoped revision used to edit this activity's dependencies and cross-project date rules." alias: "PlanActivityRevision" }];
+    optional string scheduleRevision = 6 [(aster.common.v1.member) = { description: "Issued only for tasks and nodes in a complete plan with full scheduling authority." alias: "ScheduleRevision" }];
+    optional string nodeId = 7 [(aster.common.v1.member) = { alias: "Id" }];
+    optional string milestoneId = 8 [(aster.common.v1.member) = { alias: "Id" }];
+    optional bool isMilestone = 9 [(aster.common.v1.member) = { description: "Present as true for a milestone in the pinned workflow. Its row keeps kind node and the node activity ID." }];
+    optional KindKind kind = 10 [(aster.common.v1.member) = { required: 3 }];
+    optional string title = 11 [(aster.common.v1.member) = { required: 4 }];
+    optional string status = 12;
+    optional string statusName = 13;
+    optional StatusCategoryKind statusCategory = 14;
+    aster.common.v1.Schedule schedule = 15;
+    optional int64 baseDurationWorkdays = 16 [(aster.common.v1.member) = { description: "Optional baseline from the pinned workflow node or the task template that generated this task." rules: "{\"minimum\":1,\"maximum\":366}" }];
+    optional int64 plannedDurationWorkdays = 17 [(aster.common.v1.member) = { description: "Optional explicit workday duration saved for this instance activity." rules: "{\"minimum\":1,\"maximum\":366}" }];
+    repeated string predecessorIds = 18;
+    repeated PlanTaskDependency taskDependencies = 19 [(aster.common.v1.member) = { description: "Typed dependencies between task rows in this response, using work item IDs." }];
+    optional bool canEditTaskDependencies = 20 [(aster.common.v1.member) = { description: "Present as true on task rows whose dependencies the caller can edit under both the root and target update policies." }];
+    optional bool canEditDraftAssignees = 21;
+    RecordPlanDeliverableOptions planDeliverables = 22;
+    repeated RecordPlanGeneratedDeliverable generatedDeliverables = 23 [(aster.common.v1.member) = { description: "Readable active generated work items under this activity. Also includes trimmed elements if the caller can view them in the recycle bin." }];
+    optional int64 elementsTotal = 24 [(aster.common.v1.member) = { description: "Number of readable generated elements for this node, including readable trimmed elements." rules: "{\"minimum\":0}" }];
+    optional int64 elementsSatisfied = 25 [(aster.common.v1.member) = { description: "Number of readable elements with a visible satisfied gate state. Trimmed elements are excluded." rules: "{\"minimum\":0}" }];
+    optional int64 elementsBlocking = 26 [(aster.common.v1.member) = { description: "Number of readable required elements with a visible pending or unmet gate state." rules: "{\"minimum\":0}" }];
+    repeated PlanActivityDependency activityDependencies = 27 [(aster.common.v1.member) = { description: "Configured dependencies involving pinned workflow nodes, projected only when both endpoints are in this response." }];
+    optional bool canEditActivityDependencies = 28 [(aster.common.v1.member) = { description: "Present as true on eligible node and task rows whose activity dependencies the caller can edit." }];
+    optional bool canCoverTaskDates = 29 [(aster.common.v1.member) = { description: "Advisory permission to preview date coverage for this human node. The coverage operation also checks complete plan visibility and current constraints." }];
+    optional bool canEditMilestoneDue = 30 [(aster.common.v1.member) = { description: "Advisory permission to update or clear this milestone node's due date." }];
+    repeated aster.common.v1.Id assigneeIds = 31;
+    optional string actualStartAt = 32 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+    optional string actualEndAt = 33 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+    aster.common.v1.RecordPlanRowCriticalPath criticalPath = 34;
+    aster.common.v1.Schedule baselineSchedule = 35;
+  }
+
+  optional string recordId = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string recordRevision = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemRevision" }];
+  optional bool canEdit = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional bool canPublishDirect = 4 [(aster.common.v1.member) = { description: "Present for plans with explicit role restrictions. Indicates whether the caller can publish existing plan values through direct write operations." }];
+  RecordPlanSettingsView settings = 5 [(aster.common.v1.member) = { required: 4 }];
+  repeated RecordPlanDateRule dateRules = 6 [(aster.common.v1.member) = { description: "Effective date rules with both endpoints visible within the returned rows." rules: "{\"maxItems\":250}" }];
+  optional bool dateRulesOverridden = 7 [(aster.common.v1.member) = { description: "True when this plan replaces the pinned workflow and generated-task date defaults." }];
+  repeated aster.common.v1.ProjectCrossProjectDateRulePreset crossProjectDateRulePresets = 8 [(aster.common.v1.member) = { description: "Portable presets from this work item's pinned workflow. Each peer key can be bound to an authorized project activity when the presets are applied." rules: "{\"maxItems\":80}" }];
+  PendingCrossProjectDateRulesValue pendingCrossProjectDateRules = 9 [(aster.common.v1.member) = { description: "Deferred defaults on this work item, visible to an active tenant administrator who is also a direct project administrator." }];
+  optional bool truncated = 10 [(aster.common.v1.member) = { description: "The plan exceeded the supported hierarchy or row limit." }];
+  RecordPlanCriticalPath criticalPath = 11;
+  RecordPlanBaselineSummary baseline = 12;
+  optional bool baselinePartial = 13 [(aster.common.v1.member) = { description: "True when the caller's read scope is permission-filtered or the overlaid baseline references a permanently purged record." }];
+  repeated RowsItemValue rows = 14 [(aster.common.v1.member) = { required: 5 }];
+}
+
+message RecordPlanCriticalEdge {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum KindKind {
+    KIND_UNSPECIFIED = 0;
+    KIND_FINISH_TO_START = 1 [(aster.common.v1.spelling) = "finish_to_start"];
+    KIND_FINISH_TO_FINISH = 2 [(aster.common.v1.spelling) = "finish_to_finish"];
+  }
+
+  optional string predecessorId = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional string successorId = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional KindKind kind = 3 [(aster.common.v1.member) = { required: 3 }];
+}
+
+message RecordPlanCriticalPath {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string projectEndDate = 1 [(aster.common.v1.member) = { rules: "{\"format\":\"date\"}" }];
+  optional int64 criticalRowCount = 2 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":0}" }];
+  repeated RecordPlanCriticalEdge criticalEdges = 3 [(aster.common.v1.member) = { required: 2 }];
+  optional bool partial = 4 [(aster.common.v1.member) = { description: "True when visible plan rows are truncated, the caller reads the local plan without project administrator access, or a visible cross-project peer is read without project administrator access." }];
+}
+
+message Record {
+  option (aster.common.v1.model) = { component: true implicit_object: true };
+
+  message Fields2Value {
+    optional int64 revision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
+  }
+
+  aster.common.v1.RecordFields recordFields = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
+}

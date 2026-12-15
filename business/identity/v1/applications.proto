@@ -2,11 +2,11 @@ syntax = "proto3";
 
 package aster.identity.v1;
 
-import public "openapi/identity/v1/applications.proto";
+import public "common/identity/v1/applications.proto";
 import "business/identity/v1/models.proto";
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
-import "openapi/common/v1/options.proto";
+import "common/v1/options.proto";
 
 option go_package = "github.com/AsterLabsHQ/aster-proto/business/identity/v1;identityv1";
 

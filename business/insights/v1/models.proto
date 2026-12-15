@@ -3,9 +3,9 @@ syntax = "proto3";
 package aster.insights.v1;
 
 import "business/common/v1/models.proto";
-import "openapi/common/v1/models.proto";
-import "openapi/insights/v1/models.proto";
-import "openapi/common/v1/options.proto";
+import "common/v1/models.proto";
+import public "common/insights/v1/models.proto";
+import "common/v1/options.proto";
 
 option go_package = "github.com/AsterLabsHQ/aster-proto/business/insights/v1;insightsv1";
 
@@ -514,12 +514,6 @@ message PanoramaViewAccessResponse {
   PanoramaViewAccessInput panoramaViewAccessInput = 1 [(aster.common.v1.member) = { all_of: 1 }];
 }
 
-message PanoramaReadRevision {
-  option (aster.common.v1.model) = { component: true description: "Opaque revision of the effective settings and authorized sources for this read. It is stable across pages of the same query and cannot be used to update settings." layout: VALUE };
-
-  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
-}
-
 message PanoramaViewPage {
   option (aster.common.v1.model) = { component: true };
 
@@ -919,12 +913,6 @@ message UpdateMetricBoardChartInput {
   option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"allOf\":[{\"required\":[\"revision\"]}]}" };
 
   MetricBoardChartInput metricBoardChartInput = 1 [(aster.common.v1.member) = { all_of: 1 }];
-}
-
-message MetricBoardChartSourceRevision {
-  option (aster.common.v1.model) = { component: true description: "Opaque data source revision from the chart query. Pass it back unchanged with every drilldown request for that result." layout: VALUE };
-
-  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"minLength\":43,\"maxLength\":43,\"pattern\":\"^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$\"}" }];
 }
 
 message MetricChartRebindFields {

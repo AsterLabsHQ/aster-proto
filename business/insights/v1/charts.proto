@@ -2,13 +2,13 @@ syntax = "proto3";
 
 package aster.insights.v1;
 
-import public "openapi/insights/v1/charts.proto";
+import public "common/insights/v1/charts.proto";
 import "business/insights/v1/models.proto";
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
-import "openapi/common/v1/models.proto";
-import "openapi/insights/v1/models.proto";
-import "openapi/common/v1/options.proto";
+import "common/v1/models.proto";
+import "common/insights/v1/models.proto";
+import "common/v1/options.proto";
 
 option go_package = "github.com/AsterLabsHQ/aster-proto/business/insights/v1;insightsv1";
 

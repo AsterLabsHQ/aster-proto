@@ -7,8 +7,8 @@
 package workitemv1
 
 import (
-	_ "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
-	v1 "github.com/AsterLabsHQ/aster-proto/openapi/workitem/v1"
+	_ "github.com/AsterLabsHQ/aster-proto/common/v1"
+	v1 "github.com/AsterLabsHQ/aster-proto/common/workitem/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -24,7 +24,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Symbols defined in public import of openapi/workitem/v1/batch.proto.
+// Symbols defined in public import of common/workitem/v1/batch.proto.
 
 type PreviewRecordBatchUpdateRequest = v1.PreviewRecordBatchUpdateRequest
 type ApplyRecordBatchUpdateRequest = v1.ApplyRecordBatchUpdateRequest
@@ -635,7 +635,7 @@ var File_business_workitem_v1_batch_proto protoreflect.FileDescriptor
 
 const file_business_workitem_v1_batch_proto_rawDesc = "" +
 	"\n" +
-	" business/workitem/v1/batch.proto\x12\x11aster.workitem.v1\x1a\x1fopenapi/workitem/v1/batch.proto\x1a!business/workitem/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a openapi/workitem/v1/models.proto\x1a\x1fopenapi/common/v1/options.proto\"\x86\x03\n" +
+	" business/workitem/v1/batch.proto\x12\x11aster.workitem.v1\x1a\x1ecommon/workitem/v1/batch.proto\x1a!business/workitem/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fcommon/workitem/v1/models.proto\x1a\x17common/v1/options.proto\"\x86\x03\n" +
 	"#PreviewRecordBatchTransitionRequest\x12<\n" +
 	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12T\n" +
 	"\x04body\x18\x02 \x01(\v2@.aster.workitem.v1.PreviewRecordBatchTransitionRequest.BodyValueR\x04body\x1a\xbc\x01\n" +

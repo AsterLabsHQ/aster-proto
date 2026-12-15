@@ -2,27 +2,6 @@ syntax = "proto3";
 
 package aster.insights.v1;
 
-import "google/api/annotations.proto";
-import "openapi/insights/v1/models.proto";
-import "openapi/common/v1/options.proto";
+import public "common/insights/v1/search.proto";
 
 option go_package = "github.com/AsterLabsHQ/aster-proto/openapi/insights/v1;insightsv1";
-
-service SearchAPI {
-  rpc GlobalSearch(GlobalSearchRequest) returns (GlobalSearchResult) {
-    option (google.api.http) = { post: "/open/v1/search" body: "body" };
-    option (aster.common.v1.operation) = { id: "globalSearch" status: 200 };
-  }
-  rpc SuggestSearch(SuggestSearchRequest) returns (GlobalSearchResult) {
-    option (google.api.http) = { get: "/open/v1/search:suggest" };
-    option (aster.common.v1.operation) = { id: "suggestSearch" status: 200 };
-  }
-}
-
-message GlobalSearchRequest {
-  GlobalSearchInput body = 1;
-}
-
-message SuggestSearchRequest {
-  optional string q = 1 [(aster.common.v1.member) = { parameter: { location: QUERY } rules: "{\"maxLength\":200}" }];
-}

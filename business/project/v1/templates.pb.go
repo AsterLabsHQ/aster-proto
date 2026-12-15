@@ -7,8 +7,8 @@
 package projectv1
 
 import (
-	v1 "github.com/AsterLabsHQ/aster-proto/business/common/v1"
-	_ "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
+	_ "github.com/AsterLabsHQ/aster-proto/business/common/v1"
+	v1 "github.com/AsterLabsHQ/aster-proto/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -1304,7 +1304,7 @@ var File_business_project_v1_templates_proto protoreflect.FileDescriptor
 
 const file_business_project_v1_templates_proto_rawDesc = "" +
 	"\n" +
-	"#business/project/v1/templates.proto\x12\x10aster.project.v1\x1a\x1fbusiness/common/v1/models.proto\x1a business/project/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fopenapi/common/v1/options.proto\"r\n" +
+	"#business/project/v1/templates.proto\x12\x10aster.project.v1\x1a\x1fbusiness/common/v1/models.proto\x1a business/project/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x17common/v1/options.proto\"r\n" +
 	"$PreviewProjectTemplateCaptureRequest\x12<\n" +
 	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01B\f\n" +
 	"\n" +

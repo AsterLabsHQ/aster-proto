@@ -7,7 +7,7 @@
 package identityv1
 
 import (
-	_ "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
+	_ "github.com/AsterLabsHQ/aster-proto/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -931,7 +931,7 @@ var File_business_support_agent_identity_v1_agents_proto protoreflect.FileDescri
 
 const file_business_support_agent_identity_v1_agents_proto_rawDesc = "" +
 	"\n" +
-	"/business/support/agent/identity/v1/agents.proto\x12\x11aster.identity.v1\x1a\x1cgoogle/api/annotations.proto\x1a/business/support/agent/identity/v1/models.proto\x1a\x1fopenapi/common/v1/options.proto\"\xde\x03\n" +
+	"/business/support/agent/identity/v1/agents.proto\x12\x11aster.identity.v1\x1a\x1cgoogle/api/annotations.proto\x1a/business/support/agent/identity/v1/models.proto\x1a\x17common/v1/options.proto\"\xde\x03\n" +
 	"\x1bRegisterAgentRuntimeRequest\x12\xae\x01\n" +
 	"\x12xRuntimeInstanceId\x18\x01 \x01(\tBv\xd2\xf3\x18r:c\b\x02\x12\x11RuntimeInstanceId \x01*JStable instance ID bound to the current runtime key epoch at registration.b\vRuntimeUUIDH\x00R\x15X-Runtime-Instance-Id\x88\x01\x01\x12\xa2\x01\n" +
 	"\x0eidempotencyKey\x18\x02 \x01(\tBt\xd2\xf3\x18p:j\b\x02\x12\x13RuntimeOperationKey \x01*ORetry a request with the same key and body. For claim this must equal claimKey.b\x02IdH\x01R\x0fIdempotency-Key\x88\x01\x01\x12?\n" +

@@ -7,7 +7,7 @@
 package identityv1
 
 import (
-	_ "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
+	_ "github.com/AsterLabsHQ/aster-proto/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	httpbody "google.golang.org/genproto/googleapis/api/httpbody"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -1665,7 +1665,7 @@ var File_business_identity_v1_sessions_proto protoreflect.FileDescriptor
 
 const file_business_identity_v1_sessions_proto_rawDesc = "" +
 	"\n" +
-	"#business/identity/v1/sessions.proto\x12\x11aster.identity.v1\x1a!business/identity/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x19google/api/httpbody.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fopenapi/common/v1/options.proto\"\x19\n" +
+	"#business/identity/v1/sessions.proto\x12\x11aster.identity.v1\x1a!business/identity/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x19google/api/httpbody.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x17common/v1/options.proto\"\x19\n" +
 	"\x17GetAccountCenterRequest\"I\n" +
 	"\x16GetAccountEnterRequest\x12%\n" +
 	"\x05state\x18\x01 \x01(\tB\n" +

@@ -8,8 +8,8 @@ package identityv1
 
 import (
 	v11 "github.com/AsterLabsHQ/aster-proto/business/common/v1"
-	_ "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
-	v1 "github.com/AsterLabsHQ/aster-proto/openapi/identity/v1"
+	v1 "github.com/AsterLabsHQ/aster-proto/common/identity/v1"
+	_ "github.com/AsterLabsHQ/aster-proto/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	httpbody "google.golang.org/genproto/googleapis/api/httpbody"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -27,7 +27,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Symbols defined in public import of openapi/identity/v1/directory.proto.
+// Symbols defined in public import of common/identity/v1/directory.proto.
 
 type CheckHealthRequest = v1.CheckHealthRequest
 type GetCurrentMemberRequest = v1.GetCurrentMemberRequest
@@ -1443,7 +1443,7 @@ var File_business_identity_v1_directory_proto protoreflect.FileDescriptor
 
 const file_business_identity_v1_directory_proto_rawDesc = "" +
 	"\n" +
-	"$business/identity/v1/directory.proto\x12\x11aster.identity.v1\x1a#openapi/identity/v1/directory.proto\x1a\x1fbusiness/common/v1/models.proto\x1a!business/identity/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x19google/api/httpbody.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fopenapi/common/v1/options.proto\"\x13\n" +
+	"$business/identity/v1/directory.proto\x12\x11aster.identity.v1\x1a\"common/identity/v1/directory.proto\x1a\x1fbusiness/common/v1/models.proto\x1a!business/identity/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x19google/api/httpbody.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x17common/v1/options.proto\"\x13\n" +
 	"\x11GetOpenAPIRequest\" \n" +
 	"\x1eGetCurrentTenantProfileRequest\"\x1a\n" +
 	"\x18ListTenantMembersRequest\"W\n" +

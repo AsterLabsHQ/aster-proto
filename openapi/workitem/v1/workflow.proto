@@ -2,24 +2,6 @@ syntax = "proto3";
 
 package aster.workitem.v1;
 
-import "google/api/annotations.proto";
-import "openapi/workitem/v1/models.proto";
-import "openapi/common/v1/options.proto";
+import public "common/workitem/v1/workflow.proto";
 
 option go_package = "github.com/AsterLabsHQ/aster-proto/openapi/workitem/v1;workitemv1";
-
-service WorkflowAPI {
-  rpc ListRecordReviewIssues(ListRecordReviewIssuesRequest) returns (RecordReviewIssuePage) {
-    option (google.api.http) = { get: "/open/v1/projects/{projectId}/records/{recordId}/node-flow/nodes/{nodeId}/review-issues" };
-    option (aster.common.v1.operation) = { id: "listRecordReviewIssues" status: 200 };
-  }
-}
-
-message ListRecordReviewIssuesRequest {
-  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
-  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
-  optional string nodeId = 3 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "Id" }];
-  optional int64 attempt = 4 [(aster.common.v1.member) = { parameter: { location: QUERY required: true } rules: "{\"minimum\":1}" }];
-  optional int64 limit = 5 [(aster.common.v1.member) = { parameter: { location: QUERY } rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
-  optional string cursor = 6 [(aster.common.v1.member) = { parameter: { location: QUERY } rules: "{\"minLength\":1,\"maxLength\":512}" }];
-}

@@ -1,0 +1,116 @@
+syntax = "proto3";
+
+package aster.planning.v1;
+
+import "google/api/annotations.proto";
+import "common/v1/models.proto";
+import "common/planning/v1/models.proto";
+import "common/v1/options.proto";
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/common/planning/v1;planningv1";
+
+service SchedulingAPI {
+  rpc PreviewTaskTemplateSchedule(PreviewTaskTemplateScheduleRequest) returns (PreviewTaskTemplateScheduleReply) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}/task-templates/{templateId}:preview-schedule" body: "body" };
+    option (aster.common.v1.operation) = { id: "previewTaskTemplateSchedule" status: 200 };
+  }
+  rpc ListCrossProjectPlanDependencies(ListCrossProjectPlanDependenciesRequest) returns (ListCrossProjectPlanDependenciesReply) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/records/{recordId}/plan/cross-project-dependencies" };
+    option (aster.common.v1.operation) = { id: "listCrossProjectPlanDependencies" status: 200 };
+  }
+  rpc UpdateCrossProjectPlanDependency(UpdateCrossProjectPlanDependencyRequest) returns (UpdateCrossProjectPlanDependencyReply) {
+    option (google.api.http) = { patch: "/open/v1/projects/{projectId}/records/{recordId}/plan/cross-project-dependencies" body: "body" };
+    option (aster.common.v1.operation) = { id: "updateCrossProjectPlanDependency" status: 200 };
+  }
+  rpc ListCrossProjectPlanDateRules(ListCrossProjectPlanDateRulesRequest) returns (ListCrossProjectPlanDateRulesReply) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/records/{recordId}/plan/cross-project-date-rules" };
+    option (aster.common.v1.operation) = { id: "listCrossProjectPlanDateRules" status: 200 };
+  }
+  rpc UpdateCrossProjectPlanDateRule(UpdateCrossProjectPlanDateRuleRequest) returns (UpdateCrossProjectPlanDateRuleReply) {
+    option (google.api.http) = { patch: "/open/v1/projects/{projectId}/records/{recordId}/plan/cross-project-date-rules" body: "body" };
+    option (aster.common.v1.operation) = { id: "updateCrossProjectPlanDateRule" status: 200 };
+  }
+  rpc ApplyRecordPlanCrossProjectDateRulePresets(ApplyRecordPlanCrossProjectDateRulePresetsRequest) returns (RecordPlanCrossProjectDateRulePresetsResult) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}/plan/cross-project-date-rules:apply-presets" body: "body" };
+    option (aster.common.v1.operation) = { id: "applyRecordPlanCrossProjectDateRulePresets" status: 200 };
+  }
+}
+
+message PreviewTaskTemplateScheduleRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string anchorDate = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"date\"}" }];
+    aster.common.v1.TaskScheduleDirection scheduleDirection = 2 [(aster.common.v1.member) = { required: 2 }];
+  }
+
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+  optional string templateId = 3 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "Id" }];
+  BodyValue body = 4;
+}
+
+message PreviewTaskTemplateScheduleReply {
+  message ItemsItemValue {
+    optional string itemId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+    optional string title = 2 [(aster.common.v1.member) = { required: 2 }];
+    optional string ownerNodeId = 3 [(aster.common.v1.member) = { alias: "Id" }];
+    aster.common.v1.Schedule schedule = 4 [(aster.common.v1.member) = { required: 3 }];
+  }
+
+  optional int64 calendarRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkCalendarRevision" }];
+  optional int64 configRevision = 2 [(aster.common.v1.member) = { required: 2 alias: "Revision" }];
+  repeated ItemsItemValue items = 3 [(aster.common.v1.member) = { required: 3 }];
+}
+
+message ListCrossProjectPlanDependenciesRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true description: "Root work item of the plan." } alias: "WorkItemId" }];
+  optional int64 limit = 3 [(aster.common.v1.member) = { parameter: { location: QUERY reference: "RecordPageLimit" } rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
+  optional string cursor = 4 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Opaque nextCursor from the same caller and root." } rules: "{\"maxLength\":512}" }];
+}
+
+message ListCrossProjectPlanDependenciesReply {
+  repeated CrossProjectPlanDependency items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":100}" }];
+  optional string nextCursor = 2 [(aster.common.v1.member) = { rules: "{\"maxLength\":512}" }];
+}
+
+message UpdateCrossProjectPlanDependencyRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true description: "Root work item of the plan." } alias: "WorkItemId" }];
+  UpdateCrossProjectPlanDependencyInput body = 3;
+}
+
+message UpdateCrossProjectPlanDependencyReply {
+  optional string recordId = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string revision = 2 [(aster.common.v1.member) = { required: 2 alias: "PlanActivityRevision" }];
+}
+
+message ListCrossProjectPlanDateRulesRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true description: "Root work item of the plan." } alias: "WorkItemId" }];
+  optional int64 limit = 3 [(aster.common.v1.member) = { parameter: { location: QUERY reference: "RecordPageLimit" } rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
+  optional string cursor = 4 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Opaque nextCursor from this operation for the same caller and root." } rules: "{\"maxLength\":512}" }];
+}
+
+message ListCrossProjectPlanDateRulesReply {
+  repeated CrossProjectPlanDateRule items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":100}" }];
+  optional string nextCursor = 2 [(aster.common.v1.member) = { rules: "{\"maxLength\":512}" }];
+}
+
+message UpdateCrossProjectPlanDateRuleRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true description: "Root work item of the plan." } alias: "WorkItemId" }];
+  UpdateCrossProjectPlanDateRuleInput body = 3;
+}
+
+message UpdateCrossProjectPlanDateRuleReply {
+  optional string recordId = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string revision = 2 [(aster.common.v1.member) = { required: 2 alias: "PlanActivityRevision" }];
+}
+
+message ApplyRecordPlanCrossProjectDateRulePresetsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true description: "Root work item whose pinned workflow supplies the portable presets." } alias: "WorkItemId" }];
+  ApplyRecordPlanCrossProjectDateRulePresetsInput body = 3;
+}

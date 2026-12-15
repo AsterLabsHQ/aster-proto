@@ -8,7 +8,7 @@ package planningv1
 
 import (
 	context "context"
-	v1 "github.com/AsterLabsHQ/aster-proto/openapi/planning/v1"
+	v1 "github.com/AsterLabsHQ/aster-proto/common/planning/v1"
 	http "github.com/go-kratos/kratos/v3/transport/http"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )

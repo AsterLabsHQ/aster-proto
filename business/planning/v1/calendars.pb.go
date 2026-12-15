@@ -7,7 +7,7 @@
 package planningv1
 
 import (
-	_ "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
+	_ "github.com/AsterLabsHQ/aster-proto/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -896,7 +896,7 @@ var File_business_planning_v1_calendars_proto protoreflect.FileDescriptor
 
 const file_business_planning_v1_calendars_proto_rawDesc = "" +
 	"\n" +
-	"$business/planning/v1/calendars.proto\x12\x11aster.planning.v1\x1a!business/planning/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fopenapi/common/v1/options.proto\"\x1e\n" +
+	"$business/planning/v1/calendars.proto\x12\x11aster.planning.v1\x1a!business/planning/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x17common/v1/options.proto\"\x1e\n" +
 	"\x1cGetTenantWorkCalendarRequest\"a\n" +
 	"\x1fUpdateTenantWorkCalendarRequest\x12>\n" +
 	"\x04body\x18\x01 \x01(\v2*.aster.planning.v1.TenantWorkCalendarInputR\x04body\"\x83\x03\n" +

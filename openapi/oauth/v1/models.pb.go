@@ -7,7 +7,7 @@
 package identityv1
 
 import (
-	_ "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
+	_ "github.com/AsterLabsHQ/aster-proto/common/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -94,7 +94,7 @@ var File_openapi_oauth_v1_models_proto protoreflect.FileDescriptor
 
 const file_openapi_oauth_v1_models_proto_rawDesc = "" +
 	"\n" +
-	"\x1dopenapi/oauth/v1/models.proto\x12\x11aster.identity.v1\x1a\x1fopenapi/common/v1/options.proto\"\xd9\x02\n" +
+	"\x1dopenapi/oauth/v1/models.proto\x12\x11aster.identity.v1\x1a\x17common/v1/options.proto\"\xd9\x02\n" +
 	"\x16ApplicationAccessToken\x12/\n" +
 	"\faccess_token\x18\x01 \x01(\tB\x06\xd2\xf3\x18\x02\b\x01H\x00R\faccess_token\x88\x01\x01\x12?\n" +
 	"\n" +

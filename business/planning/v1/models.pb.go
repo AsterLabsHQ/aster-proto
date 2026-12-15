@@ -8,8 +8,8 @@ package planningv1
 
 import (
 	v12 "github.com/AsterLabsHQ/aster-proto/business/common/v1"
-	v1 "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
-	v11 "github.com/AsterLabsHQ/aster-proto/openapi/planning/v1"
+	v1 "github.com/AsterLabsHQ/aster-proto/common/planning/v1"
+	v11 "github.com/AsterLabsHQ/aster-proto/common/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	structpb "google.golang.org/protobuf/types/known/structpb"
@@ -24,6 +24,323 @@ const (
 	// Verify that runtime/protoimpl is sufficiently up-to-date.
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
+
+// Symbols defined in public import of common/planning/v1/models.proto.
+
+type RecordPlanGeneratedDeliverable_StatusCategoryKind = v1.RecordPlanGeneratedDeliverable_StatusCategoryKind
+
+const RecordPlanGeneratedDeliverable_STATUS_CATEGORY_UNSPECIFIED = v1.RecordPlanGeneratedDeliverable_STATUS_CATEGORY_UNSPECIFIED
+const RecordPlanGeneratedDeliverable_STATUS_CATEGORY_TODO = v1.RecordPlanGeneratedDeliverable_STATUS_CATEGORY_TODO
+const RecordPlanGeneratedDeliverable_STATUS_CATEGORY_IN_PROGRESS = v1.RecordPlanGeneratedDeliverable_STATUS_CATEGORY_IN_PROGRESS
+const RecordPlanGeneratedDeliverable_STATUS_CATEGORY_DONE = v1.RecordPlanGeneratedDeliverable_STATUS_CATEGORY_DONE
+
+var RecordPlanGeneratedDeliverable_StatusCategoryKind_name = v1.RecordPlanGeneratedDeliverable_StatusCategoryKind_name
+var RecordPlanGeneratedDeliverable_StatusCategoryKind_value = v1.RecordPlanGeneratedDeliverable_StatusCategoryKind_value
+
+type RecordPlanGeneratedDeliverable_RequireConclusionKind = v1.RecordPlanGeneratedDeliverable_RequireConclusionKind
+
+const RecordPlanGeneratedDeliverable_REQUIRE_CONCLUSION_UNSPECIFIED = v1.RecordPlanGeneratedDeliverable_REQUIRE_CONCLUSION_UNSPECIFIED
+const RecordPlanGeneratedDeliverable_REQUIRE_CONCLUSION_NOT_FAILED = v1.RecordPlanGeneratedDeliverable_REQUIRE_CONCLUSION_NOT_FAILED
+const RecordPlanGeneratedDeliverable_REQUIRE_CONCLUSION_PASSED = v1.RecordPlanGeneratedDeliverable_REQUIRE_CONCLUSION_PASSED
+
+var RecordPlanGeneratedDeliverable_RequireConclusionKind_name = v1.RecordPlanGeneratedDeliverable_RequireConclusionKind_name
+var RecordPlanGeneratedDeliverable_RequireConclusionKind_value = v1.RecordPlanGeneratedDeliverable_RequireConclusionKind_value
+
+type RecordPlanGeneratedDeliverable_GateStateKind = v1.RecordPlanGeneratedDeliverable_GateStateKind
+
+const RecordPlanGeneratedDeliverable_GATE_STATE_UNSPECIFIED = v1.RecordPlanGeneratedDeliverable_GATE_STATE_UNSPECIFIED
+const RecordPlanGeneratedDeliverable_GATE_STATE_SATISFIED = v1.RecordPlanGeneratedDeliverable_GATE_STATE_SATISFIED
+const RecordPlanGeneratedDeliverable_GATE_STATE_PENDING = v1.RecordPlanGeneratedDeliverable_GATE_STATE_PENDING
+const RecordPlanGeneratedDeliverable_GATE_STATE_UNMET = v1.RecordPlanGeneratedDeliverable_GATE_STATE_UNMET
+const RecordPlanGeneratedDeliverable_GATE_STATE_TRIMMED = v1.RecordPlanGeneratedDeliverable_GATE_STATE_TRIMMED
+
+var RecordPlanGeneratedDeliverable_GateStateKind_name = v1.RecordPlanGeneratedDeliverable_GateStateKind_name
+var RecordPlanGeneratedDeliverable_GateStateKind_value = v1.RecordPlanGeneratedDeliverable_GateStateKind_value
+
+type RecordPlanGeneratedDeliverable_ConclusionValue_OutcomeKind = v1.RecordPlanGeneratedDeliverable_ConclusionValue_OutcomeKind
+
+const RecordPlanGeneratedDeliverable_ConclusionValue_OUTCOME_UNSPECIFIED = v1.RecordPlanGeneratedDeliverable_ConclusionValue_OUTCOME_UNSPECIFIED
+const RecordPlanGeneratedDeliverable_ConclusionValue_OUTCOME_PASSED = v1.RecordPlanGeneratedDeliverable_ConclusionValue_OUTCOME_PASSED
+const RecordPlanGeneratedDeliverable_ConclusionValue_OUTCOME_FAILED = v1.RecordPlanGeneratedDeliverable_ConclusionValue_OUTCOME_FAILED
+const RecordPlanGeneratedDeliverable_ConclusionValue_OUTCOME_NEUTRAL = v1.RecordPlanGeneratedDeliverable_ConclusionValue_OUTCOME_NEUTRAL
+
+var RecordPlanGeneratedDeliverable_ConclusionValue_OutcomeKind_name = v1.RecordPlanGeneratedDeliverable_ConclusionValue_OutcomeKind_name
+var RecordPlanGeneratedDeliverable_ConclusionValue_OutcomeKind_value = v1.RecordPlanGeneratedDeliverable_ConclusionValue_OutcomeKind_value
+
+type RecordPlanDraftEdit_RevertItemValue_ValueKind = v1.RecordPlanDraftEdit_RevertItemValue_ValueKind
+
+const RecordPlanDraftEdit_RevertItemValue_VALUE_UNSPECIFIED = v1.RecordPlanDraftEdit_RevertItemValue_VALUE_UNSPECIFIED
+const RecordPlanDraftEdit_RevertItemValue_VALUE_DATES = v1.RecordPlanDraftEdit_RevertItemValue_VALUE_DATES
+const RecordPlanDraftEdit_RevertItemValue_VALUE_ESTIMATE = v1.RecordPlanDraftEdit_RevertItemValue_VALUE_ESTIMATE
+const RecordPlanDraftEdit_RevertItemValue_VALUE_PLANNED_DURATION = v1.RecordPlanDraftEdit_RevertItemValue_VALUE_PLANNED_DURATION
+const RecordPlanDraftEdit_RevertItemValue_VALUE_ASSIGNEES = v1.RecordPlanDraftEdit_RevertItemValue_VALUE_ASSIGNEES
+const RecordPlanDraftEdit_RevertItemValue_VALUE_DEPENDENCIES = v1.RecordPlanDraftEdit_RevertItemValue_VALUE_DEPENDENCIES
+const RecordPlanDraftEdit_RevertItemValue_VALUE_DELIVERABLES = v1.RecordPlanDraftEdit_RevertItemValue_VALUE_DELIVERABLES
+
+var RecordPlanDraftEdit_RevertItemValue_ValueKind_name = v1.RecordPlanDraftEdit_RevertItemValue_ValueKind_name
+var RecordPlanDraftEdit_RevertItemValue_ValueKind_value = v1.RecordPlanDraftEdit_RevertItemValue_ValueKind_value
+
+type RecordPlanDraftReviewInput_DirectionKind = v1.RecordPlanDraftReviewInput_DirectionKind
+
+const RecordPlanDraftReviewInput_DIRECTION_UNSPECIFIED = v1.RecordPlanDraftReviewInput_DIRECTION_UNSPECIFIED
+const RecordPlanDraftReviewInput_DIRECTION_FORWARD = v1.RecordPlanDraftReviewInput_DIRECTION_FORWARD
+const RecordPlanDraftReviewInput_DIRECTION_BACKWARD = v1.RecordPlanDraftReviewInput_DIRECTION_BACKWARD
+
+var RecordPlanDraftReviewInput_DirectionKind_name = v1.RecordPlanDraftReviewInput_DirectionKind_name
+var RecordPlanDraftReviewInput_DirectionKind_value = v1.RecordPlanDraftReviewInput_DirectionKind_value
+
+type RecordPlanBaselineRow_KindKind = v1.RecordPlanBaselineRow_KindKind
+
+const RecordPlanBaselineRow_KIND_UNSPECIFIED = v1.RecordPlanBaselineRow_KIND_UNSPECIFIED
+const RecordPlanBaselineRow_KIND_WORK_ITEM = v1.RecordPlanBaselineRow_KIND_WORK_ITEM
+const RecordPlanBaselineRow_KIND_NODE = v1.RecordPlanBaselineRow_KIND_NODE
+const RecordPlanBaselineRow_KIND_TASK = v1.RecordPlanBaselineRow_KIND_TASK
+const RecordPlanBaselineRow_KIND_MILESTONE = v1.RecordPlanBaselineRow_KIND_MILESTONE
+
+var RecordPlanBaselineRow_KindKind_name = v1.RecordPlanBaselineRow_KindKind_name
+var RecordPlanBaselineRow_KindKind_value = v1.RecordPlanBaselineRow_KindKind_value
+
+type CompareRecordPlanBaselinesInput_RowKindsItemValue_ValueKind = v1.CompareRecordPlanBaselinesInput_RowKindsItemValue_ValueKind
+
+const CompareRecordPlanBaselinesInput_RowKindsItemValue_VALUE_UNSPECIFIED = v1.CompareRecordPlanBaselinesInput_RowKindsItemValue_VALUE_UNSPECIFIED
+const CompareRecordPlanBaselinesInput_RowKindsItemValue_VALUE_WORK_ITEM = v1.CompareRecordPlanBaselinesInput_RowKindsItemValue_VALUE_WORK_ITEM
+const CompareRecordPlanBaselinesInput_RowKindsItemValue_VALUE_NODE = v1.CompareRecordPlanBaselinesInput_RowKindsItemValue_VALUE_NODE
+const CompareRecordPlanBaselinesInput_RowKindsItemValue_VALUE_TASK = v1.CompareRecordPlanBaselinesInput_RowKindsItemValue_VALUE_TASK
+const CompareRecordPlanBaselinesInput_RowKindsItemValue_VALUE_MILESTONE = v1.CompareRecordPlanBaselinesInput_RowKindsItemValue_VALUE_MILESTONE
+
+var CompareRecordPlanBaselinesInput_RowKindsItemValue_ValueKind_name = v1.CompareRecordPlanBaselinesInput_RowKindsItemValue_ValueKind_name
+var CompareRecordPlanBaselinesInput_RowKindsItemValue_ValueKind_value = v1.CompareRecordPlanBaselinesInput_RowKindsItemValue_ValueKind_value
+
+type RecordPlanBaselineCompareRow_KindKind = v1.RecordPlanBaselineCompareRow_KindKind
+
+const RecordPlanBaselineCompareRow_KIND_UNSPECIFIED = v1.RecordPlanBaselineCompareRow_KIND_UNSPECIFIED
+const RecordPlanBaselineCompareRow_KIND_WORK_ITEM = v1.RecordPlanBaselineCompareRow_KIND_WORK_ITEM
+const RecordPlanBaselineCompareRow_KIND_NODE = v1.RecordPlanBaselineCompareRow_KIND_NODE
+const RecordPlanBaselineCompareRow_KIND_TASK = v1.RecordPlanBaselineCompareRow_KIND_TASK
+const RecordPlanBaselineCompareRow_KIND_MILESTONE = v1.RecordPlanBaselineCompareRow_KIND_MILESTONE
+
+var RecordPlanBaselineCompareRow_KindKind_name = v1.RecordPlanBaselineCompareRow_KindKind_name
+var RecordPlanBaselineCompareRow_KindKind_value = v1.RecordPlanBaselineCompareRow_KindKind_value
+
+type RecordPlanBaselineCompareRow_StatusKind = v1.RecordPlanBaselineCompareRow_StatusKind
+
+const RecordPlanBaselineCompareRow_STATUS_UNSPECIFIED = v1.RecordPlanBaselineCompareRow_STATUS_UNSPECIFIED
+const RecordPlanBaselineCompareRow_STATUS_ADDED = v1.RecordPlanBaselineCompareRow_STATUS_ADDED
+const RecordPlanBaselineCompareRow_STATUS_REMOVED = v1.RecordPlanBaselineCompareRow_STATUS_REMOVED
+const RecordPlanBaselineCompareRow_STATUS_CHANGED = v1.RecordPlanBaselineCompareRow_STATUS_CHANGED
+const RecordPlanBaselineCompareRow_STATUS_UNCHANGED = v1.RecordPlanBaselineCompareRow_STATUS_UNCHANGED
+
+var RecordPlanBaselineCompareRow_StatusKind_name = v1.RecordPlanBaselineCompareRow_StatusKind_name
+var RecordPlanBaselineCompareRow_StatusKind_value = v1.RecordPlanBaselineCompareRow_StatusKind_value
+
+type RecordPlanScheduleItem_KindKind = v1.RecordPlanScheduleItem_KindKind
+
+const RecordPlanScheduleItem_KIND_UNSPECIFIED = v1.RecordPlanScheduleItem_KIND_UNSPECIFIED
+const RecordPlanScheduleItem_KIND_TASK = v1.RecordPlanScheduleItem_KIND_TASK
+const RecordPlanScheduleItem_KIND_NODE = v1.RecordPlanScheduleItem_KIND_NODE
+
+var RecordPlanScheduleItem_KindKind_name = v1.RecordPlanScheduleItem_KindKind_name
+var RecordPlanScheduleItem_KindKind_value = v1.RecordPlanScheduleItem_KindKind_value
+
+type RecordPlanScheduleItem_MilestonePhaseKind = v1.RecordPlanScheduleItem_MilestonePhaseKind
+
+const RecordPlanScheduleItem_MILESTONE_PHASE_UNSPECIFIED = v1.RecordPlanScheduleItem_MILESTONE_PHASE_UNSPECIFIED
+const RecordPlanScheduleItem_MILESTONE_PHASE_BEFORE = v1.RecordPlanScheduleItem_MILESTONE_PHASE_BEFORE
+const RecordPlanScheduleItem_MILESTONE_PHASE_ANCHOR = v1.RecordPlanScheduleItem_MILESTONE_PHASE_ANCHOR
+const RecordPlanScheduleItem_MILESTONE_PHASE_AFTER = v1.RecordPlanScheduleItem_MILESTONE_PHASE_AFTER
+
+var RecordPlanScheduleItem_MilestonePhaseKind_name = v1.RecordPlanScheduleItem_MilestonePhaseKind_name
+var RecordPlanScheduleItem_MilestonePhaseKind_value = v1.RecordPlanScheduleItem_MilestonePhaseKind_value
+
+type RecordPlanScheduleItem_ReasonKind = v1.RecordPlanScheduleItem_ReasonKind
+
+const RecordPlanScheduleItem_REASON_UNSPECIFIED = v1.RecordPlanScheduleItem_REASON_UNSPECIFIED
+const RecordPlanScheduleItem_REASON_REQUESTED = v1.RecordPlanScheduleItem_REASON_REQUESTED
+const RecordPlanScheduleItem_REASON_DEPENDENCY = v1.RecordPlanScheduleItem_REASON_DEPENDENCY
+const RecordPlanScheduleItem_REASON_NODE_TASK_CONTAINMENT = v1.RecordPlanScheduleItem_REASON_NODE_TASK_CONTAINMENT
+
+var RecordPlanScheduleItem_ReasonKind_name = v1.RecordPlanScheduleItem_ReasonKind_name
+var RecordPlanScheduleItem_ReasonKind_value = v1.RecordPlanScheduleItem_ReasonKind_value
+
+type CrossProjectPlanDependency_KindKind = v1.CrossProjectPlanDependency_KindKind
+
+const CrossProjectPlanDependency_KIND_UNSPECIFIED = v1.CrossProjectPlanDependency_KIND_UNSPECIFIED
+const CrossProjectPlanDependency_KIND_FINISH_TO_START = v1.CrossProjectPlanDependency_KIND_FINISH_TO_START
+const CrossProjectPlanDependency_KIND_FINISH_TO_FINISH = v1.CrossProjectPlanDependency_KIND_FINISH_TO_FINISH
+
+var CrossProjectPlanDependency_KindKind_name = v1.CrossProjectPlanDependency_KindKind_name
+var CrossProjectPlanDependency_KindKind_value = v1.CrossProjectPlanDependency_KindKind_value
+
+type UpdateCrossProjectPlanDependencyInput_KindKind = v1.UpdateCrossProjectPlanDependencyInput_KindKind
+
+const UpdateCrossProjectPlanDependencyInput_KIND_UNSPECIFIED = v1.UpdateCrossProjectPlanDependencyInput_KIND_UNSPECIFIED
+const UpdateCrossProjectPlanDependencyInput_KIND_FINISH_TO_START = v1.UpdateCrossProjectPlanDependencyInput_KIND_FINISH_TO_START
+const UpdateCrossProjectPlanDependencyInput_KIND_FINISH_TO_FINISH = v1.UpdateCrossProjectPlanDependencyInput_KIND_FINISH_TO_FINISH
+
+var UpdateCrossProjectPlanDependencyInput_KindKind_name = v1.UpdateCrossProjectPlanDependencyInput_KindKind_name
+var UpdateCrossProjectPlanDependencyInput_KindKind_value = v1.UpdateCrossProjectPlanDependencyInput_KindKind_value
+
+type CrossProjectPlanDateRule_SourceDateKind = v1.CrossProjectPlanDateRule_SourceDateKind
+
+const CrossProjectPlanDateRule_SOURCE_DATE_UNSPECIFIED = v1.CrossProjectPlanDateRule_SOURCE_DATE_UNSPECIFIED
+const CrossProjectPlanDateRule_SOURCE_DATE_START = v1.CrossProjectPlanDateRule_SOURCE_DATE_START
+const CrossProjectPlanDateRule_SOURCE_DATE_FINISH = v1.CrossProjectPlanDateRule_SOURCE_DATE_FINISH
+
+var CrossProjectPlanDateRule_SourceDateKind_name = v1.CrossProjectPlanDateRule_SourceDateKind_name
+var CrossProjectPlanDateRule_SourceDateKind_value = v1.CrossProjectPlanDateRule_SourceDateKind_value
+
+type CrossProjectPlanDateRule_TargetDateKind = v1.CrossProjectPlanDateRule_TargetDateKind
+
+const CrossProjectPlanDateRule_TARGET_DATE_UNSPECIFIED = v1.CrossProjectPlanDateRule_TARGET_DATE_UNSPECIFIED
+const CrossProjectPlanDateRule_TARGET_DATE_START = v1.CrossProjectPlanDateRule_TARGET_DATE_START
+const CrossProjectPlanDateRule_TARGET_DATE_FINISH = v1.CrossProjectPlanDateRule_TARGET_DATE_FINISH
+
+var CrossProjectPlanDateRule_TargetDateKind_name = v1.CrossProjectPlanDateRule_TargetDateKind_name
+var CrossProjectPlanDateRule_TargetDateKind_value = v1.CrossProjectPlanDateRule_TargetDateKind_value
+
+type UpdateCrossProjectPlanDateRuleInput_SourceDateKind = v1.UpdateCrossProjectPlanDateRuleInput_SourceDateKind
+
+const UpdateCrossProjectPlanDateRuleInput_SOURCE_DATE_UNSPECIFIED = v1.UpdateCrossProjectPlanDateRuleInput_SOURCE_DATE_UNSPECIFIED
+const UpdateCrossProjectPlanDateRuleInput_SOURCE_DATE_START = v1.UpdateCrossProjectPlanDateRuleInput_SOURCE_DATE_START
+const UpdateCrossProjectPlanDateRuleInput_SOURCE_DATE_FINISH = v1.UpdateCrossProjectPlanDateRuleInput_SOURCE_DATE_FINISH
+
+var UpdateCrossProjectPlanDateRuleInput_SourceDateKind_name = v1.UpdateCrossProjectPlanDateRuleInput_SourceDateKind_name
+var UpdateCrossProjectPlanDateRuleInput_SourceDateKind_value = v1.UpdateCrossProjectPlanDateRuleInput_SourceDateKind_value
+
+type UpdateCrossProjectPlanDateRuleInput_TargetDateKind = v1.UpdateCrossProjectPlanDateRuleInput_TargetDateKind
+
+const UpdateCrossProjectPlanDateRuleInput_TARGET_DATE_UNSPECIFIED = v1.UpdateCrossProjectPlanDateRuleInput_TARGET_DATE_UNSPECIFIED
+const UpdateCrossProjectPlanDateRuleInput_TARGET_DATE_START = v1.UpdateCrossProjectPlanDateRuleInput_TARGET_DATE_START
+const UpdateCrossProjectPlanDateRuleInput_TARGET_DATE_FINISH = v1.UpdateCrossProjectPlanDateRuleInput_TARGET_DATE_FINISH
+
+var UpdateCrossProjectPlanDateRuleInput_TargetDateKind_name = v1.UpdateCrossProjectPlanDateRuleInput_TargetDateKind_name
+var UpdateCrossProjectPlanDateRuleInput_TargetDateKind_value = v1.UpdateCrossProjectPlanDateRuleInput_TargetDateKind_value
+
+type PlanActivityDependency_KindKind = v1.PlanActivityDependency_KindKind
+
+const PlanActivityDependency_KIND_UNSPECIFIED = v1.PlanActivityDependency_KIND_UNSPECIFIED
+const PlanActivityDependency_KIND_FINISH_TO_START = v1.PlanActivityDependency_KIND_FINISH_TO_START
+const PlanActivityDependency_KIND_FINISH_TO_FINISH = v1.PlanActivityDependency_KIND_FINISH_TO_FINISH
+
+var PlanActivityDependency_KindKind_name = v1.PlanActivityDependency_KindKind_name
+var PlanActivityDependency_KindKind_value = v1.PlanActivityDependency_KindKind_value
+
+type PlanTaskDependency_KindKind = v1.PlanTaskDependency_KindKind
+
+const PlanTaskDependency_KIND_UNSPECIFIED = v1.PlanTaskDependency_KIND_UNSPECIFIED
+const PlanTaskDependency_KIND_FINISH_TO_START = v1.PlanTaskDependency_KIND_FINISH_TO_START
+const PlanTaskDependency_KIND_FINISH_TO_FINISH = v1.PlanTaskDependency_KIND_FINISH_TO_FINISH
+
+var PlanTaskDependency_KindKind_name = v1.PlanTaskDependency_KindKind_name
+var PlanTaskDependency_KindKind_value = v1.PlanTaskDependency_KindKind_value
+
+type RecordPlan_RowsItemValue_KindKind = v1.RecordPlan_RowsItemValue_KindKind
+
+const RecordPlan_RowsItemValue_KIND_UNSPECIFIED = v1.RecordPlan_RowsItemValue_KIND_UNSPECIFIED
+const RecordPlan_RowsItemValue_KIND_WORK_ITEM = v1.RecordPlan_RowsItemValue_KIND_WORK_ITEM
+const RecordPlan_RowsItemValue_KIND_TASK = v1.RecordPlan_RowsItemValue_KIND_TASK
+const RecordPlan_RowsItemValue_KIND_NODE = v1.RecordPlan_RowsItemValue_KIND_NODE
+const RecordPlan_RowsItemValue_KIND_MILESTONE = v1.RecordPlan_RowsItemValue_KIND_MILESTONE
+
+var RecordPlan_RowsItemValue_KindKind_name = v1.RecordPlan_RowsItemValue_KindKind_name
+var RecordPlan_RowsItemValue_KindKind_value = v1.RecordPlan_RowsItemValue_KindKind_value
+
+type RecordPlan_RowsItemValue_StatusCategoryKind = v1.RecordPlan_RowsItemValue_StatusCategoryKind
+
+const RecordPlan_RowsItemValue_STATUS_CATEGORY_UNSPECIFIED = v1.RecordPlan_RowsItemValue_STATUS_CATEGORY_UNSPECIFIED
+const RecordPlan_RowsItemValue_STATUS_CATEGORY_TODO = v1.RecordPlan_RowsItemValue_STATUS_CATEGORY_TODO
+const RecordPlan_RowsItemValue_STATUS_CATEGORY_IN_PROGRESS = v1.RecordPlan_RowsItemValue_STATUS_CATEGORY_IN_PROGRESS
+const RecordPlan_RowsItemValue_STATUS_CATEGORY_DONE = v1.RecordPlan_RowsItemValue_STATUS_CATEGORY_DONE
+
+var RecordPlan_RowsItemValue_StatusCategoryKind_name = v1.RecordPlan_RowsItemValue_StatusCategoryKind_name
+var RecordPlan_RowsItemValue_StatusCategoryKind_value = v1.RecordPlan_RowsItemValue_StatusCategoryKind_value
+
+type RecordPlanCriticalEdge_KindKind = v1.RecordPlanCriticalEdge_KindKind
+
+const RecordPlanCriticalEdge_KIND_UNSPECIFIED = v1.RecordPlanCriticalEdge_KIND_UNSPECIFIED
+const RecordPlanCriticalEdge_KIND_FINISH_TO_START = v1.RecordPlanCriticalEdge_KIND_FINISH_TO_START
+const RecordPlanCriticalEdge_KIND_FINISH_TO_FINISH = v1.RecordPlanCriticalEdge_KIND_FINISH_TO_FINISH
+
+var RecordPlanCriticalEdge_KindKind_name = v1.RecordPlanCriticalEdge_KindKind_name
+var RecordPlanCriticalEdge_KindKind_value = v1.RecordPlanCriticalEdge_KindKind_value
+
+type PlanSettingsRevision = v1.PlanSettingsRevision
+type PlanActivityRevision = v1.PlanActivityRevision
+type ScheduleRevision = v1.ScheduleRevision
+type NodePersonalPlanRevision = v1.NodePersonalPlanRevision
+type RecordTaskNodeBindingRevision = v1.RecordTaskNodeBindingRevision
+type RecordPlanDraftRevision = v1.RecordPlanDraftRevision
+type PendingDateRuleRevision = v1.PendingDateRuleRevision
+type RecordPlanNodeSchedule = v1.RecordPlanNodeSchedule
+type RecordPlanMilestone = v1.RecordPlanMilestone
+type RecordPlanSettingsView = v1.RecordPlanSettingsView
+type RecordNodePersonalPlan = v1.RecordNodePersonalPlan
+type NodeScheduleProjection = v1.NodeScheduleProjection
+type RecordNodeDynamicPlan = v1.RecordNodeDynamicPlan
+type RecordNodeTasks = v1.RecordNodeTasks
+type RecordNodeTask = v1.RecordNodeTask
+type RecordTaskNodeBinding = v1.RecordTaskNodeBinding
+type SetRecordTaskNodeInput = v1.SetRecordTaskNodeInput
+type RecordPlanPlannedDurationChange = v1.RecordPlanPlannedDurationChange
+type RecordPlanDraftDeliverables = v1.RecordPlanDraftDeliverables
+type RecordPlanDeliverableOptions = v1.RecordPlanDeliverableOptions
+type RecordPlanGeneratedDeliverable = v1.RecordPlanGeneratedDeliverable
+type RecordPlanDraftEdit = v1.RecordPlanDraftEdit
+type RecordPlanDraft = v1.RecordPlanDraft
+type SaveRecordPlanDraftInput = v1.SaveRecordPlanDraftInput
+type RecordPlanDraftReviewInput = v1.RecordPlanDraftReviewInput
+type RecordPlanDraftPreview = v1.RecordPlanDraftPreview
+type RecordPlanDraftPublishResult = v1.RecordPlanDraftPublishResult
+type CreateRecordPlanBaselineInput = v1.CreateRecordPlanBaselineInput
+type RecordPlanBaselineSummary = v1.RecordPlanBaselineSummary
+type RecordPlanBaselineList = v1.RecordPlanBaselineList
+type RecordPlanBaselineRow = v1.RecordPlanBaselineRow
+type RecordPlanBaseline = v1.RecordPlanBaseline
+type CompareRecordPlanBaselinesInput = v1.CompareRecordPlanBaselinesInput
+type RecordPlanBaselineCompareRow = v1.RecordPlanBaselineCompareRow
+type RecordPlanBaselineCompareSummary = v1.RecordPlanBaselineCompareSummary
+type RecordPlanBaselineCompareResult = v1.RecordPlanBaselineCompareResult
+type RecordPlanSchedulePreview = v1.RecordPlanSchedulePreview
+type RecordPlanScheduleItem = v1.RecordPlanScheduleItem
+type RecordPlanScheduleApplyResult = v1.RecordPlanScheduleApplyResult
+type RecordPlanDateRule = v1.RecordPlanDateRule
+type CrossProjectPlanEndpoint = v1.CrossProjectPlanEndpoint
+type CrossProjectPlanDependency = v1.CrossProjectPlanDependency
+type UpdateCrossProjectPlanDependencyInput = v1.UpdateCrossProjectPlanDependencyInput
+type CrossProjectPlanDateRule = v1.CrossProjectPlanDateRule
+type UpdateCrossProjectPlanDateRuleInput = v1.UpdateCrossProjectPlanDateRuleInput
+type CrossProjectPlanReference = v1.CrossProjectPlanReference
+type ApplyRecordPlanCrossProjectDateRulePresetsInput = v1.ApplyRecordPlanCrossProjectDateRulePresetsInput
+type RecordPlanCrossProjectDateRulePresetBinding = v1.RecordPlanCrossProjectDateRulePresetBinding
+type RecordPlanCrossProjectDateRulePresetsResult = v1.RecordPlanCrossProjectDateRulePresetsResult
+type PlanActivityDependency = v1.PlanActivityDependency
+type PlanTaskDependency = v1.PlanTaskDependency
+type RecordPlan = v1.RecordPlan
+type RecordPlanCriticalEdge = v1.RecordPlanCriticalEdge
+type RecordPlanCriticalPath = v1.RecordPlanCriticalPath
+type Record = v1.Record
+type SetRecordTaskNodeInput_NodeIdValue = v1.SetRecordTaskNodeInput_NodeIdValue
+type SetRecordTaskNodeInput_NodeIdValue_Id = v1.SetRecordTaskNodeInput_NodeIdValue_Id
+type SetRecordTaskNodeInput_NodeIdValue_Null = v1.SetRecordTaskNodeInput_NodeIdValue_Null
+type RecordPlanDraftDeliverables_LinksItemValue = v1.RecordPlanDraftDeliverables_LinksItemValue
+type RecordPlanDraftDeliverables_LinksItemValue_Fields2Value = v1.RecordPlanDraftDeliverables_LinksItemValue_Fields2Value
+type RecordPlanDeliverableOptions_FieldsItemValue = v1.RecordPlanDeliverableOptions_FieldsItemValue
+type RecordPlanDeliverableOptions_RelationsItemValue = v1.RecordPlanDeliverableOptions_RelationsItemValue
+type RecordPlanDeliverableOptions_FieldsItemValue_Fields2Value = v1.RecordPlanDeliverableOptions_FieldsItemValue_Fields2Value
+type RecordPlanDeliverableOptions_RelationsItemValue_Fields2Value = v1.RecordPlanDeliverableOptions_RelationsItemValue_Fields2Value
+type RecordPlanDeliverableOptions_RelationsItemValue_Fields2Value_TargetsItemValue = v1.RecordPlanDeliverableOptions_RelationsItemValue_Fields2Value_TargetsItemValue
+type RecordPlanGeneratedDeliverable_ConclusionValue = v1.RecordPlanGeneratedDeliverable_ConclusionValue
+type RecordPlanDraftEdit_DatesValue = v1.RecordPlanDraftEdit_DatesValue
+type RecordPlanDraftEdit_EstimateValue = v1.RecordPlanDraftEdit_EstimateValue
+type RecordPlanDraftEdit_RevertItemValue = v1.RecordPlanDraftEdit_RevertItemValue
+type RecordPlanDraftPreview_Fields2Value = v1.RecordPlanDraftPreview_Fields2Value
+type RecordPlanDraftPreview_Fields2Value_ChangesItemValue = v1.RecordPlanDraftPreview_Fields2Value_ChangesItemValue
+type RecordPlanDraftPublishResult_Fields2Value = v1.RecordPlanDraftPublishResult_Fields2Value
+type RecordPlanBaseline_Fields2Value = v1.RecordPlanBaseline_Fields2Value
+type CompareRecordPlanBaselinesInput_RowKindsItemValue = v1.CompareRecordPlanBaselinesInput_RowKindsItemValue
+type RecordPlan_PendingCrossProjectDateRulesValue = v1.RecordPlan_PendingCrossProjectDateRulesValue
+type RecordPlan_RowsItemValue = v1.RecordPlan_RowsItemValue
+type Record_Fields2Value = v1.Record_Fields2Value
 
 type PlanningTeamVisibility_ValueKind int32
 
@@ -120,7 +437,7 @@ func (x RecordPlanScheduleOptions_DirectionKind) Number() protoreflect.EnumNumbe
 
 // Deprecated: Use RecordPlanScheduleOptions_DirectionKind.Descriptor instead.
 func (RecordPlanScheduleOptions_DirectionKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{25, 0}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{20, 0}
 }
 
 type CrossProjectPlanScheduleOptions_DirectionKind int32
@@ -169,7 +486,7 @@ func (x CrossProjectPlanScheduleOptions_DirectionKind) Number() protoreflect.Enu
 
 // Deprecated: Use CrossProjectPlanScheduleOptions_DirectionKind.Descriptor instead.
 func (CrossProjectPlanScheduleOptions_DirectionKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{41, 0}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{34, 0}
 }
 
 type RecordPlanScheduleScope_ModeKind int32
@@ -218,7 +535,7 @@ func (x RecordPlanScheduleScope_ModeKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RecordPlanScheduleScope_ModeKind.Descriptor instead.
 func (RecordPlanScheduleScope_ModeKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{46, 0}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{39, 0}
 }
 
 type WorkCalendarRule struct {
@@ -945,9 +1262,9 @@ type PlanningTeamInput struct {
 	state         protoimpl.MessageState  `protogen:"open.v1"`
 	Name          *string                 `protobuf:"bytes,1,opt,name=name,proto3,oneof" json:"name,omitempty"`
 	Visibility    *PlanningTeamVisibility `protobuf:"bytes,2,opt,name=visibility,proto3" json:"visibility,omitempty"`
-	SpaceIds      []*v1.Id                `protobuf:"bytes,3,rep,name=spaceIds,proto3" json:"spaceIds,omitempty"`
-	MemberIds     []*v1.Id                `protobuf:"bytes,4,rep,name=memberIds,proto3" json:"memberIds,omitempty"`
-	DepartmentIds []*v1.PlanningTeamUUID  `protobuf:"bytes,5,rep,name=departmentIds,proto3" json:"departmentIds,omitempty"`
+	SpaceIds      []*v11.Id               `protobuf:"bytes,3,rep,name=spaceIds,proto3" json:"spaceIds,omitempty"`
+	MemberIds     []*v11.Id               `protobuf:"bytes,4,rep,name=memberIds,proto3" json:"memberIds,omitempty"`
+	DepartmentIds []*v11.PlanningTeamUUID `protobuf:"bytes,5,rep,name=departmentIds,proto3" json:"departmentIds,omitempty"`
 	Revision      *int64                  `protobuf:"varint,6,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
 	Active        *bool                   `protobuf:"varint,7,opt,name=active,proto3,oneof" json:"active,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -998,21 +1315,21 @@ func (x *PlanningTeamInput) GetVisibility() *PlanningTeamVisibility {
 	return nil
 }
 
-func (x *PlanningTeamInput) GetSpaceIds() []*v1.Id {
+func (x *PlanningTeamInput) GetSpaceIds() []*v11.Id {
 	if x != nil {
 		return x.SpaceIds
 	}
 	return nil
 }
 
-func (x *PlanningTeamInput) GetMemberIds() []*v1.Id {
+func (x *PlanningTeamInput) GetMemberIds() []*v11.Id {
 	if x != nil {
 		return x.MemberIds
 	}
 	return nil
 }
 
-func (x *PlanningTeamInput) GetDepartmentIds() []*v1.PlanningTeamUUID {
+func (x *PlanningTeamInput) GetDepartmentIds() []*v11.PlanningTeamUUID {
 	if x != nil {
 		return x.DepartmentIds
 	}
@@ -1190,10 +1507,10 @@ func (x *RecordPlanRevision) GetValue() int64 {
 }
 
 type RecordPlanSettings struct {
-	state         protoimpl.MessageState        `protogen:"open.v1"`
-	Revision      *string                       `protobuf:"bytes,1,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
-	NodeSchedules []*v11.RecordPlanNodeSchedule `protobuf:"bytes,2,rep,name=nodeSchedules,proto3" json:"nodeSchedules,omitempty"`
-	Milestones    []*v11.RecordPlanMilestone    `protobuf:"bytes,3,rep,name=milestones,proto3" json:"milestones,omitempty"`
+	state         protoimpl.MessageState       `protogen:"open.v1"`
+	Revision      *string                      `protobuf:"bytes,1,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
+	NodeSchedules []*v1.RecordPlanNodeSchedule `protobuf:"bytes,2,rep,name=nodeSchedules,proto3" json:"nodeSchedules,omitempty"`
+	Milestones    []*v1.RecordPlanMilestone    `protobuf:"bytes,3,rep,name=milestones,proto3" json:"milestones,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1235,150 +1552,18 @@ func (x *RecordPlanSettings) GetRevision() string {
 	return ""
 }
 
-func (x *RecordPlanSettings) GetNodeSchedules() []*v11.RecordPlanNodeSchedule {
+func (x *RecordPlanSettings) GetNodeSchedules() []*v1.RecordPlanNodeSchedule {
 	if x != nil {
 		return x.NodeSchedules
 	}
 	return nil
 }
 
-func (x *RecordPlanSettings) GetMilestones() []*v11.RecordPlanMilestone {
+func (x *RecordPlanSettings) GetMilestones() []*v1.RecordPlanMilestone {
 	if x != nil {
 		return x.Milestones
 	}
 	return nil
-}
-
-type PlanSettingsRevision struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Value         *string                `protobuf:"bytes,1,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PlanSettingsRevision) Reset() {
-	*x = PlanSettingsRevision{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[17]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PlanSettingsRevision) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PlanSettingsRevision) ProtoMessage() {}
-
-func (x *PlanSettingsRevision) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[17]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PlanSettingsRevision.ProtoReflect.Descriptor instead.
-func (*PlanSettingsRevision) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{17}
-}
-
-func (x *PlanSettingsRevision) GetValue() string {
-	if x != nil && x.Value != nil {
-		return *x.Value
-	}
-	return ""
-}
-
-type PlanActivityRevision struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Value         *string                `protobuf:"bytes,1,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PlanActivityRevision) Reset() {
-	*x = PlanActivityRevision{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[18]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PlanActivityRevision) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PlanActivityRevision) ProtoMessage() {}
-
-func (x *PlanActivityRevision) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[18]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PlanActivityRevision.ProtoReflect.Descriptor instead.
-func (*PlanActivityRevision) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{18}
-}
-
-func (x *PlanActivityRevision) GetValue() string {
-	if x != nil && x.Value != nil {
-		return *x.Value
-	}
-	return ""
-}
-
-type ScheduleRevision struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Value         *string                `protobuf:"bytes,1,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ScheduleRevision) Reset() {
-	*x = ScheduleRevision{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[19]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ScheduleRevision) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ScheduleRevision) ProtoMessage() {}
-
-func (x *ScheduleRevision) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[19]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ScheduleRevision.ProtoReflect.Descriptor instead.
-func (*ScheduleRevision) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{19}
-}
-
-func (x *ScheduleRevision) GetValue() string {
-	if x != nil && x.Value != nil {
-		return *x.Value
-	}
-	return ""
 }
 
 type ScheduleScopeRevision struct {
@@ -1390,7 +1575,7 @@ type ScheduleScopeRevision struct {
 
 func (x *ScheduleScopeRevision) Reset() {
 	*x = ScheduleScopeRevision{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[20]
+	mi := &file_business_planning_v1_models_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1402,7 +1587,7 @@ func (x *ScheduleScopeRevision) String() string {
 func (*ScheduleScopeRevision) ProtoMessage() {}
 
 func (x *ScheduleScopeRevision) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[20]
+	mi := &file_business_planning_v1_models_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1415,7 +1600,7 @@ func (x *ScheduleScopeRevision) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScheduleScopeRevision.ProtoReflect.Descriptor instead.
 func (*ScheduleScopeRevision) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{20}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ScheduleScopeRevision) GetValue() string {
@@ -1426,18 +1611,18 @@ func (x *ScheduleScopeRevision) GetValue() string {
 }
 
 type UpdateRecordPlanInput struct {
-	state          protoimpl.MessageState        `protogen:"open.v1"`
-	RecordRevision *string                       `protobuf:"bytes,1,opt,name=recordRevision,proto3,oneof" json:"recordRevision,omitempty"`
-	Revision       *string                       `protobuf:"bytes,2,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
-	NodeSchedules  []*v11.RecordPlanNodeSchedule `protobuf:"bytes,3,rep,name=nodeSchedules,proto3" json:"nodeSchedules,omitempty"`
-	Milestones     []*v11.RecordPlanMilestone    `protobuf:"bytes,4,rep,name=milestones,proto3" json:"milestones,omitempty"`
+	state          protoimpl.MessageState       `protogen:"open.v1"`
+	RecordRevision *string                      `protobuf:"bytes,1,opt,name=recordRevision,proto3,oneof" json:"recordRevision,omitempty"`
+	Revision       *string                      `protobuf:"bytes,2,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
+	NodeSchedules  []*v1.RecordPlanNodeSchedule `protobuf:"bytes,3,rep,name=nodeSchedules,proto3" json:"nodeSchedules,omitempty"`
+	Milestones     []*v1.RecordPlanMilestone    `protobuf:"bytes,4,rep,name=milestones,proto3" json:"milestones,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
 
 func (x *UpdateRecordPlanInput) Reset() {
 	*x = UpdateRecordPlanInput{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[21]
+	mi := &file_business_planning_v1_models_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1449,7 +1634,7 @@ func (x *UpdateRecordPlanInput) String() string {
 func (*UpdateRecordPlanInput) ProtoMessage() {}
 
 func (x *UpdateRecordPlanInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[21]
+	mi := &file_business_planning_v1_models_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1462,7 +1647,7 @@ func (x *UpdateRecordPlanInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRecordPlanInput.ProtoReflect.Descriptor instead.
 func (*UpdateRecordPlanInput) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{21}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *UpdateRecordPlanInput) GetRecordRevision() string {
@@ -1479,14 +1664,14 @@ func (x *UpdateRecordPlanInput) GetRevision() string {
 	return ""
 }
 
-func (x *UpdateRecordPlanInput) GetNodeSchedules() []*v11.RecordPlanNodeSchedule {
+func (x *UpdateRecordPlanInput) GetNodeSchedules() []*v1.RecordPlanNodeSchedule {
 	if x != nil {
 		return x.NodeSchedules
 	}
 	return nil
 }
 
-func (x *UpdateRecordPlanInput) GetMilestones() []*v11.RecordPlanMilestone {
+func (x *UpdateRecordPlanInput) GetMilestones() []*v1.RecordPlanMilestone {
 	if x != nil {
 		return x.Milestones
 	}
@@ -1497,7 +1682,7 @@ type UpdateRecordNodePersonalPlanInput struct {
 	state          protoimpl.MessageState                           `protogen:"open.v1"`
 	RecordRevision *string                                          `protobuf:"bytes,1,opt,name=recordRevision,proto3,oneof" json:"recordRevision,omitempty"`
 	Revision       *string                                          `protobuf:"bytes,2,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
-	Mode           *v1.NodeScheduleMode                             `protobuf:"bytes,3,opt,name=mode,proto3" json:"mode,omitempty"`
+	Mode           *v11.NodeScheduleMode                            `protobuf:"bytes,3,opt,name=mode,proto3" json:"mode,omitempty"`
 	Schedule       *UpdateRecordNodePersonalPlanInput_ScheduleValue `protobuf:"bytes,4,opt,name=schedule,proto3" json:"schedule,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
@@ -1505,7 +1690,7 @@ type UpdateRecordNodePersonalPlanInput struct {
 
 func (x *UpdateRecordNodePersonalPlanInput) Reset() {
 	*x = UpdateRecordNodePersonalPlanInput{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[22]
+	mi := &file_business_planning_v1_models_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1517,7 +1702,7 @@ func (x *UpdateRecordNodePersonalPlanInput) String() string {
 func (*UpdateRecordNodePersonalPlanInput) ProtoMessage() {}
 
 func (x *UpdateRecordNodePersonalPlanInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[22]
+	mi := &file_business_planning_v1_models_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1530,7 +1715,7 @@ func (x *UpdateRecordNodePersonalPlanInput) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UpdateRecordNodePersonalPlanInput.ProtoReflect.Descriptor instead.
 func (*UpdateRecordNodePersonalPlanInput) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{22}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *UpdateRecordNodePersonalPlanInput) GetRecordRevision() string {
@@ -1547,7 +1732,7 @@ func (x *UpdateRecordNodePersonalPlanInput) GetRevision() string {
 	return ""
 }
 
-func (x *UpdateRecordNodePersonalPlanInput) GetMode() *v1.NodeScheduleMode {
+func (x *UpdateRecordNodePersonalPlanInput) GetMode() *v11.NodeScheduleMode {
 	if x != nil {
 		return x.Mode
 	}
@@ -1561,100 +1746,12 @@ func (x *UpdateRecordNodePersonalPlanInput) GetSchedule() *UpdateRecordNodePerso
 	return nil
 }
 
-type NodePersonalPlanRevision struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Value         *string                `protobuf:"bytes,1,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *NodePersonalPlanRevision) Reset() {
-	*x = NodePersonalPlanRevision{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[23]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *NodePersonalPlanRevision) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*NodePersonalPlanRevision) ProtoMessage() {}
-
-func (x *NodePersonalPlanRevision) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[23]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use NodePersonalPlanRevision.ProtoReflect.Descriptor instead.
-func (*NodePersonalPlanRevision) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{23}
-}
-
-func (x *NodePersonalPlanRevision) GetValue() string {
-	if x != nil && x.Value != nil {
-		return *x.Value
-	}
-	return ""
-}
-
-type RecordTaskNodeBindingRevision struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Value         *string                `protobuf:"bytes,1,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RecordTaskNodeBindingRevision) Reset() {
-	*x = RecordTaskNodeBindingRevision{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[24]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RecordTaskNodeBindingRevision) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RecordTaskNodeBindingRevision) ProtoMessage() {}
-
-func (x *RecordTaskNodeBindingRevision) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[24]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RecordTaskNodeBindingRevision.ProtoReflect.Descriptor instead.
-func (*RecordTaskNodeBindingRevision) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{24}
-}
-
-func (x *RecordTaskNodeBindingRevision) GetValue() string {
-	if x != nil && x.Value != nil {
-		return *x.Value
-	}
-	return ""
-}
-
 type RecordPlanScheduleOptions struct {
 	state           protoimpl.MessageState                          `protogen:"open.v1"`
 	AnchorDate      *string                                         `protobuf:"bytes,1,opt,name=anchorDate,proto3,oneof" json:"anchorDate,omitempty"`
 	Direction       *RecordPlanScheduleOptions_DirectionKind        `protobuf:"varint,2,opt,name=direction,proto3,enum=aster.planning.v1.RecordPlanScheduleOptions_DirectionKind,oneof" json:"direction,omitempty"`
 	Durations       []*RecordPlanScheduleOptions_DurationsItemValue `protobuf:"bytes,3,rep,name=durations,proto3" json:"durations,omitempty"`
-	FixedRowIds     []*v1.PlanActivityId                            `protobuf:"bytes,4,rep,name=fixedRowIds,proto3" json:"fixedRowIds,omitempty"`
+	FixedRowIds     []*v11.PlanActivityId                           `protobuf:"bytes,4,rep,name=fixedRowIds,proto3" json:"fixedRowIds,omitempty"`
 	Change          *RecordPlanScheduleChange                       `protobuf:"bytes,5,opt,name=change,proto3" json:"change,omitempty"`
 	ContainNodeId   *string                                         `protobuf:"bytes,6,opt,name=containNodeId,proto3,oneof" json:"containNodeId,omitempty"`
 	MilestoneNodeId *string                                         `protobuf:"bytes,7,opt,name=milestoneNodeId,proto3,oneof" json:"milestoneNodeId,omitempty"`
@@ -1664,7 +1761,7 @@ type RecordPlanScheduleOptions struct {
 
 func (x *RecordPlanScheduleOptions) Reset() {
 	*x = RecordPlanScheduleOptions{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[25]
+	mi := &file_business_planning_v1_models_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1676,7 +1773,7 @@ func (x *RecordPlanScheduleOptions) String() string {
 func (*RecordPlanScheduleOptions) ProtoMessage() {}
 
 func (x *RecordPlanScheduleOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[25]
+	mi := &file_business_planning_v1_models_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1689,7 +1786,7 @@ func (x *RecordPlanScheduleOptions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordPlanScheduleOptions.ProtoReflect.Descriptor instead.
 func (*RecordPlanScheduleOptions) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{25}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *RecordPlanScheduleOptions) GetAnchorDate() string {
@@ -1713,7 +1810,7 @@ func (x *RecordPlanScheduleOptions) GetDurations() []*RecordPlanScheduleOptions_
 	return nil
 }
 
-func (x *RecordPlanScheduleOptions) GetFixedRowIds() []*v1.PlanActivityId {
+func (x *RecordPlanScheduleOptions) GetFixedRowIds() []*v11.PlanActivityId {
 	if x != nil {
 		return x.FixedRowIds
 	}
@@ -1742,21 +1839,21 @@ func (x *RecordPlanScheduleOptions) GetMilestoneNodeId() string {
 }
 
 type RecordPlanScheduleChange struct {
-	state                    protoimpl.MessageState               `protogen:"open.v1"`
-	RowId                    *string                              `protobuf:"bytes,1,opt,name=rowId,proto3,oneof" json:"rowId,omitempty"`
-	Date                     *string                              `protobuf:"bytes,2,opt,name=date,proto3,oneof" json:"date,omitempty"`
-	Workdays                 *int64                               `protobuf:"varint,3,opt,name=workdays,proto3,oneof" json:"workdays,omitempty"`
-	PlannedDuration          *v11.RecordPlanPlannedDurationChange `protobuf:"bytes,4,opt,name=plannedDuration,proto3" json:"plannedDuration,omitempty"`
-	KeepRowIds               []*v1.PlanActivityId                 `protobuf:"bytes,5,rep,name=keepRowIds,proto3" json:"keepRowIds,omitempty"`
-	Schedule                 *RecordPlanScheduleExactSchedule     `protobuf:"bytes,6,opt,name=schedule,proto3" json:"schedule,omitempty"`
-	ExpectedScheduleRevision *string                              `protobuf:"bytes,7,opt,name=expectedScheduleRevision,proto3,oneof" json:"expectedScheduleRevision,omitempty"`
+	state                    protoimpl.MessageState              `protogen:"open.v1"`
+	RowId                    *string                             `protobuf:"bytes,1,opt,name=rowId,proto3,oneof" json:"rowId,omitempty"`
+	Date                     *string                             `protobuf:"bytes,2,opt,name=date,proto3,oneof" json:"date,omitempty"`
+	Workdays                 *int64                              `protobuf:"varint,3,opt,name=workdays,proto3,oneof" json:"workdays,omitempty"`
+	PlannedDuration          *v1.RecordPlanPlannedDurationChange `protobuf:"bytes,4,opt,name=plannedDuration,proto3" json:"plannedDuration,omitempty"`
+	KeepRowIds               []*v11.PlanActivityId               `protobuf:"bytes,5,rep,name=keepRowIds,proto3" json:"keepRowIds,omitempty"`
+	Schedule                 *RecordPlanScheduleExactSchedule    `protobuf:"bytes,6,opt,name=schedule,proto3" json:"schedule,omitempty"`
+	ExpectedScheduleRevision *string                             `protobuf:"bytes,7,opt,name=expectedScheduleRevision,proto3,oneof" json:"expectedScheduleRevision,omitempty"`
 	unknownFields            protoimpl.UnknownFields
 	sizeCache                protoimpl.SizeCache
 }
 
 func (x *RecordPlanScheduleChange) Reset() {
 	*x = RecordPlanScheduleChange{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[26]
+	mi := &file_business_planning_v1_models_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1768,7 +1865,7 @@ func (x *RecordPlanScheduleChange) String() string {
 func (*RecordPlanScheduleChange) ProtoMessage() {}
 
 func (x *RecordPlanScheduleChange) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[26]
+	mi := &file_business_planning_v1_models_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1781,7 +1878,7 @@ func (x *RecordPlanScheduleChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordPlanScheduleChange.ProtoReflect.Descriptor instead.
 func (*RecordPlanScheduleChange) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{26}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *RecordPlanScheduleChange) GetRowId() string {
@@ -1805,14 +1902,14 @@ func (x *RecordPlanScheduleChange) GetWorkdays() int64 {
 	return 0
 }
 
-func (x *RecordPlanScheduleChange) GetPlannedDuration() *v11.RecordPlanPlannedDurationChange {
+func (x *RecordPlanScheduleChange) GetPlannedDuration() *v1.RecordPlanPlannedDurationChange {
 	if x != nil {
 		return x.PlannedDuration
 	}
 	return nil
 }
 
-func (x *RecordPlanScheduleChange) GetKeepRowIds() []*v1.PlanActivityId {
+func (x *RecordPlanScheduleChange) GetKeepRowIds() []*v11.PlanActivityId {
 	if x != nil {
 		return x.KeepRowIds
 	}
@@ -1844,7 +1941,7 @@ type RecordPlanScheduleExactSchedule struct {
 
 func (x *RecordPlanScheduleExactSchedule) Reset() {
 	*x = RecordPlanScheduleExactSchedule{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[27]
+	mi := &file_business_planning_v1_models_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1856,7 +1953,7 @@ func (x *RecordPlanScheduleExactSchedule) String() string {
 func (*RecordPlanScheduleExactSchedule) ProtoMessage() {}
 
 func (x *RecordPlanScheduleExactSchedule) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[27]
+	mi := &file_business_planning_v1_models_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1869,7 +1966,7 @@ func (x *RecordPlanScheduleExactSchedule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordPlanScheduleExactSchedule.ProtoReflect.Descriptor instead.
 func (*RecordPlanScheduleExactSchedule) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{27}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *RecordPlanScheduleExactSchedule) GetStartDate() string {
@@ -1893,50 +1990,6 @@ func (x *RecordPlanScheduleExactSchedule) GetEstimateMinutes() int64 {
 	return 0
 }
 
-type RecordPlanDraftRevision struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Value         *string                `protobuf:"bytes,1,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RecordPlanDraftRevision) Reset() {
-	*x = RecordPlanDraftRevision{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[28]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RecordPlanDraftRevision) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RecordPlanDraftRevision) ProtoMessage() {}
-
-func (x *RecordPlanDraftRevision) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[28]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RecordPlanDraftRevision.ProtoReflect.Descriptor instead.
-func (*RecordPlanDraftRevision) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{28}
-}
-
-func (x *RecordPlanDraftRevision) GetValue() string {
-	if x != nil && x.Value != nil {
-		return *x.Value
-	}
-	return ""
-}
-
 type UpdateRecordPlanBaselineInput struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Name          *string                `protobuf:"bytes,1,opt,name=name,proto3,oneof" json:"name,omitempty"`
@@ -1947,7 +2000,7 @@ type UpdateRecordPlanBaselineInput struct {
 
 func (x *UpdateRecordPlanBaselineInput) Reset() {
 	*x = UpdateRecordPlanBaselineInput{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[29]
+	mi := &file_business_planning_v1_models_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1959,7 +2012,7 @@ func (x *UpdateRecordPlanBaselineInput) String() string {
 func (*UpdateRecordPlanBaselineInput) ProtoMessage() {}
 
 func (x *UpdateRecordPlanBaselineInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[29]
+	mi := &file_business_planning_v1_models_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1972,7 +2025,7 @@ func (x *UpdateRecordPlanBaselineInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRecordPlanBaselineInput.ProtoReflect.Descriptor instead.
 func (*UpdateRecordPlanBaselineInput) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{29}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *UpdateRecordPlanBaselineInput) GetName() string {
@@ -1991,7 +2044,7 @@ func (x *UpdateRecordPlanBaselineInput) GetDescription() string {
 
 type BatchCreateRecordPlanBaselinesInput struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	RecordIds     []*v1.WorkItemId       `protobuf:"bytes,1,rep,name=recordIds,proto3" json:"recordIds,omitempty"`
+	RecordIds     []*v11.WorkItemId      `protobuf:"bytes,1,rep,name=recordIds,proto3" json:"recordIds,omitempty"`
 	Name          *string                `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
 	Description   *string                `protobuf:"bytes,3,opt,name=description,proto3,oneof" json:"description,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -2000,7 +2053,7 @@ type BatchCreateRecordPlanBaselinesInput struct {
 
 func (x *BatchCreateRecordPlanBaselinesInput) Reset() {
 	*x = BatchCreateRecordPlanBaselinesInput{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[30]
+	mi := &file_business_planning_v1_models_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2012,7 +2065,7 @@ func (x *BatchCreateRecordPlanBaselinesInput) String() string {
 func (*BatchCreateRecordPlanBaselinesInput) ProtoMessage() {}
 
 func (x *BatchCreateRecordPlanBaselinesInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[30]
+	mi := &file_business_planning_v1_models_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2025,10 +2078,10 @@ func (x *BatchCreateRecordPlanBaselinesInput) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use BatchCreateRecordPlanBaselinesInput.ProtoReflect.Descriptor instead.
 func (*BatchCreateRecordPlanBaselinesInput) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{30}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{24}
 }
 
-func (x *BatchCreateRecordPlanBaselinesInput) GetRecordIds() []*v1.WorkItemId {
+func (x *BatchCreateRecordPlanBaselinesInput) GetRecordIds() []*v11.WorkItemId {
 	if x != nil {
 		return x.RecordIds
 	}
@@ -2050,18 +2103,18 @@ func (x *BatchCreateRecordPlanBaselinesInput) GetDescription() string {
 }
 
 type BatchCreateRecordPlanBaselineItem struct {
-	state         protoimpl.MessageState         `protogen:"open.v1"`
-	RecordId      *string                        `protobuf:"bytes,1,opt,name=recordId,proto3,oneof" json:"recordId,omitempty"`
-	Baseline      *v11.RecordPlanBaselineSummary `protobuf:"bytes,2,opt,name=baseline,proto3" json:"baseline,omitempty"`
-	ErrorCode     *string                        `protobuf:"bytes,3,opt,name=errorCode,proto3,oneof" json:"errorCode,omitempty"`
-	ErrorMessage  *string                        `protobuf:"bytes,4,opt,name=errorMessage,proto3,oneof" json:"errorMessage,omitempty"`
+	state         protoimpl.MessageState        `protogen:"open.v1"`
+	RecordId      *string                       `protobuf:"bytes,1,opt,name=recordId,proto3,oneof" json:"recordId,omitempty"`
+	Baseline      *v1.RecordPlanBaselineSummary `protobuf:"bytes,2,opt,name=baseline,proto3" json:"baseline,omitempty"`
+	ErrorCode     *string                       `protobuf:"bytes,3,opt,name=errorCode,proto3,oneof" json:"errorCode,omitempty"`
+	ErrorMessage  *string                       `protobuf:"bytes,4,opt,name=errorMessage,proto3,oneof" json:"errorMessage,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BatchCreateRecordPlanBaselineItem) Reset() {
 	*x = BatchCreateRecordPlanBaselineItem{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[31]
+	mi := &file_business_planning_v1_models_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2073,7 +2126,7 @@ func (x *BatchCreateRecordPlanBaselineItem) String() string {
 func (*BatchCreateRecordPlanBaselineItem) ProtoMessage() {}
 
 func (x *BatchCreateRecordPlanBaselineItem) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[31]
+	mi := &file_business_planning_v1_models_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2086,7 +2139,7 @@ func (x *BatchCreateRecordPlanBaselineItem) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use BatchCreateRecordPlanBaselineItem.ProtoReflect.Descriptor instead.
 func (*BatchCreateRecordPlanBaselineItem) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{31}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *BatchCreateRecordPlanBaselineItem) GetRecordId() string {
@@ -2096,7 +2149,7 @@ func (x *BatchCreateRecordPlanBaselineItem) GetRecordId() string {
 	return ""
 }
 
-func (x *BatchCreateRecordPlanBaselineItem) GetBaseline() *v11.RecordPlanBaselineSummary {
+func (x *BatchCreateRecordPlanBaselineItem) GetBaseline() *v1.RecordPlanBaselineSummary {
 	if x != nil {
 		return x.Baseline
 	}
@@ -2126,7 +2179,7 @@ type BatchCreateRecordPlanBaselinesResult struct {
 
 func (x *BatchCreateRecordPlanBaselinesResult) Reset() {
 	*x = BatchCreateRecordPlanBaselinesResult{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[32]
+	mi := &file_business_planning_v1_models_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2138,7 +2191,7 @@ func (x *BatchCreateRecordPlanBaselinesResult) String() string {
 func (*BatchCreateRecordPlanBaselinesResult) ProtoMessage() {}
 
 func (x *BatchCreateRecordPlanBaselinesResult) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[32]
+	mi := &file_business_planning_v1_models_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2151,7 +2204,7 @@ func (x *BatchCreateRecordPlanBaselinesResult) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use BatchCreateRecordPlanBaselinesResult.ProtoReflect.Descriptor instead.
 func (*BatchCreateRecordPlanBaselinesResult) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{32}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *BatchCreateRecordPlanBaselinesResult) GetItems() []*BatchCreateRecordPlanBaselineItem {
@@ -2170,7 +2223,7 @@ type RecordPlanScheduleInput struct {
 
 func (x *RecordPlanScheduleInput) Reset() {
 	*x = RecordPlanScheduleInput{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[33]
+	mi := &file_business_planning_v1_models_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2182,7 +2235,7 @@ func (x *RecordPlanScheduleInput) String() string {
 func (*RecordPlanScheduleInput) ProtoMessage() {}
 
 func (x *RecordPlanScheduleInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[33]
+	mi := &file_business_planning_v1_models_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2195,7 +2248,7 @@ func (x *RecordPlanScheduleInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordPlanScheduleInput.ProtoReflect.Descriptor instead.
 func (*RecordPlanScheduleInput) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{33}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *RecordPlanScheduleInput) GetRecordPlanScheduleOptions() *RecordPlanScheduleOptions {
@@ -2215,7 +2268,7 @@ type ApplyRecordPlanScheduleInput struct {
 
 func (x *ApplyRecordPlanScheduleInput) Reset() {
 	*x = ApplyRecordPlanScheduleInput{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[34]
+	mi := &file_business_planning_v1_models_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2227,7 +2280,7 @@ func (x *ApplyRecordPlanScheduleInput) String() string {
 func (*ApplyRecordPlanScheduleInput) ProtoMessage() {}
 
 func (x *ApplyRecordPlanScheduleInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[34]
+	mi := &file_business_planning_v1_models_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2240,7 +2293,7 @@ func (x *ApplyRecordPlanScheduleInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplyRecordPlanScheduleInput.ProtoReflect.Descriptor instead.
 func (*ApplyRecordPlanScheduleInput) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{34}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ApplyRecordPlanScheduleInput) GetRecordPlanScheduleOptions() *RecordPlanScheduleOptions {
@@ -2268,7 +2321,7 @@ type UpdateRecordPlanDateRulesInput struct {
 
 func (x *UpdateRecordPlanDateRulesInput) Reset() {
 	*x = UpdateRecordPlanDateRulesInput{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[35]
+	mi := &file_business_planning_v1_models_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2280,7 +2333,7 @@ func (x *UpdateRecordPlanDateRulesInput) String() string {
 func (*UpdateRecordPlanDateRulesInput) ProtoMessage() {}
 
 func (x *UpdateRecordPlanDateRulesInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[35]
+	mi := &file_business_planning_v1_models_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2293,7 +2346,7 @@ func (x *UpdateRecordPlanDateRulesInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRecordPlanDateRulesInput.ProtoReflect.Descriptor instead.
 func (*UpdateRecordPlanDateRulesInput) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{35}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *UpdateRecordPlanDateRulesInput) GetRecordRevision() string {
@@ -2326,7 +2379,7 @@ type ProjectCrossProjectDateRuleBindingsRevision struct {
 
 func (x *ProjectCrossProjectDateRuleBindingsRevision) Reset() {
 	*x = ProjectCrossProjectDateRuleBindingsRevision{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[36]
+	mi := &file_business_planning_v1_models_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2338,7 +2391,7 @@ func (x *ProjectCrossProjectDateRuleBindingsRevision) String() string {
 func (*ProjectCrossProjectDateRuleBindingsRevision) ProtoMessage() {}
 
 func (x *ProjectCrossProjectDateRuleBindingsRevision) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[36]
+	mi := &file_business_planning_v1_models_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2351,7 +2404,7 @@ func (x *ProjectCrossProjectDateRuleBindingsRevision) ProtoReflect() protoreflec
 
 // Deprecated: Use ProjectCrossProjectDateRuleBindingsRevision.ProtoReflect.Descriptor instead.
 func (*ProjectCrossProjectDateRuleBindingsRevision) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{36}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ProjectCrossProjectDateRuleBindingsRevision) GetValue() int64 {
@@ -2374,7 +2427,7 @@ type ProjectCrossProjectDateRuleBindings struct {
 
 func (x *ProjectCrossProjectDateRuleBindings) Reset() {
 	*x = ProjectCrossProjectDateRuleBindings{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[37]
+	mi := &file_business_planning_v1_models_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2386,7 +2439,7 @@ func (x *ProjectCrossProjectDateRuleBindings) String() string {
 func (*ProjectCrossProjectDateRuleBindings) ProtoMessage() {}
 
 func (x *ProjectCrossProjectDateRuleBindings) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[37]
+	mi := &file_business_planning_v1_models_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2399,7 +2452,7 @@ func (x *ProjectCrossProjectDateRuleBindings) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ProjectCrossProjectDateRuleBindings.ProtoReflect.Descriptor instead.
 func (*ProjectCrossProjectDateRuleBindings) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{37}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ProjectCrossProjectDateRuleBindings) GetRevision() int64 {
@@ -2448,7 +2501,7 @@ type ReplaceProjectCrossProjectDateRuleBindingsInput struct {
 
 func (x *ReplaceProjectCrossProjectDateRuleBindingsInput) Reset() {
 	*x = ReplaceProjectCrossProjectDateRuleBindingsInput{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[38]
+	mi := &file_business_planning_v1_models_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2460,7 +2513,7 @@ func (x *ReplaceProjectCrossProjectDateRuleBindingsInput) String() string {
 func (*ReplaceProjectCrossProjectDateRuleBindingsInput) ProtoMessage() {}
 
 func (x *ReplaceProjectCrossProjectDateRuleBindingsInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[38]
+	mi := &file_business_planning_v1_models_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2473,7 +2526,7 @@ func (x *ReplaceProjectCrossProjectDateRuleBindingsInput) ProtoReflect() protore
 
 // Deprecated: Use ReplaceProjectCrossProjectDateRuleBindingsInput.ProtoReflect.Descriptor instead.
 func (*ReplaceProjectCrossProjectDateRuleBindingsInput) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{38}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ReplaceProjectCrossProjectDateRuleBindingsInput) GetExpectedRevision() int64 {
@@ -2497,50 +2550,6 @@ func (x *ReplaceProjectCrossProjectDateRuleBindingsInput) GetBindings() *v12.Pro
 	return nil
 }
 
-type PendingDateRuleRevision struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Value         *string                `protobuf:"bytes,1,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PendingDateRuleRevision) Reset() {
-	*x = PendingDateRuleRevision{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[39]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PendingDateRuleRevision) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PendingDateRuleRevision) ProtoMessage() {}
-
-func (x *PendingDateRuleRevision) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[39]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PendingDateRuleRevision.ProtoReflect.Descriptor instead.
-func (*PendingDateRuleRevision) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{39}
-}
-
-func (x *PendingDateRuleRevision) GetValue() string {
-	if x != nil && x.Value != nil {
-		return *x.Value
-	}
-	return ""
-}
-
 type CrossProjectPlanScheduleDuration struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ProjectId     *string                `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
@@ -2553,7 +2562,7 @@ type CrossProjectPlanScheduleDuration struct {
 
 func (x *CrossProjectPlanScheduleDuration) Reset() {
 	*x = CrossProjectPlanScheduleDuration{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[40]
+	mi := &file_business_planning_v1_models_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2565,7 +2574,7 @@ func (x *CrossProjectPlanScheduleDuration) String() string {
 func (*CrossProjectPlanScheduleDuration) ProtoMessage() {}
 
 func (x *CrossProjectPlanScheduleDuration) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[40]
+	mi := &file_business_planning_v1_models_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2578,7 +2587,7 @@ func (x *CrossProjectPlanScheduleDuration) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CrossProjectPlanScheduleDuration.ProtoReflect.Descriptor instead.
 func (*CrossProjectPlanScheduleDuration) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{40}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *CrossProjectPlanScheduleDuration) GetProjectId() string {
@@ -2611,10 +2620,10 @@ func (x *CrossProjectPlanScheduleDuration) GetWorkdays() int64 {
 
 type CrossProjectPlanScheduleOptions struct {
 	state         protoimpl.MessageState                         `protogen:"open.v1"`
-	Plans         []*v11.CrossProjectPlanReference               `protobuf:"bytes,1,rep,name=plans,proto3" json:"plans,omitempty"`
+	Plans         []*v1.CrossProjectPlanReference                `protobuf:"bytes,1,rep,name=plans,proto3" json:"plans,omitempty"`
 	AnchorDate    *string                                        `protobuf:"bytes,2,opt,name=anchorDate,proto3,oneof" json:"anchorDate,omitempty"`
 	Direction     *CrossProjectPlanScheduleOptions_DirectionKind `protobuf:"varint,3,opt,name=direction,proto3,enum=aster.planning.v1.CrossProjectPlanScheduleOptions_DirectionKind,oneof" json:"direction,omitempty"`
-	Fixed         []*v11.CrossProjectPlanEndpoint                `protobuf:"bytes,4,rep,name=fixed,proto3" json:"fixed,omitempty"`
+	Fixed         []*v1.CrossProjectPlanEndpoint                 `protobuf:"bytes,4,rep,name=fixed,proto3" json:"fixed,omitempty"`
 	Durations     []*CrossProjectPlanScheduleDuration            `protobuf:"bytes,5,rep,name=durations,proto3" json:"durations,omitempty"`
 	Change        *CrossProjectPlanScheduleChange                `protobuf:"bytes,6,opt,name=change,proto3" json:"change,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -2623,7 +2632,7 @@ type CrossProjectPlanScheduleOptions struct {
 
 func (x *CrossProjectPlanScheduleOptions) Reset() {
 	*x = CrossProjectPlanScheduleOptions{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[41]
+	mi := &file_business_planning_v1_models_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2635,7 +2644,7 @@ func (x *CrossProjectPlanScheduleOptions) String() string {
 func (*CrossProjectPlanScheduleOptions) ProtoMessage() {}
 
 func (x *CrossProjectPlanScheduleOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[41]
+	mi := &file_business_planning_v1_models_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2648,10 +2657,10 @@ func (x *CrossProjectPlanScheduleOptions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CrossProjectPlanScheduleOptions.ProtoReflect.Descriptor instead.
 func (*CrossProjectPlanScheduleOptions) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{41}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{34}
 }
 
-func (x *CrossProjectPlanScheduleOptions) GetPlans() []*v11.CrossProjectPlanReference {
+func (x *CrossProjectPlanScheduleOptions) GetPlans() []*v1.CrossProjectPlanReference {
 	if x != nil {
 		return x.Plans
 	}
@@ -2672,7 +2681,7 @@ func (x *CrossProjectPlanScheduleOptions) GetDirection() CrossProjectPlanSchedul
 	return CrossProjectPlanScheduleOptions_DIRECTION_UNSPECIFIED
 }
 
-func (x *CrossProjectPlanScheduleOptions) GetFixed() []*v11.CrossProjectPlanEndpoint {
+func (x *CrossProjectPlanScheduleOptions) GetFixed() []*v1.CrossProjectPlanEndpoint {
 	if x != nil {
 		return x.Fixed
 	}
@@ -2694,24 +2703,24 @@ func (x *CrossProjectPlanScheduleOptions) GetChange() *CrossProjectPlanScheduleC
 }
 
 type CrossProjectPlanScheduleChange struct {
-	state                    protoimpl.MessageState               `protogen:"open.v1"`
-	ProjectId                *string                              `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
-	RootRecordId             *string                              `protobuf:"bytes,2,opt,name=rootRecordId,proto3,oneof" json:"rootRecordId,omitempty"`
-	ActivityId               *string                              `protobuf:"bytes,3,opt,name=activityId,proto3,oneof" json:"activityId,omitempty"`
-	Date                     *string                              `protobuf:"bytes,4,opt,name=date,proto3,oneof" json:"date,omitempty"`
-	Workdays                 *int64                               `protobuf:"varint,5,opt,name=workdays,proto3,oneof" json:"workdays,omitempty"`
-	PlannedDuration          *v11.RecordPlanPlannedDurationChange `protobuf:"bytes,6,opt,name=plannedDuration,proto3" json:"plannedDuration,omitempty"`
-	Keep                     []*v11.CrossProjectPlanEndpoint      `protobuf:"bytes,7,rep,name=keep,proto3" json:"keep,omitempty"`
-	Schedule                 *RecordPlanScheduleExactSchedule     `protobuf:"bytes,8,opt,name=schedule,proto3" json:"schedule,omitempty"`
-	ExpectedScheduleRevision *string                              `protobuf:"bytes,9,opt,name=expectedScheduleRevision,proto3,oneof" json:"expectedScheduleRevision,omitempty"`
-	ExpectedScopeRevision    *string                              `protobuf:"bytes,10,opt,name=expectedScopeRevision,proto3,oneof" json:"expectedScopeRevision,omitempty"`
+	state                    protoimpl.MessageState              `protogen:"open.v1"`
+	ProjectId                *string                             `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
+	RootRecordId             *string                             `protobuf:"bytes,2,opt,name=rootRecordId,proto3,oneof" json:"rootRecordId,omitempty"`
+	ActivityId               *string                             `protobuf:"bytes,3,opt,name=activityId,proto3,oneof" json:"activityId,omitempty"`
+	Date                     *string                             `protobuf:"bytes,4,opt,name=date,proto3,oneof" json:"date,omitempty"`
+	Workdays                 *int64                              `protobuf:"varint,5,opt,name=workdays,proto3,oneof" json:"workdays,omitempty"`
+	PlannedDuration          *v1.RecordPlanPlannedDurationChange `protobuf:"bytes,6,opt,name=plannedDuration,proto3" json:"plannedDuration,omitempty"`
+	Keep                     []*v1.CrossProjectPlanEndpoint      `protobuf:"bytes,7,rep,name=keep,proto3" json:"keep,omitempty"`
+	Schedule                 *RecordPlanScheduleExactSchedule    `protobuf:"bytes,8,opt,name=schedule,proto3" json:"schedule,omitempty"`
+	ExpectedScheduleRevision *string                             `protobuf:"bytes,9,opt,name=expectedScheduleRevision,proto3,oneof" json:"expectedScheduleRevision,omitempty"`
+	ExpectedScopeRevision    *string                             `protobuf:"bytes,10,opt,name=expectedScopeRevision,proto3,oneof" json:"expectedScopeRevision,omitempty"`
 	unknownFields            protoimpl.UnknownFields
 	sizeCache                protoimpl.SizeCache
 }
 
 func (x *CrossProjectPlanScheduleChange) Reset() {
 	*x = CrossProjectPlanScheduleChange{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[42]
+	mi := &file_business_planning_v1_models_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2723,7 +2732,7 @@ func (x *CrossProjectPlanScheduleChange) String() string {
 func (*CrossProjectPlanScheduleChange) ProtoMessage() {}
 
 func (x *CrossProjectPlanScheduleChange) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[42]
+	mi := &file_business_planning_v1_models_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2736,7 +2745,7 @@ func (x *CrossProjectPlanScheduleChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CrossProjectPlanScheduleChange.ProtoReflect.Descriptor instead.
 func (*CrossProjectPlanScheduleChange) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{42}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *CrossProjectPlanScheduleChange) GetProjectId() string {
@@ -2774,14 +2783,14 @@ func (x *CrossProjectPlanScheduleChange) GetWorkdays() int64 {
 	return 0
 }
 
-func (x *CrossProjectPlanScheduleChange) GetPlannedDuration() *v11.RecordPlanPlannedDurationChange {
+func (x *CrossProjectPlanScheduleChange) GetPlannedDuration() *v1.RecordPlanPlannedDurationChange {
 	if x != nil {
 		return x.PlannedDuration
 	}
 	return nil
 }
 
-func (x *CrossProjectPlanScheduleChange) GetKeep() []*v11.CrossProjectPlanEndpoint {
+func (x *CrossProjectPlanScheduleChange) GetKeep() []*v1.CrossProjectPlanEndpoint {
 	if x != nil {
 		return x.Keep
 	}
@@ -2818,7 +2827,7 @@ type CrossProjectPlanScheduleInput struct {
 
 func (x *CrossProjectPlanScheduleInput) Reset() {
 	*x = CrossProjectPlanScheduleInput{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[43]
+	mi := &file_business_planning_v1_models_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2830,7 +2839,7 @@ func (x *CrossProjectPlanScheduleInput) String() string {
 func (*CrossProjectPlanScheduleInput) ProtoMessage() {}
 
 func (x *CrossProjectPlanScheduleInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[43]
+	mi := &file_business_planning_v1_models_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2843,7 +2852,7 @@ func (x *CrossProjectPlanScheduleInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CrossProjectPlanScheduleInput.ProtoReflect.Descriptor instead.
 func (*CrossProjectPlanScheduleInput) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{43}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *CrossProjectPlanScheduleInput) GetCrossProjectPlanScheduleOptions() *CrossProjectPlanScheduleOptions {
@@ -2863,7 +2872,7 @@ type ApplyCrossProjectPlanScheduleInput struct {
 
 func (x *ApplyCrossProjectPlanScheduleInput) Reset() {
 	*x = ApplyCrossProjectPlanScheduleInput{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[44]
+	mi := &file_business_planning_v1_models_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2875,7 +2884,7 @@ func (x *ApplyCrossProjectPlanScheduleInput) String() string {
 func (*ApplyCrossProjectPlanScheduleInput) ProtoMessage() {}
 
 func (x *ApplyCrossProjectPlanScheduleInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[44]
+	mi := &file_business_planning_v1_models_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2888,7 +2897,7 @@ func (x *ApplyCrossProjectPlanScheduleInput) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ApplyCrossProjectPlanScheduleInput.ProtoReflect.Descriptor instead.
 func (*ApplyCrossProjectPlanScheduleInput) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{44}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ApplyCrossProjectPlanScheduleInput) GetCrossProjectPlanScheduleOptions() *CrossProjectPlanScheduleOptions {
@@ -2916,7 +2925,7 @@ type CrossProjectPlanSchedulePlanVersion struct {
 
 func (x *CrossProjectPlanSchedulePlanVersion) Reset() {
 	*x = CrossProjectPlanSchedulePlanVersion{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[45]
+	mi := &file_business_planning_v1_models_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2928,7 +2937,7 @@ func (x *CrossProjectPlanSchedulePlanVersion) String() string {
 func (*CrossProjectPlanSchedulePlanVersion) ProtoMessage() {}
 
 func (x *CrossProjectPlanSchedulePlanVersion) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[45]
+	mi := &file_business_planning_v1_models_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2941,7 +2950,7 @@ func (x *CrossProjectPlanSchedulePlanVersion) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use CrossProjectPlanSchedulePlanVersion.ProtoReflect.Descriptor instead.
 func (*CrossProjectPlanSchedulePlanVersion) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{45}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *CrossProjectPlanSchedulePlanVersion) GetProjectId() string {
@@ -2977,7 +2986,7 @@ type RecordPlanScheduleScope struct {
 
 func (x *RecordPlanScheduleScope) Reset() {
 	*x = RecordPlanScheduleScope{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[46]
+	mi := &file_business_planning_v1_models_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2989,7 +2998,7 @@ func (x *RecordPlanScheduleScope) String() string {
 func (*RecordPlanScheduleScope) ProtoMessage() {}
 
 func (x *RecordPlanScheduleScope) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[46]
+	mi := &file_business_planning_v1_models_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3002,7 +3011,7 @@ func (x *RecordPlanScheduleScope) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordPlanScheduleScope.ProtoReflect.Descriptor instead.
 func (*RecordPlanScheduleScope) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{46}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *RecordPlanScheduleScope) GetMode() RecordPlanScheduleScope_ModeKind {
@@ -3044,7 +3053,7 @@ type CrossProjectPlanSchedulePreview struct {
 
 func (x *CrossProjectPlanSchedulePreview) Reset() {
 	*x = CrossProjectPlanSchedulePreview{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[47]
+	mi := &file_business_planning_v1_models_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3056,7 +3065,7 @@ func (x *CrossProjectPlanSchedulePreview) String() string {
 func (*CrossProjectPlanSchedulePreview) ProtoMessage() {}
 
 func (x *CrossProjectPlanSchedulePreview) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[47]
+	mi := &file_business_planning_v1_models_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3069,7 +3078,7 @@ func (x *CrossProjectPlanSchedulePreview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CrossProjectPlanSchedulePreview.ProtoReflect.Descriptor instead.
 func (*CrossProjectPlanSchedulePreview) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{47}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *CrossProjectPlanSchedulePreview) GetPreviewHash() string {
@@ -3095,7 +3104,7 @@ func (x *CrossProjectPlanSchedulePreview) GetPlans() []*CrossProjectPlanSchedule
 
 type CrossProjectPlanScheduleItem struct {
 	state                  protoimpl.MessageState                     `protogen:"open.v1"`
-	RecordPlanScheduleItem *v11.RecordPlanScheduleItem                `protobuf:"bytes,1,opt,name=recordPlanScheduleItem,proto3" json:"recordPlanScheduleItem,omitempty"`
+	RecordPlanScheduleItem *v1.RecordPlanScheduleItem                 `protobuf:"bytes,1,opt,name=recordPlanScheduleItem,proto3" json:"recordPlanScheduleItem,omitempty"`
 	Fields2                *CrossProjectPlanScheduleItem_Fields2Value `protobuf:"bytes,2,opt,name=fields2,proto3" json:"fields2,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
@@ -3103,7 +3112,7 @@ type CrossProjectPlanScheduleItem struct {
 
 func (x *CrossProjectPlanScheduleItem) Reset() {
 	*x = CrossProjectPlanScheduleItem{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[48]
+	mi := &file_business_planning_v1_models_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3115,7 +3124,7 @@ func (x *CrossProjectPlanScheduleItem) String() string {
 func (*CrossProjectPlanScheduleItem) ProtoMessage() {}
 
 func (x *CrossProjectPlanScheduleItem) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[48]
+	mi := &file_business_planning_v1_models_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3128,10 +3137,10 @@ func (x *CrossProjectPlanScheduleItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CrossProjectPlanScheduleItem.ProtoReflect.Descriptor instead.
 func (*CrossProjectPlanScheduleItem) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{48}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{41}
 }
 
-func (x *CrossProjectPlanScheduleItem) GetRecordPlanScheduleItem() *v11.RecordPlanScheduleItem {
+func (x *CrossProjectPlanScheduleItem) GetRecordPlanScheduleItem() *v1.RecordPlanScheduleItem {
 	if x != nil {
 		return x.RecordPlanScheduleItem
 	}
@@ -3157,7 +3166,7 @@ type CrossProjectPlanScheduleApplyResult struct {
 
 func (x *CrossProjectPlanScheduleApplyResult) Reset() {
 	*x = CrossProjectPlanScheduleApplyResult{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[49]
+	mi := &file_business_planning_v1_models_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3169,7 +3178,7 @@ func (x *CrossProjectPlanScheduleApplyResult) String() string {
 func (*CrossProjectPlanScheduleApplyResult) ProtoMessage() {}
 
 func (x *CrossProjectPlanScheduleApplyResult) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[49]
+	mi := &file_business_planning_v1_models_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3182,7 +3191,7 @@ func (x *CrossProjectPlanScheduleApplyResult) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use CrossProjectPlanScheduleApplyResult.ProtoReflect.Descriptor instead.
 func (*CrossProjectPlanScheduleApplyResult) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{49}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *CrossProjectPlanScheduleApplyResult) GetApplicationId() string {
@@ -3222,7 +3231,7 @@ type WorkTimeEntryId struct {
 
 func (x *WorkTimeEntryId) Reset() {
 	*x = WorkTimeEntryId{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[50]
+	mi := &file_business_planning_v1_models_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3234,7 +3243,7 @@ func (x *WorkTimeEntryId) String() string {
 func (*WorkTimeEntryId) ProtoMessage() {}
 
 func (x *WorkTimeEntryId) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[50]
+	mi := &file_business_planning_v1_models_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3247,7 +3256,7 @@ func (x *WorkTimeEntryId) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkTimeEntryId.ProtoReflect.Descriptor instead.
 func (*WorkTimeEntryId) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{50}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *WorkTimeEntryId) GetValue() string {
@@ -3269,7 +3278,7 @@ type CreateWorkTimeEntryInput struct {
 
 func (x *CreateWorkTimeEntryInput) Reset() {
 	*x = CreateWorkTimeEntryInput{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[51]
+	mi := &file_business_planning_v1_models_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3281,7 +3290,7 @@ func (x *CreateWorkTimeEntryInput) String() string {
 func (*CreateWorkTimeEntryInput) ProtoMessage() {}
 
 func (x *CreateWorkTimeEntryInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[51]
+	mi := &file_business_planning_v1_models_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3294,7 +3303,7 @@ func (x *CreateWorkTimeEntryInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateWorkTimeEntryInput.ProtoReflect.Descriptor instead.
 func (*CreateWorkTimeEntryInput) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{51}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *CreateWorkTimeEntryInput) GetNodeId() string {
@@ -3337,7 +3346,7 @@ type UpdateWorkTimeEntryInput struct {
 
 func (x *UpdateWorkTimeEntryInput) Reset() {
 	*x = UpdateWorkTimeEntryInput{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[52]
+	mi := &file_business_planning_v1_models_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3349,7 +3358,7 @@ func (x *UpdateWorkTimeEntryInput) String() string {
 func (*UpdateWorkTimeEntryInput) ProtoMessage() {}
 
 func (x *UpdateWorkTimeEntryInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[52]
+	mi := &file_business_planning_v1_models_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3362,7 +3371,7 @@ func (x *UpdateWorkTimeEntryInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateWorkTimeEntryInput.ProtoReflect.Descriptor instead.
 func (*UpdateWorkTimeEntryInput) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{52}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *UpdateWorkTimeEntryInput) GetRevision() int64 {
@@ -3402,7 +3411,7 @@ type WorkTimeEntry struct {
 
 func (x *WorkTimeEntry) Reset() {
 	*x = WorkTimeEntry{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[53]
+	mi := &file_business_planning_v1_models_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3414,7 +3423,7 @@ func (x *WorkTimeEntry) String() string {
 func (*WorkTimeEntry) ProtoMessage() {}
 
 func (x *WorkTimeEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[53]
+	mi := &file_business_planning_v1_models_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3427,7 +3436,7 @@ func (x *WorkTimeEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkTimeEntry.ProtoReflect.Descriptor instead.
 func (*WorkTimeEntry) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{53}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *WorkTimeEntry) GetBase() *WorkTimeEntryFields {
@@ -3461,7 +3470,7 @@ type WorkTimeEntryFields struct {
 
 func (x *WorkTimeEntryFields) Reset() {
 	*x = WorkTimeEntryFields{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[54]
+	mi := &file_business_planning_v1_models_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3473,7 +3482,7 @@ func (x *WorkTimeEntryFields) String() string {
 func (*WorkTimeEntryFields) ProtoMessage() {}
 
 func (x *WorkTimeEntryFields) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[54]
+	mi := &file_business_planning_v1_models_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3486,7 +3495,7 @@ func (x *WorkTimeEntryFields) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkTimeEntryFields.ProtoReflect.Descriptor instead.
 func (*WorkTimeEntryFields) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{54}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *WorkTimeEntryFields) GetId() string {
@@ -3611,7 +3620,7 @@ type WorkTimeEntryPage struct {
 
 func (x *WorkTimeEntryPage) Reset() {
 	*x = WorkTimeEntryPage{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[55]
+	mi := &file_business_planning_v1_models_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3623,7 +3632,7 @@ func (x *WorkTimeEntryPage) String() string {
 func (*WorkTimeEntryPage) ProtoMessage() {}
 
 func (x *WorkTimeEntryPage) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[55]
+	mi := &file_business_planning_v1_models_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3636,7 +3645,7 @@ func (x *WorkTimeEntryPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkTimeEntryPage.ProtoReflect.Descriptor instead.
 func (*WorkTimeEntryPage) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{55}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *WorkTimeEntryPage) GetItems() []*WorkTimeEntry {
@@ -3673,7 +3682,7 @@ type MyWorkTimeOverview struct {
 
 func (x *MyWorkTimeOverview) Reset() {
 	*x = MyWorkTimeOverview{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[56]
+	mi := &file_business_planning_v1_models_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3685,7 +3694,7 @@ func (x *MyWorkTimeOverview) String() string {
 func (*MyWorkTimeOverview) ProtoMessage() {}
 
 func (x *MyWorkTimeOverview) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[56]
+	mi := &file_business_planning_v1_models_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3698,7 +3707,7 @@ func (x *MyWorkTimeOverview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MyWorkTimeOverview.ProtoReflect.Descriptor instead.
 func (*MyWorkTimeOverview) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{56}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *MyWorkTimeOverview) GetStartDate() string {
@@ -3799,7 +3808,7 @@ type MyWorkTimeDay struct {
 
 func (x *MyWorkTimeDay) Reset() {
 	*x = MyWorkTimeDay{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[57]
+	mi := &file_business_planning_v1_models_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3811,7 +3820,7 @@ func (x *MyWorkTimeDay) String() string {
 func (*MyWorkTimeDay) ProtoMessage() {}
 
 func (x *MyWorkTimeDay) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[57]
+	mi := &file_business_planning_v1_models_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3824,7 +3833,7 @@ func (x *MyWorkTimeDay) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MyWorkTimeDay.ProtoReflect.Descriptor instead.
 func (*MyWorkTimeDay) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{57}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *MyWorkTimeDay) GetWorkDate() string {
@@ -3878,7 +3887,7 @@ type WorkTimeSaturationPercent struct {
 
 func (x *WorkTimeSaturationPercent) Reset() {
 	*x = WorkTimeSaturationPercent{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[58]
+	mi := &file_business_planning_v1_models_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3890,7 +3899,7 @@ func (x *WorkTimeSaturationPercent) String() string {
 func (*WorkTimeSaturationPercent) ProtoMessage() {}
 
 func (x *WorkTimeSaturationPercent) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[58]
+	mi := &file_business_planning_v1_models_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3903,7 +3912,7 @@ func (x *WorkTimeSaturationPercent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkTimeSaturationPercent.ProtoReflect.Descriptor instead.
 func (*WorkTimeSaturationPercent) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{58}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *WorkTimeSaturationPercent) GetValue() string {
@@ -3924,7 +3933,7 @@ type MyWorkTimeEntry struct {
 
 func (x *MyWorkTimeEntry) Reset() {
 	*x = MyWorkTimeEntry{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[59]
+	mi := &file_business_planning_v1_models_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3936,7 +3945,7 @@ func (x *MyWorkTimeEntry) String() string {
 func (*MyWorkTimeEntry) ProtoMessage() {}
 
 func (x *MyWorkTimeEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[59]
+	mi := &file_business_planning_v1_models_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3949,7 +3958,7 @@ func (x *MyWorkTimeEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MyWorkTimeEntry.ProtoReflect.Descriptor instead.
 func (*MyWorkTimeEntry) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{59}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *MyWorkTimeEntry) GetBase() *WorkTimeEntryFields {
@@ -3990,7 +3999,7 @@ type WorkTimeSummary struct {
 
 func (x *WorkTimeSummary) Reset() {
 	*x = WorkTimeSummary{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[60]
+	mi := &file_business_planning_v1_models_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4002,7 +4011,7 @@ func (x *WorkTimeSummary) String() string {
 func (*WorkTimeSummary) ProtoMessage() {}
 
 func (x *WorkTimeSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[60]
+	mi := &file_business_planning_v1_models_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4015,7 +4024,7 @@ func (x *WorkTimeSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkTimeSummary.ProtoReflect.Descriptor instead.
 func (*WorkTimeSummary) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{60}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *WorkTimeSummary) GetProjectId() string {
@@ -4093,7 +4102,7 @@ type WorkTimeSummaryGroup struct {
 
 func (x *WorkTimeSummaryGroup) Reset() {
 	*x = WorkTimeSummaryGroup{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[61]
+	mi := &file_business_planning_v1_models_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4105,7 +4114,7 @@ func (x *WorkTimeSummaryGroup) String() string {
 func (*WorkTimeSummaryGroup) ProtoMessage() {}
 
 func (x *WorkTimeSummaryGroup) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[61]
+	mi := &file_business_planning_v1_models_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4118,7 +4127,7 @@ func (x *WorkTimeSummaryGroup) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkTimeSummaryGroup.ProtoReflect.Descriptor instead.
 func (*WorkTimeSummaryGroup) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{61}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *WorkTimeSummaryGroup) GetMemberId() string {
@@ -4150,17 +4159,17 @@ func (x *WorkTimeSummaryGroup) GetEntryCount() int64 {
 }
 
 type PlanningTeam_Fields2Value struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	MemberIds     []*v1.Id               `protobuf:"bytes,1,rep,name=memberIds,proto3" json:"memberIds,omitempty"`
-	DepartmentIds []*v1.PlanningTeamUUID `protobuf:"bytes,2,rep,name=departmentIds,proto3" json:"departmentIds,omitempty"`
-	SpaceIds      []*v1.Id               `protobuf:"bytes,3,rep,name=spaceIds,proto3" json:"spaceIds,omitempty"`
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	MemberIds     []*v11.Id               `protobuf:"bytes,1,rep,name=memberIds,proto3" json:"memberIds,omitempty"`
+	DepartmentIds []*v11.PlanningTeamUUID `protobuf:"bytes,2,rep,name=departmentIds,proto3" json:"departmentIds,omitempty"`
+	SpaceIds      []*v11.Id               `protobuf:"bytes,3,rep,name=spaceIds,proto3" json:"spaceIds,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *PlanningTeam_Fields2Value) Reset() {
 	*x = PlanningTeam_Fields2Value{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[62]
+	mi := &file_business_planning_v1_models_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4172,7 +4181,7 @@ func (x *PlanningTeam_Fields2Value) String() string {
 func (*PlanningTeam_Fields2Value) ProtoMessage() {}
 
 func (x *PlanningTeam_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[62]
+	mi := &file_business_planning_v1_models_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4188,21 +4197,21 @@ func (*PlanningTeam_Fields2Value) Descriptor() ([]byte, []int) {
 	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{11, 0}
 }
 
-func (x *PlanningTeam_Fields2Value) GetMemberIds() []*v1.Id {
+func (x *PlanningTeam_Fields2Value) GetMemberIds() []*v11.Id {
 	if x != nil {
 		return x.MemberIds
 	}
 	return nil
 }
 
-func (x *PlanningTeam_Fields2Value) GetDepartmentIds() []*v1.PlanningTeamUUID {
+func (x *PlanningTeam_Fields2Value) GetDepartmentIds() []*v11.PlanningTeamUUID {
 	if x != nil {
 		return x.DepartmentIds
 	}
 	return nil
 }
 
-func (x *PlanningTeam_Fields2Value) GetSpaceIds() []*v1.Id {
+func (x *PlanningTeam_Fields2Value) GetSpaceIds() []*v11.Id {
 	if x != nil {
 		return x.SpaceIds
 	}
@@ -4222,7 +4231,7 @@ type UpdateRecordNodePersonalPlanInput_ScheduleValue struct {
 
 func (x *UpdateRecordNodePersonalPlanInput_ScheduleValue) Reset() {
 	*x = UpdateRecordNodePersonalPlanInput_ScheduleValue{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[63]
+	mi := &file_business_planning_v1_models_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4234,7 +4243,7 @@ func (x *UpdateRecordNodePersonalPlanInput_ScheduleValue) String() string {
 func (*UpdateRecordNodePersonalPlanInput_ScheduleValue) ProtoMessage() {}
 
 func (x *UpdateRecordNodePersonalPlanInput_ScheduleValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[63]
+	mi := &file_business_planning_v1_models_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4247,7 +4256,7 @@ func (x *UpdateRecordNodePersonalPlanInput_ScheduleValue) ProtoReflect() protore
 
 // Deprecated: Use UpdateRecordNodePersonalPlanInput_ScheduleValue.ProtoReflect.Descriptor instead.
 func (*UpdateRecordNodePersonalPlanInput_ScheduleValue) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{22, 0}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{19, 0}
 }
 
 func (x *UpdateRecordNodePersonalPlanInput_ScheduleValue) GetVariant() isUpdateRecordNodePersonalPlanInput_ScheduleValue_Variant {
@@ -4295,14 +4304,14 @@ func (*UpdateRecordNodePersonalPlanInput_ScheduleValue_Null) isUpdateRecordNodeP
 
 type UpdateRecordNodePersonalPlanInput_ScheduleValue_Case1Value struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Schedule      *v1.Schedule           `protobuf:"bytes,1,opt,name=schedule,proto3" json:"schedule,omitempty"`
+	Schedule      *v11.Schedule          `protobuf:"bytes,1,opt,name=schedule,proto3" json:"schedule,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *UpdateRecordNodePersonalPlanInput_ScheduleValue_Case1Value) Reset() {
 	*x = UpdateRecordNodePersonalPlanInput_ScheduleValue_Case1Value{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[64]
+	mi := &file_business_planning_v1_models_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4314,7 +4323,7 @@ func (x *UpdateRecordNodePersonalPlanInput_ScheduleValue_Case1Value) String() st
 func (*UpdateRecordNodePersonalPlanInput_ScheduleValue_Case1Value) ProtoMessage() {}
 
 func (x *UpdateRecordNodePersonalPlanInput_ScheduleValue_Case1Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[64]
+	mi := &file_business_planning_v1_models_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4327,10 +4336,10 @@ func (x *UpdateRecordNodePersonalPlanInput_ScheduleValue_Case1Value) ProtoReflec
 
 // Deprecated: Use UpdateRecordNodePersonalPlanInput_ScheduleValue_Case1Value.ProtoReflect.Descriptor instead.
 func (*UpdateRecordNodePersonalPlanInput_ScheduleValue_Case1Value) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{22, 0, 0}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{19, 0, 0}
 }
 
-func (x *UpdateRecordNodePersonalPlanInput_ScheduleValue_Case1Value) GetSchedule() *v1.Schedule {
+func (x *UpdateRecordNodePersonalPlanInput_ScheduleValue_Case1Value) GetSchedule() *v11.Schedule {
 	if x != nil {
 		return x.Schedule
 	}
@@ -4347,7 +4356,7 @@ type RecordPlanScheduleOptions_DurationsItemValue struct {
 
 func (x *RecordPlanScheduleOptions_DurationsItemValue) Reset() {
 	*x = RecordPlanScheduleOptions_DurationsItemValue{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[65]
+	mi := &file_business_planning_v1_models_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4359,7 +4368,7 @@ func (x *RecordPlanScheduleOptions_DurationsItemValue) String() string {
 func (*RecordPlanScheduleOptions_DurationsItemValue) ProtoMessage() {}
 
 func (x *RecordPlanScheduleOptions_DurationsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[65]
+	mi := &file_business_planning_v1_models_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4372,7 +4381,7 @@ func (x *RecordPlanScheduleOptions_DurationsItemValue) ProtoReflect() protorefle
 
 // Deprecated: Use RecordPlanScheduleOptions_DurationsItemValue.ProtoReflect.Descriptor instead.
 func (*RecordPlanScheduleOptions_DurationsItemValue) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{25, 0}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{20, 0}
 }
 
 func (x *RecordPlanScheduleOptions_DurationsItemValue) GetRowId() string {
@@ -4398,7 +4407,7 @@ type ApplyRecordPlanScheduleInput_Fields2Value struct {
 
 func (x *ApplyRecordPlanScheduleInput_Fields2Value) Reset() {
 	*x = ApplyRecordPlanScheduleInput_Fields2Value{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[66]
+	mi := &file_business_planning_v1_models_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4410,7 +4419,7 @@ func (x *ApplyRecordPlanScheduleInput_Fields2Value) String() string {
 func (*ApplyRecordPlanScheduleInput_Fields2Value) ProtoMessage() {}
 
 func (x *ApplyRecordPlanScheduleInput_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[66]
+	mi := &file_business_planning_v1_models_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4423,7 +4432,7 @@ func (x *ApplyRecordPlanScheduleInput_Fields2Value) ProtoReflect() protoreflect.
 
 // Deprecated: Use ApplyRecordPlanScheduleInput_Fields2Value.ProtoReflect.Descriptor instead.
 func (*ApplyRecordPlanScheduleInput_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{34, 0}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{28, 0}
 }
 
 func (x *ApplyRecordPlanScheduleInput_Fields2Value) GetPreviewHash() string {
@@ -4446,7 +4455,7 @@ type UpdateRecordPlanDateRulesInput_RulesValue struct {
 
 func (x *UpdateRecordPlanDateRulesInput_RulesValue) Reset() {
 	*x = UpdateRecordPlanDateRulesInput_RulesValue{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[67]
+	mi := &file_business_planning_v1_models_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4458,7 +4467,7 @@ func (x *UpdateRecordPlanDateRulesInput_RulesValue) String() string {
 func (*UpdateRecordPlanDateRulesInput_RulesValue) ProtoMessage() {}
 
 func (x *UpdateRecordPlanDateRulesInput_RulesValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[67]
+	mi := &file_business_planning_v1_models_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4471,7 +4480,7 @@ func (x *UpdateRecordPlanDateRulesInput_RulesValue) ProtoReflect() protoreflect.
 
 // Deprecated: Use UpdateRecordPlanDateRulesInput_RulesValue.ProtoReflect.Descriptor instead.
 func (*UpdateRecordPlanDateRulesInput_RulesValue) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{35, 0}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{29, 0}
 }
 
 func (x *UpdateRecordPlanDateRulesInput_RulesValue) GetVariant() isUpdateRecordPlanDateRulesInput_RulesValue_Variant {
@@ -4518,15 +4527,15 @@ func (*UpdateRecordPlanDateRulesInput_RulesValue_Array) isUpdateRecordPlanDateRu
 }
 
 type UpdateRecordPlanDateRulesInput_RulesValue_ArrayValue struct {
-	state         protoimpl.MessageState    `protogen:"open.v1"`
-	Value         []*v11.RecordPlanDateRule `protobuf:"bytes,1,rep,name=value,proto3" json:"value,omitempty"`
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	Value         []*v1.RecordPlanDateRule `protobuf:"bytes,1,rep,name=value,proto3" json:"value,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *UpdateRecordPlanDateRulesInput_RulesValue_ArrayValue) Reset() {
 	*x = UpdateRecordPlanDateRulesInput_RulesValue_ArrayValue{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[68]
+	mi := &file_business_planning_v1_models_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4538,7 +4547,7 @@ func (x *UpdateRecordPlanDateRulesInput_RulesValue_ArrayValue) String() string {
 func (*UpdateRecordPlanDateRulesInput_RulesValue_ArrayValue) ProtoMessage() {}
 
 func (x *UpdateRecordPlanDateRulesInput_RulesValue_ArrayValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[68]
+	mi := &file_business_planning_v1_models_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4551,10 +4560,10 @@ func (x *UpdateRecordPlanDateRulesInput_RulesValue_ArrayValue) ProtoReflect() pr
 
 // Deprecated: Use UpdateRecordPlanDateRulesInput_RulesValue_ArrayValue.ProtoReflect.Descriptor instead.
 func (*UpdateRecordPlanDateRulesInput_RulesValue_ArrayValue) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{35, 0, 0}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{29, 0, 0}
 }
 
-func (x *UpdateRecordPlanDateRulesInput_RulesValue_ArrayValue) GetValue() []*v11.RecordPlanDateRule {
+func (x *UpdateRecordPlanDateRulesInput_RulesValue_ArrayValue) GetValue() []*v1.RecordPlanDateRule {
 	if x != nil {
 		return x.Value
 	}
@@ -4570,7 +4579,7 @@ type ApplyCrossProjectPlanScheduleInput_Fields2Value struct {
 
 func (x *ApplyCrossProjectPlanScheduleInput_Fields2Value) Reset() {
 	*x = ApplyCrossProjectPlanScheduleInput_Fields2Value{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[69]
+	mi := &file_business_planning_v1_models_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4582,7 +4591,7 @@ func (x *ApplyCrossProjectPlanScheduleInput_Fields2Value) String() string {
 func (*ApplyCrossProjectPlanScheduleInput_Fields2Value) ProtoMessage() {}
 
 func (x *ApplyCrossProjectPlanScheduleInput_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[69]
+	mi := &file_business_planning_v1_models_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4595,7 +4604,7 @@ func (x *ApplyCrossProjectPlanScheduleInput_Fields2Value) ProtoReflect() protore
 
 // Deprecated: Use ApplyCrossProjectPlanScheduleInput_Fields2Value.ProtoReflect.Descriptor instead.
 func (*ApplyCrossProjectPlanScheduleInput_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{44, 0}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{37, 0}
 }
 
 func (x *ApplyCrossProjectPlanScheduleInput_Fields2Value) GetPreviewHash() string {
@@ -4615,7 +4624,7 @@ type RecordPlanScheduleScope_PlansItemValue struct {
 
 func (x *RecordPlanScheduleScope_PlansItemValue) Reset() {
 	*x = RecordPlanScheduleScope_PlansItemValue{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[70]
+	mi := &file_business_planning_v1_models_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4627,7 +4636,7 @@ func (x *RecordPlanScheduleScope_PlansItemValue) String() string {
 func (*RecordPlanScheduleScope_PlansItemValue) ProtoMessage() {}
 
 func (x *RecordPlanScheduleScope_PlansItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[70]
+	mi := &file_business_planning_v1_models_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4640,7 +4649,7 @@ func (x *RecordPlanScheduleScope_PlansItemValue) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use RecordPlanScheduleScope_PlansItemValue.ProtoReflect.Descriptor instead.
 func (*RecordPlanScheduleScope_PlansItemValue) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{46, 0}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{39, 0}
 }
 
 func (x *RecordPlanScheduleScope_PlansItemValue) GetCrossProjectPlanSchedulePlanVersion() *CrossProjectPlanSchedulePlanVersion {
@@ -4667,7 +4676,7 @@ type RecordPlanScheduleScope_PlansItemValue_Fields2Value struct {
 
 func (x *RecordPlanScheduleScope_PlansItemValue_Fields2Value) Reset() {
 	*x = RecordPlanScheduleScope_PlansItemValue_Fields2Value{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[71]
+	mi := &file_business_planning_v1_models_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4679,7 +4688,7 @@ func (x *RecordPlanScheduleScope_PlansItemValue_Fields2Value) String() string {
 func (*RecordPlanScheduleScope_PlansItemValue_Fields2Value) ProtoMessage() {}
 
 func (x *RecordPlanScheduleScope_PlansItemValue_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[71]
+	mi := &file_business_planning_v1_models_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4692,7 +4701,7 @@ func (x *RecordPlanScheduleScope_PlansItemValue_Fields2Value) ProtoReflect() pro
 
 // Deprecated: Use RecordPlanScheduleScope_PlansItemValue_Fields2Value.ProtoReflect.Descriptor instead.
 func (*RecordPlanScheduleScope_PlansItemValue_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{46, 0, 0}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{39, 0, 0}
 }
 
 func (x *RecordPlanScheduleScope_PlansItemValue_Fields2Value) GetActivityCount() int64 {
@@ -4719,7 +4728,7 @@ type RecordPlanScheduleScope_PlansItemValue_Fields2Value_ActivitiesItemValue str
 
 func (x *RecordPlanScheduleScope_PlansItemValue_Fields2Value_ActivitiesItemValue) Reset() {
 	*x = RecordPlanScheduleScope_PlansItemValue_Fields2Value_ActivitiesItemValue{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[72]
+	mi := &file_business_planning_v1_models_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4731,7 +4740,7 @@ func (x *RecordPlanScheduleScope_PlansItemValue_Fields2Value_ActivitiesItemValue
 func (*RecordPlanScheduleScope_PlansItemValue_Fields2Value_ActivitiesItemValue) ProtoMessage() {}
 
 func (x *RecordPlanScheduleScope_PlansItemValue_Fields2Value_ActivitiesItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[72]
+	mi := &file_business_planning_v1_models_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4744,7 +4753,7 @@ func (x *RecordPlanScheduleScope_PlansItemValue_Fields2Value_ActivitiesItemValue
 
 // Deprecated: Use RecordPlanScheduleScope_PlansItemValue_Fields2Value_ActivitiesItemValue.ProtoReflect.Descriptor instead.
 func (*RecordPlanScheduleScope_PlansItemValue_Fields2Value_ActivitiesItemValue) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{46, 0, 0, 0}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{39, 0, 0, 0}
 }
 
 func (x *RecordPlanScheduleScope_PlansItemValue_Fields2Value_ActivitiesItemValue) GetRowId() string {
@@ -4771,7 +4780,7 @@ type CrossProjectPlanSchedulePreview_PlansItemValue struct {
 
 func (x *CrossProjectPlanSchedulePreview_PlansItemValue) Reset() {
 	*x = CrossProjectPlanSchedulePreview_PlansItemValue{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[73]
+	mi := &file_business_planning_v1_models_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4783,7 +4792,7 @@ func (x *CrossProjectPlanSchedulePreview_PlansItemValue) String() string {
 func (*CrossProjectPlanSchedulePreview_PlansItemValue) ProtoMessage() {}
 
 func (x *CrossProjectPlanSchedulePreview_PlansItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[73]
+	mi := &file_business_planning_v1_models_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4796,7 +4805,7 @@ func (x *CrossProjectPlanSchedulePreview_PlansItemValue) ProtoReflect() protoref
 
 // Deprecated: Use CrossProjectPlanSchedulePreview_PlansItemValue.ProtoReflect.Descriptor instead.
 func (*CrossProjectPlanSchedulePreview_PlansItemValue) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{47, 0}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{40, 0}
 }
 
 func (x *CrossProjectPlanSchedulePreview_PlansItemValue) GetCrossProjectPlanSchedulePlanVersion() *CrossProjectPlanSchedulePlanVersion {
@@ -4822,7 +4831,7 @@ type CrossProjectPlanSchedulePreview_PlansItemValue_Fields2Value struct {
 
 func (x *CrossProjectPlanSchedulePreview_PlansItemValue_Fields2Value) Reset() {
 	*x = CrossProjectPlanSchedulePreview_PlansItemValue_Fields2Value{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[74]
+	mi := &file_business_planning_v1_models_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4834,7 +4843,7 @@ func (x *CrossProjectPlanSchedulePreview_PlansItemValue_Fields2Value) String() s
 func (*CrossProjectPlanSchedulePreview_PlansItemValue_Fields2Value) ProtoMessage() {}
 
 func (x *CrossProjectPlanSchedulePreview_PlansItemValue_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[74]
+	mi := &file_business_planning_v1_models_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4847,7 +4856,7 @@ func (x *CrossProjectPlanSchedulePreview_PlansItemValue_Fields2Value) ProtoRefle
 
 // Deprecated: Use CrossProjectPlanSchedulePreview_PlansItemValue_Fields2Value.ProtoReflect.Descriptor instead.
 func (*CrossProjectPlanSchedulePreview_PlansItemValue_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{47, 0, 0}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{40, 0, 0}
 }
 
 func (x *CrossProjectPlanSchedulePreview_PlansItemValue_Fields2Value) GetItems() []*CrossProjectPlanScheduleItem {
@@ -4858,15 +4867,15 @@ func (x *CrossProjectPlanSchedulePreview_PlansItemValue_Fields2Value) GetItems()
 }
 
 type CrossProjectPlanScheduleItem_Fields2Value struct {
-	state             protoimpl.MessageState          `protogen:"open.v1"`
-	RelatedActivities []*v11.CrossProjectPlanEndpoint `protobuf:"bytes,1,rep,name=relatedActivities,proto3" json:"relatedActivities,omitempty"`
+	state             protoimpl.MessageState         `protogen:"open.v1"`
+	RelatedActivities []*v1.CrossProjectPlanEndpoint `protobuf:"bytes,1,rep,name=relatedActivities,proto3" json:"relatedActivities,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
 
 func (x *CrossProjectPlanScheduleItem_Fields2Value) Reset() {
 	*x = CrossProjectPlanScheduleItem_Fields2Value{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[75]
+	mi := &file_business_planning_v1_models_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4878,7 +4887,7 @@ func (x *CrossProjectPlanScheduleItem_Fields2Value) String() string {
 func (*CrossProjectPlanScheduleItem_Fields2Value) ProtoMessage() {}
 
 func (x *CrossProjectPlanScheduleItem_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[75]
+	mi := &file_business_planning_v1_models_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4891,10 +4900,10 @@ func (x *CrossProjectPlanScheduleItem_Fields2Value) ProtoReflect() protoreflect.
 
 // Deprecated: Use CrossProjectPlanScheduleItem_Fields2Value.ProtoReflect.Descriptor instead.
 func (*CrossProjectPlanScheduleItem_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{48, 0}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{41, 0}
 }
 
-func (x *CrossProjectPlanScheduleItem_Fields2Value) GetRelatedActivities() []*v11.CrossProjectPlanEndpoint {
+func (x *CrossProjectPlanScheduleItem_Fields2Value) GetRelatedActivities() []*v1.CrossProjectPlanEndpoint {
 	if x != nil {
 		return x.RelatedActivities
 	}
@@ -4911,7 +4920,7 @@ type CrossProjectPlanScheduleApplyResult_PlansItemValue struct {
 
 func (x *CrossProjectPlanScheduleApplyResult_PlansItemValue) Reset() {
 	*x = CrossProjectPlanScheduleApplyResult_PlansItemValue{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[76]
+	mi := &file_business_planning_v1_models_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4923,7 +4932,7 @@ func (x *CrossProjectPlanScheduleApplyResult_PlansItemValue) String() string {
 func (*CrossProjectPlanScheduleApplyResult_PlansItemValue) ProtoMessage() {}
 
 func (x *CrossProjectPlanScheduleApplyResult_PlansItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[76]
+	mi := &file_business_planning_v1_models_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4936,7 +4945,7 @@ func (x *CrossProjectPlanScheduleApplyResult_PlansItemValue) ProtoReflect() prot
 
 // Deprecated: Use CrossProjectPlanScheduleApplyResult_PlansItemValue.ProtoReflect.Descriptor instead.
 func (*CrossProjectPlanScheduleApplyResult_PlansItemValue) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{49, 0}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{42, 0}
 }
 
 func (x *CrossProjectPlanScheduleApplyResult_PlansItemValue) GetCrossProjectPlanSchedulePlanVersion() *CrossProjectPlanSchedulePlanVersion {
@@ -4962,7 +4971,7 @@ type CrossProjectPlanScheduleApplyResult_PlansItemValue_Fields2Value struct {
 
 func (x *CrossProjectPlanScheduleApplyResult_PlansItemValue_Fields2Value) Reset() {
 	*x = CrossProjectPlanScheduleApplyResult_PlansItemValue_Fields2Value{}
-	mi := &file_business_planning_v1_models_proto_msgTypes[77]
+	mi := &file_business_planning_v1_models_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4974,7 +4983,7 @@ func (x *CrossProjectPlanScheduleApplyResult_PlansItemValue_Fields2Value) String
 func (*CrossProjectPlanScheduleApplyResult_PlansItemValue_Fields2Value) ProtoMessage() {}
 
 func (x *CrossProjectPlanScheduleApplyResult_PlansItemValue_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_models_proto_msgTypes[77]
+	mi := &file_business_planning_v1_models_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4987,7 +4996,7 @@ func (x *CrossProjectPlanScheduleApplyResult_PlansItemValue_Fields2Value) ProtoR
 
 // Deprecated: Use CrossProjectPlanScheduleApplyResult_PlansItemValue_Fields2Value.ProtoReflect.Descriptor instead.
 func (*CrossProjectPlanScheduleApplyResult_PlansItemValue_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{49, 0, 0}
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{42, 0, 0}
 }
 
 func (x *CrossProjectPlanScheduleApplyResult_PlansItemValue_Fields2Value) GetChangedCount() int64 {
@@ -5001,7 +5010,7 @@ var File_business_planning_v1_models_proto protoreflect.FileDescriptor
 
 const file_business_planning_v1_models_proto_rawDesc = "" +
 	"\n" +
-	"!business/planning/v1/models.proto\x12\x11aster.planning.v1\x1a\x1fbusiness/common/v1/models.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1eopenapi/common/v1/models.proto\x1a openapi/planning/v1/models.proto\x1a\x1fopenapi/common/v1/options.proto\"\x84\x04\n" +
+	"!business/planning/v1/models.proto\x12\x11aster.planning.v1\x1a\x1fbusiness/common/v1/models.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x16common/v1/models.proto\x1a\x1fcommon/planning/v1/models.proto\x1a\x17common/v1/options.proto\"\x84\x04\n" +
 	"\x10WorkCalendarRule\x122\n" +
 	"\x04date\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15\b\x01\"\x11{\"format\":\"date\"}H\x00R\x04date\x88\x01\x01\x12%\n" +
 	"\aworking\x18\x02 \x01(\bB\x06\xd2\xf3\x18\x02\b\x02H\x01R\aworking\x88\x01\x01\x12\x99\x01\n" +
@@ -5130,23 +5139,7 @@ const file_business_planning_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"milestones\x18\x03 \x03(\v2&.aster.planning.v1.RecordPlanMilestoneB\x18\xd2\xf3\x18\x14\b\x03\"\x10{\"maxItems\":100}R\n" +
 	"milestones:\x06\xca\xf3\x18\x02\b\x01B\v\n" +
-	"\t_revision\"\xc0\x01\n" +
-	"\x14PlanSettingsRevision\x12=\n" +
-	"\x05value\x18\x01 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[a-f0-9]{64}$\"}H\x00R\x05value\x88\x01\x01:_\xca\xf3\x18[\b\x01\x10\x01\"UOpaque complete plan settings revision, bound to the caller and current workflow pin.B\b\n" +
-	"\x06_value\"\xc5\x01\n" +
-	"\x14PlanActivityRevision\x12=\n" +
-	"\x05value\x18\x01 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[a-f0-9]{64}$\"}H\x00R\x05value\x88\x01\x01:d\xca\xf3\x18`\b\x01\x10\x01\"ZOpaque caller-scoped revision bound to a named plan activity and its visible dependencies.B\b\n" +
-	"\x06_value\"\xf2\x05\n" +
-	"\x10ScheduleRevision\x12=\n" +
-	"\x05value\x18\x01 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[a-f0-9]{64}$\"}H\x00R\x05value\x88\x01\x01:\x94\x05\xca\xf3\x18\x8f\x05\b\x01\x10\x01\"\x88\x05Opaque proof for an exact task or workflow node edit. Read scheduleRevision from the target\n" +
-	"activity on the plan or its scheduling scope and send it unchanged as expectedScheduleRevision\n" +
-	"with the same schedule in preview and apply. It binds the member, tenant, project, plan root,\n" +
-	"activity, workflow, settings, calendar and the plan's scheduling inputs, including durations,\n" +
-	"dependencies and task-to-node bindings. Changes to unrelated custom fields do not invalidate it.\n" +
-	"A stale draft returns 409 stale_record_plan_schedule_draft. Reload before previewing again.\n" +
-	"This proof grants no permissions. Both preview and apply require current authority.\n" +
-	"B\b\n" +
-	"\x06_value\"\xd9\x04\n" +
+	"\t_revision\"\xd9\x04\n" +
 	"\x15ScheduleScopeRevision\x12=\n" +
 	"\x05value\x18\x01 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[a-f0-9]{64}$\"}H\x00R\x05value\x88\x01\x01:\xf6\x03\xca\xf3\x18\xf1\x03\b\x01\x10\x01\"\xea\x03Caller-bound proof for the complete authorized joint scheduling scope. Read scopeRevision\n" +
 	"from schedule-scope, then submit it as expectedScopeRevision alongside the target row's\n" +
@@ -5178,13 +5171,7 @@ const file_business_planning_v1_models_proto_rawDesc = "" +
 	"\bschedule\x18\x01 \x01(\v2\x19.aster.common.v1.ScheduleB\x06\xd2\xf3\x18\x02(\x01R\bschedule:'\xca\xf3\x18#\x18\x01*\x1f{\"allOf\":[{\"minProperties\":1}]}:\x06\xca\xf3\x18\x02\x10\x02B\t\n" +
 	"\avariant:`\xca\xf3\x18\\\b\x01*X{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"mode\"]},{\"required\":[\"schedule\"]}]}B\x11\n" +
 	"\x0f_recordRevisionB\v\n" +
-	"\t_revision\"\x88\x02\n" +
-	"\x18NodePersonalPlanRevision\x12=\n" +
-	"\x05value\x18\x01 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[a-f0-9]{64}$\"}H\x00R\x05value\x88\x01\x01:\xa2\x01\xca\xf3\x18\x9d\x01\b\x01\x10\x01\"\x96\x01Opaque revision of the personal planning projection for this caller, work item, and node. Reuse the value returned by the latest read for this caller.B\b\n" +
-	"\x06_value\"\xd3\x01\n" +
-	"\x1dRecordTaskNodeBindingRevision\x12=\n" +
-	"\x05value\x18\x01 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[a-f0-9]{64}$\"}H\x00R\x05value\x88\x01\x01:i\xca\xf3\x18e\b\x01\x10\x01\"_Opaque caller-bound revision of the exact task binding in the current parent workflow instance.B\b\n" +
-	"\x06_value\"\xc0\x18\n" +
+	"\t_revision\"\xc0\x18\n" +
 	"\x19RecordPlanScheduleOptions\x12\x8d\x01\n" +
 	"\n" +
 	"anchorDate\x18\x01 \x01(\tBh\xd2\xf3\x18d\x1aOEarliest start for forward scheduling or latest finish for backward scheduling.\"\x11{\"format\":\"date\"}H\x00R\n" +
@@ -5231,10 +5218,7 @@ const file_business_planning_v1_models_proto_rawDesc = "" +
 	"_startDateB\n" +
 	"\n" +
 	"\b_dueDateB\x12\n" +
-	"\x10_estimateMinutes\"\x86\x02\n" +
-	"\x17RecordPlanDraftRevision\x12[\n" +
-	"\x05value\x18\x01 \x01(\tB@\xd2\xf3\x18<\":{\"minLength\":64,\"maxLength\":64,\"pattern\":\"^[a-f0-9]{64}$\"}H\x00R\x05value\x88\x01\x01:\x83\x01\xca\xf3\x18\x7f\b\x01\x10\x01\"yOpaque revision bound to the work item and caller's visible draft. Use it unchanged as a precondition for draft commands.B\b\n" +
-	"\x06_value\"\xdf\x01\n" +
+	"\x10_estimateMinutes\"\xdf\x01\n" +
 	"\x1dUpdateRecordPlanBaselineInput\x12=\n" +
 	"\x04name\x18\x01 \x01(\tB$\xd2\xf3\x18 \"\x1e{\"minLength\":1,\"maxLength\":60}H\x00R\x04name\x88\x01\x01\x12>\n" +
 	"\vdescription\x18\x02 \x01(\tB\x17\xd2\xf3\x18\x13\"\x11{\"maxLength\":500}H\x01R\vdescription\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\a\n" +
@@ -5297,10 +5281,7 @@ const file_business_planning_v1_models_proto_rawDesc = "" +
 	"b\bRevisionH\x01R\x16expectedConfigRevision\x88\x01\x01\x12[\n" +
 	"\bbindings\x18\x03 \x01(\v27.aster.common.v1.ProjectCrossProjectDateRuleBindingListB\x06\xd2\xf3\x18\x02\b\x02R\bbindings:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x13\n" +
 	"\x11_expectedRevisionB\x19\n" +
-	"\x17_expectedConfigRevision\"\xe8\x01\n" +
-	"\x17PendingDateRuleRevision\x12T\n" +
-	"\x05value\x18\x01 \x01(\tB9\xd2\xf3\x185\"3{\"pattern\":\"^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$\"}H\x00R\x05value\x88\x01\x01:m\xca\xf3\x18i\b\x01\x10\x01\"cOpaque revision of the pending entry and current pinned defaults for the administrator who read it.B\b\n" +
-	"\x06_value\"\xf4\x02\n" +
+	"\x17_expectedConfigRevision\"\xf4\x02\n" +
 	" CrossProjectPlanScheduleDuration\x12-\n" +
 	"\tprojectId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12;\n" +
@@ -5601,7 +5582,7 @@ const file_business_planning_v1_models_proto_rawDesc = "" +
 	"\t_memberIdB\v\n" +
 	"\t_workDateB\x0f\n" +
 	"\r_totalMinutesB\r\n" +
-	"\v_entryCountBDZBgithub.com/AsterLabsHQ/aster-proto/business/planning/v1;planningv1b\x06proto3"
+	"\v_entryCountBDZBgithub.com/AsterLabsHQ/aster-proto/business/planning/v1;planningv1P\x03b\x06proto3"
 
 var (
 	file_business_planning_v1_models_proto_rawDescOnce sync.Once
@@ -5616,7 +5597,7 @@ func file_business_planning_v1_models_proto_rawDescGZIP() []byte {
 }
 
 var file_business_planning_v1_models_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_business_planning_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 78)
+var file_business_planning_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 71)
 var file_business_planning_v1_models_proto_goTypes = []any{
 	(PlanningTeamVisibility_ValueKind)(0),                                           // 0: aster.planning.v1.PlanningTeamVisibility.ValueKind
 	(RecordPlanScheduleOptions_DirectionKind)(0),                                    // 1: aster.planning.v1.RecordPlanScheduleOptions.DirectionKind
@@ -5639,84 +5620,77 @@ var file_business_planning_v1_models_proto_goTypes = []any{
 	(*TenantWorkCalendarInput)(nil),                                                 // 18: aster.planning.v1.TenantWorkCalendarInput
 	(*RecordPlanRevision)(nil),                                                      // 19: aster.planning.v1.RecordPlanRevision
 	(*RecordPlanSettings)(nil),                                                      // 20: aster.planning.v1.RecordPlanSettings
-	(*PlanSettingsRevision)(nil),                                                    // 21: aster.planning.v1.PlanSettingsRevision
-	(*PlanActivityRevision)(nil),                                                    // 22: aster.planning.v1.PlanActivityRevision
-	(*ScheduleRevision)(nil),                                                        // 23: aster.planning.v1.ScheduleRevision
-	(*ScheduleScopeRevision)(nil),                                                   // 24: aster.planning.v1.ScheduleScopeRevision
-	(*UpdateRecordPlanInput)(nil),                                                   // 25: aster.planning.v1.UpdateRecordPlanInput
-	(*UpdateRecordNodePersonalPlanInput)(nil),                                       // 26: aster.planning.v1.UpdateRecordNodePersonalPlanInput
-	(*NodePersonalPlanRevision)(nil),                                                // 27: aster.planning.v1.NodePersonalPlanRevision
-	(*RecordTaskNodeBindingRevision)(nil),                                           // 28: aster.planning.v1.RecordTaskNodeBindingRevision
-	(*RecordPlanScheduleOptions)(nil),                                               // 29: aster.planning.v1.RecordPlanScheduleOptions
-	(*RecordPlanScheduleChange)(nil),                                                // 30: aster.planning.v1.RecordPlanScheduleChange
-	(*RecordPlanScheduleExactSchedule)(nil),                                         // 31: aster.planning.v1.RecordPlanScheduleExactSchedule
-	(*RecordPlanDraftRevision)(nil),                                                 // 32: aster.planning.v1.RecordPlanDraftRevision
-	(*UpdateRecordPlanBaselineInput)(nil),                                           // 33: aster.planning.v1.UpdateRecordPlanBaselineInput
-	(*BatchCreateRecordPlanBaselinesInput)(nil),                                     // 34: aster.planning.v1.BatchCreateRecordPlanBaselinesInput
-	(*BatchCreateRecordPlanBaselineItem)(nil),                                       // 35: aster.planning.v1.BatchCreateRecordPlanBaselineItem
-	(*BatchCreateRecordPlanBaselinesResult)(nil),                                    // 36: aster.planning.v1.BatchCreateRecordPlanBaselinesResult
-	(*RecordPlanScheduleInput)(nil),                                                 // 37: aster.planning.v1.RecordPlanScheduleInput
-	(*ApplyRecordPlanScheduleInput)(nil),                                            // 38: aster.planning.v1.ApplyRecordPlanScheduleInput
-	(*UpdateRecordPlanDateRulesInput)(nil),                                          // 39: aster.planning.v1.UpdateRecordPlanDateRulesInput
-	(*ProjectCrossProjectDateRuleBindingsRevision)(nil),                             // 40: aster.planning.v1.ProjectCrossProjectDateRuleBindingsRevision
-	(*ProjectCrossProjectDateRuleBindings)(nil),                                     // 41: aster.planning.v1.ProjectCrossProjectDateRuleBindings
-	(*ReplaceProjectCrossProjectDateRuleBindingsInput)(nil),                         // 42: aster.planning.v1.ReplaceProjectCrossProjectDateRuleBindingsInput
-	(*PendingDateRuleRevision)(nil),                                                 // 43: aster.planning.v1.PendingDateRuleRevision
-	(*CrossProjectPlanScheduleDuration)(nil),                                        // 44: aster.planning.v1.CrossProjectPlanScheduleDuration
-	(*CrossProjectPlanScheduleOptions)(nil),                                         // 45: aster.planning.v1.CrossProjectPlanScheduleOptions
-	(*CrossProjectPlanScheduleChange)(nil),                                          // 46: aster.planning.v1.CrossProjectPlanScheduleChange
-	(*CrossProjectPlanScheduleInput)(nil),                                           // 47: aster.planning.v1.CrossProjectPlanScheduleInput
-	(*ApplyCrossProjectPlanScheduleInput)(nil),                                      // 48: aster.planning.v1.ApplyCrossProjectPlanScheduleInput
-	(*CrossProjectPlanSchedulePlanVersion)(nil),                                     // 49: aster.planning.v1.CrossProjectPlanSchedulePlanVersion
-	(*RecordPlanScheduleScope)(nil),                                                 // 50: aster.planning.v1.RecordPlanScheduleScope
-	(*CrossProjectPlanSchedulePreview)(nil),                                         // 51: aster.planning.v1.CrossProjectPlanSchedulePreview
-	(*CrossProjectPlanScheduleItem)(nil),                                            // 52: aster.planning.v1.CrossProjectPlanScheduleItem
-	(*CrossProjectPlanScheduleApplyResult)(nil),                                     // 53: aster.planning.v1.CrossProjectPlanScheduleApplyResult
-	(*WorkTimeEntryId)(nil),                                                         // 54: aster.planning.v1.WorkTimeEntryId
-	(*CreateWorkTimeEntryInput)(nil),                                                // 55: aster.planning.v1.CreateWorkTimeEntryInput
-	(*UpdateWorkTimeEntryInput)(nil),                                                // 56: aster.planning.v1.UpdateWorkTimeEntryInput
-	(*WorkTimeEntry)(nil),                                                           // 57: aster.planning.v1.WorkTimeEntry
-	(*WorkTimeEntryFields)(nil),                                                     // 58: aster.planning.v1.WorkTimeEntryFields
-	(*WorkTimeEntryPage)(nil),                                                       // 59: aster.planning.v1.WorkTimeEntryPage
-	(*MyWorkTimeOverview)(nil),                                                      // 60: aster.planning.v1.MyWorkTimeOverview
-	(*MyWorkTimeDay)(nil),                                                           // 61: aster.planning.v1.MyWorkTimeDay
-	(*WorkTimeSaturationPercent)(nil),                                               // 62: aster.planning.v1.WorkTimeSaturationPercent
-	(*MyWorkTimeEntry)(nil),                                                         // 63: aster.planning.v1.MyWorkTimeEntry
-	(*WorkTimeSummary)(nil),                                                         // 64: aster.planning.v1.WorkTimeSummary
-	(*WorkTimeSummaryGroup)(nil),                                                    // 65: aster.planning.v1.WorkTimeSummaryGroup
-	(*PlanningTeam_Fields2Value)(nil),                                               // 66: aster.planning.v1.PlanningTeam.Fields2Value
-	(*UpdateRecordNodePersonalPlanInput_ScheduleValue)(nil),                         // 67: aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue
-	(*UpdateRecordNodePersonalPlanInput_ScheduleValue_Case1Value)(nil),              // 68: aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue.Case1Value
-	(*RecordPlanScheduleOptions_DurationsItemValue)(nil),                            // 69: aster.planning.v1.RecordPlanScheduleOptions.DurationsItemValue
-	(*ApplyRecordPlanScheduleInput_Fields2Value)(nil),                               // 70: aster.planning.v1.ApplyRecordPlanScheduleInput.Fields2Value
-	(*UpdateRecordPlanDateRulesInput_RulesValue)(nil),                               // 71: aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue
-	(*UpdateRecordPlanDateRulesInput_RulesValue_ArrayValue)(nil),                    // 72: aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue.ArrayValue
-	(*ApplyCrossProjectPlanScheduleInput_Fields2Value)(nil),                         // 73: aster.planning.v1.ApplyCrossProjectPlanScheduleInput.Fields2Value
-	(*RecordPlanScheduleScope_PlansItemValue)(nil),                                  // 74: aster.planning.v1.RecordPlanScheduleScope.PlansItemValue
-	(*RecordPlanScheduleScope_PlansItemValue_Fields2Value)(nil),                     // 75: aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.Fields2Value
-	(*RecordPlanScheduleScope_PlansItemValue_Fields2Value_ActivitiesItemValue)(nil), // 76: aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.Fields2Value.ActivitiesItemValue
-	(*CrossProjectPlanSchedulePreview_PlansItemValue)(nil),                          // 77: aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue
-	(*CrossProjectPlanSchedulePreview_PlansItemValue_Fields2Value)(nil),             // 78: aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue.Fields2Value
-	(*CrossProjectPlanScheduleItem_Fields2Value)(nil),                               // 79: aster.planning.v1.CrossProjectPlanScheduleItem.Fields2Value
-	(*CrossProjectPlanScheduleApplyResult_PlansItemValue)(nil),                      // 80: aster.planning.v1.CrossProjectPlanScheduleApplyResult.PlansItemValue
-	(*CrossProjectPlanScheduleApplyResult_PlansItemValue_Fields2Value)(nil),         // 81: aster.planning.v1.CrossProjectPlanScheduleApplyResult.PlansItemValue.Fields2Value
-	(*v1.Id)(nil),                                      // 82: aster.common.v1.Id
-	(*v1.PlanningTeamUUID)(nil),                        // 83: aster.common.v1.PlanningTeamUUID
-	(*v11.RecordPlanNodeSchedule)(nil),                 // 84: aster.planning.v1.RecordPlanNodeSchedule
-	(*v11.RecordPlanMilestone)(nil),                    // 85: aster.planning.v1.RecordPlanMilestone
-	(*v1.NodeScheduleMode)(nil),                        // 86: aster.common.v1.NodeScheduleMode
-	(*v1.PlanActivityId)(nil),                          // 87: aster.common.v1.PlanActivityId
-	(*v11.RecordPlanPlannedDurationChange)(nil),        // 88: aster.planning.v1.RecordPlanPlannedDurationChange
-	(*v1.WorkItemId)(nil),                              // 89: aster.common.v1.WorkItemId
-	(*v11.RecordPlanBaselineSummary)(nil),              // 90: aster.planning.v1.RecordPlanBaselineSummary
-	(*v12.ProjectCrossProjectDateRuleBindingList)(nil), // 91: aster.common.v1.ProjectCrossProjectDateRuleBindingList
-	(*v12.ProjectCrossProjectDateRuleSlot)(nil),        // 92: aster.common.v1.ProjectCrossProjectDateRuleSlot
-	(*v11.CrossProjectPlanReference)(nil),              // 93: aster.planning.v1.CrossProjectPlanReference
-	(*v11.CrossProjectPlanEndpoint)(nil),               // 94: aster.planning.v1.CrossProjectPlanEndpoint
-	(*v11.RecordPlanScheduleItem)(nil),                 // 95: aster.planning.v1.RecordPlanScheduleItem
-	(structpb.NullValue)(0),                            // 96: google.protobuf.NullValue
-	(*v1.Schedule)(nil),                                // 97: aster.common.v1.Schedule
-	(*v11.RecordPlanDateRule)(nil),                     // 98: aster.planning.v1.RecordPlanDateRule
+	(*ScheduleScopeRevision)(nil),                                                   // 21: aster.planning.v1.ScheduleScopeRevision
+	(*UpdateRecordPlanInput)(nil),                                                   // 22: aster.planning.v1.UpdateRecordPlanInput
+	(*UpdateRecordNodePersonalPlanInput)(nil),                                       // 23: aster.planning.v1.UpdateRecordNodePersonalPlanInput
+	(*RecordPlanScheduleOptions)(nil),                                               // 24: aster.planning.v1.RecordPlanScheduleOptions
+	(*RecordPlanScheduleChange)(nil),                                                // 25: aster.planning.v1.RecordPlanScheduleChange
+	(*RecordPlanScheduleExactSchedule)(nil),                                         // 26: aster.planning.v1.RecordPlanScheduleExactSchedule
+	(*UpdateRecordPlanBaselineInput)(nil),                                           // 27: aster.planning.v1.UpdateRecordPlanBaselineInput
+	(*BatchCreateRecordPlanBaselinesInput)(nil),                                     // 28: aster.planning.v1.BatchCreateRecordPlanBaselinesInput
+	(*BatchCreateRecordPlanBaselineItem)(nil),                                       // 29: aster.planning.v1.BatchCreateRecordPlanBaselineItem
+	(*BatchCreateRecordPlanBaselinesResult)(nil),                                    // 30: aster.planning.v1.BatchCreateRecordPlanBaselinesResult
+	(*RecordPlanScheduleInput)(nil),                                                 // 31: aster.planning.v1.RecordPlanScheduleInput
+	(*ApplyRecordPlanScheduleInput)(nil),                                            // 32: aster.planning.v1.ApplyRecordPlanScheduleInput
+	(*UpdateRecordPlanDateRulesInput)(nil),                                          // 33: aster.planning.v1.UpdateRecordPlanDateRulesInput
+	(*ProjectCrossProjectDateRuleBindingsRevision)(nil),                             // 34: aster.planning.v1.ProjectCrossProjectDateRuleBindingsRevision
+	(*ProjectCrossProjectDateRuleBindings)(nil),                                     // 35: aster.planning.v1.ProjectCrossProjectDateRuleBindings
+	(*ReplaceProjectCrossProjectDateRuleBindingsInput)(nil),                         // 36: aster.planning.v1.ReplaceProjectCrossProjectDateRuleBindingsInput
+	(*CrossProjectPlanScheduleDuration)(nil),                                        // 37: aster.planning.v1.CrossProjectPlanScheduleDuration
+	(*CrossProjectPlanScheduleOptions)(nil),                                         // 38: aster.planning.v1.CrossProjectPlanScheduleOptions
+	(*CrossProjectPlanScheduleChange)(nil),                                          // 39: aster.planning.v1.CrossProjectPlanScheduleChange
+	(*CrossProjectPlanScheduleInput)(nil),                                           // 40: aster.planning.v1.CrossProjectPlanScheduleInput
+	(*ApplyCrossProjectPlanScheduleInput)(nil),                                      // 41: aster.planning.v1.ApplyCrossProjectPlanScheduleInput
+	(*CrossProjectPlanSchedulePlanVersion)(nil),                                     // 42: aster.planning.v1.CrossProjectPlanSchedulePlanVersion
+	(*RecordPlanScheduleScope)(nil),                                                 // 43: aster.planning.v1.RecordPlanScheduleScope
+	(*CrossProjectPlanSchedulePreview)(nil),                                         // 44: aster.planning.v1.CrossProjectPlanSchedulePreview
+	(*CrossProjectPlanScheduleItem)(nil),                                            // 45: aster.planning.v1.CrossProjectPlanScheduleItem
+	(*CrossProjectPlanScheduleApplyResult)(nil),                                     // 46: aster.planning.v1.CrossProjectPlanScheduleApplyResult
+	(*WorkTimeEntryId)(nil),                                                         // 47: aster.planning.v1.WorkTimeEntryId
+	(*CreateWorkTimeEntryInput)(nil),                                                // 48: aster.planning.v1.CreateWorkTimeEntryInput
+	(*UpdateWorkTimeEntryInput)(nil),                                                // 49: aster.planning.v1.UpdateWorkTimeEntryInput
+	(*WorkTimeEntry)(nil),                                                           // 50: aster.planning.v1.WorkTimeEntry
+	(*WorkTimeEntryFields)(nil),                                                     // 51: aster.planning.v1.WorkTimeEntryFields
+	(*WorkTimeEntryPage)(nil),                                                       // 52: aster.planning.v1.WorkTimeEntryPage
+	(*MyWorkTimeOverview)(nil),                                                      // 53: aster.planning.v1.MyWorkTimeOverview
+	(*MyWorkTimeDay)(nil),                                                           // 54: aster.planning.v1.MyWorkTimeDay
+	(*WorkTimeSaturationPercent)(nil),                                               // 55: aster.planning.v1.WorkTimeSaturationPercent
+	(*MyWorkTimeEntry)(nil),                                                         // 56: aster.planning.v1.MyWorkTimeEntry
+	(*WorkTimeSummary)(nil),                                                         // 57: aster.planning.v1.WorkTimeSummary
+	(*WorkTimeSummaryGroup)(nil),                                                    // 58: aster.planning.v1.WorkTimeSummaryGroup
+	(*PlanningTeam_Fields2Value)(nil),                                               // 59: aster.planning.v1.PlanningTeam.Fields2Value
+	(*UpdateRecordNodePersonalPlanInput_ScheduleValue)(nil),                         // 60: aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue
+	(*UpdateRecordNodePersonalPlanInput_ScheduleValue_Case1Value)(nil),              // 61: aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue.Case1Value
+	(*RecordPlanScheduleOptions_DurationsItemValue)(nil),                            // 62: aster.planning.v1.RecordPlanScheduleOptions.DurationsItemValue
+	(*ApplyRecordPlanScheduleInput_Fields2Value)(nil),                               // 63: aster.planning.v1.ApplyRecordPlanScheduleInput.Fields2Value
+	(*UpdateRecordPlanDateRulesInput_RulesValue)(nil),                               // 64: aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue
+	(*UpdateRecordPlanDateRulesInput_RulesValue_ArrayValue)(nil),                    // 65: aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue.ArrayValue
+	(*ApplyCrossProjectPlanScheduleInput_Fields2Value)(nil),                         // 66: aster.planning.v1.ApplyCrossProjectPlanScheduleInput.Fields2Value
+	(*RecordPlanScheduleScope_PlansItemValue)(nil),                                  // 67: aster.planning.v1.RecordPlanScheduleScope.PlansItemValue
+	(*RecordPlanScheduleScope_PlansItemValue_Fields2Value)(nil),                     // 68: aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.Fields2Value
+	(*RecordPlanScheduleScope_PlansItemValue_Fields2Value_ActivitiesItemValue)(nil), // 69: aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.Fields2Value.ActivitiesItemValue
+	(*CrossProjectPlanSchedulePreview_PlansItemValue)(nil),                          // 70: aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue
+	(*CrossProjectPlanSchedulePreview_PlansItemValue_Fields2Value)(nil),             // 71: aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue.Fields2Value
+	(*CrossProjectPlanScheduleItem_Fields2Value)(nil),                               // 72: aster.planning.v1.CrossProjectPlanScheduleItem.Fields2Value
+	(*CrossProjectPlanScheduleApplyResult_PlansItemValue)(nil),                      // 73: aster.planning.v1.CrossProjectPlanScheduleApplyResult.PlansItemValue
+	(*CrossProjectPlanScheduleApplyResult_PlansItemValue_Fields2Value)(nil),         // 74: aster.planning.v1.CrossProjectPlanScheduleApplyResult.PlansItemValue.Fields2Value
+	(*v11.Id)(nil),                                     // 75: aster.common.v1.Id
+	(*v11.PlanningTeamUUID)(nil),                       // 76: aster.common.v1.PlanningTeamUUID
+	(*v1.RecordPlanNodeSchedule)(nil),                  // 77: aster.planning.v1.RecordPlanNodeSchedule
+	(*v1.RecordPlanMilestone)(nil),                     // 78: aster.planning.v1.RecordPlanMilestone
+	(*v11.NodeScheduleMode)(nil),                       // 79: aster.common.v1.NodeScheduleMode
+	(*v11.PlanActivityId)(nil),                         // 80: aster.common.v1.PlanActivityId
+	(*v1.RecordPlanPlannedDurationChange)(nil),         // 81: aster.planning.v1.RecordPlanPlannedDurationChange
+	(*v11.WorkItemId)(nil),                             // 82: aster.common.v1.WorkItemId
+	(*v1.RecordPlanBaselineSummary)(nil),               // 83: aster.planning.v1.RecordPlanBaselineSummary
+	(*v12.ProjectCrossProjectDateRuleBindingList)(nil), // 84: aster.common.v1.ProjectCrossProjectDateRuleBindingList
+	(*v12.ProjectCrossProjectDateRuleSlot)(nil),        // 85: aster.common.v1.ProjectCrossProjectDateRuleSlot
+	(*v1.CrossProjectPlanReference)(nil),               // 86: aster.planning.v1.CrossProjectPlanReference
+	(*v1.CrossProjectPlanEndpoint)(nil),                // 87: aster.planning.v1.CrossProjectPlanEndpoint
+	(*v1.RecordPlanScheduleItem)(nil),                  // 88: aster.planning.v1.RecordPlanScheduleItem
+	(structpb.NullValue)(0),                            // 89: google.protobuf.NullValue
+	(*v11.Schedule)(nil),                               // 90: aster.common.v1.Schedule
+	(*v1.RecordPlanDateRule)(nil),                      // 91: aster.planning.v1.RecordPlanDateRule
 }
 var file_business_planning_v1_models_proto_depIdxs = []int32{
 	8,  // 0: aster.planning.v1.HolidayCalendar.days:type_name -> aster.planning.v1.HolidayCalendarDay
@@ -5725,78 +5699,78 @@ var file_business_planning_v1_models_proto_depIdxs = []int32{
 	0,  // 3: aster.planning.v1.PlanningTeamVisibility.value:type_name -> aster.planning.v1.PlanningTeamVisibility.ValueKind
 	13, // 4: aster.planning.v1.PlanningTeamSummary.visibility:type_name -> aster.planning.v1.PlanningTeamVisibility
 	14, // 5: aster.planning.v1.PlanningTeam.planningTeamSummary:type_name -> aster.planning.v1.PlanningTeamSummary
-	66, // 6: aster.planning.v1.PlanningTeam.fields2:type_name -> aster.planning.v1.PlanningTeam.Fields2Value
+	59, // 6: aster.planning.v1.PlanningTeam.fields2:type_name -> aster.planning.v1.PlanningTeam.Fields2Value
 	13, // 7: aster.planning.v1.PlanningTeamInput.visibility:type_name -> aster.planning.v1.PlanningTeamVisibility
-	82, // 8: aster.planning.v1.PlanningTeamInput.spaceIds:type_name -> aster.common.v1.Id
-	82, // 9: aster.planning.v1.PlanningTeamInput.memberIds:type_name -> aster.common.v1.Id
-	83, // 10: aster.planning.v1.PlanningTeamInput.departmentIds:type_name -> aster.common.v1.PlanningTeamUUID
+	75, // 8: aster.planning.v1.PlanningTeamInput.spaceIds:type_name -> aster.common.v1.Id
+	75, // 9: aster.planning.v1.PlanningTeamInput.memberIds:type_name -> aster.common.v1.Id
+	76, // 10: aster.planning.v1.PlanningTeamInput.departmentIds:type_name -> aster.common.v1.PlanningTeamUUID
 	12, // 11: aster.planning.v1.TenantWorkCalendar.base:type_name -> aster.planning.v1.TenantWorkCalendarSettings
 	12, // 12: aster.planning.v1.TenantWorkCalendarInput.base:type_name -> aster.planning.v1.TenantWorkCalendarSettings
-	84, // 13: aster.planning.v1.RecordPlanSettings.nodeSchedules:type_name -> aster.planning.v1.RecordPlanNodeSchedule
-	85, // 14: aster.planning.v1.RecordPlanSettings.milestones:type_name -> aster.planning.v1.RecordPlanMilestone
-	84, // 15: aster.planning.v1.UpdateRecordPlanInput.nodeSchedules:type_name -> aster.planning.v1.RecordPlanNodeSchedule
-	85, // 16: aster.planning.v1.UpdateRecordPlanInput.milestones:type_name -> aster.planning.v1.RecordPlanMilestone
-	86, // 17: aster.planning.v1.UpdateRecordNodePersonalPlanInput.mode:type_name -> aster.common.v1.NodeScheduleMode
-	67, // 18: aster.planning.v1.UpdateRecordNodePersonalPlanInput.schedule:type_name -> aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue
+	77, // 13: aster.planning.v1.RecordPlanSettings.nodeSchedules:type_name -> aster.planning.v1.RecordPlanNodeSchedule
+	78, // 14: aster.planning.v1.RecordPlanSettings.milestones:type_name -> aster.planning.v1.RecordPlanMilestone
+	77, // 15: aster.planning.v1.UpdateRecordPlanInput.nodeSchedules:type_name -> aster.planning.v1.RecordPlanNodeSchedule
+	78, // 16: aster.planning.v1.UpdateRecordPlanInput.milestones:type_name -> aster.planning.v1.RecordPlanMilestone
+	79, // 17: aster.planning.v1.UpdateRecordNodePersonalPlanInput.mode:type_name -> aster.common.v1.NodeScheduleMode
+	60, // 18: aster.planning.v1.UpdateRecordNodePersonalPlanInput.schedule:type_name -> aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue
 	1,  // 19: aster.planning.v1.RecordPlanScheduleOptions.direction:type_name -> aster.planning.v1.RecordPlanScheduleOptions.DirectionKind
-	69, // 20: aster.planning.v1.RecordPlanScheduleOptions.durations:type_name -> aster.planning.v1.RecordPlanScheduleOptions.DurationsItemValue
-	87, // 21: aster.planning.v1.RecordPlanScheduleOptions.fixedRowIds:type_name -> aster.common.v1.PlanActivityId
-	30, // 22: aster.planning.v1.RecordPlanScheduleOptions.change:type_name -> aster.planning.v1.RecordPlanScheduleChange
-	88, // 23: aster.planning.v1.RecordPlanScheduleChange.plannedDuration:type_name -> aster.planning.v1.RecordPlanPlannedDurationChange
-	87, // 24: aster.planning.v1.RecordPlanScheduleChange.keepRowIds:type_name -> aster.common.v1.PlanActivityId
-	31, // 25: aster.planning.v1.RecordPlanScheduleChange.schedule:type_name -> aster.planning.v1.RecordPlanScheduleExactSchedule
-	89, // 26: aster.planning.v1.BatchCreateRecordPlanBaselinesInput.recordIds:type_name -> aster.common.v1.WorkItemId
-	90, // 27: aster.planning.v1.BatchCreateRecordPlanBaselineItem.baseline:type_name -> aster.planning.v1.RecordPlanBaselineSummary
-	35, // 28: aster.planning.v1.BatchCreateRecordPlanBaselinesResult.items:type_name -> aster.planning.v1.BatchCreateRecordPlanBaselineItem
-	29, // 29: aster.planning.v1.RecordPlanScheduleInput.recordPlanScheduleOptions:type_name -> aster.planning.v1.RecordPlanScheduleOptions
-	29, // 30: aster.planning.v1.ApplyRecordPlanScheduleInput.recordPlanScheduleOptions:type_name -> aster.planning.v1.RecordPlanScheduleOptions
-	70, // 31: aster.planning.v1.ApplyRecordPlanScheduleInput.fields2:type_name -> aster.planning.v1.ApplyRecordPlanScheduleInput.Fields2Value
-	71, // 32: aster.planning.v1.UpdateRecordPlanDateRulesInput.rules:type_name -> aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue
-	91, // 33: aster.planning.v1.ProjectCrossProjectDateRuleBindings.bindings:type_name -> aster.common.v1.ProjectCrossProjectDateRuleBindingList
-	92, // 34: aster.planning.v1.ProjectCrossProjectDateRuleBindings.slots:type_name -> aster.common.v1.ProjectCrossProjectDateRuleSlot
-	92, // 35: aster.planning.v1.ProjectCrossProjectDateRuleBindings.unavailable:type_name -> aster.common.v1.ProjectCrossProjectDateRuleSlot
-	91, // 36: aster.planning.v1.ReplaceProjectCrossProjectDateRuleBindingsInput.bindings:type_name -> aster.common.v1.ProjectCrossProjectDateRuleBindingList
-	93, // 37: aster.planning.v1.CrossProjectPlanScheduleOptions.plans:type_name -> aster.planning.v1.CrossProjectPlanReference
+	62, // 20: aster.planning.v1.RecordPlanScheduleOptions.durations:type_name -> aster.planning.v1.RecordPlanScheduleOptions.DurationsItemValue
+	80, // 21: aster.planning.v1.RecordPlanScheduleOptions.fixedRowIds:type_name -> aster.common.v1.PlanActivityId
+	25, // 22: aster.planning.v1.RecordPlanScheduleOptions.change:type_name -> aster.planning.v1.RecordPlanScheduleChange
+	81, // 23: aster.planning.v1.RecordPlanScheduleChange.plannedDuration:type_name -> aster.planning.v1.RecordPlanPlannedDurationChange
+	80, // 24: aster.planning.v1.RecordPlanScheduleChange.keepRowIds:type_name -> aster.common.v1.PlanActivityId
+	26, // 25: aster.planning.v1.RecordPlanScheduleChange.schedule:type_name -> aster.planning.v1.RecordPlanScheduleExactSchedule
+	82, // 26: aster.planning.v1.BatchCreateRecordPlanBaselinesInput.recordIds:type_name -> aster.common.v1.WorkItemId
+	83, // 27: aster.planning.v1.BatchCreateRecordPlanBaselineItem.baseline:type_name -> aster.planning.v1.RecordPlanBaselineSummary
+	29, // 28: aster.planning.v1.BatchCreateRecordPlanBaselinesResult.items:type_name -> aster.planning.v1.BatchCreateRecordPlanBaselineItem
+	24, // 29: aster.planning.v1.RecordPlanScheduleInput.recordPlanScheduleOptions:type_name -> aster.planning.v1.RecordPlanScheduleOptions
+	24, // 30: aster.planning.v1.ApplyRecordPlanScheduleInput.recordPlanScheduleOptions:type_name -> aster.planning.v1.RecordPlanScheduleOptions
+	63, // 31: aster.planning.v1.ApplyRecordPlanScheduleInput.fields2:type_name -> aster.planning.v1.ApplyRecordPlanScheduleInput.Fields2Value
+	64, // 32: aster.planning.v1.UpdateRecordPlanDateRulesInput.rules:type_name -> aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue
+	84, // 33: aster.planning.v1.ProjectCrossProjectDateRuleBindings.bindings:type_name -> aster.common.v1.ProjectCrossProjectDateRuleBindingList
+	85, // 34: aster.planning.v1.ProjectCrossProjectDateRuleBindings.slots:type_name -> aster.common.v1.ProjectCrossProjectDateRuleSlot
+	85, // 35: aster.planning.v1.ProjectCrossProjectDateRuleBindings.unavailable:type_name -> aster.common.v1.ProjectCrossProjectDateRuleSlot
+	84, // 36: aster.planning.v1.ReplaceProjectCrossProjectDateRuleBindingsInput.bindings:type_name -> aster.common.v1.ProjectCrossProjectDateRuleBindingList
+	86, // 37: aster.planning.v1.CrossProjectPlanScheduleOptions.plans:type_name -> aster.planning.v1.CrossProjectPlanReference
 	2,  // 38: aster.planning.v1.CrossProjectPlanScheduleOptions.direction:type_name -> aster.planning.v1.CrossProjectPlanScheduleOptions.DirectionKind
-	94, // 39: aster.planning.v1.CrossProjectPlanScheduleOptions.fixed:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
-	44, // 40: aster.planning.v1.CrossProjectPlanScheduleOptions.durations:type_name -> aster.planning.v1.CrossProjectPlanScheduleDuration
-	46, // 41: aster.planning.v1.CrossProjectPlanScheduleOptions.change:type_name -> aster.planning.v1.CrossProjectPlanScheduleChange
-	88, // 42: aster.planning.v1.CrossProjectPlanScheduleChange.plannedDuration:type_name -> aster.planning.v1.RecordPlanPlannedDurationChange
-	94, // 43: aster.planning.v1.CrossProjectPlanScheduleChange.keep:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
-	31, // 44: aster.planning.v1.CrossProjectPlanScheduleChange.schedule:type_name -> aster.planning.v1.RecordPlanScheduleExactSchedule
-	45, // 45: aster.planning.v1.CrossProjectPlanScheduleInput.crossProjectPlanScheduleOptions:type_name -> aster.planning.v1.CrossProjectPlanScheduleOptions
-	45, // 46: aster.planning.v1.ApplyCrossProjectPlanScheduleInput.crossProjectPlanScheduleOptions:type_name -> aster.planning.v1.CrossProjectPlanScheduleOptions
-	73, // 47: aster.planning.v1.ApplyCrossProjectPlanScheduleInput.fields2:type_name -> aster.planning.v1.ApplyCrossProjectPlanScheduleInput.Fields2Value
+	87, // 39: aster.planning.v1.CrossProjectPlanScheduleOptions.fixed:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
+	37, // 40: aster.planning.v1.CrossProjectPlanScheduleOptions.durations:type_name -> aster.planning.v1.CrossProjectPlanScheduleDuration
+	39, // 41: aster.planning.v1.CrossProjectPlanScheduleOptions.change:type_name -> aster.planning.v1.CrossProjectPlanScheduleChange
+	81, // 42: aster.planning.v1.CrossProjectPlanScheduleChange.plannedDuration:type_name -> aster.planning.v1.RecordPlanPlannedDurationChange
+	87, // 43: aster.planning.v1.CrossProjectPlanScheduleChange.keep:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
+	26, // 44: aster.planning.v1.CrossProjectPlanScheduleChange.schedule:type_name -> aster.planning.v1.RecordPlanScheduleExactSchedule
+	38, // 45: aster.planning.v1.CrossProjectPlanScheduleInput.crossProjectPlanScheduleOptions:type_name -> aster.planning.v1.CrossProjectPlanScheduleOptions
+	38, // 46: aster.planning.v1.ApplyCrossProjectPlanScheduleInput.crossProjectPlanScheduleOptions:type_name -> aster.planning.v1.CrossProjectPlanScheduleOptions
+	66, // 47: aster.planning.v1.ApplyCrossProjectPlanScheduleInput.fields2:type_name -> aster.planning.v1.ApplyCrossProjectPlanScheduleInput.Fields2Value
 	3,  // 48: aster.planning.v1.RecordPlanScheduleScope.mode:type_name -> aster.planning.v1.RecordPlanScheduleScope.ModeKind
-	74, // 49: aster.planning.v1.RecordPlanScheduleScope.plans:type_name -> aster.planning.v1.RecordPlanScheduleScope.PlansItemValue
-	77, // 50: aster.planning.v1.CrossProjectPlanSchedulePreview.plans:type_name -> aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue
-	95, // 51: aster.planning.v1.CrossProjectPlanScheduleItem.recordPlanScheduleItem:type_name -> aster.planning.v1.RecordPlanScheduleItem
-	79, // 52: aster.planning.v1.CrossProjectPlanScheduleItem.fields2:type_name -> aster.planning.v1.CrossProjectPlanScheduleItem.Fields2Value
-	80, // 53: aster.planning.v1.CrossProjectPlanScheduleApplyResult.plans:type_name -> aster.planning.v1.CrossProjectPlanScheduleApplyResult.PlansItemValue
-	58, // 54: aster.planning.v1.WorkTimeEntry.base:type_name -> aster.planning.v1.WorkTimeEntryFields
-	57, // 55: aster.planning.v1.WorkTimeEntryPage.items:type_name -> aster.planning.v1.WorkTimeEntry
-	61, // 56: aster.planning.v1.MyWorkTimeOverview.days:type_name -> aster.planning.v1.MyWorkTimeDay
-	63, // 57: aster.planning.v1.MyWorkTimeOverview.items:type_name -> aster.planning.v1.MyWorkTimeEntry
-	58, // 58: aster.planning.v1.MyWorkTimeEntry.base:type_name -> aster.planning.v1.WorkTimeEntryFields
-	65, // 59: aster.planning.v1.WorkTimeSummary.groups:type_name -> aster.planning.v1.WorkTimeSummaryGroup
-	82, // 60: aster.planning.v1.PlanningTeam.Fields2Value.memberIds:type_name -> aster.common.v1.Id
-	83, // 61: aster.planning.v1.PlanningTeam.Fields2Value.departmentIds:type_name -> aster.common.v1.PlanningTeamUUID
-	82, // 62: aster.planning.v1.PlanningTeam.Fields2Value.spaceIds:type_name -> aster.common.v1.Id
-	68, // 63: aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue.case1:type_name -> aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue.Case1Value
-	96, // 64: aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue.null:type_name -> google.protobuf.NullValue
-	97, // 65: aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue.Case1Value.schedule:type_name -> aster.common.v1.Schedule
-	96, // 66: aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue.null:type_name -> google.protobuf.NullValue
-	72, // 67: aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue.array:type_name -> aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue.ArrayValue
-	98, // 68: aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue.ArrayValue.value:type_name -> aster.planning.v1.RecordPlanDateRule
-	49, // 69: aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.crossProjectPlanSchedulePlanVersion:type_name -> aster.planning.v1.CrossProjectPlanSchedulePlanVersion
-	75, // 70: aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.fields2:type_name -> aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.Fields2Value
-	76, // 71: aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.Fields2Value.activities:type_name -> aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.Fields2Value.ActivitiesItemValue
-	49, // 72: aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue.crossProjectPlanSchedulePlanVersion:type_name -> aster.planning.v1.CrossProjectPlanSchedulePlanVersion
-	78, // 73: aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue.fields2:type_name -> aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue.Fields2Value
-	52, // 74: aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue.Fields2Value.items:type_name -> aster.planning.v1.CrossProjectPlanScheduleItem
-	94, // 75: aster.planning.v1.CrossProjectPlanScheduleItem.Fields2Value.relatedActivities:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
-	49, // 76: aster.planning.v1.CrossProjectPlanScheduleApplyResult.PlansItemValue.crossProjectPlanSchedulePlanVersion:type_name -> aster.planning.v1.CrossProjectPlanSchedulePlanVersion
-	81, // 77: aster.planning.v1.CrossProjectPlanScheduleApplyResult.PlansItemValue.fields2:type_name -> aster.planning.v1.CrossProjectPlanScheduleApplyResult.PlansItemValue.Fields2Value
+	67, // 49: aster.planning.v1.RecordPlanScheduleScope.plans:type_name -> aster.planning.v1.RecordPlanScheduleScope.PlansItemValue
+	70, // 50: aster.planning.v1.CrossProjectPlanSchedulePreview.plans:type_name -> aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue
+	88, // 51: aster.planning.v1.CrossProjectPlanScheduleItem.recordPlanScheduleItem:type_name -> aster.planning.v1.RecordPlanScheduleItem
+	72, // 52: aster.planning.v1.CrossProjectPlanScheduleItem.fields2:type_name -> aster.planning.v1.CrossProjectPlanScheduleItem.Fields2Value
+	73, // 53: aster.planning.v1.CrossProjectPlanScheduleApplyResult.plans:type_name -> aster.planning.v1.CrossProjectPlanScheduleApplyResult.PlansItemValue
+	51, // 54: aster.planning.v1.WorkTimeEntry.base:type_name -> aster.planning.v1.WorkTimeEntryFields
+	50, // 55: aster.planning.v1.WorkTimeEntryPage.items:type_name -> aster.planning.v1.WorkTimeEntry
+	54, // 56: aster.planning.v1.MyWorkTimeOverview.days:type_name -> aster.planning.v1.MyWorkTimeDay
+	56, // 57: aster.planning.v1.MyWorkTimeOverview.items:type_name -> aster.planning.v1.MyWorkTimeEntry
+	51, // 58: aster.planning.v1.MyWorkTimeEntry.base:type_name -> aster.planning.v1.WorkTimeEntryFields
+	58, // 59: aster.planning.v1.WorkTimeSummary.groups:type_name -> aster.planning.v1.WorkTimeSummaryGroup
+	75, // 60: aster.planning.v1.PlanningTeam.Fields2Value.memberIds:type_name -> aster.common.v1.Id
+	76, // 61: aster.planning.v1.PlanningTeam.Fields2Value.departmentIds:type_name -> aster.common.v1.PlanningTeamUUID
+	75, // 62: aster.planning.v1.PlanningTeam.Fields2Value.spaceIds:type_name -> aster.common.v1.Id
+	61, // 63: aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue.case1:type_name -> aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue.Case1Value
+	89, // 64: aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue.null:type_name -> google.protobuf.NullValue
+	90, // 65: aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue.Case1Value.schedule:type_name -> aster.common.v1.Schedule
+	89, // 66: aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue.null:type_name -> google.protobuf.NullValue
+	65, // 67: aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue.array:type_name -> aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue.ArrayValue
+	91, // 68: aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue.ArrayValue.value:type_name -> aster.planning.v1.RecordPlanDateRule
+	42, // 69: aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.crossProjectPlanSchedulePlanVersion:type_name -> aster.planning.v1.CrossProjectPlanSchedulePlanVersion
+	68, // 70: aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.fields2:type_name -> aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.Fields2Value
+	69, // 71: aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.Fields2Value.activities:type_name -> aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.Fields2Value.ActivitiesItemValue
+	42, // 72: aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue.crossProjectPlanSchedulePlanVersion:type_name -> aster.planning.v1.CrossProjectPlanSchedulePlanVersion
+	71, // 73: aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue.fields2:type_name -> aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue.Fields2Value
+	45, // 74: aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue.Fields2Value.items:type_name -> aster.planning.v1.CrossProjectPlanScheduleItem
+	87, // 75: aster.planning.v1.CrossProjectPlanScheduleItem.Fields2Value.relatedActivities:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
+	42, // 76: aster.planning.v1.CrossProjectPlanScheduleApplyResult.PlansItemValue.crossProjectPlanSchedulePlanVersion:type_name -> aster.planning.v1.CrossProjectPlanSchedulePlanVersion
+	74, // 77: aster.planning.v1.CrossProjectPlanScheduleApplyResult.PlansItemValue.fields2:type_name -> aster.planning.v1.CrossProjectPlanScheduleApplyResult.PlansItemValue.Fields2Value
 	78, // [78:78] is the sub-list for method output_type
 	78, // [78:78] is the sub-list for method input_type
 	78, // [78:78] is the sub-list for extension type_name
@@ -5833,56 +5807,49 @@ func file_business_planning_v1_models_proto_init() {
 	file_business_planning_v1_models_proto_msgTypes[23].OneofWrappers = []any{}
 	file_business_planning_v1_models_proto_msgTypes[24].OneofWrappers = []any{}
 	file_business_planning_v1_models_proto_msgTypes[25].OneofWrappers = []any{}
-	file_business_planning_v1_models_proto_msgTypes[26].OneofWrappers = []any{}
-	file_business_planning_v1_models_proto_msgTypes[27].OneofWrappers = []any{}
-	file_business_planning_v1_models_proto_msgTypes[28].OneofWrappers = []any{}
 	file_business_planning_v1_models_proto_msgTypes[29].OneofWrappers = []any{}
 	file_business_planning_v1_models_proto_msgTypes[30].OneofWrappers = []any{}
 	file_business_planning_v1_models_proto_msgTypes[31].OneofWrappers = []any{}
+	file_business_planning_v1_models_proto_msgTypes[32].OneofWrappers = []any{}
+	file_business_planning_v1_models_proto_msgTypes[33].OneofWrappers = []any{}
+	file_business_planning_v1_models_proto_msgTypes[34].OneofWrappers = []any{}
 	file_business_planning_v1_models_proto_msgTypes[35].OneofWrappers = []any{}
-	file_business_planning_v1_models_proto_msgTypes[36].OneofWrappers = []any{}
-	file_business_planning_v1_models_proto_msgTypes[37].OneofWrappers = []any{}
 	file_business_planning_v1_models_proto_msgTypes[38].OneofWrappers = []any{}
 	file_business_planning_v1_models_proto_msgTypes[39].OneofWrappers = []any{}
 	file_business_planning_v1_models_proto_msgTypes[40].OneofWrappers = []any{}
-	file_business_planning_v1_models_proto_msgTypes[41].OneofWrappers = []any{}
 	file_business_planning_v1_models_proto_msgTypes[42].OneofWrappers = []any{}
+	file_business_planning_v1_models_proto_msgTypes[43].OneofWrappers = []any{}
+	file_business_planning_v1_models_proto_msgTypes[44].OneofWrappers = []any{}
 	file_business_planning_v1_models_proto_msgTypes[45].OneofWrappers = []any{}
-	file_business_planning_v1_models_proto_msgTypes[46].OneofWrappers = []any{}
 	file_business_planning_v1_models_proto_msgTypes[47].OneofWrappers = []any{}
+	file_business_planning_v1_models_proto_msgTypes[48].OneofWrappers = []any{}
 	file_business_planning_v1_models_proto_msgTypes[49].OneofWrappers = []any{}
 	file_business_planning_v1_models_proto_msgTypes[50].OneofWrappers = []any{}
 	file_business_planning_v1_models_proto_msgTypes[51].OneofWrappers = []any{}
 	file_business_planning_v1_models_proto_msgTypes[52].OneofWrappers = []any{}
+	file_business_planning_v1_models_proto_msgTypes[53].OneofWrappers = []any{}
 	file_business_planning_v1_models_proto_msgTypes[54].OneofWrappers = []any{}
-	file_business_planning_v1_models_proto_msgTypes[55].OneofWrappers = []any{}
-	file_business_planning_v1_models_proto_msgTypes[56].OneofWrappers = []any{}
-	file_business_planning_v1_models_proto_msgTypes[57].OneofWrappers = []any{}
-	file_business_planning_v1_models_proto_msgTypes[58].OneofWrappers = []any{}
-	file_business_planning_v1_models_proto_msgTypes[59].OneofWrappers = []any{}
-	file_business_planning_v1_models_proto_msgTypes[60].OneofWrappers = []any{}
-	file_business_planning_v1_models_proto_msgTypes[61].OneofWrappers = []any{}
-	file_business_planning_v1_models_proto_msgTypes[63].OneofWrappers = []any{
+	file_business_planning_v1_models_proto_msgTypes[56].OneofWrappers = []any{
 		(*UpdateRecordNodePersonalPlanInput_ScheduleValue_Case1)(nil),
 		(*UpdateRecordNodePersonalPlanInput_ScheduleValue_Null)(nil),
 	}
-	file_business_planning_v1_models_proto_msgTypes[65].OneofWrappers = []any{}
-	file_business_planning_v1_models_proto_msgTypes[66].OneofWrappers = []any{}
-	file_business_planning_v1_models_proto_msgTypes[67].OneofWrappers = []any{
+	file_business_planning_v1_models_proto_msgTypes[58].OneofWrappers = []any{}
+	file_business_planning_v1_models_proto_msgTypes[59].OneofWrappers = []any{}
+	file_business_planning_v1_models_proto_msgTypes[60].OneofWrappers = []any{
 		(*UpdateRecordPlanDateRulesInput_RulesValue_Null)(nil),
 		(*UpdateRecordPlanDateRulesInput_RulesValue_Array)(nil),
 	}
-	file_business_planning_v1_models_proto_msgTypes[69].OneofWrappers = []any{}
-	file_business_planning_v1_models_proto_msgTypes[71].OneofWrappers = []any{}
-	file_business_planning_v1_models_proto_msgTypes[72].OneofWrappers = []any{}
-	file_business_planning_v1_models_proto_msgTypes[77].OneofWrappers = []any{}
+	file_business_planning_v1_models_proto_msgTypes[62].OneofWrappers = []any{}
+	file_business_planning_v1_models_proto_msgTypes[64].OneofWrappers = []any{}
+	file_business_planning_v1_models_proto_msgTypes[65].OneofWrappers = []any{}
+	file_business_planning_v1_models_proto_msgTypes[70].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_business_planning_v1_models_proto_rawDesc), len(file_business_planning_v1_models_proto_rawDesc)),
 			NumEnums:      4,
-			NumMessages:   78,
+			NumMessages:   71,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

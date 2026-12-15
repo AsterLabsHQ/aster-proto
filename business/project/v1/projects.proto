@@ -2,13 +2,13 @@ syntax = "proto3";
 
 package aster.project.v1;
 
-import public "openapi/project/v1/projects.proto";
+import public "common/project/v1/projects.proto";
 import "business/common/v1/models.proto";
 import "business/project/v1/models.proto";
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
-import "openapi/common/v1/models.proto";
-import "openapi/common/v1/options.proto";
+import "common/v1/models.proto";
+import "common/v1/options.proto";
 
 option go_package = "github.com/AsterLabsHQ/aster-proto/business/project/v1;projectv1";
 

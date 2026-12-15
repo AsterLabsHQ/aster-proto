@@ -7,7 +7,7 @@
 package identityv1
 
 import (
-	_ "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
+	_ "github.com/AsterLabsHQ/aster-proto/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -123,7 +123,7 @@ var File_openapi_oauth_v1_applications_proto protoreflect.FileDescriptor
 
 const file_openapi_oauth_v1_applications_proto_rawDesc = "" +
 	"\n" +
-	"#openapi/oauth/v1/applications.proto\x12\x11aster.identity.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1dopenapi/oauth/v1/models.proto\x1a\x1fopenapi/common/v1/options.proto\"\xc4\x02\n" +
+	"#openapi/oauth/v1/applications.proto\x12\x11aster.identity.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1dopenapi/oauth/v1/models.proto\x1a\x17common/v1/options.proto\"\xc4\x02\n" +
 	"\"IssueApplicationAccessTokenRequest\x12S\n" +
 	"\x04body\x18\x01 \x01(\v2?.aster.identity.v1.IssueApplicationAccessTokenRequest.BodyValueR\x04body\x1a\xc8\x01\n" +
 	"\tBodyValue\x12K\n" +

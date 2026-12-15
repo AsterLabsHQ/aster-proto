@@ -7,7 +7,7 @@
 package commonv1
 
 import (
-	v1 "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
+	v1 "github.com/AsterLabsHQ/aster-proto/common/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -21,6 +21,585 @@ const (
 	// Verify that runtime/protoimpl is sufficiently up-to-date.
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
+
+// Symbols defined in public import of common/v1/models.proto.
+
+type ProjectCrossProjectDateRulePreset_DirectionKind = v1.ProjectCrossProjectDateRulePreset_DirectionKind
+
+const ProjectCrossProjectDateRulePreset_DIRECTION_UNSPECIFIED = v1.ProjectCrossProjectDateRulePreset_DIRECTION_UNSPECIFIED
+const ProjectCrossProjectDateRulePreset_DIRECTION_PEER_TO_LOCAL = v1.ProjectCrossProjectDateRulePreset_DIRECTION_PEER_TO_LOCAL
+const ProjectCrossProjectDateRulePreset_DIRECTION_LOCAL_TO_PEER = v1.ProjectCrossProjectDateRulePreset_DIRECTION_LOCAL_TO_PEER
+
+var ProjectCrossProjectDateRulePreset_DirectionKind_name = v1.ProjectCrossProjectDateRulePreset_DirectionKind_name
+var ProjectCrossProjectDateRulePreset_DirectionKind_value = v1.ProjectCrossProjectDateRulePreset_DirectionKind_value
+
+type CrossSpaceRelatedViewFilter_OperatorKind = v1.CrossSpaceRelatedViewFilter_OperatorKind
+
+const CrossSpaceRelatedViewFilter_OPERATOR_UNSPECIFIED = v1.CrossSpaceRelatedViewFilter_OPERATOR_UNSPECIFIED
+const CrossSpaceRelatedViewFilter_OPERATOR_EQ = v1.CrossSpaceRelatedViewFilter_OPERATOR_EQ
+const CrossSpaceRelatedViewFilter_OPERATOR_NE = v1.CrossSpaceRelatedViewFilter_OPERATOR_NE
+const CrossSpaceRelatedViewFilter_OPERATOR_LT = v1.CrossSpaceRelatedViewFilter_OPERATOR_LT
+const CrossSpaceRelatedViewFilter_OPERATOR_LTE = v1.CrossSpaceRelatedViewFilter_OPERATOR_LTE
+const CrossSpaceRelatedViewFilter_OPERATOR_GT = v1.CrossSpaceRelatedViewFilter_OPERATOR_GT
+const CrossSpaceRelatedViewFilter_OPERATOR_GTE = v1.CrossSpaceRelatedViewFilter_OPERATOR_GTE
+const CrossSpaceRelatedViewFilter_OPERATOR_CONTAINS = v1.CrossSpaceRelatedViewFilter_OPERATOR_CONTAINS
+const CrossSpaceRelatedViewFilter_OPERATOR_IS_EMPTY = v1.CrossSpaceRelatedViewFilter_OPERATOR_IS_EMPTY
+const CrossSpaceRelatedViewFilter_OPERATOR_IS_SET = v1.CrossSpaceRelatedViewFilter_OPERATOR_IS_SET
+
+var CrossSpaceRelatedViewFilter_OperatorKind_name = v1.CrossSpaceRelatedViewFilter_OperatorKind_name
+var CrossSpaceRelatedViewFilter_OperatorKind_value = v1.CrossSpaceRelatedViewFilter_OperatorKind_value
+
+type RelatedViewFieldKind_ValueKind = v1.RelatedViewFieldKind_ValueKind
+
+const RelatedViewFieldKind_VALUE_UNSPECIFIED = v1.RelatedViewFieldKind_VALUE_UNSPECIFIED
+const RelatedViewFieldKind_VALUE_TEXT = v1.RelatedViewFieldKind_VALUE_TEXT
+const RelatedViewFieldKind_VALUE_NUMBER = v1.RelatedViewFieldKind_VALUE_NUMBER
+const RelatedViewFieldKind_VALUE_BOOLEAN = v1.RelatedViewFieldKind_VALUE_BOOLEAN
+const RelatedViewFieldKind_VALUE_SELECT = v1.RelatedViewFieldKind_VALUE_SELECT
+const RelatedViewFieldKind_VALUE_MULTI_SELECT = v1.RelatedViewFieldKind_VALUE_MULTI_SELECT
+const RelatedViewFieldKind_VALUE_DATE = v1.RelatedViewFieldKind_VALUE_DATE
+const RelatedViewFieldKind_VALUE_DATE_RANGE = v1.RelatedViewFieldKind_VALUE_DATE_RANGE
+const RelatedViewFieldKind_VALUE_PERCENTAGE = v1.RelatedViewFieldKind_VALUE_PERCENTAGE
+const RelatedViewFieldKind_VALUE_URL = v1.RelatedViewFieldKind_VALUE_URL
+const RelatedViewFieldKind_VALUE_TAGS = v1.RelatedViewFieldKind_VALUE_TAGS
+
+var RelatedViewFieldKind_ValueKind_name = v1.RelatedViewFieldKind_ValueKind_name
+var RelatedViewFieldKind_ValueKind_value = v1.RelatedViewFieldKind_ValueKind_value
+
+type RoleDefaultBusinessLineModes_ValueEntryValueValue_ValueKind = v1.RoleDefaultBusinessLineModes_ValueEntryValueValue_ValueKind
+
+const RoleDefaultBusinessLineModes_ValueEntryValueValue_VALUE_UNSPECIFIED = v1.RoleDefaultBusinessLineModes_ValueEntryValueValue_VALUE_UNSPECIFIED
+const RoleDefaultBusinessLineModes_ValueEntryValueValue_VALUE_NEAREST = v1.RoleDefaultBusinessLineModes_ValueEntryValueValue_VALUE_NEAREST
+const RoleDefaultBusinessLineModes_ValueEntryValueValue_VALUE_UNION = v1.RoleDefaultBusinessLineModes_ValueEntryValueValue_VALUE_UNION
+
+var RoleDefaultBusinessLineModes_ValueEntryValueValue_ValueKind_name = v1.RoleDefaultBusinessLineModes_ValueEntryValueValue_ValueKind_name
+var RoleDefaultBusinessLineModes_ValueEntryValueValue_ValueKind_value = v1.RoleDefaultBusinessLineModes_ValueEntryValueValue_ValueKind_value
+
+type RoleAppearancePolicies_ValueEntryValueValue_ModeKind = v1.RoleAppearancePolicies_ValueEntryValueValue_ModeKind
+
+const RoleAppearancePolicies_ValueEntryValueValue_MODE_UNSPECIFIED = v1.RoleAppearancePolicies_ValueEntryValueValue_MODE_UNSPECIFIED
+const RoleAppearancePolicies_ValueEntryValueValue_MODE_ALWAYS = v1.RoleAppearancePolicies_ValueEntryValueValue_MODE_ALWAYS
+const RoleAppearancePolicies_ValueEntryValueValue_MODE_MANUAL = v1.RoleAppearancePolicies_ValueEntryValueValue_MODE_MANUAL
+const RoleAppearancePolicies_ValueEntryValueValue_MODE_CONDITIONAL = v1.RoleAppearancePolicies_ValueEntryValueValue_MODE_CONDITIONAL
+
+var RoleAppearancePolicies_ValueEntryValueValue_ModeKind_name = v1.RoleAppearancePolicies_ValueEntryValueValue_ModeKind_name
+var RoleAppearancePolicies_ValueEntryValueValue_ModeKind_value = v1.RoleAppearancePolicies_ValueEntryValueValue_ModeKind_value
+
+type TaskTemplateNodeDependency_DirectionKind = v1.TaskTemplateNodeDependency_DirectionKind
+
+const TaskTemplateNodeDependency_DIRECTION_UNSPECIFIED = v1.TaskTemplateNodeDependency_DIRECTION_UNSPECIFIED
+const TaskTemplateNodeDependency_DIRECTION_NODE_BEFORE_TASK = v1.TaskTemplateNodeDependency_DIRECTION_NODE_BEFORE_TASK
+const TaskTemplateNodeDependency_DIRECTION_TASK_BEFORE_NODE = v1.TaskTemplateNodeDependency_DIRECTION_TASK_BEFORE_NODE
+
+var TaskTemplateNodeDependency_DirectionKind_name = v1.TaskTemplateNodeDependency_DirectionKind_name
+var TaskTemplateNodeDependency_DirectionKind_value = v1.TaskTemplateNodeDependency_DirectionKind_value
+
+type TaskTemplateNodeDependency_KindKind = v1.TaskTemplateNodeDependency_KindKind
+
+const TaskTemplateNodeDependency_KIND_UNSPECIFIED = v1.TaskTemplateNodeDependency_KIND_UNSPECIFIED
+const TaskTemplateNodeDependency_KIND_FINISH_TO_START = v1.TaskTemplateNodeDependency_KIND_FINISH_TO_START
+const TaskTemplateNodeDependency_KIND_FINISH_TO_FINISH = v1.TaskTemplateNodeDependency_KIND_FINISH_TO_FINISH
+
+var TaskTemplateNodeDependency_KindKind_name = v1.TaskTemplateNodeDependency_KindKind_name
+var TaskTemplateNodeDependency_KindKind_value = v1.TaskTemplateNodeDependency_KindKind_value
+
+type TaskTemplateScheduleRule_SourceDateKind = v1.TaskTemplateScheduleRule_SourceDateKind
+
+const TaskTemplateScheduleRule_SOURCE_DATE_UNSPECIFIED = v1.TaskTemplateScheduleRule_SOURCE_DATE_UNSPECIFIED
+const TaskTemplateScheduleRule_SOURCE_DATE_START = v1.TaskTemplateScheduleRule_SOURCE_DATE_START
+const TaskTemplateScheduleRule_SOURCE_DATE_FINISH = v1.TaskTemplateScheduleRule_SOURCE_DATE_FINISH
+
+var TaskTemplateScheduleRule_SourceDateKind_name = v1.TaskTemplateScheduleRule_SourceDateKind_name
+var TaskTemplateScheduleRule_SourceDateKind_value = v1.TaskTemplateScheduleRule_SourceDateKind_value
+
+type TaskTemplateScheduleRule_TargetDateKind = v1.TaskTemplateScheduleRule_TargetDateKind
+
+const TaskTemplateScheduleRule_TARGET_DATE_UNSPECIFIED = v1.TaskTemplateScheduleRule_TARGET_DATE_UNSPECIFIED
+const TaskTemplateScheduleRule_TARGET_DATE_START = v1.TaskTemplateScheduleRule_TARGET_DATE_START
+const TaskTemplateScheduleRule_TARGET_DATE_FINISH = v1.TaskTemplateScheduleRule_TARGET_DATE_FINISH
+
+var TaskTemplateScheduleRule_TargetDateKind_name = v1.TaskTemplateScheduleRule_TargetDateKind_name
+var TaskTemplateScheduleRule_TargetDateKind_value = v1.TaskTemplateScheduleRule_TargetDateKind_value
+
+type TaskTemplateInitialLink_DirectionKind = v1.TaskTemplateInitialLink_DirectionKind
+
+const TaskTemplateInitialLink_DIRECTION_UNSPECIFIED = v1.TaskTemplateInitialLink_DIRECTION_UNSPECIFIED
+const TaskTemplateInitialLink_DIRECTION_FORWARD = v1.TaskTemplateInitialLink_DIRECTION_FORWARD
+const TaskTemplateInitialLink_DIRECTION_REVERSE = v1.TaskTemplateInitialLink_DIRECTION_REVERSE
+
+var TaskTemplateInitialLink_DirectionKind_name = v1.TaskTemplateInitialLink_DirectionKind_name
+var TaskTemplateInitialLink_DirectionKind_value = v1.TaskTemplateInitialLink_DirectionKind_value
+
+type TaskScheduleDirection_ValueKind = v1.TaskScheduleDirection_ValueKind
+
+const TaskScheduleDirection_VALUE_UNSPECIFIED = v1.TaskScheduleDirection_VALUE_UNSPECIFIED
+const TaskScheduleDirection_VALUE_FORWARD = v1.TaskScheduleDirection_VALUE_FORWARD
+const TaskScheduleDirection_VALUE_BACKWARD = v1.TaskScheduleDirection_VALUE_BACKWARD
+
+var TaskScheduleDirection_ValueKind_name = v1.TaskScheduleDirection_ValueKind_name
+var TaskScheduleDirection_ValueKind_value = v1.TaskScheduleDirection_ValueKind_value
+
+type WorkflowStatus_CategoryKind = v1.WorkflowStatus_CategoryKind
+
+const WorkflowStatus_CATEGORY_UNSPECIFIED = v1.WorkflowStatus_CATEGORY_UNSPECIFIED
+const WorkflowStatus_CATEGORY_TODO = v1.WorkflowStatus_CATEGORY_TODO
+const WorkflowStatus_CATEGORY_IN_PROGRESS = v1.WorkflowStatus_CATEGORY_IN_PROGRESS
+const WorkflowStatus_CATEGORY_DONE = v1.WorkflowStatus_CATEGORY_DONE
+
+var WorkflowStatus_CategoryKind_name = v1.WorkflowStatus_CategoryKind_name
+var WorkflowStatus_CategoryKind_value = v1.WorkflowStatus_CategoryKind_value
+
+type RecordRelatedViewColumnFilter_OperatorKind = v1.RecordRelatedViewColumnFilter_OperatorKind
+
+const RecordRelatedViewColumnFilter_OPERATOR_UNSPECIFIED = v1.RecordRelatedViewColumnFilter_OPERATOR_UNSPECIFIED
+const RecordRelatedViewColumnFilter_OPERATOR_EQ = v1.RecordRelatedViewColumnFilter_OPERATOR_EQ
+const RecordRelatedViewColumnFilter_OPERATOR_NE = v1.RecordRelatedViewColumnFilter_OPERATOR_NE
+const RecordRelatedViewColumnFilter_OPERATOR_LT = v1.RecordRelatedViewColumnFilter_OPERATOR_LT
+const RecordRelatedViewColumnFilter_OPERATOR_LTE = v1.RecordRelatedViewColumnFilter_OPERATOR_LTE
+const RecordRelatedViewColumnFilter_OPERATOR_GT = v1.RecordRelatedViewColumnFilter_OPERATOR_GT
+const RecordRelatedViewColumnFilter_OPERATOR_GTE = v1.RecordRelatedViewColumnFilter_OPERATOR_GTE
+const RecordRelatedViewColumnFilter_OPERATOR_CONTAINS = v1.RecordRelatedViewColumnFilter_OPERATOR_CONTAINS
+const RecordRelatedViewColumnFilter_OPERATOR_IS_EMPTY = v1.RecordRelatedViewColumnFilter_OPERATOR_IS_EMPTY
+const RecordRelatedViewColumnFilter_OPERATOR_IS_SET = v1.RecordRelatedViewColumnFilter_OPERATOR_IS_SET
+
+var RecordRelatedViewColumnFilter_OperatorKind_name = v1.RecordRelatedViewColumnFilter_OperatorKind_name
+var RecordRelatedViewColumnFilter_OperatorKind_value = v1.RecordRelatedViewColumnFilter_OperatorKind_value
+
+type FieldKind_ValueKind = v1.FieldKind_ValueKind
+
+const FieldKind_VALUE_UNSPECIFIED = v1.FieldKind_VALUE_UNSPECIFIED
+const FieldKind_VALUE_TEXT = v1.FieldKind_VALUE_TEXT
+const FieldKind_VALUE_RICH_TEXT = v1.FieldKind_VALUE_RICH_TEXT
+const FieldKind_VALUE_NUMBER = v1.FieldKind_VALUE_NUMBER
+const FieldKind_VALUE_SELECT = v1.FieldKind_VALUE_SELECT
+const FieldKind_VALUE_BOOLEAN = v1.FieldKind_VALUE_BOOLEAN
+const FieldKind_VALUE_MULTI_SELECT = v1.FieldKind_VALUE_MULTI_SELECT
+const FieldKind_VALUE_TAGS = v1.FieldKind_VALUE_TAGS
+const FieldKind_VALUE_PERCENTAGE = v1.FieldKind_VALUE_PERCENTAGE
+const FieldKind_VALUE_DATE = v1.FieldKind_VALUE_DATE
+const FieldKind_VALUE_DATE_RANGE = v1.FieldKind_VALUE_DATE_RANGE
+const FieldKind_VALUE_URL = v1.FieldKind_VALUE_URL
+const FieldKind_VALUE_MEMBER = v1.FieldKind_VALUE_MEMBER
+const FieldKind_VALUE_MULTI_MEMBER = v1.FieldKind_VALUE_MULTI_MEMBER
+const FieldKind_VALUE_ATTACHMENT = v1.FieldKind_VALUE_ATTACHMENT
+const FieldKind_VALUE_COMPOUND = v1.FieldKind_VALUE_COMPOUND
+const FieldKind_VALUE_FORMULA = v1.FieldKind_VALUE_FORMULA
+
+var FieldKind_ValueKind_name = v1.FieldKind_ValueKind_name
+var FieldKind_ValueKind_value = v1.FieldKind_ValueKind_value
+
+type FormulaResultKind_ValueKind = v1.FormulaResultKind_ValueKind
+
+const FormulaResultKind_VALUE_UNSPECIFIED = v1.FormulaResultKind_VALUE_UNSPECIFIED
+const FormulaResultKind_VALUE_NUMBER = v1.FormulaResultKind_VALUE_NUMBER
+const FormulaResultKind_VALUE_BOOLEAN = v1.FormulaResultKind_VALUE_BOOLEAN
+const FormulaResultKind_VALUE_TEXT = v1.FormulaResultKind_VALUE_TEXT
+const FormulaResultKind_VALUE_DATE = v1.FormulaResultKind_VALUE_DATE
+
+var FormulaResultKind_ValueKind_name = v1.FormulaResultKind_ValueKind_name
+var FormulaResultKind_ValueKind_value = v1.FormulaResultKind_ValueKind_value
+
+type FormulaExpression_OpKind = v1.FormulaExpression_OpKind
+
+const FormulaExpression_OP_UNSPECIFIED = v1.FormulaExpression_OP_UNSPECIFIED
+const FormulaExpression_OP_FIELD = v1.FormulaExpression_OP_FIELD
+const FormulaExpression_OP_LITERAL = v1.FormulaExpression_OP_LITERAL
+const FormulaExpression_OP_ROLLUP = v1.FormulaExpression_OP_ROLLUP
+const FormulaExpression_OP_ADD = v1.FormulaExpression_OP_ADD
+const FormulaExpression_OP_SUBTRACT = v1.FormulaExpression_OP_SUBTRACT
+const FormulaExpression_OP_MULTIPLY = v1.FormulaExpression_OP_MULTIPLY
+const FormulaExpression_OP_DIVIDE = v1.FormulaExpression_OP_DIVIDE
+const FormulaExpression_OP_MIN = v1.FormulaExpression_OP_MIN
+const FormulaExpression_OP_MAX = v1.FormulaExpression_OP_MAX
+const FormulaExpression_OP_ROUND = v1.FormulaExpression_OP_ROUND
+const FormulaExpression_OP_EQ = v1.FormulaExpression_OP_EQ
+const FormulaExpression_OP_GT = v1.FormulaExpression_OP_GT
+const FormulaExpression_OP_GTE = v1.FormulaExpression_OP_GTE
+const FormulaExpression_OP_LT = v1.FormulaExpression_OP_LT
+const FormulaExpression_OP_LTE = v1.FormulaExpression_OP_LTE
+const FormulaExpression_OP_NOT = v1.FormulaExpression_OP_NOT
+const FormulaExpression_OP_AND = v1.FormulaExpression_OP_AND
+const FormulaExpression_OP_OR = v1.FormulaExpression_OP_OR
+const FormulaExpression_OP_IF = v1.FormulaExpression_OP_IF
+const FormulaExpression_OP_CONCAT = v1.FormulaExpression_OP_CONCAT
+const FormulaExpression_OP_COALESCE = v1.FormulaExpression_OP_COALESCE
+const FormulaExpression_OP_DAYS_BETWEEN = v1.FormulaExpression_OP_DAYS_BETWEEN
+const FormulaExpression_OP_ADD_DAYS = v1.FormulaExpression_OP_ADD_DAYS
+
+var FormulaExpression_OpKind_name = v1.FormulaExpression_OpKind_name
+var FormulaExpression_OpKind_value = v1.FormulaExpression_OpKind_value
+
+type FormulaExpression_StatusCategoryKind = v1.FormulaExpression_StatusCategoryKind
+
+const FormulaExpression_STATUS_CATEGORY_UNSPECIFIED = v1.FormulaExpression_STATUS_CATEGORY_UNSPECIFIED
+const FormulaExpression_STATUS_CATEGORY_TODO = v1.FormulaExpression_STATUS_CATEGORY_TODO
+const FormulaExpression_STATUS_CATEGORY_IN_PROGRESS = v1.FormulaExpression_STATUS_CATEGORY_IN_PROGRESS
+const FormulaExpression_STATUS_CATEGORY_DONE = v1.FormulaExpression_STATUS_CATEGORY_DONE
+
+var FormulaExpression_StatusCategoryKind_name = v1.FormulaExpression_StatusCategoryKind_name
+var FormulaExpression_StatusCategoryKind_value = v1.FormulaExpression_StatusCategoryKind_value
+
+type CompoundFieldLayout_ValueKind = v1.CompoundFieldLayout_ValueKind
+
+const CompoundFieldLayout_VALUE_UNSPECIFIED = v1.CompoundFieldLayout_VALUE_UNSPECIFIED
+const CompoundFieldLayout_VALUE_LIST = v1.CompoundFieldLayout_VALUE_LIST
+const CompoundFieldLayout_VALUE_FORM = v1.CompoundFieldLayout_VALUE_FORM
+
+var CompoundFieldLayout_ValueKind_name = v1.CompoundFieldLayout_ValueKind_name
+var CompoundFieldLayout_ValueKind_value = v1.CompoundFieldLayout_ValueKind_value
+
+type CompoundFieldChild_KindKind = v1.CompoundFieldChild_KindKind
+
+const CompoundFieldChild_KIND_UNSPECIFIED = v1.CompoundFieldChild_KIND_UNSPECIFIED
+const CompoundFieldChild_KIND_TEXT = v1.CompoundFieldChild_KIND_TEXT
+const CompoundFieldChild_KIND_RICH_TEXT = v1.CompoundFieldChild_KIND_RICH_TEXT
+const CompoundFieldChild_KIND_NUMBER = v1.CompoundFieldChild_KIND_NUMBER
+const CompoundFieldChild_KIND_SELECT = v1.CompoundFieldChild_KIND_SELECT
+const CompoundFieldChild_KIND_BOOLEAN = v1.CompoundFieldChild_KIND_BOOLEAN
+const CompoundFieldChild_KIND_MULTI_SELECT = v1.CompoundFieldChild_KIND_MULTI_SELECT
+const CompoundFieldChild_KIND_TAGS = v1.CompoundFieldChild_KIND_TAGS
+const CompoundFieldChild_KIND_PERCENTAGE = v1.CompoundFieldChild_KIND_PERCENTAGE
+const CompoundFieldChild_KIND_DATE = v1.CompoundFieldChild_KIND_DATE
+const CompoundFieldChild_KIND_DATE_RANGE = v1.CompoundFieldChild_KIND_DATE_RANGE
+const CompoundFieldChild_KIND_URL = v1.CompoundFieldChild_KIND_URL
+const CompoundFieldChild_KIND_MEMBER = v1.CompoundFieldChild_KIND_MEMBER
+const CompoundFieldChild_KIND_MULTI_MEMBER = v1.CompoundFieldChild_KIND_MULTI_MEMBER
+
+var CompoundFieldChild_KindKind_name = v1.CompoundFieldChild_KindKind_name
+var CompoundFieldChild_KindKind_value = v1.CompoundFieldChild_KindKind_value
+
+type PanoramaMetricQueryInput_ObjectKind = v1.PanoramaMetricQueryInput_ObjectKind
+
+const PanoramaMetricQueryInput_OBJECT_UNSPECIFIED = v1.PanoramaMetricQueryInput_OBJECT_UNSPECIFIED
+const PanoramaMetricQueryInput_OBJECT_WORK_ITEM = v1.PanoramaMetricQueryInput_OBJECT_WORK_ITEM
+const PanoramaMetricQueryInput_OBJECT_NODE = v1.PanoramaMetricQueryInput_OBJECT_NODE
+const PanoramaMetricQueryInput_OBJECT_SUBTASK = v1.PanoramaMetricQueryInput_OBJECT_SUBTASK
+const PanoramaMetricQueryInput_OBJECT_NODE_CONTRIBUTOR = v1.PanoramaMetricQueryInput_OBJECT_NODE_CONTRIBUTOR
+const PanoramaMetricQueryInput_OBJECT_SUBTASK_CONTRIBUTOR = v1.PanoramaMetricQueryInput_OBJECT_SUBTASK_CONTRIBUTOR
+const PanoramaMetricQueryInput_OBJECT_NODE_PERSONAL_PLAN = v1.PanoramaMetricQueryInput_OBJECT_NODE_PERSONAL_PLAN
+const PanoramaMetricQueryInput_OBJECT_NODE_PERSONAL_WORKLOAD = v1.PanoramaMetricQueryInput_OBJECT_NODE_PERSONAL_WORKLOAD
+const PanoramaMetricQueryInput_OBJECT_NODE_TEAM_WORKLOAD = v1.PanoramaMetricQueryInput_OBJECT_NODE_TEAM_WORKLOAD
+const PanoramaMetricQueryInput_OBJECT_WORK_ITEM_PERSONAL_WORKLOAD = v1.PanoramaMetricQueryInput_OBJECT_WORK_ITEM_PERSONAL_WORKLOAD
+const PanoramaMetricQueryInput_OBJECT_WORK_ITEM_TEAM_WORKLOAD = v1.PanoramaMetricQueryInput_OBJECT_WORK_ITEM_TEAM_WORKLOAD
+
+var PanoramaMetricQueryInput_ObjectKind_name = v1.PanoramaMetricQueryInput_ObjectKind_name
+var PanoramaMetricQueryInput_ObjectKind_value = v1.PanoramaMetricQueryInput_ObjectKind_value
+
+type PanoramaMetricMeasure_Id2Value_OperationKind = v1.PanoramaMetricMeasure_Id2Value_OperationKind
+
+const PanoramaMetricMeasure_Id2Value_OPERATION_UNSPECIFIED = v1.PanoramaMetricMeasure_Id2Value_OPERATION_UNSPECIFIED
+const PanoramaMetricMeasure_Id2Value_OPERATION_SUM = v1.PanoramaMetricMeasure_Id2Value_OPERATION_SUM
+const PanoramaMetricMeasure_Id2Value_OPERATION_AVG = v1.PanoramaMetricMeasure_Id2Value_OPERATION_AVG
+const PanoramaMetricMeasure_Id2Value_OPERATION_MIN = v1.PanoramaMetricMeasure_Id2Value_OPERATION_MIN
+const PanoramaMetricMeasure_Id2Value_OPERATION_MAX = v1.PanoramaMetricMeasure_Id2Value_OPERATION_MAX
+
+var PanoramaMetricMeasure_Id2Value_OperationKind_name = v1.PanoramaMetricMeasure_Id2Value_OperationKind_name
+var PanoramaMetricMeasure_Id2Value_OperationKind_value = v1.PanoramaMetricMeasure_Id2Value_OperationKind_value
+
+type PanoramaMetricFormula_OperatorKind = v1.PanoramaMetricFormula_OperatorKind
+
+const PanoramaMetricFormula_OPERATOR_UNSPECIFIED = v1.PanoramaMetricFormula_OPERATOR_UNSPECIFIED
+const PanoramaMetricFormula_OPERATOR_ADD = v1.PanoramaMetricFormula_OPERATOR_ADD
+const PanoramaMetricFormula_OPERATOR_SUBTRACT = v1.PanoramaMetricFormula_OPERATOR_SUBTRACT
+const PanoramaMetricFormula_OPERATOR_MULTIPLY = v1.PanoramaMetricFormula_OPERATOR_MULTIPLY
+const PanoramaMetricFormula_OPERATOR_DIVIDE = v1.PanoramaMetricFormula_OPERATOR_DIVIDE
+
+var PanoramaMetricFormula_OperatorKind_name = v1.PanoramaMetricFormula_OperatorKind_name
+var PanoramaMetricFormula_OperatorKind_value = v1.PanoramaMetricFormula_OperatorKind_value
+
+type MetricChartUpdateMode_ValueKind = v1.MetricChartUpdateMode_ValueKind
+
+const MetricChartUpdateMode_VALUE_UNSPECIFIED = v1.MetricChartUpdateMode_VALUE_UNSPECIFIED
+const MetricChartUpdateMode_VALUE_LIVE = v1.MetricChartUpdateMode_VALUE_LIVE
+const MetricChartUpdateMode_VALUE_SNAPSHOT = v1.MetricChartUpdateMode_VALUE_SNAPSHOT
+
+var MetricChartUpdateMode_ValueKind_name = v1.MetricChartUpdateMode_ValueKind_name
+var MetricChartUpdateMode_ValueKind_value = v1.MetricChartUpdateMode_ValueKind_value
+
+type MetricChartRef_KindKind = v1.MetricChartRef_KindKind
+
+const MetricChartRef_KIND_UNSPECIFIED = v1.MetricChartRef_KIND_UNSPECIFIED
+const MetricChartRef_KIND_PANORAMA_VIEW = v1.MetricChartRef_KIND_PANORAMA_VIEW
+const MetricChartRef_KIND_PROJECT_VIEW = v1.MetricChartRef_KIND_PROJECT_VIEW
+const MetricChartRef_KIND_METRIC_BOARD = v1.MetricChartRef_KIND_METRIC_BOARD
+const MetricChartRef_KIND_WORK_ITEM_TYPE_DETAIL = v1.MetricChartRef_KIND_WORK_ITEM_TYPE_DETAIL
+
+var MetricChartRef_KindKind_name = v1.MetricChartRef_KindKind_name
+var MetricChartRef_KindKind_value = v1.MetricChartRef_KindKind_value
+
+type MetricChartDisplay_TypeKind = v1.MetricChartDisplay_TypeKind
+
+const MetricChartDisplay_TYPE_UNSPECIFIED = v1.MetricChartDisplay_TYPE_UNSPECIFIED
+const MetricChartDisplay_TYPE_BAR = v1.MetricChartDisplay_TYPE_BAR
+const MetricChartDisplay_TYPE_LINE = v1.MetricChartDisplay_TYPE_LINE
+const MetricChartDisplay_TYPE_HORIZONTAL_BAR = v1.MetricChartDisplay_TYPE_HORIZONTAL_BAR
+const MetricChartDisplay_TYPE_AREA = v1.MetricChartDisplay_TYPE_AREA
+const MetricChartDisplay_TYPE_DONUT = v1.MetricChartDisplay_TYPE_DONUT
+const MetricChartDisplay_TYPE_FUNNEL = v1.MetricChartDisplay_TYPE_FUNNEL
+const MetricChartDisplay_TYPE_INDICATOR = v1.MetricChartDisplay_TYPE_INDICATOR
+const MetricChartDisplay_TYPE_TABLE = v1.MetricChartDisplay_TYPE_TABLE
+const MetricChartDisplay_TYPE_PIVOT = v1.MetricChartDisplay_TYPE_PIVOT
+
+var MetricChartDisplay_TypeKind_name = v1.MetricChartDisplay_TypeKind_name
+var MetricChartDisplay_TypeKind_value = v1.MetricChartDisplay_TypeKind_value
+
+type MetricChartSort_DirectionKind = v1.MetricChartSort_DirectionKind
+
+const MetricChartSort_DIRECTION_UNSPECIFIED = v1.MetricChartSort_DIRECTION_UNSPECIFIED
+const MetricChartSort_DIRECTION_ASC = v1.MetricChartSort_DIRECTION_ASC
+const MetricChartSort_DIRECTION_DESC = v1.MetricChartSort_DIRECTION_DESC
+
+var MetricChartSort_DirectionKind_name = v1.MetricChartSort_DirectionKind_name
+var MetricChartSort_DirectionKind_value = v1.MetricChartSort_DirectionKind_value
+
+type PanoramaQueryFilter_OperatorKind = v1.PanoramaQueryFilter_OperatorKind
+
+const PanoramaQueryFilter_OPERATOR_UNSPECIFIED = v1.PanoramaQueryFilter_OPERATOR_UNSPECIFIED
+const PanoramaQueryFilter_OPERATOR_EQ = v1.PanoramaQueryFilter_OPERATOR_EQ
+const PanoramaQueryFilter_OPERATOR_NE = v1.PanoramaQueryFilter_OPERATOR_NE
+const PanoramaQueryFilter_OPERATOR_LT = v1.PanoramaQueryFilter_OPERATOR_LT
+const PanoramaQueryFilter_OPERATOR_LTE = v1.PanoramaQueryFilter_OPERATOR_LTE
+const PanoramaQueryFilter_OPERATOR_GT = v1.PanoramaQueryFilter_OPERATOR_GT
+const PanoramaQueryFilter_OPERATOR_GTE = v1.PanoramaQueryFilter_OPERATOR_GTE
+const PanoramaQueryFilter_OPERATOR_CONTAINS = v1.PanoramaQueryFilter_OPERATOR_CONTAINS
+const PanoramaQueryFilter_OPERATOR_IS_EMPTY = v1.PanoramaQueryFilter_OPERATOR_IS_EMPTY
+const PanoramaQueryFilter_OPERATOR_IS_SET = v1.PanoramaQueryFilter_OPERATOR_IS_SET
+
+var PanoramaQueryFilter_OperatorKind_name = v1.PanoramaQueryFilter_OperatorKind_name
+var PanoramaQueryFilter_OperatorKind_value = v1.PanoramaQueryFilter_OperatorKind_value
+
+type RecordQuerySort_ValueKind = v1.RecordQuerySort_ValueKind
+
+const RecordQuerySort_VALUE_UNSPECIFIED = v1.RecordQuerySort_VALUE_UNSPECIFIED
+const RecordQuerySort_VALUE_CREATED_DESC = v1.RecordQuerySort_VALUE_CREATED_DESC
+const RecordQuerySort_VALUE_CREATED_ASC = v1.RecordQuerySort_VALUE_CREATED_ASC
+const RecordQuerySort_VALUE_TITLE_ASC = v1.RecordQuerySort_VALUE_TITLE_ASC
+const RecordQuerySort_VALUE_TITLE_DESC = v1.RecordQuerySort_VALUE_TITLE_DESC
+
+var RecordQuerySort_ValueKind_name = v1.RecordQuerySort_ValueKind_name
+var RecordQuerySort_ValueKind_value = v1.RecordQuerySort_ValueKind_value
+
+type RecordQueryFormulaSort_DirectionKind = v1.RecordQueryFormulaSort_DirectionKind
+
+const RecordQueryFormulaSort_DIRECTION_UNSPECIFIED = v1.RecordQueryFormulaSort_DIRECTION_UNSPECIFIED
+const RecordQueryFormulaSort_DIRECTION_ASC = v1.RecordQueryFormulaSort_DIRECTION_ASC
+const RecordQueryFormulaSort_DIRECTION_DESC = v1.RecordQueryFormulaSort_DIRECTION_DESC
+
+var RecordQueryFormulaSort_DirectionKind_name = v1.RecordQueryFormulaSort_DirectionKind_name
+var RecordQueryFormulaSort_DirectionKind_value = v1.RecordQueryFormulaSort_DirectionKind_value
+
+type RecordQueryFilter_OperatorKind = v1.RecordQueryFilter_OperatorKind
+
+const RecordQueryFilter_OPERATOR_UNSPECIFIED = v1.RecordQueryFilter_OPERATOR_UNSPECIFIED
+const RecordQueryFilter_OPERATOR_EQ = v1.RecordQueryFilter_OPERATOR_EQ
+const RecordQueryFilter_OPERATOR_NE = v1.RecordQueryFilter_OPERATOR_NE
+const RecordQueryFilter_OPERATOR_LT = v1.RecordQueryFilter_OPERATOR_LT
+const RecordQueryFilter_OPERATOR_LTE = v1.RecordQueryFilter_OPERATOR_LTE
+const RecordQueryFilter_OPERATOR_GT = v1.RecordQueryFilter_OPERATOR_GT
+const RecordQueryFilter_OPERATOR_GTE = v1.RecordQueryFilter_OPERATOR_GTE
+const RecordQueryFilter_OPERATOR_CONTAINS = v1.RecordQueryFilter_OPERATOR_CONTAINS
+const RecordQueryFilter_OPERATOR_IS_EMPTY = v1.RecordQueryFilter_OPERATOR_IS_EMPTY
+const RecordQueryFilter_OPERATOR_IS_SET = v1.RecordQueryFilter_OPERATOR_IS_SET
+
+var RecordQueryFilter_OperatorKind_name = v1.RecordQueryFilter_OperatorKind_name
+var RecordQueryFilter_OperatorKind_value = v1.RecordQueryFilter_OperatorKind_value
+
+type NodeScheduleMode_ValueKind = v1.NodeScheduleMode_ValueKind
+
+const NodeScheduleMode_VALUE_UNSPECIFIED = v1.NodeScheduleMode_VALUE_UNSPECIFIED
+const NodeScheduleMode_VALUE_NODE_TOTAL = v1.NodeScheduleMode_VALUE_NODE_TOTAL
+const NodeScheduleMode_VALUE_PER_PERSON = v1.NodeScheduleMode_VALUE_PER_PERSON
+const NodeScheduleMode_VALUE_DYNAMIC = v1.NodeScheduleMode_VALUE_DYNAMIC
+
+var NodeScheduleMode_ValueKind_name = v1.NodeScheduleMode_ValueKind_name
+var NodeScheduleMode_ValueKind_value = v1.NodeScheduleMode_ValueKind_value
+
+type ProjectPlanDeliverableRelation_DirectionKind = v1.ProjectPlanDeliverableRelation_DirectionKind
+
+const ProjectPlanDeliverableRelation_DIRECTION_UNSPECIFIED = v1.ProjectPlanDeliverableRelation_DIRECTION_UNSPECIFIED
+const ProjectPlanDeliverableRelation_DIRECTION_OUTBOUND = v1.ProjectPlanDeliverableRelation_DIRECTION_OUTBOUND
+const ProjectPlanDeliverableRelation_DIRECTION_INBOUND = v1.ProjectPlanDeliverableRelation_DIRECTION_INBOUND
+
+var ProjectPlanDeliverableRelation_DirectionKind_name = v1.ProjectPlanDeliverableRelation_DirectionKind_name
+var ProjectPlanDeliverableRelation_DirectionKind_value = v1.ProjectPlanDeliverableRelation_DirectionKind_value
+
+type PlanRuleDateEndpoint_ValueKind = v1.PlanRuleDateEndpoint_ValueKind
+
+const PlanRuleDateEndpoint_VALUE_UNSPECIFIED = v1.PlanRuleDateEndpoint_VALUE_UNSPECIFIED
+const PlanRuleDateEndpoint_VALUE_START = v1.PlanRuleDateEndpoint_VALUE_START
+const PlanRuleDateEndpoint_VALUE_FINISH = v1.PlanRuleDateEndpoint_VALUE_FINISH
+
+var PlanRuleDateEndpoint_ValueKind_name = v1.PlanRuleDateEndpoint_ValueKind_name
+var PlanRuleDateEndpoint_ValueKind_value = v1.PlanRuleDateEndpoint_ValueKind_value
+
+type WorkTimeTrackingMode_ValueKind = v1.WorkTimeTrackingMode_ValueKind
+
+const WorkTimeTrackingMode_VALUE_UNSPECIFIED = v1.WorkTimeTrackingMode_VALUE_UNSPECIFIED
+const WorkTimeTrackingMode_VALUE_DISABLED = v1.WorkTimeTrackingMode_VALUE_DISABLED
+const WorkTimeTrackingMode_VALUE_WORK_ITEM = v1.WorkTimeTrackingMode_VALUE_WORK_ITEM
+const WorkTimeTrackingMode_VALUE_NODE = v1.WorkTimeTrackingMode_VALUE_NODE
+const WorkTimeTrackingMode_VALUE_ALL = v1.WorkTimeTrackingMode_VALUE_ALL
+
+var WorkTimeTrackingMode_ValueKind_name = v1.WorkTimeTrackingMode_ValueKind_name
+var WorkTimeTrackingMode_ValueKind_value = v1.WorkTimeTrackingMode_ValueKind_value
+
+type Revision = v1.Revision
+type WorkCalendarRevision = v1.WorkCalendarRevision
+type BusinessLineDirectoryRevision = v1.BusinessLineDirectoryRevision
+type RoleDefaultsRevision = v1.RoleDefaultsRevision
+type ProjectViewReadRevision = v1.ProjectViewReadRevision
+type MetricBoardIdentifier = v1.MetricBoardIdentifier
+type MetricChartIdentifier = v1.MetricChartIdentifier
+type MetricChartSnapshotIdentifier = v1.MetricChartSnapshotIdentifier
+type RecordDisplayCode = v1.RecordDisplayCode
+type PlanRuleWorkdayOffset = v1.PlanRuleWorkdayOffset
+type WorkTimeDate = v1.WorkTimeDate
+type WorkItemRevision = v1.WorkItemRevision
+type Id = v1.Id
+type WorkItemId = v1.WorkItemId
+type PermissionGroupIds = v1.PermissionGroupIds
+type PlanningTeamUUID = v1.PlanningTeamUUID
+type Error = v1.Error
+type BusinessLine = v1.BusinessLine
+type WorkItemOverallSchedule = v1.WorkItemOverallSchedule
+type ProjectRoleDefinition = v1.ProjectRoleDefinition
+type ProjectCrossProjectDateRulePreset = v1.ProjectCrossProjectDateRulePreset
+type CrossSpaceRelatedViewFilter = v1.CrossSpaceRelatedViewFilter
+type RelatedViewFieldKind = v1.RelatedViewFieldKind
+type ProjectDetailLayoutGroup = v1.ProjectDetailLayoutGroup
+type ProjectFormCondition = v1.ProjectFormCondition
+type WorkflowSelectionRules = v1.WorkflowSelectionRules
+type RoleDefaultRules = v1.RoleDefaultRules
+type RoleDefaultBusinessLineModes = v1.RoleDefaultBusinessLineModes
+type RoleAppearancePolicies = v1.RoleAppearancePolicies
+type RoleAppearanceOverrides = v1.RoleAppearanceOverrides
+type Project = v1.Project
+type TaskTemplate = v1.TaskTemplate
+type TaskTemplateNodeDependency = v1.TaskTemplateNodeDependency
+type TaskTemplateScheduleEndpoint = v1.TaskTemplateScheduleEndpoint
+type TaskTemplateScheduleRule = v1.TaskTemplateScheduleRule
+type TaskTemplateCreateCondition = v1.TaskTemplateCreateCondition
+type TaskTemplateInitialLink = v1.TaskTemplateInitialLink
+type TaskTemplateItemAssignments = v1.TaskTemplateItemAssignments
+type TaskTemplateItemValues = v1.TaskTemplateItemValues
+type TaskScheduleDirection = v1.TaskScheduleDirection
+type Member = v1.Member
+type FieldOption = v1.FieldOption
+type FieldHelpLinks = v1.FieldHelpLinks
+type FieldHelpLink = v1.FieldHelpLink
+type Field = v1.Field
+type Workflow = v1.Workflow
+type WorkflowStatus = v1.WorkflowStatus
+type WorkflowTransition = v1.WorkflowTransition
+type Relation = v1.Relation
+type RecordRelatedViewColumnFilter = v1.RecordRelatedViewColumnFilter
+type RelatedViewFilterValue = v1.RelatedViewFilterValue
+type RelatedViewFilterValue_String_ = v1.RelatedViewFilterValue_String_
+type RelatedViewFilterValue_Boolean = v1.RelatedViewFilterValue_Boolean
+type RelatedViewFilterValue_Number = v1.RelatedViewFilterValue_Number
+type RelatedViewFilterValue_Array = v1.RelatedViewFilterValue_Array
+type RelatedViewFilterValue_FieldDateRange = v1.RelatedViewFilterValue_FieldDateRange
+type FieldKind = v1.FieldKind
+type FormulaResultKind = v1.FormulaResultKind
+type FieldFormula = v1.FieldFormula
+type FormulaExpression = v1.FormulaExpression
+type CompoundFieldLayout = v1.CompoundFieldLayout
+type CompoundFieldChildren = v1.CompoundFieldChildren
+type CompoundFieldChild = v1.CompoundFieldChild
+type FieldDateRange = v1.FieldDateRange
+type FieldValue = v1.FieldValue
+type FieldValue_ScalarFieldValue = v1.FieldValue_ScalarFieldValue
+type FieldValue_CompoundFieldValue = v1.FieldValue_CompoundFieldValue
+type ScalarFieldValue = v1.ScalarFieldValue
+type ScalarFieldValue_String_ = v1.ScalarFieldValue_String_
+type ScalarFieldValue_Boolean = v1.ScalarFieldValue_Boolean
+type ScalarFieldValue_Number = v1.ScalarFieldValue_Number
+type ScalarFieldValue_Array = v1.ScalarFieldValue_Array
+type ScalarFieldValue_FieldDateRange = v1.ScalarFieldValue_FieldDateRange
+type CompoundFieldValue = v1.CompoundFieldValue
+type NullableFieldValue = v1.NullableFieldValue
+type NullableFieldValue_FieldValue = v1.NullableFieldValue_FieldValue
+type NullableFieldValue_Null = v1.NullableFieldValue_Null
+type Values = v1.Values
+type PanoramaMetricQueryInput = v1.PanoramaMetricQueryInput
+type PanoramaMetricDateRange = v1.PanoramaMetricDateRange
+type PanoramaMetricActualDateRange = v1.PanoramaMetricActualDateRange
+type PanoramaMetricDimension = v1.PanoramaMetricDimension
+type PanoramaMetricDimension_Project = v1.PanoramaMetricDimension_Project
+type PanoramaMetricDimension_Column = v1.PanoramaMetricDimension_Column
+type PanoramaMetricMeasure = v1.PanoramaMetricMeasure
+type PanoramaMetricMeasure_Id = v1.PanoramaMetricMeasure_Id
+type PanoramaMetricMeasure_Id2 = v1.PanoramaMetricMeasure_Id2
+type PanoramaMetricMeasure_Id3 = v1.PanoramaMetricMeasure_Id3
+type PanoramaMetricFormula = v1.PanoramaMetricFormula
+type PanoramaMetricFormulaOperand = v1.PanoramaMetricFormulaOperand
+type PanoramaMetricFormulaOperand_MeasureId = v1.PanoramaMetricFormulaOperand_MeasureId
+type PanoramaMetricFormulaOperand_Value2 = v1.PanoramaMetricFormulaOperand_Value2
+type MetricChartUpdateMode = v1.MetricChartUpdateMode
+type MetricChartRef = v1.MetricChartRef
+type MetricChartSnapshotSummary = v1.MetricChartSnapshotSummary
+type MetricChartDisplay = v1.MetricChartDisplay
+type MetricChartDimensionIndex = v1.MetricChartDimensionIndex
+type MetricChartSort = v1.MetricChartSort
+type MetricChartPivot = v1.MetricChartPivot
+type MetricChartPivotAxis = v1.MetricChartPivotAxis
+type PanoramaQueryFilter = v1.PanoramaQueryFilter
+type RecordQuerySort = v1.RecordQuerySort
+type RecordQueryFormulaSort = v1.RecordQueryFormulaSort
+type RecordQueryFilter = v1.RecordQueryFilter
+type BusinessLineFilter = v1.BusinessLineFilter
+type RecordTreePage = v1.RecordTreePage
+type RecordTreePageFields = v1.RecordTreePageFields
+type RecordTreeRow = v1.RecordTreeRow
+type WorkItemQuerySnapshot = v1.WorkItemQuerySnapshot
+type RecordQueryItemFields = v1.RecordQueryItemFields
+type RecordHierarchyParent = v1.RecordHierarchyParent
+type RecordStatus = v1.RecordStatus
+type NodeScheduleMode = v1.NodeScheduleMode
+type ProjectPlanDeliverableRelation = v1.ProjectPlanDeliverableRelation
+type PlanActivityId = v1.PlanActivityId
+type PlanRuleDateEndpoint = v1.PlanRuleDateEndpoint
+type RecordPlanRowCriticalPath = v1.RecordPlanRowCriticalPath
+type Schedule = v1.Schedule
+type RecordFields = v1.RecordFields
+type RecordRoleAssignments = v1.RecordRoleAssignments
+type RecordFlowTransition = v1.RecordFlowTransition
+type RecordTransitionForm = v1.RecordTransitionForm
+type WorkTimeTrackingMode = v1.WorkTimeTrackingMode
+type OAuthErrorPayload = v1.OAuthErrorPayload
+type ProjectFormCondition_EqualsValue = v1.ProjectFormCondition_EqualsValue
+type ProjectFormCondition_EqualsValue_Boolean = v1.ProjectFormCondition_EqualsValue_Boolean
+type ProjectFormCondition_EqualsValue_String_ = v1.ProjectFormCondition_EqualsValue_String_
+type WorkflowSelectionRules_ValueItemValue = v1.WorkflowSelectionRules_ValueItemValue
+type RoleDefaultRules_ValueItemValue = v1.RoleDefaultRules_ValueItemValue
+type RoleDefaultBusinessLineModes_ValueEntryValueValue = v1.RoleDefaultBusinessLineModes_ValueEntryValueValue
+type RoleAppearancePolicies_ValueEntryValueValue = v1.RoleAppearancePolicies_ValueEntryValueValue
+type RoleAppearancePolicies_ValueEntryValueValue_GroupsItemValue = v1.RoleAppearancePolicies_ValueEntryValueValue_GroupsItemValue
+type TaskTemplate_ItemsItemValue = v1.TaskTemplate_ItemsItemValue
+type TaskTemplateItemAssignments_ValueEntryValueValue = v1.TaskTemplateItemAssignments_ValueEntryValueValue
+type TaskTemplateItemValues_ValueEntryValueValue = v1.TaskTemplateItemValues_ValueEntryValueValue
+type RelatedViewFilterValue_ArrayValue = v1.RelatedViewFilterValue_ArrayValue
+type FormulaExpression_ValueValue = v1.FormulaExpression_ValueValue
+type FormulaExpression_ValueValue_String_ = v1.FormulaExpression_ValueValue_String_
+type FormulaExpression_ValueValue_Number = v1.FormulaExpression_ValueValue_Number
+type FormulaExpression_ValueValue_Boolean = v1.FormulaExpression_ValueValue_Boolean
+type ScalarFieldValue_ArrayValue = v1.ScalarFieldValue_ArrayValue
+type CompoundFieldValue_ValueItemValue = v1.CompoundFieldValue_ValueItemValue
+type PanoramaMetricDimension_ProjectValue = v1.PanoramaMetricDimension_ProjectValue
+type PanoramaMetricDimension_ColumnValue = v1.PanoramaMetricDimension_ColumnValue
+type PanoramaMetricMeasure_IdValue = v1.PanoramaMetricMeasure_IdValue
+type PanoramaMetricMeasure_Id2Value = v1.PanoramaMetricMeasure_Id2Value
+type PanoramaMetricMeasure_Id3Value = v1.PanoramaMetricMeasure_Id3Value
+type PanoramaMetricFormulaOperand_MeasureIdValue = v1.PanoramaMetricFormulaOperand_MeasureIdValue
+type PanoramaMetricFormulaOperand_Value2Value = v1.PanoramaMetricFormulaOperand_Value2Value
+type PanoramaQueryFilter_ValueValue = v1.PanoramaQueryFilter_ValueValue
+type PanoramaQueryFilter_ValueValue_String_ = v1.PanoramaQueryFilter_ValueValue_String_
+type PanoramaQueryFilter_ValueValue_Number = v1.PanoramaQueryFilter_ValueValue_Number
+type PanoramaQueryFilter_ValueValue_Boolean = v1.PanoramaQueryFilter_ValueValue_Boolean
+type RecordTreeRow_RecordValue = v1.RecordTreeRow_RecordValue
+type WorkItemQuerySnapshot_Fields2Value = v1.WorkItemQuerySnapshot_Fields2Value
+type RecordFields_TaskTemplateApplicationValue = v1.RecordFields_TaskTemplateApplicationValue
+type RecordRoleAssignments_ValueEntryValueValue = v1.RecordRoleAssignments_ValueEntryValueValue
 
 type ProjectNodeResource_CompletionKind int32
 
@@ -68,7 +647,7 @@ func (x ProjectNodeResource_CompletionKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ProjectNodeResource_CompletionKind.Descriptor instead.
 func (ProjectNodeResource_CompletionKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{13, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{10, 0}
 }
 
 type ProjectRollup_OperationKind int32
@@ -120,7 +699,7 @@ func (x ProjectRollup_OperationKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ProjectRollup_OperationKind.Descriptor instead.
 func (ProjectRollup_OperationKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{15, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{12, 0}
 }
 
 type ProjectRollup_PathItemValue_RelationValue_DirectionKind int32
@@ -169,7 +748,7 @@ func (x ProjectRollup_PathItemValue_RelationValue_DirectionKind) Number() protor
 
 // Deprecated: Use ProjectRollup_PathItemValue_RelationValue_DirectionKind.Descriptor instead.
 func (ProjectRollup_PathItemValue_RelationValue_DirectionKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{15, 0, 0, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{12, 0, 0, 0}
 }
 
 type ProjectCrossSpaceFieldDefinition_ContextsItemValue_ValueKind int32
@@ -218,7 +797,7 @@ func (x ProjectCrossSpaceFieldDefinition_ContextsItemValue_ValueKind) Number() p
 
 // Deprecated: Use ProjectCrossSpaceFieldDefinition_ContextsItemValue_ValueKind.Descriptor instead.
 func (ProjectCrossSpaceFieldDefinition_ContextsItemValue_ValueKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{16, 0, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{13, 0, 0}
 }
 
 type ProjectWorkItemType_VisibilityKind int32
@@ -267,7 +846,7 @@ func (x ProjectWorkItemType_VisibilityKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ProjectWorkItemType_VisibilityKind.Descriptor instead.
 func (ProjectWorkItemType_VisibilityKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{17, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{14, 0}
 }
 
 type ProjectBusinessLineForm_CreateModeKind int32
@@ -319,7 +898,7 @@ func (x ProjectBusinessLineForm_CreateModeKind) Number() protoreflect.EnumNumber
 
 // Deprecated: Use ProjectBusinessLineForm_CreateModeKind.Descriptor instead.
 func (ProjectBusinessLineForm_CreateModeKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{18, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{15, 0}
 }
 
 type WorkItemVisibilityRule_MatchKind int32
@@ -371,7 +950,7 @@ func (x WorkItemVisibilityRule_MatchKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use WorkItemVisibilityRule_MatchKind.Descriptor instead.
 func (WorkItemVisibilityRule_MatchKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{20, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{17, 0}
 }
 
 type WorkItemManagerSelector_SourceKind int32
@@ -423,7 +1002,7 @@ func (x WorkItemManagerSelector_SourceKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use WorkItemManagerSelector_SourceKind.Descriptor instead.
 func (WorkItemManagerSelector_SourceKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{21, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{18, 0}
 }
 
 type WorkItemManagerSelector_ScopeKind int32
@@ -472,7 +1051,7 @@ func (x WorkItemManagerSelector_ScopeKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use WorkItemManagerSelector_ScopeKind.Descriptor instead.
 func (WorkItemManagerSelector_ScopeKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{21, 1}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{18, 1}
 }
 
 type WorkItemRelatedParticipant_DirectionKind int32
@@ -521,7 +1100,7 @@ func (x WorkItemRelatedParticipant_DirectionKind) Number() protoreflect.EnumNumb
 
 // Deprecated: Use WorkItemRelatedParticipant_DirectionKind.Descriptor instead.
 func (WorkItemRelatedParticipant_DirectionKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{22, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{19, 0}
 }
 
 type WorkItemVisibilityCondition_OperatorKind int32
@@ -576,7 +1155,7 @@ func (x WorkItemVisibilityCondition_OperatorKind) Number() protoreflect.EnumNumb
 
 // Deprecated: Use WorkItemVisibilityCondition_OperatorKind.Descriptor instead.
 func (WorkItemVisibilityCondition_OperatorKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{23, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{20, 0}
 }
 
 type ProjectNodeActivityDependency_KindKind int32
@@ -625,7 +1204,7 @@ func (x ProjectNodeActivityDependency_KindKind) Number() protoreflect.EnumNumber
 
 // Deprecated: Use ProjectNodeActivityDependency_KindKind.Descriptor instead.
 func (ProjectNodeActivityDependency_KindKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{31, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{28, 0}
 }
 
 type ProjectNodeConclusion_CommentKind int32
@@ -677,7 +1256,7 @@ func (x ProjectNodeConclusion_CommentKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ProjectNodeConclusion_CommentKind.Descriptor instead.
 func (ProjectNodeConclusion_CommentKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{32, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{29, 0}
 }
 
 type ProjectNodeConclusion_OverallKind int32
@@ -726,7 +1305,7 @@ func (x ProjectNodeConclusion_OverallKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ProjectNodeConclusion_OverallKind.Descriptor instead.
 func (ProjectNodeConclusion_OverallKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{32, 1}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{29, 1}
 }
 
 type ProjectNodeConclusionOption_OutcomeKind int32
@@ -778,7 +1357,7 @@ func (x ProjectNodeConclusionOption_OutcomeKind) Number() protoreflect.EnumNumbe
 
 // Deprecated: Use ProjectNodeConclusionOption_OutcomeKind.Descriptor instead.
 func (ProjectNodeConclusionOption_OutcomeKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{33, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{30, 0}
 }
 
 type ProjectNodeConclusionRule_ComparisonKind int32
@@ -833,7 +1412,7 @@ func (x ProjectNodeConclusionRule_ComparisonKind) Number() protoreflect.EnumNumb
 
 // Deprecated: Use ProjectNodeConclusionRule_ComparisonKind.Descriptor instead.
 func (ProjectNodeConclusionRule_ComparisonKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{34, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{31, 0}
 }
 
 type ProjectNodeConclusionRule_SourceKind int32
@@ -882,7 +1461,7 @@ func (x ProjectNodeConclusionRule_SourceKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ProjectNodeConclusionRule_SourceKind.Descriptor instead.
 func (ProjectNodeConclusionRule_SourceKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{34, 1}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{31, 1}
 }
 
 type RecordNodeConclusion_OutcomeKind int32
@@ -934,7 +1513,7 @@ func (x RecordNodeConclusion_OutcomeKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RecordNodeConclusion_OutcomeKind.Descriptor instead.
 func (RecordNodeConclusion_OutcomeKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{35, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{32, 0}
 }
 
 type RecordNodeConclusion_SourceKind int32
@@ -989,7 +1568,7 @@ func (x RecordNodeConclusion_SourceKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RecordNodeConclusion_SourceKind.Descriptor instead.
 func (RecordNodeConclusion_SourceKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{35, 1}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{32, 1}
 }
 
 type ProjectWorkflowNode_CompletionKind int32
@@ -1041,7 +1620,7 @@ func (x ProjectWorkflowNode_CompletionKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ProjectWorkflowNode_CompletionKind.Descriptor instead.
 func (ProjectWorkflowNode_CompletionKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{36, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{33, 0}
 }
 
 type ProjectWorkflowNode_AssigneeModeKind int32
@@ -1096,7 +1675,7 @@ func (x ProjectWorkflowNode_AssigneeModeKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ProjectWorkflowNode_AssigneeModeKind.Descriptor instead.
 func (ProjectWorkflowNode_AssigneeModeKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{36, 1}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{33, 1}
 }
 
 type NodeAssigneeDefaults_ModeKind int32
@@ -1145,7 +1724,7 @@ func (x NodeAssigneeDefaults_ModeKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use NodeAssigneeDefaults_ModeKind.Descriptor instead.
 func (NodeAssigneeDefaults_ModeKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{37, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{34, 0}
 }
 
 type ProjectForm_ContextKind int32
@@ -1197,7 +1776,7 @@ func (x ProjectForm_ContextKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ProjectForm_ContextKind.Descriptor instead.
 func (ProjectForm_ContextKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{42, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{39, 0}
 }
 
 type ProjectDetailRelatedViewSource_DirectionKind int32
@@ -1246,7 +1825,7 @@ func (x ProjectDetailRelatedViewSource_DirectionKind) Number() protoreflect.Enum
 
 // Deprecated: Use ProjectDetailRelatedViewSource_DirectionKind.Descriptor instead.
 func (ProjectDetailRelatedViewSource_DirectionKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{49, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{46, 0}
 }
 
 type ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue_FieldKindKind int32
@@ -1307,7 +1886,7 @@ func (x ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue_FieldKindKind) Nu
 
 // Deprecated: Use ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue_FieldKindKind.Descriptor instead.
 func (ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue_FieldKindKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{51, 2, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{48, 2, 0}
 }
 
 type ProjectRelatedViewColumn_KindKind int32
@@ -1368,7 +1947,7 @@ func (x ProjectRelatedViewColumn_KindKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ProjectRelatedViewColumn_KindKind.Descriptor instead.
 func (ProjectRelatedViewColumn_KindKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{54, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{51, 0}
 }
 
 type ProjectModule_IconKind int32
@@ -1429,7 +2008,7 @@ func (x ProjectModule_IconKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ProjectModule_IconKind.Descriptor instead.
 func (ProjectModule_IconKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{58, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{54, 0}
 }
 
 type ProjectRole_ValueKind int32
@@ -1481,7 +2060,7 @@ func (x ProjectRole_ValueKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ProjectRole_ValueKind.Descriptor instead.
 func (ProjectRole_ValueKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{60, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{55, 0}
 }
 
 type RecordType_VisibilityKind int32
@@ -1530,7 +2109,7 @@ func (x RecordType_VisibilityKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RecordType_VisibilityKind.Descriptor instead.
 func (RecordType_VisibilityKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{61, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{56, 0}
 }
 
 type RecordRelatedViewOperations_SortDirectionKind int32
@@ -1579,7 +2158,7 @@ func (x RecordRelatedViewOperations_SortDirectionKind) Number() protoreflect.Enu
 
 // Deprecated: Use RecordRelatedViewOperations_SortDirectionKind.Descriptor instead.
 func (RecordRelatedViewOperations_SortDirectionKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{62, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{57, 0}
 }
 
 type ProjectDetailMetricSource_KindKind int32
@@ -1631,7 +2210,7 @@ func (x ProjectDetailMetricSource_KindKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ProjectDetailMetricSource_KindKind.Descriptor instead.
 func (ProjectDetailMetricSource_KindKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{65, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{59, 0}
 }
 
 type ProjectDetailMetricSource_DirectionKind int32
@@ -1680,7 +2259,7 @@ func (x ProjectDetailMetricSource_DirectionKind) Number() protoreflect.EnumNumbe
 
 // Deprecated: Use ProjectDetailMetricSource_DirectionKind.Descriptor instead.
 func (ProjectDetailMetricSource_DirectionKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{65, 1}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{59, 1}
 }
 
 type ProjectViewScheduleNodeFilter_StatusesItemValue_ValueKind int32
@@ -1738,7 +2317,7 @@ func (x ProjectViewScheduleNodeFilter_StatusesItemValue_ValueKind) Number() prot
 
 // Deprecated: Use ProjectViewScheduleNodeFilter_StatusesItemValue_ValueKind.Descriptor instead.
 func (ProjectViewScheduleNodeFilter_StatusesItemValue_ValueKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{72, 0, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{64, 0, 0}
 }
 
 type RecordTreeSort_ValueKind int32
@@ -1793,7 +2372,7 @@ func (x RecordTreeSort_ValueKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RecordTreeSort_ValueKind.Descriptor instead.
 func (RecordTreeSort_ValueKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{73, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{65, 0}
 }
 
 type ProjectReviewElementGenerationSettings_RequireConclusionKind int32
@@ -1842,7 +2421,7 @@ func (x ProjectReviewElementGenerationSettings_RequireConclusionKind) Number() p
 
 // Deprecated: Use ProjectReviewElementGenerationSettings_RequireConclusionKind.Descriptor instead.
 func (ProjectReviewElementGenerationSettings_RequireConclusionKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{84, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{75, 0}
 }
 
 type ProjectNodeReviewIssues_BlockCompletionKind int32
@@ -1891,7 +2470,7 @@ func (x ProjectNodeReviewIssues_BlockCompletionKind) Number() protoreflect.EnumN
 
 // Deprecated: Use ProjectNodeReviewIssues_BlockCompletionKind.Descriptor instead.
 func (ProjectNodeReviewIssues_BlockCompletionKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{91, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{81, 0}
 }
 
 type RecordNodeFlowSnapshot_StateKind int32
@@ -1940,7 +2519,7 @@ func (x RecordNodeFlowSnapshot_StateKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RecordNodeFlowSnapshot_StateKind.Descriptor instead.
 func (RecordNodeFlowSnapshot_StateKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{93, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{83, 0}
 }
 
 type RecordNodeFlowSnapshot_NodesItemValue_StateKind int32
@@ -1998,7 +2577,7 @@ func (x RecordNodeFlowSnapshot_NodesItemValue_StateKind) Number() protoreflect.E
 
 // Deprecated: Use RecordNodeFlowSnapshot_NodesItemValue_StateKind.Descriptor instead.
 func (RecordNodeFlowSnapshot_NodesItemValue_StateKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{93, 0, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{83, 0, 0}
 }
 
 type RecordNodeFlowSnapshot_NodesItemValue_AssigneeModeKind int32
@@ -2050,7 +2629,7 @@ func (x RecordNodeFlowSnapshot_NodesItemValue_AssigneeModeKind) Number() protore
 
 // Deprecated: Use RecordNodeFlowSnapshot_NodesItemValue_AssigneeModeKind.Descriptor instead.
 func (RecordNodeFlowSnapshot_NodesItemValue_AssigneeModeKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{93, 0, 1}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{83, 0, 1}
 }
 
 type RecordWorkflowMigrationNodeDisposition_ValueKind int32
@@ -2102,7 +2681,7 @@ func (x RecordWorkflowMigrationNodeDisposition_ValueKind) Number() protoreflect.
 
 // Deprecated: Use RecordWorkflowMigrationNodeDisposition_ValueKind.Descriptor instead.
 func (RecordWorkflowMigrationNodeDisposition_ValueKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{94, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{84, 0}
 }
 
 type RecordNodeAttempt_StateKind int32
@@ -2154,7 +2733,7 @@ func (x RecordNodeAttempt_StateKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RecordNodeAttempt_StateKind.Descriptor instead.
 func (RecordNodeAttempt_StateKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{96, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{86, 0}
 }
 
 type AgentRunId struct {
@@ -2201,50 +2780,6 @@ func (x *AgentRunId) GetValue() string {
 	return ""
 }
 
-type Revision struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Value         *int64                 `protobuf:"varint,1,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Revision) Reset() {
-	*x = Revision{}
-	mi := &file_business_common_v1_models_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Revision) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Revision) ProtoMessage() {}
-
-func (x *Revision) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Revision.ProtoReflect.Descriptor instead.
-func (*Revision) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *Revision) GetValue() int64 {
-	if x != nil && x.Value != nil {
-		return *x.Value
-	}
-	return 0
-}
-
 type PermissionGroupMemberIds struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Value         []*v1.Id               `protobuf:"bytes,1,rep,name=value,proto3" json:"value,omitempty"`
@@ -2254,7 +2789,7 @@ type PermissionGroupMemberIds struct {
 
 func (x *PermissionGroupMemberIds) Reset() {
 	*x = PermissionGroupMemberIds{}
-	mi := &file_business_common_v1_models_proto_msgTypes[2]
+	mi := &file_business_common_v1_models_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2266,7 +2801,7 @@ func (x *PermissionGroupMemberIds) String() string {
 func (*PermissionGroupMemberIds) ProtoMessage() {}
 
 func (x *PermissionGroupMemberIds) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[2]
+	mi := &file_business_common_v1_models_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2279,7 +2814,7 @@ func (x *PermissionGroupMemberIds) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PermissionGroupMemberIds.ProtoReflect.Descriptor instead.
 func (*PermissionGroupMemberIds) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{2}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *PermissionGroupMemberIds) GetValue() []*v1.Id {
@@ -2298,7 +2833,7 @@ type OrganizationDepartmentId struct {
 
 func (x *OrganizationDepartmentId) Reset() {
 	*x = OrganizationDepartmentId{}
-	mi := &file_business_common_v1_models_proto_msgTypes[3]
+	mi := &file_business_common_v1_models_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2310,7 +2845,7 @@ func (x *OrganizationDepartmentId) String() string {
 func (*OrganizationDepartmentId) ProtoMessage() {}
 
 func (x *OrganizationDepartmentId) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[3]
+	mi := &file_business_common_v1_models_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2323,7 +2858,7 @@ func (x *OrganizationDepartmentId) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrganizationDepartmentId.ProtoReflect.Descriptor instead.
 func (*OrganizationDepartmentId) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{3}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *OrganizationDepartmentId) GetValue() string {
@@ -2342,7 +2877,7 @@ type PermissionGroupDepartmentIds struct {
 
 func (x *PermissionGroupDepartmentIds) Reset() {
 	*x = PermissionGroupDepartmentIds{}
-	mi := &file_business_common_v1_models_proto_msgTypes[4]
+	mi := &file_business_common_v1_models_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2354,7 +2889,7 @@ func (x *PermissionGroupDepartmentIds) String() string {
 func (*PermissionGroupDepartmentIds) ProtoMessage() {}
 
 func (x *PermissionGroupDepartmentIds) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[4]
+	mi := &file_business_common_v1_models_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2367,7 +2902,7 @@ func (x *PermissionGroupDepartmentIds) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PermissionGroupDepartmentIds.ProtoReflect.Descriptor instead.
 func (*PermissionGroupDepartmentIds) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{4}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *PermissionGroupDepartmentIds) GetValue() []*OrganizationDepartmentId {
@@ -2390,7 +2925,7 @@ type TenantPermissionGroupSummary struct {
 
 func (x *TenantPermissionGroupSummary) Reset() {
 	*x = TenantPermissionGroupSummary{}
-	mi := &file_business_common_v1_models_proto_msgTypes[5]
+	mi := &file_business_common_v1_models_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2402,7 +2937,7 @@ func (x *TenantPermissionGroupSummary) String() string {
 func (*TenantPermissionGroupSummary) ProtoMessage() {}
 
 func (x *TenantPermissionGroupSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[5]
+	mi := &file_business_common_v1_models_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2415,7 +2950,7 @@ func (x *TenantPermissionGroupSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantPermissionGroupSummary.ProtoReflect.Descriptor instead.
 func (*TenantPermissionGroupSummary) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{5}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *TenantPermissionGroupSummary) GetId() string {
@@ -2453,50 +2988,6 @@ func (x *TenantPermissionGroupSummary) GetSpaceId() string {
 	return ""
 }
 
-type WorkCalendarRevision struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Value         *int64                 `protobuf:"varint,1,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *WorkCalendarRevision) Reset() {
-	*x = WorkCalendarRevision{}
-	mi := &file_business_common_v1_models_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *WorkCalendarRevision) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*WorkCalendarRevision) ProtoMessage() {}
-
-func (x *WorkCalendarRevision) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use WorkCalendarRevision.ProtoReflect.Descriptor instead.
-func (*WorkCalendarRevision) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *WorkCalendarRevision) GetValue() int64 {
-	if x != nil && x.Value != nil {
-		return *x.Value
-	}
-	return 0
-}
-
 type TenantPermissionGroup struct {
 	state                        protoimpl.MessageState              `protogen:"open.v1"`
 	TenantPermissionGroupSummary *TenantPermissionGroupSummary       `protobuf:"bytes,1,opt,name=tenantPermissionGroupSummary,proto3" json:"tenantPermissionGroupSummary,omitempty"`
@@ -2507,7 +2998,7 @@ type TenantPermissionGroup struct {
 
 func (x *TenantPermissionGroup) Reset() {
 	*x = TenantPermissionGroup{}
-	mi := &file_business_common_v1_models_proto_msgTypes[7]
+	mi := &file_business_common_v1_models_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2519,7 +3010,7 @@ func (x *TenantPermissionGroup) String() string {
 func (*TenantPermissionGroup) ProtoMessage() {}
 
 func (x *TenantPermissionGroup) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[7]
+	mi := &file_business_common_v1_models_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2532,7 +3023,7 @@ func (x *TenantPermissionGroup) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantPermissionGroup.ProtoReflect.Descriptor instead.
 func (*TenantPermissionGroup) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{7}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *TenantPermissionGroup) GetTenantPermissionGroupSummary() *TenantPermissionGroupSummary {
@@ -2549,50 +3040,6 @@ func (x *TenantPermissionGroup) GetFields2() *TenantPermissionGroup_Fields2Value
 	return nil
 }
 
-type BusinessLineDirectoryRevision struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Value         *int64                 `protobuf:"varint,1,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BusinessLineDirectoryRevision) Reset() {
-	*x = BusinessLineDirectoryRevision{}
-	mi := &file_business_common_v1_models_proto_msgTypes[8]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BusinessLineDirectoryRevision) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BusinessLineDirectoryRevision) ProtoMessage() {}
-
-func (x *BusinessLineDirectoryRevision) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[8]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BusinessLineDirectoryRevision.ProtoReflect.Descriptor instead.
-func (*BusinessLineDirectoryRevision) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *BusinessLineDirectoryRevision) GetValue() int64 {
-	if x != nil && x.Value != nil {
-		return *x.Value
-	}
-	return 0
-}
-
 type ProjectDefinition struct {
 	state                           protoimpl.MessageState           `protogen:"open.v1"`
 	BusinessDefinitionConfiguration *BusinessDefinitionConfiguration `protobuf:"bytes,1,opt,name=businessDefinitionConfiguration,proto3" json:"businessDefinitionConfiguration,omitempty"`
@@ -2603,7 +3050,7 @@ type ProjectDefinition struct {
 
 func (x *ProjectDefinition) Reset() {
 	*x = ProjectDefinition{}
-	mi := &file_business_common_v1_models_proto_msgTypes[9]
+	mi := &file_business_common_v1_models_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2615,7 +3062,7 @@ func (x *ProjectDefinition) String() string {
 func (*ProjectDefinition) ProtoMessage() {}
 
 func (x *ProjectDefinition) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[9]
+	mi := &file_business_common_v1_models_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2628,7 +3075,7 @@ func (x *ProjectDefinition) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectDefinition.ProtoReflect.Descriptor instead.
 func (*ProjectDefinition) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{9}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ProjectDefinition) GetBusinessDefinitionConfiguration() *BusinessDefinitionConfiguration {
@@ -2666,7 +3113,7 @@ type BusinessDefinitionConfiguration struct {
 
 func (x *BusinessDefinitionConfiguration) Reset() {
 	*x = BusinessDefinitionConfiguration{}
-	mi := &file_business_common_v1_models_proto_msgTypes[10]
+	mi := &file_business_common_v1_models_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2678,7 +3125,7 @@ func (x *BusinessDefinitionConfiguration) String() string {
 func (*BusinessDefinitionConfiguration) ProtoMessage() {}
 
 func (x *BusinessDefinitionConfiguration) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[10]
+	mi := &file_business_common_v1_models_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2691,7 +3138,7 @@ func (x *BusinessDefinitionConfiguration) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BusinessDefinitionConfiguration.ProtoReflect.Descriptor instead.
 func (*BusinessDefinitionConfiguration) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{10}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *BusinessDefinitionConfiguration) GetRevision() int64 {
@@ -2797,7 +3244,7 @@ type ProjectHierarchyTree struct {
 
 func (x *ProjectHierarchyTree) Reset() {
 	*x = ProjectHierarchyTree{}
-	mi := &file_business_common_v1_models_proto_msgTypes[11]
+	mi := &file_business_common_v1_models_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2809,7 +3256,7 @@ func (x *ProjectHierarchyTree) String() string {
 func (*ProjectHierarchyTree) ProtoMessage() {}
 
 func (x *ProjectHierarchyTree) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[11]
+	mi := &file_business_common_v1_models_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2822,7 +3269,7 @@ func (x *ProjectHierarchyTree) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectHierarchyTree.ProtoReflect.Descriptor instead.
 func (*ProjectHierarchyTree) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{11}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ProjectHierarchyTree) GetId() string {
@@ -2866,7 +3313,7 @@ type ProjectHierarchyTreeLevel struct {
 
 func (x *ProjectHierarchyTreeLevel) Reset() {
 	*x = ProjectHierarchyTreeLevel{}
-	mi := &file_business_common_v1_models_proto_msgTypes[12]
+	mi := &file_business_common_v1_models_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2878,7 +3325,7 @@ func (x *ProjectHierarchyTreeLevel) String() string {
 func (*ProjectHierarchyTreeLevel) ProtoMessage() {}
 
 func (x *ProjectHierarchyTreeLevel) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[12]
+	mi := &file_business_common_v1_models_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2891,7 +3338,7 @@ func (x *ProjectHierarchyTreeLevel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectHierarchyTreeLevel.ProtoReflect.Descriptor instead.
 func (*ProjectHierarchyTreeLevel) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{12}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ProjectHierarchyTreeLevel) GetVariant() isProjectHierarchyTreeLevel_Variant {
@@ -2952,7 +3399,7 @@ type ProjectNodeResource struct {
 
 func (x *ProjectNodeResource) Reset() {
 	*x = ProjectNodeResource{}
-	mi := &file_business_common_v1_models_proto_msgTypes[13]
+	mi := &file_business_common_v1_models_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2964,7 +3411,7 @@ func (x *ProjectNodeResource) String() string {
 func (*ProjectNodeResource) ProtoMessage() {}
 
 func (x *ProjectNodeResource) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[13]
+	mi := &file_business_common_v1_models_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2977,7 +3424,7 @@ func (x *ProjectNodeResource) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectNodeResource.ProtoReflect.Descriptor instead.
 func (*ProjectNodeResource) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{13}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ProjectNodeResource) GetId() string {
@@ -3059,7 +3506,7 @@ type ProjectTaskResource struct {
 
 func (x *ProjectTaskResource) Reset() {
 	*x = ProjectTaskResource{}
-	mi := &file_business_common_v1_models_proto_msgTypes[14]
+	mi := &file_business_common_v1_models_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3071,7 +3518,7 @@ func (x *ProjectTaskResource) String() string {
 func (*ProjectTaskResource) ProtoMessage() {}
 
 func (x *ProjectTaskResource) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[14]
+	mi := &file_business_common_v1_models_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3084,7 +3531,7 @@ func (x *ProjectTaskResource) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectTaskResource.ProtoReflect.Descriptor instead.
 func (*ProjectTaskResource) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{14}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ProjectTaskResource) GetId() string {
@@ -3157,7 +3604,7 @@ type ProjectRollup struct {
 
 func (x *ProjectRollup) Reset() {
 	*x = ProjectRollup{}
-	mi := &file_business_common_v1_models_proto_msgTypes[15]
+	mi := &file_business_common_v1_models_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3169,7 +3616,7 @@ func (x *ProjectRollup) String() string {
 func (*ProjectRollup) ProtoMessage() {}
 
 func (x *ProjectRollup) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[15]
+	mi := &file_business_common_v1_models_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3182,7 +3629,7 @@ func (x *ProjectRollup) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectRollup.ProtoReflect.Descriptor instead.
 func (*ProjectRollup) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{15}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ProjectRollup) GetId() string {
@@ -3240,7 +3687,7 @@ type ProjectCrossSpaceFieldDefinition struct {
 
 func (x *ProjectCrossSpaceFieldDefinition) Reset() {
 	*x = ProjectCrossSpaceFieldDefinition{}
-	mi := &file_business_common_v1_models_proto_msgTypes[16]
+	mi := &file_business_common_v1_models_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3252,7 +3699,7 @@ func (x *ProjectCrossSpaceFieldDefinition) String() string {
 func (*ProjectCrossSpaceFieldDefinition) ProtoMessage() {}
 
 func (x *ProjectCrossSpaceFieldDefinition) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[16]
+	mi := &file_business_common_v1_models_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3265,7 +3712,7 @@ func (x *ProjectCrossSpaceFieldDefinition) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectCrossSpaceFieldDefinition.ProtoReflect.Descriptor instead.
 func (*ProjectCrossSpaceFieldDefinition) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{16}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ProjectCrossSpaceFieldDefinition) GetId() string {
@@ -3338,7 +3785,7 @@ type ProjectWorkItemType struct {
 
 func (x *ProjectWorkItemType) Reset() {
 	*x = ProjectWorkItemType{}
-	mi := &file_business_common_v1_models_proto_msgTypes[17]
+	mi := &file_business_common_v1_models_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3350,7 +3797,7 @@ func (x *ProjectWorkItemType) String() string {
 func (*ProjectWorkItemType) ProtoMessage() {}
 
 func (x *ProjectWorkItemType) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[17]
+	mi := &file_business_common_v1_models_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3363,7 +3810,7 @@ func (x *ProjectWorkItemType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectWorkItemType.ProtoReflect.Descriptor instead.
 func (*ProjectWorkItemType) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{17}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ProjectWorkItemType) GetPlanDeliverables() *ProjectPlanDeliverables {
@@ -3566,7 +4013,7 @@ type ProjectBusinessLineForm struct {
 
 func (x *ProjectBusinessLineForm) Reset() {
 	*x = ProjectBusinessLineForm{}
-	mi := &file_business_common_v1_models_proto_msgTypes[18]
+	mi := &file_business_common_v1_models_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3578,7 +4025,7 @@ func (x *ProjectBusinessLineForm) String() string {
 func (*ProjectBusinessLineForm) ProtoMessage() {}
 
 func (x *ProjectBusinessLineForm) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[18]
+	mi := &file_business_common_v1_models_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3591,7 +4038,7 @@ func (x *ProjectBusinessLineForm) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectBusinessLineForm.ProtoReflect.Descriptor instead.
 func (*ProjectBusinessLineForm) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{18}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ProjectBusinessLineForm) GetCreateMode() ProjectBusinessLineForm_CreateModeKind {
@@ -3624,7 +4071,7 @@ type WorkItemVisibilityRules struct {
 
 func (x *WorkItemVisibilityRules) Reset() {
 	*x = WorkItemVisibilityRules{}
-	mi := &file_business_common_v1_models_proto_msgTypes[19]
+	mi := &file_business_common_v1_models_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3636,7 +4083,7 @@ func (x *WorkItemVisibilityRules) String() string {
 func (*WorkItemVisibilityRules) ProtoMessage() {}
 
 func (x *WorkItemVisibilityRules) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[19]
+	mi := &file_business_common_v1_models_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3649,7 +4096,7 @@ func (x *WorkItemVisibilityRules) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkItemVisibilityRules.ProtoReflect.Descriptor instead.
 func (*WorkItemVisibilityRules) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{19}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *WorkItemVisibilityRules) GetValue() []*WorkItemVisibilityRule {
@@ -3675,7 +4122,7 @@ type WorkItemVisibilityRule struct {
 
 func (x *WorkItemVisibilityRule) Reset() {
 	*x = WorkItemVisibilityRule{}
-	mi := &file_business_common_v1_models_proto_msgTypes[20]
+	mi := &file_business_common_v1_models_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3687,7 +4134,7 @@ func (x *WorkItemVisibilityRule) String() string {
 func (*WorkItemVisibilityRule) ProtoMessage() {}
 
 func (x *WorkItemVisibilityRule) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[20]
+	mi := &file_business_common_v1_models_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3700,7 +4147,7 @@ func (x *WorkItemVisibilityRule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkItemVisibilityRule.ProtoReflect.Descriptor instead.
 func (*WorkItemVisibilityRule) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{20}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *WorkItemVisibilityRule) GetId() string {
@@ -3770,7 +4217,7 @@ type WorkItemManagerSelector struct {
 
 func (x *WorkItemManagerSelector) Reset() {
 	*x = WorkItemManagerSelector{}
-	mi := &file_business_common_v1_models_proto_msgTypes[21]
+	mi := &file_business_common_v1_models_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3782,7 +4229,7 @@ func (x *WorkItemManagerSelector) String() string {
 func (*WorkItemManagerSelector) ProtoMessage() {}
 
 func (x *WorkItemManagerSelector) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[21]
+	mi := &file_business_common_v1_models_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3795,7 +4242,7 @@ func (x *WorkItemManagerSelector) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkItemManagerSelector.ProtoReflect.Descriptor instead.
 func (*WorkItemManagerSelector) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{21}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *WorkItemManagerSelector) GetSource() WorkItemManagerSelector_SourceKind {
@@ -3830,7 +4277,7 @@ type WorkItemRelatedParticipant struct {
 
 func (x *WorkItemRelatedParticipant) Reset() {
 	*x = WorkItemRelatedParticipant{}
-	mi := &file_business_common_v1_models_proto_msgTypes[22]
+	mi := &file_business_common_v1_models_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3842,7 +4289,7 @@ func (x *WorkItemRelatedParticipant) String() string {
 func (*WorkItemRelatedParticipant) ProtoMessage() {}
 
 func (x *WorkItemRelatedParticipant) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[22]
+	mi := &file_business_common_v1_models_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3855,7 +4302,7 @@ func (x *WorkItemRelatedParticipant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkItemRelatedParticipant.ProtoReflect.Descriptor instead.
 func (*WorkItemRelatedParticipant) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{22}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *WorkItemRelatedParticipant) GetRelationId() string {
@@ -3890,7 +4337,7 @@ type WorkItemVisibilityCondition struct {
 
 func (x *WorkItemVisibilityCondition) Reset() {
 	*x = WorkItemVisibilityCondition{}
-	mi := &file_business_common_v1_models_proto_msgTypes[23]
+	mi := &file_business_common_v1_models_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3902,7 +4349,7 @@ func (x *WorkItemVisibilityCondition) String() string {
 func (*WorkItemVisibilityCondition) ProtoMessage() {}
 
 func (x *WorkItemVisibilityCondition) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[23]
+	mi := &file_business_common_v1_models_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3915,7 +4362,7 @@ func (x *WorkItemVisibilityCondition) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkItemVisibilityCondition.ProtoReflect.Descriptor instead.
 func (*WorkItemVisibilityCondition) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{23}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *WorkItemVisibilityCondition) GetFieldId() string {
@@ -3958,7 +4405,7 @@ type WorkItemActionPolicy struct {
 
 func (x *WorkItemActionPolicy) Reset() {
 	*x = WorkItemActionPolicy{}
-	mi := &file_business_common_v1_models_proto_msgTypes[24]
+	mi := &file_business_common_v1_models_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3970,7 +4417,7 @@ func (x *WorkItemActionPolicy) String() string {
 func (*WorkItemActionPolicy) ProtoMessage() {}
 
 func (x *WorkItemActionPolicy) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[24]
+	mi := &file_business_common_v1_models_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3983,7 +4430,7 @@ func (x *WorkItemActionPolicy) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkItemActionPolicy.ProtoReflect.Descriptor instead.
 func (*WorkItemActionPolicy) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{24}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *WorkItemActionPolicy) GetCreate() *WorkItemActionRule {
@@ -4077,7 +4524,7 @@ type WorkItemActionRule struct {
 
 func (x *WorkItemActionRule) Reset() {
 	*x = WorkItemActionRule{}
-	mi := &file_business_common_v1_models_proto_msgTypes[25]
+	mi := &file_business_common_v1_models_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4089,7 +4536,7 @@ func (x *WorkItemActionRule) String() string {
 func (*WorkItemActionRule) ProtoMessage() {}
 
 func (x *WorkItemActionRule) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[25]
+	mi := &file_business_common_v1_models_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4102,7 +4549,7 @@ func (x *WorkItemActionRule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkItemActionRule.ProtoReflect.Descriptor instead.
 func (*WorkItemActionRule) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{25}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *WorkItemActionRule) GetProjectEditors() bool {
@@ -4165,7 +4612,7 @@ type ProjectField struct {
 
 func (x *ProjectField) Reset() {
 	*x = ProjectField{}
-	mi := &file_business_common_v1_models_proto_msgTypes[26]
+	mi := &file_business_common_v1_models_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4177,7 +4624,7 @@ func (x *ProjectField) String() string {
 func (*ProjectField) ProtoMessage() {}
 
 func (x *ProjectField) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[26]
+	mi := &file_business_common_v1_models_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4190,7 +4637,7 @@ func (x *ProjectField) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectField.ProtoReflect.Descriptor instead.
 func (*ProjectField) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{26}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ProjectField) GetId() string {
@@ -4278,7 +4725,7 @@ type ProjectFieldBinding struct {
 
 func (x *ProjectFieldBinding) Reset() {
 	*x = ProjectFieldBinding{}
-	mi := &file_business_common_v1_models_proto_msgTypes[27]
+	mi := &file_business_common_v1_models_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4290,7 +4737,7 @@ func (x *ProjectFieldBinding) String() string {
 func (*ProjectFieldBinding) ProtoMessage() {}
 
 func (x *ProjectFieldBinding) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[27]
+	mi := &file_business_common_v1_models_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4303,7 +4750,7 @@ func (x *ProjectFieldBinding) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectFieldBinding.ProtoReflect.Descriptor instead.
 func (*ProjectFieldBinding) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{27}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ProjectFieldBinding) GetFieldId() string {
@@ -4370,7 +4817,7 @@ type ProjectWorkflow struct {
 
 func (x *ProjectWorkflow) Reset() {
 	*x = ProjectWorkflow{}
-	mi := &file_business_common_v1_models_proto_msgTypes[28]
+	mi := &file_business_common_v1_models_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4382,7 +4829,7 @@ func (x *ProjectWorkflow) String() string {
 func (*ProjectWorkflow) ProtoMessage() {}
 
 func (x *ProjectWorkflow) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[28]
+	mi := &file_business_common_v1_models_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4395,7 +4842,7 @@ func (x *ProjectWorkflow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectWorkflow.ProtoReflect.Descriptor instead.
 func (*ProjectWorkflow) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{28}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ProjectWorkflow) GetId() string {
@@ -4464,7 +4911,7 @@ type ProjectNodeFlow struct {
 
 func (x *ProjectNodeFlow) Reset() {
 	*x = ProjectNodeFlow{}
-	mi := &file_business_common_v1_models_proto_msgTypes[29]
+	mi := &file_business_common_v1_models_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4476,7 +4923,7 @@ func (x *ProjectNodeFlow) String() string {
 func (*ProjectNodeFlow) ProtoMessage() {}
 
 func (x *ProjectNodeFlow) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[29]
+	mi := &file_business_common_v1_models_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4489,7 +4936,7 @@ func (x *ProjectNodeFlow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectNodeFlow.ProtoReflect.Descriptor instead.
 func (*ProjectNodeFlow) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{29}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ProjectNodeFlow) GetStartNodeId() string {
@@ -4568,7 +5015,7 @@ type ProjectNodeScheduleRule struct {
 
 func (x *ProjectNodeScheduleRule) Reset() {
 	*x = ProjectNodeScheduleRule{}
-	mi := &file_business_common_v1_models_proto_msgTypes[30]
+	mi := &file_business_common_v1_models_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4580,7 +5027,7 @@ func (x *ProjectNodeScheduleRule) String() string {
 func (*ProjectNodeScheduleRule) ProtoMessage() {}
 
 func (x *ProjectNodeScheduleRule) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[30]
+	mi := &file_business_common_v1_models_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4593,7 +5040,7 @@ func (x *ProjectNodeScheduleRule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectNodeScheduleRule.ProtoReflect.Descriptor instead.
 func (*ProjectNodeScheduleRule) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{30}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ProjectNodeScheduleRule) GetSourceNodeId() string {
@@ -4643,7 +5090,7 @@ type ProjectNodeActivityDependency struct {
 
 func (x *ProjectNodeActivityDependency) Reset() {
 	*x = ProjectNodeActivityDependency{}
-	mi := &file_business_common_v1_models_proto_msgTypes[31]
+	mi := &file_business_common_v1_models_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4655,7 +5102,7 @@ func (x *ProjectNodeActivityDependency) String() string {
 func (*ProjectNodeActivityDependency) ProtoMessage() {}
 
 func (x *ProjectNodeActivityDependency) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[31]
+	mi := &file_business_common_v1_models_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4668,7 +5115,7 @@ func (x *ProjectNodeActivityDependency) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectNodeActivityDependency.ProtoReflect.Descriptor instead.
 func (*ProjectNodeActivityDependency) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{31}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ProjectNodeActivityDependency) GetTargetNodeId() string {
@@ -4713,7 +5160,7 @@ type ProjectNodeConclusion struct {
 
 func (x *ProjectNodeConclusion) Reset() {
 	*x = ProjectNodeConclusion{}
-	mi := &file_business_common_v1_models_proto_msgTypes[32]
+	mi := &file_business_common_v1_models_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4725,7 +5172,7 @@ func (x *ProjectNodeConclusion) String() string {
 func (*ProjectNodeConclusion) ProtoMessage() {}
 
 func (x *ProjectNodeConclusion) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[32]
+	mi := &file_business_common_v1_models_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4738,7 +5185,7 @@ func (x *ProjectNodeConclusion) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectNodeConclusion.ProtoReflect.Descriptor instead.
 func (*ProjectNodeConclusion) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{32}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ProjectNodeConclusion) GetOptions() []*ProjectNodeConclusionOption {
@@ -4794,7 +5241,7 @@ type ProjectNodeConclusionOption struct {
 
 func (x *ProjectNodeConclusionOption) Reset() {
 	*x = ProjectNodeConclusionOption{}
-	mi := &file_business_common_v1_models_proto_msgTypes[33]
+	mi := &file_business_common_v1_models_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4806,7 +5253,7 @@ func (x *ProjectNodeConclusionOption) String() string {
 func (*ProjectNodeConclusionOption) ProtoMessage() {}
 
 func (x *ProjectNodeConclusionOption) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[33]
+	mi := &file_business_common_v1_models_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4819,7 +5266,7 @@ func (x *ProjectNodeConclusionOption) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectNodeConclusionOption.ProtoReflect.Descriptor instead.
 func (*ProjectNodeConclusionOption) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{33}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ProjectNodeConclusionOption) GetId() string {
@@ -4858,7 +5305,7 @@ type ProjectNodeConclusionRule struct {
 
 func (x *ProjectNodeConclusionRule) Reset() {
 	*x = ProjectNodeConclusionRule{}
-	mi := &file_business_common_v1_models_proto_msgTypes[34]
+	mi := &file_business_common_v1_models_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4870,7 +5317,7 @@ func (x *ProjectNodeConclusionRule) String() string {
 func (*ProjectNodeConclusionRule) ProtoMessage() {}
 
 func (x *ProjectNodeConclusionRule) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[34]
+	mi := &file_business_common_v1_models_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4883,7 +5330,7 @@ func (x *ProjectNodeConclusionRule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectNodeConclusionRule.ProtoReflect.Descriptor instead.
 func (*ProjectNodeConclusionRule) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{34}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ProjectNodeConclusionRule) GetOptionId() string {
@@ -4949,7 +5396,7 @@ type RecordNodeConclusion struct {
 
 func (x *RecordNodeConclusion) Reset() {
 	*x = RecordNodeConclusion{}
-	mi := &file_business_common_v1_models_proto_msgTypes[35]
+	mi := &file_business_common_v1_models_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4961,7 +5408,7 @@ func (x *RecordNodeConclusion) String() string {
 func (*RecordNodeConclusion) ProtoMessage() {}
 
 func (x *RecordNodeConclusion) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[35]
+	mi := &file_business_common_v1_models_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4974,7 +5421,7 @@ func (x *RecordNodeConclusion) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordNodeConclusion.ProtoReflect.Descriptor instead.
 func (*RecordNodeConclusion) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{35}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *RecordNodeConclusion) GetOptionId() string {
@@ -5049,7 +5496,7 @@ type ProjectWorkflowNode struct {
 
 func (x *ProjectWorkflowNode) Reset() {
 	*x = ProjectWorkflowNode{}
-	mi := &file_business_common_v1_models_proto_msgTypes[36]
+	mi := &file_business_common_v1_models_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5061,7 +5508,7 @@ func (x *ProjectWorkflowNode) String() string {
 func (*ProjectWorkflowNode) ProtoMessage() {}
 
 func (x *ProjectWorkflowNode) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[36]
+	mi := &file_business_common_v1_models_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5074,7 +5521,7 @@ func (x *ProjectWorkflowNode) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectWorkflowNode.ProtoReflect.Descriptor instead.
 func (*ProjectWorkflowNode) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{36}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ProjectWorkflowNode) GetScheduleRequired() bool {
@@ -5242,7 +5689,7 @@ type NodeAssigneeDefaults struct {
 
 func (x *NodeAssigneeDefaults) Reset() {
 	*x = NodeAssigneeDefaults{}
-	mi := &file_business_common_v1_models_proto_msgTypes[37]
+	mi := &file_business_common_v1_models_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5254,7 +5701,7 @@ func (x *NodeAssigneeDefaults) String() string {
 func (*NodeAssigneeDefaults) ProtoMessage() {}
 
 func (x *NodeAssigneeDefaults) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[37]
+	mi := &file_business_common_v1_models_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5267,7 +5714,7 @@ func (x *NodeAssigneeDefaults) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeAssigneeDefaults.ProtoReflect.Descriptor instead.
 func (*NodeAssigneeDefaults) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{37}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *NodeAssigneeDefaults) GetMode() NodeAssigneeDefaults_ModeKind {
@@ -5301,7 +5748,7 @@ type NodeAssigneeDefaultSource struct {
 
 func (x *NodeAssigneeDefaultSource) Reset() {
 	*x = NodeAssigneeDefaultSource{}
-	mi := &file_business_common_v1_models_proto_msgTypes[38]
+	mi := &file_business_common_v1_models_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5313,7 +5760,7 @@ func (x *NodeAssigneeDefaultSource) String() string {
 func (*NodeAssigneeDefaultSource) ProtoMessage() {}
 
 func (x *NodeAssigneeDefaultSource) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[38]
+	mi := &file_business_common_v1_models_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5326,7 +5773,7 @@ func (x *NodeAssigneeDefaultSource) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeAssigneeDefaultSource.ProtoReflect.Descriptor instead.
 func (*NodeAssigneeDefaultSource) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{38}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *NodeAssigneeDefaultSource) GetBindingKey() string {
@@ -5356,7 +5803,7 @@ type NodeAssigneeDefaultRule struct {
 
 func (x *NodeAssigneeDefaultRule) Reset() {
 	*x = NodeAssigneeDefaultRule{}
-	mi := &file_business_common_v1_models_proto_msgTypes[39]
+	mi := &file_business_common_v1_models_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5368,7 +5815,7 @@ func (x *NodeAssigneeDefaultRule) String() string {
 func (*NodeAssigneeDefaultRule) ProtoMessage() {}
 
 func (x *NodeAssigneeDefaultRule) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[39]
+	mi := &file_business_common_v1_models_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5381,7 +5828,7 @@ func (x *NodeAssigneeDefaultRule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeAssigneeDefaultRule.ProtoReflect.Descriptor instead.
 func (*NodeAssigneeDefaultRule) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{39}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *NodeAssigneeDefaultRule) GetId() string {
@@ -5432,7 +5879,7 @@ type ProjectNodeEdge struct {
 
 func (x *ProjectNodeEdge) Reset() {
 	*x = ProjectNodeEdge{}
-	mi := &file_business_common_v1_models_proto_msgTypes[40]
+	mi := &file_business_common_v1_models_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5444,7 +5891,7 @@ func (x *ProjectNodeEdge) String() string {
 func (*ProjectNodeEdge) ProtoMessage() {}
 
 func (x *ProjectNodeEdge) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[40]
+	mi := &file_business_common_v1_models_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5457,7 +5904,7 @@ func (x *ProjectNodeEdge) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectNodeEdge.ProtoReflect.Descriptor instead.
 func (*ProjectNodeEdge) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{40}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ProjectNodeEdge) GetFrom() string {
@@ -5507,7 +5954,7 @@ type ProjectWorkflowTransition struct {
 
 func (x *ProjectWorkflowTransition) Reset() {
 	*x = ProjectWorkflowTransition{}
-	mi := &file_business_common_v1_models_proto_msgTypes[41]
+	mi := &file_business_common_v1_models_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5519,7 +5966,7 @@ func (x *ProjectWorkflowTransition) String() string {
 func (*ProjectWorkflowTransition) ProtoMessage() {}
 
 func (x *ProjectWorkflowTransition) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[41]
+	mi := &file_business_common_v1_models_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5532,7 +5979,7 @@ func (x *ProjectWorkflowTransition) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectWorkflowTransition.ProtoReflect.Descriptor instead.
 func (*ProjectWorkflowTransition) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{41}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ProjectWorkflowTransition) GetFrom() string {
@@ -5579,7 +6026,7 @@ type ProjectForm struct {
 
 func (x *ProjectForm) Reset() {
 	*x = ProjectForm{}
-	mi := &file_business_common_v1_models_proto_msgTypes[42]
+	mi := &file_business_common_v1_models_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5591,7 +6038,7 @@ func (x *ProjectForm) String() string {
 func (*ProjectForm) ProtoMessage() {}
 
 func (x *ProjectForm) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[42]
+	mi := &file_business_common_v1_models_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5604,7 +6051,7 @@ func (x *ProjectForm) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectForm.ProtoReflect.Descriptor instead.
 func (*ProjectForm) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{42}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ProjectForm) GetId() string {
@@ -5672,7 +6119,7 @@ type ProjectDetailLayout struct {
 
 func (x *ProjectDetailLayout) Reset() {
 	*x = ProjectDetailLayout{}
-	mi := &file_business_common_v1_models_proto_msgTypes[43]
+	mi := &file_business_common_v1_models_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5684,7 +6131,7 @@ func (x *ProjectDetailLayout) String() string {
 func (*ProjectDetailLayout) ProtoMessage() {}
 
 func (x *ProjectDetailLayout) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[43]
+	mi := &file_business_common_v1_models_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5697,7 +6144,7 @@ func (x *ProjectDetailLayout) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectDetailLayout.ProtoReflect.Descriptor instead.
 func (*ProjectDetailLayout) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{43}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *ProjectDetailLayout) GetTabs() []*ProjectDetailLayoutTab {
@@ -5719,7 +6166,7 @@ type ProjectDetailLayoutTab struct {
 
 func (x *ProjectDetailLayoutTab) Reset() {
 	*x = ProjectDetailLayoutTab{}
-	mi := &file_business_common_v1_models_proto_msgTypes[44]
+	mi := &file_business_common_v1_models_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5731,7 +6178,7 @@ func (x *ProjectDetailLayoutTab) String() string {
 func (*ProjectDetailLayoutTab) ProtoMessage() {}
 
 func (x *ProjectDetailLayoutTab) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[44]
+	mi := &file_business_common_v1_models_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5744,7 +6191,7 @@ func (x *ProjectDetailLayoutTab) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectDetailLayoutTab.ProtoReflect.Descriptor instead.
 func (*ProjectDetailLayoutTab) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{44}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *ProjectDetailLayoutTab) GetId() string {
@@ -5792,7 +6239,7 @@ type ProjectDetailRelatedView struct {
 
 func (x *ProjectDetailRelatedView) Reset() {
 	*x = ProjectDetailRelatedView{}
-	mi := &file_business_common_v1_models_proto_msgTypes[45]
+	mi := &file_business_common_v1_models_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5804,7 +6251,7 @@ func (x *ProjectDetailRelatedView) String() string {
 func (*ProjectDetailRelatedView) ProtoMessage() {}
 
 func (x *ProjectDetailRelatedView) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[45]
+	mi := &file_business_common_v1_models_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5817,7 +6264,7 @@ func (x *ProjectDetailRelatedView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectDetailRelatedView.ProtoReflect.Descriptor instead.
 func (*ProjectDetailRelatedView) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{45}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ProjectDetailRelatedView) GetId() string {
@@ -5892,7 +6339,7 @@ type ProjectRelatedViewNameTemplate struct {
 
 func (x *ProjectRelatedViewNameTemplate) Reset() {
 	*x = ProjectRelatedViewNameTemplate{}
-	mi := &file_business_common_v1_models_proto_msgTypes[46]
+	mi := &file_business_common_v1_models_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5904,7 +6351,7 @@ func (x *ProjectRelatedViewNameTemplate) String() string {
 func (*ProjectRelatedViewNameTemplate) ProtoMessage() {}
 
 func (x *ProjectRelatedViewNameTemplate) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[46]
+	mi := &file_business_common_v1_models_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5917,7 +6364,7 @@ func (x *ProjectRelatedViewNameTemplate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectRelatedViewNameTemplate.ProtoReflect.Descriptor instead.
 func (*ProjectRelatedViewNameTemplate) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{46}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *ProjectRelatedViewNameTemplate) GetValue() []*ProjectRelatedViewNamePart {
@@ -5941,7 +6388,7 @@ type ProjectRelatedViewNamePart struct {
 
 func (x *ProjectRelatedViewNamePart) Reset() {
 	*x = ProjectRelatedViewNamePart{}
-	mi := &file_business_common_v1_models_proto_msgTypes[47]
+	mi := &file_business_common_v1_models_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5953,7 +6400,7 @@ func (x *ProjectRelatedViewNamePart) String() string {
 func (*ProjectRelatedViewNamePart) ProtoMessage() {}
 
 func (x *ProjectRelatedViewNamePart) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[47]
+	mi := &file_business_common_v1_models_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5966,7 +6413,7 @@ func (x *ProjectRelatedViewNamePart) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectRelatedViewNamePart.ProtoReflect.Descriptor instead.
 func (*ProjectRelatedViewNamePart) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{47}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *ProjectRelatedViewNamePart) GetVariant() isProjectRelatedViewNamePart_Variant {
@@ -6036,7 +6483,7 @@ type ProjectRelatedViewCollaborators struct {
 
 func (x *ProjectRelatedViewCollaborators) Reset() {
 	*x = ProjectRelatedViewCollaborators{}
-	mi := &file_business_common_v1_models_proto_msgTypes[48]
+	mi := &file_business_common_v1_models_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6048,7 +6495,7 @@ func (x *ProjectRelatedViewCollaborators) String() string {
 func (*ProjectRelatedViewCollaborators) ProtoMessage() {}
 
 func (x *ProjectRelatedViewCollaborators) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[48]
+	mi := &file_business_common_v1_models_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6061,7 +6508,7 @@ func (x *ProjectRelatedViewCollaborators) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectRelatedViewCollaborators.ProtoReflect.Descriptor instead.
 func (*ProjectRelatedViewCollaborators) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{48}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *ProjectRelatedViewCollaborators) GetAnyMember() bool {
@@ -6102,7 +6549,7 @@ type ProjectDetailRelatedViewSource struct {
 
 func (x *ProjectDetailRelatedViewSource) Reset() {
 	*x = ProjectDetailRelatedViewSource{}
-	mi := &file_business_common_v1_models_proto_msgTypes[49]
+	mi := &file_business_common_v1_models_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6114,7 +6561,7 @@ func (x *ProjectDetailRelatedViewSource) String() string {
 func (*ProjectDetailRelatedViewSource) ProtoMessage() {}
 
 func (x *ProjectDetailRelatedViewSource) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[49]
+	mi := &file_business_common_v1_models_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6127,7 +6574,7 @@ func (x *ProjectDetailRelatedViewSource) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectDetailRelatedViewSource.ProtoReflect.Descriptor instead.
 func (*ProjectDetailRelatedViewSource) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{49}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *ProjectDetailRelatedViewSource) GetId() string {
@@ -6208,7 +6655,7 @@ type ProjectDetailRelatedViewRecordFilter struct {
 
 func (x *ProjectDetailRelatedViewRecordFilter) Reset() {
 	*x = ProjectDetailRelatedViewRecordFilter{}
-	mi := &file_business_common_v1_models_proto_msgTypes[50]
+	mi := &file_business_common_v1_models_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6220,7 +6667,7 @@ func (x *ProjectDetailRelatedViewRecordFilter) String() string {
 func (*ProjectDetailRelatedViewRecordFilter) ProtoMessage() {}
 
 func (x *ProjectDetailRelatedViewRecordFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[50]
+	mi := &file_business_common_v1_models_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6233,7 +6680,7 @@ func (x *ProjectDetailRelatedViewRecordFilter) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ProjectDetailRelatedViewRecordFilter.ProtoReflect.Descriptor instead.
 func (*ProjectDetailRelatedViewRecordFilter) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{50}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *ProjectDetailRelatedViewRecordFilter) GetVariant() isProjectDetailRelatedViewRecordFilter_Variant {
@@ -6324,7 +6771,7 @@ type ProjectDetailRelatedViewCrossSpaceFilter struct {
 
 func (x *ProjectDetailRelatedViewCrossSpaceFilter) Reset() {
 	*x = ProjectDetailRelatedViewCrossSpaceFilter{}
-	mi := &file_business_common_v1_models_proto_msgTypes[51]
+	mi := &file_business_common_v1_models_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6336,7 +6783,7 @@ func (x *ProjectDetailRelatedViewCrossSpaceFilter) String() string {
 func (*ProjectDetailRelatedViewCrossSpaceFilter) ProtoMessage() {}
 
 func (x *ProjectDetailRelatedViewCrossSpaceFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[51]
+	mi := &file_business_common_v1_models_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6349,7 +6796,7 @@ func (x *ProjectDetailRelatedViewCrossSpaceFilter) ProtoReflect() protoreflect.M
 
 // Deprecated: Use ProjectDetailRelatedViewCrossSpaceFilter.ProtoReflect.Descriptor instead.
 func (*ProjectDetailRelatedViewCrossSpaceFilter) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{51}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *ProjectDetailRelatedViewCrossSpaceFilter) GetVariant() isProjectDetailRelatedViewCrossSpaceFilter_Variant {
@@ -6440,7 +6887,7 @@ type ProjectAggregateField struct {
 
 func (x *ProjectAggregateField) Reset() {
 	*x = ProjectAggregateField{}
-	mi := &file_business_common_v1_models_proto_msgTypes[52]
+	mi := &file_business_common_v1_models_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6452,7 +6899,7 @@ func (x *ProjectAggregateField) String() string {
 func (*ProjectAggregateField) ProtoMessage() {}
 
 func (x *ProjectAggregateField) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[52]
+	mi := &file_business_common_v1_models_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6465,7 +6912,7 @@ func (x *ProjectAggregateField) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectAggregateField.ProtoReflect.Descriptor instead.
 func (*ProjectAggregateField) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{52}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *ProjectAggregateField) GetId() string {
@@ -6516,7 +6963,7 @@ type ProjectAggregateFieldMapping struct {
 
 func (x *ProjectAggregateFieldMapping) Reset() {
 	*x = ProjectAggregateFieldMapping{}
-	mi := &file_business_common_v1_models_proto_msgTypes[53]
+	mi := &file_business_common_v1_models_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6528,7 +6975,7 @@ func (x *ProjectAggregateFieldMapping) String() string {
 func (*ProjectAggregateFieldMapping) ProtoMessage() {}
 
 func (x *ProjectAggregateFieldMapping) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[53]
+	mi := &file_business_common_v1_models_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6541,7 +6988,7 @@ func (x *ProjectAggregateFieldMapping) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectAggregateFieldMapping.ProtoReflect.Descriptor instead.
 func (*ProjectAggregateFieldMapping) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{53}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *ProjectAggregateFieldMapping) GetTypeId() string {
@@ -6593,7 +7040,7 @@ type ProjectRelatedViewColumn struct {
 
 func (x *ProjectRelatedViewColumn) Reset() {
 	*x = ProjectRelatedViewColumn{}
-	mi := &file_business_common_v1_models_proto_msgTypes[54]
+	mi := &file_business_common_v1_models_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6605,7 +7052,7 @@ func (x *ProjectRelatedViewColumn) String() string {
 func (*ProjectRelatedViewColumn) ProtoMessage() {}
 
 func (x *ProjectRelatedViewColumn) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[54]
+	mi := &file_business_common_v1_models_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6618,7 +7065,7 @@ func (x *ProjectRelatedViewColumn) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectRelatedViewColumn.ProtoReflect.Descriptor instead.
 func (*ProjectRelatedViewColumn) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{54}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *ProjectRelatedViewColumn) GetKind() ProjectRelatedViewColumn_KindKind {
@@ -6674,7 +7121,7 @@ type ProjectRelatedViewColumnMapping struct {
 
 func (x *ProjectRelatedViewColumnMapping) Reset() {
 	*x = ProjectRelatedViewColumnMapping{}
-	mi := &file_business_common_v1_models_proto_msgTypes[55]
+	mi := &file_business_common_v1_models_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6686,7 +7133,7 @@ func (x *ProjectRelatedViewColumnMapping) String() string {
 func (*ProjectRelatedViewColumnMapping) ProtoMessage() {}
 
 func (x *ProjectRelatedViewColumnMapping) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[55]
+	mi := &file_business_common_v1_models_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6699,7 +7146,7 @@ func (x *ProjectRelatedViewColumnMapping) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectRelatedViewColumnMapping.ProtoReflect.Descriptor instead.
 func (*ProjectRelatedViewColumnMapping) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{55}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *ProjectRelatedViewColumnMapping) GetSourceId() string {
@@ -6723,50 +7170,6 @@ func (x *ProjectRelatedViewColumnMapping) GetFieldKey() string {
 	return ""
 }
 
-type RoleDefaultsRevision struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Value         *int64                 `protobuf:"varint,1,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RoleDefaultsRevision) Reset() {
-	*x = RoleDefaultsRevision{}
-	mi := &file_business_common_v1_models_proto_msgTypes[56]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RoleDefaultsRevision) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RoleDefaultsRevision) ProtoMessage() {}
-
-func (x *RoleDefaultsRevision) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[56]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RoleDefaultsRevision.ProtoReflect.Descriptor instead.
-func (*RoleDefaultsRevision) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{56}
-}
-
-func (x *RoleDefaultsRevision) GetValue() int64 {
-	if x != nil && x.Value != nil {
-		return *x.Value
-	}
-	return 0
-}
-
 type ProjectCrossSpaceField struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	TypeId        *string                `protobuf:"bytes,1,opt,name=typeId,proto3,oneof" json:"typeId,omitempty"`
@@ -6779,7 +7182,7 @@ type ProjectCrossSpaceField struct {
 
 func (x *ProjectCrossSpaceField) Reset() {
 	*x = ProjectCrossSpaceField{}
-	mi := &file_business_common_v1_models_proto_msgTypes[57]
+	mi := &file_business_common_v1_models_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6791,7 +7194,7 @@ func (x *ProjectCrossSpaceField) String() string {
 func (*ProjectCrossSpaceField) ProtoMessage() {}
 
 func (x *ProjectCrossSpaceField) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[57]
+	mi := &file_business_common_v1_models_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6804,7 +7207,7 @@ func (x *ProjectCrossSpaceField) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectCrossSpaceField.ProtoReflect.Descriptor instead.
 func (*ProjectCrossSpaceField) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{57}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *ProjectCrossSpaceField) GetTypeId() string {
@@ -6850,7 +7253,7 @@ type ProjectModule struct {
 
 func (x *ProjectModule) Reset() {
 	*x = ProjectModule{}
-	mi := &file_business_common_v1_models_proto_msgTypes[58]
+	mi := &file_business_common_v1_models_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6862,7 +7265,7 @@ func (x *ProjectModule) String() string {
 func (*ProjectModule) ProtoMessage() {}
 
 func (x *ProjectModule) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[58]
+	mi := &file_business_common_v1_models_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6875,7 +7278,7 @@ func (x *ProjectModule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectModule.ProtoReflect.Descriptor instead.
 func (*ProjectModule) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{58}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *ProjectModule) GetId() string {
@@ -6927,50 +7330,6 @@ func (x *ProjectModule) GetDefaultViewId() string {
 	return ""
 }
 
-type ProjectViewReadRevision struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Value         *string                `protobuf:"bytes,1,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ProjectViewReadRevision) Reset() {
-	*x = ProjectViewReadRevision{}
-	mi := &file_business_common_v1_models_proto_msgTypes[59]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ProjectViewReadRevision) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ProjectViewReadRevision) ProtoMessage() {}
-
-func (x *ProjectViewReadRevision) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[59]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ProjectViewReadRevision.ProtoReflect.Descriptor instead.
-func (*ProjectViewReadRevision) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{59}
-}
-
-func (x *ProjectViewReadRevision) GetValue() string {
-	if x != nil && x.Value != nil {
-		return *x.Value
-	}
-	return ""
-}
-
 type ProjectRole struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Value         *ProjectRole_ValueKind `protobuf:"varint,1,opt,name=value,proto3,enum=aster.common.v1.ProjectRole_ValueKind,oneof" json:"value,omitempty"`
@@ -6980,7 +7339,7 @@ type ProjectRole struct {
 
 func (x *ProjectRole) Reset() {
 	*x = ProjectRole{}
-	mi := &file_business_common_v1_models_proto_msgTypes[60]
+	mi := &file_business_common_v1_models_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6992,7 +7351,7 @@ func (x *ProjectRole) String() string {
 func (*ProjectRole) ProtoMessage() {}
 
 func (x *ProjectRole) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[60]
+	mi := &file_business_common_v1_models_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7005,7 +7364,7 @@ func (x *ProjectRole) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectRole.ProtoReflect.Descriptor instead.
 func (*ProjectRole) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{60}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ProjectRole) GetValue() ProjectRole_ValueKind {
@@ -7036,7 +7395,7 @@ type RecordType struct {
 
 func (x *RecordType) Reset() {
 	*x = RecordType{}
-	mi := &file_business_common_v1_models_proto_msgTypes[61]
+	mi := &file_business_common_v1_models_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7048,7 +7407,7 @@ func (x *RecordType) String() string {
 func (*RecordType) ProtoMessage() {}
 
 func (x *RecordType) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[61]
+	mi := &file_business_common_v1_models_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7061,7 +7420,7 @@ func (x *RecordType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordType.ProtoReflect.Descriptor instead.
 func (*RecordType) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{61}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *RecordType) GetId() string {
@@ -7167,7 +7526,7 @@ type RecordRelatedViewOperations struct {
 
 func (x *RecordRelatedViewOperations) Reset() {
 	*x = RecordRelatedViewOperations{}
-	mi := &file_business_common_v1_models_proto_msgTypes[62]
+	mi := &file_business_common_v1_models_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7179,7 +7538,7 @@ func (x *RecordRelatedViewOperations) String() string {
 func (*RecordRelatedViewOperations) ProtoMessage() {}
 
 func (x *RecordRelatedViewOperations) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[62]
+	mi := &file_business_common_v1_models_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7192,7 +7551,7 @@ func (x *RecordRelatedViewOperations) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordRelatedViewOperations.ProtoReflect.Descriptor instead.
 func (*RecordRelatedViewOperations) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{62}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *RecordRelatedViewOperations) GetFilter() *v1.RecordRelatedViewColumnFilter {
@@ -7223,50 +7582,6 @@ func (x *RecordRelatedViewOperations) GetGroupColumnId() string {
 	return ""
 }
 
-type MetricBoardIdentifier struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Value         *string                `protobuf:"bytes,1,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MetricBoardIdentifier) Reset() {
-	*x = MetricBoardIdentifier{}
-	mi := &file_business_common_v1_models_proto_msgTypes[63]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MetricBoardIdentifier) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MetricBoardIdentifier) ProtoMessage() {}
-
-func (x *MetricBoardIdentifier) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[63]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MetricBoardIdentifier.ProtoReflect.Descriptor instead.
-func (*MetricBoardIdentifier) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{63}
-}
-
-func (x *MetricBoardIdentifier) GetValue() string {
-	if x != nil && x.Value != nil {
-		return *x.Value
-	}
-	return ""
-}
-
 type ProjectDetailMetricChart struct {
 	state         protoimpl.MessageState               `protogen:"open.v1"`
 	Key           *string                              `protobuf:"bytes,1,opt,name=key,proto3,oneof" json:"key,omitempty"`
@@ -7281,7 +7596,7 @@ type ProjectDetailMetricChart struct {
 
 func (x *ProjectDetailMetricChart) Reset() {
 	*x = ProjectDetailMetricChart{}
-	mi := &file_business_common_v1_models_proto_msgTypes[64]
+	mi := &file_business_common_v1_models_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7293,7 +7608,7 @@ func (x *ProjectDetailMetricChart) String() string {
 func (*ProjectDetailMetricChart) ProtoMessage() {}
 
 func (x *ProjectDetailMetricChart) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[64]
+	mi := &file_business_common_v1_models_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7306,7 +7621,7 @@ func (x *ProjectDetailMetricChart) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectDetailMetricChart.ProtoReflect.Descriptor instead.
 func (*ProjectDetailMetricChart) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{64}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *ProjectDetailMetricChart) GetKey() string {
@@ -7365,7 +7680,7 @@ type ProjectDetailMetricSource struct {
 
 func (x *ProjectDetailMetricSource) Reset() {
 	*x = ProjectDetailMetricSource{}
-	mi := &file_business_common_v1_models_proto_msgTypes[65]
+	mi := &file_business_common_v1_models_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7377,7 +7692,7 @@ func (x *ProjectDetailMetricSource) String() string {
 func (*ProjectDetailMetricSource) ProtoMessage() {}
 
 func (x *ProjectDetailMetricSource) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[65]
+	mi := &file_business_common_v1_models_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7390,7 +7705,7 @@ func (x *ProjectDetailMetricSource) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectDetailMetricSource.ProtoReflect.Descriptor instead.
 func (*ProjectDetailMetricSource) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{65}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *ProjectDetailMetricSource) GetKind() ProjectDetailMetricSource_KindKind {
@@ -7435,94 +7750,6 @@ func (x *ProjectDetailMetricSource) GetNodeId() string {
 	return ""
 }
 
-type MetricChartIdentifier struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Value         *string                `protobuf:"bytes,1,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MetricChartIdentifier) Reset() {
-	*x = MetricChartIdentifier{}
-	mi := &file_business_common_v1_models_proto_msgTypes[66]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MetricChartIdentifier) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MetricChartIdentifier) ProtoMessage() {}
-
-func (x *MetricChartIdentifier) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[66]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MetricChartIdentifier.ProtoReflect.Descriptor instead.
-func (*MetricChartIdentifier) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{66}
-}
-
-func (x *MetricChartIdentifier) GetValue() string {
-	if x != nil && x.Value != nil {
-		return *x.Value
-	}
-	return ""
-}
-
-type MetricChartSnapshotIdentifier struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Value         *string                `protobuf:"bytes,1,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MetricChartSnapshotIdentifier) Reset() {
-	*x = MetricChartSnapshotIdentifier{}
-	mi := &file_business_common_v1_models_proto_msgTypes[67]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MetricChartSnapshotIdentifier) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MetricChartSnapshotIdentifier) ProtoMessage() {}
-
-func (x *MetricChartSnapshotIdentifier) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[67]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MetricChartSnapshotIdentifier.ProtoReflect.Descriptor instead.
-func (*MetricChartSnapshotIdentifier) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{67}
-}
-
-func (x *MetricChartSnapshotIdentifier) GetValue() string {
-	if x != nil && x.Value != nil {
-		return *x.Value
-	}
-	return ""
-}
-
 type ProjectTreeViewSettings struct {
 	state              protoimpl.MessageState  `protogen:"open.v1"`
 	TreeId             *string                 `protobuf:"bytes,1,opt,name=treeId,proto3,oneof" json:"treeId,omitempty"`
@@ -7536,7 +7763,7 @@ type ProjectTreeViewSettings struct {
 
 func (x *ProjectTreeViewSettings) Reset() {
 	*x = ProjectTreeViewSettings{}
-	mi := &file_business_common_v1_models_proto_msgTypes[68]
+	mi := &file_business_common_v1_models_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7548,7 +7775,7 @@ func (x *ProjectTreeViewSettings) String() string {
 func (*ProjectTreeViewSettings) ProtoMessage() {}
 
 func (x *ProjectTreeViewSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[68]
+	mi := &file_business_common_v1_models_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7561,7 +7788,7 @@ func (x *ProjectTreeViewSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectTreeViewSettings.ProtoReflect.Descriptor instead.
 func (*ProjectTreeViewSettings) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{68}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *ProjectTreeViewSettings) GetTreeId() string {
@@ -7612,7 +7839,7 @@ type ProjectTreeViewLevel struct {
 
 func (x *ProjectTreeViewLevel) Reset() {
 	*x = ProjectTreeViewLevel{}
-	mi := &file_business_common_v1_models_proto_msgTypes[69]
+	mi := &file_business_common_v1_models_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7624,7 +7851,7 @@ func (x *ProjectTreeViewLevel) String() string {
 func (*ProjectTreeViewLevel) ProtoMessage() {}
 
 func (x *ProjectTreeViewLevel) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[69]
+	mi := &file_business_common_v1_models_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7637,7 +7864,7 @@ func (x *ProjectTreeViewLevel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectTreeViewLevel.ProtoReflect.Descriptor instead.
 func (*ProjectTreeViewLevel) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{69}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *ProjectTreeViewLevel) GetLevel() int64 {
@@ -7688,7 +7915,7 @@ type ProjectViewScheduleSettings struct {
 
 func (x *ProjectViewScheduleSettings) Reset() {
 	*x = ProjectViewScheduleSettings{}
-	mi := &file_business_common_v1_models_proto_msgTypes[70]
+	mi := &file_business_common_v1_models_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7700,7 +7927,7 @@ func (x *ProjectViewScheduleSettings) String() string {
 func (*ProjectViewScheduleSettings) ProtoMessage() {}
 
 func (x *ProjectViewScheduleSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[70]
+	mi := &file_business_common_v1_models_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7713,7 +7940,7 @@ func (x *ProjectViewScheduleSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectViewScheduleSettings.ProtoReflect.Descriptor instead.
 func (*ProjectViewScheduleSettings) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{70}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *ProjectViewScheduleSettings) GetColumns() []*v1.Id {
@@ -7761,7 +7988,7 @@ type ProjectViewScheduleLevel struct {
 
 func (x *ProjectViewScheduleLevel) Reset() {
 	*x = ProjectViewScheduleLevel{}
-	mi := &file_business_common_v1_models_proto_msgTypes[71]
+	mi := &file_business_common_v1_models_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7773,7 +8000,7 @@ func (x *ProjectViewScheduleLevel) String() string {
 func (*ProjectViewScheduleLevel) ProtoMessage() {}
 
 func (x *ProjectViewScheduleLevel) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[71]
+	mi := &file_business_common_v1_models_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7786,7 +8013,7 @@ func (x *ProjectViewScheduleLevel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectViewScheduleLevel.ProtoReflect.Descriptor instead.
 func (*ProjectViewScheduleLevel) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{71}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *ProjectViewScheduleLevel) GetLevel() int64 {
@@ -7816,7 +8043,7 @@ type ProjectViewScheduleNodeFilter struct {
 
 func (x *ProjectViewScheduleNodeFilter) Reset() {
 	*x = ProjectViewScheduleNodeFilter{}
-	mi := &file_business_common_v1_models_proto_msgTypes[72]
+	mi := &file_business_common_v1_models_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7828,7 +8055,7 @@ func (x *ProjectViewScheduleNodeFilter) String() string {
 func (*ProjectViewScheduleNodeFilter) ProtoMessage() {}
 
 func (x *ProjectViewScheduleNodeFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[72]
+	mi := &file_business_common_v1_models_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7841,7 +8068,7 @@ func (x *ProjectViewScheduleNodeFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectViewScheduleNodeFilter.ProtoReflect.Descriptor instead.
 func (*ProjectViewScheduleNodeFilter) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{72}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *ProjectViewScheduleNodeFilter) GetScheduleRequired() bool {
@@ -7888,7 +8115,7 @@ type RecordTreeSort struct {
 
 func (x *RecordTreeSort) Reset() {
 	*x = RecordTreeSort{}
-	mi := &file_business_common_v1_models_proto_msgTypes[73]
+	mi := &file_business_common_v1_models_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7900,7 +8127,7 @@ func (x *RecordTreeSort) String() string {
 func (*RecordTreeSort) ProtoMessage() {}
 
 func (x *RecordTreeSort) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[73]
+	mi := &file_business_common_v1_models_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7913,7 +8140,7 @@ func (x *RecordTreeSort) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordTreeSort.ProtoReflect.Descriptor instead.
 func (*RecordTreeSort) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{73}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *RecordTreeSort) GetValue() RecordTreeSort_ValueKind {
@@ -7933,7 +8160,7 @@ type RecordQueryItem struct {
 
 func (x *RecordQueryItem) Reset() {
 	*x = RecordQueryItem{}
-	mi := &file_business_common_v1_models_proto_msgTypes[74]
+	mi := &file_business_common_v1_models_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7945,7 +8172,7 @@ func (x *RecordQueryItem) String() string {
 func (*RecordQueryItem) ProtoMessage() {}
 
 func (x *RecordQueryItem) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[74]
+	mi := &file_business_common_v1_models_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7958,7 +8185,7 @@ func (x *RecordQueryItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordQueryItem.ProtoReflect.Descriptor instead.
 func (*RecordQueryItem) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{74}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *RecordQueryItem) GetRecordQueryItemFields() *v1.RecordQueryItemFields {
@@ -7975,50 +8202,6 @@ func (x *RecordQueryItem) GetFields2() *RecordQueryItem_Fields2Value {
 	return nil
 }
 
-type RecordDisplayCode struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Value         *string                `protobuf:"bytes,1,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RecordDisplayCode) Reset() {
-	*x = RecordDisplayCode{}
-	mi := &file_business_common_v1_models_proto_msgTypes[75]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RecordDisplayCode) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RecordDisplayCode) ProtoMessage() {}
-
-func (x *RecordDisplayCode) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[75]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RecordDisplayCode.ProtoReflect.Descriptor instead.
-func (*RecordDisplayCode) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{75}
-}
-
-func (x *RecordDisplayCode) GetValue() string {
-	if x != nil && x.Value != nil {
-		return *x.Value
-	}
-	return ""
-}
-
 type ProjectPlanDeliverables struct {
 	state                          protoimpl.MessageState                `protogen:"open.v1"`
 	ProjectPlanDeliverableBindings *ProjectPlanDeliverableBindings       `protobuf:"bytes,1,opt,name=projectPlanDeliverableBindings,proto3" json:"projectPlanDeliverableBindings,omitempty"`
@@ -8029,7 +8212,7 @@ type ProjectPlanDeliverables struct {
 
 func (x *ProjectPlanDeliverables) Reset() {
 	*x = ProjectPlanDeliverables{}
-	mi := &file_business_common_v1_models_proto_msgTypes[76]
+	mi := &file_business_common_v1_models_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8041,7 +8224,7 @@ func (x *ProjectPlanDeliverables) String() string {
 func (*ProjectPlanDeliverables) ProtoMessage() {}
 
 func (x *ProjectPlanDeliverables) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[76]
+	mi := &file_business_common_v1_models_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8054,7 +8237,7 @@ func (x *ProjectPlanDeliverables) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectPlanDeliverables.ProtoReflect.Descriptor instead.
 func (*ProjectPlanDeliverables) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{76}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *ProjectPlanDeliverables) GetProjectPlanDeliverableBindings() *ProjectPlanDeliverableBindings {
@@ -8081,7 +8264,7 @@ type ProjectPlanDeliverableBindings struct {
 
 func (x *ProjectPlanDeliverableBindings) Reset() {
 	*x = ProjectPlanDeliverableBindings{}
-	mi := &file_business_common_v1_models_proto_msgTypes[77]
+	mi := &file_business_common_v1_models_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8093,7 +8276,7 @@ func (x *ProjectPlanDeliverableBindings) String() string {
 func (*ProjectPlanDeliverableBindings) ProtoMessage() {}
 
 func (x *ProjectPlanDeliverableBindings) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[77]
+	mi := &file_business_common_v1_models_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8106,7 +8289,7 @@ func (x *ProjectPlanDeliverableBindings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectPlanDeliverableBindings.ProtoReflect.Descriptor instead.
 func (*ProjectPlanDeliverableBindings) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{77}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *ProjectPlanDeliverableBindings) GetFieldIds() []*v1.Id {
@@ -8133,7 +8316,7 @@ type ProjectWorkflowNodePlanDeliverables struct {
 
 func (x *ProjectWorkflowNodePlanDeliverables) Reset() {
 	*x = ProjectWorkflowNodePlanDeliverables{}
-	mi := &file_business_common_v1_models_proto_msgTypes[78]
+	mi := &file_business_common_v1_models_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8145,7 +8328,7 @@ func (x *ProjectWorkflowNodePlanDeliverables) String() string {
 func (*ProjectWorkflowNodePlanDeliverables) ProtoMessage() {}
 
 func (x *ProjectWorkflowNodePlanDeliverables) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[78]
+	mi := &file_business_common_v1_models_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8158,7 +8341,7 @@ func (x *ProjectWorkflowNodePlanDeliverables) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ProjectWorkflowNodePlanDeliverables.ProtoReflect.Descriptor instead.
 func (*ProjectWorkflowNodePlanDeliverables) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{78}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *ProjectWorkflowNodePlanDeliverables) GetProjectPlanDeliverableBindings() *ProjectPlanDeliverableBindings {
@@ -8184,7 +8367,7 @@ type ProjectNodeResourcePlanDeliverables struct {
 
 func (x *ProjectNodeResourcePlanDeliverables) Reset() {
 	*x = ProjectNodeResourcePlanDeliverables{}
-	mi := &file_business_common_v1_models_proto_msgTypes[79]
+	mi := &file_business_common_v1_models_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8196,7 +8379,7 @@ func (x *ProjectNodeResourcePlanDeliverables) String() string {
 func (*ProjectNodeResourcePlanDeliverables) ProtoMessage() {}
 
 func (x *ProjectNodeResourcePlanDeliverables) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[79]
+	mi := &file_business_common_v1_models_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8209,7 +8392,7 @@ func (x *ProjectNodeResourcePlanDeliverables) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ProjectNodeResourcePlanDeliverables.ProtoReflect.Descriptor instead.
 func (*ProjectNodeResourcePlanDeliverables) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{79}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *ProjectNodeResourcePlanDeliverables) GetProjectReviewElementPlanGeneration() *ProjectReviewElementPlanGeneration {
@@ -8228,7 +8411,7 @@ type ProjectReviewElementPlanGeneration struct {
 
 func (x *ProjectReviewElementPlanGeneration) Reset() {
 	*x = ProjectReviewElementPlanGeneration{}
-	mi := &file_business_common_v1_models_proto_msgTypes[80]
+	mi := &file_business_common_v1_models_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8240,7 +8423,7 @@ func (x *ProjectReviewElementPlanGeneration) String() string {
 func (*ProjectReviewElementPlanGeneration) ProtoMessage() {}
 
 func (x *ProjectReviewElementPlanGeneration) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[80]
+	mi := &file_business_common_v1_models_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8253,7 +8436,7 @@ func (x *ProjectReviewElementPlanGeneration) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ProjectReviewElementPlanGeneration.ProtoReflect.Descriptor instead.
 func (*ProjectReviewElementPlanGeneration) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{80}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *ProjectReviewElementPlanGeneration) GetGenerate() []*ProjectReviewElementPlanGeneration_GenerateItemValue {
@@ -8273,7 +8456,7 @@ type ProjectPlanDeliverableGeneration struct {
 
 func (x *ProjectPlanDeliverableGeneration) Reset() {
 	*x = ProjectPlanDeliverableGeneration{}
-	mi := &file_business_common_v1_models_proto_msgTypes[81]
+	mi := &file_business_common_v1_models_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8285,7 +8468,7 @@ func (x *ProjectPlanDeliverableGeneration) String() string {
 func (*ProjectPlanDeliverableGeneration) ProtoMessage() {}
 
 func (x *ProjectPlanDeliverableGeneration) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[81]
+	mi := &file_business_common_v1_models_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8298,7 +8481,7 @@ func (x *ProjectPlanDeliverableGeneration) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectPlanDeliverableGeneration.ProtoReflect.Descriptor instead.
 func (*ProjectPlanDeliverableGeneration) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{81}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *ProjectPlanDeliverableGeneration) GetProjectReviewElementGenerationSettings() *ProjectReviewElementGenerationSettings {
@@ -8325,7 +8508,7 @@ type ProjectReviewElementDefinition struct {
 
 func (x *ProjectReviewElementDefinition) Reset() {
 	*x = ProjectReviewElementDefinition{}
-	mi := &file_business_common_v1_models_proto_msgTypes[82]
+	mi := &file_business_common_v1_models_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8337,7 +8520,7 @@ func (x *ProjectReviewElementDefinition) String() string {
 func (*ProjectReviewElementDefinition) ProtoMessage() {}
 
 func (x *ProjectReviewElementDefinition) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[82]
+	mi := &file_business_common_v1_models_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8350,7 +8533,7 @@ func (x *ProjectReviewElementDefinition) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectReviewElementDefinition.ProtoReflect.Descriptor instead.
 func (*ProjectReviewElementDefinition) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{82}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *ProjectReviewElementDefinition) GetProjectReviewElementGenerationSettings() *ProjectReviewElementGenerationSettings {
@@ -8378,7 +8561,7 @@ type ProjectReviewElementBinding struct {
 
 func (x *ProjectReviewElementBinding) Reset() {
 	*x = ProjectReviewElementBinding{}
-	mi := &file_business_common_v1_models_proto_msgTypes[83]
+	mi := &file_business_common_v1_models_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8390,7 +8573,7 @@ func (x *ProjectReviewElementBinding) String() string {
 func (*ProjectReviewElementBinding) ProtoMessage() {}
 
 func (x *ProjectReviewElementBinding) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[83]
+	mi := &file_business_common_v1_models_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8403,7 +8586,7 @@ func (x *ProjectReviewElementBinding) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectReviewElementBinding.ProtoReflect.Descriptor instead.
 func (*ProjectReviewElementBinding) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{83}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *ProjectReviewElementBinding) GetId() string {
@@ -8443,7 +8626,7 @@ type ProjectReviewElementGenerationSettings struct {
 
 func (x *ProjectReviewElementGenerationSettings) Reset() {
 	*x = ProjectReviewElementGenerationSettings{}
-	mi := &file_business_common_v1_models_proto_msgTypes[84]
+	mi := &file_business_common_v1_models_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8455,7 +8638,7 @@ func (x *ProjectReviewElementGenerationSettings) String() string {
 func (*ProjectReviewElementGenerationSettings) ProtoMessage() {}
 
 func (x *ProjectReviewElementGenerationSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[84]
+	mi := &file_business_common_v1_models_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8468,7 +8651,7 @@ func (x *ProjectReviewElementGenerationSettings) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ProjectReviewElementGenerationSettings.ProtoReflect.Descriptor instead.
 func (*ProjectReviewElementGenerationSettings) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{84}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *ProjectReviewElementGenerationSettings) GetTargetTypeId() string {
@@ -8536,7 +8719,7 @@ type ProjectReviewElementGenerationConditions struct {
 
 func (x *ProjectReviewElementGenerationConditions) Reset() {
 	*x = ProjectReviewElementGenerationConditions{}
-	mi := &file_business_common_v1_models_proto_msgTypes[85]
+	mi := &file_business_common_v1_models_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8548,7 +8731,7 @@ func (x *ProjectReviewElementGenerationConditions) String() string {
 func (*ProjectReviewElementGenerationConditions) ProtoMessage() {}
 
 func (x *ProjectReviewElementGenerationConditions) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[85]
+	mi := &file_business_common_v1_models_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8561,7 +8744,7 @@ func (x *ProjectReviewElementGenerationConditions) ProtoReflect() protoreflect.M
 
 // Deprecated: Use ProjectReviewElementGenerationConditions.ProtoReflect.Descriptor instead.
 func (*ProjectReviewElementGenerationConditions) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{85}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *ProjectReviewElementGenerationConditions) GetValue() []*ProjectReviewElementGenerationConditions_ValueItemValue {
@@ -8581,7 +8764,7 @@ type ProjectWorkItemBaselinePolicy struct {
 
 func (x *ProjectWorkItemBaselinePolicy) Reset() {
 	*x = ProjectWorkItemBaselinePolicy{}
-	mi := &file_business_common_v1_models_proto_msgTypes[86]
+	mi := &file_business_common_v1_models_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8593,7 +8776,7 @@ func (x *ProjectWorkItemBaselinePolicy) String() string {
 func (*ProjectWorkItemBaselinePolicy) ProtoMessage() {}
 
 func (x *ProjectWorkItemBaselinePolicy) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[86]
+	mi := &file_business_common_v1_models_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8606,7 +8789,7 @@ func (x *ProjectWorkItemBaselinePolicy) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectWorkItemBaselinePolicy.ProtoReflect.Descriptor instead.
 func (*ProjectWorkItemBaselinePolicy) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{86}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *ProjectWorkItemBaselinePolicy) GetEnabled() bool {
@@ -8623,50 +8806,6 @@ func (x *ProjectWorkItemBaselinePolicy) GetEditorRoleIds() []*v1.Id {
 	return nil
 }
 
-type PlanRuleWorkdayOffset struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Value         *int64                 `protobuf:"varint,1,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PlanRuleWorkdayOffset) Reset() {
-	*x = PlanRuleWorkdayOffset{}
-	mi := &file_business_common_v1_models_proto_msgTypes[87]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PlanRuleWorkdayOffset) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PlanRuleWorkdayOffset) ProtoMessage() {}
-
-func (x *PlanRuleWorkdayOffset) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[87]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PlanRuleWorkdayOffset.ProtoReflect.Descriptor instead.
-func (*PlanRuleWorkdayOffset) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{87}
-}
-
-func (x *PlanRuleWorkdayOffset) GetValue() int64 {
-	if x != nil && x.Value != nil {
-		return *x.Value
-	}
-	return 0
-}
-
 type ProjectCrossProjectDateRuleSlot struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	WorkflowId    *string                `protobuf:"bytes,1,opt,name=workflowId,proto3,oneof" json:"workflowId,omitempty"`
@@ -8677,7 +8816,7 @@ type ProjectCrossProjectDateRuleSlot struct {
 
 func (x *ProjectCrossProjectDateRuleSlot) Reset() {
 	*x = ProjectCrossProjectDateRuleSlot{}
-	mi := &file_business_common_v1_models_proto_msgTypes[88]
+	mi := &file_business_common_v1_models_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8689,7 +8828,7 @@ func (x *ProjectCrossProjectDateRuleSlot) String() string {
 func (*ProjectCrossProjectDateRuleSlot) ProtoMessage() {}
 
 func (x *ProjectCrossProjectDateRuleSlot) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[88]
+	mi := &file_business_common_v1_models_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8702,7 +8841,7 @@ func (x *ProjectCrossProjectDateRuleSlot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectCrossProjectDateRuleSlot.ProtoReflect.Descriptor instead.
 func (*ProjectCrossProjectDateRuleSlot) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{88}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *ProjectCrossProjectDateRuleSlot) GetWorkflowId() string {
@@ -8732,7 +8871,7 @@ type ProjectCrossProjectDateRuleBinding struct {
 
 func (x *ProjectCrossProjectDateRuleBinding) Reset() {
 	*x = ProjectCrossProjectDateRuleBinding{}
-	mi := &file_business_common_v1_models_proto_msgTypes[89]
+	mi := &file_business_common_v1_models_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8744,7 +8883,7 @@ func (x *ProjectCrossProjectDateRuleBinding) String() string {
 func (*ProjectCrossProjectDateRuleBinding) ProtoMessage() {}
 
 func (x *ProjectCrossProjectDateRuleBinding) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[89]
+	mi := &file_business_common_v1_models_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8757,7 +8896,7 @@ func (x *ProjectCrossProjectDateRuleBinding) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ProjectCrossProjectDateRuleBinding.ProtoReflect.Descriptor instead.
 func (*ProjectCrossProjectDateRuleBinding) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{89}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *ProjectCrossProjectDateRuleBinding) GetWorkflowId() string {
@@ -8804,7 +8943,7 @@ type ProjectCrossProjectDateRuleBindingList struct {
 
 func (x *ProjectCrossProjectDateRuleBindingList) Reset() {
 	*x = ProjectCrossProjectDateRuleBindingList{}
-	mi := &file_business_common_v1_models_proto_msgTypes[90]
+	mi := &file_business_common_v1_models_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8816,7 +8955,7 @@ func (x *ProjectCrossProjectDateRuleBindingList) String() string {
 func (*ProjectCrossProjectDateRuleBindingList) ProtoMessage() {}
 
 func (x *ProjectCrossProjectDateRuleBindingList) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[90]
+	mi := &file_business_common_v1_models_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8829,7 +8968,7 @@ func (x *ProjectCrossProjectDateRuleBindingList) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ProjectCrossProjectDateRuleBindingList.ProtoReflect.Descriptor instead.
 func (*ProjectCrossProjectDateRuleBindingList) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{90}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *ProjectCrossProjectDateRuleBindingList) GetValue() []*ProjectCrossProjectDateRuleBinding {
@@ -8850,7 +8989,7 @@ type ProjectNodeReviewIssues struct {
 
 func (x *ProjectNodeReviewIssues) Reset() {
 	*x = ProjectNodeReviewIssues{}
-	mi := &file_business_common_v1_models_proto_msgTypes[91]
+	mi := &file_business_common_v1_models_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8862,7 +9001,7 @@ func (x *ProjectNodeReviewIssues) String() string {
 func (*ProjectNodeReviewIssues) ProtoMessage() {}
 
 func (x *ProjectNodeReviewIssues) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[91]
+	mi := &file_business_common_v1_models_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8875,7 +9014,7 @@ func (x *ProjectNodeReviewIssues) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectNodeReviewIssues.ProtoReflect.Descriptor instead.
 func (*ProjectNodeReviewIssues) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{91}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *ProjectNodeReviewIssues) GetTypeId() string {
@@ -8908,7 +9047,7 @@ type RecordNodeRevision struct {
 
 func (x *RecordNodeRevision) Reset() {
 	*x = RecordNodeRevision{}
-	mi := &file_business_common_v1_models_proto_msgTypes[92]
+	mi := &file_business_common_v1_models_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8920,7 +9059,7 @@ func (x *RecordNodeRevision) String() string {
 func (*RecordNodeRevision) ProtoMessage() {}
 
 func (x *RecordNodeRevision) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[92]
+	mi := &file_business_common_v1_models_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8933,7 +9072,7 @@ func (x *RecordNodeRevision) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordNodeRevision.ProtoReflect.Descriptor instead.
 func (*RecordNodeRevision) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{92}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *RecordNodeRevision) GetValue() string {
@@ -8960,7 +9099,7 @@ type RecordNodeFlowSnapshot struct {
 
 func (x *RecordNodeFlowSnapshot) Reset() {
 	*x = RecordNodeFlowSnapshot{}
-	mi := &file_business_common_v1_models_proto_msgTypes[93]
+	mi := &file_business_common_v1_models_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8972,7 +9111,7 @@ func (x *RecordNodeFlowSnapshot) String() string {
 func (*RecordNodeFlowSnapshot) ProtoMessage() {}
 
 func (x *RecordNodeFlowSnapshot) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[93]
+	mi := &file_business_common_v1_models_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8985,7 +9124,7 @@ func (x *RecordNodeFlowSnapshot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordNodeFlowSnapshot.ProtoReflect.Descriptor instead.
 func (*RecordNodeFlowSnapshot) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{93}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *RecordNodeFlowSnapshot) GetRecordId() string {
@@ -9060,7 +9199,7 @@ type RecordWorkflowMigrationNodeDisposition struct {
 
 func (x *RecordWorkflowMigrationNodeDisposition) Reset() {
 	*x = RecordWorkflowMigrationNodeDisposition{}
-	mi := &file_business_common_v1_models_proto_msgTypes[94]
+	mi := &file_business_common_v1_models_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9072,7 +9211,7 @@ func (x *RecordWorkflowMigrationNodeDisposition) String() string {
 func (*RecordWorkflowMigrationNodeDisposition) ProtoMessage() {}
 
 func (x *RecordWorkflowMigrationNodeDisposition) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[94]
+	mi := &file_business_common_v1_models_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9085,7 +9224,7 @@ func (x *RecordWorkflowMigrationNodeDisposition) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use RecordWorkflowMigrationNodeDisposition.ProtoReflect.Descriptor instead.
 func (*RecordWorkflowMigrationNodeDisposition) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{94}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *RecordWorkflowMigrationNodeDisposition) GetValue() RecordWorkflowMigrationNodeDisposition_ValueKind {
@@ -9105,7 +9244,7 @@ type ConfigurationIssue struct {
 
 func (x *ConfigurationIssue) Reset() {
 	*x = ConfigurationIssue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[95]
+	mi := &file_business_common_v1_models_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9117,7 +9256,7 @@ func (x *ConfigurationIssue) String() string {
 func (*ConfigurationIssue) ProtoMessage() {}
 
 func (x *ConfigurationIssue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[95]
+	mi := &file_business_common_v1_models_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9130,7 +9269,7 @@ func (x *ConfigurationIssue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfigurationIssue.ProtoReflect.Descriptor instead.
 func (*ConfigurationIssue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{95}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *ConfigurationIssue) GetCode() string {
@@ -9170,7 +9309,7 @@ type RecordNodeAttempt struct {
 
 func (x *RecordNodeAttempt) Reset() {
 	*x = RecordNodeAttempt{}
-	mi := &file_business_common_v1_models_proto_msgTypes[96]
+	mi := &file_business_common_v1_models_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9182,7 +9321,7 @@ func (x *RecordNodeAttempt) String() string {
 func (*RecordNodeAttempt) ProtoMessage() {}
 
 func (x *RecordNodeAttempt) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[96]
+	mi := &file_business_common_v1_models_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9195,7 +9334,7 @@ func (x *RecordNodeAttempt) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordNodeAttempt.ProtoReflect.Descriptor instead.
 func (*RecordNodeAttempt) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{96}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *RecordNodeAttempt) GetNodeId() string {
@@ -9312,7 +9451,7 @@ type RecordCommentId struct {
 
 func (x *RecordCommentId) Reset() {
 	*x = RecordCommentId{}
-	mi := &file_business_common_v1_models_proto_msgTypes[97]
+	mi := &file_business_common_v1_models_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9324,7 +9463,7 @@ func (x *RecordCommentId) String() string {
 func (*RecordCommentId) ProtoMessage() {}
 
 func (x *RecordCommentId) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[97]
+	mi := &file_business_common_v1_models_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9337,98 +9476,10 @@ func (x *RecordCommentId) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordCommentId.ProtoReflect.Descriptor instead.
 func (*RecordCommentId) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{97}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *RecordCommentId) GetValue() string {
-	if x != nil && x.Value != nil {
-		return *x.Value
-	}
-	return ""
-}
-
-type WorkTimeDate struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Value         *string                `protobuf:"bytes,1,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *WorkTimeDate) Reset() {
-	*x = WorkTimeDate{}
-	mi := &file_business_common_v1_models_proto_msgTypes[98]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *WorkTimeDate) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*WorkTimeDate) ProtoMessage() {}
-
-func (x *WorkTimeDate) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[98]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use WorkTimeDate.ProtoReflect.Descriptor instead.
-func (*WorkTimeDate) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{98}
-}
-
-func (x *WorkTimeDate) GetValue() string {
-	if x != nil && x.Value != nil {
-		return *x.Value
-	}
-	return ""
-}
-
-type WorkItemRevision struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Value         *string                `protobuf:"bytes,1,opt,name=value,proto3,oneof" json:"value,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *WorkItemRevision) Reset() {
-	*x = WorkItemRevision{}
-	mi := &file_business_common_v1_models_proto_msgTypes[99]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *WorkItemRevision) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*WorkItemRevision) ProtoMessage() {}
-
-func (x *WorkItemRevision) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[99]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use WorkItemRevision.ProtoReflect.Descriptor instead.
-func (*WorkItemRevision) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{99}
-}
-
-func (x *WorkItemRevision) GetValue() string {
 	if x != nil && x.Value != nil {
 		return *x.Value
 	}
@@ -9444,7 +9495,7 @@ type CrossSpaceRelationTransitionBody struct {
 
 func (x *CrossSpaceRelationTransitionBody) Reset() {
 	*x = CrossSpaceRelationTransitionBody{}
-	mi := &file_business_common_v1_models_proto_msgTypes[100]
+	mi := &file_business_common_v1_models_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9456,7 +9507,7 @@ func (x *CrossSpaceRelationTransitionBody) String() string {
 func (*CrossSpaceRelationTransitionBody) ProtoMessage() {}
 
 func (x *CrossSpaceRelationTransitionBody) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[100]
+	mi := &file_business_common_v1_models_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9469,7 +9520,7 @@ func (x *CrossSpaceRelationTransitionBody) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CrossSpaceRelationTransitionBody.ProtoReflect.Descriptor instead.
 func (*CrossSpaceRelationTransitionBody) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{100}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *CrossSpaceRelationTransitionBody) GetExpectedRevision() int64 {
@@ -9488,7 +9539,7 @@ type ScopedWorkItemRevisionBody struct {
 
 func (x *ScopedWorkItemRevisionBody) Reset() {
 	*x = ScopedWorkItemRevisionBody{}
-	mi := &file_business_common_v1_models_proto_msgTypes[101]
+	mi := &file_business_common_v1_models_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9500,7 +9551,7 @@ func (x *ScopedWorkItemRevisionBody) String() string {
 func (*ScopedWorkItemRevisionBody) ProtoMessage() {}
 
 func (x *ScopedWorkItemRevisionBody) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[101]
+	mi := &file_business_common_v1_models_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9513,7 +9564,7 @@ func (x *ScopedWorkItemRevisionBody) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScopedWorkItemRevisionBody.ProtoReflect.Descriptor instead.
 func (*ScopedWorkItemRevisionBody) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{101}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *ScopedWorkItemRevisionBody) GetRevision() string {
@@ -9532,7 +9583,7 @@ type RecordRevisionBody struct {
 
 func (x *RecordRevisionBody) Reset() {
 	*x = RecordRevisionBody{}
-	mi := &file_business_common_v1_models_proto_msgTypes[102]
+	mi := &file_business_common_v1_models_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9544,7 +9595,7 @@ func (x *RecordRevisionBody) String() string {
 func (*RecordRevisionBody) ProtoMessage() {}
 
 func (x *RecordRevisionBody) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[102]
+	mi := &file_business_common_v1_models_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9557,7 +9608,7 @@ func (x *RecordRevisionBody) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordRevisionBody.ProtoReflect.Descriptor instead.
 func (*RecordRevisionBody) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{102}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *RecordRevisionBody) GetRevision() int64 {
@@ -9576,7 +9627,7 @@ type PermissionGroupSummariesPayload struct {
 
 func (x *PermissionGroupSummariesPayload) Reset() {
 	*x = PermissionGroupSummariesPayload{}
-	mi := &file_business_common_v1_models_proto_msgTypes[103]
+	mi := &file_business_common_v1_models_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9588,7 +9639,7 @@ func (x *PermissionGroupSummariesPayload) String() string {
 func (*PermissionGroupSummariesPayload) ProtoMessage() {}
 
 func (x *PermissionGroupSummariesPayload) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[103]
+	mi := &file_business_common_v1_models_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9601,7 +9652,7 @@ func (x *PermissionGroupSummariesPayload) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PermissionGroupSummariesPayload.ProtoReflect.Descriptor instead.
 func (*PermissionGroupSummariesPayload) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{103}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *PermissionGroupSummariesPayload) GetItems() []*TenantPermissionGroupSummary {
@@ -9609,58 +9660,6 @@ func (x *PermissionGroupSummariesPayload) GetItems() []*TenantPermissionGroupSum
 		return x.Items
 	}
 	return nil
-}
-
-type OAuthErrorPayload struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	Error            *string                `protobuf:"bytes,1,opt,name=error,proto3,oneof" json:"error,omitempty"`
-	ErrorDescription *string                `protobuf:"bytes,2,opt,name=error_description,proto3,oneof" json:"error_description,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *OAuthErrorPayload) Reset() {
-	*x = OAuthErrorPayload{}
-	mi := &file_business_common_v1_models_proto_msgTypes[104]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OAuthErrorPayload) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OAuthErrorPayload) ProtoMessage() {}
-
-func (x *OAuthErrorPayload) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[104]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OAuthErrorPayload.ProtoReflect.Descriptor instead.
-func (*OAuthErrorPayload) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{104}
-}
-
-func (x *OAuthErrorPayload) GetError() string {
-	if x != nil && x.Error != nil {
-		return *x.Error
-	}
-	return ""
-}
-
-func (x *OAuthErrorPayload) GetErrorDescription() string {
-	if x != nil && x.ErrorDescription != nil {
-		return *x.ErrorDescription
-	}
-	return ""
 }
 
 type TenantPermissionGroup_Fields2Value struct {
@@ -9673,7 +9672,7 @@ type TenantPermissionGroup_Fields2Value struct {
 
 func (x *TenantPermissionGroup_Fields2Value) Reset() {
 	*x = TenantPermissionGroup_Fields2Value{}
-	mi := &file_business_common_v1_models_proto_msgTypes[105]
+	mi := &file_business_common_v1_models_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9685,7 +9684,7 @@ func (x *TenantPermissionGroup_Fields2Value) String() string {
 func (*TenantPermissionGroup_Fields2Value) ProtoMessage() {}
 
 func (x *TenantPermissionGroup_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[105]
+	mi := &file_business_common_v1_models_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9698,7 +9697,7 @@ func (x *TenantPermissionGroup_Fields2Value) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use TenantPermissionGroup_Fields2Value.ProtoReflect.Descriptor instead.
 func (*TenantPermissionGroup_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{7, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{5, 0}
 }
 
 func (x *TenantPermissionGroup_Fields2Value) GetMemberIds() *PermissionGroupMemberIds {
@@ -9724,7 +9723,7 @@ type ProjectDefinition_Fields2Value struct {
 
 func (x *ProjectDefinition_Fields2Value) Reset() {
 	*x = ProjectDefinition_Fields2Value{}
-	mi := &file_business_common_v1_models_proto_msgTypes[106]
+	mi := &file_business_common_v1_models_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9736,7 +9735,7 @@ func (x *ProjectDefinition_Fields2Value) String() string {
 func (*ProjectDefinition_Fields2Value) ProtoMessage() {}
 
 func (x *ProjectDefinition_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[106]
+	mi := &file_business_common_v1_models_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9749,7 +9748,7 @@ func (x *ProjectDefinition_Fields2Value) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectDefinition_Fields2Value.ProtoReflect.Descriptor instead.
 func (*ProjectDefinition_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{9, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{6, 0}
 }
 
 func (x *ProjectDefinition_Fields2Value) GetRevision() int64 {
@@ -9770,7 +9769,7 @@ type ProjectHierarchyTreeLevel_HierarchyValue struct {
 
 func (x *ProjectHierarchyTreeLevel_HierarchyValue) Reset() {
 	*x = ProjectHierarchyTreeLevel_HierarchyValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[107]
+	mi := &file_business_common_v1_models_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9782,7 +9781,7 @@ func (x *ProjectHierarchyTreeLevel_HierarchyValue) String() string {
 func (*ProjectHierarchyTreeLevel_HierarchyValue) ProtoMessage() {}
 
 func (x *ProjectHierarchyTreeLevel_HierarchyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[107]
+	mi := &file_business_common_v1_models_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9795,7 +9794,7 @@ func (x *ProjectHierarchyTreeLevel_HierarchyValue) ProtoReflect() protoreflect.M
 
 // Deprecated: Use ProjectHierarchyTreeLevel_HierarchyValue.ProtoReflect.Descriptor instead.
 func (*ProjectHierarchyTreeLevel_HierarchyValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{12, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{9, 0}
 }
 
 func (x *ProjectHierarchyTreeLevel_HierarchyValue) GetKind() string {
@@ -9829,7 +9828,7 @@ type ProjectHierarchyTreeLevel_TaskValue struct {
 
 func (x *ProjectHierarchyTreeLevel_TaskValue) Reset() {
 	*x = ProjectHierarchyTreeLevel_TaskValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[108]
+	mi := &file_business_common_v1_models_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9841,7 +9840,7 @@ func (x *ProjectHierarchyTreeLevel_TaskValue) String() string {
 func (*ProjectHierarchyTreeLevel_TaskValue) ProtoMessage() {}
 
 func (x *ProjectHierarchyTreeLevel_TaskValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[108]
+	mi := &file_business_common_v1_models_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9854,7 +9853,7 @@ func (x *ProjectHierarchyTreeLevel_TaskValue) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ProjectHierarchyTreeLevel_TaskValue.ProtoReflect.Descriptor instead.
 func (*ProjectHierarchyTreeLevel_TaskValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{12, 1}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{9, 1}
 }
 
 func (x *ProjectHierarchyTreeLevel_TaskValue) GetKind() string {
@@ -9885,7 +9884,7 @@ type ProjectRollup_PathItemValue struct {
 
 func (x *ProjectRollup_PathItemValue) Reset() {
 	*x = ProjectRollup_PathItemValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[109]
+	mi := &file_business_common_v1_models_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9897,7 +9896,7 @@ func (x *ProjectRollup_PathItemValue) String() string {
 func (*ProjectRollup_PathItemValue) ProtoMessage() {}
 
 func (x *ProjectRollup_PathItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[109]
+	mi := &file_business_common_v1_models_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9910,7 +9909,7 @@ func (x *ProjectRollup_PathItemValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectRollup_PathItemValue.ProtoReflect.Descriptor instead.
 func (*ProjectRollup_PathItemValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{15, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{12, 0}
 }
 
 func (x *ProjectRollup_PathItemValue) GetVariant() isProjectRollup_PathItemValue_Variant {
@@ -9980,7 +9979,7 @@ type ProjectRollup_PathItemValue_RelationValue struct {
 
 func (x *ProjectRollup_PathItemValue_RelationValue) Reset() {
 	*x = ProjectRollup_PathItemValue_RelationValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[110]
+	mi := &file_business_common_v1_models_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9992,7 +9991,7 @@ func (x *ProjectRollup_PathItemValue_RelationValue) String() string {
 func (*ProjectRollup_PathItemValue_RelationValue) ProtoMessage() {}
 
 func (x *ProjectRollup_PathItemValue_RelationValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[110]
+	mi := &file_business_common_v1_models_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10005,7 +10004,7 @@ func (x *ProjectRollup_PathItemValue_RelationValue) ProtoReflect() protoreflect.
 
 // Deprecated: Use ProjectRollup_PathItemValue_RelationValue.ProtoReflect.Descriptor instead.
 func (*ProjectRollup_PathItemValue_RelationValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{15, 0, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{12, 0, 0}
 }
 
 func (x *ProjectRollup_PathItemValue_RelationValue) GetKind() string {
@@ -10039,7 +10038,7 @@ type ProjectRollup_PathItemValue_ChildrenValue struct {
 
 func (x *ProjectRollup_PathItemValue_ChildrenValue) Reset() {
 	*x = ProjectRollup_PathItemValue_ChildrenValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[111]
+	mi := &file_business_common_v1_models_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10051,7 +10050,7 @@ func (x *ProjectRollup_PathItemValue_ChildrenValue) String() string {
 func (*ProjectRollup_PathItemValue_ChildrenValue) ProtoMessage() {}
 
 func (x *ProjectRollup_PathItemValue_ChildrenValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[111]
+	mi := &file_business_common_v1_models_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10064,7 +10063,7 @@ func (x *ProjectRollup_PathItemValue_ChildrenValue) ProtoReflect() protoreflect.
 
 // Deprecated: Use ProjectRollup_PathItemValue_ChildrenValue.ProtoReflect.Descriptor instead.
 func (*ProjectRollup_PathItemValue_ChildrenValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{15, 0, 1}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{12, 0, 1}
 }
 
 func (x *ProjectRollup_PathItemValue_ChildrenValue) GetKind() string {
@@ -10091,7 +10090,7 @@ type ProjectRollup_PathItemValue_DescendantsValue struct {
 
 func (x *ProjectRollup_PathItemValue_DescendantsValue) Reset() {
 	*x = ProjectRollup_PathItemValue_DescendantsValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[112]
+	mi := &file_business_common_v1_models_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10103,7 +10102,7 @@ func (x *ProjectRollup_PathItemValue_DescendantsValue) String() string {
 func (*ProjectRollup_PathItemValue_DescendantsValue) ProtoMessage() {}
 
 func (x *ProjectRollup_PathItemValue_DescendantsValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[112]
+	mi := &file_business_common_v1_models_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10116,7 +10115,7 @@ func (x *ProjectRollup_PathItemValue_DescendantsValue) ProtoReflect() protorefle
 
 // Deprecated: Use ProjectRollup_PathItemValue_DescendantsValue.ProtoReflect.Descriptor instead.
 func (*ProjectRollup_PathItemValue_DescendantsValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{15, 0, 2}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{12, 0, 2}
 }
 
 func (x *ProjectRollup_PathItemValue_DescendantsValue) GetKind() string {
@@ -10142,7 +10141,7 @@ type ProjectCrossSpaceFieldDefinition_ContextsItemValue struct {
 
 func (x *ProjectCrossSpaceFieldDefinition_ContextsItemValue) Reset() {
 	*x = ProjectCrossSpaceFieldDefinition_ContextsItemValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[113]
+	mi := &file_business_common_v1_models_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10154,7 +10153,7 @@ func (x *ProjectCrossSpaceFieldDefinition_ContextsItemValue) String() string {
 func (*ProjectCrossSpaceFieldDefinition_ContextsItemValue) ProtoMessage() {}
 
 func (x *ProjectCrossSpaceFieldDefinition_ContextsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[113]
+	mi := &file_business_common_v1_models_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10167,7 +10166,7 @@ func (x *ProjectCrossSpaceFieldDefinition_ContextsItemValue) ProtoReflect() prot
 
 // Deprecated: Use ProjectCrossSpaceFieldDefinition_ContextsItemValue.ProtoReflect.Descriptor instead.
 func (*ProjectCrossSpaceFieldDefinition_ContextsItemValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{16, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{13, 0}
 }
 
 func (x *ProjectCrossSpaceFieldDefinition_ContextsItemValue) GetValue() ProjectCrossSpaceFieldDefinition_ContextsItemValue_ValueKind {
@@ -10188,7 +10187,7 @@ type ProjectWorkItemType_DetailFormVariantsItemValue struct {
 
 func (x *ProjectWorkItemType_DetailFormVariantsItemValue) Reset() {
 	*x = ProjectWorkItemType_DetailFormVariantsItemValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[114]
+	mi := &file_business_common_v1_models_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10200,7 +10199,7 @@ func (x *ProjectWorkItemType_DetailFormVariantsItemValue) String() string {
 func (*ProjectWorkItemType_DetailFormVariantsItemValue) ProtoMessage() {}
 
 func (x *ProjectWorkItemType_DetailFormVariantsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[114]
+	mi := &file_business_common_v1_models_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10213,7 +10212,7 @@ func (x *ProjectWorkItemType_DetailFormVariantsItemValue) ProtoReflect() protore
 
 // Deprecated: Use ProjectWorkItemType_DetailFormVariantsItemValue.ProtoReflect.Descriptor instead.
 func (*ProjectWorkItemType_DetailFormVariantsItemValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{17, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{14, 0}
 }
 
 func (x *ProjectWorkItemType_DetailFormVariantsItemValue) GetFormId() string {
@@ -10251,7 +10250,7 @@ type WorkItemVisibilityCondition_ValueValue struct {
 
 func (x *WorkItemVisibilityCondition_ValueValue) Reset() {
 	*x = WorkItemVisibilityCondition_ValueValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[115]
+	mi := &file_business_common_v1_models_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10263,7 +10262,7 @@ func (x *WorkItemVisibilityCondition_ValueValue) String() string {
 func (*WorkItemVisibilityCondition_ValueValue) ProtoMessage() {}
 
 func (x *WorkItemVisibilityCondition_ValueValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[115]
+	mi := &file_business_common_v1_models_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10276,7 +10275,7 @@ func (x *WorkItemVisibilityCondition_ValueValue) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use WorkItemVisibilityCondition_ValueValue.ProtoReflect.Descriptor instead.
 func (*WorkItemVisibilityCondition_ValueValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{23, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{20, 0}
 }
 
 func (x *WorkItemVisibilityCondition_ValueValue) GetVariant() isWorkItemVisibilityCondition_ValueValue_Variant {
@@ -10348,7 +10347,7 @@ type ProjectNodeFlow_PlanDraftPermissionsValue struct {
 
 func (x *ProjectNodeFlow_PlanDraftPermissionsValue) Reset() {
 	*x = ProjectNodeFlow_PlanDraftPermissionsValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[116]
+	mi := &file_business_common_v1_models_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10360,7 +10359,7 @@ func (x *ProjectNodeFlow_PlanDraftPermissionsValue) String() string {
 func (*ProjectNodeFlow_PlanDraftPermissionsValue) ProtoMessage() {}
 
 func (x *ProjectNodeFlow_PlanDraftPermissionsValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[116]
+	mi := &file_business_common_v1_models_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10373,7 +10372,7 @@ func (x *ProjectNodeFlow_PlanDraftPermissionsValue) ProtoReflect() protoreflect.
 
 // Deprecated: Use ProjectNodeFlow_PlanDraftPermissionsValue.ProtoReflect.Descriptor instead.
 func (*ProjectNodeFlow_PlanDraftPermissionsValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{29, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{26, 0}
 }
 
 func (x *ProjectNodeFlow_PlanDraftPermissionsValue) GetEditRoleIds() []*v1.Id {
@@ -10400,7 +10399,7 @@ type ProjectNodeEdge_ConditionValue struct {
 
 func (x *ProjectNodeEdge_ConditionValue) Reset() {
 	*x = ProjectNodeEdge_ConditionValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[117]
+	mi := &file_business_common_v1_models_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10412,7 +10411,7 @@ func (x *ProjectNodeEdge_ConditionValue) String() string {
 func (*ProjectNodeEdge_ConditionValue) ProtoMessage() {}
 
 func (x *ProjectNodeEdge_ConditionValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[117]
+	mi := &file_business_common_v1_models_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10425,7 +10424,7 @@ func (x *ProjectNodeEdge_ConditionValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectNodeEdge_ConditionValue.ProtoReflect.Descriptor instead.
 func (*ProjectNodeEdge_ConditionValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{40, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{37, 0}
 }
 
 func (x *ProjectNodeEdge_ConditionValue) GetFieldId() string {
@@ -10455,7 +10454,7 @@ type ProjectNodeEdge_ConditionValue_EqualsValue struct {
 
 func (x *ProjectNodeEdge_ConditionValue_EqualsValue) Reset() {
 	*x = ProjectNodeEdge_ConditionValue_EqualsValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[118]
+	mi := &file_business_common_v1_models_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10467,7 +10466,7 @@ func (x *ProjectNodeEdge_ConditionValue_EqualsValue) String() string {
 func (*ProjectNodeEdge_ConditionValue_EqualsValue) ProtoMessage() {}
 
 func (x *ProjectNodeEdge_ConditionValue_EqualsValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[118]
+	mi := &file_business_common_v1_models_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10480,7 +10479,7 @@ func (x *ProjectNodeEdge_ConditionValue_EqualsValue) ProtoReflect() protoreflect
 
 // Deprecated: Use ProjectNodeEdge_ConditionValue_EqualsValue.ProtoReflect.Descriptor instead.
 func (*ProjectNodeEdge_ConditionValue_EqualsValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{40, 0, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{37, 0, 0}
 }
 
 func (x *ProjectNodeEdge_ConditionValue_EqualsValue) GetVariant() isProjectNodeEdge_ConditionValue_EqualsValue_Variant {
@@ -10537,7 +10536,7 @@ type ProjectForm_FieldsItemValue struct {
 
 func (x *ProjectForm_FieldsItemValue) Reset() {
 	*x = ProjectForm_FieldsItemValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[119]
+	mi := &file_business_common_v1_models_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10549,7 +10548,7 @@ func (x *ProjectForm_FieldsItemValue) String() string {
 func (*ProjectForm_FieldsItemValue) ProtoMessage() {}
 
 func (x *ProjectForm_FieldsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[119]
+	mi := &file_business_common_v1_models_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10562,7 +10561,7 @@ func (x *ProjectForm_FieldsItemValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectForm_FieldsItemValue.ProtoReflect.Descriptor instead.
 func (*ProjectForm_FieldsItemValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{42, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{39, 0}
 }
 
 func (x *ProjectForm_FieldsItemValue) GetFieldId() string {
@@ -10595,7 +10594,7 @@ type ProjectRelatedViewNamePart_TextValue struct {
 
 func (x *ProjectRelatedViewNamePart_TextValue) Reset() {
 	*x = ProjectRelatedViewNamePart_TextValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[120]
+	mi := &file_business_common_v1_models_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10607,7 +10606,7 @@ func (x *ProjectRelatedViewNamePart_TextValue) String() string {
 func (*ProjectRelatedViewNamePart_TextValue) ProtoMessage() {}
 
 func (x *ProjectRelatedViewNamePart_TextValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[120]
+	mi := &file_business_common_v1_models_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10620,7 +10619,7 @@ func (x *ProjectRelatedViewNamePart_TextValue) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ProjectRelatedViewNamePart_TextValue.ProtoReflect.Descriptor instead.
 func (*ProjectRelatedViewNamePart_TextValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{47, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{44, 0}
 }
 
 func (x *ProjectRelatedViewNamePart_TextValue) GetText() string {
@@ -10639,7 +10638,7 @@ type ProjectRelatedViewNamePart_RecordTitleValue struct {
 
 func (x *ProjectRelatedViewNamePart_RecordTitleValue) Reset() {
 	*x = ProjectRelatedViewNamePart_RecordTitleValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[121]
+	mi := &file_business_common_v1_models_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10651,7 +10650,7 @@ func (x *ProjectRelatedViewNamePart_RecordTitleValue) String() string {
 func (*ProjectRelatedViewNamePart_RecordTitleValue) ProtoMessage() {}
 
 func (x *ProjectRelatedViewNamePart_RecordTitleValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[121]
+	mi := &file_business_common_v1_models_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10664,7 +10663,7 @@ func (x *ProjectRelatedViewNamePart_RecordTitleValue) ProtoReflect() protoreflec
 
 // Deprecated: Use ProjectRelatedViewNamePart_RecordTitleValue.ProtoReflect.Descriptor instead.
 func (*ProjectRelatedViewNamePart_RecordTitleValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{47, 1}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{44, 1}
 }
 
 func (x *ProjectRelatedViewNamePart_RecordTitleValue) GetRecordTitle() bool {
@@ -10683,7 +10682,7 @@ type ProjectRelatedViewNamePart_FieldIdValue struct {
 
 func (x *ProjectRelatedViewNamePart_FieldIdValue) Reset() {
 	*x = ProjectRelatedViewNamePart_FieldIdValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[122]
+	mi := &file_business_common_v1_models_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10695,7 +10694,7 @@ func (x *ProjectRelatedViewNamePart_FieldIdValue) String() string {
 func (*ProjectRelatedViewNamePart_FieldIdValue) ProtoMessage() {}
 
 func (x *ProjectRelatedViewNamePart_FieldIdValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[122]
+	mi := &file_business_common_v1_models_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10708,7 +10707,7 @@ func (x *ProjectRelatedViewNamePart_FieldIdValue) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use ProjectRelatedViewNamePart_FieldIdValue.ProtoReflect.Descriptor instead.
 func (*ProjectRelatedViewNamePart_FieldIdValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{47, 2}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{44, 2}
 }
 
 func (x *ProjectRelatedViewNamePart_FieldIdValue) GetFieldId() string {
@@ -10727,7 +10726,7 @@ type ProjectDetailRelatedViewRecordFilter_AllValue struct {
 
 func (x *ProjectDetailRelatedViewRecordFilter_AllValue) Reset() {
 	*x = ProjectDetailRelatedViewRecordFilter_AllValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[123]
+	mi := &file_business_common_v1_models_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10739,7 +10738,7 @@ func (x *ProjectDetailRelatedViewRecordFilter_AllValue) String() string {
 func (*ProjectDetailRelatedViewRecordFilter_AllValue) ProtoMessage() {}
 
 func (x *ProjectDetailRelatedViewRecordFilter_AllValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[123]
+	mi := &file_business_common_v1_models_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10752,7 +10751,7 @@ func (x *ProjectDetailRelatedViewRecordFilter_AllValue) ProtoReflect() protorefl
 
 // Deprecated: Use ProjectDetailRelatedViewRecordFilter_AllValue.ProtoReflect.Descriptor instead.
 func (*ProjectDetailRelatedViewRecordFilter_AllValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{50, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{47, 0}
 }
 
 func (x *ProjectDetailRelatedViewRecordFilter_AllValue) GetAll() []*ProjectDetailRelatedViewRecordFilter {
@@ -10771,7 +10770,7 @@ type ProjectDetailRelatedViewRecordFilter_AnyValue struct {
 
 func (x *ProjectDetailRelatedViewRecordFilter_AnyValue) Reset() {
 	*x = ProjectDetailRelatedViewRecordFilter_AnyValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[124]
+	mi := &file_business_common_v1_models_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10783,7 +10782,7 @@ func (x *ProjectDetailRelatedViewRecordFilter_AnyValue) String() string {
 func (*ProjectDetailRelatedViewRecordFilter_AnyValue) ProtoMessage() {}
 
 func (x *ProjectDetailRelatedViewRecordFilter_AnyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[124]
+	mi := &file_business_common_v1_models_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10796,7 +10795,7 @@ func (x *ProjectDetailRelatedViewRecordFilter_AnyValue) ProtoReflect() protorefl
 
 // Deprecated: Use ProjectDetailRelatedViewRecordFilter_AnyValue.ProtoReflect.Descriptor instead.
 func (*ProjectDetailRelatedViewRecordFilter_AnyValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{50, 1}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{47, 1}
 }
 
 func (x *ProjectDetailRelatedViewRecordFilter_AnyValue) GetAny() []*ProjectDetailRelatedViewRecordFilter {
@@ -10817,7 +10816,7 @@ type ProjectDetailRelatedViewRecordFilter_FieldIdValue struct {
 
 func (x *ProjectDetailRelatedViewRecordFilter_FieldIdValue) Reset() {
 	*x = ProjectDetailRelatedViewRecordFilter_FieldIdValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[125]
+	mi := &file_business_common_v1_models_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10829,7 +10828,7 @@ func (x *ProjectDetailRelatedViewRecordFilter_FieldIdValue) String() string {
 func (*ProjectDetailRelatedViewRecordFilter_FieldIdValue) ProtoMessage() {}
 
 func (x *ProjectDetailRelatedViewRecordFilter_FieldIdValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[125]
+	mi := &file_business_common_v1_models_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10842,7 +10841,7 @@ func (x *ProjectDetailRelatedViewRecordFilter_FieldIdValue) ProtoReflect() proto
 
 // Deprecated: Use ProjectDetailRelatedViewRecordFilter_FieldIdValue.ProtoReflect.Descriptor instead.
 func (*ProjectDetailRelatedViewRecordFilter_FieldIdValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{50, 2}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{47, 2}
 }
 
 func (x *ProjectDetailRelatedViewRecordFilter_FieldIdValue) GetFieldId() string {
@@ -10875,7 +10874,7 @@ type ProjectDetailRelatedViewCrossSpaceFilter_AllValue struct {
 
 func (x *ProjectDetailRelatedViewCrossSpaceFilter_AllValue) Reset() {
 	*x = ProjectDetailRelatedViewCrossSpaceFilter_AllValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[126]
+	mi := &file_business_common_v1_models_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10887,7 +10886,7 @@ func (x *ProjectDetailRelatedViewCrossSpaceFilter_AllValue) String() string {
 func (*ProjectDetailRelatedViewCrossSpaceFilter_AllValue) ProtoMessage() {}
 
 func (x *ProjectDetailRelatedViewCrossSpaceFilter_AllValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[126]
+	mi := &file_business_common_v1_models_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10900,7 +10899,7 @@ func (x *ProjectDetailRelatedViewCrossSpaceFilter_AllValue) ProtoReflect() proto
 
 // Deprecated: Use ProjectDetailRelatedViewCrossSpaceFilter_AllValue.ProtoReflect.Descriptor instead.
 func (*ProjectDetailRelatedViewCrossSpaceFilter_AllValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{51, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{48, 0}
 }
 
 func (x *ProjectDetailRelatedViewCrossSpaceFilter_AllValue) GetAll() []*ProjectDetailRelatedViewCrossSpaceFilter {
@@ -10919,7 +10918,7 @@ type ProjectDetailRelatedViewCrossSpaceFilter_AnyValue struct {
 
 func (x *ProjectDetailRelatedViewCrossSpaceFilter_AnyValue) Reset() {
 	*x = ProjectDetailRelatedViewCrossSpaceFilter_AnyValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[127]
+	mi := &file_business_common_v1_models_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10931,7 +10930,7 @@ func (x *ProjectDetailRelatedViewCrossSpaceFilter_AnyValue) String() string {
 func (*ProjectDetailRelatedViewCrossSpaceFilter_AnyValue) ProtoMessage() {}
 
 func (x *ProjectDetailRelatedViewCrossSpaceFilter_AnyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[127]
+	mi := &file_business_common_v1_models_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10944,7 +10943,7 @@ func (x *ProjectDetailRelatedViewCrossSpaceFilter_AnyValue) ProtoReflect() proto
 
 // Deprecated: Use ProjectDetailRelatedViewCrossSpaceFilter_AnyValue.ProtoReflect.Descriptor instead.
 func (*ProjectDetailRelatedViewCrossSpaceFilter_AnyValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{51, 1}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{48, 1}
 }
 
 func (x *ProjectDetailRelatedViewCrossSpaceFilter_AnyValue) GetAny() []*ProjectDetailRelatedViewCrossSpaceFilter {
@@ -10966,7 +10965,7 @@ type ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue struct {
 
 func (x *ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue) Reset() {
 	*x = ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[128]
+	mi := &file_business_common_v1_models_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10978,7 +10977,7 @@ func (x *ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue) String() string
 func (*ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue) ProtoMessage() {}
 
 func (x *ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[128]
+	mi := &file_business_common_v1_models_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10991,7 +10990,7 @@ func (x *ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue) ProtoReflect() 
 
 // Deprecated: Use ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue.ProtoReflect.Descriptor instead.
 func (*ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{51, 2}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{48, 2}
 }
 
 func (x *ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue) GetFieldKey() string {
@@ -11031,7 +11030,7 @@ type ProjectDetailMetricChart_QueryValue struct {
 
 func (x *ProjectDetailMetricChart_QueryValue) Reset() {
 	*x = ProjectDetailMetricChart_QueryValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[129]
+	mi := &file_business_common_v1_models_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11043,7 +11042,7 @@ func (x *ProjectDetailMetricChart_QueryValue) String() string {
 func (*ProjectDetailMetricChart_QueryValue) ProtoMessage() {}
 
 func (x *ProjectDetailMetricChart_QueryValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[129]
+	mi := &file_business_common_v1_models_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11056,7 +11055,7 @@ func (x *ProjectDetailMetricChart_QueryValue) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ProjectDetailMetricChart_QueryValue.ProtoReflect.Descriptor instead.
 func (*ProjectDetailMetricChart_QueryValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{64, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{58, 0}
 }
 
 func (x *ProjectDetailMetricChart_QueryValue) GetPanoramaMetricQueryInput() *v1.PanoramaMetricQueryInput {
@@ -11075,7 +11074,7 @@ type ProjectViewScheduleNodeFilter_StatusesItemValue struct {
 
 func (x *ProjectViewScheduleNodeFilter_StatusesItemValue) Reset() {
 	*x = ProjectViewScheduleNodeFilter_StatusesItemValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[130]
+	mi := &file_business_common_v1_models_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11087,7 +11086,7 @@ func (x *ProjectViewScheduleNodeFilter_StatusesItemValue) String() string {
 func (*ProjectViewScheduleNodeFilter_StatusesItemValue) ProtoMessage() {}
 
 func (x *ProjectViewScheduleNodeFilter_StatusesItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[130]
+	mi := &file_business_common_v1_models_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11100,7 +11099,7 @@ func (x *ProjectViewScheduleNodeFilter_StatusesItemValue) ProtoReflect() protore
 
 // Deprecated: Use ProjectViewScheduleNodeFilter_StatusesItemValue.ProtoReflect.Descriptor instead.
 func (*ProjectViewScheduleNodeFilter_StatusesItemValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{72, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{64, 0}
 }
 
 func (x *ProjectViewScheduleNodeFilter_StatusesItemValue) GetValue() ProjectViewScheduleNodeFilter_StatusesItemValue_ValueKind {
@@ -11119,7 +11118,7 @@ type RecordQueryItem_Fields2Value struct {
 
 func (x *RecordQueryItem_Fields2Value) Reset() {
 	*x = RecordQueryItem_Fields2Value{}
-	mi := &file_business_common_v1_models_proto_msgTypes[131]
+	mi := &file_business_common_v1_models_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11131,7 +11130,7 @@ func (x *RecordQueryItem_Fields2Value) String() string {
 func (*RecordQueryItem_Fields2Value) ProtoMessage() {}
 
 func (x *RecordQueryItem_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[131]
+	mi := &file_business_common_v1_models_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11144,7 +11143,7 @@ func (x *RecordQueryItem_Fields2Value) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordQueryItem_Fields2Value.ProtoReflect.Descriptor instead.
 func (*RecordQueryItem_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{74, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{66, 0}
 }
 
 func (x *RecordQueryItem_Fields2Value) GetRevision() int64 {
@@ -11163,7 +11162,7 @@ type ProjectPlanDeliverables_Fields2Value struct {
 
 func (x *ProjectPlanDeliverables_Fields2Value) Reset() {
 	*x = ProjectPlanDeliverables_Fields2Value{}
-	mi := &file_business_common_v1_models_proto_msgTypes[132]
+	mi := &file_business_common_v1_models_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11175,7 +11174,7 @@ func (x *ProjectPlanDeliverables_Fields2Value) String() string {
 func (*ProjectPlanDeliverables_Fields2Value) ProtoMessage() {}
 
 func (x *ProjectPlanDeliverables_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[132]
+	mi := &file_business_common_v1_models_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11188,7 +11187,7 @@ func (x *ProjectPlanDeliverables_Fields2Value) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ProjectPlanDeliverables_Fields2Value.ProtoReflect.Descriptor instead.
 func (*ProjectPlanDeliverables_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{76, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{67, 0}
 }
 
 func (x *ProjectPlanDeliverables_Fields2Value) GetGenerate() []*ProjectPlanDeliverableGeneration {
@@ -11211,7 +11210,7 @@ type ProjectReviewElementPlanGeneration_GenerateItemValue struct {
 
 func (x *ProjectReviewElementPlanGeneration_GenerateItemValue) Reset() {
 	*x = ProjectReviewElementPlanGeneration_GenerateItemValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[133]
+	mi := &file_business_common_v1_models_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11223,7 +11222,7 @@ func (x *ProjectReviewElementPlanGeneration_GenerateItemValue) String() string {
 func (*ProjectReviewElementPlanGeneration_GenerateItemValue) ProtoMessage() {}
 
 func (x *ProjectReviewElementPlanGeneration_GenerateItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[133]
+	mi := &file_business_common_v1_models_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11236,7 +11235,7 @@ func (x *ProjectReviewElementPlanGeneration_GenerateItemValue) ProtoReflect() pr
 
 // Deprecated: Use ProjectReviewElementPlanGeneration_GenerateItemValue.ProtoReflect.Descriptor instead.
 func (*ProjectReviewElementPlanGeneration_GenerateItemValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{80, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{71, 0}
 }
 
 func (x *ProjectReviewElementPlanGeneration_GenerateItemValue) GetVariant() isProjectReviewElementPlanGeneration_GenerateItemValue_Variant {
@@ -11291,7 +11290,7 @@ type ProjectPlanDeliverableGeneration_Fields2Value struct {
 
 func (x *ProjectPlanDeliverableGeneration_Fields2Value) Reset() {
 	*x = ProjectPlanDeliverableGeneration_Fields2Value{}
-	mi := &file_business_common_v1_models_proto_msgTypes[134]
+	mi := &file_business_common_v1_models_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11303,7 +11302,7 @@ func (x *ProjectPlanDeliverableGeneration_Fields2Value) String() string {
 func (*ProjectPlanDeliverableGeneration_Fields2Value) ProtoMessage() {}
 
 func (x *ProjectPlanDeliverableGeneration_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[134]
+	mi := &file_business_common_v1_models_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11316,7 +11315,7 @@ func (x *ProjectPlanDeliverableGeneration_Fields2Value) ProtoReflect() protorefl
 
 // Deprecated: Use ProjectPlanDeliverableGeneration_Fields2Value.ProtoReflect.Descriptor instead.
 func (*ProjectPlanDeliverableGeneration_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{81, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{72, 0}
 }
 
 func (x *ProjectPlanDeliverableGeneration_Fields2Value) GetId() string {
@@ -11336,7 +11335,7 @@ type ProjectReviewElementDefinition_Fields2Value struct {
 
 func (x *ProjectReviewElementDefinition_Fields2Value) Reset() {
 	*x = ProjectReviewElementDefinition_Fields2Value{}
-	mi := &file_business_common_v1_models_proto_msgTypes[135]
+	mi := &file_business_common_v1_models_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11348,7 +11347,7 @@ func (x *ProjectReviewElementDefinition_Fields2Value) String() string {
 func (*ProjectReviewElementDefinition_Fields2Value) ProtoMessage() {}
 
 func (x *ProjectReviewElementDefinition_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[135]
+	mi := &file_business_common_v1_models_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11361,7 +11360,7 @@ func (x *ProjectReviewElementDefinition_Fields2Value) ProtoReflect() protoreflec
 
 // Deprecated: Use ProjectReviewElementDefinition_Fields2Value.ProtoReflect.Descriptor instead.
 func (*ProjectReviewElementDefinition_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{82, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{73, 0}
 }
 
 func (x *ProjectReviewElementDefinition_Fields2Value) GetKey() string {
@@ -11388,7 +11387,7 @@ type ProjectReviewElementBinding_OverridesValue struct {
 
 func (x *ProjectReviewElementBinding_OverridesValue) Reset() {
 	*x = ProjectReviewElementBinding_OverridesValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[136]
+	mi := &file_business_common_v1_models_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11400,7 +11399,7 @@ func (x *ProjectReviewElementBinding_OverridesValue) String() string {
 func (*ProjectReviewElementBinding_OverridesValue) ProtoMessage() {}
 
 func (x *ProjectReviewElementBinding_OverridesValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[136]
+	mi := &file_business_common_v1_models_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11413,7 +11412,7 @@ func (x *ProjectReviewElementBinding_OverridesValue) ProtoReflect() protoreflect
 
 // Deprecated: Use ProjectReviewElementBinding_OverridesValue.ProtoReflect.Descriptor instead.
 func (*ProjectReviewElementBinding_OverridesValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{83, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{74, 0}
 }
 
 func (x *ProjectReviewElementBinding_OverridesValue) GetConditions() *ProjectReviewElementGenerationConditions {
@@ -11439,7 +11438,7 @@ type ProjectReviewElementGenerationSettings_ConclusionNodeIdValue struct {
 
 func (x *ProjectReviewElementGenerationSettings_ConclusionNodeIdValue) Reset() {
 	*x = ProjectReviewElementGenerationSettings_ConclusionNodeIdValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[137]
+	mi := &file_business_common_v1_models_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11451,7 +11450,7 @@ func (x *ProjectReviewElementGenerationSettings_ConclusionNodeIdValue) String() 
 func (*ProjectReviewElementGenerationSettings_ConclusionNodeIdValue) ProtoMessage() {}
 
 func (x *ProjectReviewElementGenerationSettings_ConclusionNodeIdValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[137]
+	mi := &file_business_common_v1_models_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11464,7 +11463,7 @@ func (x *ProjectReviewElementGenerationSettings_ConclusionNodeIdValue) ProtoRefl
 
 // Deprecated: Use ProjectReviewElementGenerationSettings_ConclusionNodeIdValue.ProtoReflect.Descriptor instead.
 func (*ProjectReviewElementGenerationSettings_ConclusionNodeIdValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{84, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{75, 0}
 }
 
 func (x *ProjectReviewElementGenerationSettings_ConclusionNodeIdValue) GetId() *v1.Id {
@@ -11484,7 +11483,7 @@ type ProjectReviewElementGenerationConditions_ValueItemValue struct {
 
 func (x *ProjectReviewElementGenerationConditions_ValueItemValue) Reset() {
 	*x = ProjectReviewElementGenerationConditions_ValueItemValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[139]
+	mi := &file_business_common_v1_models_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11496,7 +11495,7 @@ func (x *ProjectReviewElementGenerationConditions_ValueItemValue) String() strin
 func (*ProjectReviewElementGenerationConditions_ValueItemValue) ProtoMessage() {}
 
 func (x *ProjectReviewElementGenerationConditions_ValueItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[139]
+	mi := &file_business_common_v1_models_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11509,7 +11508,7 @@ func (x *ProjectReviewElementGenerationConditions_ValueItemValue) ProtoReflect()
 
 // Deprecated: Use ProjectReviewElementGenerationConditions_ValueItemValue.ProtoReflect.Descriptor instead.
 func (*ProjectReviewElementGenerationConditions_ValueItemValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{85, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{76, 0}
 }
 
 func (x *ProjectReviewElementGenerationConditions_ValueItemValue) GetFieldId() string {
@@ -11539,7 +11538,7 @@ type ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue struct 
 
 func (x *ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue) Reset() {
 	*x = ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[140]
+	mi := &file_business_common_v1_models_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11551,7 +11550,7 @@ func (x *ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue) St
 func (*ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue) ProtoMessage() {}
 
 func (x *ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[140]
+	mi := &file_business_common_v1_models_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11564,7 +11563,7 @@ func (x *ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue) Pr
 
 // Deprecated: Use ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue.ProtoReflect.Descriptor instead.
 func (*ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{85, 0, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{76, 0, 0}
 }
 
 func (x *ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue) GetVariant() isProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue_Variant {
@@ -11644,7 +11643,7 @@ type RecordNodeFlowSnapshot_NodesItemValue struct {
 
 func (x *RecordNodeFlowSnapshot_NodesItemValue) Reset() {
 	*x = RecordNodeFlowSnapshot_NodesItemValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[141]
+	mi := &file_business_common_v1_models_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11656,7 +11655,7 @@ func (x *RecordNodeFlowSnapshot_NodesItemValue) String() string {
 func (*RecordNodeFlowSnapshot_NodesItemValue) ProtoMessage() {}
 
 func (x *RecordNodeFlowSnapshot_NodesItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[141]
+	mi := &file_business_common_v1_models_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11669,7 +11668,7 @@ func (x *RecordNodeFlowSnapshot_NodesItemValue) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use RecordNodeFlowSnapshot_NodesItemValue.ProtoReflect.Descriptor instead.
 func (*RecordNodeFlowSnapshot_NodesItemValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{93, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{83, 0}
 }
 
 func (x *RecordNodeFlowSnapshot_NodesItemValue) GetSubmissionRevision() string {
@@ -11867,7 +11866,7 @@ type RecordNodeAttempt_VotesItemValue struct {
 
 func (x *RecordNodeAttempt_VotesItemValue) Reset() {
 	*x = RecordNodeAttempt_VotesItemValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[144]
+	mi := &file_business_common_v1_models_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11879,7 +11878,7 @@ func (x *RecordNodeAttempt_VotesItemValue) String() string {
 func (*RecordNodeAttempt_VotesItemValue) ProtoMessage() {}
 
 func (x *RecordNodeAttempt_VotesItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[144]
+	mi := &file_business_common_v1_models_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11892,7 +11891,7 @@ func (x *RecordNodeAttempt_VotesItemValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordNodeAttempt_VotesItemValue.ProtoReflect.Descriptor instead.
 func (*RecordNodeAttempt_VotesItemValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{96, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{86, 0}
 }
 
 func (x *RecordNodeAttempt_VotesItemValue) GetMemberId() string {
@@ -11940,7 +11939,7 @@ type RecordNodeAttempt_MigratedFromValue struct {
 
 func (x *RecordNodeAttempt_MigratedFromValue) Reset() {
 	*x = RecordNodeAttempt_MigratedFromValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[145]
+	mi := &file_business_common_v1_models_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11952,7 +11951,7 @@ func (x *RecordNodeAttempt_MigratedFromValue) String() string {
 func (*RecordNodeAttempt_MigratedFromValue) ProtoMessage() {}
 
 func (x *RecordNodeAttempt_MigratedFromValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[145]
+	mi := &file_business_common_v1_models_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11965,7 +11964,7 @@ func (x *RecordNodeAttempt_MigratedFromValue) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use RecordNodeAttempt_MigratedFromValue.ProtoReflect.Descriptor instead.
 func (*RecordNodeAttempt_MigratedFromValue) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{96, 1}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{86, 1}
 }
 
 func (x *RecordNodeAttempt_MigratedFromValue) GetNodeId() string {
@@ -11986,13 +11985,10 @@ var File_business_common_v1_models_proto protoreflect.FileDescriptor
 
 const file_business_common_v1_models_proto_rawDesc = "" +
 	"\n" +
-	"\x1fbusiness/common/v1/models.proto\x12\x0faster.common.v1\x1a\x1eopenapi/common/v1/models.proto\x1a\x1fopenapi/common/v1/options.proto\"\xa7\x01\n" +
+	"\x1fbusiness/common/v1/models.proto\x12\x0faster.common.v1\x1a\x16common/v1/models.proto\x1a\x17common/v1/options.proto\"\xa7\x01\n" +
 	"\n" +
 	"AgentRunId\x12\x84\x01\n" +
 	"\x05value\x18\x01 \x01(\tBi\xd2\xf3\x18e\"c{\"format\":\"uuid\",\"pattern\":\"^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$\"}H\x00R\x05value\x88\x01\x01:\b\xca\xf3\x18\x04\b\x01\x10\x01B\b\n" +
-	"\x06_value\"_\n" +
-	"\bRevision\x12?\n" +
-	"\x05value\x18\x01 \x01(\x03B$\xd2\xf3\x18 \"\x1e{\"format\":\"int64\",\"minimum\":1}H\x00R\x05value\x88\x01\x01:\b\xca\xf3\x18\x04\b\x01\x10\x01B\b\n" +
 	"\x06_value\"{\n" +
 	"\x18PermissionGroupMemberIds\x12U\n" +
 	"\x05value\x18\x01 \x03(\v2\x13.aster.common.v1.IdB*\xd2\xf3\x18&\"${\"maxItems\":1000,\"uniqueItems\":true}R\x05value:\b\xca\xf3\x18\x04\b\x01\x10\x01\"\xad\x01\n" +
@@ -12013,19 +12009,13 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\t_revisionB\t\n" +
 	"\a_activeB\n" +
 	"\n" +
-	"\b_spaceId\"\xaf\x01\n" +
-	"\x14WorkCalendarRevision\x12?\n" +
-	"\x05value\x18\x01 \x01(\x03B$\xd2\xf3\x18 \"\x1e{\"format\":\"int64\",\"minimum\":0}H\x00R\x05value\x88\x01\x01:L\xca\xf3\x18H\b\x01\x10\x01\"BRevision zero denotes the built-in Monday through Friday calendar.B\b\n" +
-	"\x06_value\"\xaa\x03\n" +
+	"\b_spaceId\"\xaa\x03\n" +
 	"\x15TenantPermissionGroup\x12y\n" +
 	"\x1ctenantPermissionGroupSummary\x18\x01 \x01(\v2-.aster.common.v1.TenantPermissionGroupSummaryB\x06\xd2\xf3\x18\x02(\x01R\x1ctenantPermissionGroupSummary\x12U\n" +
 	"\afields2\x18\x02 \x01(\v23.aster.common.v1.TenantPermissionGroup.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1a\xb4\x01\n" +
 	"\fFields2Value\x12O\n" +
 	"\tmemberIds\x18\x01 \x01(\v2).aster.common.v1.PermissionGroupMemberIdsB\x06\xd2\xf3\x18\x02\b\x01R\tmemberIds\x12S\n" +
-	"\rdepartmentIds\x18\x02 \x01(\v2-.aster.common.v1.PermissionGroupDepartmentIdsR\rdepartmentIds:\b\xca\xf3\x18\x04\b\x01\x18\x01\"t\n" +
-	"\x1dBusinessLineDirectoryRevision\x12?\n" +
-	"\x05value\x18\x01 \x01(\x03B$\xd2\xf3\x18 \"\x1e{\"format\":\"int64\",\"minimum\":0}H\x00R\x05value\x88\x01\x01:\b\xca\xf3\x18\x04\b\x01\x10\x01B\b\n" +
-	"\x06_value\"\xe8\x02\n" +
+	"\rdepartmentIds\x18\x02 \x01(\v2-.aster.common.v1.PermissionGroupDepartmentIdsR\rdepartmentIds:\b\xca\xf3\x18\x04\b\x01\x18\x01\"\xe8\x02\n" +
 	"\x11ProjectDefinition\x12\x82\x01\n" +
 	"\x1fbusinessDefinitionConfiguration\x18\x01 \x01(\v20.aster.common.v1.BusinessDefinitionConfigurationB\x06\xd2\xf3\x18\x02(\x01R\x1fbusinessDefinitionConfiguration\x12Q\n" +
 	"\afields2\x18\x02 \x01(\v2/.aster.common.v1.ProjectDefinition.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1aq\n" +
@@ -12923,10 +12913,7 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\t_sourceIdB\n" +
 	"\n" +
 	"\b_fieldIdB\v\n" +
-	"\t_fieldKey\"k\n" +
-	"\x14RoleDefaultsRevision\x12?\n" +
-	"\x05value\x18\x01 \x01(\x03B$\xd2\xf3\x18 \"\x1e{\"format\":\"int64\",\"minimum\":0}H\x00R\x05value\x88\x01\x01:\b\xca\xf3\x18\x04\b\x01\x10\x01B\b\n" +
-	"\x06_value\"\xeb\x01\n" +
+	"\t_fieldKey\"\xeb\x01\n" +
 	"\x16ProjectCrossSpaceField\x12'\n" +
 	"\x06typeId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x06typeId\x88\x01\x01\x12)\n" +
@@ -12963,10 +12950,7 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\x05_nameB\a\n" +
 	"\x05_iconB\t\n" +
 	"\a_hiddenB\x10\n" +
-	"\x0e_defaultViewId\"\xbe\x01\n" +
-	"\x17ProjectViewReadRevision\x12=\n" +
-	"\x05value\x18\x01 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[0-9a-f]{64}$\"}H\x00R\x05value\x88\x01\x01:Z\xca\xf3\x18V\b\x01\x10\x01\"POpaque revision of the caller's readable view settings and active fixed members.B\b\n" +
-	"\x06_value\"\xe0\x01\n" +
+	"\x0e_defaultViewId\"\xe0\x01\n" +
 	"\vProjectRole\x12A\n" +
 	"\x05value\x18\x01 \x01(\x0e2&.aster.common.v1.ProjectRole.ValueKindH\x00R\x05value\x88\x01\x01\"z\n" +
 	"\tValueKind\x12\x15\n" +
@@ -13028,10 +13012,7 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"*U{\"additionalProperties\":false,\"dependentRequired\":{\"sortDirection\":[\"sortColumnId\"]}}B\x0f\n" +
 	"\r_sortColumnIdB\x10\n" +
 	"\x0e_sortDirectionB\x10\n" +
-	"\x0e_groupColumnId\"\xe1\x01\n" +
-	"\x15MetricBoardIdentifier\x12\x84\x01\n" +
-	"\x05value\x18\x01 \x01(\tBi\xd2\xf3\x18e\"c{\"format\":\"uuid\",\"pattern\":\"^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$\"}H\x00R\x05value\x88\x01\x01:7\xca\xf3\x183\b\x01\x10\x01\"-Canonical lowercase UUIDv7 of a metric board.B\b\n" +
-	"\x06_value\"\x96\f\n" +
+	"\x0e_groupColumnId\"\x96\f\n" +
 	"\x18ProjectDetailMetricChart\x12\x94\x01\n" +
 	"\x03key\x18\x01 \x01(\tB}\xd2\xf3\x18y\b\x01\x1aqPortable key within the work item type. Publishing assigns a stable runtime UUIDv7 for the project, type and key.b\x02IdH\x00R\x03key\x88\x01\x01\x12@\n" +
 	"\x04name\x18\x02 \x01(\tB'\xd2\xf3\x18#\b\x02\"\x1f{\"minLength\":1,\"maxLength\":120}H\x01R\x04name\x88\x01\x01\x12J\n" +
@@ -13074,13 +13055,7 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"_directionB\r\n" +
 	"\v_workflowIdB\t\n" +
-	"\a_nodeId\"\xb2\x01\n" +
-	"\x15MetricChartIdentifier\x12\x84\x01\n" +
-	"\x05value\x18\x01 \x01(\tBi\xd2\xf3\x18e\"c{\"format\":\"uuid\",\"pattern\":\"^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$\"}H\x00R\x05value\x88\x01\x01:\b\xca\xf3\x18\x04\b\x01\x10\x01B\b\n" +
-	"\x06_value\"\xba\x01\n" +
-	"\x1dMetricChartSnapshotIdentifier\x12\x84\x01\n" +
-	"\x05value\x18\x01 \x01(\tBi\xd2\xf3\x18e\"c{\"format\":\"uuid\",\"pattern\":\"^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$\"}H\x00R\x05value\x88\x01\x01:\b\xca\xf3\x18\x04\b\x01\x10\x01B\b\n" +
-	"\x06_value\"\xd8\x05\n" +
+	"\a_nodeId\"\xd8\x05\n" +
 	"\x17ProjectTreeViewSettings\x12'\n" +
 	"\x06treeId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x06treeId\x88\x01\x01\x12j\n" +
@@ -13149,10 +13124,7 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\afields2\x18\x02 \x01(\v2-.aster.common.v1.RecordQueryItem.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1aN\n" +
 	"\fFields2Value\x121\n" +
 	"\brevision\x18\x01 \x01(\x03B\x10\xd2\xf3\x18\f\b\x01b\bRevisionH\x00R\brevision\x88\x01\x01B\v\n" +
-	"\t_revision:\b\xca\xf3\x18\x04\b\x01\x18\x01\"\x9d\x02\n" +
-	"\x11RecordDisplayCode\x12\x8a\x01\n" +
-	"\x05value\x18\x01 \x01(\tBo\xd2\xf3\x18k\"i{\"minLength\":3,\"maxLength\":32,\"pattern\":\"^[A-Z][A-Z0-9]{0,11}-[1-9][0-9]{0,18}$\",\"examples\":[\"REQ-1042\"]}H\x00R\x05value\x88\x01\x01:q\xca\xf3\x18m\b\x01\x10\x01\"gAn uppercase ASCII prefix followed by a hyphen and a decimal number from 1 through 9223372036854775807.B\b\n" +
-	"\x06_value\"\xb6\x05\n" +
+	"\t_revision:\b\xca\xf3\x18\x04\b\x01\x18\x01\"\xb6\x05\n" +
 	"\x17ProjectPlanDeliverables\x12\x7f\n" +
 	"\x1eprojectPlanDeliverableBindings\x18\x01 \x01(\v2/.aster.common.v1.ProjectPlanDeliverableBindingsB\x06\xd2\xf3\x18\x02(\x01R\x1eprojectPlanDeliverableBindings\x12W\n" +
 	"\afields2\x18\x02 \x01(\v25.aster.common.v1.ProjectPlanDeliverables.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1a\xea\x01\n" +
@@ -13248,10 +13220,7 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\aenabled\x18\x01 \x01(\bB\x06\xd2\xf3\x18\x02\b\x01H\x00R\aenabled\x88\x01\x01\x12\xfa\x01\n" +
 	"\reditorRoleIds\x18\x02 \x03(\v2\x13.aster.common.v1.IdB\xbe\x01\xd2\xf3\x18\xb9\x01\x1a\x92\x01Project roles bound to this work item type that can create, rename, and delete plan baselines. Project administrators can always manage baselines.\"\"{\"maxItems\":80,\"uniqueItems\":true}R\reditorRoleIds:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\n" +
 	"\n" +
-	"\b_enabled\"\xa2\x02\n" +
-	"\x15PlanRuleWorkdayOffset\x12K\n" +
-	"\x05value\x18\x01 \x01(\x03B0\xd2\xf3\x18,\"*{\"minimum\":-366,\"maximum\":366,\"default\":0}H\x00R\x05value\x88\x01\x01:\xb1\x01\xca\xf3\x18\xac\x01\b\x01\x10\x01\"\xa5\x01Signed workday offset. At zero offset, finish-to-start uses the next workday, start-to-finish uses the previous workday, and matching endpoints use the same workday.B\b\n" +
-	"\x06_value\"\xb4\x01\n" +
+	"\b_enabled\"\xb4\x01\n" +
 	"\x1fProjectCrossProjectDateRuleSlot\x12/\n" +
 	"\n" +
 	"workflowId\x18\x01 \x01(\tB\n" +
@@ -13470,12 +13439,6 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\x1c_archivedByWorkflowMigration\"\x8a\x02\n" +
 	"\x0fRecordCommentId\x12\xb7\x01\n" +
 	"\x05value\x18\x01 \x01(\tB\x9b\x01\xd2\xf3\x18\x96\x01\"\x93\x01{\"format\":\"uuid\",\"pattern\":\"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$\",\"not\":{\"const\":\"00000000-0000-0000-0000-000000000000\"}}H\x00R\x05value\x88\x01\x01:3\xca\xf3\x18/\b\x01\x10\x01\")Nonzero UUID in canonical lowercase form.B\b\n" +
-	"\x06_value\"\xc8\x01\n" +
-	"\fWorkTimeDate\x12[\n" +
-	"\x05value\x18\x01 \x01(\tB@\xd2\xf3\x18<\":{\"format\":\"date\",\"pattern\":\"^[0-9]{4}-[0-9]{2}-[0-9]{2}$\"}H\x00R\x05value\x88\x01\x01:Q\xca\xf3\x18M\b\x01\x10\x01\"GValid calendar date in YYYY-MM-DD form, within years 0001 through 9999.B\b\n" +
-	"\x06_value\"\xb0\x01\n" +
-	"\x10WorkItemRevision\x12=\n" +
-	"\x05value\x18\x01 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[0-9a-f]{64}$\"}H\x00R\x05value\x88\x01\x01:S\xca\xf3\x18O\b\x01\x10\x01\"IAn opaque update precondition scoped to the current caller and work item.B\b\n" +
 	"\x06_value\"\xbe\x01\n" +
 	" CrossSpaceRelationTransitionBody\x12A\n" +
 	"\x10expectedRevision\x18\x01 \x01(\x03B\x10\xd2\xf3\x18\f\b\x01b\bRevisionH\x00R\x10expectedRevision\x88\x01\x01:B\xca\xf3\x18>*\x1e{\"additionalProperties\":false}2\x1cCrossSpaceRelationTransitionB\x13\n" +
@@ -13487,15 +13450,7 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\brevision\x18\x01 \x01(\x03B\x10\xd2\xf3\x18\f\b\x01b\bRevisionH\x00R\brevision\x88\x01\x01:4\xca\xf3\x180*\x1e{\"additionalProperties\":false}2\x0eRecordRevisionB\v\n" +
 	"\t_revision\"\x8e\x01\n" +
 	"\x1fPermissionGroupSummariesPayload\x12K\n" +
-	"\x05items\x18\x01 \x03(\v2-.aster.common.v1.TenantPermissionGroupSummaryB\x06\xd2\xf3\x18\x02\b\x01R\x05items:\x1e\xca\xf3\x18\x1a:\x18PermissionGroupSummaries\"\x9b\x01\n" +
-	"\x11OAuthErrorPayload\x12!\n" +
-	"\x05error\x18\x01 \x01(\tB\x06\xd2\xf3\x18\x02\b\x01H\x00R\x05error\x88\x01\x01\x121\n" +
-	"\x11error_description\x18\x02 \x01(\tH\x01R\x11error_description\x88\x01\x01:\x10\xca\xf3\x18\f:\n" +
-	"OAuthErrorB\b\n" +
-	"\x06_errorB\x14\n" +
-	"\x12_error_descriptionB\xbd\x05\xc2\xf3\x18\x83\x02\n" +
-	"\x19CompoundFieldMetadataRule\x12\xe5\x01{\"if\":{\"properties\":{\"kind\":{\"const\":\"compound\"}},\"required\":[\"kind\"]},\"then\":{\"required\":[\"children\"],\"properties\":{\"options\":{\"maxItems\":0}}},\"else\":{\"not\":{\"anyOf\":[{\"required\":[\"children\"]},{\"required\":[\"compoundLayout\"]}]}}}\xc2\xf3\x18\xf0\x02\n" +
-	"\x18FormulaFieldMetadataRule\x12\xd3\x02{\"description\":\"A formula definition is required when saving a field. Read projections may omit the expression without exposing restricted dependencies.\",\"if\":{\"properties\":{\"kind\":{\"const\":\"formula\"}},\"required\":[\"kind\"]},\"then\":{\"properties\":{\"required\":{\"const\":false},\"options\":{\"maxItems\":0}}},\"else\":{\"not\":{\"required\":[\"formula\"]}}}Z>github.com/AsterLabsHQ/aster-proto/business/common/v1;commonv1b\x06proto3"
+	"\x05items\x18\x01 \x03(\v2-.aster.common.v1.TenantPermissionGroupSummaryB\x06\xd2\xf3\x18\x02\b\x01R\x05items:\x1e\xca\xf3\x18\x1a:\x18PermissionGroupSummariesB@Z>github.com/AsterLabsHQ/aster-proto/business/common/v1;commonv1P\x00b\x06proto3"
 
 var (
 	file_business_common_v1_models_proto_rawDescOnce sync.Once
@@ -13510,7 +13465,7 @@ func file_business_common_v1_models_proto_rawDescGZIP() []byte {
 }
 
 var file_business_common_v1_models_proto_enumTypes = make([]protoimpl.EnumInfo, 41)
-var file_business_common_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 146)
+var file_business_common_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 133)
 var file_business_common_v1_models_proto_goTypes = []any{
 	(ProjectNodeResource_CompletionKind)(0),                                   // 0: aster.common.v1.ProjectNodeResource.CompletionKind
 	(ProjectRollup_OperationKind)(0),                                          // 1: aster.common.v1.ProjectRollup.OperationKind
@@ -13554,463 +13509,450 @@ var file_business_common_v1_models_proto_goTypes = []any{
 	(RecordWorkflowMigrationNodeDisposition_ValueKind)(0),                     // 39: aster.common.v1.RecordWorkflowMigrationNodeDisposition.ValueKind
 	(RecordNodeAttempt_StateKind)(0),                                          // 40: aster.common.v1.RecordNodeAttempt.StateKind
 	(*AgentRunId)(nil),                                                        // 41: aster.common.v1.AgentRunId
-	(*Revision)(nil),                                                          // 42: aster.common.v1.Revision
-	(*PermissionGroupMemberIds)(nil),                                          // 43: aster.common.v1.PermissionGroupMemberIds
-	(*OrganizationDepartmentId)(nil),                                          // 44: aster.common.v1.OrganizationDepartmentId
-	(*PermissionGroupDepartmentIds)(nil),                                      // 45: aster.common.v1.PermissionGroupDepartmentIds
-	(*TenantPermissionGroupSummary)(nil),                                      // 46: aster.common.v1.TenantPermissionGroupSummary
-	(*WorkCalendarRevision)(nil),                                              // 47: aster.common.v1.WorkCalendarRevision
-	(*TenantPermissionGroup)(nil),                                             // 48: aster.common.v1.TenantPermissionGroup
-	(*BusinessLineDirectoryRevision)(nil),                                     // 49: aster.common.v1.BusinessLineDirectoryRevision
-	(*ProjectDefinition)(nil),                                                 // 50: aster.common.v1.ProjectDefinition
-	(*BusinessDefinitionConfiguration)(nil),                                   // 51: aster.common.v1.BusinessDefinitionConfiguration
-	(*ProjectHierarchyTree)(nil),                                              // 52: aster.common.v1.ProjectHierarchyTree
-	(*ProjectHierarchyTreeLevel)(nil),                                         // 53: aster.common.v1.ProjectHierarchyTreeLevel
-	(*ProjectNodeResource)(nil),                                               // 54: aster.common.v1.ProjectNodeResource
-	(*ProjectTaskResource)(nil),                                               // 55: aster.common.v1.ProjectTaskResource
-	(*ProjectRollup)(nil),                                                     // 56: aster.common.v1.ProjectRollup
-	(*ProjectCrossSpaceFieldDefinition)(nil),                                  // 57: aster.common.v1.ProjectCrossSpaceFieldDefinition
-	(*ProjectWorkItemType)(nil),                                               // 58: aster.common.v1.ProjectWorkItemType
-	(*ProjectBusinessLineForm)(nil),                                           // 59: aster.common.v1.ProjectBusinessLineForm
-	(*WorkItemVisibilityRules)(nil),                                           // 60: aster.common.v1.WorkItemVisibilityRules
-	(*WorkItemVisibilityRule)(nil),                                            // 61: aster.common.v1.WorkItemVisibilityRule
-	(*WorkItemManagerSelector)(nil),                                           // 62: aster.common.v1.WorkItemManagerSelector
-	(*WorkItemRelatedParticipant)(nil),                                        // 63: aster.common.v1.WorkItemRelatedParticipant
-	(*WorkItemVisibilityCondition)(nil),                                       // 64: aster.common.v1.WorkItemVisibilityCondition
-	(*WorkItemActionPolicy)(nil),                                              // 65: aster.common.v1.WorkItemActionPolicy
-	(*WorkItemActionRule)(nil),                                                // 66: aster.common.v1.WorkItemActionRule
-	(*ProjectField)(nil),                                                      // 67: aster.common.v1.ProjectField
-	(*ProjectFieldBinding)(nil),                                               // 68: aster.common.v1.ProjectFieldBinding
-	(*ProjectWorkflow)(nil),                                                   // 69: aster.common.v1.ProjectWorkflow
-	(*ProjectNodeFlow)(nil),                                                   // 70: aster.common.v1.ProjectNodeFlow
-	(*ProjectNodeScheduleRule)(nil),                                           // 71: aster.common.v1.ProjectNodeScheduleRule
-	(*ProjectNodeActivityDependency)(nil),                                     // 72: aster.common.v1.ProjectNodeActivityDependency
-	(*ProjectNodeConclusion)(nil),                                             // 73: aster.common.v1.ProjectNodeConclusion
-	(*ProjectNodeConclusionOption)(nil),                                       // 74: aster.common.v1.ProjectNodeConclusionOption
-	(*ProjectNodeConclusionRule)(nil),                                         // 75: aster.common.v1.ProjectNodeConclusionRule
-	(*RecordNodeConclusion)(nil),                                              // 76: aster.common.v1.RecordNodeConclusion
-	(*ProjectWorkflowNode)(nil),                                               // 77: aster.common.v1.ProjectWorkflowNode
-	(*NodeAssigneeDefaults)(nil),                                              // 78: aster.common.v1.NodeAssigneeDefaults
-	(*NodeAssigneeDefaultSource)(nil),                                         // 79: aster.common.v1.NodeAssigneeDefaultSource
-	(*NodeAssigneeDefaultRule)(nil),                                           // 80: aster.common.v1.NodeAssigneeDefaultRule
-	(*ProjectNodeEdge)(nil),                                                   // 81: aster.common.v1.ProjectNodeEdge
-	(*ProjectWorkflowTransition)(nil),                                         // 82: aster.common.v1.ProjectWorkflowTransition
-	(*ProjectForm)(nil),                                                       // 83: aster.common.v1.ProjectForm
-	(*ProjectDetailLayout)(nil),                                               // 84: aster.common.v1.ProjectDetailLayout
-	(*ProjectDetailLayoutTab)(nil),                                            // 85: aster.common.v1.ProjectDetailLayoutTab
-	(*ProjectDetailRelatedView)(nil),                                          // 86: aster.common.v1.ProjectDetailRelatedView
-	(*ProjectRelatedViewNameTemplate)(nil),                                    // 87: aster.common.v1.ProjectRelatedViewNameTemplate
-	(*ProjectRelatedViewNamePart)(nil),                                        // 88: aster.common.v1.ProjectRelatedViewNamePart
-	(*ProjectRelatedViewCollaborators)(nil),                                   // 89: aster.common.v1.ProjectRelatedViewCollaborators
-	(*ProjectDetailRelatedViewSource)(nil),                                    // 90: aster.common.v1.ProjectDetailRelatedViewSource
-	(*ProjectDetailRelatedViewRecordFilter)(nil),                              // 91: aster.common.v1.ProjectDetailRelatedViewRecordFilter
-	(*ProjectDetailRelatedViewCrossSpaceFilter)(nil),                          // 92: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter
-	(*ProjectAggregateField)(nil),                                             // 93: aster.common.v1.ProjectAggregateField
-	(*ProjectAggregateFieldMapping)(nil),                                      // 94: aster.common.v1.ProjectAggregateFieldMapping
-	(*ProjectRelatedViewColumn)(nil),                                          // 95: aster.common.v1.ProjectRelatedViewColumn
-	(*ProjectRelatedViewColumnMapping)(nil),                                   // 96: aster.common.v1.ProjectRelatedViewColumnMapping
-	(*RoleDefaultsRevision)(nil),                                              // 97: aster.common.v1.RoleDefaultsRevision
-	(*ProjectCrossSpaceField)(nil),                                            // 98: aster.common.v1.ProjectCrossSpaceField
-	(*ProjectModule)(nil),                                                     // 99: aster.common.v1.ProjectModule
-	(*ProjectViewReadRevision)(nil),                                           // 100: aster.common.v1.ProjectViewReadRevision
-	(*ProjectRole)(nil),                                                       // 101: aster.common.v1.ProjectRole
-	(*RecordType)(nil),                                                        // 102: aster.common.v1.RecordType
-	(*RecordRelatedViewOperations)(nil),                                       // 103: aster.common.v1.RecordRelatedViewOperations
-	(*MetricBoardIdentifier)(nil),                                             // 104: aster.common.v1.MetricBoardIdentifier
-	(*ProjectDetailMetricChart)(nil),                                          // 105: aster.common.v1.ProjectDetailMetricChart
-	(*ProjectDetailMetricSource)(nil),                                         // 106: aster.common.v1.ProjectDetailMetricSource
-	(*MetricChartIdentifier)(nil),                                             // 107: aster.common.v1.MetricChartIdentifier
-	(*MetricChartSnapshotIdentifier)(nil),                                     // 108: aster.common.v1.MetricChartSnapshotIdentifier
-	(*ProjectTreeViewSettings)(nil),                                           // 109: aster.common.v1.ProjectTreeViewSettings
-	(*ProjectTreeViewLevel)(nil),                                              // 110: aster.common.v1.ProjectTreeViewLevel
-	(*ProjectViewScheduleSettings)(nil),                                       // 111: aster.common.v1.ProjectViewScheduleSettings
-	(*ProjectViewScheduleLevel)(nil),                                          // 112: aster.common.v1.ProjectViewScheduleLevel
-	(*ProjectViewScheduleNodeFilter)(nil),                                     // 113: aster.common.v1.ProjectViewScheduleNodeFilter
-	(*RecordTreeSort)(nil),                                                    // 114: aster.common.v1.RecordTreeSort
-	(*RecordQueryItem)(nil),                                                   // 115: aster.common.v1.RecordQueryItem
-	(*RecordDisplayCode)(nil),                                                 // 116: aster.common.v1.RecordDisplayCode
-	(*ProjectPlanDeliverables)(nil),                                           // 117: aster.common.v1.ProjectPlanDeliverables
-	(*ProjectPlanDeliverableBindings)(nil),                                    // 118: aster.common.v1.ProjectPlanDeliverableBindings
-	(*ProjectWorkflowNodePlanDeliverables)(nil),                               // 119: aster.common.v1.ProjectWorkflowNodePlanDeliverables
-	(*ProjectNodeResourcePlanDeliverables)(nil),                               // 120: aster.common.v1.ProjectNodeResourcePlanDeliverables
-	(*ProjectReviewElementPlanGeneration)(nil),                                // 121: aster.common.v1.ProjectReviewElementPlanGeneration
-	(*ProjectPlanDeliverableGeneration)(nil),                                  // 122: aster.common.v1.ProjectPlanDeliverableGeneration
-	(*ProjectReviewElementDefinition)(nil),                                    // 123: aster.common.v1.ProjectReviewElementDefinition
-	(*ProjectReviewElementBinding)(nil),                                       // 124: aster.common.v1.ProjectReviewElementBinding
-	(*ProjectReviewElementGenerationSettings)(nil),                            // 125: aster.common.v1.ProjectReviewElementGenerationSettings
-	(*ProjectReviewElementGenerationConditions)(nil),                          // 126: aster.common.v1.ProjectReviewElementGenerationConditions
-	(*ProjectWorkItemBaselinePolicy)(nil),                                     // 127: aster.common.v1.ProjectWorkItemBaselinePolicy
-	(*PlanRuleWorkdayOffset)(nil),                                             // 128: aster.common.v1.PlanRuleWorkdayOffset
-	(*ProjectCrossProjectDateRuleSlot)(nil),                                   // 129: aster.common.v1.ProjectCrossProjectDateRuleSlot
-	(*ProjectCrossProjectDateRuleBinding)(nil),                                // 130: aster.common.v1.ProjectCrossProjectDateRuleBinding
-	(*ProjectCrossProjectDateRuleBindingList)(nil),                            // 131: aster.common.v1.ProjectCrossProjectDateRuleBindingList
-	(*ProjectNodeReviewIssues)(nil),                                           // 132: aster.common.v1.ProjectNodeReviewIssues
-	(*RecordNodeRevision)(nil),                                                // 133: aster.common.v1.RecordNodeRevision
-	(*RecordNodeFlowSnapshot)(nil),                                            // 134: aster.common.v1.RecordNodeFlowSnapshot
-	(*RecordWorkflowMigrationNodeDisposition)(nil),                            // 135: aster.common.v1.RecordWorkflowMigrationNodeDisposition
-	(*ConfigurationIssue)(nil),                                                // 136: aster.common.v1.ConfigurationIssue
-	(*RecordNodeAttempt)(nil),                                                 // 137: aster.common.v1.RecordNodeAttempt
-	(*RecordCommentId)(nil),                                                   // 138: aster.common.v1.RecordCommentId
-	(*WorkTimeDate)(nil),                                                      // 139: aster.common.v1.WorkTimeDate
-	(*WorkItemRevision)(nil),                                                  // 140: aster.common.v1.WorkItemRevision
-	(*CrossSpaceRelationTransitionBody)(nil),                                  // 141: aster.common.v1.CrossSpaceRelationTransitionBody
-	(*ScopedWorkItemRevisionBody)(nil),                                        // 142: aster.common.v1.ScopedWorkItemRevisionBody
-	(*RecordRevisionBody)(nil),                                                // 143: aster.common.v1.RecordRevisionBody
-	(*PermissionGroupSummariesPayload)(nil),                                   // 144: aster.common.v1.PermissionGroupSummariesPayload
-	(*OAuthErrorPayload)(nil),                                                 // 145: aster.common.v1.OAuthErrorPayload
-	(*TenantPermissionGroup_Fields2Value)(nil),                                // 146: aster.common.v1.TenantPermissionGroup.Fields2Value
-	(*ProjectDefinition_Fields2Value)(nil),                                    // 147: aster.common.v1.ProjectDefinition.Fields2Value
-	(*ProjectHierarchyTreeLevel_HierarchyValue)(nil),                          // 148: aster.common.v1.ProjectHierarchyTreeLevel.HierarchyValue
-	(*ProjectHierarchyTreeLevel_TaskValue)(nil),                               // 149: aster.common.v1.ProjectHierarchyTreeLevel.TaskValue
-	(*ProjectRollup_PathItemValue)(nil),                                       // 150: aster.common.v1.ProjectRollup.PathItemValue
-	(*ProjectRollup_PathItemValue_RelationValue)(nil),                         // 151: aster.common.v1.ProjectRollup.PathItemValue.RelationValue
-	(*ProjectRollup_PathItemValue_ChildrenValue)(nil),                         // 152: aster.common.v1.ProjectRollup.PathItemValue.ChildrenValue
-	(*ProjectRollup_PathItemValue_DescendantsValue)(nil),                      // 153: aster.common.v1.ProjectRollup.PathItemValue.DescendantsValue
-	(*ProjectCrossSpaceFieldDefinition_ContextsItemValue)(nil),                // 154: aster.common.v1.ProjectCrossSpaceFieldDefinition.ContextsItemValue
-	(*ProjectWorkItemType_DetailFormVariantsItemValue)(nil),                   // 155: aster.common.v1.ProjectWorkItemType.DetailFormVariantsItemValue
-	(*WorkItemVisibilityCondition_ValueValue)(nil),                            // 156: aster.common.v1.WorkItemVisibilityCondition.ValueValue
-	(*ProjectNodeFlow_PlanDraftPermissionsValue)(nil),                         // 157: aster.common.v1.ProjectNodeFlow.PlanDraftPermissionsValue
-	(*ProjectNodeEdge_ConditionValue)(nil),                                    // 158: aster.common.v1.ProjectNodeEdge.ConditionValue
-	(*ProjectNodeEdge_ConditionValue_EqualsValue)(nil),                        // 159: aster.common.v1.ProjectNodeEdge.ConditionValue.EqualsValue
-	(*ProjectForm_FieldsItemValue)(nil),                                       // 160: aster.common.v1.ProjectForm.FieldsItemValue
-	(*ProjectRelatedViewNamePart_TextValue)(nil),                              // 161: aster.common.v1.ProjectRelatedViewNamePart.TextValue
-	(*ProjectRelatedViewNamePart_RecordTitleValue)(nil),                       // 162: aster.common.v1.ProjectRelatedViewNamePart.RecordTitleValue
-	(*ProjectRelatedViewNamePart_FieldIdValue)(nil),                           // 163: aster.common.v1.ProjectRelatedViewNamePart.FieldIdValue
-	(*ProjectDetailRelatedViewRecordFilter_AllValue)(nil),                     // 164: aster.common.v1.ProjectDetailRelatedViewRecordFilter.AllValue
-	(*ProjectDetailRelatedViewRecordFilter_AnyValue)(nil),                     // 165: aster.common.v1.ProjectDetailRelatedViewRecordFilter.AnyValue
-	(*ProjectDetailRelatedViewRecordFilter_FieldIdValue)(nil),                 // 166: aster.common.v1.ProjectDetailRelatedViewRecordFilter.FieldIdValue
-	(*ProjectDetailRelatedViewCrossSpaceFilter_AllValue)(nil),                 // 167: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AllValue
-	(*ProjectDetailRelatedViewCrossSpaceFilter_AnyValue)(nil),                 // 168: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AnyValue
-	(*ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue)(nil),            // 169: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.FieldKeyValue
-	(*ProjectDetailMetricChart_QueryValue)(nil),                               // 170: aster.common.v1.ProjectDetailMetricChart.QueryValue
-	(*ProjectViewScheduleNodeFilter_StatusesItemValue)(nil),                   // 171: aster.common.v1.ProjectViewScheduleNodeFilter.StatusesItemValue
-	(*RecordQueryItem_Fields2Value)(nil),                                      // 172: aster.common.v1.RecordQueryItem.Fields2Value
-	(*ProjectPlanDeliverables_Fields2Value)(nil),                              // 173: aster.common.v1.ProjectPlanDeliverables.Fields2Value
-	(*ProjectReviewElementPlanGeneration_GenerateItemValue)(nil),              // 174: aster.common.v1.ProjectReviewElementPlanGeneration.GenerateItemValue
-	(*ProjectPlanDeliverableGeneration_Fields2Value)(nil),                     // 175: aster.common.v1.ProjectPlanDeliverableGeneration.Fields2Value
-	(*ProjectReviewElementDefinition_Fields2Value)(nil),                       // 176: aster.common.v1.ProjectReviewElementDefinition.Fields2Value
-	(*ProjectReviewElementBinding_OverridesValue)(nil),                        // 177: aster.common.v1.ProjectReviewElementBinding.OverridesValue
-	(*ProjectReviewElementGenerationSettings_ConclusionNodeIdValue)(nil),      // 178: aster.common.v1.ProjectReviewElementGenerationSettings.ConclusionNodeIdValue
-	nil, // 179: aster.common.v1.ProjectReviewElementGenerationSettings.ValuesEntry
-	(*ProjectReviewElementGenerationConditions_ValueItemValue)(nil),             // 180: aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue
-	(*ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue)(nil), // 181: aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue.EqualsValue
-	(*RecordNodeFlowSnapshot_NodesItemValue)(nil),                               // 182: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue
-	nil,                                      // 183: aster.common.v1.RecordNodeFlowSnapshot.FormsEntry
-	nil,                                      // 184: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.LinkedRoleRevisionsEntry
-	(*RecordNodeAttempt_VotesItemValue)(nil), // 185: aster.common.v1.RecordNodeAttempt.VotesItemValue
-	(*RecordNodeAttempt_MigratedFromValue)(nil), // 186: aster.common.v1.RecordNodeAttempt.MigratedFromValue
-	(*v1.Id)(nil),                                // 187: aster.common.v1.Id
-	(*v1.ProjectRoleDefinition)(nil),             // 188: aster.common.v1.ProjectRoleDefinition
-	(*v1.Relation)(nil),                          // 189: aster.common.v1.Relation
-	(*v1.Values)(nil),                            // 190: aster.common.v1.Values
-	(*v1.WorkTimeTrackingMode)(nil),              // 191: aster.common.v1.WorkTimeTrackingMode
-	(*v1.PermissionGroupIds)(nil),                // 192: aster.common.v1.PermissionGroupIds
-	(*v1.WorkItemOverallSchedule)(nil),           // 193: aster.common.v1.WorkItemOverallSchedule
-	(*v1.WorkflowSelectionRules)(nil),            // 194: aster.common.v1.WorkflowSelectionRules
-	(*v1.RoleDefaultRules)(nil),                  // 195: aster.common.v1.RoleDefaultRules
-	(*v1.RoleDefaultBusinessLineModes)(nil),      // 196: aster.common.v1.RoleDefaultBusinessLineModes
-	(*v1.RoleAppearancePolicies)(nil),            // 197: aster.common.v1.RoleAppearancePolicies
-	(*v1.ProjectFormCondition)(nil),              // 198: aster.common.v1.ProjectFormCondition
-	(*v1.FieldHelpLinks)(nil),                    // 199: aster.common.v1.FieldHelpLinks
-	(*v1.FieldKind)(nil),                         // 200: aster.common.v1.FieldKind
-	(*v1.FieldOption)(nil),                       // 201: aster.common.v1.FieldOption
-	(*v1.CompoundFieldChildren)(nil),             // 202: aster.common.v1.CompoundFieldChildren
-	(*v1.CompoundFieldLayout)(nil),               // 203: aster.common.v1.CompoundFieldLayout
-	(*v1.FieldFormula)(nil),                      // 204: aster.common.v1.FieldFormula
-	(*v1.FieldValue)(nil),                        // 205: aster.common.v1.FieldValue
-	(*v1.WorkflowStatus)(nil),                    // 206: aster.common.v1.WorkflowStatus
-	(*v1.ProjectCrossProjectDateRulePreset)(nil), // 207: aster.common.v1.ProjectCrossProjectDateRulePreset
-	(*v1.PlanRuleDateEndpoint)(nil),              // 208: aster.common.v1.PlanRuleDateEndpoint
-	(*v1.NodeScheduleMode)(nil),                  // 209: aster.common.v1.NodeScheduleMode
-	(*v1.ProjectDetailLayoutGroup)(nil),          // 210: aster.common.v1.ProjectDetailLayoutGroup
-	(*v1.RecordQueryFilter)(nil),                 // 211: aster.common.v1.RecordQueryFilter
-	(*v1.CrossSpaceRelatedViewFilter)(nil),       // 212: aster.common.v1.CrossSpaceRelatedViewFilter
-	(*v1.RelatedViewFieldKind)(nil),              // 213: aster.common.v1.RelatedViewFieldKind
-	(*v1.Field)(nil),                             // 214: aster.common.v1.Field
-	(*v1.Workflow)(nil),                          // 215: aster.common.v1.Workflow
-	(*v1.RecordRelatedViewColumnFilter)(nil),     // 216: aster.common.v1.RecordRelatedViewColumnFilter
-	(*v1.MetricChartDisplay)(nil),                // 217: aster.common.v1.MetricChartDisplay
-	(*v1.MetricChartUpdateMode)(nil),             // 218: aster.common.v1.MetricChartUpdateMode
-	(*v1.RecordQueryFormulaSort)(nil),            // 219: aster.common.v1.RecordQueryFormulaSort
-	(*v1.RecordQueryItemFields)(nil),             // 220: aster.common.v1.RecordQueryItemFields
-	(*v1.ProjectPlanDeliverableRelation)(nil),    // 221: aster.common.v1.ProjectPlanDeliverableRelation
-	(*v1.RecordStatus)(nil),                      // 222: aster.common.v1.RecordStatus
-	(*v1.PanoramaMetricQueryInput)(nil),          // 223: aster.common.v1.PanoramaMetricQueryInput
-	(*v1.RecordTransitionForm)(nil),              // 224: aster.common.v1.RecordTransitionForm
+	(*PermissionGroupMemberIds)(nil),                                          // 42: aster.common.v1.PermissionGroupMemberIds
+	(*OrganizationDepartmentId)(nil),                                          // 43: aster.common.v1.OrganizationDepartmentId
+	(*PermissionGroupDepartmentIds)(nil),                                      // 44: aster.common.v1.PermissionGroupDepartmentIds
+	(*TenantPermissionGroupSummary)(nil),                                      // 45: aster.common.v1.TenantPermissionGroupSummary
+	(*TenantPermissionGroup)(nil),                                             // 46: aster.common.v1.TenantPermissionGroup
+	(*ProjectDefinition)(nil),                                                 // 47: aster.common.v1.ProjectDefinition
+	(*BusinessDefinitionConfiguration)(nil),                                   // 48: aster.common.v1.BusinessDefinitionConfiguration
+	(*ProjectHierarchyTree)(nil),                                              // 49: aster.common.v1.ProjectHierarchyTree
+	(*ProjectHierarchyTreeLevel)(nil),                                         // 50: aster.common.v1.ProjectHierarchyTreeLevel
+	(*ProjectNodeResource)(nil),                                               // 51: aster.common.v1.ProjectNodeResource
+	(*ProjectTaskResource)(nil),                                               // 52: aster.common.v1.ProjectTaskResource
+	(*ProjectRollup)(nil),                                                     // 53: aster.common.v1.ProjectRollup
+	(*ProjectCrossSpaceFieldDefinition)(nil),                                  // 54: aster.common.v1.ProjectCrossSpaceFieldDefinition
+	(*ProjectWorkItemType)(nil),                                               // 55: aster.common.v1.ProjectWorkItemType
+	(*ProjectBusinessLineForm)(nil),                                           // 56: aster.common.v1.ProjectBusinessLineForm
+	(*WorkItemVisibilityRules)(nil),                                           // 57: aster.common.v1.WorkItemVisibilityRules
+	(*WorkItemVisibilityRule)(nil),                                            // 58: aster.common.v1.WorkItemVisibilityRule
+	(*WorkItemManagerSelector)(nil),                                           // 59: aster.common.v1.WorkItemManagerSelector
+	(*WorkItemRelatedParticipant)(nil),                                        // 60: aster.common.v1.WorkItemRelatedParticipant
+	(*WorkItemVisibilityCondition)(nil),                                       // 61: aster.common.v1.WorkItemVisibilityCondition
+	(*WorkItemActionPolicy)(nil),                                              // 62: aster.common.v1.WorkItemActionPolicy
+	(*WorkItemActionRule)(nil),                                                // 63: aster.common.v1.WorkItemActionRule
+	(*ProjectField)(nil),                                                      // 64: aster.common.v1.ProjectField
+	(*ProjectFieldBinding)(nil),                                               // 65: aster.common.v1.ProjectFieldBinding
+	(*ProjectWorkflow)(nil),                                                   // 66: aster.common.v1.ProjectWorkflow
+	(*ProjectNodeFlow)(nil),                                                   // 67: aster.common.v1.ProjectNodeFlow
+	(*ProjectNodeScheduleRule)(nil),                                           // 68: aster.common.v1.ProjectNodeScheduleRule
+	(*ProjectNodeActivityDependency)(nil),                                     // 69: aster.common.v1.ProjectNodeActivityDependency
+	(*ProjectNodeConclusion)(nil),                                             // 70: aster.common.v1.ProjectNodeConclusion
+	(*ProjectNodeConclusionOption)(nil),                                       // 71: aster.common.v1.ProjectNodeConclusionOption
+	(*ProjectNodeConclusionRule)(nil),                                         // 72: aster.common.v1.ProjectNodeConclusionRule
+	(*RecordNodeConclusion)(nil),                                              // 73: aster.common.v1.RecordNodeConclusion
+	(*ProjectWorkflowNode)(nil),                                               // 74: aster.common.v1.ProjectWorkflowNode
+	(*NodeAssigneeDefaults)(nil),                                              // 75: aster.common.v1.NodeAssigneeDefaults
+	(*NodeAssigneeDefaultSource)(nil),                                         // 76: aster.common.v1.NodeAssigneeDefaultSource
+	(*NodeAssigneeDefaultRule)(nil),                                           // 77: aster.common.v1.NodeAssigneeDefaultRule
+	(*ProjectNodeEdge)(nil),                                                   // 78: aster.common.v1.ProjectNodeEdge
+	(*ProjectWorkflowTransition)(nil),                                         // 79: aster.common.v1.ProjectWorkflowTransition
+	(*ProjectForm)(nil),                                                       // 80: aster.common.v1.ProjectForm
+	(*ProjectDetailLayout)(nil),                                               // 81: aster.common.v1.ProjectDetailLayout
+	(*ProjectDetailLayoutTab)(nil),                                            // 82: aster.common.v1.ProjectDetailLayoutTab
+	(*ProjectDetailRelatedView)(nil),                                          // 83: aster.common.v1.ProjectDetailRelatedView
+	(*ProjectRelatedViewNameTemplate)(nil),                                    // 84: aster.common.v1.ProjectRelatedViewNameTemplate
+	(*ProjectRelatedViewNamePart)(nil),                                        // 85: aster.common.v1.ProjectRelatedViewNamePart
+	(*ProjectRelatedViewCollaborators)(nil),                                   // 86: aster.common.v1.ProjectRelatedViewCollaborators
+	(*ProjectDetailRelatedViewSource)(nil),                                    // 87: aster.common.v1.ProjectDetailRelatedViewSource
+	(*ProjectDetailRelatedViewRecordFilter)(nil),                              // 88: aster.common.v1.ProjectDetailRelatedViewRecordFilter
+	(*ProjectDetailRelatedViewCrossSpaceFilter)(nil),                          // 89: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter
+	(*ProjectAggregateField)(nil),                                             // 90: aster.common.v1.ProjectAggregateField
+	(*ProjectAggregateFieldMapping)(nil),                                      // 91: aster.common.v1.ProjectAggregateFieldMapping
+	(*ProjectRelatedViewColumn)(nil),                                          // 92: aster.common.v1.ProjectRelatedViewColumn
+	(*ProjectRelatedViewColumnMapping)(nil),                                   // 93: aster.common.v1.ProjectRelatedViewColumnMapping
+	(*ProjectCrossSpaceField)(nil),                                            // 94: aster.common.v1.ProjectCrossSpaceField
+	(*ProjectModule)(nil),                                                     // 95: aster.common.v1.ProjectModule
+	(*ProjectRole)(nil),                                                       // 96: aster.common.v1.ProjectRole
+	(*RecordType)(nil),                                                        // 97: aster.common.v1.RecordType
+	(*RecordRelatedViewOperations)(nil),                                       // 98: aster.common.v1.RecordRelatedViewOperations
+	(*ProjectDetailMetricChart)(nil),                                          // 99: aster.common.v1.ProjectDetailMetricChart
+	(*ProjectDetailMetricSource)(nil),                                         // 100: aster.common.v1.ProjectDetailMetricSource
+	(*ProjectTreeViewSettings)(nil),                                           // 101: aster.common.v1.ProjectTreeViewSettings
+	(*ProjectTreeViewLevel)(nil),                                              // 102: aster.common.v1.ProjectTreeViewLevel
+	(*ProjectViewScheduleSettings)(nil),                                       // 103: aster.common.v1.ProjectViewScheduleSettings
+	(*ProjectViewScheduleLevel)(nil),                                          // 104: aster.common.v1.ProjectViewScheduleLevel
+	(*ProjectViewScheduleNodeFilter)(nil),                                     // 105: aster.common.v1.ProjectViewScheduleNodeFilter
+	(*RecordTreeSort)(nil),                                                    // 106: aster.common.v1.RecordTreeSort
+	(*RecordQueryItem)(nil),                                                   // 107: aster.common.v1.RecordQueryItem
+	(*ProjectPlanDeliverables)(nil),                                           // 108: aster.common.v1.ProjectPlanDeliverables
+	(*ProjectPlanDeliverableBindings)(nil),                                    // 109: aster.common.v1.ProjectPlanDeliverableBindings
+	(*ProjectWorkflowNodePlanDeliverables)(nil),                               // 110: aster.common.v1.ProjectWorkflowNodePlanDeliverables
+	(*ProjectNodeResourcePlanDeliverables)(nil),                               // 111: aster.common.v1.ProjectNodeResourcePlanDeliverables
+	(*ProjectReviewElementPlanGeneration)(nil),                                // 112: aster.common.v1.ProjectReviewElementPlanGeneration
+	(*ProjectPlanDeliverableGeneration)(nil),                                  // 113: aster.common.v1.ProjectPlanDeliverableGeneration
+	(*ProjectReviewElementDefinition)(nil),                                    // 114: aster.common.v1.ProjectReviewElementDefinition
+	(*ProjectReviewElementBinding)(nil),                                       // 115: aster.common.v1.ProjectReviewElementBinding
+	(*ProjectReviewElementGenerationSettings)(nil),                            // 116: aster.common.v1.ProjectReviewElementGenerationSettings
+	(*ProjectReviewElementGenerationConditions)(nil),                          // 117: aster.common.v1.ProjectReviewElementGenerationConditions
+	(*ProjectWorkItemBaselinePolicy)(nil),                                     // 118: aster.common.v1.ProjectWorkItemBaselinePolicy
+	(*ProjectCrossProjectDateRuleSlot)(nil),                                   // 119: aster.common.v1.ProjectCrossProjectDateRuleSlot
+	(*ProjectCrossProjectDateRuleBinding)(nil),                                // 120: aster.common.v1.ProjectCrossProjectDateRuleBinding
+	(*ProjectCrossProjectDateRuleBindingList)(nil),                            // 121: aster.common.v1.ProjectCrossProjectDateRuleBindingList
+	(*ProjectNodeReviewIssues)(nil),                                           // 122: aster.common.v1.ProjectNodeReviewIssues
+	(*RecordNodeRevision)(nil),                                                // 123: aster.common.v1.RecordNodeRevision
+	(*RecordNodeFlowSnapshot)(nil),                                            // 124: aster.common.v1.RecordNodeFlowSnapshot
+	(*RecordWorkflowMigrationNodeDisposition)(nil),                            // 125: aster.common.v1.RecordWorkflowMigrationNodeDisposition
+	(*ConfigurationIssue)(nil),                                                // 126: aster.common.v1.ConfigurationIssue
+	(*RecordNodeAttempt)(nil),                                                 // 127: aster.common.v1.RecordNodeAttempt
+	(*RecordCommentId)(nil),                                                   // 128: aster.common.v1.RecordCommentId
+	(*CrossSpaceRelationTransitionBody)(nil),                                  // 129: aster.common.v1.CrossSpaceRelationTransitionBody
+	(*ScopedWorkItemRevisionBody)(nil),                                        // 130: aster.common.v1.ScopedWorkItemRevisionBody
+	(*RecordRevisionBody)(nil),                                                // 131: aster.common.v1.RecordRevisionBody
+	(*PermissionGroupSummariesPayload)(nil),                                   // 132: aster.common.v1.PermissionGroupSummariesPayload
+	(*TenantPermissionGroup_Fields2Value)(nil),                                // 133: aster.common.v1.TenantPermissionGroup.Fields2Value
+	(*ProjectDefinition_Fields2Value)(nil),                                    // 134: aster.common.v1.ProjectDefinition.Fields2Value
+	(*ProjectHierarchyTreeLevel_HierarchyValue)(nil),                          // 135: aster.common.v1.ProjectHierarchyTreeLevel.HierarchyValue
+	(*ProjectHierarchyTreeLevel_TaskValue)(nil),                               // 136: aster.common.v1.ProjectHierarchyTreeLevel.TaskValue
+	(*ProjectRollup_PathItemValue)(nil),                                       // 137: aster.common.v1.ProjectRollup.PathItemValue
+	(*ProjectRollup_PathItemValue_RelationValue)(nil),                         // 138: aster.common.v1.ProjectRollup.PathItemValue.RelationValue
+	(*ProjectRollup_PathItemValue_ChildrenValue)(nil),                         // 139: aster.common.v1.ProjectRollup.PathItemValue.ChildrenValue
+	(*ProjectRollup_PathItemValue_DescendantsValue)(nil),                      // 140: aster.common.v1.ProjectRollup.PathItemValue.DescendantsValue
+	(*ProjectCrossSpaceFieldDefinition_ContextsItemValue)(nil),                // 141: aster.common.v1.ProjectCrossSpaceFieldDefinition.ContextsItemValue
+	(*ProjectWorkItemType_DetailFormVariantsItemValue)(nil),                   // 142: aster.common.v1.ProjectWorkItemType.DetailFormVariantsItemValue
+	(*WorkItemVisibilityCondition_ValueValue)(nil),                            // 143: aster.common.v1.WorkItemVisibilityCondition.ValueValue
+	(*ProjectNodeFlow_PlanDraftPermissionsValue)(nil),                         // 144: aster.common.v1.ProjectNodeFlow.PlanDraftPermissionsValue
+	(*ProjectNodeEdge_ConditionValue)(nil),                                    // 145: aster.common.v1.ProjectNodeEdge.ConditionValue
+	(*ProjectNodeEdge_ConditionValue_EqualsValue)(nil),                        // 146: aster.common.v1.ProjectNodeEdge.ConditionValue.EqualsValue
+	(*ProjectForm_FieldsItemValue)(nil),                                       // 147: aster.common.v1.ProjectForm.FieldsItemValue
+	(*ProjectRelatedViewNamePart_TextValue)(nil),                              // 148: aster.common.v1.ProjectRelatedViewNamePart.TextValue
+	(*ProjectRelatedViewNamePart_RecordTitleValue)(nil),                       // 149: aster.common.v1.ProjectRelatedViewNamePart.RecordTitleValue
+	(*ProjectRelatedViewNamePart_FieldIdValue)(nil),                           // 150: aster.common.v1.ProjectRelatedViewNamePart.FieldIdValue
+	(*ProjectDetailRelatedViewRecordFilter_AllValue)(nil),                     // 151: aster.common.v1.ProjectDetailRelatedViewRecordFilter.AllValue
+	(*ProjectDetailRelatedViewRecordFilter_AnyValue)(nil),                     // 152: aster.common.v1.ProjectDetailRelatedViewRecordFilter.AnyValue
+	(*ProjectDetailRelatedViewRecordFilter_FieldIdValue)(nil),                 // 153: aster.common.v1.ProjectDetailRelatedViewRecordFilter.FieldIdValue
+	(*ProjectDetailRelatedViewCrossSpaceFilter_AllValue)(nil),                 // 154: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AllValue
+	(*ProjectDetailRelatedViewCrossSpaceFilter_AnyValue)(nil),                 // 155: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AnyValue
+	(*ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue)(nil),            // 156: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.FieldKeyValue
+	(*ProjectDetailMetricChart_QueryValue)(nil),                               // 157: aster.common.v1.ProjectDetailMetricChart.QueryValue
+	(*ProjectViewScheduleNodeFilter_StatusesItemValue)(nil),                   // 158: aster.common.v1.ProjectViewScheduleNodeFilter.StatusesItemValue
+	(*RecordQueryItem_Fields2Value)(nil),                                      // 159: aster.common.v1.RecordQueryItem.Fields2Value
+	(*ProjectPlanDeliverables_Fields2Value)(nil),                              // 160: aster.common.v1.ProjectPlanDeliverables.Fields2Value
+	(*ProjectReviewElementPlanGeneration_GenerateItemValue)(nil),              // 161: aster.common.v1.ProjectReviewElementPlanGeneration.GenerateItemValue
+	(*ProjectPlanDeliverableGeneration_Fields2Value)(nil),                     // 162: aster.common.v1.ProjectPlanDeliverableGeneration.Fields2Value
+	(*ProjectReviewElementDefinition_Fields2Value)(nil),                       // 163: aster.common.v1.ProjectReviewElementDefinition.Fields2Value
+	(*ProjectReviewElementBinding_OverridesValue)(nil),                        // 164: aster.common.v1.ProjectReviewElementBinding.OverridesValue
+	(*ProjectReviewElementGenerationSettings_ConclusionNodeIdValue)(nil),      // 165: aster.common.v1.ProjectReviewElementGenerationSettings.ConclusionNodeIdValue
+	nil, // 166: aster.common.v1.ProjectReviewElementGenerationSettings.ValuesEntry
+	(*ProjectReviewElementGenerationConditions_ValueItemValue)(nil),             // 167: aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue
+	(*ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue)(nil), // 168: aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue.EqualsValue
+	(*RecordNodeFlowSnapshot_NodesItemValue)(nil),                               // 169: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue
+	nil,                                      // 170: aster.common.v1.RecordNodeFlowSnapshot.FormsEntry
+	nil,                                      // 171: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.LinkedRoleRevisionsEntry
+	(*RecordNodeAttempt_VotesItemValue)(nil), // 172: aster.common.v1.RecordNodeAttempt.VotesItemValue
+	(*RecordNodeAttempt_MigratedFromValue)(nil), // 173: aster.common.v1.RecordNodeAttempt.MigratedFromValue
+	(*v1.Id)(nil),                                // 174: aster.common.v1.Id
+	(*v1.ProjectRoleDefinition)(nil),             // 175: aster.common.v1.ProjectRoleDefinition
+	(*v1.Relation)(nil),                          // 176: aster.common.v1.Relation
+	(*v1.Values)(nil),                            // 177: aster.common.v1.Values
+	(*v1.WorkTimeTrackingMode)(nil),              // 178: aster.common.v1.WorkTimeTrackingMode
+	(*v1.PermissionGroupIds)(nil),                // 179: aster.common.v1.PermissionGroupIds
+	(*v1.WorkItemOverallSchedule)(nil),           // 180: aster.common.v1.WorkItemOverallSchedule
+	(*v1.WorkflowSelectionRules)(nil),            // 181: aster.common.v1.WorkflowSelectionRules
+	(*v1.RoleDefaultRules)(nil),                  // 182: aster.common.v1.RoleDefaultRules
+	(*v1.RoleDefaultBusinessLineModes)(nil),      // 183: aster.common.v1.RoleDefaultBusinessLineModes
+	(*v1.RoleAppearancePolicies)(nil),            // 184: aster.common.v1.RoleAppearancePolicies
+	(*v1.ProjectFormCondition)(nil),              // 185: aster.common.v1.ProjectFormCondition
+	(*v1.FieldHelpLinks)(nil),                    // 186: aster.common.v1.FieldHelpLinks
+	(*v1.FieldKind)(nil),                         // 187: aster.common.v1.FieldKind
+	(*v1.FieldOption)(nil),                       // 188: aster.common.v1.FieldOption
+	(*v1.CompoundFieldChildren)(nil),             // 189: aster.common.v1.CompoundFieldChildren
+	(*v1.CompoundFieldLayout)(nil),               // 190: aster.common.v1.CompoundFieldLayout
+	(*v1.FieldFormula)(nil),                      // 191: aster.common.v1.FieldFormula
+	(*v1.FieldValue)(nil),                        // 192: aster.common.v1.FieldValue
+	(*v1.WorkflowStatus)(nil),                    // 193: aster.common.v1.WorkflowStatus
+	(*v1.ProjectCrossProjectDateRulePreset)(nil), // 194: aster.common.v1.ProjectCrossProjectDateRulePreset
+	(*v1.PlanRuleDateEndpoint)(nil),              // 195: aster.common.v1.PlanRuleDateEndpoint
+	(*v1.NodeScheduleMode)(nil),                  // 196: aster.common.v1.NodeScheduleMode
+	(*v1.ProjectDetailLayoutGroup)(nil),          // 197: aster.common.v1.ProjectDetailLayoutGroup
+	(*v1.RecordQueryFilter)(nil),                 // 198: aster.common.v1.RecordQueryFilter
+	(*v1.CrossSpaceRelatedViewFilter)(nil),       // 199: aster.common.v1.CrossSpaceRelatedViewFilter
+	(*v1.RelatedViewFieldKind)(nil),              // 200: aster.common.v1.RelatedViewFieldKind
+	(*v1.Field)(nil),                             // 201: aster.common.v1.Field
+	(*v1.Workflow)(nil),                          // 202: aster.common.v1.Workflow
+	(*v1.RecordRelatedViewColumnFilter)(nil),     // 203: aster.common.v1.RecordRelatedViewColumnFilter
+	(*v1.MetricChartDisplay)(nil),                // 204: aster.common.v1.MetricChartDisplay
+	(*v1.MetricChartUpdateMode)(nil),             // 205: aster.common.v1.MetricChartUpdateMode
+	(*v1.RecordQueryFormulaSort)(nil),            // 206: aster.common.v1.RecordQueryFormulaSort
+	(*v1.RecordQueryItemFields)(nil),             // 207: aster.common.v1.RecordQueryItemFields
+	(*v1.ProjectPlanDeliverableRelation)(nil),    // 208: aster.common.v1.ProjectPlanDeliverableRelation
+	(*v1.RecordStatus)(nil),                      // 209: aster.common.v1.RecordStatus
+	(*v1.PanoramaMetricQueryInput)(nil),          // 210: aster.common.v1.PanoramaMetricQueryInput
+	(*v1.RecordTransitionForm)(nil),              // 211: aster.common.v1.RecordTransitionForm
 }
 var file_business_common_v1_models_proto_depIdxs = []int32{
-	187, // 0: aster.common.v1.PermissionGroupMemberIds.value:type_name -> aster.common.v1.Id
-	44,  // 1: aster.common.v1.PermissionGroupDepartmentIds.value:type_name -> aster.common.v1.OrganizationDepartmentId
-	46,  // 2: aster.common.v1.TenantPermissionGroup.tenantPermissionGroupSummary:type_name -> aster.common.v1.TenantPermissionGroupSummary
-	146, // 3: aster.common.v1.TenantPermissionGroup.fields2:type_name -> aster.common.v1.TenantPermissionGroup.Fields2Value
-	51,  // 4: aster.common.v1.ProjectDefinition.businessDefinitionConfiguration:type_name -> aster.common.v1.BusinessDefinitionConfiguration
-	147, // 5: aster.common.v1.ProjectDefinition.fields2:type_name -> aster.common.v1.ProjectDefinition.Fields2Value
-	58,  // 6: aster.common.v1.BusinessDefinitionConfiguration.types:type_name -> aster.common.v1.ProjectWorkItemType
-	67,  // 7: aster.common.v1.BusinessDefinitionConfiguration.fields:type_name -> aster.common.v1.ProjectField
-	188, // 8: aster.common.v1.BusinessDefinitionConfiguration.roles:type_name -> aster.common.v1.ProjectRoleDefinition
-	189, // 9: aster.common.v1.BusinessDefinitionConfiguration.relations:type_name -> aster.common.v1.Relation
-	69,  // 10: aster.common.v1.BusinessDefinitionConfiguration.workflows:type_name -> aster.common.v1.ProjectWorkflow
-	83,  // 11: aster.common.v1.BusinessDefinitionConfiguration.forms:type_name -> aster.common.v1.ProjectForm
-	56,  // 12: aster.common.v1.BusinessDefinitionConfiguration.rollups:type_name -> aster.common.v1.ProjectRollup
-	52,  // 13: aster.common.v1.BusinessDefinitionConfiguration.hierarchyTrees:type_name -> aster.common.v1.ProjectHierarchyTree
-	93,  // 14: aster.common.v1.BusinessDefinitionConfiguration.aggregateFields:type_name -> aster.common.v1.ProjectAggregateField
-	54,  // 15: aster.common.v1.BusinessDefinitionConfiguration.nodeResources:type_name -> aster.common.v1.ProjectNodeResource
-	55,  // 16: aster.common.v1.BusinessDefinitionConfiguration.taskResources:type_name -> aster.common.v1.ProjectTaskResource
-	123, // 17: aster.common.v1.BusinessDefinitionConfiguration.reviewElements:type_name -> aster.common.v1.ProjectReviewElementDefinition
-	53,  // 18: aster.common.v1.ProjectHierarchyTree.levels:type_name -> aster.common.v1.ProjectHierarchyTreeLevel
-	148, // 19: aster.common.v1.ProjectHierarchyTreeLevel.hierarchy:type_name -> aster.common.v1.ProjectHierarchyTreeLevel.HierarchyValue
-	149, // 20: aster.common.v1.ProjectHierarchyTreeLevel.task:type_name -> aster.common.v1.ProjectHierarchyTreeLevel.TaskValue
+	174, // 0: aster.common.v1.PermissionGroupMemberIds.value:type_name -> aster.common.v1.Id
+	43,  // 1: aster.common.v1.PermissionGroupDepartmentIds.value:type_name -> aster.common.v1.OrganizationDepartmentId
+	45,  // 2: aster.common.v1.TenantPermissionGroup.tenantPermissionGroupSummary:type_name -> aster.common.v1.TenantPermissionGroupSummary
+	133, // 3: aster.common.v1.TenantPermissionGroup.fields2:type_name -> aster.common.v1.TenantPermissionGroup.Fields2Value
+	48,  // 4: aster.common.v1.ProjectDefinition.businessDefinitionConfiguration:type_name -> aster.common.v1.BusinessDefinitionConfiguration
+	134, // 5: aster.common.v1.ProjectDefinition.fields2:type_name -> aster.common.v1.ProjectDefinition.Fields2Value
+	55,  // 6: aster.common.v1.BusinessDefinitionConfiguration.types:type_name -> aster.common.v1.ProjectWorkItemType
+	64,  // 7: aster.common.v1.BusinessDefinitionConfiguration.fields:type_name -> aster.common.v1.ProjectField
+	175, // 8: aster.common.v1.BusinessDefinitionConfiguration.roles:type_name -> aster.common.v1.ProjectRoleDefinition
+	176, // 9: aster.common.v1.BusinessDefinitionConfiguration.relations:type_name -> aster.common.v1.Relation
+	66,  // 10: aster.common.v1.BusinessDefinitionConfiguration.workflows:type_name -> aster.common.v1.ProjectWorkflow
+	80,  // 11: aster.common.v1.BusinessDefinitionConfiguration.forms:type_name -> aster.common.v1.ProjectForm
+	53,  // 12: aster.common.v1.BusinessDefinitionConfiguration.rollups:type_name -> aster.common.v1.ProjectRollup
+	49,  // 13: aster.common.v1.BusinessDefinitionConfiguration.hierarchyTrees:type_name -> aster.common.v1.ProjectHierarchyTree
+	90,  // 14: aster.common.v1.BusinessDefinitionConfiguration.aggregateFields:type_name -> aster.common.v1.ProjectAggregateField
+	51,  // 15: aster.common.v1.BusinessDefinitionConfiguration.nodeResources:type_name -> aster.common.v1.ProjectNodeResource
+	52,  // 16: aster.common.v1.BusinessDefinitionConfiguration.taskResources:type_name -> aster.common.v1.ProjectTaskResource
+	114, // 17: aster.common.v1.BusinessDefinitionConfiguration.reviewElements:type_name -> aster.common.v1.ProjectReviewElementDefinition
+	50,  // 18: aster.common.v1.ProjectHierarchyTree.levels:type_name -> aster.common.v1.ProjectHierarchyTreeLevel
+	135, // 19: aster.common.v1.ProjectHierarchyTreeLevel.hierarchy:type_name -> aster.common.v1.ProjectHierarchyTreeLevel.HierarchyValue
+	136, // 20: aster.common.v1.ProjectHierarchyTreeLevel.task:type_name -> aster.common.v1.ProjectHierarchyTreeLevel.TaskValue
 	0,   // 21: aster.common.v1.ProjectNodeResource.completion:type_name -> aster.common.v1.ProjectNodeResource.CompletionKind
-	187, // 22: aster.common.v1.ProjectNodeResource.roleIds:type_name -> aster.common.v1.Id
-	73,  // 23: aster.common.v1.ProjectNodeResource.conclusion:type_name -> aster.common.v1.ProjectNodeConclusion
-	120, // 24: aster.common.v1.ProjectNodeResource.planDeliverables:type_name -> aster.common.v1.ProjectNodeResourcePlanDeliverables
-	190, // 25: aster.common.v1.ProjectTaskResource.values:type_name -> aster.common.v1.Values
-	187, // 26: aster.common.v1.ProjectTaskResource.inputFieldIds:type_name -> aster.common.v1.Id
-	150, // 27: aster.common.v1.ProjectRollup.path:type_name -> aster.common.v1.ProjectRollup.PathItemValue
+	174, // 22: aster.common.v1.ProjectNodeResource.roleIds:type_name -> aster.common.v1.Id
+	70,  // 23: aster.common.v1.ProjectNodeResource.conclusion:type_name -> aster.common.v1.ProjectNodeConclusion
+	111, // 24: aster.common.v1.ProjectNodeResource.planDeliverables:type_name -> aster.common.v1.ProjectNodeResourcePlanDeliverables
+	177, // 25: aster.common.v1.ProjectTaskResource.values:type_name -> aster.common.v1.Values
+	174, // 26: aster.common.v1.ProjectTaskResource.inputFieldIds:type_name -> aster.common.v1.Id
+	137, // 27: aster.common.v1.ProjectRollup.path:type_name -> aster.common.v1.ProjectRollup.PathItemValue
 	1,   // 28: aster.common.v1.ProjectRollup.operation:type_name -> aster.common.v1.ProjectRollup.OperationKind
-	154, // 29: aster.common.v1.ProjectCrossSpaceFieldDefinition.contexts:type_name -> aster.common.v1.ProjectCrossSpaceFieldDefinition.ContextsItemValue
-	187, // 30: aster.common.v1.ProjectCrossSpaceFieldDefinition.workflowIds:type_name -> aster.common.v1.Id
-	117, // 31: aster.common.v1.ProjectWorkItemType.planDeliverables:type_name -> aster.common.v1.ProjectPlanDeliverables
-	191, // 32: aster.common.v1.ProjectWorkItemType.workTimeTracking:type_name -> aster.common.v1.WorkTimeTrackingMode
+	141, // 29: aster.common.v1.ProjectCrossSpaceFieldDefinition.contexts:type_name -> aster.common.v1.ProjectCrossSpaceFieldDefinition.ContextsItemValue
+	174, // 30: aster.common.v1.ProjectCrossSpaceFieldDefinition.workflowIds:type_name -> aster.common.v1.Id
+	108, // 31: aster.common.v1.ProjectWorkItemType.planDeliverables:type_name -> aster.common.v1.ProjectPlanDeliverables
+	178, // 32: aster.common.v1.ProjectWorkItemType.workTimeTracking:type_name -> aster.common.v1.WorkTimeTrackingMode
 	4,   // 33: aster.common.v1.ProjectWorkItemType.visibility:type_name -> aster.common.v1.ProjectWorkItemType.VisibilityKind
-	192, // 34: aster.common.v1.ProjectWorkItemType.readGroupIds:type_name -> aster.common.v1.PermissionGroupIds
-	60,  // 35: aster.common.v1.ProjectWorkItemType.visibilityRules:type_name -> aster.common.v1.WorkItemVisibilityRules
-	65,  // 36: aster.common.v1.ProjectWorkItemType.actionPolicy:type_name -> aster.common.v1.WorkItemActionPolicy
-	193, // 37: aster.common.v1.ProjectWorkItemType.overallSchedule:type_name -> aster.common.v1.WorkItemOverallSchedule
-	68,  // 38: aster.common.v1.ProjectWorkItemType.fieldBindings:type_name -> aster.common.v1.ProjectFieldBinding
-	187, // 39: aster.common.v1.ProjectWorkItemType.roleIds:type_name -> aster.common.v1.Id
-	187, // 40: aster.common.v1.ProjectWorkItemType.workflowIds:type_name -> aster.common.v1.Id
-	194, // 41: aster.common.v1.ProjectWorkItemType.workflowSelectionRules:type_name -> aster.common.v1.WorkflowSelectionRules
-	195, // 42: aster.common.v1.ProjectWorkItemType.roleDefaultRules:type_name -> aster.common.v1.RoleDefaultRules
-	196, // 43: aster.common.v1.ProjectWorkItemType.roleDefaultBusinessLineModes:type_name -> aster.common.v1.RoleDefaultBusinessLineModes
-	197, // 44: aster.common.v1.ProjectWorkItemType.roleAppearancePolicies:type_name -> aster.common.v1.RoleAppearancePolicies
-	57,  // 45: aster.common.v1.ProjectWorkItemType.crossSpaceFields:type_name -> aster.common.v1.ProjectCrossSpaceFieldDefinition
-	59,  // 46: aster.common.v1.ProjectWorkItemType.businessLineForm:type_name -> aster.common.v1.ProjectBusinessLineForm
-	105, // 47: aster.common.v1.ProjectWorkItemType.detailMetricCharts:type_name -> aster.common.v1.ProjectDetailMetricChart
-	127, // 48: aster.common.v1.ProjectWorkItemType.baseline:type_name -> aster.common.v1.ProjectWorkItemBaselinePolicy
-	155, // 49: aster.common.v1.ProjectWorkItemType.detailFormVariants:type_name -> aster.common.v1.ProjectWorkItemType.DetailFormVariantsItemValue
+	179, // 34: aster.common.v1.ProjectWorkItemType.readGroupIds:type_name -> aster.common.v1.PermissionGroupIds
+	57,  // 35: aster.common.v1.ProjectWorkItemType.visibilityRules:type_name -> aster.common.v1.WorkItemVisibilityRules
+	62,  // 36: aster.common.v1.ProjectWorkItemType.actionPolicy:type_name -> aster.common.v1.WorkItemActionPolicy
+	180, // 37: aster.common.v1.ProjectWorkItemType.overallSchedule:type_name -> aster.common.v1.WorkItemOverallSchedule
+	65,  // 38: aster.common.v1.ProjectWorkItemType.fieldBindings:type_name -> aster.common.v1.ProjectFieldBinding
+	174, // 39: aster.common.v1.ProjectWorkItemType.roleIds:type_name -> aster.common.v1.Id
+	174, // 40: aster.common.v1.ProjectWorkItemType.workflowIds:type_name -> aster.common.v1.Id
+	181, // 41: aster.common.v1.ProjectWorkItemType.workflowSelectionRules:type_name -> aster.common.v1.WorkflowSelectionRules
+	182, // 42: aster.common.v1.ProjectWorkItemType.roleDefaultRules:type_name -> aster.common.v1.RoleDefaultRules
+	183, // 43: aster.common.v1.ProjectWorkItemType.roleDefaultBusinessLineModes:type_name -> aster.common.v1.RoleDefaultBusinessLineModes
+	184, // 44: aster.common.v1.ProjectWorkItemType.roleAppearancePolicies:type_name -> aster.common.v1.RoleAppearancePolicies
+	54,  // 45: aster.common.v1.ProjectWorkItemType.crossSpaceFields:type_name -> aster.common.v1.ProjectCrossSpaceFieldDefinition
+	56,  // 46: aster.common.v1.ProjectWorkItemType.businessLineForm:type_name -> aster.common.v1.ProjectBusinessLineForm
+	99,  // 47: aster.common.v1.ProjectWorkItemType.detailMetricCharts:type_name -> aster.common.v1.ProjectDetailMetricChart
+	118, // 48: aster.common.v1.ProjectWorkItemType.baseline:type_name -> aster.common.v1.ProjectWorkItemBaselinePolicy
+	142, // 49: aster.common.v1.ProjectWorkItemType.detailFormVariants:type_name -> aster.common.v1.ProjectWorkItemType.DetailFormVariantsItemValue
 	5,   // 50: aster.common.v1.ProjectBusinessLineForm.createMode:type_name -> aster.common.v1.ProjectBusinessLineForm.CreateModeKind
-	198, // 51: aster.common.v1.ProjectBusinessLineForm.requiredWhen:type_name -> aster.common.v1.ProjectFormCondition
-	61,  // 52: aster.common.v1.WorkItemVisibilityRules.value:type_name -> aster.common.v1.WorkItemVisibilityRule
+	185, // 51: aster.common.v1.ProjectBusinessLineForm.requiredWhen:type_name -> aster.common.v1.ProjectFormCondition
+	58,  // 52: aster.common.v1.WorkItemVisibilityRules.value:type_name -> aster.common.v1.WorkItemVisibilityRule
 	6,   // 53: aster.common.v1.WorkItemVisibilityRule.match:type_name -> aster.common.v1.WorkItemVisibilityRule.MatchKind
-	64,  // 54: aster.common.v1.WorkItemVisibilityRule.conditions:type_name -> aster.common.v1.WorkItemVisibilityCondition
-	192, // 55: aster.common.v1.WorkItemVisibilityRule.groupIds:type_name -> aster.common.v1.PermissionGroupIds
-	63,  // 56: aster.common.v1.WorkItemVisibilityRule.relatedParticipants:type_name -> aster.common.v1.WorkItemRelatedParticipant
-	62,  // 57: aster.common.v1.WorkItemVisibilityRule.managersOf:type_name -> aster.common.v1.WorkItemManagerSelector
+	61,  // 54: aster.common.v1.WorkItemVisibilityRule.conditions:type_name -> aster.common.v1.WorkItemVisibilityCondition
+	179, // 55: aster.common.v1.WorkItemVisibilityRule.groupIds:type_name -> aster.common.v1.PermissionGroupIds
+	60,  // 56: aster.common.v1.WorkItemVisibilityRule.relatedParticipants:type_name -> aster.common.v1.WorkItemRelatedParticipant
+	59,  // 57: aster.common.v1.WorkItemVisibilityRule.managersOf:type_name -> aster.common.v1.WorkItemManagerSelector
 	7,   // 58: aster.common.v1.WorkItemManagerSelector.source:type_name -> aster.common.v1.WorkItemManagerSelector.SourceKind
 	8,   // 59: aster.common.v1.WorkItemManagerSelector.scope:type_name -> aster.common.v1.WorkItemManagerSelector.ScopeKind
 	9,   // 60: aster.common.v1.WorkItemRelatedParticipant.direction:type_name -> aster.common.v1.WorkItemRelatedParticipant.DirectionKind
-	187, // 61: aster.common.v1.WorkItemRelatedParticipant.roleIds:type_name -> aster.common.v1.Id
+	174, // 61: aster.common.v1.WorkItemRelatedParticipant.roleIds:type_name -> aster.common.v1.Id
 	10,  // 62: aster.common.v1.WorkItemVisibilityCondition.operator:type_name -> aster.common.v1.WorkItemVisibilityCondition.OperatorKind
-	156, // 63: aster.common.v1.WorkItemVisibilityCondition.value:type_name -> aster.common.v1.WorkItemVisibilityCondition.ValueValue
-	66,  // 64: aster.common.v1.WorkItemActionPolicy.create:type_name -> aster.common.v1.WorkItemActionRule
-	66,  // 65: aster.common.v1.WorkItemActionPolicy.update:type_name -> aster.common.v1.WorkItemActionRule
-	66,  // 66: aster.common.v1.WorkItemActionPolicy.batchUpdate:type_name -> aster.common.v1.WorkItemActionRule
-	66,  // 67: aster.common.v1.WorkItemActionPolicy.export:type_name -> aster.common.v1.WorkItemActionRule
-	66,  // 68: aster.common.v1.WorkItemActionPolicy.teamWorkTime:type_name -> aster.common.v1.WorkItemActionRule
-	66,  // 69: aster.common.v1.WorkItemActionPolicy.teamWorkload:type_name -> aster.common.v1.WorkItemActionRule
-	66,  // 70: aster.common.v1.WorkItemActionPolicy.transition:type_name -> aster.common.v1.WorkItemActionRule
-	66,  // 71: aster.common.v1.WorkItemActionPolicy.archive:type_name -> aster.common.v1.WorkItemActionRule
-	66,  // 72: aster.common.v1.WorkItemActionPolicy.restore:type_name -> aster.common.v1.WorkItemActionRule
-	66,  // 73: aster.common.v1.WorkItemActionPolicy.delete:type_name -> aster.common.v1.WorkItemActionRule
-	66,  // 74: aster.common.v1.WorkItemActionPolicy.recover:type_name -> aster.common.v1.WorkItemActionRule
-	187, // 75: aster.common.v1.WorkItemActionRule.roleIds:type_name -> aster.common.v1.Id
-	187, // 76: aster.common.v1.WorkItemActionRule.groupIds:type_name -> aster.common.v1.Id
-	199, // 77: aster.common.v1.ProjectField.helpLinks:type_name -> aster.common.v1.FieldHelpLinks
-	200, // 78: aster.common.v1.ProjectField.kind:type_name -> aster.common.v1.FieldKind
-	201, // 79: aster.common.v1.ProjectField.options:type_name -> aster.common.v1.FieldOption
-	202, // 80: aster.common.v1.ProjectField.children:type_name -> aster.common.v1.CompoundFieldChildren
-	203, // 81: aster.common.v1.ProjectField.compoundLayout:type_name -> aster.common.v1.CompoundFieldLayout
-	204, // 82: aster.common.v1.ProjectField.formula:type_name -> aster.common.v1.FieldFormula
-	205, // 83: aster.common.v1.ProjectFieldBinding.defaultValue:type_name -> aster.common.v1.FieldValue
-	187, // 84: aster.common.v1.ProjectFieldBinding.readRoleIds:type_name -> aster.common.v1.Id
-	187, // 85: aster.common.v1.ProjectFieldBinding.writeRoleIds:type_name -> aster.common.v1.Id
-	192, // 86: aster.common.v1.ProjectFieldBinding.readGroupIds:type_name -> aster.common.v1.PermissionGroupIds
-	192, // 87: aster.common.v1.ProjectFieldBinding.writeGroupIds:type_name -> aster.common.v1.PermissionGroupIds
-	206, // 88: aster.common.v1.ProjectWorkflow.statuses:type_name -> aster.common.v1.WorkflowStatus
-	82,  // 89: aster.common.v1.ProjectWorkflow.transitions:type_name -> aster.common.v1.ProjectWorkflowTransition
-	70,  // 90: aster.common.v1.ProjectWorkflow.nodeFlow:type_name -> aster.common.v1.ProjectNodeFlow
-	77,  // 91: aster.common.v1.ProjectNodeFlow.nodes:type_name -> aster.common.v1.ProjectWorkflowNode
-	81,  // 92: aster.common.v1.ProjectNodeFlow.edges:type_name -> aster.common.v1.ProjectNodeEdge
-	72,  // 93: aster.common.v1.ProjectNodeFlow.activityDependencies:type_name -> aster.common.v1.ProjectNodeActivityDependency
-	71,  // 94: aster.common.v1.ProjectNodeFlow.scheduleRules:type_name -> aster.common.v1.ProjectNodeScheduleRule
-	207, // 95: aster.common.v1.ProjectNodeFlow.crossProjectDateRulePresets:type_name -> aster.common.v1.ProjectCrossProjectDateRulePreset
-	157, // 96: aster.common.v1.ProjectNodeFlow.planDraftPermissions:type_name -> aster.common.v1.ProjectNodeFlow.PlanDraftPermissionsValue
-	208, // 97: aster.common.v1.ProjectNodeScheduleRule.sourceDate:type_name -> aster.common.v1.PlanRuleDateEndpoint
-	208, // 98: aster.common.v1.ProjectNodeScheduleRule.targetDate:type_name -> aster.common.v1.PlanRuleDateEndpoint
+	143, // 63: aster.common.v1.WorkItemVisibilityCondition.value:type_name -> aster.common.v1.WorkItemVisibilityCondition.ValueValue
+	63,  // 64: aster.common.v1.WorkItemActionPolicy.create:type_name -> aster.common.v1.WorkItemActionRule
+	63,  // 65: aster.common.v1.WorkItemActionPolicy.update:type_name -> aster.common.v1.WorkItemActionRule
+	63,  // 66: aster.common.v1.WorkItemActionPolicy.batchUpdate:type_name -> aster.common.v1.WorkItemActionRule
+	63,  // 67: aster.common.v1.WorkItemActionPolicy.export:type_name -> aster.common.v1.WorkItemActionRule
+	63,  // 68: aster.common.v1.WorkItemActionPolicy.teamWorkTime:type_name -> aster.common.v1.WorkItemActionRule
+	63,  // 69: aster.common.v1.WorkItemActionPolicy.teamWorkload:type_name -> aster.common.v1.WorkItemActionRule
+	63,  // 70: aster.common.v1.WorkItemActionPolicy.transition:type_name -> aster.common.v1.WorkItemActionRule
+	63,  // 71: aster.common.v1.WorkItemActionPolicy.archive:type_name -> aster.common.v1.WorkItemActionRule
+	63,  // 72: aster.common.v1.WorkItemActionPolicy.restore:type_name -> aster.common.v1.WorkItemActionRule
+	63,  // 73: aster.common.v1.WorkItemActionPolicy.delete:type_name -> aster.common.v1.WorkItemActionRule
+	63,  // 74: aster.common.v1.WorkItemActionPolicy.recover:type_name -> aster.common.v1.WorkItemActionRule
+	174, // 75: aster.common.v1.WorkItemActionRule.roleIds:type_name -> aster.common.v1.Id
+	174, // 76: aster.common.v1.WorkItemActionRule.groupIds:type_name -> aster.common.v1.Id
+	186, // 77: aster.common.v1.ProjectField.helpLinks:type_name -> aster.common.v1.FieldHelpLinks
+	187, // 78: aster.common.v1.ProjectField.kind:type_name -> aster.common.v1.FieldKind
+	188, // 79: aster.common.v1.ProjectField.options:type_name -> aster.common.v1.FieldOption
+	189, // 80: aster.common.v1.ProjectField.children:type_name -> aster.common.v1.CompoundFieldChildren
+	190, // 81: aster.common.v1.ProjectField.compoundLayout:type_name -> aster.common.v1.CompoundFieldLayout
+	191, // 82: aster.common.v1.ProjectField.formula:type_name -> aster.common.v1.FieldFormula
+	192, // 83: aster.common.v1.ProjectFieldBinding.defaultValue:type_name -> aster.common.v1.FieldValue
+	174, // 84: aster.common.v1.ProjectFieldBinding.readRoleIds:type_name -> aster.common.v1.Id
+	174, // 85: aster.common.v1.ProjectFieldBinding.writeRoleIds:type_name -> aster.common.v1.Id
+	179, // 86: aster.common.v1.ProjectFieldBinding.readGroupIds:type_name -> aster.common.v1.PermissionGroupIds
+	179, // 87: aster.common.v1.ProjectFieldBinding.writeGroupIds:type_name -> aster.common.v1.PermissionGroupIds
+	193, // 88: aster.common.v1.ProjectWorkflow.statuses:type_name -> aster.common.v1.WorkflowStatus
+	79,  // 89: aster.common.v1.ProjectWorkflow.transitions:type_name -> aster.common.v1.ProjectWorkflowTransition
+	67,  // 90: aster.common.v1.ProjectWorkflow.nodeFlow:type_name -> aster.common.v1.ProjectNodeFlow
+	74,  // 91: aster.common.v1.ProjectNodeFlow.nodes:type_name -> aster.common.v1.ProjectWorkflowNode
+	78,  // 92: aster.common.v1.ProjectNodeFlow.edges:type_name -> aster.common.v1.ProjectNodeEdge
+	69,  // 93: aster.common.v1.ProjectNodeFlow.activityDependencies:type_name -> aster.common.v1.ProjectNodeActivityDependency
+	68,  // 94: aster.common.v1.ProjectNodeFlow.scheduleRules:type_name -> aster.common.v1.ProjectNodeScheduleRule
+	194, // 95: aster.common.v1.ProjectNodeFlow.crossProjectDateRulePresets:type_name -> aster.common.v1.ProjectCrossProjectDateRulePreset
+	144, // 96: aster.common.v1.ProjectNodeFlow.planDraftPermissions:type_name -> aster.common.v1.ProjectNodeFlow.PlanDraftPermissionsValue
+	195, // 97: aster.common.v1.ProjectNodeScheduleRule.sourceDate:type_name -> aster.common.v1.PlanRuleDateEndpoint
+	195, // 98: aster.common.v1.ProjectNodeScheduleRule.targetDate:type_name -> aster.common.v1.PlanRuleDateEndpoint
 	11,  // 99: aster.common.v1.ProjectNodeActivityDependency.kind:type_name -> aster.common.v1.ProjectNodeActivityDependency.KindKind
-	74,  // 100: aster.common.v1.ProjectNodeConclusion.options:type_name -> aster.common.v1.ProjectNodeConclusionOption
+	71,  // 100: aster.common.v1.ProjectNodeConclusion.options:type_name -> aster.common.v1.ProjectNodeConclusionOption
 	12,  // 101: aster.common.v1.ProjectNodeConclusion.comment:type_name -> aster.common.v1.ProjectNodeConclusion.CommentKind
 	13,  // 102: aster.common.v1.ProjectNodeConclusion.overall:type_name -> aster.common.v1.ProjectNodeConclusion.OverallKind
-	75,  // 103: aster.common.v1.ProjectNodeConclusion.rules:type_name -> aster.common.v1.ProjectNodeConclusionRule
+	72,  // 103: aster.common.v1.ProjectNodeConclusion.rules:type_name -> aster.common.v1.ProjectNodeConclusionRule
 	14,  // 104: aster.common.v1.ProjectNodeConclusionOption.outcome:type_name -> aster.common.v1.ProjectNodeConclusionOption.OutcomeKind
-	187, // 105: aster.common.v1.ProjectNodeConclusionRule.whenOptionIds:type_name -> aster.common.v1.Id
+	174, // 105: aster.common.v1.ProjectNodeConclusionRule.whenOptionIds:type_name -> aster.common.v1.Id
 	15,  // 106: aster.common.v1.ProjectNodeConclusionRule.comparison:type_name -> aster.common.v1.ProjectNodeConclusionRule.ComparisonKind
 	16,  // 107: aster.common.v1.ProjectNodeConclusionRule.source:type_name -> aster.common.v1.ProjectNodeConclusionRule.SourceKind
 	17,  // 108: aster.common.v1.RecordNodeConclusion.outcome:type_name -> aster.common.v1.RecordNodeConclusion.OutcomeKind
 	18,  // 109: aster.common.v1.RecordNodeConclusion.source:type_name -> aster.common.v1.RecordNodeConclusion.SourceKind
-	119, // 110: aster.common.v1.ProjectWorkflowNode.planDeliverables:type_name -> aster.common.v1.ProjectWorkflowNodePlanDeliverables
-	132, // 111: aster.common.v1.ProjectWorkflowNode.issues:type_name -> aster.common.v1.ProjectNodeReviewIssues
-	187, // 112: aster.common.v1.ProjectWorkflowNode.trimRoleIds:type_name -> aster.common.v1.Id
+	110, // 110: aster.common.v1.ProjectWorkflowNode.planDeliverables:type_name -> aster.common.v1.ProjectWorkflowNodePlanDeliverables
+	122, // 111: aster.common.v1.ProjectWorkflowNode.issues:type_name -> aster.common.v1.ProjectNodeReviewIssues
+	174, // 112: aster.common.v1.ProjectWorkflowNode.trimRoleIds:type_name -> aster.common.v1.Id
 	19,  // 113: aster.common.v1.ProjectWorkflowNode.completion:type_name -> aster.common.v1.ProjectWorkflowNode.CompletionKind
 	20,  // 114: aster.common.v1.ProjectWorkflowNode.assigneeMode:type_name -> aster.common.v1.ProjectWorkflowNode.AssigneeModeKind
-	209, // 115: aster.common.v1.ProjectWorkflowNode.defaultScheduleMode:type_name -> aster.common.v1.NodeScheduleMode
-	78,  // 116: aster.common.v1.ProjectWorkflowNode.assigneeDefaults:type_name -> aster.common.v1.NodeAssigneeDefaults
-	187, // 117: aster.common.v1.ProjectWorkflowNode.roleIds:type_name -> aster.common.v1.Id
-	187, // 118: aster.common.v1.ProjectWorkflowNode.returnToNodeIds:type_name -> aster.common.v1.Id
-	73,  // 119: aster.common.v1.ProjectWorkflowNode.conclusion:type_name -> aster.common.v1.ProjectNodeConclusion
+	196, // 115: aster.common.v1.ProjectWorkflowNode.defaultScheduleMode:type_name -> aster.common.v1.NodeScheduleMode
+	75,  // 116: aster.common.v1.ProjectWorkflowNode.assigneeDefaults:type_name -> aster.common.v1.NodeAssigneeDefaults
+	174, // 117: aster.common.v1.ProjectWorkflowNode.roleIds:type_name -> aster.common.v1.Id
+	174, // 118: aster.common.v1.ProjectWorkflowNode.returnToNodeIds:type_name -> aster.common.v1.Id
+	70,  // 119: aster.common.v1.ProjectWorkflowNode.conclusion:type_name -> aster.common.v1.ProjectNodeConclusion
 	21,  // 120: aster.common.v1.NodeAssigneeDefaults.mode:type_name -> aster.common.v1.NodeAssigneeDefaults.ModeKind
-	80,  // 121: aster.common.v1.NodeAssigneeDefaults.rules:type_name -> aster.common.v1.NodeAssigneeDefaultRule
-	79,  // 122: aster.common.v1.NodeAssigneeDefaults.fallback:type_name -> aster.common.v1.NodeAssigneeDefaultSource
-	187, // 123: aster.common.v1.NodeAssigneeDefaultSource.roleIds:type_name -> aster.common.v1.Id
-	198, // 124: aster.common.v1.NodeAssigneeDefaultRule.conditions:type_name -> aster.common.v1.ProjectFormCondition
-	187, // 125: aster.common.v1.NodeAssigneeDefaultRule.roleIds:type_name -> aster.common.v1.Id
-	158, // 126: aster.common.v1.ProjectNodeEdge.condition:type_name -> aster.common.v1.ProjectNodeEdge.ConditionValue
-	187, // 127: aster.common.v1.ProjectNodeEdge.conclusionIds:type_name -> aster.common.v1.Id
-	187, // 128: aster.common.v1.ProjectWorkflowTransition.roleIds:type_name -> aster.common.v1.Id
+	77,  // 121: aster.common.v1.NodeAssigneeDefaults.rules:type_name -> aster.common.v1.NodeAssigneeDefaultRule
+	76,  // 122: aster.common.v1.NodeAssigneeDefaults.fallback:type_name -> aster.common.v1.NodeAssigneeDefaultSource
+	174, // 123: aster.common.v1.NodeAssigneeDefaultSource.roleIds:type_name -> aster.common.v1.Id
+	185, // 124: aster.common.v1.NodeAssigneeDefaultRule.conditions:type_name -> aster.common.v1.ProjectFormCondition
+	174, // 125: aster.common.v1.NodeAssigneeDefaultRule.roleIds:type_name -> aster.common.v1.Id
+	145, // 126: aster.common.v1.ProjectNodeEdge.condition:type_name -> aster.common.v1.ProjectNodeEdge.ConditionValue
+	174, // 127: aster.common.v1.ProjectNodeEdge.conclusionIds:type_name -> aster.common.v1.Id
+	174, // 128: aster.common.v1.ProjectWorkflowTransition.roleIds:type_name -> aster.common.v1.Id
 	22,  // 129: aster.common.v1.ProjectForm.context:type_name -> aster.common.v1.ProjectForm.ContextKind
-	187, // 130: aster.common.v1.ProjectForm.requiredRoleIds:type_name -> aster.common.v1.Id
-	160, // 131: aster.common.v1.ProjectForm.fields:type_name -> aster.common.v1.ProjectForm.FieldsItemValue
-	84,  // 132: aster.common.v1.ProjectForm.detailLayout:type_name -> aster.common.v1.ProjectDetailLayout
-	85,  // 133: aster.common.v1.ProjectDetailLayout.tabs:type_name -> aster.common.v1.ProjectDetailLayoutTab
-	210, // 134: aster.common.v1.ProjectDetailLayoutTab.groups:type_name -> aster.common.v1.ProjectDetailLayoutGroup
-	86,  // 135: aster.common.v1.ProjectDetailLayoutTab.relatedViews:type_name -> aster.common.v1.ProjectDetailRelatedView
-	109, // 136: aster.common.v1.ProjectDetailRelatedView.tree:type_name -> aster.common.v1.ProjectTreeViewSettings
-	87,  // 137: aster.common.v1.ProjectDetailRelatedView.nameTemplate:type_name -> aster.common.v1.ProjectRelatedViewNameTemplate
-	103, // 138: aster.common.v1.ProjectDetailRelatedView.defaultOperations:type_name -> aster.common.v1.RecordRelatedViewOperations
-	89,  // 139: aster.common.v1.ProjectDetailRelatedView.collaborators:type_name -> aster.common.v1.ProjectRelatedViewCollaborators
-	90,  // 140: aster.common.v1.ProjectDetailRelatedView.sources:type_name -> aster.common.v1.ProjectDetailRelatedViewSource
-	95,  // 141: aster.common.v1.ProjectDetailRelatedView.columns:type_name -> aster.common.v1.ProjectRelatedViewColumn
-	88,  // 142: aster.common.v1.ProjectRelatedViewNameTemplate.value:type_name -> aster.common.v1.ProjectRelatedViewNamePart
-	161, // 143: aster.common.v1.ProjectRelatedViewNamePart.text:type_name -> aster.common.v1.ProjectRelatedViewNamePart.TextValue
-	162, // 144: aster.common.v1.ProjectRelatedViewNamePart.recordTitle:type_name -> aster.common.v1.ProjectRelatedViewNamePart.RecordTitleValue
-	163, // 145: aster.common.v1.ProjectRelatedViewNamePart.fieldId:type_name -> aster.common.v1.ProjectRelatedViewNamePart.FieldIdValue
-	187, // 146: aster.common.v1.ProjectRelatedViewCollaborators.roleIds:type_name -> aster.common.v1.Id
+	174, // 130: aster.common.v1.ProjectForm.requiredRoleIds:type_name -> aster.common.v1.Id
+	147, // 131: aster.common.v1.ProjectForm.fields:type_name -> aster.common.v1.ProjectForm.FieldsItemValue
+	81,  // 132: aster.common.v1.ProjectForm.detailLayout:type_name -> aster.common.v1.ProjectDetailLayout
+	82,  // 133: aster.common.v1.ProjectDetailLayout.tabs:type_name -> aster.common.v1.ProjectDetailLayoutTab
+	197, // 134: aster.common.v1.ProjectDetailLayoutTab.groups:type_name -> aster.common.v1.ProjectDetailLayoutGroup
+	83,  // 135: aster.common.v1.ProjectDetailLayoutTab.relatedViews:type_name -> aster.common.v1.ProjectDetailRelatedView
+	101, // 136: aster.common.v1.ProjectDetailRelatedView.tree:type_name -> aster.common.v1.ProjectTreeViewSettings
+	84,  // 137: aster.common.v1.ProjectDetailRelatedView.nameTemplate:type_name -> aster.common.v1.ProjectRelatedViewNameTemplate
+	98,  // 138: aster.common.v1.ProjectDetailRelatedView.defaultOperations:type_name -> aster.common.v1.RecordRelatedViewOperations
+	86,  // 139: aster.common.v1.ProjectDetailRelatedView.collaborators:type_name -> aster.common.v1.ProjectRelatedViewCollaborators
+	87,  // 140: aster.common.v1.ProjectDetailRelatedView.sources:type_name -> aster.common.v1.ProjectDetailRelatedViewSource
+	92,  // 141: aster.common.v1.ProjectDetailRelatedView.columns:type_name -> aster.common.v1.ProjectRelatedViewColumn
+	85,  // 142: aster.common.v1.ProjectRelatedViewNameTemplate.value:type_name -> aster.common.v1.ProjectRelatedViewNamePart
+	148, // 143: aster.common.v1.ProjectRelatedViewNamePart.text:type_name -> aster.common.v1.ProjectRelatedViewNamePart.TextValue
+	149, // 144: aster.common.v1.ProjectRelatedViewNamePart.recordTitle:type_name -> aster.common.v1.ProjectRelatedViewNamePart.RecordTitleValue
+	150, // 145: aster.common.v1.ProjectRelatedViewNamePart.fieldId:type_name -> aster.common.v1.ProjectRelatedViewNamePart.FieldIdValue
+	174, // 146: aster.common.v1.ProjectRelatedViewCollaborators.roleIds:type_name -> aster.common.v1.Id
 	23,  // 147: aster.common.v1.ProjectDetailRelatedViewSource.direction:type_name -> aster.common.v1.ProjectDetailRelatedViewSource.DirectionKind
-	187, // 148: aster.common.v1.ProjectDetailRelatedViewSource.workflowIds:type_name -> aster.common.v1.Id
-	91,  // 149: aster.common.v1.ProjectDetailRelatedViewSource.filter:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter
-	92,  // 150: aster.common.v1.ProjectDetailRelatedViewSource.crossSpaceFilter:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter
-	164, // 151: aster.common.v1.ProjectDetailRelatedViewRecordFilter.all:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter.AllValue
-	165, // 152: aster.common.v1.ProjectDetailRelatedViewRecordFilter.any:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter.AnyValue
-	211, // 153: aster.common.v1.ProjectDetailRelatedViewRecordFilter.recordQueryFilter:type_name -> aster.common.v1.RecordQueryFilter
-	166, // 154: aster.common.v1.ProjectDetailRelatedViewRecordFilter.fieldId:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter.FieldIdValue
-	167, // 155: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.all:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AllValue
-	168, // 156: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.any:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AnyValue
-	212, // 157: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.crossSpaceRelatedViewFilter:type_name -> aster.common.v1.CrossSpaceRelatedViewFilter
-	169, // 158: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.fieldKey:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.FieldKeyValue
-	213, // 159: aster.common.v1.ProjectAggregateField.fieldKind:type_name -> aster.common.v1.RelatedViewFieldKind
-	94,  // 160: aster.common.v1.ProjectAggregateField.mappings:type_name -> aster.common.v1.ProjectAggregateFieldMapping
+	174, // 148: aster.common.v1.ProjectDetailRelatedViewSource.workflowIds:type_name -> aster.common.v1.Id
+	88,  // 149: aster.common.v1.ProjectDetailRelatedViewSource.filter:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter
+	89,  // 150: aster.common.v1.ProjectDetailRelatedViewSource.crossSpaceFilter:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter
+	151, // 151: aster.common.v1.ProjectDetailRelatedViewRecordFilter.all:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter.AllValue
+	152, // 152: aster.common.v1.ProjectDetailRelatedViewRecordFilter.any:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter.AnyValue
+	198, // 153: aster.common.v1.ProjectDetailRelatedViewRecordFilter.recordQueryFilter:type_name -> aster.common.v1.RecordQueryFilter
+	153, // 154: aster.common.v1.ProjectDetailRelatedViewRecordFilter.fieldId:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter.FieldIdValue
+	154, // 155: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.all:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AllValue
+	155, // 156: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.any:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AnyValue
+	199, // 157: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.crossSpaceRelatedViewFilter:type_name -> aster.common.v1.CrossSpaceRelatedViewFilter
+	156, // 158: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.fieldKey:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.FieldKeyValue
+	200, // 159: aster.common.v1.ProjectAggregateField.fieldKind:type_name -> aster.common.v1.RelatedViewFieldKind
+	91,  // 160: aster.common.v1.ProjectAggregateField.mappings:type_name -> aster.common.v1.ProjectAggregateFieldMapping
 	25,  // 161: aster.common.v1.ProjectRelatedViewColumn.kind:type_name -> aster.common.v1.ProjectRelatedViewColumn.KindKind
-	213, // 162: aster.common.v1.ProjectRelatedViewColumn.fieldKind:type_name -> aster.common.v1.RelatedViewFieldKind
-	96,  // 163: aster.common.v1.ProjectRelatedViewColumn.mappings:type_name -> aster.common.v1.ProjectRelatedViewColumnMapping
+	200, // 162: aster.common.v1.ProjectRelatedViewColumn.fieldKind:type_name -> aster.common.v1.RelatedViewFieldKind
+	93,  // 163: aster.common.v1.ProjectRelatedViewColumn.mappings:type_name -> aster.common.v1.ProjectRelatedViewColumnMapping
 	26,  // 164: aster.common.v1.ProjectModule.icon:type_name -> aster.common.v1.ProjectModule.IconKind
-	192, // 165: aster.common.v1.ProjectModule.visibleGroupIds:type_name -> aster.common.v1.PermissionGroupIds
+	179, // 165: aster.common.v1.ProjectModule.visibleGroupIds:type_name -> aster.common.v1.PermissionGroupIds
 	27,  // 166: aster.common.v1.ProjectRole.value:type_name -> aster.common.v1.ProjectRole.ValueKind
-	191, // 167: aster.common.v1.RecordType.workTimeTracking:type_name -> aster.common.v1.WorkTimeTrackingMode
-	193, // 168: aster.common.v1.RecordType.overallSchedule:type_name -> aster.common.v1.WorkItemOverallSchedule
+	178, // 167: aster.common.v1.RecordType.workTimeTracking:type_name -> aster.common.v1.WorkTimeTrackingMode
+	180, // 168: aster.common.v1.RecordType.overallSchedule:type_name -> aster.common.v1.WorkItemOverallSchedule
 	28,  // 169: aster.common.v1.RecordType.visibility:type_name -> aster.common.v1.RecordType.VisibilityKind
-	192, // 170: aster.common.v1.RecordType.readGroupIds:type_name -> aster.common.v1.PermissionGroupIds
-	60,  // 171: aster.common.v1.RecordType.visibilityRules:type_name -> aster.common.v1.WorkItemVisibilityRules
-	65,  // 172: aster.common.v1.RecordType.actionPolicy:type_name -> aster.common.v1.WorkItemActionPolicy
-	214, // 173: aster.common.v1.RecordType.fields:type_name -> aster.common.v1.Field
-	215, // 174: aster.common.v1.RecordType.workflow:type_name -> aster.common.v1.Workflow
-	216, // 175: aster.common.v1.RecordRelatedViewOperations.filter:type_name -> aster.common.v1.RecordRelatedViewColumnFilter
+	179, // 170: aster.common.v1.RecordType.readGroupIds:type_name -> aster.common.v1.PermissionGroupIds
+	57,  // 171: aster.common.v1.RecordType.visibilityRules:type_name -> aster.common.v1.WorkItemVisibilityRules
+	62,  // 172: aster.common.v1.RecordType.actionPolicy:type_name -> aster.common.v1.WorkItemActionPolicy
+	201, // 173: aster.common.v1.RecordType.fields:type_name -> aster.common.v1.Field
+	202, // 174: aster.common.v1.RecordType.workflow:type_name -> aster.common.v1.Workflow
+	203, // 175: aster.common.v1.RecordRelatedViewOperations.filter:type_name -> aster.common.v1.RecordRelatedViewColumnFilter
 	29,  // 176: aster.common.v1.RecordRelatedViewOperations.sortDirection:type_name -> aster.common.v1.RecordRelatedViewOperations.SortDirectionKind
-	106, // 177: aster.common.v1.ProjectDetailMetricChart.source:type_name -> aster.common.v1.ProjectDetailMetricSource
-	170, // 178: aster.common.v1.ProjectDetailMetricChart.query:type_name -> aster.common.v1.ProjectDetailMetricChart.QueryValue
-	217, // 179: aster.common.v1.ProjectDetailMetricChart.display:type_name -> aster.common.v1.MetricChartDisplay
-	218, // 180: aster.common.v1.ProjectDetailMetricChart.updateMode:type_name -> aster.common.v1.MetricChartUpdateMode
+	100, // 177: aster.common.v1.ProjectDetailMetricChart.source:type_name -> aster.common.v1.ProjectDetailMetricSource
+	157, // 178: aster.common.v1.ProjectDetailMetricChart.query:type_name -> aster.common.v1.ProjectDetailMetricChart.QueryValue
+	204, // 179: aster.common.v1.ProjectDetailMetricChart.display:type_name -> aster.common.v1.MetricChartDisplay
+	205, // 180: aster.common.v1.ProjectDetailMetricChart.updateMode:type_name -> aster.common.v1.MetricChartUpdateMode
 	30,  // 181: aster.common.v1.ProjectDetailMetricSource.kind:type_name -> aster.common.v1.ProjectDetailMetricSource.KindKind
 	31,  // 182: aster.common.v1.ProjectDetailMetricSource.direction:type_name -> aster.common.v1.ProjectDetailMetricSource.DirectionKind
-	114, // 183: aster.common.v1.ProjectTreeViewSettings.rootSort:type_name -> aster.common.v1.RecordTreeSort
-	110, // 184: aster.common.v1.ProjectTreeViewSettings.levels:type_name -> aster.common.v1.ProjectTreeViewLevel
-	211, // 185: aster.common.v1.ProjectTreeViewLevel.filter:type_name -> aster.common.v1.RecordQueryFilter
-	114, // 186: aster.common.v1.ProjectTreeViewLevel.sort:type_name -> aster.common.v1.RecordTreeSort
-	219, // 187: aster.common.v1.ProjectTreeViewLevel.formulaSort:type_name -> aster.common.v1.RecordQueryFormulaSort
-	187, // 188: aster.common.v1.ProjectTreeViewLevel.columns:type_name -> aster.common.v1.Id
-	187, // 189: aster.common.v1.ProjectViewScheduleSettings.columns:type_name -> aster.common.v1.Id
-	112, // 190: aster.common.v1.ProjectViewScheduleSettings.levels:type_name -> aster.common.v1.ProjectViewScheduleLevel
-	113, // 191: aster.common.v1.ProjectViewScheduleSettings.nodeFilter:type_name -> aster.common.v1.ProjectViewScheduleNodeFilter
-	187, // 192: aster.common.v1.ProjectViewScheduleLevel.columns:type_name -> aster.common.v1.Id
-	171, // 193: aster.common.v1.ProjectViewScheduleNodeFilter.statuses:type_name -> aster.common.v1.ProjectViewScheduleNodeFilter.StatusesItemValue
-	187, // 194: aster.common.v1.ProjectViewScheduleNodeFilter.assigneeIds:type_name -> aster.common.v1.Id
+	106, // 183: aster.common.v1.ProjectTreeViewSettings.rootSort:type_name -> aster.common.v1.RecordTreeSort
+	102, // 184: aster.common.v1.ProjectTreeViewSettings.levels:type_name -> aster.common.v1.ProjectTreeViewLevel
+	198, // 185: aster.common.v1.ProjectTreeViewLevel.filter:type_name -> aster.common.v1.RecordQueryFilter
+	106, // 186: aster.common.v1.ProjectTreeViewLevel.sort:type_name -> aster.common.v1.RecordTreeSort
+	206, // 187: aster.common.v1.ProjectTreeViewLevel.formulaSort:type_name -> aster.common.v1.RecordQueryFormulaSort
+	174, // 188: aster.common.v1.ProjectTreeViewLevel.columns:type_name -> aster.common.v1.Id
+	174, // 189: aster.common.v1.ProjectViewScheduleSettings.columns:type_name -> aster.common.v1.Id
+	104, // 190: aster.common.v1.ProjectViewScheduleSettings.levels:type_name -> aster.common.v1.ProjectViewScheduleLevel
+	105, // 191: aster.common.v1.ProjectViewScheduleSettings.nodeFilter:type_name -> aster.common.v1.ProjectViewScheduleNodeFilter
+	174, // 192: aster.common.v1.ProjectViewScheduleLevel.columns:type_name -> aster.common.v1.Id
+	158, // 193: aster.common.v1.ProjectViewScheduleNodeFilter.statuses:type_name -> aster.common.v1.ProjectViewScheduleNodeFilter.StatusesItemValue
+	174, // 194: aster.common.v1.ProjectViewScheduleNodeFilter.assigneeIds:type_name -> aster.common.v1.Id
 	33,  // 195: aster.common.v1.RecordTreeSort.value:type_name -> aster.common.v1.RecordTreeSort.ValueKind
-	220, // 196: aster.common.v1.RecordQueryItem.recordQueryItemFields:type_name -> aster.common.v1.RecordQueryItemFields
-	172, // 197: aster.common.v1.RecordQueryItem.fields2:type_name -> aster.common.v1.RecordQueryItem.Fields2Value
-	118, // 198: aster.common.v1.ProjectPlanDeliverables.projectPlanDeliverableBindings:type_name -> aster.common.v1.ProjectPlanDeliverableBindings
-	173, // 199: aster.common.v1.ProjectPlanDeliverables.fields2:type_name -> aster.common.v1.ProjectPlanDeliverables.Fields2Value
-	187, // 200: aster.common.v1.ProjectPlanDeliverableBindings.fieldIds:type_name -> aster.common.v1.Id
-	221, // 201: aster.common.v1.ProjectPlanDeliverableBindings.relations:type_name -> aster.common.v1.ProjectPlanDeliverableRelation
-	118, // 202: aster.common.v1.ProjectWorkflowNodePlanDeliverables.projectPlanDeliverableBindings:type_name -> aster.common.v1.ProjectPlanDeliverableBindings
-	121, // 203: aster.common.v1.ProjectWorkflowNodePlanDeliverables.projectReviewElementPlanGeneration:type_name -> aster.common.v1.ProjectReviewElementPlanGeneration
-	121, // 204: aster.common.v1.ProjectNodeResourcePlanDeliverables.projectReviewElementPlanGeneration:type_name -> aster.common.v1.ProjectReviewElementPlanGeneration
-	174, // 205: aster.common.v1.ProjectReviewElementPlanGeneration.generate:type_name -> aster.common.v1.ProjectReviewElementPlanGeneration.GenerateItemValue
-	125, // 206: aster.common.v1.ProjectPlanDeliverableGeneration.projectReviewElementGenerationSettings:type_name -> aster.common.v1.ProjectReviewElementGenerationSettings
-	175, // 207: aster.common.v1.ProjectPlanDeliverableGeneration.fields2:type_name -> aster.common.v1.ProjectPlanDeliverableGeneration.Fields2Value
-	125, // 208: aster.common.v1.ProjectReviewElementDefinition.projectReviewElementGenerationSettings:type_name -> aster.common.v1.ProjectReviewElementGenerationSettings
-	176, // 209: aster.common.v1.ProjectReviewElementDefinition.fields2:type_name -> aster.common.v1.ProjectReviewElementDefinition.Fields2Value
-	177, // 210: aster.common.v1.ProjectReviewElementBinding.overrides:type_name -> aster.common.v1.ProjectReviewElementBinding.OverridesValue
-	179, // 211: aster.common.v1.ProjectReviewElementGenerationSettings.values:type_name -> aster.common.v1.ProjectReviewElementGenerationSettings.ValuesEntry
-	126, // 212: aster.common.v1.ProjectReviewElementGenerationSettings.conditions:type_name -> aster.common.v1.ProjectReviewElementGenerationConditions
-	178, // 213: aster.common.v1.ProjectReviewElementGenerationSettings.conclusionNodeId:type_name -> aster.common.v1.ProjectReviewElementGenerationSettings.ConclusionNodeIdValue
+	207, // 196: aster.common.v1.RecordQueryItem.recordQueryItemFields:type_name -> aster.common.v1.RecordQueryItemFields
+	159, // 197: aster.common.v1.RecordQueryItem.fields2:type_name -> aster.common.v1.RecordQueryItem.Fields2Value
+	109, // 198: aster.common.v1.ProjectPlanDeliverables.projectPlanDeliverableBindings:type_name -> aster.common.v1.ProjectPlanDeliverableBindings
+	160, // 199: aster.common.v1.ProjectPlanDeliverables.fields2:type_name -> aster.common.v1.ProjectPlanDeliverables.Fields2Value
+	174, // 200: aster.common.v1.ProjectPlanDeliverableBindings.fieldIds:type_name -> aster.common.v1.Id
+	208, // 201: aster.common.v1.ProjectPlanDeliverableBindings.relations:type_name -> aster.common.v1.ProjectPlanDeliverableRelation
+	109, // 202: aster.common.v1.ProjectWorkflowNodePlanDeliverables.projectPlanDeliverableBindings:type_name -> aster.common.v1.ProjectPlanDeliverableBindings
+	112, // 203: aster.common.v1.ProjectWorkflowNodePlanDeliverables.projectReviewElementPlanGeneration:type_name -> aster.common.v1.ProjectReviewElementPlanGeneration
+	112, // 204: aster.common.v1.ProjectNodeResourcePlanDeliverables.projectReviewElementPlanGeneration:type_name -> aster.common.v1.ProjectReviewElementPlanGeneration
+	161, // 205: aster.common.v1.ProjectReviewElementPlanGeneration.generate:type_name -> aster.common.v1.ProjectReviewElementPlanGeneration.GenerateItemValue
+	116, // 206: aster.common.v1.ProjectPlanDeliverableGeneration.projectReviewElementGenerationSettings:type_name -> aster.common.v1.ProjectReviewElementGenerationSettings
+	162, // 207: aster.common.v1.ProjectPlanDeliverableGeneration.fields2:type_name -> aster.common.v1.ProjectPlanDeliverableGeneration.Fields2Value
+	116, // 208: aster.common.v1.ProjectReviewElementDefinition.projectReviewElementGenerationSettings:type_name -> aster.common.v1.ProjectReviewElementGenerationSettings
+	163, // 209: aster.common.v1.ProjectReviewElementDefinition.fields2:type_name -> aster.common.v1.ProjectReviewElementDefinition.Fields2Value
+	164, // 210: aster.common.v1.ProjectReviewElementBinding.overrides:type_name -> aster.common.v1.ProjectReviewElementBinding.OverridesValue
+	166, // 211: aster.common.v1.ProjectReviewElementGenerationSettings.values:type_name -> aster.common.v1.ProjectReviewElementGenerationSettings.ValuesEntry
+	117, // 212: aster.common.v1.ProjectReviewElementGenerationSettings.conditions:type_name -> aster.common.v1.ProjectReviewElementGenerationConditions
+	165, // 213: aster.common.v1.ProjectReviewElementGenerationSettings.conclusionNodeId:type_name -> aster.common.v1.ProjectReviewElementGenerationSettings.ConclusionNodeIdValue
 	34,  // 214: aster.common.v1.ProjectReviewElementGenerationSettings.requireConclusion:type_name -> aster.common.v1.ProjectReviewElementGenerationSettings.RequireConclusionKind
-	180, // 215: aster.common.v1.ProjectReviewElementGenerationConditions.value:type_name -> aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue
-	187, // 216: aster.common.v1.ProjectWorkItemBaselinePolicy.editorRoleIds:type_name -> aster.common.v1.Id
-	130, // 217: aster.common.v1.ProjectCrossProjectDateRuleBindingList.value:type_name -> aster.common.v1.ProjectCrossProjectDateRuleBinding
+	167, // 215: aster.common.v1.ProjectReviewElementGenerationConditions.value:type_name -> aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue
+	174, // 216: aster.common.v1.ProjectWorkItemBaselinePolicy.editorRoleIds:type_name -> aster.common.v1.Id
+	120, // 217: aster.common.v1.ProjectCrossProjectDateRuleBindingList.value:type_name -> aster.common.v1.ProjectCrossProjectDateRuleBinding
 	35,  // 218: aster.common.v1.ProjectNodeReviewIssues.blockCompletion:type_name -> aster.common.v1.ProjectNodeReviewIssues.BlockCompletionKind
-	222, // 219: aster.common.v1.RecordNodeFlowSnapshot.status:type_name -> aster.common.v1.RecordStatus
+	209, // 219: aster.common.v1.RecordNodeFlowSnapshot.status:type_name -> aster.common.v1.RecordStatus
 	36,  // 220: aster.common.v1.RecordNodeFlowSnapshot.state:type_name -> aster.common.v1.RecordNodeFlowSnapshot.StateKind
-	70,  // 221: aster.common.v1.RecordNodeFlowSnapshot.nodeFlow:type_name -> aster.common.v1.ProjectNodeFlow
-	183, // 222: aster.common.v1.RecordNodeFlowSnapshot.forms:type_name -> aster.common.v1.RecordNodeFlowSnapshot.FormsEntry
-	182, // 223: aster.common.v1.RecordNodeFlowSnapshot.nodes:type_name -> aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue
-	137, // 224: aster.common.v1.RecordNodeFlowSnapshot.attempts:type_name -> aster.common.v1.RecordNodeAttempt
+	67,  // 221: aster.common.v1.RecordNodeFlowSnapshot.nodeFlow:type_name -> aster.common.v1.ProjectNodeFlow
+	170, // 222: aster.common.v1.RecordNodeFlowSnapshot.forms:type_name -> aster.common.v1.RecordNodeFlowSnapshot.FormsEntry
+	169, // 223: aster.common.v1.RecordNodeFlowSnapshot.nodes:type_name -> aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue
+	127, // 224: aster.common.v1.RecordNodeFlowSnapshot.attempts:type_name -> aster.common.v1.RecordNodeAttempt
 	39,  // 225: aster.common.v1.RecordWorkflowMigrationNodeDisposition.value:type_name -> aster.common.v1.RecordWorkflowMigrationNodeDisposition.ValueKind
 	40,  // 226: aster.common.v1.RecordNodeAttempt.state:type_name -> aster.common.v1.RecordNodeAttempt.StateKind
-	185, // 227: aster.common.v1.RecordNodeAttempt.votes:type_name -> aster.common.v1.RecordNodeAttempt.VotesItemValue
-	76,  // 228: aster.common.v1.RecordNodeAttempt.conclusion:type_name -> aster.common.v1.RecordNodeConclusion
-	187, // 229: aster.common.v1.RecordNodeAttempt.selectedSuccessorIds:type_name -> aster.common.v1.Id
-	135, // 230: aster.common.v1.RecordNodeAttempt.migrationDisposition:type_name -> aster.common.v1.RecordWorkflowMigrationNodeDisposition
-	186, // 231: aster.common.v1.RecordNodeAttempt.migratedFrom:type_name -> aster.common.v1.RecordNodeAttempt.MigratedFromValue
-	46,  // 232: aster.common.v1.PermissionGroupSummariesPayload.items:type_name -> aster.common.v1.TenantPermissionGroupSummary
-	43,  // 233: aster.common.v1.TenantPermissionGroup.Fields2Value.memberIds:type_name -> aster.common.v1.PermissionGroupMemberIds
-	45,  // 234: aster.common.v1.TenantPermissionGroup.Fields2Value.departmentIds:type_name -> aster.common.v1.PermissionGroupDepartmentIds
-	151, // 235: aster.common.v1.ProjectRollup.PathItemValue.relation:type_name -> aster.common.v1.ProjectRollup.PathItemValue.RelationValue
-	152, // 236: aster.common.v1.ProjectRollup.PathItemValue.children:type_name -> aster.common.v1.ProjectRollup.PathItemValue.ChildrenValue
-	153, // 237: aster.common.v1.ProjectRollup.PathItemValue.descendants:type_name -> aster.common.v1.ProjectRollup.PathItemValue.DescendantsValue
+	172, // 227: aster.common.v1.RecordNodeAttempt.votes:type_name -> aster.common.v1.RecordNodeAttempt.VotesItemValue
+	73,  // 228: aster.common.v1.RecordNodeAttempt.conclusion:type_name -> aster.common.v1.RecordNodeConclusion
+	174, // 229: aster.common.v1.RecordNodeAttempt.selectedSuccessorIds:type_name -> aster.common.v1.Id
+	125, // 230: aster.common.v1.RecordNodeAttempt.migrationDisposition:type_name -> aster.common.v1.RecordWorkflowMigrationNodeDisposition
+	173, // 231: aster.common.v1.RecordNodeAttempt.migratedFrom:type_name -> aster.common.v1.RecordNodeAttempt.MigratedFromValue
+	45,  // 232: aster.common.v1.PermissionGroupSummariesPayload.items:type_name -> aster.common.v1.TenantPermissionGroupSummary
+	42,  // 233: aster.common.v1.TenantPermissionGroup.Fields2Value.memberIds:type_name -> aster.common.v1.PermissionGroupMemberIds
+	44,  // 234: aster.common.v1.TenantPermissionGroup.Fields2Value.departmentIds:type_name -> aster.common.v1.PermissionGroupDepartmentIds
+	138, // 235: aster.common.v1.ProjectRollup.PathItemValue.relation:type_name -> aster.common.v1.ProjectRollup.PathItemValue.RelationValue
+	139, // 236: aster.common.v1.ProjectRollup.PathItemValue.children:type_name -> aster.common.v1.ProjectRollup.PathItemValue.ChildrenValue
+	140, // 237: aster.common.v1.ProjectRollup.PathItemValue.descendants:type_name -> aster.common.v1.ProjectRollup.PathItemValue.DescendantsValue
 	2,   // 238: aster.common.v1.ProjectRollup.PathItemValue.RelationValue.direction:type_name -> aster.common.v1.ProjectRollup.PathItemValue.RelationValue.DirectionKind
-	187, // 239: aster.common.v1.ProjectRollup.PathItemValue.DescendantsValue.relationIds:type_name -> aster.common.v1.Id
+	174, // 239: aster.common.v1.ProjectRollup.PathItemValue.DescendantsValue.relationIds:type_name -> aster.common.v1.Id
 	3,   // 240: aster.common.v1.ProjectCrossSpaceFieldDefinition.ContextsItemValue.value:type_name -> aster.common.v1.ProjectCrossSpaceFieldDefinition.ContextsItemValue.ValueKind
-	187, // 241: aster.common.v1.ProjectWorkItemType.DetailFormVariantsItemValue.roleIds:type_name -> aster.common.v1.Id
-	187, // 242: aster.common.v1.ProjectNodeFlow.PlanDraftPermissionsValue.editRoleIds:type_name -> aster.common.v1.Id
-	187, // 243: aster.common.v1.ProjectNodeFlow.PlanDraftPermissionsValue.publishRoleIds:type_name -> aster.common.v1.Id
-	159, // 244: aster.common.v1.ProjectNodeEdge.ConditionValue.equals:type_name -> aster.common.v1.ProjectNodeEdge.ConditionValue.EqualsValue
-	198, // 245: aster.common.v1.ProjectForm.FieldsItemValue.requiredWhen:type_name -> aster.common.v1.ProjectFormCondition
-	91,  // 246: aster.common.v1.ProjectDetailRelatedViewRecordFilter.AllValue.all:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter
-	91,  // 247: aster.common.v1.ProjectDetailRelatedViewRecordFilter.AnyValue.any:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter
-	92,  // 248: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AllValue.all:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter
-	92,  // 249: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AnyValue.any:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter
+	174, // 241: aster.common.v1.ProjectWorkItemType.DetailFormVariantsItemValue.roleIds:type_name -> aster.common.v1.Id
+	174, // 242: aster.common.v1.ProjectNodeFlow.PlanDraftPermissionsValue.editRoleIds:type_name -> aster.common.v1.Id
+	174, // 243: aster.common.v1.ProjectNodeFlow.PlanDraftPermissionsValue.publishRoleIds:type_name -> aster.common.v1.Id
+	146, // 244: aster.common.v1.ProjectNodeEdge.ConditionValue.equals:type_name -> aster.common.v1.ProjectNodeEdge.ConditionValue.EqualsValue
+	185, // 245: aster.common.v1.ProjectForm.FieldsItemValue.requiredWhen:type_name -> aster.common.v1.ProjectFormCondition
+	88,  // 246: aster.common.v1.ProjectDetailRelatedViewRecordFilter.AllValue.all:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter
+	88,  // 247: aster.common.v1.ProjectDetailRelatedViewRecordFilter.AnyValue.any:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter
+	89,  // 248: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AllValue.all:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter
+	89,  // 249: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AnyValue.any:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter
 	24,  // 250: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.FieldKeyValue.fieldKind:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.FieldKeyValue.FieldKindKind
-	223, // 251: aster.common.v1.ProjectDetailMetricChart.QueryValue.panoramaMetricQueryInput:type_name -> aster.common.v1.PanoramaMetricQueryInput
+	210, // 251: aster.common.v1.ProjectDetailMetricChart.QueryValue.panoramaMetricQueryInput:type_name -> aster.common.v1.PanoramaMetricQueryInput
 	32,  // 252: aster.common.v1.ProjectViewScheduleNodeFilter.StatusesItemValue.value:type_name -> aster.common.v1.ProjectViewScheduleNodeFilter.StatusesItemValue.ValueKind
-	122, // 253: aster.common.v1.ProjectPlanDeliverables.Fields2Value.generate:type_name -> aster.common.v1.ProjectPlanDeliverableGeneration
-	122, // 254: aster.common.v1.ProjectReviewElementPlanGeneration.GenerateItemValue.projectPlanDeliverableGeneration:type_name -> aster.common.v1.ProjectPlanDeliverableGeneration
-	124, // 255: aster.common.v1.ProjectReviewElementPlanGeneration.GenerateItemValue.projectReviewElementBinding:type_name -> aster.common.v1.ProjectReviewElementBinding
-	126, // 256: aster.common.v1.ProjectReviewElementBinding.OverridesValue.conditions:type_name -> aster.common.v1.ProjectReviewElementGenerationConditions
-	187, // 257: aster.common.v1.ProjectReviewElementGenerationSettings.ConclusionNodeIdValue.id:type_name -> aster.common.v1.Id
-	205, // 258: aster.common.v1.ProjectReviewElementGenerationSettings.ValuesEntry.value:type_name -> aster.common.v1.FieldValue
-	181, // 259: aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue.equals:type_name -> aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue.EqualsValue
-	184, // 260: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.linkedRoleRevisions:type_name -> aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.LinkedRoleRevisionsEntry
+	113, // 253: aster.common.v1.ProjectPlanDeliverables.Fields2Value.generate:type_name -> aster.common.v1.ProjectPlanDeliverableGeneration
+	113, // 254: aster.common.v1.ProjectReviewElementPlanGeneration.GenerateItemValue.projectPlanDeliverableGeneration:type_name -> aster.common.v1.ProjectPlanDeliverableGeneration
+	115, // 255: aster.common.v1.ProjectReviewElementPlanGeneration.GenerateItemValue.projectReviewElementBinding:type_name -> aster.common.v1.ProjectReviewElementBinding
+	117, // 256: aster.common.v1.ProjectReviewElementBinding.OverridesValue.conditions:type_name -> aster.common.v1.ProjectReviewElementGenerationConditions
+	174, // 257: aster.common.v1.ProjectReviewElementGenerationSettings.ConclusionNodeIdValue.id:type_name -> aster.common.v1.Id
+	192, // 258: aster.common.v1.ProjectReviewElementGenerationSettings.ValuesEntry.value:type_name -> aster.common.v1.FieldValue
+	168, // 259: aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue.equals:type_name -> aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue.EqualsValue
+	171, // 260: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.linkedRoleRevisions:type_name -> aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.LinkedRoleRevisionsEntry
 	37,  // 261: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.state:type_name -> aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.StateKind
-	187, // 262: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.confirmedMemberIds:type_name -> aster.common.v1.Id
+	174, // 262: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.confirmedMemberIds:type_name -> aster.common.v1.Id
 	38,  // 263: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.assigneeMode:type_name -> aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.AssigneeModeKind
-	187, // 264: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.assigneeIds:type_name -> aster.common.v1.Id
-	187, // 265: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.editableAssigneeRoleIds:type_name -> aster.common.v1.Id
-	187, // 266: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.assignableMemberIds:type_name -> aster.common.v1.Id
-	187, // 267: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.returnTargetNodeIds:type_name -> aster.common.v1.Id
-	187, // 268: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.submitFieldIds:type_name -> aster.common.v1.Id
-	76,  // 269: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.conclusion:type_name -> aster.common.v1.RecordNodeConclusion
-	224, // 270: aster.common.v1.RecordNodeFlowSnapshot.FormsEntry.value:type_name -> aster.common.v1.RecordTransitionForm
-	133, // 271: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.LinkedRoleRevisionsEntry.value:type_name -> aster.common.v1.RecordNodeRevision
+	174, // 264: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.assigneeIds:type_name -> aster.common.v1.Id
+	174, // 265: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.editableAssigneeRoleIds:type_name -> aster.common.v1.Id
+	174, // 266: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.assignableMemberIds:type_name -> aster.common.v1.Id
+	174, // 267: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.returnTargetNodeIds:type_name -> aster.common.v1.Id
+	174, // 268: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.submitFieldIds:type_name -> aster.common.v1.Id
+	73,  // 269: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.conclusion:type_name -> aster.common.v1.RecordNodeConclusion
+	211, // 270: aster.common.v1.RecordNodeFlowSnapshot.FormsEntry.value:type_name -> aster.common.v1.RecordTransitionForm
+	123, // 271: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.LinkedRoleRevisionsEntry.value:type_name -> aster.common.v1.RecordNodeRevision
 	272, // [272:272] is the sub-list for method output_type
 	272, // [272:272] is the sub-list for method input_type
 	272, // [272:272] is the sub-list for extension type_name
@@ -14024,27 +13966,27 @@ func file_business_common_v1_models_proto_init() {
 		return
 	}
 	file_business_common_v1_models_proto_msgTypes[0].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[1].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[3].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[5].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[6].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[2].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[4].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[7].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[8].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[10].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[11].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[12].OneofWrappers = []any{
+	file_business_common_v1_models_proto_msgTypes[9].OneofWrappers = []any{
 		(*ProjectHierarchyTreeLevel_Hierarchy)(nil),
 		(*ProjectHierarchyTreeLevel_Task)(nil),
 	}
+	file_business_common_v1_models_proto_msgTypes[10].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[11].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[12].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[13].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[14].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[15].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[16].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[17].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[18].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[19].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[20].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[21].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[22].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[23].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[24].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[25].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[26].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[27].OneofWrappers = []any{}
@@ -14060,30 +14002,30 @@ func file_business_common_v1_models_proto_init() {
 	file_business_common_v1_models_proto_msgTypes[37].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[38].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[39].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[40].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[41].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[42].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[44].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[45].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[47].OneofWrappers = []any{
+	file_business_common_v1_models_proto_msgTypes[44].OneofWrappers = []any{
 		(*ProjectRelatedViewNamePart_Text)(nil),
 		(*ProjectRelatedViewNamePart_RecordTitle)(nil),
 		(*ProjectRelatedViewNamePart_FieldId)(nil),
 	}
-	file_business_common_v1_models_proto_msgTypes[48].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[49].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[50].OneofWrappers = []any{
+	file_business_common_v1_models_proto_msgTypes[45].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[46].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[47].OneofWrappers = []any{
 		(*ProjectDetailRelatedViewRecordFilter_All)(nil),
 		(*ProjectDetailRelatedViewRecordFilter_Any)(nil),
 		(*ProjectDetailRelatedViewRecordFilter_RecordQueryFilter)(nil),
 		(*ProjectDetailRelatedViewRecordFilter_FieldId)(nil),
 	}
-	file_business_common_v1_models_proto_msgTypes[51].OneofWrappers = []any{
+	file_business_common_v1_models_proto_msgTypes[48].OneofWrappers = []any{
 		(*ProjectDetailRelatedViewCrossSpaceFilter_All)(nil),
 		(*ProjectDetailRelatedViewCrossSpaceFilter_Any)(nil),
 		(*ProjectDetailRelatedViewCrossSpaceFilter_CrossSpaceRelatedViewFilter)(nil),
 		(*ProjectDetailRelatedViewCrossSpaceFilter_FieldKey)(nil),
 	}
+	file_business_common_v1_models_proto_msgTypes[49].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[50].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[51].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[52].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[53].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[54].OneofWrappers = []any{}
@@ -14098,87 +14040,74 @@ func file_business_common_v1_models_proto_init() {
 	file_business_common_v1_models_proto_msgTypes[63].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[64].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[65].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[66].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[67].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[68].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[69].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[70].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[71].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[72].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[73].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[74].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[75].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[77].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[78].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[79].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[81].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[82].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[83].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[84].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[85].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[86].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[87].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[88].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[89].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[91].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[92].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[90].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[93].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[94].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[95].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[96].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[96].OneofWrappers = []any{
+		(*ProjectRollup_PathItemValue_Relation)(nil),
+		(*ProjectRollup_PathItemValue_Children)(nil),
+		(*ProjectRollup_PathItemValue_Descendants)(nil),
+	}
 	file_business_common_v1_models_proto_msgTypes[97].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[98].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[99].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[100].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[101].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[102].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[104].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[106].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[107].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[108].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[109].OneofWrappers = []any{
-		(*ProjectRollup_PathItemValue_Relation)(nil),
-		(*ProjectRollup_PathItemValue_Children)(nil),
-		(*ProjectRollup_PathItemValue_Descendants)(nil),
-	}
-	file_business_common_v1_models_proto_msgTypes[110].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[111].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[112].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[113].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[114].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[115].OneofWrappers = []any{
+	file_business_common_v1_models_proto_msgTypes[102].OneofWrappers = []any{
 		(*WorkItemVisibilityCondition_ValueValue_String_)(nil),
 		(*WorkItemVisibilityCondition_ValueValue_Number)(nil),
 		(*WorkItemVisibilityCondition_ValueValue_Boolean)(nil),
 	}
-	file_business_common_v1_models_proto_msgTypes[117].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[118].OneofWrappers = []any{
+	file_business_common_v1_models_proto_msgTypes[104].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[105].OneofWrappers = []any{
 		(*ProjectNodeEdge_ConditionValue_EqualsValue_String_)(nil),
 		(*ProjectNodeEdge_ConditionValue_EqualsValue_Boolean)(nil),
 	}
-	file_business_common_v1_models_proto_msgTypes[119].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[120].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[121].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[122].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[125].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[128].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[130].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[131].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[133].OneofWrappers = []any{
+	file_business_common_v1_models_proto_msgTypes[106].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[107].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[108].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[109].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[112].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[115].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[117].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[118].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[120].OneofWrappers = []any{
 		(*ProjectReviewElementPlanGeneration_GenerateItemValue_ProjectPlanDeliverableGeneration)(nil),
 		(*ProjectReviewElementPlanGeneration_GenerateItemValue_ProjectReviewElementBinding)(nil),
 	}
-	file_business_common_v1_models_proto_msgTypes[134].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[135].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[136].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[139].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[140].OneofWrappers = []any{
+	file_business_common_v1_models_proto_msgTypes[121].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[122].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[123].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[126].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[127].OneofWrappers = []any{
 		(*ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue_String_)(nil),
 		(*ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue_Boolean)(nil),
 	}
-	file_business_common_v1_models_proto_msgTypes[141].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[144].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[145].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[128].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[131].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[132].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_business_common_v1_models_proto_rawDesc), len(file_business_common_v1_models_proto_rawDesc)),
 			NumEnums:      41,
-			NumMessages:   146,
+			NumMessages:   133,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -7,7 +7,7 @@
 package workitemv1
 
 import (
-	v1 "github.com/AsterLabsHQ/aster-proto/openapi/workitem/v1"
+	v1 "github.com/AsterLabsHQ/aster-proto/common/workitem/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -21,7 +21,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Symbols defined in public import of openapi/workitem/v1/files.proto.
+// Symbols defined in public import of common/workitem/v1/files.proto.
 
 type DownloadRecordImportTemplateRequest_FormatKind = v1.DownloadRecordImportTemplateRequest_FormatKind
 
@@ -79,7 +79,7 @@ var File_business_workitem_v1_files_proto protoreflect.FileDescriptor
 
 const file_business_workitem_v1_files_proto_rawDesc = "" +
 	"\n" +
-	" business/workitem/v1/files.proto\x12\x11aster.workitem.v1\x1a\x1fopenapi/workitem/v1/files.protoBDZBgithub.com/AsterLabsHQ/aster-proto/business/workitem/v1;workitemv1P\x00b\x06proto3"
+	" business/workitem/v1/files.proto\x12\x11aster.workitem.v1\x1a\x1ecommon/workitem/v1/files.protoBDZBgithub.com/AsterLabsHQ/aster-proto/business/workitem/v1;workitemv1P\x00b\x06proto3"
 
 var file_business_workitem_v1_files_proto_goTypes = []any{}
 var file_business_workitem_v1_files_proto_depIdxs = []int32{

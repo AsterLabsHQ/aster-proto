@@ -4,9 +4,9 @@ package aster.workitem.v1;
 
 import "business/common/v1/models.proto";
 import "google/protobuf/struct.proto";
-import "openapi/common/v1/models.proto";
-import "openapi/workitem/v1/models.proto";
-import "openapi/common/v1/options.proto";
+import "common/v1/models.proto";
+import public "common/workitem/v1/models.proto";
+import "common/v1/options.proto";
 
 option go_package = "github.com/AsterLabsHQ/aster-proto/business/workitem/v1;workitemv1";
 
@@ -347,12 +347,6 @@ message ProjectRoleDefaultBindings {
   repeated aster.common.v1.Member candidates = 5 [(aster.common.v1.member) = { required: 5 description: "Active project members available for binding." }];
 }
 
-message CrossSpaceFieldBindingsRevision {
-  option (aster.common.v1.model) = { component: true layout: VALUE };
-
-  optional int64 value = 1 [(aster.common.v1.member) = { rules: "{\"format\":\"int64\",\"minimum\":0}" }];
-}
-
 message ProjectCrossSpaceFieldBinding {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
 
@@ -485,18 +479,6 @@ message MyWorkPage {
 
   repeated ItemsItemValue items = 1 [(aster.common.v1.member) = { required: 1 }];
   optional string nextCursor = 2;
-}
-
-message FileUploadId {
-  option (aster.common.v1.model) = { component: true layout: VALUE };
-
-  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"format\":\"uuid\",\"pattern\":\"^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$\"}" }];
-}
-
-message FileSHA256 {
-  option (aster.common.v1.model) = { component: true layout: VALUE };
-
-  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
 }
 
 message RecordBatchTransitionInput {

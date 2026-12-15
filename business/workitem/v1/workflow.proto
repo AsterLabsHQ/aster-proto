@@ -2,11 +2,11 @@ syntax = "proto3";
 
 package aster.workitem.v1;
 
-import public "openapi/workitem/v1/workflow.proto";
+import public "common/workitem/v1/workflow.proto";
 import "business/workitem/v1/models.proto";
 import "google/api/annotations.proto";
-import "openapi/common/v1/models.proto";
-import "openapi/common/v1/options.proto";
+import "common/v1/models.proto";
+import "common/v1/options.proto";
 
 option go_package = "github.com/AsterLabsHQ/aster-proto/business/workitem/v1;workitemv1";
 

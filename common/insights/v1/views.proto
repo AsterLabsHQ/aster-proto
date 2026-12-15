@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package aster.insights.v1;
+
+import "google/api/annotations.proto";
+import "common/v1/models.proto";
+import "common/insights/v1/models.proto";
+import "common/v1/options.proto";
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/common/insights/v1;insightsv1";
+
+service ViewsAPI {
+  rpc QueryProjectViewTree(QueryProjectViewTreeRequest) returns (aster.common.v1.RecordTreePage) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/views/{viewId}/records:query-tree" body: "body" };
+    option (aster.common.v1.operation) = { id: "queryProjectViewTree" status: 200 };
+  }
+  rpc QueryProjectViewSchedule(QueryProjectViewScheduleRequest) returns (RecordSchedulePage) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/views/{viewId}/records:query-schedule" body: "body" };
+    option (aster.common.v1.operation) = { id: "queryProjectViewSchedule" status: 200 };
+  }
+}
+
+message QueryProjectViewTreeRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string viewId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "Id" }];
+  RecordTreeQuery body = 3;
+}
+
+message QueryProjectViewScheduleRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string viewId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "Id" }];
+  RecordScheduleQuery body = 3;
+}

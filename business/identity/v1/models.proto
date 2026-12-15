@@ -2,10 +2,9 @@ syntax = "proto3";
 
 package aster.identity.v1;
 
-import "google/protobuf/struct.proto";
-import "openapi/common/v1/models.proto";
-import "openapi/identity/v1/models.proto";
-import "openapi/common/v1/options.proto";
+import "common/v1/models.proto";
+import public "common/identity/v1/models.proto";
+import "common/v1/options.proto";
 
 option go_package = "github.com/AsterLabsHQ/aster-proto/business/identity/v1;identityv1";
 
@@ -633,46 +632,4 @@ message ApplicationProjectGrant {
   optional string installationId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
   optional string projectId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
   ApplicationProjectRole role = 3 [(aster.common.v1.member) = { required: 3 }];
-}
-
-message BusinessLineChangedEventData {
-  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
-
-  message PreviousBusinessLineIdValue {
-    option (aster.common.v1.model) = { layout: ANY_OF };
-
-    oneof variant {
-      string id = 1 [(aster.common.v1.member) = { alias: "Id" }];
-      google.protobuf.NullValue null = 2 [(aster.common.v1.member) = { null_value: true }];
-    }
-  }
-
-  message BusinessLineIdValue {
-    option (aster.common.v1.model) = { layout: ANY_OF };
-
-    oneof variant {
-      string id = 1 [(aster.common.v1.member) = { alias: "Id" }];
-      google.protobuf.NullValue null = 2 [(aster.common.v1.member) = { null_value: true }];
-    }
-  }
-
-  PreviousBusinessLineIdValue previousBusinessLineId = 1 [(aster.common.v1.member) = { required: 1 }];
-  BusinessLineIdValue businessLineId = 2 [(aster.common.v1.member) = { required: 2 }];
-}
-
-message RecordRoleAppearanceChangedEventData {
-  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
-
-  repeated aster.common.v1.Id activatedRoleIds = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":80,\"uniqueItems\":true}" }];
-  repeated aster.common.v1.Id deactivatedRoleIds = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"maxItems\":80,\"uniqueItems\":true}" }];
-}
-
-message CrossSpaceLinkEventData {
-  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
-
-  optional string relationId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
-  optional string sourceProjectId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
-  optional string sourceRecordId = 3 [(aster.common.v1.member) = { required: 3 alias: "WorkItemId" }];
-  optional string targetProjectId = 4 [(aster.common.v1.member) = { required: 4 alias: "Id" }];
-  optional string targetRecordId = 5 [(aster.common.v1.member) = { required: 5 alias: "WorkItemId" }];
 }

@@ -7,7 +7,7 @@
 package identityv1
 
 import (
-	_ "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
+	_ "github.com/AsterLabsHQ/aster-proto/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -1287,7 +1287,7 @@ var File_business_identity_v1_agents_proto protoreflect.FileDescriptor
 
 const file_business_identity_v1_agents_proto_rawDesc = "" +
 	"\n" +
-	"!business/identity/v1/agents.proto\x12\x11aster.identity.v1\x1a!business/identity/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fopenapi/common/v1/options.proto\"\x1a\n" +
+	"!business/identity/v1/agents.proto\x12\x11aster.identity.v1\x1a!business/identity/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x17common/v1/options.proto\"\x1a\n" +
 	"\x18ListAgentRuntimesRequest\"\xbc\x05\n" +
 	"\x18IssueAgentRuntimeRequest\x12\xa8\x01\n" +
 	"\n" +

@@ -2,25 +2,15 @@ syntax = "proto3";
 
 package aster.common.v1;
 
-import "openapi/common/v1/models.proto";
-import "openapi/common/v1/options.proto";
+import public "common/v1/models.proto";
+import "common/v1/options.proto";
 
 option go_package = "github.com/AsterLabsHQ/aster-proto/business/common/v1;commonv1";
-
-option (aster.common.v1.constraint) = { name: "CompoundFieldMetadataRule" rules: "{\"if\":{\"properties\":{\"kind\":{\"const\":\"compound\"}},\"required\":[\"kind\"]},\"then\":{\"required\":[\"children\"],\"properties\":{\"options\":{\"maxItems\":0}}},\"else\":{\"not\":{\"anyOf\":[{\"required\":[\"children\"]},{\"required\":[\"compoundLayout\"]}]}}}" };
-
-option (aster.common.v1.constraint) = { name: "FormulaFieldMetadataRule" rules: "{\"description\":\"A formula definition is required when saving a field. Read projections may omit the expression without exposing restricted dependencies.\",\"if\":{\"properties\":{\"kind\":{\"const\":\"formula\"}},\"required\":[\"kind\"]},\"then\":{\"properties\":{\"required\":{\"const\":false},\"options\":{\"maxItems\":0}}},\"else\":{\"not\":{\"required\":[\"formula\"]}}}" };
 
 message AgentRunId {
   option (aster.common.v1.model) = { component: true layout: VALUE };
 
   optional string value = 1 [(aster.common.v1.member) = { rules: "{\"format\":\"uuid\",\"pattern\":\"^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$\"}" }];
-}
-
-message Revision {
-  option (aster.common.v1.model) = { component: true layout: VALUE };
-
-  optional int64 value = 1 [(aster.common.v1.member) = { rules: "{\"format\":\"int64\",\"minimum\":1}" }];
 }
 
 message PermissionGroupMemberIds {
@@ -51,12 +41,6 @@ message TenantPermissionGroupSummary {
   optional string spaceId = 5 [(aster.common.v1.member) = { description: "Owning space for a space user group. Omission denotes a tenant-wide group." alias: "Id" }];
 }
 
-message WorkCalendarRevision {
-  option (aster.common.v1.model) = { component: true description: "Revision zero denotes the built-in Monday through Friday calendar." layout: VALUE };
-
-  optional int64 value = 1 [(aster.common.v1.member) = { rules: "{\"format\":\"int64\",\"minimum\":0}" }];
-}
-
 message TenantPermissionGroup {
   option (aster.common.v1.model) = { component: true implicit_object: true };
 
@@ -67,12 +51,6 @@ message TenantPermissionGroup {
 
   TenantPermissionGroupSummary tenantPermissionGroupSummary = 1 [(aster.common.v1.member) = { all_of: 1 }];
   Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
-}
-
-message BusinessLineDirectoryRevision {
-  option (aster.common.v1.model) = { component: true layout: VALUE };
-
-  optional int64 value = 1 [(aster.common.v1.member) = { rules: "{\"format\":\"int64\",\"minimum\":0}" }];
 }
 
 message ProjectDefinition {
@@ -948,12 +926,6 @@ message ProjectRelatedViewColumnMapping {
   optional string fieldKey = 3 [(aster.common.v1.member) = { description: "Resolve the portable key and field kind in the peer configuration pinned when the cross-space\nslot is bound. Only the resulting field ID can populate this column under current permissions.\nA retired field becomes unavailable even if another field reuses the key. Resubmitting the same\nbinding or changing its candidate scope keeps the pin. Remove and then bind the slot again to\nresolve the mapping against the current peer configuration.\n" alias: "Id" }];
 }
 
-message RoleDefaultsRevision {
-  option (aster.common.v1.model) = { component: true layout: VALUE };
-
-  optional int64 value = 1 [(aster.common.v1.member) = { rules: "{\"format\":\"int64\",\"minimum\":0}" }];
-}
-
 message ProjectCrossSpaceField {
   option (aster.common.v1.model) = { component: true };
 
@@ -983,12 +955,6 @@ message ProjectModule {
   optional bool hidden = 5 [(aster.common.v1.member) = { description: "Hide this entry from navigation." rules: "{\"default\":false}" }];
   PermissionGroupIds visibleGroupIds = 6 [(aster.common.v1.member) = { description: "Limit this navigation entry to project administrators and project members in any listed active tenant group. An empty list preserves the ordinary navigation audience. Record access is evaluated independently." }];
   optional string defaultViewId = 7 [(aster.common.v1.member) = { description: "Optional shared view from the same project and work item type." alias: "Id" }];
-}
-
-message ProjectViewReadRevision {
-  option (aster.common.v1.model) = { component: true description: "Opaque revision of the caller's readable view settings and active fixed members." layout: VALUE };
-
-  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
 }
 
 message ProjectRole {
@@ -1043,12 +1009,6 @@ message RecordRelatedViewOperations {
   optional string groupColumnId = 4 [(aster.common.v1.member) = { alias: "Id" }];
 }
 
-message MetricBoardIdentifier {
-  option (aster.common.v1.model) = { component: true description: "Canonical lowercase UUIDv7 of a metric board." layout: VALUE };
-
-  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"format\":\"uuid\",\"pattern\":\"^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$\"}" }];
-}
-
 message ProjectDetailMetricChart {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
 
@@ -1088,18 +1048,6 @@ message ProjectDetailMetricSource {
   optional DirectionKind direction = 4 [(aster.common.v1.member) = { description: "Forward starts from the relation source. Reverse starts from the target." }];
   optional string workflowId = 5 [(aster.common.v1.member) = { alias: "Id" }];
   optional string nodeId = 6 [(aster.common.v1.member) = { alias: "Id" }];
-}
-
-message MetricChartIdentifier {
-  option (aster.common.v1.model) = { component: true layout: VALUE };
-
-  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"format\":\"uuid\",\"pattern\":\"^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$\"}" }];
-}
-
-message MetricChartSnapshotIdentifier {
-  option (aster.common.v1.model) = { component: true layout: VALUE };
-
-  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"format\":\"uuid\",\"pattern\":\"^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$\"}" }];
 }
 
 message ProjectTreeViewSettings {
@@ -1187,12 +1135,6 @@ message RecordQueryItem {
 
   RecordQueryItemFields recordQueryItemFields = 1 [(aster.common.v1.member) = { all_of: 1 }];
   Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
-}
-
-message RecordDisplayCode {
-  option (aster.common.v1.model) = { component: true description: "An uppercase ASCII prefix followed by a hyphen and a decimal number from 1 through 9223372036854775807." layout: VALUE };
-
-  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"minLength\":3,\"maxLength\":32,\"pattern\":\"^[A-Z][A-Z0-9]{0,11}-[1-9][0-9]{0,18}$\",\"examples\":[\"REQ-1042\"]}" }];
 }
 
 message ProjectPlanDeliverables {
@@ -1331,12 +1273,6 @@ message ProjectWorkItemBaselinePolicy {
 
   optional bool enabled = 1 [(aster.common.v1.member) = { required: 1 }];
   repeated Id editorRoleIds = 2 [(aster.common.v1.member) = { description: "Project roles bound to this work item type that can create, rename, and delete plan baselines. Project administrators can always manage baselines." rules: "{\"maxItems\":80,\"uniqueItems\":true}" }];
-}
-
-message PlanRuleWorkdayOffset {
-  option (aster.common.v1.model) = { component: true description: "Signed workday offset. At zero offset, finish-to-start uses the next workday, start-to-finish uses the previous workday, and matching endpoints use the same workday." layout: VALUE };
-
-  optional int64 value = 1 [(aster.common.v1.member) = { rules: "{\"minimum\":-366,\"maximum\":366,\"default\":0}" }];
 }
 
 message ProjectCrossProjectDateRuleSlot {
@@ -1513,18 +1449,6 @@ message RecordCommentId {
   optional string value = 1 [(aster.common.v1.member) = { rules: "{\"format\":\"uuid\",\"pattern\":\"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$\",\"not\":{\"const\":\"00000000-0000-0000-0000-000000000000\"}}" }];
 }
 
-message WorkTimeDate {
-  option (aster.common.v1.model) = { component: true description: "Valid calendar date in YYYY-MM-DD form, within years 0001 through 9999." layout: VALUE };
-
-  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"format\":\"date\",\"pattern\":\"^[0-9]{4}-[0-9]{2}-[0-9]{2}$\"}" }];
-}
-
-message WorkItemRevision {
-  option (aster.common.v1.model) = { component: true description: "An opaque update precondition scoped to the current caller and work item." layout: VALUE };
-
-  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
-}
-
 message CrossSpaceRelationTransitionBody {
   option (aster.common.v1.model) = { request_component: "CrossSpaceRelationTransition" rules: "{\"additionalProperties\":false}" };
 
@@ -1547,11 +1471,4 @@ message PermissionGroupSummariesPayload {
   option (aster.common.v1.model) = { response_component: "PermissionGroupSummaries" };
 
   repeated TenantPermissionGroupSummary items = 1 [(aster.common.v1.member) = { required: 1 }];
-}
-
-message OAuthErrorPayload {
-  option (aster.common.v1.model) = { response_component: "OAuthError" };
-
-  optional string error = 1 [(aster.common.v1.member) = { required: 1 }];
-  optional string error_description = 2 [json_name = "error_description"];
 }

@@ -8,8 +8,8 @@ package workitemv1
 
 import (
 	v11 "github.com/AsterLabsHQ/aster-proto/business/common/v1"
-	_ "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
-	v1 "github.com/AsterLabsHQ/aster-proto/openapi/workitem/v1"
+	_ "github.com/AsterLabsHQ/aster-proto/common/v1"
+	v1 "github.com/AsterLabsHQ/aster-proto/common/workitem/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -25,7 +25,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Symbols defined in public import of openapi/workitem/v1/cross_space.proto.
+// Symbols defined in public import of common/workitem/v1/cross_space.proto.
 
 type ListCrossSpaceFieldCandidatesRequest = v1.ListCrossSpaceFieldCandidatesRequest
 type PreviewCrossSpaceFieldCandidatesRequest = v1.PreviewCrossSpaceFieldCandidatesRequest
@@ -1331,7 +1331,7 @@ var File_business_workitem_v1_cross_space_proto protoreflect.FileDescriptor
 
 const file_business_workitem_v1_cross_space_proto_rawDesc = "" +
 	"\n" +
-	"&business/workitem/v1/cross_space.proto\x12\x11aster.workitem.v1\x1a%openapi/workitem/v1/cross_space.proto\x1a\x1fbusiness/common/v1/models.proto\x1a!business/workitem/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a openapi/workitem/v1/models.proto\x1a\x1fopenapi/common/v1/options.proto\"d\n" +
+	"&business/workitem/v1/cross_space.proto\x12\x11aster.workitem.v1\x1a$common/workitem/v1/cross_space.proto\x1a\x1fbusiness/common/v1/models.proto\x1a!business/workitem/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fcommon/workitem/v1/models.proto\x1a\x17common/v1/options.proto\"d\n" +
 	"\x1eListCrossSpaceRelationsRequest\x126\n" +
 	"\aspaceId\x18\x01 \x01(\tB\x17\xd2\xf3\x18\x13:\r\x12\aSpaceId\x18\x01 \x01b\x02IdH\x00R\aspaceId\x88\x01\x01B\n" +
 	"\n" +

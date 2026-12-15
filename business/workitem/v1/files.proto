@@ -2,6 +2,6 @@ syntax = "proto3";
 
 package aster.workitem.v1;
 
-import public "openapi/workitem/v1/files.proto";
+import public "common/workitem/v1/files.proto";
 
 option go_package = "github.com/AsterLabsHQ/aster-proto/business/workitem/v1;workitemv1";

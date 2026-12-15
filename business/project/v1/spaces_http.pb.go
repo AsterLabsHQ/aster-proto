@@ -9,7 +9,7 @@ package projectv1
 import (
 	context "context"
 	v1 "github.com/AsterLabsHQ/aster-proto/business/common/v1"
-	v11 "github.com/AsterLabsHQ/aster-proto/openapi/project/v1"
+	v11 "github.com/AsterLabsHQ/aster-proto/common/project/v1"
 	http "github.com/go-kratos/kratos/v3/transport/http"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )

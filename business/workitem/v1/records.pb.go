@@ -8,8 +8,8 @@ package workitemv1
 
 import (
 	v11 "github.com/AsterLabsHQ/aster-proto/business/common/v1"
-	_ "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
-	v1 "github.com/AsterLabsHQ/aster-proto/openapi/workitem/v1"
+	_ "github.com/AsterLabsHQ/aster-proto/common/v1"
+	v1 "github.com/AsterLabsHQ/aster-proto/common/workitem/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -26,7 +26,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Symbols defined in public import of openapi/workitem/v1/records.proto.
+// Symbols defined in public import of common/workitem/v1/records.proto.
 
 type GetProjectRecordSchemaRequest = v1.GetProjectRecordSchemaRequest
 type GetCreateRecordFormRequest = v1.GetCreateRecordFormRequest
@@ -948,7 +948,7 @@ var File_business_workitem_v1_records_proto protoreflect.FileDescriptor
 
 const file_business_workitem_v1_records_proto_rawDesc = "" +
 	"\n" +
-	"\"business/workitem/v1/records.proto\x12\x11aster.workitem.v1\x1a!openapi/workitem/v1/records.proto\x1a\x1fbusiness/common/v1/models.proto\x1a!business/workitem/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a openapi/workitem/v1/models.proto\x1a\x1fopenapi/common/v1/options.proto\"\xe4\x01\n" +
+	"\"business/workitem/v1/records.proto\x12\x11aster.workitem.v1\x1a common/workitem/v1/records.proto\x1a\x1fbusiness/common/v1/models.proto\x1a!business/workitem/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fcommon/workitem/v1/models.proto\x1a\x17common/v1/options.proto\"\xe4\x01\n" +
 	"\x11ListMyWorkRequest\x12M\n" +
 	"\x05limit\x18\x01 \x01(\x03B2\xd2\xf3\x18.\"({\"minimum\":1,\"maximum\":100,\"default\":50}:\x02\b\x01H\x00R\x05limit\x88\x01\x01\x12k\n" +
 	"\x06cursor\x18\x02 \x01(\tBN\xd2\xf3\x18J\"\x11{\"maxLength\":512}:5\b\x01*1Opaque continuation value from the previous page.H\x01R\x06cursor\x88\x01\x01B\b\n" +

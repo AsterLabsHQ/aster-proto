@@ -8,7 +8,7 @@ package projectv1
 
 import (
 	v11 "github.com/AsterLabsHQ/aster-proto/business/common/v1"
-	v1 "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
+	v1 "github.com/AsterLabsHQ/aster-proto/common/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	structpb "google.golang.org/protobuf/types/known/structpb"
@@ -16757,7 +16757,7 @@ func (x *SpaceUserGroupDirectory_SystemGroupsItemValue) GetDepartmentIds() *v11.
 
 type RecycleSpaceInput_RevisionValue struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Revision      *v11.Revision          `protobuf:"bytes,1,opt,name=revision,proto3" json:"revision,omitempty"`
+	Revision      *v1.Revision           `protobuf:"bytes,1,opt,name=revision,proto3" json:"revision,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -16792,7 +16792,7 @@ func (*RecycleSpaceInput_RevisionValue) Descriptor() ([]byte, []int) {
 	return file_business_project_v1_models_proto_rawDescGZIP(), []int{49, 0}
 }
 
-func (x *RecycleSpaceInput_RevisionValue) GetRevision() *v11.Revision {
+func (x *RecycleSpaceInput_RevisionValue) GetRevision() *v1.Revision {
 	if x != nil {
 		return x.Revision
 	}
@@ -18163,7 +18163,7 @@ func (x *ProjectCreationPreview_DependenciesValue_BusinessLineRoutingValue_Bindi
 
 type TemplateRecycleBinEntry_RevisionValue struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Revision      *v11.Revision          `protobuf:"bytes,1,opt,name=revision,proto3" json:"revision,omitempty"`
+	Revision      *v1.Revision           `protobuf:"bytes,1,opt,name=revision,proto3" json:"revision,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -18198,7 +18198,7 @@ func (*TemplateRecycleBinEntry_RevisionValue) Descriptor() ([]byte, []int) {
 	return file_business_project_v1_models_proto_rawDescGZIP(), []int{103, 0}
 }
 
-func (x *TemplateRecycleBinEntry_RevisionValue) GetRevision() *v11.Revision {
+func (x *TemplateRecycleBinEntry_RevisionValue) GetRevision() *v1.Revision {
 	if x != nil {
 		return x.Revision
 	}
@@ -19670,7 +19670,7 @@ var File_business_project_v1_models_proto protoreflect.FileDescriptor
 
 const file_business_project_v1_models_proto_rawDesc = "" +
 	"\n" +
-	" business/project/v1/models.proto\x12\x10aster.project.v1\x1a\x1fbusiness/common/v1/models.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1eopenapi/common/v1/models.proto\x1a\x1fopenapi/common/v1/options.proto\"\xf1\x01\n" +
+	" business/project/v1/models.proto\x12\x10aster.project.v1\x1a\x1fbusiness/common/v1/models.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x16common/v1/models.proto\x1a\x17common/v1/options.proto\"\xf1\x01\n" +
 	"\x1ePermissionGroupUsageSourceKind\x12U\n" +
 	"\x05value\x18\x01 \x01(\x0e2:.aster.project.v1.PermissionGroupUsageSourceKind.ValueKindH\x00R\x05value\x88\x01\x01\"d\n" +
 	"\tValueKind\x12\x15\n" +
@@ -22936,7 +22936,7 @@ var file_business_project_v1_models_proto_goTypes = []any{
 	(*v1.Relation)(nil),                                // 328: aster.common.v1.Relation
 	(*v11.ProjectRole)(nil),                            // 329: aster.common.v1.ProjectRole
 	(*v1.MetricChartRef)(nil),                          // 330: aster.common.v1.MetricChartRef
-	(*v11.Revision)(nil),                               // 331: aster.common.v1.Revision
+	(*v1.Revision)(nil),                                // 331: aster.common.v1.Revision
 	(*structpb.Value)(nil),                             // 332: google.protobuf.Value
 	(*v1.NullableFieldValue)(nil),                      // 333: aster.common.v1.NullableFieldValue
 	(*v11.ProjectCrossSpaceField)(nil),                 // 334: aster.common.v1.ProjectCrossSpaceField

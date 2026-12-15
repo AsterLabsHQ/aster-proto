@@ -4,7 +4,7 @@ package aster.identity.v1;
 
 import "google/api/annotations.proto";
 import "openapi/oauth/v1/models.proto";
-import "openapi/common/v1/options.proto";
+import "common/v1/options.proto";
 
 option go_package = "github.com/AsterLabsHQ/aster-proto/openapi/oauth/v1;identityv1";
 

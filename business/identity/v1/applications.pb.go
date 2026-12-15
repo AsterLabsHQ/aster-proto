@@ -7,8 +7,8 @@
 package identityv1
 
 import (
-	_ "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
-	v1 "github.com/AsterLabsHQ/aster-proto/openapi/identity/v1"
+	v1 "github.com/AsterLabsHQ/aster-proto/common/identity/v1"
+	_ "github.com/AsterLabsHQ/aster-proto/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -25,7 +25,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Symbols defined in public import of openapi/identity/v1/applications.proto.
+// Symbols defined in public import of common/identity/v1/applications.proto.
 
 type ListEventTypesRequest = v1.ListEventTypesRequest
 type ListEventTypesReply = v1.ListEventTypesReply
@@ -625,7 +625,7 @@ var File_business_identity_v1_applications_proto protoreflect.FileDescriptor
 
 const file_business_identity_v1_applications_proto_rawDesc = "" +
 	"\n" +
-	"'business/identity/v1/applications.proto\x12\x11aster.identity.v1\x1a&openapi/identity/v1/applications.proto\x1a!business/identity/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fopenapi/common/v1/options.proto\"\x19\n" +
+	"'business/identity/v1/applications.proto\x12\x11aster.identity.v1\x1a%common/identity/v1/applications.proto\x1a!business/identity/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x17common/v1/options.proto\"\x19\n" +
 	"\x17ListApplicationsRequest\"U\n" +
 	"\x15ListApplicationsReply\x12<\n" +
 	"\x05items\x18\x01 \x03(\v2\x1e.aster.identity.v1.ApplicationB\x06\xd2\xf3\x18\x02\b\x01R\x05items\"T\n" +

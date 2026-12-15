@@ -7,8 +7,8 @@
 package workitemv1
 
 import (
-	v11 "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
-	v1 "github.com/AsterLabsHQ/aster-proto/openapi/workitem/v1"
+	v11 "github.com/AsterLabsHQ/aster-proto/common/v1"
+	v1 "github.com/AsterLabsHQ/aster-proto/common/workitem/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -24,7 +24,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Symbols defined in public import of openapi/workitem/v1/workflow.proto.
+// Symbols defined in public import of common/workitem/v1/workflow.proto.
 
 type ListRecordReviewIssuesRequest = v1.ListRecordReviewIssuesRequest
 
@@ -628,7 +628,7 @@ var File_business_workitem_v1_workflow_proto protoreflect.FileDescriptor
 
 const file_business_workitem_v1_workflow_proto_rawDesc = "" +
 	"\n" +
-	"#business/workitem/v1/workflow.proto\x12\x11aster.workitem.v1\x1a\"openapi/workitem/v1/workflow.proto\x1a!business/workitem/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1eopenapi/common/v1/models.proto\x1a\x1fopenapi/common/v1/options.proto\"\xb6\x01\n" +
+	"#business/workitem/v1/workflow.proto\x12\x11aster.workitem.v1\x1a!common/workitem/v1/workflow.proto\x1a!business/workitem/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x16common/v1/models.proto\x1a\x17common/v1/options.proto\"\xb6\x01\n" +
 	"\x18GetRecordNodeFlowRequest\x12<\n" +
 	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12A\n" +
 	"\brecordId\x18\x02 \x01(\tB \xd2\xf3\x18\x1c:\x0e\x12\bRecordId\x18\x01 \x01b\n" +

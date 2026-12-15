@@ -7,8 +7,8 @@
 package insightsv1
 
 import (
-	_ "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
-	v1 "github.com/AsterLabsHQ/aster-proto/openapi/insights/v1"
+	v1 "github.com/AsterLabsHQ/aster-proto/common/insights/v1"
+	_ "github.com/AsterLabsHQ/aster-proto/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -25,7 +25,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Symbols defined in public import of openapi/insights/v1/views.proto.
+// Symbols defined in public import of common/insights/v1/views.proto.
 
 type QueryProjectViewTreeRequest = v1.QueryProjectViewTreeRequest
 type QueryProjectViewScheduleRequest = v1.QueryProjectViewScheduleRequest
@@ -766,7 +766,7 @@ var File_business_insights_v1_views_proto protoreflect.FileDescriptor
 
 const file_business_insights_v1_views_proto_rawDesc = "" +
 	"\n" +
-	" business/insights/v1/views.proto\x12\x11aster.insights.v1\x1a\x1fopenapi/insights/v1/views.proto\x1a!business/insights/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fopenapi/common/v1/options.proto\"\xf4\x02\n" +
+	" business/insights/v1/views.proto\x12\x11aster.insights.v1\x1a\x1ecommon/insights/v1/views.proto\x1a!business/insights/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x17common/v1/options.proto\"\xf4\x02\n" +
 	" ListProjectViewRecycleBinRequest\x12<\n" +
 	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12`\n" +
 	"\x05limit\x18\x02 \x01(\x03BE\xd2\xf3\x18A\"({\"minimum\":1,\"maximum\":100,\"default\":50}:\x15\b\x01\x12\x0fRecordPageLimit\x18\x01H\x01R\x05limit\x88\x01\x01\x12\x8c\x01\n" +

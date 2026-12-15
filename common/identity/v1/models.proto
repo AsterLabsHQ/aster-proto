@@ -1,0 +1,223 @@
+syntax = "proto3";
+
+package aster.identity.v1;
+
+import "google/protobuf/struct.proto";
+import "common/v1/models.proto";
+import "common/v1/options.proto";
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/common/identity/v1;identityv1";
+
+message BusinessLineChangedEventData {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  message PreviousBusinessLineIdValue {
+    option (aster.common.v1.model) = { layout: ANY_OF };
+
+    oneof variant {
+      string id = 1 [(aster.common.v1.member) = { alias: "Id" }];
+      google.protobuf.NullValue null = 2 [(aster.common.v1.member) = { null_value: true }];
+    }
+  }
+
+  message BusinessLineIdValue {
+    option (aster.common.v1.model) = { layout: ANY_OF };
+
+    oneof variant {
+      string id = 1 [(aster.common.v1.member) = { alias: "Id" }];
+      google.protobuf.NullValue null = 2 [(aster.common.v1.member) = { null_value: true }];
+    }
+  }
+
+  PreviousBusinessLineIdValue previousBusinessLineId = 1 [(aster.common.v1.member) = { required: 1 }];
+  BusinessLineIdValue businessLineId = 2 [(aster.common.v1.member) = { required: 2 }];
+}
+
+message RecordRoleAppearanceChangedEventData {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated aster.common.v1.Id activatedRoleIds = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":80,\"uniqueItems\":true}" }];
+  repeated aster.common.v1.Id deactivatedRoleIds = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"maxItems\":80,\"uniqueItems\":true}" }];
+}
+
+message CrossSpaceLinkEventData {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string relationId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string sourceProjectId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string sourceRecordId = 3 [(aster.common.v1.member) = { required: 3 alias: "WorkItemId" }];
+  optional string targetProjectId = 4 [(aster.common.v1.member) = { required: 4 alias: "Id" }];
+  optional string targetRecordId = 5 [(aster.common.v1.member) = { required: 5 alias: "WorkItemId" }];
+}
+
+message Health {
+  option (aster.common.v1.model) = { component: true };
+
+  enum StatusKind {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_OK = 1 [(aster.common.v1.spelling) = "ok"];
+    STATUS_UNAVAILABLE = 2 [(aster.common.v1.spelling) = "unavailable"];
+  }
+
+  optional StatusKind status = 1 [(aster.common.v1.member) = { required: 1 }];
+}
+
+message ApplicationScopes {
+  option (aster.common.v1.model) = { component: true layout: VALUE };
+
+  message ValueItemValue {
+    option (aster.common.v1.model) = { layout: VALUE };
+
+    enum ValueKind {
+      VALUE_UNSPECIFIED = 0;
+      VALUE_PROJECTS_READ = 1 [(aster.common.v1.spelling) = "projects:read"];
+      VALUE_WORK_ITEMS_READ = 2 [(aster.common.v1.spelling) = "work_items:read"];
+      VALUE_WORK_ITEMS_WRITE = 3 [(aster.common.v1.spelling) = "work_items:write"];
+      VALUE_EVENTS_READ = 4 [(aster.common.v1.spelling) = "events:read"];
+      VALUE_EVENTS_MANAGE = 5 [(aster.common.v1.spelling) = "events:manage"];
+    }
+
+    optional ValueKind value = 1;
+  }
+
+  repeated ValueItemValue value = 1 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":5,\"uniqueItems\":true}" }];
+}
+
+message ApplicationIdentity {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string kind = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"const\":\"application\"}" }];
+  optional string applicationId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string installationId = 3 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
+  optional string tenantId = 4 [(aster.common.v1.member) = { required: 4 alias: "Id" }];
+  optional string name = 5 [(aster.common.v1.member) = { required: 5 }];
+  ApplicationScopes scopes = 6 [(aster.common.v1.member) = { required: 6 }];
+}
+
+message EventType {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string type = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional int64 schemaVersion = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":1}" }];
+  repeated string fields = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional string requiredScope = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional string description = 5 [(aster.common.v1.member) = { required: 5 }];
+  map<string, google.protobuf.Value> dataSchema = 6 [(aster.common.v1.member) = { required: 6 open_object: true }];
+  map<string, google.protobuf.Value> example = 7 [(aster.common.v1.member) = { required: 7 open_object: true }];
+}
+
+message CreateEventSubscription {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string installationId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string projectId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  repeated string eventTypes = 3 [(aster.common.v1.member) = { required: 3 description: "Select types from the event catalog." rules: "{\"minItems\":1,\"uniqueItems\":true}" }];
+  optional string endpointUrl = 4 [(aster.common.v1.member) = { description: "Optional public HTTPS callback on port 443, with no credentials, query or fragment." rules: "{\"format\":\"uri\",\"maxLength\":2048}" }];
+}
+
+message EventSubscription {
+  option (aster.common.v1.model) = { component: true };
+
+  enum StatusKind {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_ACTIVE = 1 [(aster.common.v1.spelling) = "active"];
+    STATUS_PENDING_VERIFICATION = 2 [(aster.common.v1.spelling) = "pending_verification"];
+    STATUS_REVOKED = 3 [(aster.common.v1.spelling) = "revoked"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string installationId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string projectId = 3 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
+  repeated string eventTypes = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional string endpointUrl = 5 [(aster.common.v1.member) = { rules: "{\"format\":\"uri\"}" }];
+  optional StatusKind status = 6 [(aster.common.v1.member) = { required: 5 }];
+  optional string createdAt = 7 [(aster.common.v1.member) = { required: 6 rules: "{\"format\":\"date-time\"}" }];
+  optional string activatedAt = 8 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+  optional string revokedAt = 9 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+  optional string startCursor = 10;
+}
+
+message SubscriptionEvent {
+  option (aster.common.v1.model) = { component: true rules: "{\"if\":{\"required\":[\"type\"],\"properties\":{\"type\":{\"enum\":[\"work_item.cross_space_linked\",\"work_item.cross_space_unlinked\"]}}},\"then\":{\"properties\":{\"schema_version\":{\"const\":1},\"resource\":{\"properties\":{\"type\":{\"const\":\"cross_space_link\"}},\"not\":{\"required\":[\"revision\"]}},\"data\":{\"$ref\":\"#/components/schemas/CrossSpaceLinkEventData\"}}},\"allOf\":[{\"if\":{\"required\":[\"type\"],\"properties\":{\"type\":{\"const\":\"work_item.business_line_changed\"}}},\"then\":{\"properties\":{\"schema_version\":{\"const\":1},\"resource\":{\"properties\":{\"type\":{\"const\":\"work_item\"}}},\"data\":{\"$ref\":\"#/components/schemas/BusinessLineChangedEventData\"}}}},{\"if\":{\"required\":[\"type\"],\"properties\":{\"type\":{\"const\":\"work_item.roles_changed\"}}},\"then\":{\"properties\":{\"schema_version\":{\"const\":1},\"resource\":{\"properties\":{\"type\":{\"const\":\"work_item\"}}},\"data\":{\"type\":\"object\",\"required\":[\"roleIds\"],\"additionalProperties\":false,\"properties\":{\"roleIds\":{\"type\":\"array\",\"minItems\":1,\"maxItems\":80,\"uniqueItems\":true,\"items\":{\"$ref\":\"#/components/schemas/Id\"}}}}}}},{\"if\":{\"required\":[\"type\"],\"properties\":{\"type\":{\"const\":\"work_item.role_appearance_changed\"}}},\"then\":{\"properties\":{\"schema_version\":{\"const\":1},\"resource\":{\"properties\":{\"type\":{\"const\":\"work_item\"}}},\"data\":{\"$ref\":\"#/components/schemas/RecordRoleAppearanceChangedEventData\"}}}},{\"if\":{\"required\":[\"type\"],\"properties\":{\"type\":{\"const\":\"work_item.created\"}}},\"then\":{\"properties\":{\"data\":{\"properties\":{\"businessLineId\":{\"$ref\":\"#/components/schemas/Id\",\"description\":\"Present when the work item was created with a business line.\"},\"ownerId\":{\"$ref\":\"#/components/schemas/WorkItemId\",\"description\":\"Present when the work item has a visible parent.\"},\"origin\":{\"type\":\"string\",\"const\":\"import\",\"description\":\"Present when the work item was created by a bulk record import.\"},\"importId\":{\"$ref\":\"#/components/schemas/WorkItemId\",\"description\":\"Present when the work item was created by a bulk record import.\"}}}}}},{\"if\":{\"required\":[\"type\"],\"properties\":{\"type\":{\"const\":\"work_item.node_completed\"}}},\"then\":{\"properties\":{\"data\":{\"properties\":{\"confirmationOverridden\":{\"const\":true,\"description\":\"Present when a business line delegate explicitly completed the node.\"},\"completionTrigger\":{\"const\":\"deliverables\",\"description\":\"Present when the system completed the node after its required generated work items and configured prerequisites were satisfied.\"}}}}}},{\"if\":{\"required\":[\"type\"],\"properties\":{\"type\":{\"const\":\"work_item.node_returned\"}}},\"then\":{\"properties\":{\"data\":{\"properties\":{\"delegated\":{\"const\":true,\"description\":\"Present when the member used a business line grant to return the node.\"}}}}}},{\"if\":{\"required\":[\"type\"],\"properties\":{\"type\":{\"const\":\"work_item.assignees_changed\"}}},\"then\":{\"properties\":{\"schema_version\":{\"const\":1},\"resource\":{\"properties\":{\"type\":{\"const\":\"work_item\"}}},\"data\":{\"type\":\"object\",\"maxProperties\":0,\"description\":\"Re-read the work item for its current assignment. Member identifiers are omitted from the event.\"}}}},{\"if\":{\"required\":[\"type\"],\"properties\":{\"type\":{\"enum\":[\"work_item.followed\",\"work_item.unfollowed\"]}}},\"then\":{\"properties\":{\"schema_version\":{\"const\":1},\"resource\":{\"properties\":{\"type\":{\"const\":\"work_item\"}}},\"data\":{\"type\":\"object\",\"maxProperties\":0,\"description\":\"Follow relationship change without follower identity.\"}}}},{\"if\":{\"required\":[\"type\"],\"properties\":{\"type\":{\"const\":\"work_item.comment_mentioned\"}}},\"then\":{\"properties\":{\"schema_version\":{\"const\":1},\"resource\":{\"properties\":{\"type\":{\"const\":\"work_item\"}}},\"data\":{\"type\":\"object\",\"maxProperties\":0,\"description\":\"Redacted mention signal for the parent work item.\"}}}},{\"if\":{\"required\":[\"type\"],\"properties\":{\"type\":{\"const\":\"work_item.node_assignees_changed\"}}},\"then\":{\"properties\":{\"schema_version\":{\"const\":1},\"resource\":{\"properties\":{\"type\":{\"const\":\"work_item\"}}},\"data\":{\"type\":\"object\",\"required\":[\"nodeId\",\"workflowId\"],\"additionalProperties\":false,\"properties\":{\"nodeId\":{\"$ref\":\"#/components/schemas/Id\"},\"workflowId\":{\"$ref\":\"#/components/schemas/Id\"}}}}}},{\"if\":{\"required\":[\"type\"],\"properties\":{\"type\":{\"enum\":[\"work_item.review_element_trimmed\",\"work_item.review_element_added\"]}}},\"then\":{\"properties\":{\"schema_version\":{\"const\":1},\"resource\":{\"properties\":{\"type\":{\"const\":\"work_item\"},\"id\":{\"$ref\":\"#/components/schemas/WorkItemId\"}}},\"data\":{\"type\":\"object\",\"required\":[\"workflowId\",\"nodeId\",\"deliverableId\"],\"additionalProperties\":false,\"description\":\"Review element signals contain only identifiers and require project-wide visibility of the source, element and node.\",\"properties\":{\"workflowId\":{\"$ref\":\"#/components/schemas/Id\"},\"nodeId\":{\"$ref\":\"#/components/schemas/Id\"},\"deliverableId\":{\"$ref\":\"#/components/schemas/WorkItemId\"}}}}}},{\"if\":{\"required\":[\"type\"],\"properties\":{\"type\":{\"const\":\"work_item.review_issue_raised\"}}},\"then\":{\"properties\":{\"schema_version\":{\"const\":1},\"resource\":{\"properties\":{\"type\":{\"const\":\"work_item\"},\"id\":{\"$ref\":\"#/components/schemas/WorkItemId\"}}},\"data\":{\"type\":\"object\",\"required\":[\"workflowId\",\"nodeId\",\"issueRecordId\"],\"additionalProperties\":false,\"description\":\"Review issue signals require project-wide visibility of the source, issue, and originating node.\",\"properties\":{\"workflowId\":{\"$ref\":\"#/components/schemas/Id\"},\"nodeId\":{\"$ref\":\"#/components/schemas/Id\"},\"issueRecordId\":{\"$ref\":\"#/components/schemas/WorkItemId\"}}}}}},{\"if\":{\"required\":[\"type\"],\"properties\":{\"type\":{\"const\":\"work_item.import_completed\"}}},\"then\":{\"properties\":{\"schema_version\":{\"const\":1},\"resource\":{\"not\":{\"required\":[\"revision\"]},\"properties\":{\"type\":{\"const\":\"record_import\"},\"id\":{\"$ref\":\"#/components/schemas/WorkItemId\"}}},\"data\":{\"type\":\"object\",\"required\":[\"importId\",\"typeId\",\"status\",\"totalRows\",\"createdRows\",\"failedRows\",\"skippedRows\"],\"additionalProperties\":false,\"description\":\"Summary signal emitted when a queued bulk record import terminates. Requires project-wide visibility of the imported work item type.\",\"properties\":{\"importId\":{\"$ref\":\"#/components/schemas/WorkItemId\"},\"typeId\":{\"$ref\":\"#/components/schemas/Id\"},\"status\":{\"type\":\"string\",\"enum\":[\"succeeded\",\"partially_succeeded\",\"failed\",\"canceled\"]},\"totalRows\":{\"type\":\"integer\",\"minimum\":0},\"createdRows\":{\"type\":\"integer\",\"minimum\":0},\"failedRows\":{\"type\":\"integer\",\"minimum\":0},\"skippedRows\":{\"type\":\"integer\",\"minimum\":0}}}}}}]}" };
+
+  message ActorValue {
+    enum KindKind {
+      KIND_UNSPECIFIED = 0;
+      KIND_MEMBER = 1 [(aster.common.v1.spelling) = "member"];
+      KIND_APPLICATION = 2 [(aster.common.v1.spelling) = "application"];
+    }
+
+    optional KindKind kind = 1 [(aster.common.v1.member) = { required: 1 }];
+    optional string applicationId = 2 [(aster.common.v1.member) = { alias: "Id" }];
+    optional string installationId = 3 [(aster.common.v1.member) = { alias: "Id" }];
+  }
+
+  message ResourceValue {
+    option (aster.common.v1.model) = { rules: "{\"if\":{\"properties\":{\"type\":{\"const\":\"project_config\"}}},\"then\":{\"required\":[\"revision\"]},\"else\":{\"not\":{\"required\":[\"revision\"]}}}" };
+
+    enum TypeKind {
+      TYPE_UNSPECIFIED = 0;
+      TYPE_WORK_ITEM = 1 [(aster.common.v1.spelling) = "work_item"];
+      TYPE_PROJECT_CONFIG = 2 [(aster.common.v1.spelling) = "project_config"];
+      TYPE_RECORD_LINK = 3 [(aster.common.v1.spelling) = "record_link"];
+      TYPE_CROSS_SPACE_LINK = 4 [(aster.common.v1.spelling) = "cross_space_link"];
+      TYPE_RECORD_IMPORT = 5 [(aster.common.v1.spelling) = "record_import"];
+    }
+
+    optional TypeKind type = 1 [(aster.common.v1.member) = { required: 1 }];
+    optional string id = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+    optional int64 revision = 3 [(aster.common.v1.member) = { description: "The published project configuration revision. Work item events identify the record without its internal revision." alias: "Revision" }];
+  }
+
+  optional string event_id = 1 [json_name = "event_id", (aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string type = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional int64 schema_version = 3 [json_name = "schema_version", (aster.common.v1.member) = { required: 3 rules: "{\"minimum\":1}" }];
+  optional string occurred_at = 4 [json_name = "occurred_at", (aster.common.v1.member) = { required: 4 rules: "{\"format\":\"date-time\"}" }];
+  optional string tenant_id = 5 [json_name = "tenant_id", (aster.common.v1.member) = { required: 5 alias: "Id" }];
+  optional string project_id = 6 [json_name = "project_id", (aster.common.v1.member) = { required: 6 alias: "Id" }];
+  ActorValue actor = 7;
+  ResourceValue resource = 8 [(aster.common.v1.member) = { required: 7 }];
+  map<string, google.protobuf.Value> data = 9 [(aster.common.v1.member) = { required: 8 description: "Public schema-versioned event data for the catalog entry. Project configuration events provide a revision signal for refreshing the record schema." open_object: true }];
+}
+
+message EventFeedPage {
+  option (aster.common.v1.model) = { component: true };
+
+  repeated SubscriptionEvent items = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional string nextCursor = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional bool hasMore = 3 [(aster.common.v1.member) = { required: 3 }];
+}
+
+message WebhookDelivery {
+  option (aster.common.v1.model) = { component: true description: "The id is the callback's webhook-id and the required receiver deduplication key.\nAutomatic retries and manual redelivery reuse it. The timestamp and signature are computed on each attempt.\nThe eventId identifies the underlying event, which can have distinct deliveries to different subscriptions.\n" };
+
+  enum StatusKind {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_PENDING = 1 [(aster.common.v1.spelling) = "pending"];
+    STATUS_LEASED = 2 [(aster.common.v1.spelling) = "leased"];
+    STATUS_RETRYING = 3 [(aster.common.v1.spelling) = "retrying"];
+    STATUS_DELIVERED = 4 [(aster.common.v1.spelling) = "delivered"];
+    STATUS_FAILED = 5 [(aster.common.v1.spelling) = "failed"];
+    STATUS_CANCELED = 6 [(aster.common.v1.spelling) = "canceled"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string eventId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string eventType = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional StatusKind status = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional int64 attemptCount = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"minimum\":0}" }];
+  optional string createdAt = 6 [(aster.common.v1.member) = { required: 6 rules: "{\"format\":\"date-time\"}" }];
+  optional string occurredAt = 7 [(aster.common.v1.member) = { required: 7 rules: "{\"format\":\"date-time\"}" }];
+  optional string nextAttemptAt = 8 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+  optional string lastAttemptAt = 9 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+  optional string finishedAt = 10 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+  optional int64 lastStatusCode = 11 [(aster.common.v1.member) = { rules: "{\"minimum\":100,\"maximum\":599}" }];
+  optional string failureReason = 12;
+}
+
+message WebhookDeliveryPage {
+  option (aster.common.v1.model) = { component: true };
+
+  repeated WebhookDelivery items = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional string nextCursor = 2;
+}

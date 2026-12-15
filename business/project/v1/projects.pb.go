@@ -8,8 +8,8 @@ package projectv1
 
 import (
 	v11 "github.com/AsterLabsHQ/aster-proto/business/common/v1"
-	v12 "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
-	v1 "github.com/AsterLabsHQ/aster-proto/openapi/project/v1"
+	v1 "github.com/AsterLabsHQ/aster-proto/common/project/v1"
+	v12 "github.com/AsterLabsHQ/aster-proto/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -26,7 +26,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Symbols defined in public import of openapi/project/v1/projects.proto.
+// Symbols defined in public import of common/project/v1/projects.proto.
 
 type ListProjectsRequest = v1.ListProjectsRequest
 type ListProjectsReply = v1.ListProjectsReply
@@ -914,7 +914,7 @@ func (x *RestoreProjectFromRecycleBinRequest_BodyValue) GetRevision() *RestorePr
 
 type RestoreProjectFromRecycleBinRequest_BodyValue_RevisionValue struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Revision      *v11.Revision          `protobuf:"bytes,1,opt,name=revision,proto3" json:"revision,omitempty"`
+	Revision      *v12.Revision          `protobuf:"bytes,1,opt,name=revision,proto3" json:"revision,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -949,7 +949,7 @@ func (*RestoreProjectFromRecycleBinRequest_BodyValue_RevisionValue) Descriptor()
 	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{4, 0, 0}
 }
 
-func (x *RestoreProjectFromRecycleBinRequest_BodyValue_RevisionValue) GetRevision() *v11.Revision {
+func (x *RestoreProjectFromRecycleBinRequest_BodyValue_RevisionValue) GetRevision() *v12.Revision {
 	if x != nil {
 		return x.Revision
 	}
@@ -1048,7 +1048,7 @@ var File_business_project_v1_projects_proto protoreflect.FileDescriptor
 
 const file_business_project_v1_projects_proto_rawDesc = "" +
 	"\n" +
-	"\"business/project/v1/projects.proto\x12\x10aster.project.v1\x1a!openapi/project/v1/projects.proto\x1a\x1fbusiness/common/v1/models.proto\x1a business/project/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1eopenapi/common/v1/models.proto\x1a\x1fopenapi/common/v1/options.proto\"\xc1\x05\n" +
+	"\"business/project/v1/projects.proto\x12\x10aster.project.v1\x1a common/project/v1/projects.proto\x1a\x1fbusiness/common/v1/models.proto\x1a business/project/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x16common/v1/models.proto\x1a\x17common/v1/options.proto\"\xc1\x05\n" +
 	"\x14CreateProjectRequest\x12\xe6\x01\n" +
 	"\x0eidempotencyKey\x18\x01 \x01(\tB\xb7\x01\xd2\xf3\x18\xb2\x01:\xab\x01\b\x02*\xa6\x01Reuse the same request and key after a timeout. Scoped to the tenant and member. Different request parameters for the same successful key return idempotency_conflict.b\x02IdH\x00R\x0fIdempotency-Key\x88\x01\x01\x12D\n" +
 	"\x04body\x18\x02 \x01(\v20.aster.project.v1.CreateProjectRequest.BodyValueR\x04body\x1a\xe6\x02\n" +
@@ -1201,7 +1201,7 @@ var file_business_project_v1_projects_proto_goTypes = []any{
 	(*ProjectMember)(nil),                                               // 23: aster.project.v1.ProjectMember
 	(*v12.Member)(nil),                                                  // 24: aster.common.v1.Member
 	(*CreateProject)(nil),                                               // 25: aster.project.v1.CreateProject
-	(*v11.Revision)(nil),                                                // 26: aster.common.v1.Revision
+	(*v12.Revision)(nil),                                                // 26: aster.common.v1.Revision
 	(*v11.ProjectRole)(nil),                                             // 27: aster.common.v1.ProjectRole
 	(*v12.Project)(nil),                                                 // 28: aster.common.v1.Project
 	(*ProjectRecycleBinEntry)(nil),                                      // 29: aster.project.v1.ProjectRecycleBinEntry

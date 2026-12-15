@@ -8,8 +8,8 @@ package projectv1
 
 import (
 	v11 "github.com/AsterLabsHQ/aster-proto/business/common/v1"
-	v1 "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
-	v12 "github.com/AsterLabsHQ/aster-proto/openapi/project/v1"
+	v12 "github.com/AsterLabsHQ/aster-proto/common/project/v1"
+	v1 "github.com/AsterLabsHQ/aster-proto/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -2173,7 +2173,7 @@ func (x *RestoreSpaceFromRecycleBinRequest_BodyValue) GetRevision() *RestoreSpac
 
 type RestoreSpaceFromRecycleBinRequest_BodyValue_RevisionValue struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Revision      *v11.Revision          `protobuf:"bytes,1,opt,name=revision,proto3" json:"revision,omitempty"`
+	Revision      *v1.Revision           `protobuf:"bytes,1,opt,name=revision,proto3" json:"revision,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2208,7 +2208,7 @@ func (*RestoreSpaceFromRecycleBinRequest_BodyValue_RevisionValue) Descriptor() (
 	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{6, 0, 0}
 }
 
-func (x *RestoreSpaceFromRecycleBinRequest_BodyValue_RevisionValue) GetRevision() *v11.Revision {
+func (x *RestoreSpaceFromRecycleBinRequest_BodyValue_RevisionValue) GetRevision() *v1.Revision {
 	if x != nil {
 		return x.Revision
 	}
@@ -2399,7 +2399,7 @@ var File_business_project_v1_spaces_proto protoreflect.FileDescriptor
 
 const file_business_project_v1_spaces_proto_rawDesc = "" +
 	"\n" +
-	" business/project/v1/spaces.proto\x12\x10aster.project.v1\x1a\x1fbusiness/common/v1/models.proto\x1a business/project/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1eopenapi/common/v1/models.proto\x1a\x1fopenapi/project/v1/models.proto\x1a\x1fopenapi/common/v1/options.proto\"\x13\n" +
+	" business/project/v1/spaces.proto\x12\x10aster.project.v1\x1a\x1fbusiness/common/v1/models.proto\x1a business/project/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x16common/v1/models.proto\x1a\x1ecommon/project/v1/models.proto\x1a\x17common/v1/options.proto\"\x13\n" +
 	"\x11ListSpacesRequest\"H\n" +
 	"\x0fListSpacesReply\x125\n" +
 	"\x05items\x18\x01 \x03(\v2\x17.aster.project.v1.SpaceB\x06\xd2\xf3\x18\x02\b\x01R\x05items\"\xd6\x01\n" +
@@ -2808,7 +2808,7 @@ var file_business_project_v1_spaces_proto_goTypes = []any{
 	(*ReplaceBusinessLineNodeGrants)(nil),                             // 56: aster.project.v1.ReplaceBusinessLineNodeGrants
 	(*SpaceMember)(nil),                                               // 57: aster.project.v1.SpaceMember
 	(*v1.Member)(nil),                                                 // 58: aster.common.v1.Member
-	(*v11.Revision)(nil),                                              // 59: aster.common.v1.Revision
+	(*v1.Revision)(nil),                                               // 59: aster.common.v1.Revision
 	(*v11.PermissionGroupMemberIds)(nil),                              // 60: aster.common.v1.PermissionGroupMemberIds
 	(*v11.PermissionGroupDepartmentIds)(nil),                          // 61: aster.common.v1.PermissionGroupDepartmentIds
 	(*SpaceRole)(nil),                                                 // 62: aster.project.v1.SpaceRole

@@ -7,7 +7,7 @@
 package planningv1
 
 import (
-	_ "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
+	_ "github.com/AsterLabsHQ/aster-proto/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -427,7 +427,7 @@ var File_business_planning_v1_work_time_proto protoreflect.FileDescriptor
 
 const file_business_planning_v1_work_time_proto_rawDesc = "" +
 	"\n" +
-	"$business/planning/v1/work_time.proto\x12\x11aster.planning.v1\x1a!business/planning/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fopenapi/common/v1/options.proto\"\x9c\x03\n" +
+	"$business/planning/v1/work_time.proto\x12\x11aster.planning.v1\x1a!business/planning/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x17common/v1/options.proto\"\x9c\x03\n" +
 	"\x15ListMyWorkTimeRequest\x12;\n" +
 	"\tstartDate\x18\x01 \x01(\tB\x18\xd2\xf3\x18\x14:\x04\b\x01 \x01b\fWorkTimeDateH\x00R\tstartDate\x88\x01\x01\x127\n" +
 	"\aendDate\x18\x02 \x01(\tB\x18\xd2\xf3\x18\x14:\x04\b\x01 \x01b\fWorkTimeDateH\x01R\aendDate\x88\x01\x01\x12^\n" +

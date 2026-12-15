@@ -7,7 +7,7 @@
 package projectv1
 
 import (
-	_ "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
+	_ "github.com/AsterLabsHQ/aster-proto/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -1046,7 +1046,7 @@ var File_business_project_v1_notifications_proto protoreflect.FileDescriptor
 
 const file_business_project_v1_notifications_proto_rawDesc = "" +
 	"\n" +
-	"'business/project/v1/notifications.proto\x12\x10aster.project.v1\x1a business/project/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fopenapi/common/v1/options.proto\"\x9d\n" +
+	"'business/project/v1/notifications.proto\x12\x10aster.project.v1\x1a business/project/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x17common/v1/options.proto\"\x9d\n" +
 	"\n" +
 	"\x1eListMemberNotificationsRequest\x12^\n" +
 	"\x05limit\x18\x01 \x01(\x03BC\xd2\xf3\x18?\"({\"minimum\":1,\"maximum\":100,\"default\":50}:\x13\b\x01\x12\x0fRecordPageLimitH\x00R\x05limit\x88\x01\x01\x12o\n" +

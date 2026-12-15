@@ -3,7 +3,7 @@ syntax = "proto3";
 package aster.identity.v1;
 
 import "business/identity/v1/models.proto";
-import "openapi/common/v1/options.proto";
+import "common/v1/options.proto";
 
 option go_package = "github.com/AsterLabsHQ/aster-proto/business/support/agent/identity/v1;identityv1";
 

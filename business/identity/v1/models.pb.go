@@ -7,11 +7,10 @@
 package identityv1
 
 import (
-	v1 "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
-	v11 "github.com/AsterLabsHQ/aster-proto/openapi/identity/v1"
+	v1 "github.com/AsterLabsHQ/aster-proto/common/identity/v1"
+	v11 "github.com/AsterLabsHQ/aster-proto/common/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	structpb "google.golang.org/protobuf/types/known/structpb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -23,6 +22,96 @@ const (
 	// Verify that runtime/protoimpl is sufficiently up-to-date.
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
+
+// Symbols defined in public import of common/identity/v1/models.proto.
+
+type Health_StatusKind = v1.Health_StatusKind
+
+const Health_STATUS_UNSPECIFIED = v1.Health_STATUS_UNSPECIFIED
+const Health_STATUS_OK = v1.Health_STATUS_OK
+const Health_STATUS_UNAVAILABLE = v1.Health_STATUS_UNAVAILABLE
+
+var Health_StatusKind_name = v1.Health_StatusKind_name
+var Health_StatusKind_value = v1.Health_StatusKind_value
+
+type ApplicationScopes_ValueItemValue_ValueKind = v1.ApplicationScopes_ValueItemValue_ValueKind
+
+const ApplicationScopes_ValueItemValue_VALUE_UNSPECIFIED = v1.ApplicationScopes_ValueItemValue_VALUE_UNSPECIFIED
+const ApplicationScopes_ValueItemValue_VALUE_PROJECTS_READ = v1.ApplicationScopes_ValueItemValue_VALUE_PROJECTS_READ
+const ApplicationScopes_ValueItemValue_VALUE_WORK_ITEMS_READ = v1.ApplicationScopes_ValueItemValue_VALUE_WORK_ITEMS_READ
+const ApplicationScopes_ValueItemValue_VALUE_WORK_ITEMS_WRITE = v1.ApplicationScopes_ValueItemValue_VALUE_WORK_ITEMS_WRITE
+const ApplicationScopes_ValueItemValue_VALUE_EVENTS_READ = v1.ApplicationScopes_ValueItemValue_VALUE_EVENTS_READ
+const ApplicationScopes_ValueItemValue_VALUE_EVENTS_MANAGE = v1.ApplicationScopes_ValueItemValue_VALUE_EVENTS_MANAGE
+
+var ApplicationScopes_ValueItemValue_ValueKind_name = v1.ApplicationScopes_ValueItemValue_ValueKind_name
+var ApplicationScopes_ValueItemValue_ValueKind_value = v1.ApplicationScopes_ValueItemValue_ValueKind_value
+
+type EventSubscription_StatusKind = v1.EventSubscription_StatusKind
+
+const EventSubscription_STATUS_UNSPECIFIED = v1.EventSubscription_STATUS_UNSPECIFIED
+const EventSubscription_STATUS_ACTIVE = v1.EventSubscription_STATUS_ACTIVE
+const EventSubscription_STATUS_PENDING_VERIFICATION = v1.EventSubscription_STATUS_PENDING_VERIFICATION
+const EventSubscription_STATUS_REVOKED = v1.EventSubscription_STATUS_REVOKED
+
+var EventSubscription_StatusKind_name = v1.EventSubscription_StatusKind_name
+var EventSubscription_StatusKind_value = v1.EventSubscription_StatusKind_value
+
+type SubscriptionEvent_ActorValue_KindKind = v1.SubscriptionEvent_ActorValue_KindKind
+
+const SubscriptionEvent_ActorValue_KIND_UNSPECIFIED = v1.SubscriptionEvent_ActorValue_KIND_UNSPECIFIED
+const SubscriptionEvent_ActorValue_KIND_MEMBER = v1.SubscriptionEvent_ActorValue_KIND_MEMBER
+const SubscriptionEvent_ActorValue_KIND_APPLICATION = v1.SubscriptionEvent_ActorValue_KIND_APPLICATION
+
+var SubscriptionEvent_ActorValue_KindKind_name = v1.SubscriptionEvent_ActorValue_KindKind_name
+var SubscriptionEvent_ActorValue_KindKind_value = v1.SubscriptionEvent_ActorValue_KindKind_value
+
+type SubscriptionEvent_ResourceValue_TypeKind = v1.SubscriptionEvent_ResourceValue_TypeKind
+
+const SubscriptionEvent_ResourceValue_TYPE_UNSPECIFIED = v1.SubscriptionEvent_ResourceValue_TYPE_UNSPECIFIED
+const SubscriptionEvent_ResourceValue_TYPE_WORK_ITEM = v1.SubscriptionEvent_ResourceValue_TYPE_WORK_ITEM
+const SubscriptionEvent_ResourceValue_TYPE_PROJECT_CONFIG = v1.SubscriptionEvent_ResourceValue_TYPE_PROJECT_CONFIG
+const SubscriptionEvent_ResourceValue_TYPE_RECORD_LINK = v1.SubscriptionEvent_ResourceValue_TYPE_RECORD_LINK
+const SubscriptionEvent_ResourceValue_TYPE_CROSS_SPACE_LINK = v1.SubscriptionEvent_ResourceValue_TYPE_CROSS_SPACE_LINK
+const SubscriptionEvent_ResourceValue_TYPE_RECORD_IMPORT = v1.SubscriptionEvent_ResourceValue_TYPE_RECORD_IMPORT
+
+var SubscriptionEvent_ResourceValue_TypeKind_name = v1.SubscriptionEvent_ResourceValue_TypeKind_name
+var SubscriptionEvent_ResourceValue_TypeKind_value = v1.SubscriptionEvent_ResourceValue_TypeKind_value
+
+type WebhookDelivery_StatusKind = v1.WebhookDelivery_StatusKind
+
+const WebhookDelivery_STATUS_UNSPECIFIED = v1.WebhookDelivery_STATUS_UNSPECIFIED
+const WebhookDelivery_STATUS_PENDING = v1.WebhookDelivery_STATUS_PENDING
+const WebhookDelivery_STATUS_LEASED = v1.WebhookDelivery_STATUS_LEASED
+const WebhookDelivery_STATUS_RETRYING = v1.WebhookDelivery_STATUS_RETRYING
+const WebhookDelivery_STATUS_DELIVERED = v1.WebhookDelivery_STATUS_DELIVERED
+const WebhookDelivery_STATUS_FAILED = v1.WebhookDelivery_STATUS_FAILED
+const WebhookDelivery_STATUS_CANCELED = v1.WebhookDelivery_STATUS_CANCELED
+
+var WebhookDelivery_StatusKind_name = v1.WebhookDelivery_StatusKind_name
+var WebhookDelivery_StatusKind_value = v1.WebhookDelivery_StatusKind_value
+
+type BusinessLineChangedEventData = v1.BusinessLineChangedEventData
+type RecordRoleAppearanceChangedEventData = v1.RecordRoleAppearanceChangedEventData
+type CrossSpaceLinkEventData = v1.CrossSpaceLinkEventData
+type Health = v1.Health
+type ApplicationScopes = v1.ApplicationScopes
+type ApplicationIdentity = v1.ApplicationIdentity
+type EventType = v1.EventType
+type CreateEventSubscription = v1.CreateEventSubscription
+type EventSubscription = v1.EventSubscription
+type SubscriptionEvent = v1.SubscriptionEvent
+type EventFeedPage = v1.EventFeedPage
+type WebhookDelivery = v1.WebhookDelivery
+type WebhookDeliveryPage = v1.WebhookDeliveryPage
+type BusinessLineChangedEventData_PreviousBusinessLineIdValue = v1.BusinessLineChangedEventData_PreviousBusinessLineIdValue
+type BusinessLineChangedEventData_PreviousBusinessLineIdValue_Id = v1.BusinessLineChangedEventData_PreviousBusinessLineIdValue_Id
+type BusinessLineChangedEventData_PreviousBusinessLineIdValue_Null = v1.BusinessLineChangedEventData_PreviousBusinessLineIdValue_Null
+type BusinessLineChangedEventData_BusinessLineIdValue = v1.BusinessLineChangedEventData_BusinessLineIdValue
+type BusinessLineChangedEventData_BusinessLineIdValue_Id = v1.BusinessLineChangedEventData_BusinessLineIdValue_Id
+type BusinessLineChangedEventData_BusinessLineIdValue_Null = v1.BusinessLineChangedEventData_BusinessLineIdValue_Null
+type ApplicationScopes_ValueItemValue = v1.ApplicationScopes_ValueItemValue
+type SubscriptionEvent_ActorValue = v1.SubscriptionEvent_ActorValue
+type SubscriptionEvent_ResourceValue = v1.SubscriptionEvent_ResourceValue
 
 type AgentRunStatus_ValueKind int32
 
@@ -2477,7 +2566,7 @@ type OrganizationDepartmentDefinition struct {
 	Name          *string                                          `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
 	ParentKey     *OrganizationDepartmentDefinition_ParentKeyValue `protobuf:"bytes,3,opt,name=parentKey,proto3" json:"parentKey,omitempty"`
 	Active        *bool                                            `protobuf:"varint,4,opt,name=active,proto3,oneof" json:"active,omitempty"`
-	MemberIds     []*v1.Id                                         `protobuf:"bytes,5,rep,name=memberIds,proto3" json:"memberIds,omitempty"`
+	MemberIds     []*v11.Id                                        `protobuf:"bytes,5,rep,name=memberIds,proto3" json:"memberIds,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2540,7 +2629,7 @@ func (x *OrganizationDepartmentDefinition) GetActive() bool {
 	return false
 }
 
-func (x *OrganizationDepartmentDefinition) GetMemberIds() []*v1.Id {
+func (x *OrganizationDepartmentDefinition) GetMemberIds() []*v11.Id {
 	if x != nil {
 		return x.MemberIds
 	}
@@ -3707,7 +3796,7 @@ type CreateApplication struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Name          *string                `protobuf:"bytes,1,opt,name=name,proto3,oneof" json:"name,omitempty"`
 	Visibility    *ApplicationVisibility `protobuf:"bytes,2,opt,name=visibility,proto3" json:"visibility,omitempty"`
-	Scopes        *v11.ApplicationScopes `protobuf:"bytes,3,opt,name=scopes,proto3" json:"scopes,omitempty"`
+	Scopes        *v1.ApplicationScopes  `protobuf:"bytes,3,opt,name=scopes,proto3" json:"scopes,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3756,7 +3845,7 @@ func (x *CreateApplication) GetVisibility() *ApplicationVisibility {
 	return nil
 }
 
-func (x *CreateApplication) GetScopes() *v11.ApplicationScopes {
+func (x *CreateApplication) GetScopes() *v1.ApplicationScopes {
 	if x != nil {
 		return x.Scopes
 	}
@@ -3769,7 +3858,7 @@ type Application struct {
 	Name          *string                `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
 	OwnerTenantId *string                `protobuf:"bytes,3,opt,name=ownerTenantId,proto3,oneof" json:"ownerTenantId,omitempty"`
 	Visibility    *ApplicationVisibility `protobuf:"bytes,4,opt,name=visibility,proto3" json:"visibility,omitempty"`
-	Scopes        *v11.ApplicationScopes `protobuf:"bytes,5,opt,name=scopes,proto3" json:"scopes,omitempty"`
+	Scopes        *v1.ApplicationScopes  `protobuf:"bytes,5,opt,name=scopes,proto3" json:"scopes,omitempty"`
 	CreatedAt     *string                `protobuf:"bytes,6,opt,name=createdAt,proto3,oneof" json:"createdAt,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -3833,7 +3922,7 @@ func (x *Application) GetVisibility() *ApplicationVisibility {
 	return nil
 }
 
-func (x *Application) GetScopes() *v11.ApplicationScopes {
+func (x *Application) GetScopes() *v1.ApplicationScopes {
 	if x != nil {
 		return x.Scopes
 	}
@@ -3850,7 +3939,7 @@ func (x *Application) GetCreatedAt() string {
 type InstallApplication struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ApplicationId *string                `protobuf:"bytes,1,opt,name=applicationId,proto3,oneof" json:"applicationId,omitempty"`
-	Scopes        *v11.ApplicationScopes `protobuf:"bytes,2,opt,name=scopes,proto3" json:"scopes,omitempty"`
+	Scopes        *v1.ApplicationScopes  `protobuf:"bytes,2,opt,name=scopes,proto3" json:"scopes,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3892,7 +3981,7 @@ func (x *InstallApplication) GetApplicationId() string {
 	return ""
 }
 
-func (x *InstallApplication) GetScopes() *v11.ApplicationScopes {
+func (x *InstallApplication) GetScopes() *v1.ApplicationScopes {
 	if x != nil {
 		return x.Scopes
 	}
@@ -3905,7 +3994,7 @@ type ApplicationInstallation struct {
 	ApplicationId      *string                `protobuf:"bytes,2,opt,name=applicationId,proto3,oneof" json:"applicationId,omitempty"`
 	Name               *string                `protobuf:"bytes,3,opt,name=name,proto3,oneof" json:"name,omitempty"`
 	TenantId           *string                `protobuf:"bytes,4,opt,name=tenantId,proto3,oneof" json:"tenantId,omitempty"`
-	AuthorizedScopes   *v11.ApplicationScopes `protobuf:"bytes,5,opt,name=authorizedScopes,proto3" json:"authorizedScopes,omitempty"`
+	AuthorizedScopes   *v1.ApplicationScopes  `protobuf:"bytes,5,opt,name=authorizedScopes,proto3" json:"authorizedScopes,omitempty"`
 	CredentialRevision *int64                 `protobuf:"varint,6,opt,name=credentialRevision,proto3,oneof" json:"credentialRevision,omitempty"`
 	CreatedAt          *string                `protobuf:"bytes,7,opt,name=createdAt,proto3,oneof" json:"createdAt,omitempty"`
 	RevokedAt          *string                `protobuf:"bytes,8,opt,name=revokedAt,proto3,oneof" json:"revokedAt,omitempty"`
@@ -3971,7 +4060,7 @@ func (x *ApplicationInstallation) GetTenantId() string {
 	return ""
 }
 
-func (x *ApplicationInstallation) GetAuthorizedScopes() *v11.ApplicationScopes {
+func (x *ApplicationInstallation) GetAuthorizedScopes() *v1.ApplicationScopes {
 	if x != nil {
 		return x.AuthorizedScopes
 	}
@@ -4163,186 +4252,6 @@ func (x *ApplicationProjectGrant) GetRole() *ApplicationProjectRole {
 	return nil
 }
 
-type BusinessLineChangedEventData struct {
-	state                  protoimpl.MessageState                                    `protogen:"open.v1"`
-	PreviousBusinessLineId *BusinessLineChangedEventData_PreviousBusinessLineIdValue `protobuf:"bytes,1,opt,name=previousBusinessLineId,proto3" json:"previousBusinessLineId,omitempty"`
-	BusinessLineId         *BusinessLineChangedEventData_BusinessLineIdValue         `protobuf:"bytes,2,opt,name=businessLineId,proto3" json:"businessLineId,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
-}
-
-func (x *BusinessLineChangedEventData) Reset() {
-	*x = BusinessLineChangedEventData{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[54]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BusinessLineChangedEventData) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BusinessLineChangedEventData) ProtoMessage() {}
-
-func (x *BusinessLineChangedEventData) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[54]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BusinessLineChangedEventData.ProtoReflect.Descriptor instead.
-func (*BusinessLineChangedEventData) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{54}
-}
-
-func (x *BusinessLineChangedEventData) GetPreviousBusinessLineId() *BusinessLineChangedEventData_PreviousBusinessLineIdValue {
-	if x != nil {
-		return x.PreviousBusinessLineId
-	}
-	return nil
-}
-
-func (x *BusinessLineChangedEventData) GetBusinessLineId() *BusinessLineChangedEventData_BusinessLineIdValue {
-	if x != nil {
-		return x.BusinessLineId
-	}
-	return nil
-}
-
-type RecordRoleAppearanceChangedEventData struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	ActivatedRoleIds   []*v1.Id               `protobuf:"bytes,1,rep,name=activatedRoleIds,proto3" json:"activatedRoleIds,omitempty"`
-	DeactivatedRoleIds []*v1.Id               `protobuf:"bytes,2,rep,name=deactivatedRoleIds,proto3" json:"deactivatedRoleIds,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
-}
-
-func (x *RecordRoleAppearanceChangedEventData) Reset() {
-	*x = RecordRoleAppearanceChangedEventData{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[55]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RecordRoleAppearanceChangedEventData) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RecordRoleAppearanceChangedEventData) ProtoMessage() {}
-
-func (x *RecordRoleAppearanceChangedEventData) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[55]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RecordRoleAppearanceChangedEventData.ProtoReflect.Descriptor instead.
-func (*RecordRoleAppearanceChangedEventData) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{55}
-}
-
-func (x *RecordRoleAppearanceChangedEventData) GetActivatedRoleIds() []*v1.Id {
-	if x != nil {
-		return x.ActivatedRoleIds
-	}
-	return nil
-}
-
-func (x *RecordRoleAppearanceChangedEventData) GetDeactivatedRoleIds() []*v1.Id {
-	if x != nil {
-		return x.DeactivatedRoleIds
-	}
-	return nil
-}
-
-type CrossSpaceLinkEventData struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	RelationId      *string                `protobuf:"bytes,1,opt,name=relationId,proto3,oneof" json:"relationId,omitempty"`
-	SourceProjectId *string                `protobuf:"bytes,2,opt,name=sourceProjectId,proto3,oneof" json:"sourceProjectId,omitempty"`
-	SourceRecordId  *string                `protobuf:"bytes,3,opt,name=sourceRecordId,proto3,oneof" json:"sourceRecordId,omitempty"`
-	TargetProjectId *string                `protobuf:"bytes,4,opt,name=targetProjectId,proto3,oneof" json:"targetProjectId,omitempty"`
-	TargetRecordId  *string                `protobuf:"bytes,5,opt,name=targetRecordId,proto3,oneof" json:"targetRecordId,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
-}
-
-func (x *CrossSpaceLinkEventData) Reset() {
-	*x = CrossSpaceLinkEventData{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[56]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CrossSpaceLinkEventData) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CrossSpaceLinkEventData) ProtoMessage() {}
-
-func (x *CrossSpaceLinkEventData) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[56]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CrossSpaceLinkEventData.ProtoReflect.Descriptor instead.
-func (*CrossSpaceLinkEventData) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{56}
-}
-
-func (x *CrossSpaceLinkEventData) GetRelationId() string {
-	if x != nil && x.RelationId != nil {
-		return *x.RelationId
-	}
-	return ""
-}
-
-func (x *CrossSpaceLinkEventData) GetSourceProjectId() string {
-	if x != nil && x.SourceProjectId != nil {
-		return *x.SourceProjectId
-	}
-	return ""
-}
-
-func (x *CrossSpaceLinkEventData) GetSourceRecordId() string {
-	if x != nil && x.SourceRecordId != nil {
-		return *x.SourceRecordId
-	}
-	return ""
-}
-
-func (x *CrossSpaceLinkEventData) GetTargetProjectId() string {
-	if x != nil && x.TargetProjectId != nil {
-		return *x.TargetProjectId
-	}
-	return ""
-}
-
-func (x *CrossSpaceLinkEventData) GetTargetRecordId() string {
-	if x != nil && x.TargetRecordId != nil {
-		return *x.TargetRecordId
-	}
-	return ""
-}
-
 type AgentRuntimeResult_Fields2Value struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	KeyEpoch      *int64                 `protobuf:"varint,1,opt,name=keyEpoch,proto3,oneof" json:"keyEpoch,omitempty"`
@@ -4354,7 +4263,7 @@ type AgentRuntimeResult_Fields2Value struct {
 
 func (x *AgentRuntimeResult_Fields2Value) Reset() {
 	*x = AgentRuntimeResult_Fields2Value{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[57]
+	mi := &file_business_identity_v1_models_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4366,7 +4275,7 @@ func (x *AgentRuntimeResult_Fields2Value) String() string {
 func (*AgentRuntimeResult_Fields2Value) ProtoMessage() {}
 
 func (x *AgentRuntimeResult_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[57]
+	mi := &file_business_identity_v1_models_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4412,7 +4321,7 @@ type AgentIssuedRuntime_Fields2Value struct {
 
 func (x *AgentIssuedRuntime_Fields2Value) Reset() {
 	*x = AgentIssuedRuntime_Fields2Value{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[58]
+	mi := &file_business_identity_v1_models_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4424,7 +4333,7 @@ func (x *AgentIssuedRuntime_Fields2Value) String() string {
 func (*AgentIssuedRuntime_Fields2Value) ProtoMessage() {}
 
 func (x *AgentIssuedRuntime_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[58]
+	mi := &file_business_identity_v1_models_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4456,7 +4365,7 @@ type AgentRuntime_Fields2Value struct {
 
 func (x *AgentRuntime_Fields2Value) Reset() {
 	*x = AgentRuntime_Fields2Value{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[59]
+	mi := &file_business_identity_v1_models_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4468,7 +4377,7 @@ func (x *AgentRuntime_Fields2Value) String() string {
 func (*AgentRuntime_Fields2Value) ProtoMessage() {}
 
 func (x *AgentRuntime_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[59]
+	mi := &file_business_identity_v1_models_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4500,7 +4409,7 @@ type AgentTools_ToolsItemValue struct {
 
 func (x *AgentTools_ToolsItemValue) Reset() {
 	*x = AgentTools_ToolsItemValue{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[60]
+	mi := &file_business_identity_v1_models_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4512,7 +4421,7 @@ func (x *AgentTools_ToolsItemValue) String() string {
 func (*AgentTools_ToolsItemValue) ProtoMessage() {}
 
 func (x *AgentTools_ToolsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[60]
+	mi := &file_business_identity_v1_models_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4545,7 +4454,7 @@ type AgentPublication_Fields2Value struct {
 
 func (x *AgentPublication_Fields2Value) Reset() {
 	*x = AgentPublication_Fields2Value{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[61]
+	mi := &file_business_identity_v1_models_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4557,7 +4466,7 @@ func (x *AgentPublication_Fields2Value) String() string {
 func (*AgentPublication_Fields2Value) ProtoMessage() {}
 
 func (x *AgentPublication_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[61]
+	mi := &file_business_identity_v1_models_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4601,7 +4510,7 @@ type AgentSummary_Fields2Value struct {
 
 func (x *AgentSummary_Fields2Value) Reset() {
 	*x = AgentSummary_Fields2Value{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[62]
+	mi := &file_business_identity_v1_models_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4613,7 +4522,7 @@ func (x *AgentSummary_Fields2Value) String() string {
 func (*AgentSummary_Fields2Value) ProtoMessage() {}
 
 func (x *AgentSummary_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[62]
+	mi := &file_business_identity_v1_models_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4682,7 +4591,7 @@ type AgentDetail_Fields2Value struct {
 
 func (x *AgentDetail_Fields2Value) Reset() {
 	*x = AgentDetail_Fields2Value{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[63]
+	mi := &file_business_identity_v1_models_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4694,7 +4603,7 @@ func (x *AgentDetail_Fields2Value) String() string {
 func (*AgentDetail_Fields2Value) ProtoMessage() {}
 
 func (x *AgentDetail_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[63]
+	mi := &file_business_identity_v1_models_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4744,7 +4653,7 @@ type OrganizationDepartmentDefinition_ParentKeyValue struct {
 
 func (x *OrganizationDepartmentDefinition_ParentKeyValue) Reset() {
 	*x = OrganizationDepartmentDefinition_ParentKeyValue{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[64]
+	mi := &file_business_identity_v1_models_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4756,7 +4665,7 @@ func (x *OrganizationDepartmentDefinition_ParentKeyValue) String() string {
 func (*OrganizationDepartmentDefinition_ParentKeyValue) ProtoMessage() {}
 
 func (x *OrganizationDepartmentDefinition_ParentKeyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[64]
+	mi := &file_business_identity_v1_models_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4825,7 +4734,7 @@ type OrganizationDirectory_DepartmentsItemValue struct {
 
 func (x *OrganizationDirectory_DepartmentsItemValue) Reset() {
 	*x = OrganizationDirectory_DepartmentsItemValue{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[65]
+	mi := &file_business_identity_v1_models_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4837,7 +4746,7 @@ func (x *OrganizationDirectory_DepartmentsItemValue) String() string {
 func (*OrganizationDirectory_DepartmentsItemValue) ProtoMessage() {}
 
 func (x *OrganizationDirectory_DepartmentsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[65]
+	mi := &file_business_identity_v1_models_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4876,7 +4785,7 @@ type OrganizationDirectory_DepartmentsItemValue_Fields2Value struct {
 
 func (x *OrganizationDirectory_DepartmentsItemValue_Fields2Value) Reset() {
 	*x = OrganizationDirectory_DepartmentsItemValue_Fields2Value{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[66]
+	mi := &file_business_identity_v1_models_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4888,7 +4797,7 @@ func (x *OrganizationDirectory_DepartmentsItemValue_Fields2Value) String() strin
 func (*OrganizationDirectory_DepartmentsItemValue_Fields2Value) ProtoMessage() {}
 
 func (x *OrganizationDirectory_DepartmentsItemValue_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[66]
+	mi := &file_business_identity_v1_models_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4920,7 +4829,7 @@ type IssuedMemberAccessToken_Fields2Value struct {
 
 func (x *IssuedMemberAccessToken_Fields2Value) Reset() {
 	*x = IssuedMemberAccessToken_Fields2Value{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[67]
+	mi := &file_business_identity_v1_models_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4932,7 +4841,7 @@ func (x *IssuedMemberAccessToken_Fields2Value) String() string {
 func (*IssuedMemberAccessToken_Fields2Value) ProtoMessage() {}
 
 func (x *IssuedMemberAccessToken_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[67]
+	mi := &file_business_identity_v1_models_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4964,7 +4873,7 @@ type TenantMember_ProfileValue struct {
 
 func (x *TenantMember_ProfileValue) Reset() {
 	*x = TenantMember_ProfileValue{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[68]
+	mi := &file_business_identity_v1_models_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4976,7 +4885,7 @@ func (x *TenantMember_ProfileValue) String() string {
 func (*TenantMember_ProfileValue) ProtoMessage() {}
 
 func (x *TenantMember_ProfileValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[68]
+	mi := &file_business_identity_v1_models_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4999,179 +4908,11 @@ func (x *TenantMember_ProfileValue) GetTenantMemberProfile() *TenantMemberProfil
 	return nil
 }
 
-type BusinessLineChangedEventData_PreviousBusinessLineIdValue struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Types that are valid to be assigned to Variant:
-	//
-	//	*BusinessLineChangedEventData_PreviousBusinessLineIdValue_Id
-	//	*BusinessLineChangedEventData_PreviousBusinessLineIdValue_Null
-	Variant       isBusinessLineChangedEventData_PreviousBusinessLineIdValue_Variant `protobuf_oneof:"variant"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BusinessLineChangedEventData_PreviousBusinessLineIdValue) Reset() {
-	*x = BusinessLineChangedEventData_PreviousBusinessLineIdValue{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[69]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BusinessLineChangedEventData_PreviousBusinessLineIdValue) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BusinessLineChangedEventData_PreviousBusinessLineIdValue) ProtoMessage() {}
-
-func (x *BusinessLineChangedEventData_PreviousBusinessLineIdValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[69]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BusinessLineChangedEventData_PreviousBusinessLineIdValue.ProtoReflect.Descriptor instead.
-func (*BusinessLineChangedEventData_PreviousBusinessLineIdValue) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{54, 0}
-}
-
-func (x *BusinessLineChangedEventData_PreviousBusinessLineIdValue) GetVariant() isBusinessLineChangedEventData_PreviousBusinessLineIdValue_Variant {
-	if x != nil {
-		return x.Variant
-	}
-	return nil
-}
-
-func (x *BusinessLineChangedEventData_PreviousBusinessLineIdValue) GetId() string {
-	if x != nil {
-		if x, ok := x.Variant.(*BusinessLineChangedEventData_PreviousBusinessLineIdValue_Id); ok {
-			return x.Id
-		}
-	}
-	return ""
-}
-
-func (x *BusinessLineChangedEventData_PreviousBusinessLineIdValue) GetNull() structpb.NullValue {
-	if x != nil {
-		if x, ok := x.Variant.(*BusinessLineChangedEventData_PreviousBusinessLineIdValue_Null); ok {
-			return x.Null
-		}
-	}
-	return structpb.NullValue(0)
-}
-
-type isBusinessLineChangedEventData_PreviousBusinessLineIdValue_Variant interface {
-	isBusinessLineChangedEventData_PreviousBusinessLineIdValue_Variant()
-}
-
-type BusinessLineChangedEventData_PreviousBusinessLineIdValue_Id struct {
-	Id string `protobuf:"bytes,1,opt,name=id,proto3,oneof"`
-}
-
-type BusinessLineChangedEventData_PreviousBusinessLineIdValue_Null struct {
-	Null structpb.NullValue `protobuf:"varint,2,opt,name=null,proto3,enum=google.protobuf.NullValue,oneof"`
-}
-
-func (*BusinessLineChangedEventData_PreviousBusinessLineIdValue_Id) isBusinessLineChangedEventData_PreviousBusinessLineIdValue_Variant() {
-}
-
-func (*BusinessLineChangedEventData_PreviousBusinessLineIdValue_Null) isBusinessLineChangedEventData_PreviousBusinessLineIdValue_Variant() {
-}
-
-type BusinessLineChangedEventData_BusinessLineIdValue struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Types that are valid to be assigned to Variant:
-	//
-	//	*BusinessLineChangedEventData_BusinessLineIdValue_Id
-	//	*BusinessLineChangedEventData_BusinessLineIdValue_Null
-	Variant       isBusinessLineChangedEventData_BusinessLineIdValue_Variant `protobuf_oneof:"variant"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BusinessLineChangedEventData_BusinessLineIdValue) Reset() {
-	*x = BusinessLineChangedEventData_BusinessLineIdValue{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[70]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BusinessLineChangedEventData_BusinessLineIdValue) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BusinessLineChangedEventData_BusinessLineIdValue) ProtoMessage() {}
-
-func (x *BusinessLineChangedEventData_BusinessLineIdValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[70]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BusinessLineChangedEventData_BusinessLineIdValue.ProtoReflect.Descriptor instead.
-func (*BusinessLineChangedEventData_BusinessLineIdValue) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{54, 1}
-}
-
-func (x *BusinessLineChangedEventData_BusinessLineIdValue) GetVariant() isBusinessLineChangedEventData_BusinessLineIdValue_Variant {
-	if x != nil {
-		return x.Variant
-	}
-	return nil
-}
-
-func (x *BusinessLineChangedEventData_BusinessLineIdValue) GetId() string {
-	if x != nil {
-		if x, ok := x.Variant.(*BusinessLineChangedEventData_BusinessLineIdValue_Id); ok {
-			return x.Id
-		}
-	}
-	return ""
-}
-
-func (x *BusinessLineChangedEventData_BusinessLineIdValue) GetNull() structpb.NullValue {
-	if x != nil {
-		if x, ok := x.Variant.(*BusinessLineChangedEventData_BusinessLineIdValue_Null); ok {
-			return x.Null
-		}
-	}
-	return structpb.NullValue(0)
-}
-
-type isBusinessLineChangedEventData_BusinessLineIdValue_Variant interface {
-	isBusinessLineChangedEventData_BusinessLineIdValue_Variant()
-}
-
-type BusinessLineChangedEventData_BusinessLineIdValue_Id struct {
-	Id string `protobuf:"bytes,1,opt,name=id,proto3,oneof"`
-}
-
-type BusinessLineChangedEventData_BusinessLineIdValue_Null struct {
-	Null structpb.NullValue `protobuf:"varint,2,opt,name=null,proto3,enum=google.protobuf.NullValue,oneof"`
-}
-
-func (*BusinessLineChangedEventData_BusinessLineIdValue_Id) isBusinessLineChangedEventData_BusinessLineIdValue_Variant() {
-}
-
-func (*BusinessLineChangedEventData_BusinessLineIdValue_Null) isBusinessLineChangedEventData_BusinessLineIdValue_Variant() {
-}
-
 var File_business_identity_v1_models_proto protoreflect.FileDescriptor
 
 const file_business_identity_v1_models_proto_rawDesc = "" +
 	"\n" +
-	"!business/identity/v1/models.proto\x12\x11aster.identity.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1eopenapi/common/v1/models.proto\x1a openapi/identity/v1/models.proto\x1a\x1fopenapi/common/v1/options.proto\"\xfe\x01\n" +
+	"!business/identity/v1/models.proto\x12\x11aster.identity.v1\x1a\x16common/v1/models.proto\x1a\x1fcommon/identity/v1/models.proto\x1a\x17common/v1/options.proto\"\xfe\x01\n" +
 	"\vRuntimeUUID\x12\xb7\x01\n" +
 	"\x05value\x18\x01 \x01(\tB\x9b\x01\xd2\xf3\x18\x96\x01\"\x93\x01{\"format\":\"uuid\",\"pattern\":\"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$\",\"not\":{\"const\":\"00000000-0000-0000-0000-000000000000\"}}H\x00R\x05value\x88\x01\x01:+\xca\xf3\x18'\b\x01\x10\x01\"!Canonical lowercase nonzero UUID.B\b\n" +
 	"\x06_value\"\xa4\x04\n" +
@@ -5835,39 +5576,7 @@ const file_business_identity_v1_models_proto_rawDesc = "" +
 	"\x04role\x18\x03 \x01(\v2).aster.identity.v1.ApplicationProjectRoleB\x06\xd2\xf3\x18\x02\b\x03R\x04role:\x06\xca\xf3\x18\x02\b\x01B\x11\n" +
 	"\x0f_installationIdB\f\n" +
 	"\n" +
-	"_projectId\"\xd2\x04\n" +
-	"\x1cBusinessLineChangedEventData\x12\x8b\x01\n" +
-	"\x16previousBusinessLineId\x18\x01 \x01(\v2K.aster.identity.v1.BusinessLineChangedEventData.PreviousBusinessLineIdValueB\x06\xd2\xf3\x18\x02\b\x01R\x16previousBusinessLineId\x12s\n" +
-	"\x0ebusinessLineId\x18\x02 \x01(\v2C.aster.identity.v1.BusinessLineChangedEventData.BusinessLineIdValueB\x06\xd2\xf3\x18\x02\b\x02R\x0ebusinessLineId\x1a\x86\x01\n" +
-	"\x1bPreviousBusinessLineIdValue\x12\x1a\n" +
-	"\x02id\x18\x01 \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x00R\x02id\x128\n" +
-	"\x04null\x18\x02 \x01(\x0e2\x1a.google.protobuf.NullValueB\x06\xd2\xf3\x18\x02P\x01H\x00R\x04null:\x06\xca\xf3\x18\x02\x10\x03B\t\n" +
-	"\avariant\x1a~\n" +
-	"\x13BusinessLineIdValue\x12\x1a\n" +
-	"\x02id\x18\x01 \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x00R\x02id\x128\n" +
-	"\x04null\x18\x02 \x01(\x0e2\x1a.google.protobuf.NullValueB\x06\xd2\xf3\x18\x02P\x01H\x00R\x04null:\x06\xca\xf3\x18\x02\x10\x03B\t\n" +
-	"\avariant:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xac\x02\n" +
-	"$RecordRoleAppearanceChangedEventData\x12k\n" +
-	"\x10activatedRoleIds\x18\x01 \x03(\v2\x13.aster.common.v1.IdB*\xd2\xf3\x18&\b\x01\"\"{\"maxItems\":80,\"uniqueItems\":true}R\x10activatedRoleIds\x12o\n" +
-	"\x12deactivatedRoleIds\x18\x02 \x03(\v2\x13.aster.common.v1.IdB*\xd2\xf3\x18&\b\x02\"\"{\"maxItems\":80,\"uniqueItems\":true}R\x12deactivatedRoleIds:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xc7\x03\n" +
-	"\x17CrossSpaceLinkEventData\x12/\n" +
-	"\n" +
-	"relationId\x18\x01 \x01(\tB\n" +
-	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\n" +
-	"relationId\x88\x01\x01\x129\n" +
-	"\x0fsourceProjectId\x18\x02 \x01(\tB\n" +
-	"\xd2\xf3\x18\x06\b\x02b\x02IdH\x01R\x0fsourceProjectId\x88\x01\x01\x12?\n" +
-	"\x0esourceRecordId\x18\x03 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x03b\n" +
-	"WorkItemIdH\x02R\x0esourceRecordId\x88\x01\x01\x129\n" +
-	"\x0ftargetProjectId\x18\x04 \x01(\tB\n" +
-	"\xd2\xf3\x18\x06\b\x04b\x02IdH\x03R\x0ftargetProjectId\x88\x01\x01\x12?\n" +
-	"\x0etargetRecordId\x18\x05 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x05b\n" +
-	"WorkItemIdH\x04R\x0etargetRecordId\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\r\n" +
-	"\v_relationIdB\x12\n" +
-	"\x10_sourceProjectIdB\x11\n" +
-	"\x0f_sourceRecordIdB\x12\n" +
-	"\x10_targetProjectIdB\x11\n" +
-	"\x0f_targetRecordIdBDZBgithub.com/AsterLabsHQ/aster-proto/business/identity/v1;identityv1b\x06proto3"
+	"_projectIdBDZBgithub.com/AsterLabsHQ/aster-proto/business/identity/v1;identityv1P\x01b\x06proto3"
 
 var (
 	file_business_identity_v1_models_proto_rawDescOnce sync.Once
@@ -5882,94 +5591,88 @@ func file_business_identity_v1_models_proto_rawDescGZIP() []byte {
 }
 
 var file_business_identity_v1_models_proto_enumTypes = make([]protoimpl.EnumInfo, 12)
-var file_business_identity_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 71)
+var file_business_identity_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 66)
 var file_business_identity_v1_models_proto_goTypes = []any{
-	(AgentRunStatus_ValueKind)(0),                                    // 0: aster.identity.v1.AgentRunStatus.ValueKind
-	(StartAgentRunInput_ModeKind)(0),                                 // 1: aster.identity.v1.StartAgentRunInput.ModeKind
-	(AgentRun_TriggerKindKind)(0),                                    // 2: aster.identity.v1.AgentRun.TriggerKindKind
-	(AgentRun_ModeKind)(0),                                           // 3: aster.identity.v1.AgentRun.ModeKind
-	(AgentRunActivity_KindKind)(0),                                   // 4: aster.identity.v1.AgentRunActivity.KindKind
-	(AgentRunActivity_OriginKind)(0),                                 // 5: aster.identity.v1.AgentRunActivity.OriginKind
-	(AgentTools_ToolsItemValue_ValueKind)(0),                         // 6: aster.identity.v1.AgentTools.ToolsItemValue.ValueKind
-	(TenantMemberKind_ValueKind)(0),                                  // 7: aster.identity.v1.TenantMemberKind.ValueKind
-	(TenantMember_StatusKind)(0),                                     // 8: aster.identity.v1.TenantMember.StatusKind
-	(TenantMember_TenantRoleKind)(0),                                 // 9: aster.identity.v1.TenantMember.TenantRoleKind
-	(ApplicationVisibility_ValueKind)(0),                             // 10: aster.identity.v1.ApplicationVisibility.ValueKind
-	(ApplicationProjectRole_ValueKind)(0),                            // 11: aster.identity.v1.ApplicationProjectRole.ValueKind
-	(*RuntimeUUID)(nil),                                              // 12: aster.identity.v1.RuntimeUUID
-	(*AgentActionReceipt)(nil),                                       // 13: aster.identity.v1.AgentActionReceipt
-	(*AgentAnswerInput)(nil),                                         // 14: aster.identity.v1.AgentAnswerInput
-	(*AgentConfirmStoppedInput)(nil),                                 // 15: aster.identity.v1.AgentConfirmStoppedInput
-	(*AgentMutation)(nil),                                            // 16: aster.identity.v1.AgentMutation
-	(*AgentIssueInput)(nil),                                          // 17: aster.identity.v1.AgentIssueInput
-	(*AgentRunStatus)(nil),                                           // 18: aster.identity.v1.AgentRunStatus
-	(*StartAgentRunInput)(nil),                                       // 19: aster.identity.v1.StartAgentRunInput
-	(*AgentRun)(nil),                                                 // 20: aster.identity.v1.AgentRun
-	(*AgentRunPage)(nil),                                             // 21: aster.identity.v1.AgentRunPage
-	(*AgentRunActivityPage)(nil),                                     // 22: aster.identity.v1.AgentRunActivityPage
-	(*AgentRunActivity)(nil),                                         // 23: aster.identity.v1.AgentRunActivity
-	(*AgentRuntimeRevision)(nil),                                     // 24: aster.identity.v1.AgentRuntimeRevision
-	(*AgentRuntimeResult)(nil),                                       // 25: aster.identity.v1.AgentRuntimeResult
-	(*AgentRevocation)(nil),                                          // 26: aster.identity.v1.AgentRevocation
-	(*AgentIssuedRuntime)(nil),                                       // 27: aster.identity.v1.AgentIssuedRuntime
-	(*AgentRuntime)(nil),                                             // 28: aster.identity.v1.AgentRuntime
-	(*AgentRuntimes)(nil),                                            // 29: aster.identity.v1.AgentRuntimes
-	(*AgentLimit)(nil),                                               // 30: aster.identity.v1.AgentLimit
-	(*AgentLimits)(nil),                                              // 31: aster.identity.v1.AgentLimits
-	(*AgentLimitsInput)(nil),                                         // 32: aster.identity.v1.AgentLimitsInput
-	(*AgentDigest)(nil),                                              // 33: aster.identity.v1.AgentDigest
-	(*AgentSkill)(nil),                                               // 34: aster.identity.v1.AgentSkill
-	(*AgentTools)(nil),                                               // 35: aster.identity.v1.AgentTools
-	(*AgentConfigInput)(nil),                                         // 36: aster.identity.v1.AgentConfigInput
-	(*AgentPublication)(nil),                                         // 37: aster.identity.v1.AgentPublication
-	(*AgentSummary)(nil),                                             // 38: aster.identity.v1.AgentSummary
-	(*AgentDetail)(nil),                                              // 39: aster.identity.v1.AgentDetail
-	(*AgentList)(nil),                                                // 40: aster.identity.v1.AgentList
-	(*OrganizationDepartmentDefinition)(nil),                         // 41: aster.identity.v1.OrganizationDepartmentDefinition
-	(*OrganizationDirectoryInput)(nil),                               // 42: aster.identity.v1.OrganizationDirectoryInput
-	(*OrganizationDirectory)(nil),                                    // 43: aster.identity.v1.OrganizationDirectory
-	(*OrganizationReportingLines)(nil),                               // 44: aster.identity.v1.OrganizationReportingLines
-	(*OrganizationReportingLine)(nil),                                // 45: aster.identity.v1.OrganizationReportingLine
-	(*MemberSession)(nil),                                            // 46: aster.identity.v1.MemberSession
-	(*MemberLoginName)(nil),                                          // 47: aster.identity.v1.MemberLoginName
-	(*NewMemberPassword)(nil),                                        // 48: aster.identity.v1.NewMemberPassword
-	(*PasswordSetupToken)(nil),                                       // 49: aster.identity.v1.PasswordSetupToken
-	(*PasswordSetupInvitation)(nil),                                  // 50: aster.identity.v1.PasswordSetupInvitation
-	(*PasswordSetup)(nil),                                            // 51: aster.identity.v1.PasswordSetup
-	(*MemberAccessToken)(nil),                                        // 52: aster.identity.v1.MemberAccessToken
-	(*IssuedMemberAccessToken)(nil),                                  // 53: aster.identity.v1.IssuedMemberAccessToken
-	(*TenantMemberKind)(nil),                                         // 54: aster.identity.v1.TenantMemberKind
-	(*TenantProfile)(nil),                                            // 55: aster.identity.v1.TenantProfile
-	(*TenantMember)(nil),                                             // 56: aster.identity.v1.TenantMember
-	(*TenantMemberProfile)(nil),                                      // 57: aster.identity.v1.TenantMemberProfile
-	(*ApplicationVisibility)(nil),                                    // 58: aster.identity.v1.ApplicationVisibility
-	(*CreateApplication)(nil),                                        // 59: aster.identity.v1.CreateApplication
-	(*Application)(nil),                                              // 60: aster.identity.v1.Application
-	(*InstallApplication)(nil),                                       // 61: aster.identity.v1.InstallApplication
-	(*ApplicationInstallation)(nil),                                  // 62: aster.identity.v1.ApplicationInstallation
-	(*ApplicationInstallationCredential)(nil),                        // 63: aster.identity.v1.ApplicationInstallationCredential
-	(*ApplicationProjectRole)(nil),                                   // 64: aster.identity.v1.ApplicationProjectRole
-	(*ApplicationProjectGrant)(nil),                                  // 65: aster.identity.v1.ApplicationProjectGrant
-	(*BusinessLineChangedEventData)(nil),                             // 66: aster.identity.v1.BusinessLineChangedEventData
-	(*RecordRoleAppearanceChangedEventData)(nil),                     // 67: aster.identity.v1.RecordRoleAppearanceChangedEventData
-	(*CrossSpaceLinkEventData)(nil),                                  // 68: aster.identity.v1.CrossSpaceLinkEventData
-	(*AgentRuntimeResult_Fields2Value)(nil),                          // 69: aster.identity.v1.AgentRuntimeResult.Fields2Value
-	(*AgentIssuedRuntime_Fields2Value)(nil),                          // 70: aster.identity.v1.AgentIssuedRuntime.Fields2Value
-	(*AgentRuntime_Fields2Value)(nil),                                // 71: aster.identity.v1.AgentRuntime.Fields2Value
-	(*AgentTools_ToolsItemValue)(nil),                                // 72: aster.identity.v1.AgentTools.ToolsItemValue
-	(*AgentPublication_Fields2Value)(nil),                            // 73: aster.identity.v1.AgentPublication.Fields2Value
-	(*AgentSummary_Fields2Value)(nil),                                // 74: aster.identity.v1.AgentSummary.Fields2Value
-	(*AgentDetail_Fields2Value)(nil),                                 // 75: aster.identity.v1.AgentDetail.Fields2Value
-	(*OrganizationDepartmentDefinition_ParentKeyValue)(nil),          // 76: aster.identity.v1.OrganizationDepartmentDefinition.ParentKeyValue
-	(*OrganizationDirectory_DepartmentsItemValue)(nil),               // 77: aster.identity.v1.OrganizationDirectory.DepartmentsItemValue
-	(*OrganizationDirectory_DepartmentsItemValue_Fields2Value)(nil),  // 78: aster.identity.v1.OrganizationDirectory.DepartmentsItemValue.Fields2Value
-	(*IssuedMemberAccessToken_Fields2Value)(nil),                     // 79: aster.identity.v1.IssuedMemberAccessToken.Fields2Value
-	(*TenantMember_ProfileValue)(nil),                                // 80: aster.identity.v1.TenantMember.ProfileValue
-	(*BusinessLineChangedEventData_PreviousBusinessLineIdValue)(nil), // 81: aster.identity.v1.BusinessLineChangedEventData.PreviousBusinessLineIdValue
-	(*BusinessLineChangedEventData_BusinessLineIdValue)(nil),         // 82: aster.identity.v1.BusinessLineChangedEventData.BusinessLineIdValue
-	(*v1.Id)(nil),                                                    // 83: aster.common.v1.Id
-	(*v11.ApplicationScopes)(nil),                                    // 84: aster.identity.v1.ApplicationScopes
-	(structpb.NullValue)(0),                                          // 85: google.protobuf.NullValue
+	(AgentRunStatus_ValueKind)(0),                                   // 0: aster.identity.v1.AgentRunStatus.ValueKind
+	(StartAgentRunInput_ModeKind)(0),                                // 1: aster.identity.v1.StartAgentRunInput.ModeKind
+	(AgentRun_TriggerKindKind)(0),                                   // 2: aster.identity.v1.AgentRun.TriggerKindKind
+	(AgentRun_ModeKind)(0),                                          // 3: aster.identity.v1.AgentRun.ModeKind
+	(AgentRunActivity_KindKind)(0),                                  // 4: aster.identity.v1.AgentRunActivity.KindKind
+	(AgentRunActivity_OriginKind)(0),                                // 5: aster.identity.v1.AgentRunActivity.OriginKind
+	(AgentTools_ToolsItemValue_ValueKind)(0),                        // 6: aster.identity.v1.AgentTools.ToolsItemValue.ValueKind
+	(TenantMemberKind_ValueKind)(0),                                 // 7: aster.identity.v1.TenantMemberKind.ValueKind
+	(TenantMember_StatusKind)(0),                                    // 8: aster.identity.v1.TenantMember.StatusKind
+	(TenantMember_TenantRoleKind)(0),                                // 9: aster.identity.v1.TenantMember.TenantRoleKind
+	(ApplicationVisibility_ValueKind)(0),                            // 10: aster.identity.v1.ApplicationVisibility.ValueKind
+	(ApplicationProjectRole_ValueKind)(0),                           // 11: aster.identity.v1.ApplicationProjectRole.ValueKind
+	(*RuntimeUUID)(nil),                                             // 12: aster.identity.v1.RuntimeUUID
+	(*AgentActionReceipt)(nil),                                      // 13: aster.identity.v1.AgentActionReceipt
+	(*AgentAnswerInput)(nil),                                        // 14: aster.identity.v1.AgentAnswerInput
+	(*AgentConfirmStoppedInput)(nil),                                // 15: aster.identity.v1.AgentConfirmStoppedInput
+	(*AgentMutation)(nil),                                           // 16: aster.identity.v1.AgentMutation
+	(*AgentIssueInput)(nil),                                         // 17: aster.identity.v1.AgentIssueInput
+	(*AgentRunStatus)(nil),                                          // 18: aster.identity.v1.AgentRunStatus
+	(*StartAgentRunInput)(nil),                                      // 19: aster.identity.v1.StartAgentRunInput
+	(*AgentRun)(nil),                                                // 20: aster.identity.v1.AgentRun
+	(*AgentRunPage)(nil),                                            // 21: aster.identity.v1.AgentRunPage
+	(*AgentRunActivityPage)(nil),                                    // 22: aster.identity.v1.AgentRunActivityPage
+	(*AgentRunActivity)(nil),                                        // 23: aster.identity.v1.AgentRunActivity
+	(*AgentRuntimeRevision)(nil),                                    // 24: aster.identity.v1.AgentRuntimeRevision
+	(*AgentRuntimeResult)(nil),                                      // 25: aster.identity.v1.AgentRuntimeResult
+	(*AgentRevocation)(nil),                                         // 26: aster.identity.v1.AgentRevocation
+	(*AgentIssuedRuntime)(nil),                                      // 27: aster.identity.v1.AgentIssuedRuntime
+	(*AgentRuntime)(nil),                                            // 28: aster.identity.v1.AgentRuntime
+	(*AgentRuntimes)(nil),                                           // 29: aster.identity.v1.AgentRuntimes
+	(*AgentLimit)(nil),                                              // 30: aster.identity.v1.AgentLimit
+	(*AgentLimits)(nil),                                             // 31: aster.identity.v1.AgentLimits
+	(*AgentLimitsInput)(nil),                                        // 32: aster.identity.v1.AgentLimitsInput
+	(*AgentDigest)(nil),                                             // 33: aster.identity.v1.AgentDigest
+	(*AgentSkill)(nil),                                              // 34: aster.identity.v1.AgentSkill
+	(*AgentTools)(nil),                                              // 35: aster.identity.v1.AgentTools
+	(*AgentConfigInput)(nil),                                        // 36: aster.identity.v1.AgentConfigInput
+	(*AgentPublication)(nil),                                        // 37: aster.identity.v1.AgentPublication
+	(*AgentSummary)(nil),                                            // 38: aster.identity.v1.AgentSummary
+	(*AgentDetail)(nil),                                             // 39: aster.identity.v1.AgentDetail
+	(*AgentList)(nil),                                               // 40: aster.identity.v1.AgentList
+	(*OrganizationDepartmentDefinition)(nil),                        // 41: aster.identity.v1.OrganizationDepartmentDefinition
+	(*OrganizationDirectoryInput)(nil),                              // 42: aster.identity.v1.OrganizationDirectoryInput
+	(*OrganizationDirectory)(nil),                                   // 43: aster.identity.v1.OrganizationDirectory
+	(*OrganizationReportingLines)(nil),                              // 44: aster.identity.v1.OrganizationReportingLines
+	(*OrganizationReportingLine)(nil),                               // 45: aster.identity.v1.OrganizationReportingLine
+	(*MemberSession)(nil),                                           // 46: aster.identity.v1.MemberSession
+	(*MemberLoginName)(nil),                                         // 47: aster.identity.v1.MemberLoginName
+	(*NewMemberPassword)(nil),                                       // 48: aster.identity.v1.NewMemberPassword
+	(*PasswordSetupToken)(nil),                                      // 49: aster.identity.v1.PasswordSetupToken
+	(*PasswordSetupInvitation)(nil),                                 // 50: aster.identity.v1.PasswordSetupInvitation
+	(*PasswordSetup)(nil),                                           // 51: aster.identity.v1.PasswordSetup
+	(*MemberAccessToken)(nil),                                       // 52: aster.identity.v1.MemberAccessToken
+	(*IssuedMemberAccessToken)(nil),                                 // 53: aster.identity.v1.IssuedMemberAccessToken
+	(*TenantMemberKind)(nil),                                        // 54: aster.identity.v1.TenantMemberKind
+	(*TenantProfile)(nil),                                           // 55: aster.identity.v1.TenantProfile
+	(*TenantMember)(nil),                                            // 56: aster.identity.v1.TenantMember
+	(*TenantMemberProfile)(nil),                                     // 57: aster.identity.v1.TenantMemberProfile
+	(*ApplicationVisibility)(nil),                                   // 58: aster.identity.v1.ApplicationVisibility
+	(*CreateApplication)(nil),                                       // 59: aster.identity.v1.CreateApplication
+	(*Application)(nil),                                             // 60: aster.identity.v1.Application
+	(*InstallApplication)(nil),                                      // 61: aster.identity.v1.InstallApplication
+	(*ApplicationInstallation)(nil),                                 // 62: aster.identity.v1.ApplicationInstallation
+	(*ApplicationInstallationCredential)(nil),                       // 63: aster.identity.v1.ApplicationInstallationCredential
+	(*ApplicationProjectRole)(nil),                                  // 64: aster.identity.v1.ApplicationProjectRole
+	(*ApplicationProjectGrant)(nil),                                 // 65: aster.identity.v1.ApplicationProjectGrant
+	(*AgentRuntimeResult_Fields2Value)(nil),                         // 66: aster.identity.v1.AgentRuntimeResult.Fields2Value
+	(*AgentIssuedRuntime_Fields2Value)(nil),                         // 67: aster.identity.v1.AgentIssuedRuntime.Fields2Value
+	(*AgentRuntime_Fields2Value)(nil),                               // 68: aster.identity.v1.AgentRuntime.Fields2Value
+	(*AgentTools_ToolsItemValue)(nil),                               // 69: aster.identity.v1.AgentTools.ToolsItemValue
+	(*AgentPublication_Fields2Value)(nil),                           // 70: aster.identity.v1.AgentPublication.Fields2Value
+	(*AgentSummary_Fields2Value)(nil),                               // 71: aster.identity.v1.AgentSummary.Fields2Value
+	(*AgentDetail_Fields2Value)(nil),                                // 72: aster.identity.v1.AgentDetail.Fields2Value
+	(*OrganizationDepartmentDefinition_ParentKeyValue)(nil),         // 73: aster.identity.v1.OrganizationDepartmentDefinition.ParentKeyValue
+	(*OrganizationDirectory_DepartmentsItemValue)(nil),              // 74: aster.identity.v1.OrganizationDirectory.DepartmentsItemValue
+	(*OrganizationDirectory_DepartmentsItemValue_Fields2Value)(nil), // 75: aster.identity.v1.OrganizationDirectory.DepartmentsItemValue.Fields2Value
+	(*IssuedMemberAccessToken_Fields2Value)(nil),                    // 76: aster.identity.v1.IssuedMemberAccessToken.Fields2Value
+	(*TenantMember_ProfileValue)(nil),                               // 77: aster.identity.v1.TenantMember.ProfileValue
+	(*v11.Id)(nil),                                                  // 78: aster.common.v1.Id
+	(*v1.ApplicationScopes)(nil),                                    // 79: aster.identity.v1.ApplicationScopes
 }
 var file_business_identity_v1_models_proto_depIdxs = []int32{
 	0,  // 0: aster.identity.v1.AgentRunStatus.value:type_name -> aster.identity.v1.AgentRunStatus.ValueKind
@@ -5983,64 +5686,58 @@ var file_business_identity_v1_models_proto_depIdxs = []int32{
 	5,  // 8: aster.identity.v1.AgentRunActivity.origin:type_name -> aster.identity.v1.AgentRunActivity.OriginKind
 	18, // 9: aster.identity.v1.AgentRunActivity.status:type_name -> aster.identity.v1.AgentRunStatus
 	16, // 10: aster.identity.v1.AgentRuntimeResult.agentMutation:type_name -> aster.identity.v1.AgentMutation
-	69, // 11: aster.identity.v1.AgentRuntimeResult.fields2:type_name -> aster.identity.v1.AgentRuntimeResult.Fields2Value
+	66, // 11: aster.identity.v1.AgentRuntimeResult.fields2:type_name -> aster.identity.v1.AgentRuntimeResult.Fields2Value
 	25, // 12: aster.identity.v1.AgentRevocation.agentRuntimeResult:type_name -> aster.identity.v1.AgentRuntimeResult
 	25, // 13: aster.identity.v1.AgentIssuedRuntime.agentRuntimeResult:type_name -> aster.identity.v1.AgentRuntimeResult
-	70, // 14: aster.identity.v1.AgentIssuedRuntime.fields2:type_name -> aster.identity.v1.AgentIssuedRuntime.Fields2Value
+	67, // 14: aster.identity.v1.AgentIssuedRuntime.fields2:type_name -> aster.identity.v1.AgentIssuedRuntime.Fields2Value
 	25, // 15: aster.identity.v1.AgentRuntime.agentRuntimeResult:type_name -> aster.identity.v1.AgentRuntimeResult
-	71, // 16: aster.identity.v1.AgentRuntime.fields2:type_name -> aster.identity.v1.AgentRuntime.Fields2Value
+	68, // 16: aster.identity.v1.AgentRuntime.fields2:type_name -> aster.identity.v1.AgentRuntime.Fields2Value
 	28, // 17: aster.identity.v1.AgentRuntimes.items:type_name -> aster.identity.v1.AgentRuntime
-	72, // 18: aster.identity.v1.AgentTools.tools:type_name -> aster.identity.v1.AgentTools.ToolsItemValue
+	69, // 18: aster.identity.v1.AgentTools.tools:type_name -> aster.identity.v1.AgentTools.ToolsItemValue
 	34, // 19: aster.identity.v1.AgentConfigInput.skills:type_name -> aster.identity.v1.AgentSkill
 	35, // 20: aster.identity.v1.AgentConfigInput.mcp:type_name -> aster.identity.v1.AgentTools
 	16, // 21: aster.identity.v1.AgentPublication.agentMutation:type_name -> aster.identity.v1.AgentMutation
-	73, // 22: aster.identity.v1.AgentPublication.fields2:type_name -> aster.identity.v1.AgentPublication.Fields2Value
+	70, // 22: aster.identity.v1.AgentPublication.fields2:type_name -> aster.identity.v1.AgentPublication.Fields2Value
 	37, // 23: aster.identity.v1.AgentSummary.agentPublication:type_name -> aster.identity.v1.AgentPublication
-	74, // 24: aster.identity.v1.AgentSummary.fields2:type_name -> aster.identity.v1.AgentSummary.Fields2Value
+	71, // 24: aster.identity.v1.AgentSummary.fields2:type_name -> aster.identity.v1.AgentSummary.Fields2Value
 	38, // 25: aster.identity.v1.AgentDetail.agentSummary:type_name -> aster.identity.v1.AgentSummary
-	75, // 26: aster.identity.v1.AgentDetail.fields2:type_name -> aster.identity.v1.AgentDetail.Fields2Value
+	72, // 26: aster.identity.v1.AgentDetail.fields2:type_name -> aster.identity.v1.AgentDetail.Fields2Value
 	38, // 27: aster.identity.v1.AgentList.items:type_name -> aster.identity.v1.AgentSummary
-	76, // 28: aster.identity.v1.OrganizationDepartmentDefinition.parentKey:type_name -> aster.identity.v1.OrganizationDepartmentDefinition.ParentKeyValue
-	83, // 29: aster.identity.v1.OrganizationDepartmentDefinition.memberIds:type_name -> aster.common.v1.Id
+	73, // 28: aster.identity.v1.OrganizationDepartmentDefinition.parentKey:type_name -> aster.identity.v1.OrganizationDepartmentDefinition.ParentKeyValue
+	78, // 29: aster.identity.v1.OrganizationDepartmentDefinition.memberIds:type_name -> aster.common.v1.Id
 	41, // 30: aster.identity.v1.OrganizationDirectoryInput.departments:type_name -> aster.identity.v1.OrganizationDepartmentDefinition
 	44, // 31: aster.identity.v1.OrganizationDirectoryInput.reportingLines:type_name -> aster.identity.v1.OrganizationReportingLines
-	77, // 32: aster.identity.v1.OrganizationDirectory.departments:type_name -> aster.identity.v1.OrganizationDirectory.DepartmentsItemValue
+	74, // 32: aster.identity.v1.OrganizationDirectory.departments:type_name -> aster.identity.v1.OrganizationDirectory.DepartmentsItemValue
 	44, // 33: aster.identity.v1.OrganizationDirectory.reportingLines:type_name -> aster.identity.v1.OrganizationReportingLines
 	45, // 34: aster.identity.v1.OrganizationReportingLines.value:type_name -> aster.identity.v1.OrganizationReportingLine
 	52, // 35: aster.identity.v1.IssuedMemberAccessToken.memberAccessToken:type_name -> aster.identity.v1.MemberAccessToken
-	79, // 36: aster.identity.v1.IssuedMemberAccessToken.fields2:type_name -> aster.identity.v1.IssuedMemberAccessToken.Fields2Value
+	76, // 36: aster.identity.v1.IssuedMemberAccessToken.fields2:type_name -> aster.identity.v1.IssuedMemberAccessToken.Fields2Value
 	7,  // 37: aster.identity.v1.TenantMemberKind.value:type_name -> aster.identity.v1.TenantMemberKind.ValueKind
 	54, // 38: aster.identity.v1.TenantMember.kind:type_name -> aster.identity.v1.TenantMemberKind
 	8,  // 39: aster.identity.v1.TenantMember.status:type_name -> aster.identity.v1.TenantMember.StatusKind
 	9,  // 40: aster.identity.v1.TenantMember.tenantRole:type_name -> aster.identity.v1.TenantMember.TenantRoleKind
-	80, // 41: aster.identity.v1.TenantMember.profile:type_name -> aster.identity.v1.TenantMember.ProfileValue
+	77, // 41: aster.identity.v1.TenantMember.profile:type_name -> aster.identity.v1.TenantMember.ProfileValue
 	10, // 42: aster.identity.v1.ApplicationVisibility.value:type_name -> aster.identity.v1.ApplicationVisibility.ValueKind
 	58, // 43: aster.identity.v1.CreateApplication.visibility:type_name -> aster.identity.v1.ApplicationVisibility
-	84, // 44: aster.identity.v1.CreateApplication.scopes:type_name -> aster.identity.v1.ApplicationScopes
+	79, // 44: aster.identity.v1.CreateApplication.scopes:type_name -> aster.identity.v1.ApplicationScopes
 	58, // 45: aster.identity.v1.Application.visibility:type_name -> aster.identity.v1.ApplicationVisibility
-	84, // 46: aster.identity.v1.Application.scopes:type_name -> aster.identity.v1.ApplicationScopes
-	84, // 47: aster.identity.v1.InstallApplication.scopes:type_name -> aster.identity.v1.ApplicationScopes
-	84, // 48: aster.identity.v1.ApplicationInstallation.authorizedScopes:type_name -> aster.identity.v1.ApplicationScopes
+	79, // 46: aster.identity.v1.Application.scopes:type_name -> aster.identity.v1.ApplicationScopes
+	79, // 47: aster.identity.v1.InstallApplication.scopes:type_name -> aster.identity.v1.ApplicationScopes
+	79, // 48: aster.identity.v1.ApplicationInstallation.authorizedScopes:type_name -> aster.identity.v1.ApplicationScopes
 	62, // 49: aster.identity.v1.ApplicationInstallationCredential.installation:type_name -> aster.identity.v1.ApplicationInstallation
 	11, // 50: aster.identity.v1.ApplicationProjectRole.value:type_name -> aster.identity.v1.ApplicationProjectRole.ValueKind
 	64, // 51: aster.identity.v1.ApplicationProjectGrant.role:type_name -> aster.identity.v1.ApplicationProjectRole
-	81, // 52: aster.identity.v1.BusinessLineChangedEventData.previousBusinessLineId:type_name -> aster.identity.v1.BusinessLineChangedEventData.PreviousBusinessLineIdValue
-	82, // 53: aster.identity.v1.BusinessLineChangedEventData.businessLineId:type_name -> aster.identity.v1.BusinessLineChangedEventData.BusinessLineIdValue
-	83, // 54: aster.identity.v1.RecordRoleAppearanceChangedEventData.activatedRoleIds:type_name -> aster.common.v1.Id
-	83, // 55: aster.identity.v1.RecordRoleAppearanceChangedEventData.deactivatedRoleIds:type_name -> aster.common.v1.Id
-	6,  // 56: aster.identity.v1.AgentTools.ToolsItemValue.value:type_name -> aster.identity.v1.AgentTools.ToolsItemValue.ValueKind
-	34, // 57: aster.identity.v1.AgentDetail.Fields2Value.skills:type_name -> aster.identity.v1.AgentSkill
-	35, // 58: aster.identity.v1.AgentDetail.Fields2Value.mcp:type_name -> aster.identity.v1.AgentTools
-	41, // 59: aster.identity.v1.OrganizationDirectory.DepartmentsItemValue.organizationDepartmentDefinition:type_name -> aster.identity.v1.OrganizationDepartmentDefinition
-	78, // 60: aster.identity.v1.OrganizationDirectory.DepartmentsItemValue.fields2:type_name -> aster.identity.v1.OrganizationDirectory.DepartmentsItemValue.Fields2Value
-	57, // 61: aster.identity.v1.TenantMember.ProfileValue.tenantMemberProfile:type_name -> aster.identity.v1.TenantMemberProfile
-	85, // 62: aster.identity.v1.BusinessLineChangedEventData.PreviousBusinessLineIdValue.null:type_name -> google.protobuf.NullValue
-	85, // 63: aster.identity.v1.BusinessLineChangedEventData.BusinessLineIdValue.null:type_name -> google.protobuf.NullValue
-	64, // [64:64] is the sub-list for method output_type
-	64, // [64:64] is the sub-list for method input_type
-	64, // [64:64] is the sub-list for extension type_name
-	64, // [64:64] is the sub-list for extension extendee
-	0,  // [0:64] is the sub-list for field type_name
+	6,  // 52: aster.identity.v1.AgentTools.ToolsItemValue.value:type_name -> aster.identity.v1.AgentTools.ToolsItemValue.ValueKind
+	34, // 53: aster.identity.v1.AgentDetail.Fields2Value.skills:type_name -> aster.identity.v1.AgentSkill
+	35, // 54: aster.identity.v1.AgentDetail.Fields2Value.mcp:type_name -> aster.identity.v1.AgentTools
+	41, // 55: aster.identity.v1.OrganizationDirectory.DepartmentsItemValue.organizationDepartmentDefinition:type_name -> aster.identity.v1.OrganizationDepartmentDefinition
+	75, // 56: aster.identity.v1.OrganizationDirectory.DepartmentsItemValue.fields2:type_name -> aster.identity.v1.OrganizationDirectory.DepartmentsItemValue.Fields2Value
+	57, // 57: aster.identity.v1.TenantMember.ProfileValue.tenantMemberProfile:type_name -> aster.identity.v1.TenantMemberProfile
+	58, // [58:58] is the sub-list for method output_type
+	58, // [58:58] is the sub-list for method input_type
+	58, // [58:58] is the sub-list for extension type_name
+	58, // [58:58] is the sub-list for extension extendee
+	0,  // [0:58] is the sub-list for field type_name
 }
 
 func init() { file_business_identity_v1_models_proto_init() }
@@ -6090,35 +5787,26 @@ func file_business_identity_v1_models_proto_init() {
 	file_business_identity_v1_models_proto_msgTypes[51].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[52].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[53].OneofWrappers = []any{}
+	file_business_identity_v1_models_proto_msgTypes[54].OneofWrappers = []any{}
+	file_business_identity_v1_models_proto_msgTypes[55].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[56].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[57].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[58].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[59].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[60].OneofWrappers = []any{}
-	file_business_identity_v1_models_proto_msgTypes[61].OneofWrappers = []any{}
-	file_business_identity_v1_models_proto_msgTypes[62].OneofWrappers = []any{}
-	file_business_identity_v1_models_proto_msgTypes[63].OneofWrappers = []any{}
-	file_business_identity_v1_models_proto_msgTypes[64].OneofWrappers = []any{
+	file_business_identity_v1_models_proto_msgTypes[61].OneofWrappers = []any{
 		(*OrganizationDepartmentDefinition_ParentKeyValue_Id)(nil),
 		(*OrganizationDepartmentDefinition_ParentKeyValue_Case2)(nil),
 	}
-	file_business_identity_v1_models_proto_msgTypes[66].OneofWrappers = []any{}
-	file_business_identity_v1_models_proto_msgTypes[67].OneofWrappers = []any{}
-	file_business_identity_v1_models_proto_msgTypes[69].OneofWrappers = []any{
-		(*BusinessLineChangedEventData_PreviousBusinessLineIdValue_Id)(nil),
-		(*BusinessLineChangedEventData_PreviousBusinessLineIdValue_Null)(nil),
-	}
-	file_business_identity_v1_models_proto_msgTypes[70].OneofWrappers = []any{
-		(*BusinessLineChangedEventData_BusinessLineIdValue_Id)(nil),
-		(*BusinessLineChangedEventData_BusinessLineIdValue_Null)(nil),
-	}
+	file_business_identity_v1_models_proto_msgTypes[63].OneofWrappers = []any{}
+	file_business_identity_v1_models_proto_msgTypes[64].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_business_identity_v1_models_proto_rawDesc), len(file_business_identity_v1_models_proto_rawDesc)),
 			NumEnums:      12,
-			NumMessages:   71,
+			NumMessages:   66,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -7,8 +7,8 @@
 package insightsv1
 
 import (
-	_ "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
-	v1 "github.com/AsterLabsHQ/aster-proto/openapi/insights/v1"
+	v1 "github.com/AsterLabsHQ/aster-proto/common/insights/v1"
+	_ "github.com/AsterLabsHQ/aster-proto/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -25,7 +25,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Symbols defined in public import of openapi/insights/v1/search.proto.
+// Symbols defined in public import of common/insights/v1/search.proto.
 
 type GlobalSearchRequest = v1.GlobalSearchRequest
 type SuggestSearchRequest = v1.SuggestSearchRequest
@@ -122,7 +122,7 @@ var File_business_insights_v1_search_proto protoreflect.FileDescriptor
 
 const file_business_insights_v1_search_proto_rawDesc = "" +
 	"\n" +
-	"!business/insights/v1/search.proto\x12\x11aster.insights.v1\x1a openapi/insights/v1/search.proto\x1a!business/insights/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fopenapi/common/v1/options.proto\"\x1e\n" +
+	"!business/insights/v1/search.proto\x12\x11aster.insights.v1\x1a\x1fcommon/insights/v1/search.proto\x1a!business/insights/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x17common/v1/options.proto\"\x1e\n" +
 	"\x1cListRecentSearchItemsRequest\"\x95\x02\n" +
 	"\x1dRecordRecentSearchItemRequest\x12\xa8\x01\n" +
 	"\n" +

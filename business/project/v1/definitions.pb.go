@@ -7,7 +7,7 @@
 package projectv1
 
 import (
-	_ "github.com/AsterLabsHQ/aster-proto/openapi/common/v1"
+	_ "github.com/AsterLabsHQ/aster-proto/common/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -1075,7 +1075,7 @@ var File_business_project_v1_definitions_proto protoreflect.FileDescriptor
 
 const file_business_project_v1_definitions_proto_rawDesc = "" +
 	"\n" +
-	"%business/project/v1/definitions.proto\x12\x10aster.project.v1\x1a business/project/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fopenapi/common/v1/options.proto\"l\n" +
+	"%business/project/v1/definitions.proto\x12\x10aster.project.v1\x1a business/project/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x17common/v1/options.proto\"l\n" +
 	"\x1eGetProjectConfigurationRequest\x12<\n" +
 	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01B\f\n" +
 	"\n" +

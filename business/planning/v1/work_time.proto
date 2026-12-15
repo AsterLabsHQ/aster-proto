@@ -4,7 +4,7 @@ package aster.planning.v1;
 
 import "business/planning/v1/models.proto";
 import "google/api/annotations.proto";
-import "openapi/common/v1/options.proto";
+import "common/v1/options.proto";
 
 option go_package = "github.com/AsterLabsHQ/aster-proto/business/planning/v1;planningv1";
 
