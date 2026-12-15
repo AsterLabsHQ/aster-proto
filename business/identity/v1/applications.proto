@@ -1,0 +1,103 @@
+syntax = "proto3";
+
+package aster.identity.v1;
+
+import public "openapi/identity/v1/applications.proto";
+import "business/identity/v1/models.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "openapi/common/v1/options.proto";
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/business/identity/v1;identityv1";
+
+service BusinessApplicationsAPI {
+  rpc ListApplications(ListApplicationsRequest) returns (ListApplicationsReply) {
+    option (google.api.http) = { get: "/open/v1/applications" };
+    option (aster.common.v1.operation) = { id: "listApplications" status: 200 };
+  }
+  rpc CreateApplication(CreateApplicationRequest) returns (Application) {
+    option (google.api.http) = { post: "/open/v1/applications" body: "body" };
+    option (aster.common.v1.operation) = { id: "createApplication" status: 201 };
+  }
+  rpc ListApplicationInstallations(ListApplicationInstallationsRequest) returns (ListApplicationInstallationsReply) {
+    option (google.api.http) = { get: "/open/v1/application-installations" };
+    option (aster.common.v1.operation) = { id: "listApplicationInstallations" status: 200 };
+  }
+  rpc InstallApplication(InstallApplicationRequest) returns (ApplicationInstallationCredential) {
+    option (google.api.http) = { post: "/open/v1/application-installations" body: "body" };
+    option (aster.common.v1.operation) = { id: "installApplication" status: 201 response_component: "ApplicationCredential" };
+  }
+  rpc RotateApplicationSecret(RotateApplicationSecretRequest) returns (ApplicationInstallationCredential) {
+    option (google.api.http) = { post: "/open/v1/application-installations/{installationId}:rotate-secret" };
+    option (aster.common.v1.operation) = { id: "rotateApplicationSecret" status: 200 response_component: "ApplicationCredential" };
+  }
+  rpc UninstallApplication(UninstallApplicationRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { delete: "/open/v1/application-installations/{installationId}" };
+    option (aster.common.v1.operation) = { id: "uninstallApplication" status: 204 };
+  }
+  rpc ListApplicationProjectGrants(ListApplicationProjectGrantsRequest) returns (ListApplicationProjectGrantsReply) {
+    option (google.api.http) = { get: "/open/v1/application-installations/{installationId}/projects" };
+    option (aster.common.v1.operation) = { id: "listApplicationProjectGrants" status: 200 };
+  }
+  rpc SetApplicationProjectGrant(SetApplicationProjectGrantRequest) returns (ApplicationProjectGrant) {
+    option (google.api.http) = { put: "/open/v1/application-installations/{installationId}/projects/{projectId}" body: "body" };
+    option (aster.common.v1.operation) = { id: "setApplicationProjectGrant" status: 200 };
+  }
+  rpc RemoveApplicationProjectGrant(RemoveApplicationProjectGrantRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { delete: "/open/v1/application-installations/{installationId}/projects/{projectId}" };
+    option (aster.common.v1.operation) = { id: "removeApplicationProjectGrant" status: 204 };
+  }
+}
+
+message ListApplicationsRequest {}
+
+message ListApplicationsReply {
+  repeated Application items = 1 [(aster.common.v1.member) = { required: 1 }];
+}
+
+message CreateApplicationRequest {
+  CreateApplication body = 1;
+}
+
+message ListApplicationInstallationsRequest {}
+
+message ListApplicationInstallationsReply {
+  repeated ApplicationInstallation items = 1 [(aster.common.v1.member) = { required: 1 }];
+}
+
+message InstallApplicationRequest {
+  InstallApplication body = 1;
+}
+
+message RotateApplicationSecretRequest {
+  optional string installationId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "InstallationId" path_item: true required: true } alias: "Id" }];
+}
+
+message UninstallApplicationRequest {
+  optional string installationId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "InstallationId" path_item: true required: true } alias: "Id" }];
+}
+
+message ListApplicationProjectGrantsRequest {
+  optional string installationId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "InstallationId" path_item: true required: true } alias: "Id" }];
+}
+
+message ListApplicationProjectGrantsReply {
+  repeated ApplicationProjectGrant items = 1 [(aster.common.v1.member) = { required: 1 }];
+}
+
+message SetApplicationProjectGrantRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    ApplicationProjectRole role = 1 [(aster.common.v1.member) = { required: 1 }];
+  }
+
+  optional string installationId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "InstallationId" path_item: true required: true } alias: "Id" }];
+  optional string projectId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  BodyValue body = 3;
+}
+
+message RemoveApplicationProjectGrantRequest {
+  optional string installationId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "InstallationId" path_item: true required: true } alias: "Id" }];
+  optional string projectId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+}

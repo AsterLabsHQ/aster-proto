@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package aster.planning.v1;
+
+import public "openapi/planning/v1/baselines.proto";
+import "business/planning/v1/models.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "openapi/planning/v1/models.proto";
+import "openapi/common/v1/options.proto";
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/business/planning/v1;planningv1";
+
+service BusinessBaselinesAPI {
+  rpc CreateRecordPlanBaseline(CreateRecordPlanBaselineRequest) returns (RecordPlanBaselineSummary) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}/plan/baselines" body: "body" };
+    option (aster.common.v1.operation) = { id: "createRecordPlanBaseline" status: 201 };
+  }
+  rpc UpdateRecordPlanBaseline(UpdateRecordPlanBaselineRequest) returns (RecordPlanBaselineSummary) {
+    option (google.api.http) = { patch: "/open/v1/projects/{projectId}/records/{recordId}/plan/baselines/{baselineId}" body: "body" };
+    option (aster.common.v1.operation) = { id: "updateRecordPlanBaseline" status: 200 };
+  }
+  rpc DeleteRecordPlanBaseline(DeleteRecordPlanBaselineRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { delete: "/open/v1/projects/{projectId}/records/{recordId}/plan/baselines/{baselineId}" };
+    option (aster.common.v1.operation) = { id: "deleteRecordPlanBaseline" status: 204 };
+  }
+  rpc BatchCreateRecordPlanBaselines(BatchCreateRecordPlanBaselinesRequest) returns (BatchCreateRecordPlanBaselinesResult) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/plan-baselines:batch-create" body: "body" };
+    option (aster.common.v1.operation) = { id: "batchCreateRecordPlanBaselines" status: 200 };
+  }
+}
+
+message CreateRecordPlanBaselineRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+  CreateRecordPlanBaselineInput body = 3;
+}
+
+message UpdateRecordPlanBaselineRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+  optional string baselineId = 3 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+  UpdateRecordPlanBaselineInput body = 4;
+}
+
+message DeleteRecordPlanBaselineRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+  optional string baselineId = 3 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+}
+
+message BatchCreateRecordPlanBaselinesRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  BatchCreateRecordPlanBaselinesInput body = 2;
+}

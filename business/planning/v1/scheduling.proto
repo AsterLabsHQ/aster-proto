@@ -1,0 +1,106 @@
+syntax = "proto3";
+
+package aster.planning.v1;
+
+import public "openapi/planning/v1/scheduling.proto";
+import "business/planning/v1/models.proto";
+import "google/api/annotations.proto";
+import "openapi/planning/v1/models.proto";
+import "openapi/common/v1/options.proto";
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/business/planning/v1;planningv1";
+
+service BusinessSchedulingAPI {
+  rpc GetProjectCrossProjectDateRuleBindings(GetProjectCrossProjectDateRuleBindingsRequest) returns (ProjectCrossProjectDateRuleBindings) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/cross-project-date-rule-bindings" };
+    option (aster.common.v1.operation) = { id: "getProjectCrossProjectDateRuleBindings" status: 200 };
+  }
+  rpc ReplaceProjectCrossProjectDateRuleBindings(ReplaceProjectCrossProjectDateRuleBindingsRequest) returns (ProjectCrossProjectDateRuleBindings) {
+    option (google.api.http) = { put: "/open/v1/projects/{projectId}/cross-project-date-rule-bindings" body: "body" };
+    option (aster.common.v1.operation) = { id: "replaceProjectCrossProjectDateRuleBindings" status: 200 };
+  }
+  rpc PreviewCrossProjectPlanSchedule(PreviewCrossProjectPlanScheduleRequest) returns (CrossProjectPlanSchedulePreview) {
+    option (google.api.http) = { post: "/open/v1/cross-project-plan-schedules:preview" body: "body" };
+    option (aster.common.v1.operation) = { id: "previewCrossProjectPlanSchedule" status: 200 };
+  }
+  rpc ApplyCrossProjectPlanSchedule(ApplyCrossProjectPlanScheduleRequest) returns (CrossProjectPlanScheduleApplyResult) {
+    option (google.api.http) = { post: "/open/v1/cross-project-plan-schedules:apply" body: "body" };
+    option (aster.common.v1.operation) = { id: "applyCrossProjectPlanSchedule" status: 200 };
+  }
+  rpc UndoCrossProjectPlanSchedule(UndoCrossProjectPlanScheduleRequest) returns (CrossProjectPlanScheduleApplyResult) {
+    option (google.api.http) = { post: "/open/v1/cross-project-plan-schedules:undo" body: "body" };
+    option (aster.common.v1.operation) = { id: "undoCrossProjectPlanSchedule" status: 200 };
+  }
+  rpc DiscoverRecordPlanScheduleScope(DiscoverRecordPlanScheduleScopeRequest) returns (RecordPlanScheduleScope) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/records/{recordId}/plan/schedule-scope" };
+    option (aster.common.v1.operation) = { id: "discoverRecordPlanScheduleScope" status: 200 };
+  }
+  rpc PreviewRecordPlanSchedule(PreviewRecordPlanScheduleRequest) returns (RecordPlanSchedulePreview) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}/plan/schedule:preview" body: "body" };
+    option (aster.common.v1.operation) = { id: "previewRecordPlanSchedule" status: 200 };
+  }
+  rpc ApplyRecordPlanSchedule(ApplyRecordPlanScheduleRequest) returns (RecordPlanScheduleApplyResult) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}/plan/schedule:apply" body: "body" };
+    option (aster.common.v1.operation) = { id: "applyRecordPlanSchedule" status: 200 };
+  }
+  rpc UndoRecordPlanSchedule(UndoRecordPlanScheduleRequest) returns (RecordPlanScheduleApplyResult) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}/plan/schedule:undo" body: "body" };
+    option (aster.common.v1.operation) = { id: "undoRecordPlanSchedule" status: 200 };
+  }
+}
+
+message GetProjectCrossProjectDateRuleBindingsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+}
+
+message ReplaceProjectCrossProjectDateRuleBindingsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  ReplaceProjectCrossProjectDateRuleBindingsInput body = 2;
+}
+
+message PreviewCrossProjectPlanScheduleRequest {
+  CrossProjectPlanScheduleInput body = 1;
+}
+
+message ApplyCrossProjectPlanScheduleRequest {
+  ApplyCrossProjectPlanScheduleInput body = 1;
+}
+
+message UndoCrossProjectPlanScheduleRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string applicationId = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\",\"pattern\":\"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$\"}" }];
+  }
+
+  BodyValue body = 1;
+}
+
+message DiscoverRecordPlanScheduleScopeRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true description: "Root work item of the starting plan." } alias: "WorkItemId" }];
+}
+
+message PreviewRecordPlanScheduleRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+  RecordPlanScheduleInput body = 3;
+}
+
+message ApplyRecordPlanScheduleRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+  ApplyRecordPlanScheduleInput body = 3;
+}
+
+message UndoRecordPlanScheduleRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string applicationId = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
+  }
+
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+  BodyValue body = 3;
+}

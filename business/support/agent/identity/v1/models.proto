@@ -1,0 +1,262 @@
+syntax = "proto3";
+
+package aster.identity.v1;
+
+import "business/identity/v1/models.proto";
+import "openapi/common/v1/options.proto";
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/business/support/agent/identity/v1;identityv1";
+
+message RuntimeMetadata {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string requestId = 1 [(aster.common.v1.member) = { required: 1 description: "Same as X-Request-ID." }];
+  optional string serverTime = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"format\":\"date-time\"}" }];
+}
+
+message RuntimeRegistrationInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional int64 protocolVersion = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"const\":1}" }];
+  repeated AgentConfigName profiles = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"uniqueItems\":true,\"minItems\":1,\"maxItems\":64}" }];
+  repeated AgentConfigName models = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"uniqueItems\":true,\"minItems\":1,\"maxItems\":64}" }];
+  repeated AgentConfigName tools = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"uniqueItems\":true,\"maxItems\":64}" }];
+}
+
+message RuntimeRegistration {
+  option (aster.common.v1.model) = { component: true implicit_object: true };
+
+  message Fields2Value {
+    optional string runtimeId = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
+    optional int64 keyEpoch = 2 [(aster.common.v1.member) = { required: 2 alias: "Revision" }];
+    optional int64 heartbeatSeconds = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minimum\":1}" }];
+    optional int64 leaseSeconds = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"minimum\":1}" }];
+  }
+
+  RuntimeMetadata runtimeMetadata = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
+}
+
+message RuntimeAttemptRef {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string projectId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string runId = 2 [(aster.common.v1.member) = { required: 2 alias: "AgentRunId" }];
+  optional int64 attempt = 3 [(aster.common.v1.member) = { required: 3 alias: "AgentLimit" }];
+}
+
+message RuntimeHeartbeatInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated RuntimeAttemptRef attempts = 1 [(aster.common.v1.member) = { required: 1 item_rules: "{\"unevaluatedProperties\":false}" rules: "{\"maxItems\":128,\"uniqueItems\":true}" }];
+}
+
+message RuntimeHeartbeat {
+  option (aster.common.v1.model) = { component: true implicit_object: true };
+
+  message Fields2Value {
+    repeated RuntimeAttemptRef stop = 1 [(aster.common.v1.member) = { required: 1 }];
+  }
+
+  RuntimeMetadata runtimeMetadata = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
+}
+
+message RuntimeClaimInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string claimKey = 1 [(aster.common.v1.member) = { required: 1 alias: "RuntimeUUID" }];
+}
+
+message RuntimeActionReceipt {
+  option (aster.common.v1.model) = { component: true implicit_object: true };
+
+  RuntimeMetadata runtimeMetadata = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  AgentActionReceipt agentActionReceipt = 2 [(aster.common.v1.member) = { all_of: 2 }];
+}
+
+message AgentAskInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string question = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":1}" }];
+}
+
+message AgentStoppedInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+}
+
+message AgentActivitiesInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  message ItemsItemValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    enum KindKind {
+      KIND_UNSPECIFIED = 0;
+      KIND_PLAN = 1 [(aster.common.v1.spelling) = "plan"];
+      KIND_TOOL = 2 [(aster.common.v1.spelling) = "tool"];
+      KIND_PROGRESS = 3 [(aster.common.v1.spelling) = "progress"];
+      KIND_ERROR = 4 [(aster.common.v1.spelling) = "error"];
+    }
+
+    optional KindKind kind = 1 [(aster.common.v1.member) = { required: 1 }];
+    optional string summary = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minLength\":1,\"maxLength\":8192}" }];
+  }
+
+  repeated ItemsItemValue items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minItems\":1,\"maxItems\":50}" }];
+}
+
+message AgentUsageInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"dependentRequired\":{\"costMicros\":[\"currency\"],\"currency\":[\"costMicros\"]}}" };
+
+  optional int64 sampleNo = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
+  optional int64 inputTokens = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  optional int64 outputTokens = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  optional int64 costMicros = 4 [(aster.common.v1.member) = { rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  optional string currency = 5 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[A-Z]{3}$\"}" }];
+}
+
+message AgentFinishInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum StatusKind {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_COMPLETED = 1 [(aster.common.v1.spelling) = "completed"];
+    STATUS_FAILED = 2 [(aster.common.v1.spelling) = "failed"];
+    STATUS_ABANDONED = 3 [(aster.common.v1.spelling) = "abandoned"];
+    STATUS_PREPARE_FAILED = 4 [(aster.common.v1.spelling) = "prepare_failed"];
+  }
+
+  optional StatusKind status = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional string reason = 2;
+  optional string summary = 3;
+  AgentUsageInput usage = 4;
+}
+
+message AgentResumeInfo {
+  option (aster.common.v1.model) = { component: true };
+
+  optional int64 questionSeq = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
+  optional int64 answerSeq = 2 [(aster.common.v1.member) = { required: 2 alias: "Revision" }];
+}
+
+message RuntimeClaim {
+  option (aster.common.v1.model) = { component: true implicit_object: true };
+
+  message Fields3Value {
+    optional int64 configVersion = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
+    optional string configDigest = 2 [(aster.common.v1.member) = { required: 2 alias: "AgentDigest" }];
+    optional string profile = 3 [(aster.common.v1.member) = { required: 3 alias: "AgentConfigName" }];
+    repeated AgentSkill skills = 4 [(aster.common.v1.member) = { required: 4 }];
+    AgentResumeInfo resume = 5;
+    optional string leaseUntil = 6 [(aster.common.v1.member) = { required: 5 rules: "{\"format\":\"date-time\"}" }];
+    optional string deadlineAt = 7 [(aster.common.v1.member) = { required: 6 rules: "{\"format\":\"date-time\"}" }];
+  }
+
+  RuntimeMetadata runtimeMetadata = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  RuntimeAttemptRef runtimeAttemptRef = 2 [(aster.common.v1.member) = { all_of: 2 }];
+  Fields3Value fields3 = 3 [(aster.common.v1.member) = { all_of: 3 }];
+}
+
+message RuntimeStartInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string configDigest = 1 [(aster.common.v1.member) = { required: 1 alias: "AgentDigest" }];
+}
+
+message RuntimeRotateInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional int64 expectedTokenEpoch = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
+}
+
+message RuntimeRenewInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional int64 heartbeatSeq = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
+}
+
+message RuntimeAttemptStatus {
+  option (aster.common.v1.model) = { component: true implicit_object: true };
+
+  message Fields3Value {
+    enum StatusKind {
+      STATUS_UNSPECIFIED = 0;
+      STATUS_CLAIMED = 1 [(aster.common.v1.spelling) = "claimed"];
+      STATUS_RUNNING = 2 [(aster.common.v1.spelling) = "running"];
+      STATUS_RELEASED = 3 [(aster.common.v1.spelling) = "released"];
+    }
+
+    optional StatusKind status = 1 [(aster.common.v1.member) = { required: 1 }];
+    optional bool stop = 2 [(aster.common.v1.member) = { required: 2 description: "Stop the local process immediately when true." }];
+    optional int64 tokenEpoch = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+    optional string resultCode = 4;
+    optional int64 resultSeq = 5 [(aster.common.v1.member) = { alias: "Revision" }];
+    optional string leaseUntil = 6 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+    optional string deadlineAt = 7 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+  }
+
+  RuntimeMetadata runtimeMetadata = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  RuntimeAttemptRef runtimeAttemptRef = 2 [(aster.common.v1.member) = { all_of: 2 }];
+  Fields3Value fields3 = 3 [(aster.common.v1.member) = { all_of: 3 }];
+}
+
+message RuntimeExecution {
+  option (aster.common.v1.model) = { component: true implicit_object: true };
+
+  message Fields2Value {
+    option (aster.common.v1.model) = { rules: "{\"required\":[\"leaseUntil\",\"deadlineAt\",\"token\",\"tokenExpiresAt\",\"config\",\"recordId\",\"agentId\",\"triggeredBy\",\"mode\"]}" };
+
+    message ResumeValue {
+      option (aster.common.v1.model) = { implicit_object: true };
+
+      message Fields2Value {
+        optional string question = 1 [(aster.common.v1.member) = { required: 1 }];
+        optional string answer = 2 [(aster.common.v1.member) = { required: 2 }];
+      }
+
+      AgentResumeInfo agentResumeInfo = 1 [(aster.common.v1.member) = { all_of: 1 }];
+      Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
+    }
+
+    enum ModeKind {
+      MODE_UNSPECIFIED = 0;
+      MODE_CONSULT = 1 [(aster.common.v1.spelling) = "consult"];
+      MODE_EXECUTE = 2 [(aster.common.v1.spelling) = "execute"];
+    }
+
+    message ConfigValue {
+      optional string runtimeId = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
+      optional string profile = 2 [(aster.common.v1.member) = { required: 2 alias: "AgentConfigName" }];
+      optional string model = 3 [(aster.common.v1.member) = { required: 3 alias: "AgentConfigName" }];
+      optional string instructions = 4 [(aster.common.v1.member) = { required: 4 }];
+      repeated AgentSkill skills = 5 [(aster.common.v1.member) = { required: 5 }];
+      AgentTools mcp = 6 [(aster.common.v1.member) = { required: 6 }];
+    }
+
+    optional string status = 1 [(aster.common.v1.member) = { implicit_type: true rules: "{\"const\":\"running\"}" }];
+    optional bool stop = 2 [(aster.common.v1.member) = { implicit_type: true rules: "{\"const\":false}" }];
+    optional int64 tokenEpoch = 3 [(aster.common.v1.member) = { alias: "Revision" }];
+    optional string token = 4 [(aster.common.v1.member) = { description: "One-time run bearer credential (R). Keep in memory only." }];
+    ResumeValue resume = 5;
+    optional string tokenExpiresAt = 6 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+    optional string recordId = 7 [(aster.common.v1.member) = { alias: "WorkItemId" }];
+    optional string agentId = 8 [(aster.common.v1.member) = { alias: "Id" }];
+    optional string triggeredBy = 9 [(aster.common.v1.member) = { alias: "Id" }];
+    optional ModeKind mode = 10;
+    optional string instruction = 11;
+    optional string sourceCommentId = 12 [(aster.common.v1.member) = { alias: "RecordCommentId" }];
+    optional int64 commentRevision = 13 [(aster.common.v1.member) = { alias: "Revision" }];
+    ConfigValue config = 14;
+  }
+
+  RuntimeAttemptStatus runtimeAttemptStatus = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
+}
+
+message AgentConfigName {
+  option (aster.common.v1.model) = { component: true layout: VALUE };
+
+  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$\"}" }];
+}

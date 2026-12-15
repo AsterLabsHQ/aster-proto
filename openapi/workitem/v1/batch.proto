@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package aster.workitem.v1;
+
+import "google/api/annotations.proto";
+import "openapi/workitem/v1/models.proto";
+import "openapi/common/v1/options.proto";
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/openapi/workitem/v1;workitemv1";
+
+service BatchAPI {
+  rpc PreviewRecordBatchUpdate(PreviewRecordBatchUpdateRequest) returns (RecordBatchUpdatePreview) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/batch-update:preview" body: "body" };
+    option (aster.common.v1.operation) = { id: "previewRecordBatchUpdate" status: 200 };
+  }
+  rpc ApplyRecordBatchUpdate(ApplyRecordBatchUpdateRequest) returns (WorkItemBatchResult) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/batch-update:apply" body: "body" };
+    option (aster.common.v1.operation) = { id: "applyRecordBatchUpdate" status: 200 };
+  }
+}
+
+message PreviewRecordBatchUpdateRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { implicit_object: true rules: "{\"allOf\":[{\"not\":{\"required\":[\"previewHash\"]}}]}" };
+
+    RecordBatchUpdateInput recordBatchUpdateInput = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  }
+
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  BodyValue body = 2;
+}
+
+message ApplyRecordBatchUpdateRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { implicit_object: true rules: "{\"allOf\":[{\"required\":[\"previewHash\"]}]}" };
+
+    RecordBatchUpdateInput recordBatchUpdateInput = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  }
+
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string idempotencyKey = 2 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER description: "Retry the same confirmed batch without applying it again." } alias: "Id" }];
+  BodyValue body = 3;
+}

@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package aster.insights.v1;
+
+import public "openapi/insights/v1/search.proto";
+import "business/insights/v1/models.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "openapi/common/v1/options.proto";
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/business/insights/v1;insightsv1";
+
+service BusinessSearchAPI {
+  rpc ListRecentSearchItems(ListRecentSearchItemsRequest) returns (RecentSearchItemsResult) {
+    option (google.api.http) = { get: "/open/v1/me/recent-items" };
+    option (aster.common.v1.operation) = { id: "listRecentSearchItems" status: 200 };
+  }
+  rpc RecordRecentSearchItem(RecordRecentSearchItemRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { post: "/open/v1/me/recent-items" body: "body" };
+    option (aster.common.v1.operation) = { id: "recordRecentSearchItem" status: 204 };
+  }
+}
+
+message ListRecentSearchItemsRequest {}
+
+message RecordRecentSearchItemRequest {
+  optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
+  RecentSearchItemRef body = 2;
+}

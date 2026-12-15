@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package aster.identity.v1;
+
+import "google/api/annotations.proto";
+import "openapi/oauth/v1/models.proto";
+import "openapi/common/v1/options.proto";
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/openapi/oauth/v1;identityv1";
+
+service OAuthApplicationsAPI {
+  rpc IssueApplicationAccessToken(IssueApplicationAccessTokenRequest) returns (ApplicationAccessToken) {
+    option (google.api.http) = { post: "/oauth/token" body: "body" };
+    option (aster.common.v1.operation) = { id: "issueApplicationAccessToken" status: 200 adapter: FORM request_media: "application/x-www-form-urlencoded" };
+  }
+}
+
+message IssueApplicationAccessTokenRequest {
+  message BodyValue {
+    optional string grant_type = 1 [json_name = "grant_type", (aster.common.v1.member) = { required: 1 rules: "{\"const\":\"client_credentials\"}" }];
+    optional string scope = 2 [(aster.common.v1.member) = { description: "An optional space-delimited list of approved scopes." }];
+  }
+
+  BodyValue body = 1;
+}

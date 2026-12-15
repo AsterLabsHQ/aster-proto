@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package aster.project.v1;
+
+import "openapi/common/v1/models.proto";
+import "openapi/common/v1/options.proto";
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/openapi/project/v1;projectv1";
+
+message BusinessLineDirectory {
+  option (aster.common.v1.model) = { component: true };
+
+  optional int64 revision = 1 [(aster.common.v1.member) = { required: 1 alias: "BusinessLineDirectoryRevision" }];
+  repeated aster.common.v1.BusinessLine items = 2 [(aster.common.v1.member) = { required: 2 description: "Parent-first tree order. Siblings sort by position, then ID." rules: "{\"maxItems\":2000}" }];
+}

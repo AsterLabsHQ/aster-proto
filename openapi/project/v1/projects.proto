@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package aster.project.v1;
+
+import "google/api/annotations.proto";
+import "openapi/common/v1/models.proto";
+import "openapi/project/v1/models.proto";
+import "openapi/common/v1/options.proto";
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/openapi/project/v1;projectv1";
+
+service ProjectsAPI {
+  rpc ListProjects(ListProjectsRequest) returns (ListProjectsReply) {
+    option (google.api.http) = { get: "/open/v1/projects" };
+    option (aster.common.v1.operation) = { id: "listProjects" status: 200 };
+  }
+  rpc GetProjectBusinessLines(GetProjectBusinessLinesRequest) returns (BusinessLineDirectory) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/business-lines" };
+    option (aster.common.v1.operation) = { id: "getProjectBusinessLines" status: 200 response_component: "BusinessLineDirectoryResult" };
+  }
+}
+
+message ListProjectsRequest {}
+
+message ListProjectsReply {
+  repeated aster.common.v1.Project items = 1 [(aster.common.v1.member) = { required: 1 }];
+}
+
+message GetProjectBusinessLinesRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+}

@@ -1,0 +1,105 @@
+syntax = "proto3";
+
+package aster.identity.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "openapi/identity/v1/models.proto";
+import "openapi/common/v1/options.proto";
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/openapi/identity/v1;identityv1";
+
+service ApplicationsAPI {
+  rpc ListEventTypes(ListEventTypesRequest) returns (ListEventTypesReply) {
+    option (google.api.http) = { get: "/open/v1/event-types" };
+    option (aster.common.v1.operation) = { id: "listEventTypes" status: 200 };
+  }
+  rpc ListEventSubscriptions(ListEventSubscriptionsRequest) returns (ListEventSubscriptionsReply) {
+    option (google.api.http) = { get: "/open/v1/subscriptions" };
+    option (aster.common.v1.operation) = { id: "listEventSubscriptions" status: 200 };
+  }
+  rpc CreateEventSubscription(CreateEventSubscriptionRequest) returns (CreateEventSubscriptionReply) {
+    option (google.api.http) = { post: "/open/v1/subscriptions" body: "body" };
+    option (aster.common.v1.operation) = { id: "createEventSubscription" status: 201 };
+  }
+  rpc DeleteEventSubscription(DeleteEventSubscriptionRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { delete: "/open/v1/subscriptions/{subscriptionId}" };
+    option (aster.common.v1.operation) = { id: "deleteEventSubscription" status: 204 };
+  }
+  rpc ListSubscriptionEvents(ListSubscriptionEventsRequest) returns (EventFeedPage) {
+    option (google.api.http) = { get: "/open/v1/subscriptions/{subscriptionId}/events" };
+    option (aster.common.v1.operation) = { id: "listSubscriptionEvents" status: 200 };
+  }
+  rpc GetSubscriptionCheckpoint(GetSubscriptionCheckpointRequest) returns (GetSubscriptionCheckpointReply) {
+    option (google.api.http) = { get: "/open/v1/subscriptions/{subscriptionId}/checkpoint" };
+    option (aster.common.v1.operation) = { id: "getSubscriptionCheckpoint" status: 200 };
+  }
+  rpc VerifyWebhookSubscription(VerifyWebhookSubscriptionRequest) returns (EventSubscription) {
+    option (google.api.http) = { post: "/open/v1/subscriptions/{subscriptionId}:verify" };
+    option (aster.common.v1.operation) = { id: "verifyWebhookSubscription" status: 200 };
+  }
+  rpc ListSubscriptionDeliveries(ListSubscriptionDeliveriesRequest) returns (WebhookDeliveryPage) {
+    option (google.api.http) = { get: "/open/v1/subscriptions/{subscriptionId}/deliveries" };
+    option (aster.common.v1.operation) = { id: "listSubscriptionDeliveries" status: 200 };
+  }
+  rpc ReplayWebhookDelivery(ReplayWebhookDeliveryRequest) returns (WebhookDelivery) {
+    option (google.api.http) = { post: "/open/v1/subscriptions/{subscriptionId}/deliveries/{deliveryId}:redeliver" };
+    option (aster.common.v1.operation) = { id: "replayWebhookDelivery" status: 202 };
+  }
+}
+
+message ListEventTypesRequest {}
+
+message ListEventTypesReply {
+  repeated EventType items = 1 [(aster.common.v1.member) = { required: 1 }];
+}
+
+message ListEventSubscriptionsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: QUERY required: true } alias: "Id" }];
+}
+
+message ListEventSubscriptionsReply {
+  repeated EventSubscription items = 1 [(aster.common.v1.member) = { required: 1 }];
+}
+
+message CreateEventSubscriptionRequest {
+  CreateEventSubscription body = 1;
+}
+
+message CreateEventSubscriptionReply {
+  EventSubscription subscription = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional string webhookSecret = 2;
+}
+
+message DeleteEventSubscriptionRequest {
+  optional string subscriptionId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "SubscriptionId" path_item: true required: true } alias: "Id" }];
+}
+
+message ListSubscriptionEventsRequest {
+  optional string subscriptionId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "SubscriptionId" path_item: true required: true } alias: "Id" }];
+  optional int64 limit = 2 [(aster.common.v1.member) = { parameter: { location: QUERY reference: "RecordPageLimit" path_item: true } rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
+  optional string cursor = 3 [(aster.common.v1.member) = { parameter: { location: QUERY reference: "RecordPageCursor" path_item: true description: "Opaque nextCursor returned by the previous page of this query." } rules: "{\"maxLength\":512}" }];
+}
+
+message GetSubscriptionCheckpointRequest {
+  optional string subscriptionId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "SubscriptionId" path_item: true required: true } alias: "Id" }];
+}
+
+message GetSubscriptionCheckpointReply {
+  optional string cursor = 1 [(aster.common.v1.member) = { required: 1 }];
+}
+
+message VerifyWebhookSubscriptionRequest {
+  optional string subscriptionId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "SubscriptionId" path_item: true required: true } alias: "Id" }];
+}
+
+message ListSubscriptionDeliveriesRequest {
+  optional string subscriptionId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "SubscriptionId" path_item: true required: true } alias: "Id" }];
+  optional int64 limit = 2 [(aster.common.v1.member) = { parameter: { location: QUERY reference: "RecordPageLimit" path_item: true } rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
+  optional string cursor = 3 [(aster.common.v1.member) = { parameter: { location: QUERY reference: "RecordPageCursor" path_item: true description: "Opaque nextCursor returned by the previous page of this query." } rules: "{\"maxLength\":512}" }];
+}
+
+message ReplayWebhookDeliveryRequest {
+  optional string subscriptionId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "SubscriptionId" path_item: true required: true } alias: "Id" }];
+  optional string deliveryId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "Id" }];
+}

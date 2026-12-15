@@ -1,0 +1,155 @@
+syntax = "proto3";
+
+package aster.identity.v1;
+
+import "google/api/annotations.proto";
+import "business/support/agent/identity/v1/models.proto";
+import "openapi/common/v1/options.proto";
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/business/support/agent/identity/v1;identityv1";
+
+service ControlAgentsAPI {
+  rpc RegisterAgentRuntime(RegisterAgentRuntimeRequest) returns (RuntimeRegistration) {
+    option (google.api.http) = { post: "/open/v1/agent-runtime/v1/register" body: "body" };
+    option (aster.common.v1.operation) = { id: "registerAgentRuntime" status: 200 };
+  }
+  rpc HeartbeatAgentRuntime(HeartbeatAgentRuntimeRequest) returns (RuntimeHeartbeat) {
+    option (google.api.http) = { post: "/open/v1/agent-runtime/v1/heartbeat" body: "body" };
+    option (aster.common.v1.operation) = { id: "heartbeatAgentRuntime" status: 200 };
+  }
+  rpc ClaimAgentRun(ClaimAgentRunRequest) returns (RuntimeClaim) {
+    option (google.api.http) = { post: "/open/v1/agent-runtime/v1/claim" body: "body" };
+    option (aster.common.v1.operation) = { id: "claimAgentRun" status: 200 };
+  }
+  rpc StartAgentAttempt(StartAgentAttemptRequest) returns (RuntimeExecution) {
+    option (google.api.http) = { post: "/open/v1/agent-runtime/v1/projects/{projectId}/runs/{runId}/attempts/{attempt}/start" body: "body" };
+    option (aster.common.v1.operation) = { id: "startAgentAttempt" status: 200 };
+  }
+  rpc RotateAgentRunToken(RotateAgentRunTokenRequest) returns (RuntimeExecution) {
+    option (google.api.http) = { post: "/open/v1/agent-runtime/v1/projects/{projectId}/runs/{runId}/attempts/{attempt}/token:rotate" body: "body" };
+    option (aster.common.v1.operation) = { id: "rotateAgentRunToken" status: 200 };
+  }
+  rpc RenewAgentAttempt(RenewAgentAttemptRequest) returns (RuntimeAttemptStatus) {
+    option (google.api.http) = { post: "/open/v1/agent-runtime/v1/projects/{projectId}/runs/{runId}/attempts/{attempt}/heartbeat" body: "body" };
+    option (aster.common.v1.operation) = { id: "renewAgentAttempt" status: 200 };
+  }
+  rpc InspectAgentAttempt(InspectAgentAttemptRequest) returns (RuntimeAttemptStatus) {
+    option (google.api.http) = { get: "/open/v1/agent-runtime/v1/projects/{projectId}/runs/{runId}/attempts/{attempt}" };
+    option (aster.common.v1.operation) = { id: "inspectAgentAttempt" status: 200 };
+  }
+  rpc ReportAgentActivities(ReportAgentActivitiesRequest) returns (RuntimeActionReceipt) {
+    option (google.api.http) = { post: "/open/v1/agent-runtime/v1/projects/{projectId}/runs/{runId}/attempts/{attempt}/activities" body: "body" };
+    option (aster.common.v1.operation) = { id: "reportAgentActivities" status: 200 };
+  }
+  rpc ReportAgentUsage(ReportAgentUsageRequest) returns (RuntimeActionReceipt) {
+    option (google.api.http) = { post: "/open/v1/agent-runtime/v1/projects/{projectId}/runs/{runId}/attempts/{attempt}/usage" body: "body" };
+    option (aster.common.v1.operation) = { id: "reportAgentUsage" status: 200 };
+  }
+  rpc FinishAgentAttempt(FinishAgentAttemptRequest) returns (RuntimeActionReceipt) {
+    option (google.api.http) = { post: "/open/v1/agent-runtime/v1/projects/{projectId}/runs/{runId}/attempts/{attempt}/finish" body: "body" };
+    option (aster.common.v1.operation) = { id: "finishAgentAttempt" status: 200 };
+  }
+  rpc StopAgentAttempt(StopAgentAttemptRequest) returns (RuntimeActionReceipt) {
+    option (google.api.http) = { post: "/open/v1/agent-runtime/v1/projects/{projectId}/runs/{runId}/attempts/{attempt}/stopped" body: "body" };
+    option (aster.common.v1.operation) = { id: "stopAgentAttempt" status: 200 };
+  }
+  rpc AskAgentRunQuestion(AskAgentRunQuestionRequest) returns (RuntimeActionReceipt) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/agent-runs/{runId}/questions" body: "body" };
+    option (aster.common.v1.operation) = { id: "askAgentRunQuestion" status: 200 };
+  }
+}
+
+message RegisterAgentRuntimeRequest {
+  optional string xRuntimeInstanceId = 1 [json_name = "X-Runtime-Instance-Id", (aster.common.v1.member) = { parameter: { location: HEADER reference: "RuntimeInstanceId" required: true description: "Stable instance ID bound to the current runtime key epoch at registration." } alias: "RuntimeUUID" }];
+  optional string idempotencyKey = 2 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER reference: "RuntimeOperationKey" required: true description: "Retry a request with the same key and body. For claim this must equal claimKey." } alias: "Id" }];
+  RuntimeRegistrationInput body = 3;
+}
+
+message HeartbeatAgentRuntimeRequest {
+  optional string xRuntimeInstanceId = 1 [json_name = "X-Runtime-Instance-Id", (aster.common.v1.member) = { parameter: { location: HEADER reference: "RuntimeInstanceId" required: true description: "Stable instance ID bound to the current runtime key epoch at registration." } alias: "RuntimeUUID" }];
+  optional string idempotencyKey = 2 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER reference: "RuntimeOperationKey" required: true description: "Retry a request with the same key and body. For claim this must equal claimKey." } alias: "Id" }];
+  RuntimeHeartbeatInput body = 3;
+}
+
+message ClaimAgentRunRequest {
+  optional string xRuntimeInstanceId = 1 [json_name = "X-Runtime-Instance-Id", (aster.common.v1.member) = { parameter: { location: HEADER reference: "RuntimeInstanceId" required: true description: "Stable instance ID bound to the current runtime key epoch at registration." } alias: "RuntimeUUID" }];
+  optional string idempotencyKey = 2 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER reference: "RuntimeOperationKey" required: true description: "Retry a request with the same key and body. For claim this must equal claimKey." } alias: "Id" }];
+  RuntimeClaimInput body = 3;
+}
+
+message StartAgentAttemptRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" required: true } alias: "Id" }];
+  optional string runId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "AgentRunId" required: true } alias: "AgentRunId" }];
+  optional int64 attempt = 3 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RuntimeAttemptNumber" required: true description: "Attempt number returned by claim, written in decimal without leading zeros." } alias: "AgentLimit" }];
+  optional string xRuntimeInstanceId = 4 [json_name = "X-Runtime-Instance-Id", (aster.common.v1.member) = { parameter: { location: HEADER reference: "RuntimeInstanceId" required: true description: "Stable instance ID bound to the current runtime key epoch at registration." } alias: "RuntimeUUID" }];
+  optional string idempotencyKey = 5 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER reference: "RuntimeOperationKey" required: true description: "Retry a request with the same key and body. For claim this must equal claimKey." } alias: "Id" }];
+  RuntimeStartInput body = 6;
+}
+
+message RotateAgentRunTokenRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" required: true } alias: "Id" }];
+  optional string runId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "AgentRunId" required: true } alias: "AgentRunId" }];
+  optional int64 attempt = 3 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RuntimeAttemptNumber" required: true description: "Attempt number returned by claim, written in decimal without leading zeros." } alias: "AgentLimit" }];
+  optional string xRuntimeInstanceId = 4 [json_name = "X-Runtime-Instance-Id", (aster.common.v1.member) = { parameter: { location: HEADER reference: "RuntimeInstanceId" required: true description: "Stable instance ID bound to the current runtime key epoch at registration." } alias: "RuntimeUUID" }];
+  optional string idempotencyKey = 5 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER reference: "RuntimeOperationKey" required: true description: "Retry a request with the same key and body. For claim this must equal claimKey." } alias: "Id" }];
+  RuntimeRotateInput body = 6;
+}
+
+message RenewAgentAttemptRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" required: true } alias: "Id" }];
+  optional string runId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "AgentRunId" required: true } alias: "AgentRunId" }];
+  optional int64 attempt = 3 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RuntimeAttemptNumber" required: true description: "Attempt number returned by claim, written in decimal without leading zeros." } alias: "AgentLimit" }];
+  optional string xRuntimeInstanceId = 4 [json_name = "X-Runtime-Instance-Id", (aster.common.v1.member) = { parameter: { location: HEADER reference: "RuntimeInstanceId" required: true description: "Stable instance ID bound to the current runtime key epoch at registration." } alias: "RuntimeUUID" }];
+  optional string idempotencyKey = 5 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER reference: "RuntimeOperationKey" required: true description: "Retry a request with the same key and body. For claim this must equal claimKey." } alias: "Id" }];
+  RuntimeRenewInput body = 6;
+}
+
+message InspectAgentAttemptRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" required: true } alias: "Id" }];
+  optional string runId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "AgentRunId" required: true } alias: "AgentRunId" }];
+  optional int64 attempt = 3 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RuntimeAttemptNumber" required: true description: "Attempt number returned by claim, written in decimal without leading zeros." } alias: "AgentLimit" }];
+  optional string xRuntimeInstanceId = 4 [json_name = "X-Runtime-Instance-Id", (aster.common.v1.member) = { parameter: { location: HEADER reference: "RuntimeInstanceId" required: true description: "Stable instance ID bound to the current runtime key epoch at registration." } alias: "RuntimeUUID" }];
+}
+
+message ReportAgentActivitiesRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" required: true } alias: "Id" }];
+  optional string runId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "AgentRunId" required: true } alias: "AgentRunId" }];
+  optional int64 attempt = 3 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RuntimeAttemptNumber" required: true description: "Attempt number returned by claim, written in decimal without leading zeros." } alias: "AgentLimit" }];
+  optional string xRuntimeInstanceId = 4 [json_name = "X-Runtime-Instance-Id", (aster.common.v1.member) = { parameter: { location: HEADER reference: "RuntimeInstanceId" required: true description: "Stable instance ID bound to the current runtime key epoch at registration." } alias: "RuntimeUUID" }];
+  optional string idempotencyKey = 5 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER reference: "RuntimeOperationKey" required: true description: "Retry a request with the same key and body. For claim this must equal claimKey." } alias: "Id" }];
+  AgentActivitiesInput body = 6;
+}
+
+message ReportAgentUsageRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" required: true } alias: "Id" }];
+  optional string runId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "AgentRunId" required: true } alias: "AgentRunId" }];
+  optional int64 attempt = 3 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RuntimeAttemptNumber" required: true description: "Attempt number returned by claim, written in decimal without leading zeros." } alias: "AgentLimit" }];
+  optional string xRuntimeInstanceId = 4 [json_name = "X-Runtime-Instance-Id", (aster.common.v1.member) = { parameter: { location: HEADER reference: "RuntimeInstanceId" required: true description: "Stable instance ID bound to the current runtime key epoch at registration." } alias: "RuntimeUUID" }];
+  optional string idempotencyKey = 5 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER reference: "RuntimeOperationKey" required: true description: "Retry a request with the same key and body. For claim this must equal claimKey." } alias: "Id" }];
+  AgentUsageInput body = 6;
+}
+
+message FinishAgentAttemptRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" required: true } alias: "Id" }];
+  optional string runId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "AgentRunId" required: true } alias: "AgentRunId" }];
+  optional int64 attempt = 3 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RuntimeAttemptNumber" required: true description: "Attempt number returned by claim, written in decimal without leading zeros." } alias: "AgentLimit" }];
+  optional string xRuntimeInstanceId = 4 [json_name = "X-Runtime-Instance-Id", (aster.common.v1.member) = { parameter: { location: HEADER reference: "RuntimeInstanceId" required: true description: "Stable instance ID bound to the current runtime key epoch at registration." } alias: "RuntimeUUID" }];
+  optional string idempotencyKey = 5 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER reference: "RuntimeOperationKey" required: true description: "Retry a request with the same key and body. For claim this must equal claimKey." } alias: "Id" }];
+  AgentFinishInput body = 6;
+}
+
+message StopAgentAttemptRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" required: true } alias: "Id" }];
+  optional string runId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "AgentRunId" required: true } alias: "AgentRunId" }];
+  optional int64 attempt = 3 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RuntimeAttemptNumber" required: true description: "Attempt number returned by claim, written in decimal without leading zeros." } alias: "AgentLimit" }];
+  optional string xRuntimeInstanceId = 4 [json_name = "X-Runtime-Instance-Id", (aster.common.v1.member) = { parameter: { location: HEADER reference: "RuntimeInstanceId" required: true description: "Stable instance ID bound to the current runtime key epoch at registration." } alias: "RuntimeUUID" }];
+  optional string idempotencyKey = 5 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER reference: "RuntimeOperationKey" required: true description: "Retry a request with the same key and body. For claim this must equal claimKey." } alias: "Id" }];
+  AgentStoppedInput body = 6;
+}
+
+message AskAgentRunQuestionRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" required: true } alias: "Id" }];
+  optional string runId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "AgentRunId" required: true } alias: "AgentRunId" }];
+  optional string idempotencyKey = 3 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER reference: "RuntimeOperationKey" required: true description: "Retry a request with the same key and body. For claim this must equal claimKey." } alias: "Id" }];
+  AgentAskInput body = 4;
+}

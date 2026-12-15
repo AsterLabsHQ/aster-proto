@@ -1,0 +1,970 @@
+syntax = "proto3";
+
+package aster.insights.v1;
+
+import "business/common/v1/models.proto";
+import "openapi/common/v1/models.proto";
+import "openapi/insights/v1/models.proto";
+import "openapi/common/v1/options.proto";
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/business/insights/v1;insightsv1";
+
+message RecentSearchItemRef {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"allOf\":[{\"if\":{\"properties\":{\"kind\":{\"const\":\"work_item\"}}},\"then\":{\"required\":[\"projectId\"],\"properties\":{\"id\":{\"$ref\":\"#/components/schemas/WorkItemId\"}}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"dashboard\"}}},\"then\":{\"properties\":{\"id\":{\"$ref\":\"#/components/schemas/MetricBoardIdentifier\"}}}}]}" };
+
+  enum KindKind {
+    KIND_UNSPECIFIED = 0;
+    KIND_WORK_ITEM = 1 [(aster.common.v1.spelling) = "work_item"];
+    KIND_VIEW = 2 [(aster.common.v1.spelling) = "view"];
+    KIND_DASHBOARD = 3 [(aster.common.v1.spelling) = "dashboard"];
+  }
+
+  optional KindKind kind = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional string id = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string projectId = 3 [(aster.common.v1.member) = { description: "Supply for a work item or project view. Omit for a panorama view." alias: "Id" }];
+}
+
+message RecentSearchItemsResult {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated RecentSearchItem items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":100}" }];
+}
+
+message ProjectViewMembershipRevision {
+  option (aster.common.v1.model) = { component: true description: "Opaque caller-scoped fixed view membership precondition." layout: VALUE };
+
+  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
+}
+
+message ProjectViewLifecycleRevision {
+  option (aster.common.v1.model) = { component: true description: "Opaque actor-bound precondition for the current active or deleted saved view." layout: VALUE };
+
+  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
+}
+
+message ProjectViewSettingsRevision {
+  option (aster.common.v1.model) = { component: true description: "Opaque version of the caller's visible saved view settings." layout: VALUE };
+
+  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
+}
+
+message SavedViewInput {
+  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"unevaluatedProperties\":false}" };
+
+  message Fields2Value {
+    option (aster.common.v1.model) = { rules: "{\"dependentSchemas\":{\"recordIds\":{\"required\":[\"scope\"],\"properties\":{\"scope\":{\"const\":\"fixed\"}}},\"access\":{\"properties\":{\"visibility\":{\"const\":\"shared\"}}}}}" };
+
+    ViewAccessSettings access = 1 [(aster.common.v1.member) = { description: "Create-only access settings for shared views. Omission uses project-wide access with an empty grant roster." }];
+    repeated aster.common.v1.WorkItemId recordIds = 2 [(aster.common.v1.member) = { description: "Create-only seed for a fixed view. IDs must identify active readable work items of the selected type in this project." rules: "{\"maxItems\":500,\"uniqueItems\":true}" }];
+  }
+
+  SavedViewWritableFields savedViewWritableFields = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
+}
+
+message ProjectViewEditInput {
+  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"unevaluatedProperties\":false}" };
+
+  message Fields2Value {
+    optional string revision = 1 [(aster.common.v1.member) = { required: 1 alias: "ProjectViewSettingsRevision" }];
+    optional bool replaceCriteria = 2 [(aster.common.v1.member) = { description: "Explicitly replace query criteria or change a shared view audience. A shared view requires a direct project administrator." }];
+  }
+
+  SavedViewWritableFields savedViewWritableFields = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
+}
+
+message SavedViewWritableFields {
+  option (aster.common.v1.model) = { component: true rules: "{\"dependentRequired\":{\"filter\":[\"typeId\"],\"formulaSort\":[\"typeId\"]},\"if\":{\"required\":[\"scope\"],\"properties\":{\"scope\":{\"const\":\"fixed\"}}},\"then\":{\"required\":[\"typeId\"]},\"allOf\":[{\"if\":{\"required\":[\"mode\"],\"properties\":{\"mode\":{\"const\":\"tree\"}}},\"then\":{\"required\":[\"typeId\",\"tree\"],\"properties\":{\"scope\":{\"const\":\"condition\"}}},\"else\":{\"properties\":{\"tree\":false}}},{\"if\":{\"properties\":{\"mode\":{\"enum\":[\"board\",\"metrics\"]}},\"required\":[\"mode\"]},\"then\":{\"properties\":{\"schedule\":false}}},{\"if\":{\"properties\":{\"mode\":{\"const\":\"list\"}},\"required\":[\"mode\"]},\"then\":{\"properties\":{\"schedule\":{\"properties\":{\"levels\":{\"maxItems\":0}}}}}},{\"not\":{\"required\":[\"tree\",\"formulaSort\"],\"properties\":{\"tree\":{\"required\":[\"rootSort\"]}}}}]}" };
+
+  enum VisibilityKind {
+    VISIBILITY_UNSPECIFIED = 0;
+    VISIBILITY_PRIVATE = 1 [(aster.common.v1.spelling) = "private"];
+    VISIBILITY_SHARED = 2 [(aster.common.v1.spelling) = "shared"];
+  }
+
+  enum CriteriaAudienceKind {
+    CRITERIA_AUDIENCE_UNSPECIFIED = 0;
+    CRITERIA_AUDIENCE_VIEW_READERS = 1 [(aster.common.v1.spelling) = "view_readers"];
+    CRITERIA_AUDIENCE_PROJECT_ADMINISTRATORS = 2 [(aster.common.v1.spelling) = "project_administrators"];
+  }
+
+  enum ScopeKind {
+    SCOPE_UNSPECIFIED = 0;
+    SCOPE_CONDITION = 1 [(aster.common.v1.spelling) = "condition"];
+    SCOPE_FIXED = 2 [(aster.common.v1.spelling) = "fixed"];
+  }
+
+  enum ModeKind {
+    MODE_UNSPECIFIED = 0;
+    MODE_LIST = 1 [(aster.common.v1.spelling) = "list"];
+    MODE_BOARD = 2 [(aster.common.v1.spelling) = "board"];
+    MODE_METRICS = 3 [(aster.common.v1.spelling) = "metrics"];
+    MODE_TREE = 4 [(aster.common.v1.spelling) = "tree"];
+  }
+
+  optional string name = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":1}" }];
+  optional VisibilityKind visibility = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional CriteriaAudienceKind criteriaAudience = 3 [(aster.common.v1.member) = { description: "Shared views default to view_readers on create. On update, omission preserves the current audience. A direct project administrator can change it with replaceCriteria. The view_readers audience requires readable criteria and dependencies." }];
+  optional ScopeKind scope = 4 [(aster.common.v1.member) = { description: "Defaults to condition on create. On update, omission preserves the stored scope." }];
+  optional string typeId = 5 [(aster.common.v1.member) = { alias: "Id" }];
+  optional ModeKind mode = 6 [(aster.common.v1.member) = { required: 3 }];
+  aster.common.v1.ProjectTreeViewSettings tree = 7;
+  aster.common.v1.ProjectViewScheduleSettings schedule = 8;
+  optional string search = 9;
+  optional string statusId = 10 [(aster.common.v1.member) = { description: "A workflow status for the selected type, or a status category for an all-types view." alias: "Id" }];
+  optional bool descending = 11 [(aster.common.v1.member) = { description: "Fallback title ordering in the absence of formula or explicit query ordering." }];
+  repeated aster.common.v1.Id columns = 12 [(aster.common.v1.member) = { description: "Ordered custom field IDs and built-in column keys. Omission uses defaults. An empty array shows title only." }];
+  optional string assigneeId = 13 [(aster.common.v1.member) = { alias: "Id" }];
+  aster.common.v1.RecordQueryFilter filter = 14 [(aster.common.v1.member) = { description: "Saved structured filter for the selected work item type. An explicit query filter intersects this condition." }];
+  aster.common.v1.RecordQueryFormulaSort formulaSort = 15 [(aster.common.v1.member) = { description: "Saved formula ordering for the selected work item type. An explicit sort or formulaSort in a query or query export takes precedence." }];
+  aster.common.v1.BusinessLineFilter businessLineFilter = 16 [(aster.common.v1.member) = { description: "Local line IDs must belong to this project's space. Shared views with local IDs are excluded when capturing a reusable project template." }];
+  optional string groupFieldId = 17 [(aster.common.v1.member) = { description: "Optional select field to group the board of a single work item type." alias: "Id" }];
+}
+
+message ViewRecycleBinPage {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated ViewRecycleBinEntry items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":100}" }];
+  optional string nextCursor = 2 [(aster.common.v1.member) = { rules: "{\"maxLength\":512}" }];
+}
+
+message ViewRecycleBinEntry {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum VisibilityKind {
+    VISIBILITY_UNSPECIFIED = 0;
+    VISIBILITY_PRIVATE = 1 [(aster.common.v1.spelling) = "private"];
+    VISIBILITY_SHARED = 2 [(aster.common.v1.spelling) = "shared"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional VisibilityKind visibility = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional string revision = 4 [(aster.common.v1.member) = { required: 4 description: "Current deleted view revision on a list entry, and the new revision on a restoration receipt." alias: "ProjectViewLifecycleRevision" }];
+  optional string deletedAt = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"format\":\"date-time\"}" }];
+  optional string deletedByMemberId = 6 [(aster.common.v1.member) = { alias: "Id" }];
+}
+
+message ViewRecycleBinRestoreInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string revision = 1 [(aster.common.v1.member) = { required: 1 alias: "ProjectViewLifecycleRevision" }];
+}
+
+message PanoramaRecycleRevision {
+  option (aster.common.v1.model) = { component: true description: "Current deleted view revision from this caller's recycle bin." layout: VALUE };
+
+  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"minLength\":64,\"maxLength\":64,\"pattern\":\"^[a-f0-9]{64}$\"}" }];
+}
+
+message PanoramaViewRecycleBinPage {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  message ItemsItemValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    enum VisibilityKind {
+      VISIBILITY_UNSPECIFIED = 0;
+      VISIBILITY_PRIVATE = 1 [(aster.common.v1.spelling) = "private"];
+      VISIBILITY_SHARED = 2 [(aster.common.v1.spelling) = "shared"];
+    }
+
+    optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+    optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+    optional VisibilityKind visibility = 3 [(aster.common.v1.member) = { required: 3 }];
+    optional string revision = 4 [(aster.common.v1.member) = { required: 4 alias: "PanoramaRecycleRevision" }];
+    optional string deletedAt = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"format\":\"date-time\"}" }];
+    optional string deletedByMemberId = 6 [(aster.common.v1.member) = { alias: "Id" }];
+  }
+
+  repeated ItemsItemValue items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":100}" }];
+  optional string nextCursor = 2 [(aster.common.v1.member) = { rules: "{\"maxLength\":512}" }];
+}
+
+message PanoramaViewRecycleBinRestoreInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string revision = 1 [(aster.common.v1.member) = { required: 1 alias: "PanoramaRecycleRevision" }];
+}
+
+message ProjectViewSettings {
+  option (aster.common.v1.model) = { component: true implicit_object: true };
+
+  message Fields2Value {
+    optional string revision = 1 [(aster.common.v1.member) = { required: 1 alias: "ProjectViewSettingsRevision" }];
+    optional string membershipRevision = 2 [(aster.common.v1.member) = { description: "Current fixed membership proof on the editable view detail and mutation responses." alias: "ProjectViewMembershipRevision" }];
+    optional bool canAddFixedMembers = 3 [(aster.common.v1.member) = { description: "The caller can add to this fixed view under the complete authority required by its capacity limit." }];
+    optional string lifecycleRevision = 4 [(aster.common.v1.member) = { description: "Current deletion precondition for the private owner or a direct shared-view administrator." alias: "ProjectViewLifecycleRevision" }];
+    optional bool canReplaceCriteria = 5 [(aster.common.v1.member) = { required: 2 description: "The caller may request a full replacement of criteria." }];
+  }
+
+  SavedViewMetadata savedViewMetadata = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
+}
+
+message SavedViewMetadata {
+  option (aster.common.v1.model) = { component: true rules: "{\"dependentRequired\":{\"filter\":[\"typeId\"],\"formulaSort\":[\"typeId\"]},\"if\":{\"properties\":{\"visibility\":{\"const\":\"shared\"}}},\"then\":{\"required\":[\"accessMode\",\"criteriaAudience\"]},\"else\":{\"properties\":{\"accessMode\":false}}}" };
+
+  enum VisibilityKind {
+    VISIBILITY_UNSPECIFIED = 0;
+    VISIBILITY_PRIVATE = 1 [(aster.common.v1.spelling) = "private"];
+    VISIBILITY_SHARED = 2 [(aster.common.v1.spelling) = "shared"];
+  }
+
+  enum CriteriaAudienceKind {
+    CRITERIA_AUDIENCE_UNSPECIFIED = 0;
+    CRITERIA_AUDIENCE_VIEW_READERS = 1 [(aster.common.v1.spelling) = "view_readers"];
+    CRITERIA_AUDIENCE_PROJECT_ADMINISTRATORS = 2 [(aster.common.v1.spelling) = "project_administrators"];
+  }
+
+  enum ScopeKind {
+    SCOPE_UNSPECIFIED = 0;
+    SCOPE_CONDITION = 1 [(aster.common.v1.spelling) = "condition"];
+    SCOPE_FIXED = 2 [(aster.common.v1.spelling) = "fixed"];
+  }
+
+  enum ModeKind {
+    MODE_UNSPECIFIED = 0;
+    MODE_LIST = 1 [(aster.common.v1.spelling) = "list"];
+    MODE_BOARD = 2 [(aster.common.v1.spelling) = "board"];
+    MODE_METRICS = 3 [(aster.common.v1.spelling) = "metrics"];
+    MODE_TREE = 4 [(aster.common.v1.spelling) = "tree"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional VisibilityKind visibility = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional CriteriaAudienceKind criteriaAudience = 4 [(aster.common.v1.member) = { description: "Visible query audience for a shared view. Private views omit this field." }];
+  ViewAccessMode accessMode = 5 [(aster.common.v1.member) = { description: "Access mode for a shared view. The access endpoint returns the roster to project administrators." }];
+  optional ScopeKind scope = 6 [(aster.common.v1.member) = { description: "The fixed value identifies a fixed view. Omitted scope means condition." }];
+  optional string typeId = 7 [(aster.common.v1.member) = { alias: "Id" }];
+  optional ModeKind mode = 8 [(aster.common.v1.member) = { required: 4 }];
+  aster.common.v1.ProjectTreeViewSettings tree = 9;
+  aster.common.v1.ProjectViewScheduleSettings schedule = 10;
+  optional string search = 11;
+  optional string statusId = 12 [(aster.common.v1.member) = { alias: "Id" }];
+  optional bool descending = 13 [(aster.common.v1.member) = { required: 5 }];
+  repeated aster.common.v1.Id columns = 14;
+  optional string groupFieldId = 15 [(aster.common.v1.member) = { alias: "Id" }];
+  optional string assigneeId = 16 [(aster.common.v1.member) = { alias: "Id" }];
+  aster.common.v1.RecordQueryFilter filter = 17;
+  aster.common.v1.RecordQueryFormulaSort formulaSort = 18;
+  aster.common.v1.BusinessLineFilter businessLineFilter = 19;
+  optional bool canEdit = 20 [(aster.common.v1.member) = { required: 6 description: "The caller can save readable view settings and manage fixed membership for a fixed view." }];
+  optional bool canQuery = 21 [(aster.common.v1.member) = { required: 7 description: "The caller is authorized to execute the view criteria through the applicable query operation. Tree views use query-tree or query-schedule when enabled. Flat export and saved metric chart queries are unavailable for trees." }];
+  optional bool canDelete = 22 [(aster.common.v1.member) = { required: 8 description: "The caller can delete the view subject to existing module bindings." }];
+  optional bool canManageAccess = 23 [(aster.common.v1.member) = { required: 9 description: "The caller can read and replace access settings on the shared view." }];
+  optional bool stale = 24 [(aster.common.v1.member) = { description: "Some saved filters, formula ordering, columns, or grouping settings need review after project configuration changes." }];
+}
+
+message ViewAccessMode {
+  option (aster.common.v1.model) = { component: true description: "Project mode admits eligible project members. Restricted mode admits project administrators and eligible project members with direct or effective permission group grants." layout: VALUE };
+
+  enum ValueKind {
+    VALUE_UNSPECIFIED = 0;
+    VALUE_PROJECT = 1 [(aster.common.v1.spelling) = "project"];
+    VALUE_RESTRICTED = 2 [(aster.common.v1.spelling) = "restricted"];
+  }
+
+  optional ValueKind value = 1;
+}
+
+message ViewAccessGrant {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum RoleKind {
+    ROLE_UNSPECIFIED = 0;
+    ROLE_VIEWER = 1 [(aster.common.v1.spelling) = "viewer"];
+    ROLE_COLLABORATOR = 2 [(aster.common.v1.spelling) = "collaborator"];
+  }
+
+  optional string memberId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional RoleKind role = 2 [(aster.common.v1.member) = { required: 2 description: "A viewer can open the view and query accessible records. A collaborator can also save view settings and manage membership on a fixed project view." }];
+}
+
+message ViewAccessGrants {
+  option (aster.common.v1.model) = { component: true description: "The array may be empty. Each memberId may appear once, regardless of role." layout: VALUE };
+
+  repeated ViewAccessGrant value = 1 [(aster.common.v1.member) = { rules: "{\"maxItems\":200,\"uniqueItems\":true}" }];
+}
+
+message ViewAccessGroupGrant {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum RoleKind {
+    ROLE_UNSPECIFIED = 0;
+    ROLE_VIEWER = 1 [(aster.common.v1.spelling) = "viewer"];
+    ROLE_COLLABORATOR = 2 [(aster.common.v1.spelling) = "collaborator"];
+  }
+
+  optional string groupId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional RoleKind role = 2 [(aster.common.v1.member) = { required: 2 description: "The view role for eligible members of the permission group." }];
+}
+
+message ViewAccessGroupGrants {
+  option (aster.common.v1.model) = { component: true description: "Each groupId may appear once, regardless of role. Member and group grants count toward the same 200-grant limit." layout: VALUE };
+
+  repeated ViewAccessGroupGrant value = 1 [(aster.common.v1.member) = { rules: "{\"maxItems\":200,\"uniqueItems\":true}" }];
+}
+
+message ViewAccessSettings {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  ViewAccessMode mode = 1 [(aster.common.v1.member) = { required: 1 }];
+  ViewAccessGrants grants = 2 [(aster.common.v1.member) = { required: 2 }];
+  ViewAccessGroupGrants groupGrants = 3 [(aster.common.v1.member) = { description: "Optional permission group grants at creation. Omission starts with an empty array." }];
+}
+
+message ViewAccessInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  ViewAccessMode mode = 1 [(aster.common.v1.member) = { required: 1 }];
+  ViewAccessGrants grants = 2 [(aster.common.v1.member) = { required: 2 }];
+  ViewAccessGroupGrants groupGrants = 3 [(aster.common.v1.member) = { description: "Omission preserves the current permission group grants. An empty array clears them." }];
+  optional int64 revision = 4 [(aster.common.v1.member) = { required: 3 alias: "Revision" }];
+}
+
+message ViewAccessResponse {
+  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"allOf\":[{\"required\":[\"groupGrants\"]}]}" };
+
+  ViewAccessInput viewAccessInput = 1 [(aster.common.v1.member) = { all_of: 1 }];
+}
+
+message FixedViewMembershipInput {
+  option (aster.common.v1.model) = { component: true description: "Supply 1 to 500 distinct work item IDs total. The add and remove arrays must be disjoint." rules: "{\"additionalProperties\":false,\"anyOf\":[{\"required\":[\"addRecordIds\"],\"properties\":{\"addRecordIds\":{\"minItems\":1}}},{\"required\":[\"removeRecordIds\"],\"properties\":{\"removeRecordIds\":{\"minItems\":1}}}]}" };
+
+  optional string revision = 1 [(aster.common.v1.member) = { required: 1 alias: "ProjectViewMembershipRevision" }];
+  repeated aster.common.v1.WorkItemId addRecordIds = 2 [(aster.common.v1.member) = { rules: "{\"maxItems\":500,\"uniqueItems\":true}" }];
+  repeated aster.common.v1.WorkItemId removeRecordIds = 3 [(aster.common.v1.member) = { rules: "{\"maxItems\":500,\"uniqueItems\":true}" }];
+}
+
+message RecordRelatedViewSettingsInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"operations\"],\"properties\":{\"resetToDefaults\":{\"const\":false}}},{\"required\":[\"resetToDefaults\"],\"properties\":{\"resetToDefaults\":{\"const\":true}},\"not\":{\"required\":[\"operations\"]}}]}" };
+
+  optional int64 expectedConfigRevision = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"int64\",\"minimum\":1}" }];
+  optional string expectedFormId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional int64 expectedRevision = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  aster.common.v1.RecordRelatedViewOperations operations = 4 [(aster.common.v1.member) = { description: "An empty object saves an override with no filter, sort or group. New cross-space choice\noperands bind to current option IDs on save. Editing other clauses or sorting keeps\nexisting operands bound. Reset and save again to resolve the same names against current IDs.\n" }];
+  optional bool resetToDefaults = 5 [(aster.common.v1.member) = { description: "Remove the override and resume the configured presentation." }];
+}
+
+message RecordRelatedViewSettings {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string viewId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string formId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional int64 configRevision = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"int64\",\"minimum\":1}" }];
+  optional int64 revision = 4 [(aster.common.v1.member) = { required: 4 description: "Zero when no settings have been saved for this scope." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  optional bool canEdit = 5 [(aster.common.v1.member) = { required: 5 }];
+  optional bool hasOverride = 6 [(aster.common.v1.member) = { required: 6 }];
+  aster.common.v1.RecordRelatedViewOperations operations = 7;
+}
+
+message PanoramaViewInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"dependentSchemas\":{\"access\":{\"properties\":{\"visibility\":{\"const\":\"shared\"}}},\"records\":{\"required\":[\"scope\"],\"properties\":{\"scope\":{\"const\":\"fixed\"}}}}}" };
+
+  enum VisibilityKind {
+    VISIBILITY_UNSPECIFIED = 0;
+    VISIBILITY_PRIVATE = 1 [(aster.common.v1.spelling) = "private"];
+    VISIBILITY_SHARED = 2 [(aster.common.v1.spelling) = "shared"];
+  }
+
+  message ColumnsItemValue {
+    option (aster.common.v1.model) = { implicit_object: true rules: "{\"allOf\":[{\"required\":[\"mappings\"],\"properties\":{\"operationsKind\":false,\"unavailable\":false}}]}" };
+
+    PanoramaViewColumn panoramaViewColumn = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  }
+
+  optional string name = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":1,\"maxLength\":120}" }];
+  optional string spaceId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional VisibilityKind visibility = 3 [(aster.common.v1.member) = { required: 3 }];
+  PanoramaViewScope scope = 4 [(aster.common.v1.member) = { description: "Omission means condition scope." }];
+  PanoramaViewAccessSettings access = 5 [(aster.common.v1.member) = { description: "Create-only access settings for a shared panorama view. Omission uses space access with empty grant rosters." }];
+  repeated PanoramaViewRecordRef records = 6 [(aster.common.v1.member) = { description: "Create-only seed for a fixed panorama view. References must name active, readable work items from configured sources." rules: "{\"maxItems\":500,\"uniqueItems\":true}" }];
+  aster.common.v1.RecordQuerySort sort = 7;
+  repeated PanoramaViewSource sources = 8 [(aster.common.v1.member) = { required: 4 description: "Distinct project and work item type pairs. A project may supply multiple types." rules: "{\"minItems\":1,\"maxItems\":200}" }];
+  repeated ColumnsItemValue columns = 9 [(aster.common.v1.member) = { rules: "{\"maxItems\":20}" }];
+  PanoramaViewOperations defaultOperations = 10 [(aster.common.v1.member) = { description: "Saved mapped-column operations for readers." }];
+  PanoramaWorkloadTimelineDefaults workloadTimelineDefaults = 11 [(aster.common.v1.member) = { description: "Saved workload timeline personnel, node filtering and display preferences. These preferences are used when a timeline query opts in. A node filter source must be configured and readable when saved, or the write returns invalid_panorama_workload_defaults (400)." }];
+}
+
+message PanoramaSettingsRevision {
+  option (aster.common.v1.model) = { component: true description: "Opaque revision of settings visible to this caller." layout: VALUE };
+
+  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"minLength\":64,\"maxLength\":64,\"pattern\":\"^[a-f0-9]{64}$\"}" }];
+}
+
+message PanoramaViewEditInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"if\":{\"required\":[\"rebindFields\"],\"properties\":{\"rebindFields\":{\"const\":true}}},\"then\":{\"required\":[\"defaultOperations\"]}}" };
+
+  message ColumnsItemValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false,\"anyOf\":[{\"required\":[\"id\"]},{\"required\":[\"name\",\"mappings\"]}]}" };
+
+    message MappingsItemValue {
+      option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+      optional string projectId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+      optional string typeId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+      optional string fieldId = 3 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
+    }
+
+    optional string id = 1 [(aster.common.v1.member) = { description: "Existing visible column ID. Omit when adding a column." alias: "Id" }];
+    optional string name = 2 [(aster.common.v1.member) = { rules: "{\"minLength\":1,\"maxLength\":120}" }];
+    repeated MappingsItemValue mappings = 3 [(aster.common.v1.member) = { description: "Visible mappings to retain or replace. Omit to preserve existing mappings." rules: "{\"maxItems\":200}" }];
+  }
+
+  optional string revision = 1 [(aster.common.v1.member) = { required: 1 alias: "PanoramaSettingsRevision" }];
+  optional bool rebindFields = 2 [(aster.common.v1.member) = { description: "Set true with defaultOperations to resolve unchanged operands against current accessible mappings and option names. Hidden mappings retain their bindings. Rebinding a view leaves existing chart bindings unchanged." rules: "{\"default\":false}" }];
+  optional string name = 3 [(aster.common.v1.member) = { rules: "{\"minLength\":1,\"maxLength\":120}" }];
+  aster.common.v1.RecordQuerySort sort = 4;
+  repeated PanoramaViewSource sources = 5 [(aster.common.v1.member) = { description: "Desired visible sources. Omit to retain existing sources." rules: "{\"maxItems\":200}" }];
+  repeated ColumnsItemValue columns = 6 [(aster.common.v1.member) = { description: "Desired visible columns. Omit to retain existing columns." rules: "{\"maxItems\":20}" }];
+  PanoramaViewOperations defaultOperations = 7;
+  PanoramaWorkloadTimelineDefaults workloadTimelineDefaults = 8;
+}
+
+message PanoramaView {
+  option (aster.common.v1.model) = { component: true rules: "{\"if\":{\"properties\":{\"visibility\":{\"const\":\"shared\"}}},\"then\":{\"required\":[\"accessMode\"]},\"else\":{\"properties\":{\"accessMode\":false}}}" };
+
+  enum VisibilityKind {
+    VISIBILITY_UNSPECIFIED = 0;
+    VISIBILITY_PRIVATE = 1 [(aster.common.v1.spelling) = "private"];
+    VISIBILITY_SHARED = 2 [(aster.common.v1.spelling) = "shared"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string spaceId = 3 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
+  optional VisibilityKind visibility = 4 [(aster.common.v1.member) = { required: 4 }];
+  PanoramaViewScope scope = 5 [(aster.common.v1.member) = { description: "Fixed scope is explicit. Omitted scope means condition." }];
+  PanoramaViewAccessMode accessMode = 6;
+  aster.common.v1.RecordQuerySort sort = 7;
+  repeated PanoramaViewSource sources = 8;
+  repeated PanoramaViewColumn columns = 9;
+  optional string revision = 10 [(aster.common.v1.member) = { required: 5 alias: "PanoramaSettingsRevision" }];
+  optional bool canEdit = 11 [(aster.common.v1.member) = { required: 6 description: "The caller can save view settings subject to current source permissions." }];
+  optional bool canDelete = 12 [(aster.common.v1.member) = { required: 7 description: "The caller can delete this view." }];
+  optional bool canManageAccess = 13 [(aster.common.v1.member) = { required: 8 description: "The caller can read and replace the shared view's access settings." }];
+  PanoramaViewOperations defaultOperations = 14 [(aster.common.v1.member) = { description: "Saved defaults when available under the caller's current access. List summaries omit these settings." }];
+  PanoramaWorkloadTimelineDefaults workloadTimelineDefaults = 15 [(aster.common.v1.member) = { description: "Saved timeline preferences visible under the caller's current access. List summaries omit the settings." }];
+  optional bool hasWorkloadTimelineDefaults = 16 [(aster.common.v1.member) = { description: "Indicates that the caller can use the saved workload preferences." rules: "{\"readOnly\":true}" }];
+  optional bool workloadNavigationPublished = 17 [(aster.common.v1.member) = { description: "Present when this view is published in the workload navigation of its home space." rules: "{\"readOnly\":true}" }];
+}
+
+message PanoramaViewScope {
+  option (aster.common.v1.model) = { component: true layout: VALUE };
+
+  enum ValueKind {
+    VALUE_UNSPECIFIED = 0;
+    VALUE_CONDITION = 1 [(aster.common.v1.spelling) = "condition"];
+    VALUE_FIXED = 2 [(aster.common.v1.spelling) = "fixed"];
+  }
+
+  optional ValueKind value = 1;
+}
+
+message PanoramaViewRecordRef {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string projectId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemId" }];
+}
+
+message PanoramaViewMembershipInput {
+  option (aster.common.v1.model) = { component: true description: "The combined number of distinct projectId and recordId pairs must be between 1 and 500. The two lists must be disjoint." rules: "{\"additionalProperties\":false,\"anyOf\":[{\"required\":[\"addRecords\"],\"properties\":{\"addRecords\":{\"minItems\":1}}},{\"required\":[\"removeRecords\"],\"properties\":{\"removeRecords\":{\"minItems\":1}}}]}" };
+
+  optional string revision = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
+  repeated PanoramaViewRecordRef addRecords = 2 [(aster.common.v1.member) = { rules: "{\"maxItems\":500,\"uniqueItems\":true}" }];
+  repeated PanoramaViewRecordRef removeRecords = 3 [(aster.common.v1.member) = { rules: "{\"maxItems\":500,\"uniqueItems\":true}" }];
+}
+
+message PanoramaViewAccessMode {
+  option (aster.common.v1.model) = { component: true description: "Space mode admits effective home-space members. Restricted mode admits current home-space administrators and effective home-space members with a direct or permission group grant." layout: VALUE };
+
+  enum ValueKind {
+    VALUE_UNSPECIFIED = 0;
+    VALUE_SPACE = 1 [(aster.common.v1.spelling) = "space"];
+    VALUE_RESTRICTED = 2 [(aster.common.v1.spelling) = "restricted"];
+  }
+
+  optional ValueKind value = 1;
+}
+
+message PanoramaViewAccessSettings {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  PanoramaViewAccessMode mode = 1 [(aster.common.v1.member) = { required: 1 }];
+  ViewAccessGrants grants = 2 [(aster.common.v1.member) = { required: 2 }];
+  ViewAccessGroupGrants groupGrants = 3 [(aster.common.v1.member) = { description: "Optional permission group grants at creation. Omission starts with an empty array." }];
+}
+
+message PanoramaViewAccessInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  PanoramaViewAccessMode mode = 1 [(aster.common.v1.member) = { required: 1 }];
+  ViewAccessGrants grants = 2 [(aster.common.v1.member) = { required: 2 }];
+  ViewAccessGroupGrants groupGrants = 3 [(aster.common.v1.member) = { description: "Omission preserves the current permission group grants. An empty array clears them." }];
+  optional string revision = 4 [(aster.common.v1.member) = { required: 3 rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
+}
+
+message PanoramaViewAccessResponse {
+  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"allOf\":[{\"required\":[\"groupGrants\"]}]}" };
+
+  PanoramaViewAccessInput panoramaViewAccessInput = 1 [(aster.common.v1.member) = { all_of: 1 }];
+}
+
+message PanoramaReadRevision {
+  option (aster.common.v1.model) = { component: true description: "Opaque revision of the effective settings and authorized sources for this read. It is stable across pages of the same query and cannot be used to update settings." layout: VALUE };
+
+  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
+}
+
+message PanoramaViewPage {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string viewRevision = 1 [(aster.common.v1.member) = { required: 2 alias: "PanoramaReadRevision" }];
+  optional string nextCursor = 2;
+  repeated PanoramaViewItem items = 3 [(aster.common.v1.member) = { required: 1 }];
+}
+
+message PanoramaViewItem {
+  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"allOf\":[{\"required\":[\"project\"]}]}" };
+
+  MetricSourceRecord metricSourceRecord = 1 [(aster.common.v1.member) = { all_of: 1 }];
+}
+
+message PanoramaViewOperations {
+  option (aster.common.v1.model) = { component: true description: "Saving new defaults resolves logical columns to project, type and field IDs. Select comparisons bind the matching option IDs per source.\nRenaming options preserves membership in saved filters. Display, grouping and ordering use current labels.\nUnchanged columns and operands keep their bindings across edits, including changes to sorting and grouping. New operands resolve only in the editor's accessible sources.\nAn operand a partial editor could not resolve requires a rebind by an editor with access to the source. Explicitly mapping an additional source extends the bindings to it.\n" rules: "{\"additionalProperties\":false,\"dependentRequired\":{\"sortDirection\":[\"sortColumnId\"]}}" };
+
+  enum SortDirectionKind {
+    SORT_DIRECTION_UNSPECIFIED = 0;
+    SORT_DIRECTION_ASC = 1 [(aster.common.v1.spelling) = "asc"];
+    SORT_DIRECTION_DESC = 2 [(aster.common.v1.spelling) = "desc"];
+  }
+
+  aster.common.v1.PanoramaQueryFilter filter = 1;
+  optional string sortColumnId = 2 [(aster.common.v1.member) = { alias: "Id" }];
+  optional SortDirectionKind sortDirection = 3 [(aster.common.v1.member) = { rules: "{\"default\":\"asc\"}" }];
+  optional string groupColumnId = 4 [(aster.common.v1.member) = { alias: "Id" }];
+}
+
+message PanoramaWorkloadSourceOptions {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"if\":{\"properties\":{\"configRevision\":{\"const\":0}}},\"then\":{\"properties\":{\"types\":{\"maxItems\":0}}}}" };
+
+  optional string projectId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string projectName = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional int64 configRevision = 3 [(aster.common.v1.member) = { required: 3 description: "Current published project configuration revision. Zero denotes an unpublished project." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  repeated PanoramaWorkloadSourceOption types = 4 [(aster.common.v1.member) = { required: 4 }];
+}
+
+message PanoramaWorkloadSourceOption {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  message ScheduleKindsItemValue {
+    option (aster.common.v1.model) = { layout: VALUE };
+
+    enum ValueKind {
+      VALUE_UNSPECIFIED = 0;
+      VALUE_NODE = 1 [(aster.common.v1.spelling) = "node"];
+      VALUE_OVERALL = 2 [(aster.common.v1.spelling) = "overall"];
+      VALUE_TASK = 3 [(aster.common.v1.spelling) = "task"];
+    }
+
+    optional ValueKind value = 1;
+  }
+
+  optional string typeId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+  repeated ScheduleKindsItemValue scheduleKinds = 3 [(aster.common.v1.member) = { required: 3 description: "Supported scheduling kinds in the order node, overall, task. May be empty." rules: "{\"maxItems\":3,\"uniqueItems\":true}" }];
+  optional bool teamWorkloadConfigured = 4 [(aster.common.v1.member) = { required: 4 description: "Whether the current work item type defines a team workload rule." }];
+  repeated PanoramaWorkloadSourceNode nodes = 5 [(aster.common.v1.member) = { required: 5 }];
+}
+
+message PanoramaWorkloadSourceNode {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+}
+
+message PanoramaWorkloadNavigationPublication {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string revision = 1 [(aster.common.v1.member) = { required: 1 alias: "PanoramaSettingsRevision" }];
+  optional bool published = 2 [(aster.common.v1.member) = { required: 2 }];
+}
+
+message PanoramaWorkloadNavigation {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated PanoramaWorkloadNavigationView system = 1 [(aster.common.v1.member) = { required: 1 }];
+  repeated PanoramaWorkloadViewPin personal = 2 [(aster.common.v1.member) = { required: 2 }];
+}
+
+message PanoramaWorkloadNavigationView {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string viewId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string spaceId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string name = 3 [(aster.common.v1.member) = { required: 3 }];
+}
+
+message PanoramaWorkloadViewPin {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string viewId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string spaceId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string name = 3 [(aster.common.v1.member) = { required: 3 description: "Current display name of the view." }];
+  optional string pinnedAt = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"format\":\"date-time\"}" }];
+}
+
+message PanoramaWorkloadTimelineDefaults {
+  option (aster.common.v1.model) = { component: true description: "Preset for personnel scope and timeline presentation. An empty object clears the preset. Dates, search, and pagination are supplied to each query." rules: "{\"additionalProperties\":false,\"dependentSchemas\":{\"teamIds\":{\"required\":[\"scope\"],\"properties\":{\"scope\":{\"const\":\"team\"}}},\"memberIds\":{\"required\":[\"scope\"],\"properties\":{\"scope\":{\"const\":\"team\"}}}}}" };
+
+  enum ScopeKind {
+    SCOPE_UNSPECIFIED = 0;
+    SCOPE_PERSONAL = 1 [(aster.common.v1.spelling) = "personal"];
+    SCOPE_TEAM = 2 [(aster.common.v1.spelling) = "team"];
+  }
+
+  optional ScopeKind scope = 1 [(aster.common.v1.member) = { rules: "{\"default\":\"personal\"}" }];
+  repeated aster.common.v1.PlanningTeamUUID teamIds = 2 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":20,\"uniqueItems\":true}" }];
+  repeated aster.common.v1.Id memberIds = 3 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":100,\"uniqueItems\":true}" }];
+  optional bool includeDirectSubtasks = 4 [(aster.common.v1.member) = { rules: "{\"default\":false}" }];
+  optional bool includeUnscheduled = 5 [(aster.common.v1.member) = { rules: "{\"default\":false}" }];
+  optional bool includeNodeTasks = 6 [(aster.common.v1.member) = { rules: "{\"default\":false}" }];
+  optional bool onlyScheduledMembers = 7 [(aster.common.v1.member) = { rules: "{\"default\":false}" }];
+  PanoramaWorkloadTimelineNodeFilters nodeFilters = 8;
+  PanoramaWorkloadTimelineMemberSort memberSort = 9;
+}
+
+message PanoramaWorkloadTimelineInput {
+  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"allOf\":[{\"if\":{\"required\":[\"useViewDefaults\"],\"properties\":{\"useViewDefaults\":{\"const\":true}}},\"then\":{\"not\":{\"anyOf\":[{\"required\":[\"scope\"]},{\"required\":[\"teamIds\"]},{\"required\":[\"memberIds\"]},{\"required\":[\"includeDirectSubtasks\"]},{\"required\":[\"includeUnscheduled\"]},{\"required\":[\"includeNodeTasks\"]},{\"required\":[\"onlyScheduledMembers\"]},{\"required\":[\"nodeFilters\"]},{\"required\":[\"memberSort\"]}]}},\"properties\":{\"scope\":{\"default\":\"personal\"},\"useViewDefaults\":{\"description\":\"Apply the view's saved timeline preferences for this query. Mutually exclusive with explicit personnel and display preferences. Date range, search and pagination remain query-specific.\"},\"includeDirectSubtasks\":{\"description\":\"Include active, readable ordinary tasks of directly selected parents. Already-selected tasks contribute once.\"}}}]}" };
+
+  WorkloadTimelineInput workloadTimelineInput = 1 [(aster.common.v1.member) = { all_of: 1 }];
+}
+
+message WorkloadTimelineInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"dependentSchemas\":{\"teamIds\":{\"required\":[\"scope\"],\"properties\":{\"scope\":{\"const\":\"team\"}}},\"memberIds\":{\"required\":[\"scope\"],\"properties\":{\"scope\":{\"const\":\"team\"}}}}}" };
+
+  enum ScopeKind {
+    SCOPE_UNSPECIFIED = 0;
+    SCOPE_PERSONAL = 1 [(aster.common.v1.spelling) = "personal"];
+    SCOPE_TEAM = 2 [(aster.common.v1.spelling) = "team"];
+  }
+
+  optional bool useViewDefaults = 1 [(aster.common.v1.member) = { rules: "{\"default\":false}" }];
+  optional ScopeKind scope = 2;
+  PanoramaWorkloadTimelineDateRange dateRange = 3 [(aster.common.v1.member) = { required: 1 }];
+  repeated aster.common.v1.PlanningTeamUUID teamIds = 4 [(aster.common.v1.member) = { description: "Filter team workload to current effective planning-team members per source project. An inaccessible selected team returns planning_team_unavailable." rules: "{\"minItems\":1,\"maxItems\":20,\"uniqueItems\":true}" }];
+  repeated aster.common.v1.Id memberIds = 5 [(aster.common.v1.member) = { description: "Further restrict team results to these member IDs. Unknown and unauthorized IDs do not add rows." rules: "{\"minItems\":1,\"maxItems\":100,\"uniqueItems\":true}" }];
+  optional string search = 6 [(aster.common.v1.member) = { description: "Searches titles of source work items." rules: "{\"maxLength\":200}" }];
+  optional bool includeDirectSubtasks = 7 [(aster.common.v1.member) = { rules: "{\"default\":false}" }];
+  optional bool includeNodeTasks = 8 [(aster.common.v1.member) = { description: "Expand visible node items with task details for that item's member. Complete schedules must overlap the requested dates. Potentially overlapping incomplete tasks require includeUnscheduled, and tasks with a blank plan are excluded. Expansion is part of the cursor scope and has a maximum of 5,000 eligible task assignments." rules: "{\"default\":false}" }];
+  optional bool includeUnscheduled = 9 [(aster.common.v1.member) = { description: "Include eligible workload with incomplete scheduling details and actionable work with a blank schedule. Open status-flow work uses its configured overall schedule, ordinary tasks use their active assignees, and tracked active manual nodes use their current owners. Unscheduled entries have an empty segments array and contribute to unscheduledCount." rules: "{\"default\":false}" }];
+  optional bool onlyScheduledMembers = 10 [(aster.common.v1.member) = { description: "Return members with at least one scheduled item in the full filtered window. Keep all their otherwise eligible items." rules: "{\"default\":false}" }];
+  PanoramaWorkloadTimelineNodeFilters nodeFilters = 11;
+  PanoramaWorkloadTimelineMemberSort memberSort = 12;
+  optional int64 limit = 13 [(aster.common.v1.member) = { rules: "{\"minimum\":1,\"maximum\":200,\"default\":100}" }];
+  optional string cursor = 14 [(aster.common.v1.member) = { description: "Opaque cursor from the previous page of the same view or space, date range and query mode or preferences." rules: "{\"maxLength\":512}" }];
+}
+
+message SpaceWorkloadTimelineInput {
+  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"allOf\":[{\"required\":[\"scope\"],\"anyOf\":[{\"required\":[\"teamIds\"]},{\"required\":[\"memberIds\"]}],\"properties\":{\"scope\":{\"const\":\"team\"},\"useViewDefaults\":{\"const\":false,\"description\":\"Space workload queries have no saved view defaults.\"},\"includeDirectSubtasks\":{\"const\":false,\"description\":\"Eligible native tasks are selected directly for a space workload query.\"}}}]}" };
+
+  WorkloadTimelineInput workloadTimelineInput = 1 [(aster.common.v1.member) = { all_of: 1 }];
+}
+
+message PanoramaWorkloadTimelineNodeFilters {
+  option (aster.common.v1.model) = { component: true description: "Filter specified sources to nodes with the listed pinned workflow node IDs. Each projectId and typeId pair must be distinct and currently eligible for the query. Saved panorama queries require each pair to be configured on the view. A filtered source contributes only matching node rows. Other sources are unaffected." layout: VALUE };
+
+  message ValueItemValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string projectId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+    optional string typeId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+    repeated aster.common.v1.Id nodeIds = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minItems\":1,\"maxItems\":100,\"uniqueItems\":true}" }];
+  }
+
+  repeated ValueItemValue value = 1 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":200,\"uniqueItems\":true}" }];
+}
+
+message PanoramaWorkloadTimelineMemberSort {
+  option (aster.common.v1.model) = { component: true description: "Member order by allocated minutes or distinct scheduled work items over the full filtered window. Missing minutes sort last for both directions, and memberId breaks ties. Omit for memberId order." layout: VALUE };
+
+  enum ValueKind {
+    VALUE_UNSPECIFIED = 0;
+    VALUE_ALLOCATED_MINUTES_ASC = 1 [(aster.common.v1.spelling) = "allocated_minutes_asc"];
+    VALUE_ALLOCATED_MINUTES_DESC = 2 [(aster.common.v1.spelling) = "allocated_minutes_desc"];
+    VALUE_SCHEDULED_WORK_ITEMS_ASC = 3 [(aster.common.v1.spelling) = "scheduled_work_items_asc"];
+    VALUE_SCHEDULED_WORK_ITEMS_DESC = 4 [(aster.common.v1.spelling) = "scheduled_work_items_desc"];
+  }
+
+  optional ValueKind value = 1;
+}
+
+message PanoramaWorkloadTimelineDateRange {
+  option (aster.common.v1.model) = { component: true description: "Calendar date window of 1 to 366 days, with both endpoints included and the start no later than the end." rules: "{\"additionalProperties\":false}" };
+
+  optional string startDate = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"date\",\"pattern\":\"^[0-9]{4}-[0-9]{2}-[0-9]{2}$\"}" }];
+  optional string endDate = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"format\":\"date\",\"pattern\":\"^[0-9]{4}-[0-9]{2}-[0-9]{2}$\"}" }];
+}
+
+message PanoramaWorkloadTimelinePage {
+  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"unevaluatedProperties\":false}" };
+
+  message Fields2Value {
+    option (aster.common.v1.model) = { implicit_object: true };
+
+    optional string viewRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "PanoramaReadRevision" }];
+  }
+
+  WorkloadTimelinePage workloadTimelinePage = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
+}
+
+message SpaceWorkloadTimelinePage {
+  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"unevaluatedProperties\":false}" };
+
+  WorkloadTimelinePage workloadTimelinePage = 1 [(aster.common.v1.member) = { all_of: 1 }];
+}
+
+message WorkloadTimelinePage {
+  option (aster.common.v1.model) = { component: true };
+
+  message DaysItemValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string date = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"date\"}" }];
+    optional bool working = 2 [(aster.common.v1.member) = { required: 2 }];
+  }
+
+  optional int64 calendarRevision = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  PanoramaWorkloadTimelineDateRange dateRange = 2 [(aster.common.v1.member) = { required: 2 }];
+  repeated DaysItemValue days = 3 [(aster.common.v1.member) = { required: 3 description: "All calendar dates in the requested range in ascending order." rules: "{\"minItems\":1,\"maxItems\":366}" }];
+  repeated PanoramaWorkloadTimelineMember members = 4 [(aster.common.v1.member) = { required: 4 description: "Summaries across the full filtered window for the members represented on this item page." rules: "{\"maxItems\":200}" }];
+  repeated PanoramaWorkloadTimelineItem items = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"maxItems\":200}" }];
+  optional string nextCursor = 6 [(aster.common.v1.member) = { rules: "{\"maxLength\":512}" }];
+}
+
+message PanoramaWorkloadTimelineMember {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string memberId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 description: "Current display name of this authorized workload participant." }];
+  optional int64 scheduledCount = 3 [(aster.common.v1.member) = { required: 3 description: "Count of scheduled rows for this member over the full filtered window." rules: "{\"minimum\":0}" }];
+  optional int64 scheduledWorkItemCount = 4 [(aster.common.v1.member) = { required: 4 description: "Count of distinct projectId and recordId pairs among this member's scheduled rows in the full filtered window." rules: "{\"minimum\":0}" }];
+  optional int64 incompleteCount = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"minimum\":0}" }];
+  optional int64 unscheduledCount = 6 [(aster.common.v1.member) = { required: 6 description: "Count of actionable items with blank plans in the filtered result for this member." rules: "{\"minimum\":0}" }];
+  optional string allocatedMinutes = 7 [(aster.common.v1.member) = { description: "Decimal total of known planned minutes in the filtered window. Omitted when no item has a known allocation." }];
+}
+
+message PanoramaWorkloadTimelineItem {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"if\":{\"properties\":{\"kind\":{\"const\":\"node\"}}},\"then\":{\"required\":[\"nodeId\"]},\"else\":{\"not\":{\"anyOf\":[{\"required\":[\"nodeId\"]},{\"required\":[\"nodeTasks\"]}]}},\"allOf\":[{\"if\":{\"properties\":{\"scheduleStatus\":{\"const\":\"unscheduled\"}}},\"then\":{\"properties\":{\"segments\":{\"maxItems\":0}},\"not\":{\"anyOf\":[{\"required\":[\"plannedStartDate\"]},{\"required\":[\"plannedDueDate\"]},{\"required\":[\"estimatedMinutes\"]},{\"required\":[\"allocatedMinutes\"]}]}},\"else\":{\"properties\":{\"segments\":{\"minItems\":1}}}}]}" };
+
+  enum KindKind {
+    KIND_UNSPECIFIED = 0;
+    KIND_NODE = 1 [(aster.common.v1.spelling) = "node"];
+    KIND_WORK_ITEM = 2 [(aster.common.v1.spelling) = "work_item"];
+    KIND_SUBTASK = 3 [(aster.common.v1.spelling) = "subtask"];
+  }
+
+  enum ScheduleStatusKind {
+    SCHEDULE_STATUS_UNSPECIFIED = 0;
+    SCHEDULE_STATUS_SCHEDULED = 1 [(aster.common.v1.spelling) = "scheduled"];
+    SCHEDULE_STATUS_INCOMPLETE = 2 [(aster.common.v1.spelling) = "incomplete"];
+    SCHEDULE_STATUS_UNSCHEDULED = 3 [(aster.common.v1.spelling) = "unscheduled"];
+  }
+
+  optional string memberId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string projectId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string projectName = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional string recordId = 4 [(aster.common.v1.member) = { required: 4 alias: "WorkItemId" }];
+  optional string parentRecordId = 5 [(aster.common.v1.member) = { required: 5 description: "Current parent for an expanded ordinary subtask, or the selected record ID for a directly selected record or its node." alias: "WorkItemId" }];
+  optional string recordTitle = 6 [(aster.common.v1.member) = { required: 6 }];
+  optional string recordTypeId = 7 [(aster.common.v1.member) = { required: 7 alias: "Id" }];
+  optional KindKind kind = 8 [(aster.common.v1.member) = { required: 8 }];
+  optional string nodeId = 9 [(aster.common.v1.member) = { alias: "Id" }];
+  optional string name = 10 [(aster.common.v1.member) = { required: 9 }];
+  optional string status = 11 [(aster.common.v1.member) = { required: 10 }];
+  optional ScheduleStatusKind scheduleStatus = 12 [(aster.common.v1.member) = { required: 11 }];
+  optional string plannedStartDate = 13 [(aster.common.v1.member) = { rules: "{\"format\":\"date\"}" }];
+  optional string plannedDueDate = 14 [(aster.common.v1.member) = { rules: "{\"format\":\"date\"}" }];
+  optional int64 estimatedMinutes = 15 [(aster.common.v1.member) = { rules: "{\"minimum\":0}" }];
+  optional string allocatedMinutes = 16 [(aster.common.v1.member) = { description: "Decimal planned minutes allocated to the requested window. Omitted when the allocation is undefined." }];
+  repeated PanoramaWorkloadTimelineSegment segments = 17 [(aster.common.v1.member) = { required: 12 description: "Authorized components of the workload. A node may have multiple schedule components with different dates." }];
+  repeated PanoramaWorkloadTimelineNodeTask nodeTasks = 18 [(aster.common.v1.member) = { description: "Optional authorized task details for a node and its assigned result member. Ordered by task recordId. Omitted when expansion is disabled or no tasks qualify." rules: "{\"minItems\":1,\"maxItems\":5000}" }];
+}
+
+message PanoramaWorkloadTimelineNodeTask {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"dependentRequired\":{\"displayStartDate\":[\"displayDueDate\",\"plannedStartDate\",\"plannedDueDate\"],\"displayDueDate\":[\"displayStartDate\",\"plannedStartDate\",\"plannedDueDate\"]}}" };
+
+  enum ScheduleStatusKind {
+    SCHEDULE_STATUS_UNSPECIFIED = 0;
+    SCHEDULE_STATUS_SCHEDULED = 1 [(aster.common.v1.spelling) = "scheduled"];
+    SCHEDULE_STATUS_INCOMPLETE = 2 [(aster.common.v1.spelling) = "incomplete"];
+  }
+
+  optional string recordId = 1 [(aster.common.v1.member) = { required: 1 description: "The task's own work item ID in the containing timeline item's project." alias: "WorkItemId" }];
+  optional string recordTypeId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string title = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional string status = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional string revision = 5 [(aster.common.v1.member) = { required: 5 alias: "WorkItemRevision" }];
+  optional ScheduleStatusKind scheduleStatus = 6 [(aster.common.v1.member) = { required: 6 }];
+  optional string plannedStartDate = 7 [(aster.common.v1.member) = { rules: "{\"format\":\"date\"}" }];
+  optional string plannedDueDate = 8 [(aster.common.v1.member) = { rules: "{\"format\":\"date\"}" }];
+  optional string displayStartDate = 9 [(aster.common.v1.member) = { description: "Start date clipped to the requested window." rules: "{\"format\":\"date\"}" }];
+  optional string displayDueDate = 10 [(aster.common.v1.member) = { description: "Due date clipped to the requested window." rules: "{\"format\":\"date\"}" }];
+  optional int64 taskEstimatedMinutes = 11 [(aster.common.v1.member) = { description: "Full estimate stored on the task and used when editing its schedule." rules: "{\"minimum\":0}" }];
+  optional int64 memberEstimatedMinutes = 12 [(aster.common.v1.member) = { description: "This member's share of the estimate over the full task schedule." rules: "{\"minimum\":0}" }];
+  optional string allocatedMinutes = 13 [(aster.common.v1.member) = { description: "Decimal planned minutes allocated to this member in the requested window when the task has a complete schedule." }];
+}
+
+message PanoramaWorkloadTimelineSegment {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"dependentRequired\":{\"displayStartDate\":[\"displayDueDate\",\"startDate\",\"dueDate\"],\"displayDueDate\":[\"displayStartDate\",\"startDate\",\"dueDate\"]}}" };
+
+  optional string startDate = 1 [(aster.common.v1.member) = { rules: "{\"format\":\"date\"}" }];
+  optional string dueDate = 2 [(aster.common.v1.member) = { rules: "{\"format\":\"date\"}" }];
+  optional string displayStartDate = 3 [(aster.common.v1.member) = { description: "Start clipped to the requested window for a dated segment." rules: "{\"format\":\"date\"}" }];
+  optional string displayDueDate = 4 [(aster.common.v1.member) = { description: "Due date clipped to the requested window for a dated segment." rules: "{\"format\":\"date\"}" }];
+  optional int64 estimatedMinutes = 5 [(aster.common.v1.member) = { rules: "{\"minimum\":0}" }];
+}
+
+message MemberPanoramaMetricDrilldownPage {
+  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"allOf\":[{\"properties\":{\"items\":{\"items\":{\"required\":[\"project\"]}}}}]}" };
+
+  PanoramaMetricDrilldownPage panoramaMetricDrilldownPage = 1 [(aster.common.v1.member) = { all_of: 1 }];
+}
+
+message CreateProjectMetricBoardInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string name = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":1,\"maxLength\":120}" }];
+  MetricBoardFilters filters = 2;
+  ViewAccessSettings access = 3;
+}
+
+message CreateSpaceMetricBoardInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string name = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":1,\"maxLength\":120}" }];
+  MetricBoardFilters filters = 2;
+  PanoramaViewAccessSettings access = 3;
+}
+
+message UpdateMetricBoardInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string name = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":1,\"maxLength\":120}" }];
+  MetricBoardFilters filters = 2;
+  optional int64 revision = 3 [(aster.common.v1.member) = { required: 2 alias: "Revision" }];
+}
+
+message MetricBoardAccessInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum ModeKind {
+    MODE_UNSPECIFIED = 0;
+    MODE_SPACE = 1 [(aster.common.v1.spelling) = "space"];
+    MODE_PROJECT = 2 [(aster.common.v1.spelling) = "project"];
+    MODE_RESTRICTED = 3 [(aster.common.v1.spelling) = "restricted"];
+  }
+
+  optional ModeKind mode = 1 [(aster.common.v1.member) = { required: 1 }];
+  ViewAccessGrants grants = 2 [(aster.common.v1.member) = { required: 2 }];
+  ViewAccessGroupGrants groupGrants = 3;
+  optional int64 revision = 4 [(aster.common.v1.member) = { required: 3 alias: "Revision" }];
+}
+
+message MetricBoardRecycleBinEntry {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "MetricBoardIdentifier" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minLength\":1,\"maxLength\":120}" }];
+  optional string spaceId = 3 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
+  optional string projectId = 4 [(aster.common.v1.member) = { alias: "Id" }];
+  optional int64 revision = 5 [(aster.common.v1.member) = { required: 4 alias: "Revision" }];
+  optional string deletedAt = 6 [(aster.common.v1.member) = { required: 5 rules: "{\"format\":\"date-time\"}" }];
+  optional string deletedByMemberId = 7 [(aster.common.v1.member) = { alias: "Id" }];
+}
+
+message MetricBoardRecycleBinPage {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated MetricBoardRecycleBinEntry items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":100}" }];
+  optional string nextCursor = 2 [(aster.common.v1.member) = { rules: "{\"maxLength\":512}" }];
+}
+
+message MetricBoardChartInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"dependentRequired\":{\"rebindFields\":[\"revision\"]}}" };
+
+  optional bool rebindFields = 1 [(aster.common.v1.member) = { alias: "MetricChartRebindFields" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":1,\"maxLength\":120}" }];
+  MetricBoardChartSource source = 3 [(aster.common.v1.member) = { required: 2 }];
+  aster.common.v1.PanoramaMetricQueryInput query = 4 [(aster.common.v1.member) = { required: 3 description: "Work item columns use field IDs for direct project and project view sources. Cross-project and panorama view sources use their logical column mappings." }];
+  aster.common.v1.MetricChartDisplay display = 5 [(aster.common.v1.member) = { required: 4 }];
+  MetricBoardChartLayout layout = 6;
+  aster.common.v1.MetricChartUpdateMode updateMode = 7 [(aster.common.v1.member) = { rules: "{\"default\":\"live\"}" }];
+  optional int64 revision = 8 [(aster.common.v1.member) = { alias: "Revision" }];
+}
+
+message CreateMetricBoardChartInput {
+  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"allOf\":[{\"properties\":{\"revision\":false}}]}" };
+
+  MetricBoardChartInput metricBoardChartInput = 1 [(aster.common.v1.member) = { all_of: 1 }];
+}
+
+message UpdateMetricBoardChartInput {
+  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"allOf\":[{\"required\":[\"revision\"]}]}" };
+
+  MetricBoardChartInput metricBoardChartInput = 1 [(aster.common.v1.member) = { all_of: 1 }];
+}
+
+message MetricBoardChartSourceRevision {
+  option (aster.common.v1.model) = { component: true description: "Opaque data source revision from the chart query. Pass it back unchanged with every drilldown request for that result." layout: VALUE };
+
+  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"minLength\":43,\"maxLength\":43,\"pattern\":\"^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$\"}" }];
+}
+
+message MetricChartRebindFields {
+  option (aster.common.v1.model) = { component: true description: "Update only. New work item queries bind logical columns to project, type and field IDs and select operands to option IDs, including conditional measures.\nEdits to the title, search, display or measures preserve existing columns and operands. Added columns and operands are resolved independently. Set true to bind the query again against the current mappings and option names.\nStale bindings make the chart unavailable. Reading or exporting its data returns 409 metric_chart_unavailable until repaired.\n" layout: VALUE };
+
+  optional bool value = 1 [(aster.common.v1.member) = { rules: "{\"default\":false}" }];
+}
+
+message MetricChartInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"dependentRequired\":{\"rebindFields\":[\"revision\"]}}" };
+
+  optional bool rebindFields = 1 [(aster.common.v1.member) = { alias: "MetricChartRebindFields" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":1,\"maxLength\":120}" }];
+  aster.common.v1.PanoramaMetricQueryInput query = 3 [(aster.common.v1.member) = { required: 2 }];
+  aster.common.v1.MetricChartDisplay display = 4 [(aster.common.v1.member) = { required: 3 }];
+  aster.common.v1.MetricChartUpdateMode updateMode = 5 [(aster.common.v1.member) = { rules: "{\"default\":\"live\"}" }];
+  optional int64 revision = 6 [(aster.common.v1.member) = { alias: "Revision" }];
+}
+
+message MetricChartSnapshotRefreshInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  aster.common.v1.MetricChartRef chart = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional int64 chartRevision = 2 [(aster.common.v1.member) = { required: 2 alias: "Revision" }];
+}
+
+message MetricChartRecycleBinPage {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated MetricChartRecycleBinEntry items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":100}" }];
+  optional string nextCursor = 2 [(aster.common.v1.member) = { rules: "{\"maxLength\":512}" }];
+}
+
+message MetricChartRecycleBinEntry {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "MetricChartIdentifier" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+  MetricChartOwner owner = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional int64 revision = 4 [(aster.common.v1.member) = { required: 4 description: "Current deleted chart revision in a list entry, and the new chart revision in a restoration receipt." alias: "Revision" }];
+  optional string deletedAt = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"format\":\"date-time\"}" }];
+  optional string deletedByMemberId = 6 [(aster.common.v1.member) = { alias: "Id" }];
+}

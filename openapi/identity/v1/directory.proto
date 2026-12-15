@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package aster.identity.v1;
+
+import "google/api/annotations.proto";
+import "openapi/common/v1/models.proto";
+import "openapi/identity/v1/models.proto";
+import "openapi/common/v1/options.proto";
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/openapi/identity/v1;identityv1";
+
+service DirectoryAPI {
+  rpc CheckHealth(CheckHealthRequest) returns (Health) {
+    option (google.api.http) = { get: "/healthz" };
+    option (aster.common.v1.operation) = { id: "checkHealth" status: 200 };
+  }
+  rpc GetCurrentMember(GetCurrentMemberRequest) returns (GetCurrentMemberReply) {
+    option (google.api.http) = { get: "/open/v1/me" };
+    option (aster.common.v1.operation) = { id: "getCurrentMember" status: 200 };
+  }
+}
+
+message CheckHealthRequest {}
+
+message GetCurrentMemberRequest {}
+
+message GetCurrentMemberReply {
+  option (aster.common.v1.model) = { layout: ONE_OF };
+
+  oneof variant {
+    aster.common.v1.Member member = 1;
+    ApplicationIdentity applicationIdentity = 2;
+  }
+}

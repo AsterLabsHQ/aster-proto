@@ -1,0 +1,86 @@
+syntax = "proto3";
+
+package aster.planning.v1;
+
+import public "openapi/planning/v1/plans.proto";
+import "business/planning/v1/models.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "openapi/planning/v1/models.proto";
+import "openapi/common/v1/options.proto";
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/business/planning/v1;planningv1";
+
+service BusinessPlansAPI {
+  rpc UpdateRecordPlan(UpdateRecordPlanRequest) returns (RecordPlanSettings) {
+    option (google.api.http) = { put: "/open/v1/projects/{projectId}/records/{recordId}/plan" body: "body" };
+    option (aster.common.v1.operation) = { id: "updateRecordPlan" status: 200 };
+  }
+  rpc UpdateRecordNodePersonalPlan(UpdateRecordNodePersonalPlanRequest) returns (RecordNodePersonalPlan) {
+    option (google.api.http) = { put: "/open/v1/projects/{projectId}/records/{recordId}/nodes/{nodeId}/personal-plan" body: "body" };
+    option (aster.common.v1.operation) = { id: "updateRecordNodePersonalPlan" status: 200 };
+  }
+  rpc ApplyRecordPlanPendingDateRules(ApplyRecordPlanPendingDateRulesRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}/plan/cross-project-date-rules/pending:apply" body: "body" };
+    option (aster.common.v1.operation) = { id: "applyRecordPlanPendingDateRules" status: 204 };
+  }
+  rpc UpdateRecordPlanDateRules(UpdateRecordPlanDateRulesRequest) returns (UpdateRecordPlanDateRulesReply) {
+    option (google.api.http) = { put: "/open/v1/projects/{projectId}/records/{recordId}/plan/date-rules" body: "body" };
+    option (aster.common.v1.operation) = { id: "updateRecordPlanDateRules" status: 200 };
+  }
+  rpc WorkTimeSummary(WorkTimeSummaryRequest) returns (.aster.planning.v1.WorkTimeSummary) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/records/{recordId}/time-entries/summary" };
+    option (aster.common.v1.operation) = { id: "workTimeSummary" status: 200 };
+  }
+}
+
+message UpdateRecordPlanRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+  UpdateRecordPlanInput body = 3;
+}
+
+message UpdateRecordNodePersonalPlanRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+  optional string nodeId = 3 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "Id" }];
+  UpdateRecordNodePersonalPlanInput body = 4;
+}
+
+message ApplyRecordPlanPendingDateRulesRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string revision = 1 [(aster.common.v1.member) = { required: 1 alias: "PendingDateRuleRevision" }];
+  }
+
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+  BodyValue body = 3;
+}
+
+message UpdateRecordPlanDateRulesRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+  UpdateRecordPlanDateRulesInput body = 3;
+}
+
+message UpdateRecordPlanDateRulesReply {
+  optional string revision = 1 [(aster.common.v1.member) = { required: 1 alias: "PlanSettingsRevision" }];
+}
+
+message WorkTimeSummaryRequest {
+  enum GroupByKind {
+    GROUP_BY_UNSPECIFIED = 0;
+    GROUP_BY_MEMBER = 1 [(aster.common.v1.spelling) = "member"];
+    GROUP_BY_WORK_DATE = 2 [(aster.common.v1.spelling) = "work_date"];
+    GROUP_BY_MEMBER_DATE = 3 [(aster.common.v1.spelling) = "member_date"];
+  }
+
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  optional string nodeId = 3 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Selects a node in the work item's pinned workflow." } alias: "Id" }];
+  optional string startDate = 4 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Optional inclusive lower bound for the work date." } alias: "WorkTimeDate" }];
+  optional string endDate = 5 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Optional inclusive upper bound for the work date. When both dates are supplied, this must be on or after the start date." } alias: "WorkTimeDate" }];
+  optional GroupByKind groupBy = 6 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Groups by member, date, or both. Omission returns overall totals with an empty groups array." } }];
+}

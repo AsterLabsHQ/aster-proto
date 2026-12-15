@@ -1,0 +1,121 @@
+syntax = "proto3";
+
+package aster.workitem.v1;
+
+import "google/api/annotations.proto";
+import "google/api/httpbody.proto";
+import "openapi/common/v1/models.proto";
+import "openapi/workitem/v1/models.proto";
+import "openapi/common/v1/options.proto";
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/openapi/workitem/v1;workitemv1";
+
+service RecordsAPI {
+  rpc GetProjectRecordSchema(GetProjectRecordSchemaRequest) returns (ProjectRecordSchema) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/record-schema" };
+    option (aster.common.v1.operation) = { id: "getProjectRecordSchema" status: 200 };
+  }
+  rpc GetCreateRecordForm(GetCreateRecordFormRequest) returns (RecordForm) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/record-types/{typeId}/create-form" };
+    option (aster.common.v1.operation) = { id: "getCreateRecordForm" status: 200 response_component: "RecordFormResult" };
+  }
+  rpc QueryRecordsAcrossProjects(QueryRecordsAcrossProjectsRequest) returns (CrossProjectRecordQueryPage) {
+    option (google.api.http) = { post: "/open/v1/records:query" body: "body" };
+    option (aster.common.v1.operation) = { id: "queryRecordsAcrossProjects" status: 200 };
+  }
+  rpc QueryRecords(QueryRecordsRequest) returns (RecordQueryPage) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records:query" body: "body" };
+    option (aster.common.v1.operation) = { id: "queryRecords" status: 200 response_component: "RecordQueryResult" };
+  }
+  rpc ListRecords(ListRecordsRequest) returns (RecordQueryPage) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/records" };
+    option (aster.common.v1.operation) = { id: "listRecords" status: 200 response_component: "RecordQueryResult" };
+  }
+  rpc CreateRecord(CreateRecordRequest) returns (WorkItemSnapshot) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records" body: "body" };
+    option (aster.common.v1.operation) = { id: "createRecord" status: 201 };
+  }
+  rpc ExportRecords(ExportRecordsRequest) returns (google.api.HttpBody) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records:export" body: "body" };
+    option (aster.common.v1.operation) = { id: "exportRecords" status: 200 adapter: ATTACHMENT response_media: { media_type: "text/csv" } response_media : { media_type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" binary: true } };
+  }
+  rpc GetRecord(GetRecordRequest) returns (WorkItemSnapshot) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/records/{recordId}" };
+    option (aster.common.v1.operation) = { id: "getRecord" status: 200 response_component: "WorkItemResult" };
+  }
+  rpc UpdateRecord(UpdateRecordRequest) returns (WorkItemSnapshot) {
+    option (google.api.http) = { patch: "/open/v1/projects/{projectId}/records/{recordId}" body: "body" };
+    option (aster.common.v1.operation) = { id: "updateRecord" status: 200 };
+  }
+  rpc GetRecordDetailForm(GetRecordDetailFormRequest) returns (RecordForm) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/records/{recordId}/detail-form" };
+    option (aster.common.v1.operation) = { id: "getRecordDetailForm" status: 200 response_component: "RecordFormResult" };
+  }
+  rpc GetRecordRollups(GetRecordRollupsRequest) returns (RecordRollups) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/records/{recordId}/rollups" };
+    option (aster.common.v1.operation) = { id: "getRecordRollups" status: 200 };
+  }
+}
+
+message GetProjectRecordSchemaRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+}
+
+message GetCreateRecordFormRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string typeId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "Id" }];
+}
+
+message QueryRecordsAcrossProjectsRequest {
+  CrossProjectRecordQueryInput body = 1;
+}
+
+message QueryRecordsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  RecordQueryInput body = 2;
+}
+
+message ListRecordsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  repeated aster.common.v1.Id typeId = 2 [(aster.common.v1.member) = { parameter: { location: QUERY style: "form" explode: true } rules: "{\"maxItems\":80}" }];
+  repeated aster.common.v1.Id statusId = 3 [(aster.common.v1.member) = { parameter: { location: QUERY style: "form" explode: true } rules: "{\"maxItems\":80}" }];
+  optional string assigneeId = 4 [(aster.common.v1.member) = { parameter: { location: QUERY } alias: "Id" }];
+  optional string businessLineId = 5 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Exact business line ID, including retired lines. Descendant IDs require their own query." } alias: "Id" }];
+  optional bool hasNewWorkflowVersion = 6 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Filter by whether the work item's pinned workflow differs from the current published definition. Omit to include both." } }];
+  optional string search = 7 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Case-insensitive literal substring of the title." } rules: "{\"maxLength\":200}" }];
+  aster.common.v1.RecordQuerySort sort = 8 [(aster.common.v1.member) = { parameter: { location: QUERY } }];
+  optional int64 limit = 9 [(aster.common.v1.member) = { parameter: { location: QUERY reference: "RecordPageLimit" } rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
+  optional string cursor = 10 [(aster.common.v1.member) = { parameter: { location: QUERY } rules: "{\"maxLength\":4096}" }];
+}
+
+message CreateRecordRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string idempotencyKey = 2 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER description: "Retry identifier scoped to the acting member or installation and the project. Reuse the same payload for retries." } alias: "Id" }];
+  CreateRecord body = 3;
+}
+
+message ExportRecordsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  RecordExportInput body = 2;
+}
+
+message GetRecordRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+}
+
+message UpdateRecordRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+  UpdateRecord body = 3;
+}
+
+message GetRecordDetailFormRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+}
+
+message GetRecordRollupsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+}

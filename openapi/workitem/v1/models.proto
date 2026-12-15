@@ -1,0 +1,1377 @@
+syntax = "proto3";
+
+package aster.workitem.v1;
+
+import "google/protobuf/struct.proto";
+import "openapi/common/v1/models.proto";
+import "openapi/common/v1/options.proto";
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/openapi/workitem/v1;workitemv1";
+
+message CrossSpaceRelationEndpoint {
+  option (aster.common.v1.model) = { component: true description: "A work item type in one project's published definition." rules: "{\"additionalProperties\":false}" };
+
+  optional string spaceId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string projectId = 2 [(aster.common.v1.member) = { required: 2 description: "Project in this space. The endpoint applies to this project only." alias: "Id" }];
+  optional string typeId = 3 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
+  repeated aster.common.v1.Id workflowIds = 4 [(aster.common.v1.member) = { description: "Optional scope of eligible workflow IDs from this type. Omit or pass an empty list to allow any workflow bound to the type." rules: "{\"maxItems\":80,\"uniqueItems\":true}" }];
+}
+
+message CrossSpaceRelationFields {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string name = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":1,\"maxLength\":120}" }];
+  optional string reverseName = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minLength\":1,\"maxLength\":120}" }];
+  CrossSpaceRelationEndpoint source = 3 [(aster.common.v1.member) = { required: 3 }];
+  CrossSpaceRelationEndpoint target = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional int64 sourceMax = 5 [(aster.common.v1.member) = { description: "Maximum links to targets per source. Omission allows multiple targets without a configured limit." rules: "{\"minimum\":1,\"maximum\":10000}" }];
+  optional int64 targetMax = 6 [(aster.common.v1.member) = { description: "Maximum links from sources per target. Omission allows multiple sources without a configured limit." rules: "{\"minimum\":1,\"maximum\":10000}" }];
+}
+
+message CrossSpaceRelation {
+  option (aster.common.v1.model) = { component: true rules: "{\"unevaluatedProperties\":false}" };
+
+  enum StateKind {
+    STATE_UNSPECIFIED = 0;
+    STATE_PENDING = 1 [(aster.common.v1.spelling) = "pending"];
+    STATE_ACTIVE = 2 [(aster.common.v1.spelling) = "active"];
+    STATE_REVOKED = 3 [(aster.common.v1.spelling) = "revoked"];
+  }
+
+  CrossSpaceRelationFields crossSpaceRelationFields = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  optional string id = 2 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional StateKind state = 3 [(aster.common.v1.member) = { required: 2 }];
+  optional int64 revision = 4 [(aster.common.v1.member) = { required: 3 alias: "Revision" }];
+}
+
+message CrossSpaceRecordEndpoint {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string projectId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string projectName = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional string spaceId = 4 [(aster.common.v1.member) = { required: 4 alias: "Id" }];
+  optional string typeId = 5 [(aster.common.v1.member) = { required: 5 alias: "Id" }];
+  optional string typeName = 6 [(aster.common.v1.member) = { description: "Target work item type name when the configured view selects the type column." }];
+  optional string title = 7 [(aster.common.v1.member) = { required: 6 }];
+  optional string status = 8 [(aster.common.v1.member) = { required: 7 alias: "Id" }];
+  optional string statusLabel = 9 [(aster.common.v1.member) = { description: "Target work item status name from its pinned flow when the configured view selects the status column." }];
+  optional int64 revision = 10 [(aster.common.v1.member) = { required: 8 alias: "Revision" }];
+  repeated aster.common.v1.Id pathSourceRelationIds = 11 [(aster.common.v1.member) = { description: "Local prerequisite relations from the authorized sourceLinks used by this draft preview. Omitted on saved-record responses." rules: "{\"uniqueItems\":true}" }];
+  optional bool requiresAdjustment = 12 [(aster.common.v1.member) = { description: "True for an adjustable view candidate that requires a field-change preview and confirmation before attaching." }];
+}
+
+message CrossSpaceRecordLink {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum DirectionKind {
+    DIRECTION_UNSPECIFIED = 0;
+    DIRECTION_OUTBOUND = 1 [(aster.common.v1.spelling) = "outbound"];
+    DIRECTION_INBOUND = 2 [(aster.common.v1.spelling) = "inbound"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string relationId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string sourceProjectId = 3 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
+  optional string sourceRecordId = 4 [(aster.common.v1.member) = { required: 4 alias: "WorkItemId" }];
+  optional string targetProjectId = 5 [(aster.common.v1.member) = { required: 5 alias: "Id" }];
+  optional string targetRecordId = 6 [(aster.common.v1.member) = { required: 6 alias: "WorkItemId" }];
+  optional DirectionKind direction = 7 [(aster.common.v1.member) = { required: 7 }];
+  CrossSpaceRecordEndpoint record = 8 [(aster.common.v1.member) = { required: 8 }];
+}
+
+message CrossSpaceLinkPage {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  message ViewColumnsItemValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    enum KindKind {
+      KIND_UNSPECIFIED = 0;
+      KIND_TITLE = 1 [(aster.common.v1.spelling) = "title"];
+      KIND_STATUS = 2 [(aster.common.v1.spelling) = "status"];
+      KIND_TYPE = 3 [(aster.common.v1.spelling) = "type"];
+      KIND_PROJECT = 4 [(aster.common.v1.spelling) = "project"];
+    }
+
+    optional KindKind kind = 1 [(aster.common.v1.member) = { required: 1 }];
+  }
+
+  repeated CrossSpaceRecordLink items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":100}" }];
+  repeated CrossSpaceRelation relations = 2 [(aster.common.v1.member) = { required: 2 description: "Available relation options in the general list. An empty array for a configured view." }];
+  optional string nextCursor = 3 [(aster.common.v1.member) = { rules: "{\"maxLength\":1024}" }];
+  optional int64 configRevision = 4 [(aster.common.v1.member) = { alias: "Revision" }];
+  optional string sourceId = 5 [(aster.common.v1.member) = { alias: "Id" }];
+  repeated ViewColumnsItemValue viewColumns = 6 [(aster.common.v1.member) = { description: "Ordered summary columns for the configured view." rules: "{\"minItems\":1,\"maxItems\":4}" }];
+}
+
+message CrossSpaceCandidatePage {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated CrossSpaceRecordEndpoint items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":100}" }];
+  optional string nextCursor = 2 [(aster.common.v1.member) = { rules: "{\"maxLength\":1024}" }];
+  optional bool adjustmentSearchAvailable = 3 [(aster.common.v1.member) = { required: 2 description: "Whether a configured source supports searching for work items that can become eligible through field changes." }];
+  CrossSpaceRelatedViewGuard viewGuard = 4 [(aster.common.v1.member) = { description: "Returned for an active configured view. Pass it unchanged to the guarded link command." }];
+}
+
+message RecordRollups {
+  option (aster.common.v1.model) = { component: true };
+
+  message ItemsItemValue {
+    enum OperationKind {
+      OPERATION_UNSPECIFIED = 0;
+      OPERATION_COUNT = 1 [(aster.common.v1.spelling) = "count"];
+      OPERATION_SUM = 2 [(aster.common.v1.spelling) = "sum"];
+      OPERATION_STATUS_COUNTS = 3 [(aster.common.v1.spelling) = "status_counts"];
+    }
+
+    message ValueValue {
+      option (aster.common.v1.model) = { layout: ONE_OF };
+
+      message TodoValue {
+        option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+        optional int64 todo = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":0}" }];
+        optional int64 inProgress = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":0}" }];
+        optional int64 done = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minimum\":0}" }];
+      }
+
+      oneof variant {
+        double number = 1;
+        google.protobuf.NullValue null = 2 [(aster.common.v1.member) = { description: "No accessible numeric values contributed to a sum." null_value: true }];
+        TodoValue todo = 3;
+      }
+    }
+
+    optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+    optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+    optional OperationKind operation = 3 [(aster.common.v1.member) = { required: 3 implicit_type: true }];
+    optional string exactValue = 4 [(aster.common.v1.member) = { description: "Exact decimal text for a non-null sum. Clients using binary floating point can display or process this value without losing decimal precision." rules: "{\"pattern\":\"^-?(0|[1-9][0-9]*)(\\\\.[0-9]+)?([eE][+-]?[0-9]+)?$\"}" }];
+    ValueValue value = 5 [(aster.common.v1.member) = { required: 4 }];
+  }
+
+  optional string recordId = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional int64 configRevision = 2 [(aster.common.v1.member) = { required: 2 alias: "Revision" }];
+  repeated ItemsItemValue items = 3 [(aster.common.v1.member) = { required: 3 }];
+}
+
+message ProjectRoleDefaultBinding {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string key = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  repeated aster.common.v1.Id memberIds = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"maxItems\":50,\"uniqueItems\":true}" }];
+}
+
+message CrossSpaceFieldLinkGuard {
+  option (aster.common.v1.model) = { component: true description: "Use for edits from a configured cross-space detail field. Both revisions and the current field mapping are checked in the link transaction." rules: "{\"additionalProperties\":false}" };
+
+  optional string fieldId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional int64 expectedConfigRevision = 2 [(aster.common.v1.member) = { required: 2 alias: "Revision" }];
+  optional int64 expectedCrossSpaceFieldBindingsRevision = 3 [(aster.common.v1.member) = { required: 3 alias: "CrossSpaceFieldBindingsRevision" }];
+}
+
+message CrossSpaceRelatedViewGuard {
+  option (aster.common.v1.model) = { component: true description: "Binds a command to the caller, anchor, effective detail form, selected source, and resolved binding and relation. Obtain a fresh guard when any of these change." rules: "{\"additionalProperties\":false}" };
+
+  optional string viewId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string sourceId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string snapshot = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"pattern\":\"^[A-Za-z0-9_-]{43}$\"}" }];
+  optional int64 expectedConfigRevision = 4 [(aster.common.v1.member) = { required: 4 alias: "Revision" }];
+  optional int64 expectedCrossSpaceFieldBindingsRevision = 5 [(aster.common.v1.member) = { required: 5 alias: "Revision" }];
+  optional int64 expectedRelationRevision = 6 [(aster.common.v1.member) = { required: 6 alias: "Revision" }];
+}
+
+message CrossSpaceFieldTarget {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string projectId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemId" }];
+}
+
+message CrossSpaceRelatedViewCreateOptions {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated CrossSpaceRelatedViewCreateOption items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":100}" }];
+  CrossSpaceRelatedViewGuard guard = 2;
+  optional string nextCursor = 3 [(aster.common.v1.member) = { rules: "{\"maxLength\":1024}" }];
+}
+
+message CrossSpaceRelatedViewCreateOption {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string projectId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string projectName = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string typeId = 3 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
+  optional string typeName = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional int64 configRevision = 5 [(aster.common.v1.member) = { required: 5 alias: "Revision" }];
+  optional int64 crossSpaceFieldBindingsRevision = 6 [(aster.common.v1.member) = { required: 6 alias: "CrossSpaceFieldBindingsRevision" }];
+  repeated aster.common.v1.Id workflowIds = 7 [(aster.common.v1.member) = { description: "When present, the workflows allowed by the peer definition and the relation." rules: "{\"minItems\":1}" }];
+  repeated aster.common.v1.Id linkedFieldIds = 8 [(aster.common.v1.member) = { description: "Required create fields fulfilled by the anchor when applicable to the selected workflow." rules: "{\"minItems\":1}" }];
+  repeated aster.common.v1.Id implicitFieldIds = 9 [(aster.common.v1.member) = { description: "Matching create fields for which the anchor can serve as a draft shared-path witness. Includes both required and optional fields when applicable to the selected workflow." rules: "{\"minItems\":1}" }];
+}
+
+message CreateRecordCrossSpaceRelatedView {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string anchorProjectId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string anchorRecordId = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemId" }];
+  optional string viewId = 3 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
+  optional string sourceId = 4 [(aster.common.v1.member) = { required: 4 alias: "Id" }];
+  optional string snapshot = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"pattern\":\"^[A-Za-z0-9_-]{43}$\"}" }];
+  optional int64 expectedConfigRevision = 6 [(aster.common.v1.member) = { required: 6 alias: "Revision" }];
+  optional int64 expectedCrossSpaceFieldBindingsRevision = 7 [(aster.common.v1.member) = { required: 7 alias: "Revision" }];
+  optional int64 expectedRelationRevision = 8 [(aster.common.v1.member) = { required: 8 alias: "Revision" }];
+}
+
+message RecordCrossSpaceField {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional bool required = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional bool readOnly = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional string relationId = 5 [(aster.common.v1.member) = { alias: "Id" }];
+  optional int64 max = 6 [(aster.common.v1.member) = { rules: "{\"minimum\":1}" }];
+  optional string pathSourceFieldId = 7 [(aster.common.v1.member) = { description: "Current create field whose selected work items provide the first hop of the path." alias: "Id" }];
+  repeated aster.common.v1.Id workflowIds = 8;
+}
+
+message RecordForm {
+  option (aster.common.v1.model) = { component: true rules: "{\"if\":{\"required\":[\"detailLayout\"]},\"then\":{\"properties\":{\"context\":{\"const\":\"detail\"}}}}" };
+
+  enum ContextKind {
+    CONTEXT_UNSPECIFIED = 0;
+    CONTEXT_CREATE = 1 [(aster.common.v1.spelling) = "create"];
+    CONTEXT_DETAIL = 2 [(aster.common.v1.spelling) = "detail"];
+  }
+
+  message WorkflowsItemValue {
+    optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+    optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+  }
+
+  message ConditionValuesEntryValueValue {
+    option (aster.common.v1.model) = { layout: TYPE_SET };
+
+    oneof variant {
+      bool boolean = 1;
+      string string = 2;
+    }
+  }
+
+  message RoleAppearanceOptionsItemValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string roleId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+    optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+    optional bool active = 3 [(aster.common.v1.member) = { required: 3 }];
+  }
+
+  message FieldsItemValue {
+    option (aster.common.v1.model) = { implicit_object: true };
+
+    message Fields2Value {
+      optional bool readOnly = 1 [(aster.common.v1.member) = { required: 1 }];
+      aster.common.v1.FieldValue defaultValue = 2 [(aster.common.v1.member) = { description: "A readable default for a creation form field." }];
+      aster.common.v1.ProjectFormCondition requiredWhen = 3;
+    }
+
+    aster.common.v1.Field field = 1 [(aster.common.v1.member) = { all_of: 1 }];
+    Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { alias: "Id" }];
+  optional string typeId = 2 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional ContextKind context = 3 [(aster.common.v1.member) = { required: 2 }];
+  optional int64 configRevision = 4 [(aster.common.v1.member) = { required: 3 alias: "Revision" }];
+  optional string recordRevision = 5 [(aster.common.v1.member) = { alias: "WorkItemRevision" }];
+  optional string schedulePlanRootId = 6 [(aster.common.v1.member) = { description: "Candidate plan root for linking edits to an editable active task. The ownership path and root must be readable and the root must be editable. Preview rechecks the full plan and schedule permissions." alias: "WorkItemId" }];
+  optional bool canAssignRoles = 7 [(aster.common.v1.member) = { required: 6 }];
+  repeated WorkflowsItemValue workflows = 8 [(aster.common.v1.member) = { description: "Allowed workflows for this type in the same configuration revision as the creation form." }];
+  optional string defaultWorkflowId = 9 [(aster.common.v1.member) = { description: "The fallback workflow for this type, when configured." alias: "Id" }];
+  aster.common.v1.WorkflowSelectionRules workflowSelectionRules = 10 [(aster.common.v1.member) = { description: "Automatic workflow selection rules in the same configuration revision as the creation form." }];
+  aster.common.v1.RoleDefaultRules roleDefaultRules = 11;
+  aster.common.v1.RoleDefaultBusinessLineModes roleDefaultBusinessLineModes = 12;
+  aster.common.v1.RoleAppearancePolicies roleAppearancePolicies = 13;
+  repeated ProjectRoleDefaultBinding roleDefaultBindings = 14 [(aster.common.v1.member) = { description: "Active project members for binding keys referenced by the creation form's role rules." }];
+  optional int64 roleDefaultsRevision = 15 [(aster.common.v1.member) = { description: "The project people bindings revision used when creating work with role defaults or direct node defaults." alias: "RoleDefaultsRevision" }];
+  optional int64 crossSpaceFieldBindingsRevision = 16 [(aster.common.v1.member) = { description: "The project cross-space field mappings revision used by this form." alias: "CrossSpaceFieldBindingsRevision" }];
+  repeated RecordCrossSpaceField crossSpaceFields = 17;
+  RecordBusinessLineCreateForm businessLine = 18;
+  map<string, ConditionValuesEntryValueValue> conditionValues = 19 [(aster.common.v1.member) = { description: "Readable values keyed by the field IDs referenced by form conditions, business line requirements, workflow selection rules, role default rules and automatic task-template rules, including fields outside this form's layout. Creation forms use the initial defaults, and detail forms use the current work item values." }];
+  repeated aster.common.v1.Id requiredRoleIds = 20 [(aster.common.v1.member) = { required: 5 }];
+  repeated aster.common.v1.ProjectRoleDefinition roleDefinitions = 21;
+  repeated RoleAppearanceOptionsItemValue roleAppearanceOptions = 22 [(aster.common.v1.member) = { description: "Roles whose appearance the requesting member may change on this active work item. Included in detail forms for permitted editors." rules: "{\"maxItems\":80}" }];
+  RecordDetailLayout detailLayout = 23 [(aster.common.v1.member) = { description: "Projected detail layout containing only IDs in the caller's readable fields. Empty groups and tabs are omitted. The property is omitted when the form has no configured layout or no tabs remain. Read field definitions and editability from the flat fields array." rules: "{\"readOnly\":true}" }];
+  repeated FieldsItemValue fields = 24 [(aster.common.v1.member) = { required: 4 }];
+}
+
+message RecordDetailLayout {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  message TabsItemValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false,\"anyOf\":[{\"properties\":{\"groups\":{\"minItems\":1}}},{\"required\":[\"relatedViews\"]}]}" };
+
+    optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+    optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+    repeated aster.common.v1.ProjectDetailLayoutGroup groups = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"maxItems\":24}" }];
+    repeated RecordDetailRelatedView relatedViews = 4 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":8}" }];
+  }
+
+  repeated TabsItemValue tabs = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minItems\":1,\"maxItems\":12}" }];
+}
+
+message RecordDetailRelatedView {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"if\":{\"required\":[\"mode\"],\"properties\":{\"mode\":{\"const\":\"tree\"}}},\"then\":{\"properties\":{\"sources\":{\"maxItems\":0},\"columns\":{\"maxItems\":0}}},\"else\":{\"properties\":{\"sources\":{\"minItems\":1},\"columns\":{\"minItems\":1}}}}" };
+
+  message ColumnsItemValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    enum KindKind {
+      KIND_UNSPECIFIED = 0;
+      KIND_TITLE = 1 [(aster.common.v1.spelling) = "title"];
+      KIND_STATUS = 2 [(aster.common.v1.spelling) = "status"];
+      KIND_TYPE = 3 [(aster.common.v1.spelling) = "type"];
+      KIND_PROJECT = 4 [(aster.common.v1.spelling) = "project"];
+    }
+
+    optional KindKind kind = 1 [(aster.common.v1.member) = { required: 1 }];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 description: "Name resolved for this work item and caller." rules: "{\"minLength\":1,\"maxLength\":120}" }];
+  optional string mode = 3 [(aster.common.v1.member) = { description: "Query the configured tree through the related view POST operation." rules: "{\"const\":\"tree\"}" }];
+  repeated RecordDetailRelatedViewSource sources = 4 [(aster.common.v1.member) = { required: 3 rules: "{\"maxItems\":8}" }];
+  repeated ColumnsItemValue columns = 5 [(aster.common.v1.member) = { required: 4 rules: "{\"maxItems\":4}" }];
+}
+
+message RecordDetailRelatedViewSource {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"relationId\",\"direction\"],\"not\":{\"anyOf\":[{\"required\":[\"crossSpaceFieldId\"]},{\"required\":[\"readOnly\"]}]}},{\"required\":[\"crossSpaceFieldId\"],\"not\":{\"anyOf\":[{\"required\":[\"relationId\"]},{\"required\":[\"direction\"]},{\"required\":[\"readOnly\"]}]}},{\"required\":[\"readOnly\"],\"not\":{\"anyOf\":[{\"required\":[\"relationId\"]},{\"required\":[\"direction\"]},{\"required\":[\"crossSpaceFieldId\"]}]}}]}" };
+
+  enum DirectionKind {
+    DIRECTION_UNSPECIFIED = 0;
+    DIRECTION_OUTBOUND = 1 [(aster.common.v1.spelling) = "outbound"];
+    DIRECTION_INBOUND = 2 [(aster.common.v1.spelling) = "inbound"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string relationId = 3 [(aster.common.v1.member) = { alias: "Id" }];
+  optional DirectionKind direction = 4;
+  optional string crossSpaceFieldId = 5 [(aster.common.v1.member) = { alias: "Id" }];
+  optional bool readOnly = 6 [(aster.common.v1.member) = { description: "Present for a type source. Use the merged detail view read or query with the layout's view ID. Relation-specific actions are unavailable for this source. Its target type and filter are available in the authoring configuration." rules: "{\"const\":true}" }];
+}
+
+message RecordBusinessLineCreateForm {
+  option (aster.common.v1.model) = { component: true description: "Present on creation forms for a type with a business line policy. The options and default use a single revision of the project's space directory." };
+
+  enum CreateModeKind {
+    CREATE_MODE_UNSPECIFIED = 0;
+    CREATE_MODE_OPTIONAL = 1 [(aster.common.v1.spelling) = "optional"];
+    CREATE_MODE_REQUIRED = 2 [(aster.common.v1.spelling) = "required"];
+    CREATE_MODE_HIDDEN = 3 [(aster.common.v1.spelling) = "hidden"];
+  }
+
+  enum DefaultIssueKind {
+    DEFAULT_ISSUE_UNSPECIFIED = 0;
+    DEFAULT_ISSUE_BUSINESS_LINE_DEFAULT_UNAVAILABLE = 1 [(aster.common.v1.spelling) = "business_line_default_unavailable"];
+    DEFAULT_ISSUE_BUSINESS_LINE_DEFAULT_AMBIGUOUS = 2 [(aster.common.v1.spelling) = "business_line_default_ambiguous"];
+  }
+
+  optional CreateModeKind createMode = 1 [(aster.common.v1.member) = { required: 1 }];
+  aster.common.v1.ProjectFormCondition requiredWhen = 2;
+  optional int64 directoryRevision = 3 [(aster.common.v1.member) = { required: 2 alias: "BusinessLineDirectoryRevision" }];
+  repeated aster.common.v1.BusinessLine options = 4 [(aster.common.v1.member) = { required: 3 description: "Effectively active lines available for explicit selection. Empty in hidden mode." }];
+  optional string defaultBusinessLineId = 5 [(aster.common.v1.member) = { description: "Resolved default line for a visible selector. Omitted in hidden mode." alias: "Id" }];
+  optional string effectiveDefaultRoutingKey = 6 [(aster.common.v1.member) = { description: "Routing key for the resolved default, including a hidden default. Use it when previewing automatic workflow and role selection." alias: "Id" }];
+  repeated aster.common.v1.Id effectiveDefaultAncestorRoutingKeys = 7 [(aster.common.v1.member) = { description: "Distinct non-empty routing keys of the resolved default's ancestors, nearest first and excluding the default's own key. Used to preview role assignments with a business-line mode." rules: "{\"maxItems\":31,\"uniqueItems\":true}" }];
+  optional DefaultIssueKind defaultIssue = 8 [(aster.common.v1.member) = { description: "A configured default has no active match or multiple active matches." }];
+}
+
+message CreateRecordTaskTemplate {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"not\":{\"required\":[\"id\",\"expectedTemplateId\"]},\"dependentRequired\":{\"scheduleDirection\":[\"anchorDate\"],\"expectedCalendarRevision\":[\"scheduleDirection\"]},\"if\":{\"required\":[\"skip\"],\"properties\":{\"skip\":{\"const\":true}}},\"then\":{\"maxProperties\":1}}" };
+
+  message ExpectedTemplateIdValue {
+    option (aster.common.v1.model) = { layout: ONE_OF };
+
+    oneof variant {
+      string id = 1 [(aster.common.v1.member) = { alias: "Id" }];
+      string case2 = 2 [(aster.common.v1.member) = { implicit_type: true rules: "{\"const\":\"\"}" }];
+    }
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { description: "Explicitly select a compatible task template for this parent type and actual workflow. Omission uses compatible conditions on effective parent values, then the workflow-specific or generic fallback. The selected template may keep the first workflow node waiting for a generated task." alias: "Id" }];
+  ExpectedTemplateIdValue expectedTemplateId = 2 [(aster.common.v1.member) = { description: "For automatic selection, abort creation with 409 stale_task_template_selection if the chosen template changed. The empty string expects no visible template and may proceed without applying a hidden fallback. A completed request is replayed subject to current read permissions." }];
+  optional bool skip = 3 [(aster.common.v1.member) = { description: "When true, create only the parent. No other template options may be supplied." rules: "{\"default\":false}" }];
+  optional string anchorDate = 4 [(aster.common.v1.member) = { rules: "{\"format\":\"date\"}" }];
+  aster.common.v1.TaskScheduleDirection scheduleDirection = 5;
+  optional int64 expectedCalendarRevision = 6 [(aster.common.v1.member) = { alias: "WorkCalendarRevision" }];
+  optional int64 expectedBusinessLineDirectoryRevision = 7 [(aster.common.v1.member) = { description: "Optional directory revision used to preview business line defaults for children. A changed revision returns 409 stale_business_line_directory_revision and rolls back parent and child creation." alias: "BusinessLineDirectoryRevision" }];
+  repeated aster.common.v1.Id assigneeIds = 8 [(aster.common.v1.member) = { rules: "{\"maxItems\":50}" }];
+  aster.common.v1.TaskTemplateItemAssignments itemAssignments = 9;
+  aster.common.v1.TaskTemplateItemValues itemValues = 10;
+}
+
+message ProjectRecordSchema {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional int64 configRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
+  repeated RecordSchemaType types = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"maxItems\":80}" }];
+  repeated aster.common.v1.Relation relations = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"maxItems\":150}" }];
+}
+
+message RecordSchemaType {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum VisibilityKind {
+    VISIBILITY_UNSPECIFIED = 0;
+    VISIBILITY_PROJECT = 1 [(aster.common.v1.spelling) = "project"];
+    VISIBILITY_PARTICIPANTS = 2 [(aster.common.v1.spelling) = "participants"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string key = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string name = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minLength\":1,\"maxLength\":120}" }];
+  optional bool isTask = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional bool disabled = 5 [(aster.common.v1.member) = { description: "The current project revision blocks new work items of this type when true. Retained metadata describes existing records." rules: "{\"default\":false}" }];
+  aster.common.v1.WorkTimeTrackingMode workTimeTracking = 6 [(aster.common.v1.member) = { description: "The readable type's current published policy. Actual time registration is member-only and still requires record or node permissions." }];
+  aster.common.v1.WorkItemOverallSchedule overallSchedule = 7 [(aster.common.v1.member) = { description: "Current published binding when both configured fields are visible in this schema." }];
+  optional VisibilityKind visibility = 8 [(aster.common.v1.member) = { required: 5 implicit_type: true }];
+  repeated RecordSchemaField fields = 9 [(aster.common.v1.member) = { required: 6 rules: "{\"maxItems\":80}" }];
+  repeated aster.common.v1.Id publicFilterFieldIds = 10 [(aster.common.v1.member) = { description: "Public, non-formula fields available for saved panorama filters." rules: "{\"uniqueItems\":true}" }];
+  repeated RecordSchemaWorkflow workflows = 11 [(aster.common.v1.member) = { required: 7 }];
+  optional string defaultWorkflowId = 12 [(aster.common.v1.member) = { alias: "Id" }];
+  aster.common.v1.WorkflowSelectionRules workflowSelectionRules = 13;
+}
+
+message RecordSchemaField {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"allOf\":[{\"$ref\":\"#/components/schemas/CompoundFieldMetadataRule\"},{\"$ref\":\"#/components/schemas/FormulaFieldMetadataRule\"}]}" };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string key = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string name = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minLength\":1,\"maxLength\":120}" }];
+  optional string helpText = 4 [(aster.common.v1.member) = { description: "Plain-text guidance from the published readable field definition." rules: "{\"maxLength\":500}" }];
+  aster.common.v1.FieldHelpLinks helpLinks = 5;
+  optional aster.common.v1.FieldKind kind = 6 [(aster.common.v1.member) = { required: 4 }];
+  optional bool required = 7 [(aster.common.v1.member) = { required: 5 }];
+  repeated aster.common.v1.FieldOption options = 8;
+  aster.common.v1.CompoundFieldChildren children = 9;
+  aster.common.v1.CompoundFieldLayout compoundLayout = 10;
+  aster.common.v1.FieldFormula formula = 11;
+}
+
+message RecordSchemaWorkflow {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string id = 1 [(aster.common.v1.member) = { description: "Workflow ID for space-managed types. The implicit workflow has no ID." alias: "Id" }];
+  optional string name = 2;
+  optional string initialStatusId = 3 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  repeated aster.common.v1.WorkflowStatus statuses = 4 [(aster.common.v1.member) = { required: 2 }];
+}
+
+message Link {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string relationId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string sourceId = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemId" }];
+  optional string targetId = 3 [(aster.common.v1.member) = { required: 3 alias: "WorkItemId" }];
+}
+
+message ReplaceLink {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum DirectionKind {
+    DIRECTION_UNSPECIFIED = 0;
+    DIRECTION_OUTBOUND = 1 [(aster.common.v1.spelling) = "outbound"];
+    DIRECTION_INBOUND = 2 [(aster.common.v1.spelling) = "inbound"];
+  }
+
+  optional DirectionKind direction = 1 [(aster.common.v1.member) = { required: 1 description: "Outbound keeps the source fixed and requires sourceMax=1. Inbound keeps the target fixed and requires targetMax=1." }];
+  optional string anchorId = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemId" }];
+  optional string previousId = 3 [(aster.common.v1.member) = { required: 3 description: "The currently linked counterpart expected by the caller." alias: "WorkItemId" }];
+  optional string previousRelationId = 4 [(aster.common.v1.member) = { description: "The previous hierarchy relation ID. If it differs from the path relation ID, the direction must be inbound. Omit to replace within the same relation." alias: "Id" }];
+  optional string replacementId = 5 [(aster.common.v1.member) = { required: 4 description: "The new counterpart. It can equal previousId when moving to a different hierarchy relation with the same parent. Both counterpart IDs must differ from the anchor." alias: "WorkItemId" }];
+  optional int64 expectedConfigRevision = 6 [(aster.common.v1.member) = { required: 5 description: "Use configRevision from the same project's link page or record schema. Reuse the original value on idempotent retries." alias: "Revision" }];
+}
+
+message RecordRelatedViewQuery {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"dependentRequired\":{\"sortDirection\":[\"sortColumnId\"],\"parentId\":[\"parentLevel\"],\"parentLevel\":[\"parentId\"]},\"if\":{\"anyOf\":[{\"required\":[\"parentId\"]},{\"required\":[\"expandDepth\"]},{\"required\":[\"search\"]}]},\"then\":{\"properties\":{\"skipViewDefaults\":false,\"filter\":false,\"sortColumnId\":false,\"sortDirection\":false,\"groupColumnId\":false}}}" };
+
+  enum SortDirectionKind {
+    SORT_DIRECTION_UNSPECIFIED = 0;
+    SORT_DIRECTION_ASC = 1 [(aster.common.v1.spelling) = "asc"];
+    SORT_DIRECTION_DESC = 2 [(aster.common.v1.spelling) = "desc"];
+  }
+
+  optional int64 limit = 1 [(aster.common.v1.member) = { rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
+  optional string cursor = 2 [(aster.common.v1.member) = { description: "Opaque cursor bound to the caller and authorized related view. List cursors bind the active query operations. Tree cursors bind the search and parent coordinate." rules: "{\"maxLength\":2048}" }];
+  optional string parentId = 3 [(aster.common.v1.member) = { alias: "WorkItemId" }];
+  optional int64 parentLevel = 4 [(aster.common.v1.member) = { description: "Displayed level of the parent. It must be strictly less than the configured tree depth." rules: "{\"minimum\":1,\"maximum\":9}" }];
+  optional int64 expandDepth = 5 [(aster.common.v1.member) = { rules: "{\"minimum\":1,\"maximum\":10,\"default\":1}" }];
+  optional string search = 6 [(aster.common.v1.member) = { rules: "{\"maxLength\":200}" }];
+  optional bool skipViewDefaults = 7 [(aster.common.v1.member) = { description: "Skip saved instance settings and configured default operations for this request." rules: "{\"default\":false}" }];
+  aster.common.v1.RecordRelatedViewColumnFilter filter = 8;
+  optional string sortColumnId = 9 [(aster.common.v1.member) = { alias: "Id" }];
+  optional SortDirectionKind sortDirection = 10 [(aster.common.v1.member) = { description: "Defaults to ascending when sortColumnId is supplied." }];
+  optional string groupColumnId = 11 [(aster.common.v1.member) = { alias: "Id" }];
+}
+
+message RecordRelatedViewColumn {
+  option (aster.common.v1.model) = { component: true };
+
+  enum KindKind {
+    KIND_UNSPECIFIED = 0;
+    KIND_TITLE = 1 [(aster.common.v1.spelling) = "title"];
+    KIND_STATUS = 2 [(aster.common.v1.spelling) = "status"];
+    KIND_TYPE = 3 [(aster.common.v1.spelling) = "type"];
+    KIND_PROJECT = 4 [(aster.common.v1.spelling) = "project"];
+    KIND_FIELD = 5 [(aster.common.v1.spelling) = "field"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional KindKind kind = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string name = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional int64 position = 4 [(aster.common.v1.member) = { required: 4 description: "Zero-based position in the configured view." rules: "{\"minimum\":0,\"maximum\":7}" }];
+  optional string fieldKind = 5 [(aster.common.v1.member) = { description: "Configured field kind of a custom column." }];
+}
+
+message RecordRelatedViewPage {
+  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"allOf\":[{\"properties\":{\"tree\":false}}]}" };
+
+  RecordRelatedViewPageFields recordRelatedViewPageFields = 1 [(aster.common.v1.member) = { all_of: 1 }];
+}
+
+message RecordRelatedViewPageFields {
+  option (aster.common.v1.model) = { component: true };
+
+  repeated RecordRelatedViewItem items = 1 [(aster.common.v1.member) = { required: 1 }];
+  repeated RecordRelatedViewColumn columns = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string name = 3 [(aster.common.v1.member) = { required: 3 description: "Name resolved for this work item and caller." rules: "{\"minLength\":1,\"maxLength\":120}" }];
+  optional string formId = 4 [(aster.common.v1.member) = { required: 4 alias: "Id" }];
+  optional string anchorRevision = 5 [(aster.common.v1.member) = { required: 5 alias: "WorkItemRevision" }];
+  optional int64 configRevision = 6 [(aster.common.v1.member) = { required: 6 rules: "{\"format\":\"int64\",\"minimum\":1}" }];
+  optional bool defaultsApplied = 7 [(aster.common.v1.member) = { description: "True when this page used operations configured on the published view." }];
+  optional bool settingsApplied = 8 [(aster.common.v1.member) = { description: "True when this page used a saved override for the work item." }];
+  optional int64 settingsRevision = 9 [(aster.common.v1.member) = { description: "Revision of the saved presentation state used by this query." rules: "{\"format\":\"int64\",\"minimum\":1}" }];
+  optional string nextCursor = 10;
+}
+
+message QueriedRecordRelatedViewPage {
+  option (aster.common.v1.model) = { component: true implicit_object: true };
+
+  message Fields2Value {
+    repeated RecordRelatedViewColumn operationColumns = 1 [(aster.common.v1.member) = { description: "Logical columns available for filtering, sorting and grouping across authorized base rows before query operations. Omitted when none are available." }];
+  }
+
+  RecordRelatedViewPage recordRelatedViewPage = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
+}
+
+message RecordRelatedTreeViewPage {
+  option (aster.common.v1.model) = { component: true implicit_object: true };
+
+  message Fields2Value {
+    option (aster.common.v1.model) = { rules: "{\"properties\":{\"items\":{\"maxItems\":0},\"columns\":{\"maxItems\":0},\"operationColumns\":false,\"defaultsApplied\":false,\"settingsApplied\":false,\"settingsRevision\":false,\"nextCursor\":false}}" };
+
+    aster.common.v1.RecordTreePage tree = 1 [(aster.common.v1.member) = { required: 1 }];
+  }
+
+  RecordRelatedViewPageFields recordRelatedViewPageFields = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
+}
+
+message RecordRelatedViewItem {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string projectId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string projectName = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string recordId = 3 [(aster.common.v1.member) = { required: 3 alias: "WorkItemId" }];
+  optional string typeId = 4 [(aster.common.v1.member) = { required: 4 alias: "Id" }];
+  optional string typeName = 5 [(aster.common.v1.member) = { required: 5 }];
+  optional string title = 6 [(aster.common.v1.member) = { required: 6 }];
+  optional string status = 7 [(aster.common.v1.member) = { required: 7 }];
+  optional string statusLabel = 8;
+  optional string revision = 9 [(aster.common.v1.member) = { required: 8 alias: "WorkItemRevision" }];
+  repeated aster.common.v1.Id sourceIds = 10 [(aster.common.v1.member) = { required: 9 rules: "{\"minItems\":1}" }];
+  map<string, google.protobuf.Value> values = 11 [(aster.common.v1.member) = { required: 10 description: "Readable values keyed by logical view column ID." open_object: true rules: "{\"additionalProperties\":true}" }];
+  map<string, string> displayValues = 12 [(aster.common.v1.member) = { description: "Readable display labels, where the field kind provides them." }];
+  optional string groupKey = 13 [(aster.common.v1.member) = { description: "Canonical group value as an opaque key. Omitted when grouping is disabled or the grouped value is unavailable." }];
+  optional string groupLabel = 14 [(aster.common.v1.member) = { description: "Display text for the resolved group. Omitted when it has no key." }];
+}
+
+message RecordRelatedViewAttachTarget {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string projectId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemId" }];
+}
+
+message RecordLinkViewCreateOptions {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  message WorkflowsItemValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+    optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+  }
+
+  message InitialLinkValue {
+    option (aster.common.v1.model) = { implicit_object: true rules: "{\"allOf\":[{\"required\":[\"viewId\",\"sourceId\",\"expectedFormId\",\"expectedAnchorRevision\"]}]}" };
+
+    CreateRecordInitialLink createRecordInitialLink = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  }
+
+  optional string typeId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  repeated WorkflowsItemValue workflows = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"maxItems\":80}" }];
+  optional string defaultWorkflowId = 3 [(aster.common.v1.member) = { alias: "Id" }];
+  optional int64 expectedConfigRevision = 4 [(aster.common.v1.member) = { required: 3 alias: "Revision" }];
+  InitialLinkValue initialLink = 5 [(aster.common.v1.member) = { required: 4 }];
+}
+
+message RecordRelatedViewAttachInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"localGuard\"]},{\"required\":[\"crossSpaceGuard\"]}]}" };
+
+  message LocalGuardValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional int64 expectedConfigRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
+    optional string expectedFormId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+    optional string expectedAnchorRevision = 3 [(aster.common.v1.member) = { required: 3 alias: "WorkItemRevision" }];
+  }
+
+  message CrossSpaceGuardValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string snapshot = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"pattern\":\"^[A-Za-z0-9_-]{43}$\"}" }];
+    optional int64 expectedConfigRevision = 2 [(aster.common.v1.member) = { required: 2 alias: "Revision" }];
+    optional int64 expectedCrossSpaceFieldBindingsRevision = 3 [(aster.common.v1.member) = { required: 3 alias: "Revision" }];
+    optional int64 expectedRelationRevision = 4 [(aster.common.v1.member) = { required: 4 alias: "Revision" }];
+  }
+
+  optional string previewHash = 1 [(aster.common.v1.member) = { description: "Confirmation hash from preview-attach. Without it, targets must already match the source conditions." rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
+  repeated RecordRelatedViewAttachTarget items = 2 [(aster.common.v1.member) = { required: 1 description: "Targets in the anchor project for local sources, or authorized peer projects for cross-space sources." rules: "{\"minItems\":1,\"maxItems\":20,\"uniqueItems\":true}" }];
+  LocalGuardValue localGuard = 3;
+  CrossSpaceGuardValue crossSpaceGuard = 4;
+}
+
+message RecordRelatedViewAttachPreview {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  message ItemsItemValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    message ChangesItemValue {
+      option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+      optional string fieldId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+      optional string fieldName = 2 [(aster.common.v1.member) = { required: 2 }];
+      aster.common.v1.NullableFieldValue before = 3 [(aster.common.v1.member) = { required: 3 }];
+      aster.common.v1.NullableFieldValue after = 4 [(aster.common.v1.member) = { required: 4 }];
+      optional string beforeLabel = 5;
+      optional string afterLabel = 6;
+    }
+
+    optional string projectId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+    optional string recordId = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemId" }];
+    optional string title = 3 [(aster.common.v1.member) = { required: 3 }];
+    optional string revision = 4 [(aster.common.v1.member) = { required: 4 alias: "WorkItemRevision" }];
+    optional int64 configRevision = 5 [(aster.common.v1.member) = { required: 5 alias: "Revision" }];
+    repeated ChangesItemValue changes = 6 [(aster.common.v1.member) = { required: 6 }];
+  }
+
+  optional string previewHash = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
+  repeated ItemsItemValue items = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minItems\":1,\"maxItems\":20}" }];
+}
+
+message RecordRelatedViewAttachments {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  message ItemsItemValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string projectId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+    optional string recordId = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemId" }];
+    optional string relationId = 3 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
+    optional string linkId = 4 [(aster.common.v1.member) = { description: "Link ID when the selected relationship crosses spaces." alias: "Id" }];
+  }
+
+  optional string viewId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string sourceId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  repeated ItemsItemValue items = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minItems\":1,\"maxItems\":20}" }];
+}
+
+message RecordLinkCandidatePage {
+  option (aster.common.v1.model) = { component: true };
+
+  message ItemsItemValue {
+    optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+    optional string title = 2 [(aster.common.v1.member) = { required: 2 }];
+    optional bool requiresAdjustment = 3 [(aster.common.v1.member) = { description: "True for an adjustable view candidate that requires a field-change preview and confirmation before attaching." }];
+  }
+
+  repeated ItemsItemValue items = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional int64 configRevision = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"format\":\"int64\",\"minimum\":1}" }];
+  optional string sourceId = 3 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
+  optional string formId = 4 [(aster.common.v1.member) = { required: 4 alias: "Id" }];
+  optional string anchorRevision = 5 [(aster.common.v1.member) = { required: 5 alias: "WorkItemRevision" }];
+  optional bool adjustmentSearchAvailable = 6 [(aster.common.v1.member) = { required: 6 description: "Whether this source supports searching for work items that can become eligible through field changes." }];
+  optional string nextCursor = 7;
+}
+
+message RecordLinkPage {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  message ViewColumnsItemValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false,\"if\":{\"properties\":{\"kind\":{\"const\":\"field\"}}},\"then\":{\"required\":[\"field\"]},\"else\":{\"not\":{\"required\":[\"field\"]}}}" };
+
+    enum KindKind {
+      KIND_UNSPECIFIED = 0;
+      KIND_TITLE = 1 [(aster.common.v1.spelling) = "title"];
+      KIND_STATUS = 2 [(aster.common.v1.spelling) = "status"];
+      KIND_TYPE = 3 [(aster.common.v1.spelling) = "type"];
+      KIND_PROJECT = 4 [(aster.common.v1.spelling) = "project"];
+      KIND_FIELD = 5 [(aster.common.v1.spelling) = "field"];
+    }
+
+    message FieldValue {
+      option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+      optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+      optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+      optional aster.common.v1.FieldKind kind = 3 [(aster.common.v1.member) = { required: 3 }];
+      repeated aster.common.v1.FieldOption options = 4;
+    }
+
+    optional KindKind kind = 1 [(aster.common.v1.member) = { required: 1 }];
+    FieldValue field = 2;
+  }
+
+  repeated RecordLinkItem items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":100}" }];
+  optional int64 configRevision = 2 [(aster.common.v1.member) = { required: 2 alias: "Revision" }];
+  optional string sourceId = 3 [(aster.common.v1.member) = { alias: "Id" }];
+  optional string nextCursor = 4 [(aster.common.v1.member) = { rules: "{\"maxLength\":2048}" }];
+  repeated ViewColumnsItemValue viewColumns = 5 [(aster.common.v1.member) = { description: "Column definitions projected for the selected source and page. The configured column ID keys both field metadata and record values." rules: "{\"minItems\":1,\"maxItems\":8}" }];
+}
+
+message RecordLinkItem {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum DirectionKind {
+    DIRECTION_UNSPECIFIED = 0;
+    DIRECTION_OUTBOUND = 1 [(aster.common.v1.spelling) = "outbound"];
+    DIRECTION_INBOUND = 2 [(aster.common.v1.spelling) = "inbound"];
+  }
+
+  message RecordValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+    optional string typeId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+    optional string title = 3 [(aster.common.v1.member) = { required: 3 }];
+    optional string status = 4 [(aster.common.v1.member) = { required: 4 alias: "Id" }];
+    optional string revision = 5 [(aster.common.v1.member) = { required: 5 alias: "WorkItemRevision" }];
+    optional string statusLabel = 6 [(aster.common.v1.member) = { description: "Status name from the counterpart's pinned workflow when the view includes a status column." }];
+    map<string, aster.common.v1.FieldValue> values = 7 [(aster.common.v1.member) = { description: "Readable populated custom column values keyed by field ID when a view was requested." }];
+  }
+
+  optional string relationId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string sourceId = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemId" }];
+  optional string targetId = 3 [(aster.common.v1.member) = { required: 3 alias: "WorkItemId" }];
+  optional DirectionKind direction = 4 [(aster.common.v1.member) = { required: 4 }];
+  RecordValue record = 5 [(aster.common.v1.member) = { required: 5 }];
+}
+
+message FileUploadInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string fileName = 1 [(aster.common.v1.member) = { required: 1 description: "Single file name of up to 255 UTF-8 bytes." rules: "{\"minLength\":1,\"maxLength\":255}" }];
+  optional int64 sizeBytes = 2 [(aster.common.v1.member) = { required: 2 description: "Subject to deployment limits and remaining project quota." rules: "{\"format\":\"int64\",\"minimum\":1}" }];
+  optional string sha256 = 3 [(aster.common.v1.member) = { required: 3 alias: "FileSHA256" }];
+}
+
+message FileUpload {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum StateKind {
+    STATE_UNSPECIFIED = 0;
+    STATE_OPENING = 1 [(aster.common.v1.spelling) = "opening"];
+    STATE_UPLOADING = 2 [(aster.common.v1.spelling) = "uploading"];
+    STATE_SEALING = 3 [(aster.common.v1.spelling) = "sealing"];
+    STATE_VERIFYING = 4 [(aster.common.v1.spelling) = "verifying"];
+    STATE_VERIFIED = 5 [(aster.common.v1.spelling) = "verified"];
+    STATE_COMMITTED = 6 [(aster.common.v1.spelling) = "committed"];
+    STATE_DISCARDING = 7 [(aster.common.v1.spelling) = "discarding"];
+    STATE_DISCARDED = 8 [(aster.common.v1.spelling) = "discarded"];
+  }
+
+  message PartsItemValue {
+    optional int64 number = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":1}" }];
+    optional int64 sizeBytes = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"format\":\"int64\",\"minimum\":1}" }];
+    optional string sha256 = 3 [(aster.common.v1.member) = { required: 3 alias: "FileSHA256" }];
+    optional string etag = 4 [(aster.common.v1.member) = { required: 4 }];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "FileUploadId" }];
+  optional StateKind state = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string fileName = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional int64 sizeBytes = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"format\":\"int64\",\"minimum\":1}" }];
+  optional string sha256 = 5 [(aster.common.v1.member) = { required: 5 alias: "FileSHA256" }];
+  optional int64 partBytes = 6 [(aster.common.v1.member) = { required: 6 rules: "{\"format\":\"int64\",\"minimum\":1}" }];
+  optional string expiresAt = 7 [(aster.common.v1.member) = { required: 7 rules: "{\"format\":\"date-time\"}" }];
+  optional string failureCode = 8;
+  repeated int64 missingParts = 9 [(aster.common.v1.member) = { description: "Unsent part numbers during upload. May be omitted when all parts are present." item_rules: "{\"minimum\":1,\"maximum\":10000}" }];
+  repeated PartsItemValue parts = 10;
+}
+
+message FileUploadBatchInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  message ItemsItemValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string clientId = 1 [(aster.common.v1.member) = { required: 1 description: "Unique within this request." alias: "Id" }];
+    optional string idempotencyKey = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+    optional string fileName = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minLength\":1,\"maxLength\":255}" }];
+    optional int64 sizeBytes = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"format\":\"int64\",\"minimum\":1}" }];
+    optional string sha256 = 5 [(aster.common.v1.member) = { required: 5 alias: "FileSHA256" }];
+  }
+
+  repeated ItemsItemValue items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minItems\":1,\"maxItems\":100}" }];
+}
+
+message FileUploadBatchResult {
+  option (aster.common.v1.model) = { component: true };
+
+  message ItemsItemValue {
+    option (aster.common.v1.model) = { rules: "{\"oneOf\":[{\"required\":[\"upload\"]},{\"required\":[\"error\"]}]}" };
+
+    optional string clientId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+    FileUpload upload = 2;
+    aster.common.v1.Error error = 3;
+  }
+
+  repeated ItemsItemValue items = 1 [(aster.common.v1.member) = { required: 1 }];
+}
+
+message FilePartSigningInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  message PartsItemValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional int64 number = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":1,\"maximum\":10000}" }];
+    optional string sha256 = 2 [(aster.common.v1.member) = { required: 2 alias: "FileSHA256" }];
+  }
+
+  repeated PartsItemValue parts = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minItems\":1,\"maxItems\":16}" }];
+}
+
+message SignedFileParts {
+  option (aster.common.v1.model) = { component: true };
+
+  message PartsItemValue {
+    optional int64 number = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":1}" }];
+    FileSignedRequest upload = 2 [(aster.common.v1.member) = { required: 2 }];
+  }
+
+  repeated PartsItemValue parts = 1 [(aster.common.v1.member) = { required: 1 }];
+}
+
+message FileCompletionInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  message PartsItemValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional int64 number = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":1,\"maximum\":10000}" }];
+    optional string etag = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minLength\":1}" }];
+  }
+
+  repeated PartsItemValue parts = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minItems\":1,\"maxItems\":10000}" }];
+}
+
+message WorkItemAttachmentDownload {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "FileUploadId" }];
+  optional string fileName = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional int64 sizeBytes = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"int64\",\"minimum\":1}" }];
+  optional string sha256 = 4 [(aster.common.v1.member) = { required: 4 alias: "FileSHA256" }];
+  FileSignedRequest download = 5 [(aster.common.v1.member) = { required: 5 }];
+}
+
+message FileSignedRequest {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string url = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uri\"}" }];
+  map<string, string> headers = 2 [(aster.common.v1.member) = { description: "Exact signed headers to send. Browsers derive Content-Length from the file body." }];
+  optional string expiresAt = 3 [(aster.common.v1.member) = { required: 2 rules: "{\"format\":\"date-time\"}" }];
+}
+
+message RecordBatchUpdateInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"anyOf\":[{\"required\":[\"values\"]},{\"required\":[\"assigneeIds\"]},{\"required\":[\"schedule\"]}]}" };
+
+  optional int64 expectedConfigRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
+  repeated WorkItemBatchItem items = 2 [(aster.common.v1.member) = { required: 2 description: "Each record ID may occur only once." rules: "{\"minItems\":1,\"maxItems\":50}" }];
+  map<string, aster.common.v1.NullableFieldValue> values = 3 [(aster.common.v1.member) = { description: "Shared field assignments. A null field value clears an optional field. Attachment updates can only clear existing attachments." rules: "{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
+  repeated aster.common.v1.Id assigneeIds = 4 [(aster.common.v1.member) = { description: "Replace assignees on each record. An empty array clears assignees. Applications may not change assignees." }];
+  aster.common.v1.Schedule schedule = 5 [(aster.common.v1.member) = { description: "Replace the schedule on each record. An empty object clears it." }];
+  optional string previewHash = 6 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
+}
+
+message WorkItemBatchItem {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string revision = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemRevision" }];
+}
+
+message WorkItemBatchResult {
+  option (aster.common.v1.model) = { component: true };
+
+  optional int64 configRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
+  repeated WorkItemBatchItem items = 2 [(aster.common.v1.member) = { required: 2 }];
+}
+
+message RecordBatchUpdatePreview {
+  option (aster.common.v1.model) = { component: true rules: "{\"if\":{\"properties\":{\"canApply\":{\"const\":true}}},\"then\":{\"required\":[\"previewHash\"]}}" };
+
+  message ItemsItemValue {
+    optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+    optional bool allowed = 2 [(aster.common.v1.member) = { required: 2 }];
+    optional bool willArchive = 3 [(aster.common.v1.member) = { description: "Present when an allowed status transition will archive the work item on entry." }];
+    optional string code = 4;
+    optional string message = 5;
+  }
+
+  optional int64 configRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
+  optional bool canApply = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string previewHash = 3 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
+  repeated ItemsItemValue items = 4 [(aster.common.v1.member) = { required: 3 }];
+}
+
+message RecordExportInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"not\":{\"required\":[\"query\",\"recordIds\"]},\"dependentRequired\":{\"omitUnavailable\":[\"recordIds\"]}}" };
+
+  message QueryValue {
+    option (aster.common.v1.model) = { implicit_object: true rules: "{\"allOf\":[{\"not\":{\"anyOf\":[{\"required\":[\"cursor\"]},{\"required\":[\"limit\"]},{\"required\":[\"fieldIds\"]},{\"required\":[\"displayCode\"]}]}}]}" };
+
+    RecordQueryInput recordQueryInput = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  }
+
+  enum FormatKind {
+    FORMAT_UNSPECIFIED = 0;
+    FORMAT_CSV = 1 [(aster.common.v1.spelling) = "csv"];
+    FORMAT_XLSX = 2 [(aster.common.v1.spelling) = "xlsx"];
+  }
+
+  QueryValue query = 1;
+  repeated aster.common.v1.WorkItemId recordIds = 2 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":500,\"uniqueItems\":true}" }];
+  optional bool omitUnavailable = 3 [(aster.common.v1.member) = { description: "With recordIds, omit unavailable or unauthorized items. The default fails if any selected item cannot be exported." }];
+  repeated aster.common.v1.Id columns = 4 [(aster.common.v1.member) = { description: "Columns in export order. Built-in columns include __id, __title, __type, __status, __parent, __assignees and __schedule. Relation columns use __relation.<relationId> or __relation_reverse.<relationId>. Other columns are custom field IDs. Omit columns for __title only." rules: "{\"minItems\":1,\"maxItems\":84,\"uniqueItems\":true}" }];
+  optional FormatKind format = 5 [(aster.common.v1.member) = { description: "Export file format." rules: "{\"default\":\"csv\"}" }];
+  optional bool importable = 6 [(aster.common.v1.member) = { description: "When true, writes row 1 as field IDs, row 2 as display names, and formats multi-values, schedules and date ranges so the exported file can be re-imported directly as new work items." rules: "{\"default\":false}" }];
+}
+
+message RecordQueryInput {
+  option (aster.common.v1.model) = { component: true description: "Formula predicates and formulaSort require a single effective type, which\ncan come from the query or the selected saved view. When using a formula\npredicate or formulaSort, the service computes values for at most 2000\nvisible candidates after applying eligible stored-field filters. Encoded\nformula operands are limited to 16 MiB in total. Exceeding either limit\nreturns formula_query_limit with HTTP 400. Use ordinary criteria such as\ndates, status, title, or other stored fields to narrow the query.\n" rules: "{\"additionalProperties\":false,\"not\":{\"required\":[\"sort\",\"formulaSort\"]}}" };
+
+  repeated aster.common.v1.Id typeIds = 1 [(aster.common.v1.member) = { rules: "{\"maxItems\":80}" }];
+  repeated aster.common.v1.Id statusIds = 2 [(aster.common.v1.member) = { rules: "{\"maxItems\":80}" }];
+  optional string search = 3 [(aster.common.v1.member) = { rules: "{\"maxLength\":200}" }];
+  optional string displayCode = 4 [(aster.common.v1.member) = { description: "Exact, case-sensitive match for an active work item in this project. Combined with the other filters and current visibility." alias: "RecordDisplayCode" }];
+  optional string assigneeId = 5 [(aster.common.v1.member) = { alias: "Id" }];
+  optional string businessLineId = 6 [(aster.common.v1.member) = { description: "Exact business line ID, including retired lines." alias: "Id" }];
+  aster.common.v1.BusinessLineFilter businessLineFilter = 7 [(aster.common.v1.member) = { description: "Intersects any exact businessLineId and saved-view filters." }];
+  optional bool hasNewWorkflowVersion = 8 [(aster.common.v1.member) = { description: "Filter by whether the work item's pinned workflow differs from the current published definition. Omit to include both." }];
+  optional string viewId = 9 [(aster.common.v1.member) = { description: "Member-only saved view. For fixed scope, query and query export include only current active, readable work items in the saved membership. Explicit filters narrow the saved view further." alias: "Id" }];
+  aster.common.v1.RecordQueryFilter filter = 10;
+  repeated aster.common.v1.Id fieldIds = 11 [(aster.common.v1.member) = { description: "Optional field projection, including an empty list. Omission uses the view's columns if present, or all readable fields." rules: "{\"maxItems\":84}" }];
+  aster.common.v1.RecordQuerySort sort = 12 [(aster.common.v1.member) = { description: "When there is no explicit sort, use the saved view's ordering or created_desc." }];
+  aster.common.v1.RecordQueryFormulaSort formulaSort = 13 [(aster.common.v1.member) = { description: "Explicit sort by a formula field for this query." }];
+  optional int64 limit = 14 [(aster.common.v1.member) = { rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
+  optional string cursor = 15 [(aster.common.v1.member) = { description: "Use the same filters and sort as the previous page. Changes to the project configuration or saved view return stale_query_cursor. A business line directory revision change also expires cursors for routing-key or descendant filters. Changes to the ordered formula result set may also make a cursor stale." rules: "{\"maxLength\":4096}" }];
+}
+
+message CrossProjectRecordQueryInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated CrossRecordProjectQuery projects = 1 [(aster.common.v1.member) = { required: 1 description: "Projects in the caller's tenant. Each project ID may appear once. The request may\ncontain at most 200 sources across these projects. Each typeQueries entry counts\nas one source. A project that omits typeQueries counts as one source.\n" rules: "{\"minItems\":1,\"maxItems\":200}" }];
+  CrossProjectRecordSharedCriteria shared = 2;
+  CrossProjectRecordSort sort = 3;
+  optional int64 limit = 4 [(aster.common.v1.member) = { rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
+  optional string cursor = 5 [(aster.common.v1.member) = { description: "Pass nextCursor with the same caller, shared criteria, local criteria, mappings and sort. Changes to project configuration, the applicable business line directory or the anchor used for field sorting can return stale_query_cursor." rules: "{\"maxLength\":4096}" }];
+}
+
+message CrossProjectRecordSort {
+  option (aster.common.v1.model) = { component: true description: "Order all sources by this logical field. Applicable type-specific and project field mappings\nreplace the shared field key, including when the key is used only for sorting. An absent,\nunset, incompatible or unreadable field sorts last in either direction, as does an empty\ntext value. The order uses exact\ndecimal comparison for numbers and percentages, calendar date order, false before true,\nand case-sensitive byte order for text and URLs. Equal keys use descending creation time,\nwork item ID and project ID. Sorting leaves each source's field projection in effect.\n" rules: "{\"additionalProperties\":false}" };
+
+  enum FieldKindKind {
+    FIELD_KIND_UNSPECIFIED = 0;
+    FIELD_KIND_TEXT = 1 [(aster.common.v1.spelling) = "text"];
+    FIELD_KIND_NUMBER = 2 [(aster.common.v1.spelling) = "number"];
+    FIELD_KIND_PERCENTAGE = 3 [(aster.common.v1.spelling) = "percentage"];
+    FIELD_KIND_DATE = 4 [(aster.common.v1.spelling) = "date"];
+    FIELD_KIND_BOOLEAN = 5 [(aster.common.v1.spelling) = "boolean"];
+    FIELD_KIND_URL = 6 [(aster.common.v1.spelling) = "url"];
+  }
+
+  enum DirectionKind {
+    DIRECTION_UNSPECIFIED = 0;
+    DIRECTION_ASC = 1 [(aster.common.v1.spelling) = "asc"];
+    DIRECTION_DESC = 2 [(aster.common.v1.spelling) = "desc"];
+  }
+
+  optional string fieldKey = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional FieldKindKind fieldKind = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional DirectionKind direction = 3 [(aster.common.v1.member) = { required: 3 }];
+}
+
+message CrossProjectRecordSharedCriteria {
+  option (aster.common.v1.model) = { component: true description: "Shared criteria intersect with each project's local criteria. Type and field keys\nare resolved in the project's published configuration after applying its type and field mappings.\nChoice operands compare exact labels after applying any explicit option mappings,\neven when projects use different option IDs. A missing, incompatible or unreadable field\ndoes not satisfy a condition. Results use each project's native field and option IDs.\n" rules: "{\"additionalProperties\":false,\"anyOf\":[{\"required\":[\"typeKeys\"]},{\"required\":[\"search\"]},{\"required\":[\"filter\"]}]}" };
+
+  repeated aster.common.v1.Id typeKeys = 1 [(aster.common.v1.member) = { description: "Select any of these type keys after applying the current project's type mappings." rules: "{\"minItems\":1,\"maxItems\":80,\"uniqueItems\":true}" }];
+  optional string search = 2 [(aster.common.v1.member) = { description: "Case-insensitive literal title search, with surrounding whitespace trimmed." rules: "{\"maxLength\":200,\"pattern\":\"\\\\S\"}" }];
+  aster.common.v1.CrossSpaceRelatedViewFilter filter = 3;
+}
+
+message CrossRecordProjectQuery {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"not\":{\"required\":[\"query\",\"typeQueries\"]}}" };
+
+  optional string projectId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  CrossRecordProjectCriteria query = 2;
+  repeated CrossProjectRecordTypeQuery typeQueries = 3 [(aster.common.v1.member) = { description: "Select separate native work item types within this project. Each typeId may appear\nonce. Each source's criteria intersect with the shared criteria and work item access.\nType source order does not affect pagination. Changing a source or its criteria\nrequires a new first page.\n" rules: "{\"minItems\":1,\"maxItems\":200,\"uniqueItems\":true}" }];
+  repeated CrossProjectRecordTypeMapping typeMappings = 4 [(aster.common.v1.member) = { description: "Replaces shared type keys with local type keys before resolving this project's sources.\nEach shared key may appear once. Unmapped keys retain their original value. A mapped\nkey missing in the local configuration contributes no matches and has no fallback.\nLocal typeIds and record visibility still apply independently.\n" rules: "{\"minItems\":1,\"maxItems\":80,\"uniqueItems\":true}" }];
+  repeated CrossProjectRecordFieldMapping fieldMappings = 5 [(aster.common.v1.member) = { description: "Mappings apply to shared field filter keys and the query's sort field key. A shared key and scope can appear once. The type-specific mapping takes precedence, followed by the project-wide mapping and then the original shared key." rules: "{\"minItems\":1,\"maxItems\":32}" }];
+}
+
+message CrossProjectRecordTypeQuery {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  message QueryValue {
+    option (aster.common.v1.model) = { implicit_object: true rules: "{\"allOf\":[{\"not\":{\"required\":[\"typeIds\"]}}]}" };
+
+    CrossRecordProjectCriteria crossRecordProjectCriteria = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  }
+
+  optional string typeId = 1 [(aster.common.v1.member) = { required: 1 description: "The native type ID in this project's record schema." alias: "Id" }];
+  QueryValue query = 2 [(aster.common.v1.member) = { description: "Criteria and field projection for this type. A field filter uses the typeId defined by this source." }];
+}
+
+message CrossProjectRecordTypeMapping {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string typeKey = 1 [(aster.common.v1.member) = { required: 1 description: "Key declared in shared.typeKeys." alias: "Id" }];
+  optional string projectTypeKey = 2 [(aster.common.v1.member) = { required: 2 description: "Work item type key in this project's current configuration." alias: "Id" }];
+}
+
+message CrossProjectRecordFieldMapping {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string fieldKey = 1 [(aster.common.v1.member) = { required: 1 description: "Key used by at least one leaf in the shared filter or by the query sort." alias: "Id" }];
+  optional string projectFieldKey = 2 [(aster.common.v1.member) = { required: 2 description: "Local field key used for comparison. If missing, of a different kind or unreadable, the condition cannot match and the value sorts last. An applicable mapping takes priority even in these cases." alias: "Id" }];
+  optional string typeKey = 3 [(aster.common.v1.member) = { description: "Optional local work item type key this mapping applies to. An omitted key applies project-wide." alias: "Id" }];
+  repeated CrossProjectRecordOptionMapping optionMappings = 4 [(aster.common.v1.member) = { description: "The shared field key must be used by at least one select equality or inequality, or\nmulti_select equality, inequality or contains condition.\nEach shared and local label may appear once in this list. An unmapped operand keeps its exact\nname. A mapped target absent from the applicable field's configuration makes that condition\nfail for the record, including inequality. The most specific field mapping supplies the\nwhole list, and multi_select equality and inequality preserve operand order.\n" rules: "{\"minItems\":1,\"maxItems\":80,\"uniqueItems\":true}" }];
+}
+
+message CrossProjectRecordOptionMapping {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string label = 1 [(aster.common.v1.member) = { required: 1 description: "Exact label used by the shared filter operand." rules: "{\"minLength\":1,\"maxLength\":120,\"pattern\":\"^\\\\S(?:[\\\\s\\\\S]*\\\\S)?$\"}" }];
+  optional string projectLabel = 2 [(aster.common.v1.member) = { required: 2 description: "Exact label configured on the local field." rules: "{\"minLength\":1,\"maxLength\":120,\"pattern\":\"^\\\\S(?:[\\\\s\\\\S]*\\\\S)?$\"}" }];
+}
+
+message CrossRecordProjectCriteria {
+  option (aster.common.v1.model) = { component: true description: "Field, type and status identifiers resolve in this specific project.\nIn a project-wide query, a field filter requires exactly one local typeIds entry.\nFor an individual type source the enclosing typeId provides that scope.\nFormula predicates also use the limits of a single-project query.\n" rules: "{\"additionalProperties\":false}" };
+
+  repeated aster.common.v1.Id typeIds = 1 [(aster.common.v1.member) = { rules: "{\"maxItems\":80}" }];
+  repeated aster.common.v1.Id statusIds = 2 [(aster.common.v1.member) = { rules: "{\"maxItems\":80}" }];
+  optional string search = 3 [(aster.common.v1.member) = { rules: "{\"maxLength\":200}" }];
+  optional string displayCode = 4 [(aster.common.v1.member) = { alias: "RecordDisplayCode" }];
+  optional string assigneeId = 5 [(aster.common.v1.member) = { alias: "Id" }];
+  optional string businessLineId = 6 [(aster.common.v1.member) = { alias: "Id" }];
+  aster.common.v1.BusinessLineFilter businessLineFilter = 7;
+  aster.common.v1.RecordQueryFilter filter = 8;
+  repeated aster.common.v1.Id fieldIds = 9 [(aster.common.v1.member) = { description: "Requested readable fields. An empty list returns no custom field values. Omission returns all readable fields." rules: "{\"maxItems\":84}" }];
+}
+
+message CrossProjectRecordQueryPage {
+  option (aster.common.v1.model) = { component: true };
+
+  message ItemsItemValue {
+    option (aster.common.v1.model) = { implicit_object: true };
+
+    message Fields2Value {
+      optional string projectId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+    }
+
+    aster.common.v1.WorkItemQuerySnapshot workItemQuerySnapshot = 1 [(aster.common.v1.member) = { all_of: 1 }];
+    Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
+  }
+
+  message ProjectRevisionsItemValue {
+    optional string projectId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+    optional int64 configRevision = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  }
+
+  repeated ItemsItemValue items = 1 [(aster.common.v1.member) = { required: 1 }];
+  repeated ProjectRevisionsItemValue projectRevisions = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string nextCursor = 3;
+}
+
+message RecordQueryPage {
+  option (aster.common.v1.model) = { component: true };
+
+  optional int64 configRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
+  optional string viewRevision = 2 [(aster.common.v1.member) = { alias: "ProjectViewReadRevision" }];
+  optional string nextCursor = 3;
+  repeated aster.common.v1.WorkItemQuerySnapshot items = 4 [(aster.common.v1.member) = { required: 2 }];
+}
+
+message WorkItemSnapshot {
+  option (aster.common.v1.model) = { component: true implicit_object: true };
+
+  message Fields2Value {
+    optional string revision = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemRevision" }];
+  }
+
+  aster.common.v1.RecordFields recordFields = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
+}
+
+message RecordReviewIssue {
+  option (aster.common.v1.model) = { component: true };
+
+  enum StatusCategoryKind {
+    STATUS_CATEGORY_UNSPECIFIED = 0;
+    STATUS_CATEGORY_TODO = 1 [(aster.common.v1.spelling) = "todo"];
+    STATUS_CATEGORY_IN_PROGRESS = 2 [(aster.common.v1.spelling) = "in_progress"];
+    STATUS_CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
+  }
+
+  optional string recordId = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string typeId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string title = 3 [(aster.common.v1.member) = { required: 3 }];
+  aster.common.v1.RecordStatus status = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional string statusName = 5 [(aster.common.v1.member) = { required: 5 }];
+  optional StatusCategoryKind statusCategory = 6 [(aster.common.v1.member) = { required: 6 }];
+  repeated aster.common.v1.Id assigneeIds = 7 [(aster.common.v1.member) = { required: 7 }];
+  optional string elementRecordId = 8 [(aster.common.v1.member) = { description: "Omitted when no element was associated or the caller cannot read it." alias: "WorkItemId" }];
+  optional string workflowId = 9 [(aster.common.v1.member) = { required: 8 alias: "Id" }];
+  optional int64 attempt = 10 [(aster.common.v1.member) = { required: 9 rules: "{\"minimum\":1}" }];
+  optional string raisedAt = 11 [(aster.common.v1.member) = { required: 10 rules: "{\"format\":\"date-time\"}" }];
+  optional bool closed = 12 [(aster.common.v1.member) = { required: 11 description: "True for a done or archived issue." }];
+}
+
+message RecordReviewIssuePage {
+  option (aster.common.v1.model) = { component: true };
+
+  repeated RecordReviewIssue items = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional string nextCursor = 2 [(aster.common.v1.member) = { rules: "{\"maxLength\":512}" }];
+}
+
+message CreateRecord {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"dependentRequired\":{\"ownerNodeId\":[\"ownerId\"],\"crossSpaceRelatedView\":[\"expectedConfigRevision\"]},\"not\":{\"required\":[\"workflowId\",\"expectedWorkflowId\"]},\"if\":{\"required\":[\"skipBusinessLineDefault\"],\"properties\":{\"skipBusinessLineDefault\":{\"const\":true}}},\"then\":{\"not\":{\"required\":[\"businessLineId\"]}}}" };
+
+  message CrossSpaceFieldValuesEntryValueValue {
+    option (aster.common.v1.model) = { layout: VALUE };
+
+    repeated CrossSpaceFieldTarget value = 1 [(aster.common.v1.member) = { rules: "{\"maxItems\":40,\"uniqueItems\":true}" }];
+  }
+
+  optional string typeId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string businessLineId = 2 [(aster.common.v1.member) = { description: "Assign an effectively active business line from the project's space. Omit to apply the configured creation default, if any." alias: "Id" }];
+  optional bool skipBusinessLineDefault = 3 [(aster.common.v1.member) = { description: "Set true to choose no line on a visible field with a configured default. The policy still enforces required selection." }];
+  optional int64 expectedBusinessLineDirectoryRevision = 4 [(aster.common.v1.member) = { description: "Require the previewed directory revision for an explicit line or a configured business line form. A changed revision returns 409 stale_business_line_directory_revision. A successful idempotent replay returns the authorized original result." alias: "BusinessLineDirectoryRevision" }];
+  optional int64 expectedConfigRevision = 5 [(aster.common.v1.member) = { description: "Optional form configuration revision required for a new execution. Matching idempotent retries return the prior authorized result." alias: "Revision" }];
+  optional string title = 6 [(aster.common.v1.member) = { required: 2 description: "Leading and trailing whitespace is trimmed." rules: "{\"minLength\":1,\"maxLength\":200}" }];
+  map<string, aster.common.v1.NullableFieldValue> values = 7 [(aster.common.v1.member) = { description: "Values keyed by field ID. For space-backed records, null suppresses an optional field default." }];
+  optional string workflowId = 8 [(aster.common.v1.member) = { description: "Explicit workflow allowed by the published type. Omit to evaluate creation rules on effective field values and the selected business line's routing key." alias: "Id" }];
+  optional string expectedWorkflowId = 9 [(aster.common.v1.member) = { description: "Guard an automatic workflow selection. A changed result returns 409 stale_workflow_selection and rolls back creation. A successful idempotent replay returns the authorized original result." alias: "Id" }];
+  optional int64 expectedRoleDefaultsRevision = 10 [(aster.common.v1.member) = { description: "Require the previewed project binding revision on first creation. A changed revision returns 409 stale_role_defaults_revision. A successful idempotent replay returns the authorized original result." alias: "RoleDefaultsRevision" }];
+  optional int64 expectedCrossSpaceFieldBindingsRevision = 11 [(aster.common.v1.member) = { description: "Require the cross-space field mappings used by the form on the first execution. A changed revision returns 409 stale_cross_space_field_bindings_revision. Successful idempotent retries use the original response subject to current authorization." alias: "CrossSpaceFieldBindingsRevision" }];
+  CreateRecordCrossSpaceRelatedView crossSpaceRelatedView = 12 [(aster.common.v1.member) = { description: "Optional anchor and view guard from the eligible peer project choices. Requires Idempotency-Key." }];
+  map<string, CrossSpaceFieldValuesEntryValueValue> crossSpaceFieldValues = 13 [(aster.common.v1.member) = { description: "At most 40 total target records keyed by configured cross-space field ID. Creation checks both endpoints' current settings and permissions. Shared-path scopes also require visibility of the intermediate work item and its project, including work_items:read for applications. A disabled counterpart or out-of-scope edge returns 404 cross_space_link_not_found. The work item and links commit atomically." rules: "{\"maxProperties\":40,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
+  aster.common.v1.RecordRoleAssignments roleAssignments = 14;
+  aster.common.v1.RoleAppearanceOverrides roleAppearanceOverrides = 15;
+  aster.common.v1.Schedule schedule = 16;
+  CreateRecordTaskTemplate taskTemplate = 17;
+  repeated CreateRecordInitialLink initialLinks = 18 [(aster.common.v1.member) = { description: "Create links to already accessible, active work items in the same project. The new record and links are committed together after evaluating its resulting visibility. The order is immaterial for idempotency." rules: "{\"maxItems\":40,\"uniqueItems\":true}" }];
+  optional string ownerId = 19 [(aster.common.v1.member) = { description: "Available only for task types. Omit to create a standalone task." alias: "WorkItemId" }];
+  optional string ownerNodeId = 20 [(aster.common.v1.member) = { description: "Optional human node of the active parent work item. Requires ownerId and authorization to manage that node's tasks." alias: "Id" }];
+  repeated aster.common.v1.Id assigneeIds = 21 [(aster.common.v1.member) = { description: "Project members assigned to the work item." rules: "{\"maxItems\":50}" }];
+}
+
+message CreateRecordInitialLink {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"viewId\",\"sourceId\",\"expectedFormId\",\"expectedAnchorRevision\"]},{\"not\":{\"anyOf\":[{\"required\":[\"viewId\"]},{\"required\":[\"sourceId\"]},{\"required\":[\"expectedFormId\"]},{\"required\":[\"expectedAnchorRevision\"]}]}}]}" };
+
+  enum DirectionKind {
+    DIRECTION_UNSPECIFIED = 0;
+    DIRECTION_FORWARD = 1 [(aster.common.v1.spelling) = "forward"];
+    DIRECTION_REVERSE = 2 [(aster.common.v1.spelling) = "reverse"];
+  }
+
+  optional string relationId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional DirectionKind direction = 2 [(aster.common.v1.member) = { required: 2 description: "Direction from the new work item to the existing work item." implicit_type: true }];
+  optional string recordId = 3 [(aster.common.v1.member) = { required: 3 alias: "WorkItemId" }];
+  optional string viewId = 4 [(aster.common.v1.member) = { description: "Optional ordinary related view on the existing work item. Supply its sourceId, expected form and anchor revision, and the creation request's expectedConfigRevision. Applications need both work_items:read and work_items:write." alias: "Id" }];
+  optional string sourceId = 5 [(aster.common.v1.member) = { alias: "Id" }];
+  optional string expectedFormId = 6 [(aster.common.v1.member) = { alias: "Id" }];
+  optional string expectedAnchorRevision = 7 [(aster.common.v1.member) = { alias: "WorkItemRevision" }];
+}
+
+message UpdateRecord {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"anyOf\":[{\"required\":[\"status\"]},{\"required\":[\"assigneeIds\"]},{\"required\":[\"title\"]},{\"required\":[\"values\"]},{\"required\":[\"schedule\"]},{\"required\":[\"roleAssignments\"]},{\"required\":[\"businessLineId\"]},{\"required\":[\"roleAppearanceOverrides\"]}],\"dependentRequired\":{\"transitionValues\":[\"status\"]},\"allOf\":[{\"not\":{\"required\":[\"status\",\"roleAssignments\"]}},{\"not\":{\"required\":[\"status\",\"roleAppearanceOverrides\"]}},{\"not\":{\"required\":[\"roleAssignments\",\"roleAppearanceOverrides\"]}}]}" };
+
+  message BusinessLineIdValue {
+    option (aster.common.v1.model) = { layout: ANY_OF };
+
+    oneof variant {
+      string id = 1 [(aster.common.v1.member) = { alias: "Id" }];
+      string case2 = 2 [(aster.common.v1.member) = { implicit_type: true rules: "{\"const\":\"\"}" }];
+    }
+  }
+
+  optional int64 expectedConfigRevision = 1 [(aster.common.v1.member) = { description: "Optional configuration revision from the detail form to check before updating the work item." alias: "Revision" }];
+  optional string revision = 2 [(aster.common.v1.member) = { required: 1 alias: "WorkItemRevision" }];
+  BusinessLineIdValue businessLineId = 3 [(aster.common.v1.member) = { description: "Assign an effectively active business line from the project's space. An empty string clears the assignment. Omission preserves the existing assignment." }];
+  aster.common.v1.RecordStatus status = 4;
+  aster.common.v1.RecordRoleAssignments roleAssignments = 5 [(aster.common.v1.member) = { description: "Full replacement, performed by a project administrator. An empty object clears all grants." }];
+  aster.common.v1.RoleAppearanceOverrides roleAppearanceOverrides = 6 [(aster.common.v1.member) = { description: "Set appearance for the listed roles on an active work item. Omitted roles retain their current state. Requires a member identity, ordinary edit permission and a pinned role policy allowing overrides." rules: "{\"minProperties\":1}" }];
+  map<string, aster.common.v1.NullableFieldValue> transitionValues = 7 [(aster.common.v1.member) = { description: "Values required by the pinned transition form. Keys identify fields on that form." rules: "{\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
+  aster.common.v1.Schedule schedule = 8 [(aster.common.v1.member) = { description: "Replaces the schedule. Omit to keep it. An empty object clears it." }];
+  optional string title = 9 [(aster.common.v1.member) = { rules: "{\"minLength\":1,\"maxLength\":200}" }];
+  map<string, aster.common.v1.NullableFieldValue> values = 10 [(aster.common.v1.member) = { description: "Field values keyed by stable field ID. Null clears an individual field. Omitted keys retain their current values." }];
+  repeated aster.common.v1.Id assigneeIds = 11 [(aster.common.v1.member) = { description: "Replace the current assignments. An empty array clears them." rules: "{\"maxItems\":50}" }];
+}
+
+message RecordImportColumn {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum StatusKind {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_MATCHED = 1 [(aster.common.v1.spelling) = "matched"];
+    STATUS_IGNORED = 2 [(aster.common.v1.spelling) = "ignored"];
+    STATUS_ERROR = 3 [(aster.common.v1.spelling) = "error"];
+  }
+
+  optional int64 index = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":0}" }];
+  optional string rawHeader = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string labelHeader = 3;
+  optional string target = 4;
+  optional string targetName = 5;
+  optional string targetKind = 6;
+  optional bool ignored = 7;
+  optional StatusKind status = 8 [(aster.common.v1.member) = { required: 3 }];
+  optional string warningCode = 9;
+  optional string warningMessage = 10;
+  optional string errorCode = 11;
+  optional string errorMessage = 12;
+}
+
+message RecordImportColumnMappingInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional int64 index = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":0}" }];
+  optional string target = 2 [(aster.common.v1.member) = { rules: "{\"maxLength\":256}" }];
+  optional bool ignored = 3;
+}
+
+message UpdateRecordImportMappingInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional int64 expectedMappingRevision = 1 [(aster.common.v1.member) = { alias: "Revision" }];
+  repeated RecordImportColumnMappingInput columns = 2 [(aster.common.v1.member) = { required: 1 rules: "{\"minItems\":1,\"maxItems\":200}" }];
+}
+
+message RecordImportRowError {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional int64 rowNumber = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":1}" }];
+  optional string column = 2;
+  optional string code = 3 [(aster.common.v1.member) = { required: 2 }];
+  optional string message = 4 [(aster.common.v1.member) = { required: 3 }];
+}
+
+message RecordImportSession {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum SourceFormatKind {
+    SOURCE_FORMAT_UNSPECIFIED = 0;
+    SOURCE_FORMAT_ONES = 1 [(aster.common.v1.spelling) = "ones"];
+  }
+
+  enum FileFormatKind {
+    FILE_FORMAT_UNSPECIFIED = 0;
+    FILE_FORMAT_CSV = 1 [(aster.common.v1.spelling) = "csv"];
+    FILE_FORMAT_XLSX = 2 [(aster.common.v1.spelling) = "xlsx"];
+  }
+
+  enum HeaderModeKind {
+    HEADER_MODE_UNSPECIFIED = 0;
+    HEADER_MODE_ID = 1 [(aster.common.v1.spelling) = "id"];
+    HEADER_MODE_NAME = 2 [(aster.common.v1.spelling) = "name"];
+  }
+
+  enum StatusKind {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_PENDING = 1 [(aster.common.v1.spelling) = "pending"];
+    STATUS_RUNNING = 2 [(aster.common.v1.spelling) = "running"];
+    STATUS_SUCCEEDED = 3 [(aster.common.v1.spelling) = "succeeded"];
+    STATUS_PARTIALLY_SUCCEEDED = 4 [(aster.common.v1.spelling) = "partially_succeeded"];
+    STATUS_FAILED = 5 [(aster.common.v1.spelling) = "failed"];
+    STATUS_CANCELED = 6 [(aster.common.v1.spelling) = "canceled"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string projectId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string typeId = 3 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
+  optional SourceFormatKind sourceFormat = 4 [(aster.common.v1.member) = { required: 4 description: "Source format adapter used by this import session (`ones` only in Phase 6)." }];
+  optional FileFormatKind fileFormat = 5 [(aster.common.v1.member) = { required: 5 }];
+  optional string fileName = 6 [(aster.common.v1.member) = { required: 6 }];
+  optional HeaderModeKind headerMode = 7 [(aster.common.v1.member) = { required: 7 }];
+  optional int64 headerRows = 8 [(aster.common.v1.member) = { required: 8 rules: "{\"enum\":[1,2]}" }];
+  repeated RecordImportColumn columns = 9 [(aster.common.v1.member) = { required: 9 }];
+  optional int64 mappingRevision = 10 [(aster.common.v1.member) = { required: 10 alias: "Revision" }];
+  optional StatusKind status = 11 [(aster.common.v1.member) = { required: 11 }];
+  optional int64 totalRows = 12 [(aster.common.v1.member) = { required: 12 rules: "{\"minimum\":0,\"maximum\":5000}" }];
+  optional int64 validRows = 13 [(aster.common.v1.member) = { required: 13 rules: "{\"minimum\":0,\"maximum\":5000}" }];
+  optional int64 errorRows = 14 [(aster.common.v1.member) = { required: 14 rules: "{\"minimum\":0,\"maximum\":5000}" }];
+  optional int64 createdRows = 15 [(aster.common.v1.member) = { required: 15 rules: "{\"minimum\":0,\"maximum\":5000}" }];
+  optional int64 failedRows = 16 [(aster.common.v1.member) = { required: 16 rules: "{\"minimum\":0,\"maximum\":5000}" }];
+  optional int64 skippedRows = 17 [(aster.common.v1.member) = { required: 17 rules: "{\"minimum\":0,\"maximum\":5000}" }];
+  optional string previewHash = 18 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
+  optional int64 previewConfigRevision = 19 [(aster.common.v1.member) = { alias: "Revision" }];
+  optional int64 previewMappingRevision = 20 [(aster.common.v1.member) = { alias: "Revision" }];
+  optional string previewedAt = 21 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+  optional string queuedAt = 22 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+  optional string startedAt = 23 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+  optional string finishedAt = 24 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+  optional string canceledAt = 25 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+  optional string errorCode = 26;
+  optional string createdAt = 27 [(aster.common.v1.member) = { required: 18 rules: "{\"format\":\"date-time\"}" }];
+  optional string updatedAt = 28 [(aster.common.v1.member) = { required: 19 rules: "{\"format\":\"date-time\"}" }];
+  optional string expiresAt = 29 [(aster.common.v1.member) = { required: 20 rules: "{\"format\":\"date-time\"}" }];
+}
+
+message RecordImportPreviewResult {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string importId = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional int64 configRevision = 2 [(aster.common.v1.member) = { required: 2 alias: "Revision" }];
+  optional int64 mappingRevision = 3 [(aster.common.v1.member) = { required: 3 alias: "Revision" }];
+  optional int64 totalRows = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"minimum\":0,\"maximum\":5000}" }];
+  optional int64 creatableRows = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"minimum\":0,\"maximum\":5000}" }];
+  optional int64 errorRows = 6 [(aster.common.v1.member) = { required: 6 rules: "{\"minimum\":0,\"maximum\":5000}" }];
+  repeated RecordImportColumn columns = 7 [(aster.common.v1.member) = { required: 7 }];
+  repeated RecordImportColumn columnErrors = 8 [(aster.common.v1.member) = { required: 8 }];
+  repeated RecordImportRowError rowErrors = 9 [(aster.common.v1.member) = { required: 9 }];
+  optional string previewHash = 10;
+}
+
+message ApplyRecordImportInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string previewHash = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":64,\"maxLength\":64,\"pattern\":\"^[0-9a-f]{64}$\"}" }];
+}
