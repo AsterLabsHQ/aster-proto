@@ -1,0 +1,77 @@
+// Compile as an external program with only one SDK linked at a time.
+package main
+
+import (
+ "context"
+ "encoding/json"
+ "fmt"
+ "io"
+ "net/http"
+ "os"
+ "reflect"
+ "strings"
+
+ "github.com/go-kratos/kratos/v3/transport"
+ kratos "github.com/go-kratos/kratos/v3/transport/http"
+ "google.golang.org/grpc"
+ "google.golang.org/protobuf/proto"
+ // IMPORTS
+)
+
+type record struct {
+ Name, Input, Output, Verb, Path, HTTP, GRPC string
+}
+type capture struct {
+ grpc.ClientConnInterface
+ row *record
+}
+
+func name(v any) string {
+ return "."+string(v.(proto.Message).ProtoReflect().Descriptor().FullName())
+}
+func (c *capture) Invoke(ctx context.Context,method string,in,out any,opts ...grpc.CallOption)error{
+ c.row.GRPC=method
+ if c.row.Input!=name(in) || c.row.Output!=name(out){panic("gRPC type mismatch")}
+ return nil
+}
+func (c *capture) RoundTrip(r *http.Request)(*http.Response,error){
+ tr,_:=transport.FromClientContext(r.Context())
+ c.row.HTTP,c.row.Verb,c.row.Path=tr.Operation(),r.Method,tr.(*kratos.Transport).PathTemplate()
+ return &http.Response{StatusCode:200,Body:io.NopCloser(strings.NewReader("{}")),Header:http.Header{}},nil
+}
+func main(){
+ ctx:=context.Background()
+ cc:=&capture{}
+ client,err:=kratos.NewClient(ctx,kratos.WithEndpoint("https://fixture.invalid"),kratos.WithTransport(cc),
+  kratos.WithRequestEncoder(func(context.Context,string,any)([]byte,error){return []byte("{}"),nil}),
+  kratos.WithResponseDecoder(func(context.Context,*http.Response,any)error{return nil}))
+ if err!=nil{panic(err)}
+ defer client.Close()
+ root:=reflect.TypeOf((*gateway.Client)(nil))
+ if root.NumMethod()!=1+EXPECTED{panic("unexpected aggregate method count")}
+ rows:=map[string]*record{}
+ test:=func(httpClient,grpcClient any){
+  h,g:=reflect.ValueOf(httpClient),reflect.ValueOf(grpcClient)
+  if h.NumMethod()!=g.NumMethod(){panic("method count differs")}
+  for i:=0;i<h.NumMethod();i++{
+   method:=h.Type().Method(i)
+   id:=method.Name
+   if rows[id]!=nil{panic("duplicate RPC "+id)}
+   sdk,ok:=root.MethodByName(id)
+   if !ok || method.Type.In(2)!=sdk.Type.In(2) || method.Type.Out(0)!=sdk.Type.Out(0){panic("aggregate mismatch "+id)}
+   in:=reflect.New(method.Type.In(2).Elem())
+   out:=reflect.New(method.Type.Out(0).Elem())
+   for _,v:=range []string{"Validate","ValidateAll"}{
+    if !in.MethodByName(v).IsValid(){panic("missing validator "+id)}
+   }
+   cc.row=&record{Name:id,Input:name(in.Interface()),Output:name(out.Interface())}
+   for _,v:=range []reflect.Value{h,g}{
+    result:=v.MethodByName(id).Call([]reflect.Value{reflect.ValueOf(ctx),in})
+    if !result[1].IsNil() || name(result[0].Interface())!=cc.row.Output{panic(fmt.Sprint(id," ",result[1]))}
+   }
+   rows[id]=cc.row
+  }
+ }
+ // CONSTRUCTORS
+ if err:=json.NewEncoder(os.Stdout).Encode(rows);err!=nil{panic(err)}
+}

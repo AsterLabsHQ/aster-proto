@@ -1,0 +1,178 @@
+name: Go SDK
+
+"on":
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    if: github.event_name == 'pull_request' || (!github.event.deleted && github.event.after == github.sha && startsWith(github.ref, 'refs/heads/'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      artifact: sdk-${{ github.run_attempt }}
+      checksum: ${{ steps.build.outputs.checksum }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.26.12"
+          cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13.9"
+      - name: Install locked build tools
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/protocolbuffers/protobuf/releases/download/v36.1/protoc-36.1-linux-x86_64.zip -o protoc.zip
+          echo "c4bc672d9d49214dc8cafdceadf4df92182d6ca8e3ec65a56b2d7de5602669b4  protoc.zip" | sha256sum -c -
+          unzip -q protoc.zip -d protoc
+          echo "$RUNNER_TEMP/protoc/bin" >> "$GITHUB_PATH"
+          python -m pip install --no-cache-dir --only-binary=:all: -r "$GITHUB_WORKSPACE/tools/requirements.txt"
+      - name: Rebuild from the event SHA and verify consumers
+        id: build
+        run: |
+          python -B tools/sdk_ci.py --output "$RUNNER_TEMP/generated.json"
+          echo "checksum=$(sha256sum "$RUNNER_TEMP/generated.json" | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'push' && github.repository == 'AsterLabsHQ/aster-proto' && !github.event.repository.fork
+        with:
+          name: sdk-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/generated.json
+          if-no-files-found: error
+          retention-days: 1
+
+  synchronize:
+    needs: generate
+    if: >-
+      github.event_name == 'push' && github.repository == 'AsterLabsHQ/aster-proto' &&
+      !github.event.repository.fork && !github.event.deleted &&
+      github.event.after == github.sha && github.event.ref == github.ref &&
+      startsWith(github.ref, 'refs/heads/') && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      # No checkout in this job. Do not execute code from the artifact.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.generate.outputs.artifact }}
+          path: ${{ runner.temp }}/snapshot
+          digest-mismatch: error
+      - name: Compare and append to this exact branch head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SNAPSHOT_SHA256: ${{ needs.generate.outputs.checksum }}
+        run: |
+          python3 -I - <<'PY'
+          import base64, hashlib, json, os, pathlib, re, subprocess, urllib.request
+
+          def api(url, body=None):
+              req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None,
+                  headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Content-Type": "application/json"})
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  return json.load(response)
+
+          def graphql(query, **variables):
+              result = api(os.environ["GITHUB_GRAPHQL_URL"], {"query": query, "variables": variables})
+              if result.get("errors"):
+                  raise RuntimeError("GitHub rejected SDK synchronization. Check branch head, permissions and rules.")
+              return result["data"]
+
+          def synchronize():
+              repo, ref, sha = (os.environ["GITHUB_" + k] for k in ("REPOSITORY", "REF", "SHA"))
+              event = json.loads(pathlib.Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())
+              if (os.environ["GITHUB_EVENT_NAME"] != "push" or repo != "AsterLabsHQ/aster-proto"
+                      or event["repository"]["full_name"] != repo or event["repository"]["fork"]
+                      or event["deleted"] or event["after"] != sha or event["ref"] != ref
+                      or not ref.startswith("refs/heads/") or not re.fullmatch("[0-9a-f]{40}", sha)):
+                  raise ValueError("invalid event")
+              subprocess.run(["git", "check-ref-format", ref], check=True)
+              owner, name = repo.split("/")
+              branch = graphql("""
+                query($owner:String!, $name:String!, $ref:String!) {
+                  repository(owner:$owner, name:$name) {
+                    ref(qualifiedName:$ref) { id prefix name target { oid ... on Commit { tree { oid } } } }
+                  }
+                }""", owner=owner, name=name, ref=ref)["repository"]["ref"]
+              if not branch or branch["target"]["oid"] != sha:
+                  print("Obsolete push, skipping")
+                  return
+              if branch["prefix"] != "refs/heads/" or branch["prefix"] + branch["name"] != ref:
+                  raise ValueError("wrong branch")
+              tree = branch["target"]["tree"]["oid"]
+              result = api(os.environ["GITHUB_API_URL"] + f"/repos/{repo}/git/trees/{tree}?recursive=1")
+              if result["truncated"]:
+                  raise ValueError("incomplete base tree")
+              allowed = re.compile(r"ownership\.tsv|(?:api-(?:biz|open)-go-sdk|business|common|openapi)/"
+                                   r"(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.pb(?:\.validate)?\.go")
+              old = {}
+              for item in result["tree"]:
+                  if allowed.fullmatch(item["path"]):
+                      if item["mode"] != "100644":
+                          raise ValueError("unexpected output mode")
+                      old[item["path"]] = item["sha"]
+              artifact = pathlib.Path(os.environ["RUNNER_TEMP"], "snapshot", "generated.json")
+              raw = artifact.read_bytes()
+              if hashlib.sha256(raw).hexdigest() != os.environ["SNAPSHOT_SHA256"]:
+                  raise ValueError("snapshot checksum mismatch")
+              payload = json.loads(raw)
+              files = payload["files"]
+              if payload["sha"] != sha or "ownership.tsv" not in files:
+                  raise ValueError("wrong snapshot")
+              for item in result["tree"]:
+                  src = item["path"]
+                  if src.startswith(("business/", "openapi/", "common/")) and src.endswith(".proto"):
+                      if src[:-6] + ".pb.go" not in files:
+                          raise ValueError("missing canonical binding")
+              for side in ("biz", "open"):
+                  root = f"api-{side}-go-sdk/"
+                  suffixes = ("_client.pb.go", "_grpc.pb.go", "_http.pb.go", ".pb.validate.go", ".pb.go")
+                  clients, grpc, http, validators, messages = groups = [set() for s in suffixes]
+                  for path in files:
+                      if path.startswith(root):
+                          for suffix, group in zip(suffixes, groups):
+                              if path.endswith(suffix):
+                                  group.add(path[:-len(suffix)])
+                                  break
+                  if (not all(groups) or clients != {root + side} or grpc != http
+                          or validators != messages or not grpc <= messages):
+                      raise ValueError("incomplete SDK")
+              additions = []
+              for path, contents in files.items():
+                  if not allowed.fullmatch(path):
+                      raise ValueError("unsafe generated path")
+                  data = base64.b64decode(contents, validate=True)
+                  if path == "ownership.tsv" and not data.startswith(b"operationId\tmethod\tpath\t"):
+                      raise ValueError("invalid ownership table")
+                  if path.endswith(".go") and not data.startswith(b"// Code generated by "):
+                      raise ValueError("expected generated Go")
+                  blob = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+                  if old.pop(path, None) != blob:
+                      additions.append({"path": path, "contents": contents})
+              if not (additions or old):
+                  print("Already synchronized")
+                  return
+              # Atomic compare-and-swap protects even a race after the initial ref lookup.
+              commit = graphql("""
+                mutation($input:CreateCommitOnBranchInput!) {
+                  createCommitOnBranch(input:$input) { commit { oid } }
+                }""", input={
+                  "branch": {"id": branch["id"]},
+                  "expectedHeadOid": sha,
+                  "message": {"headline": "chore(proto): synchronize generated Go clients"},
+                  "fileChanges": {"additions": additions, "deletions": [{"path": p} for p in old]},
+              })
+              print("Synchronized", commit["createCommitOnBranch"]["commit"]["oid"])
+
+          synchronize()
+          PY
