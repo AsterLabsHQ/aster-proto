@@ -9,6 +9,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import sdk
 from export import assemble
 from google.protobuf import descriptor_pb2
 from projection import Contract
@@ -141,14 +142,7 @@ def operations(out, names):
         path.write_text(text)
 
 
-def build(work, out, args):
-    if run("protoc", "--version") != "libprotoc 36.1":
-        raise ValueError("protoc 36.1 required")
-    kratos = json.loads(
-        run("go", "mod", "download", "-json", "github.com/go-kratos/kratos/v3")
-    )["Dir"]
-    protoc = ["protoc", "-I.", "-I" + kratos + "/third_party"]
-    sources = sorted(p for d in COUNTS for p in Path(d).rglob("*.proto"))
+def load_options(protoc, work):
     run(
         *protoc,
         f"--python_out={work}",
@@ -160,6 +154,19 @@ def build(work, out, args):
     from google.api import annotations_pb2
 
     from common.v1 import options_pb2
+
+    return annotations_pb2, options_pb2
+
+
+def build(work, out, args):
+    if run("protoc", "--version") != "libprotoc 36.1":
+        raise ValueError("protoc 36.1 required")
+    kratos = json.loads(
+        run("go", "mod", "download", "-json", "github.com/go-kratos/kratos/v3")
+    )["Dir"]
+    protoc = ["protoc", "-I.", "-I" + kratos + "/third_party"]
+    sources = sorted(p for d in COUNTS for p in Path(d).rglob("*.proto"))
+    annotations_pb2, options_pb2 = load_options(protoc, work)
 
     def compile(root, inputs, *flags):
         path = work / "files.bin"
@@ -233,6 +240,8 @@ def build(work, out, args):
         )
     else:
         compare(load_lock(lock), hashes(files), "surface")
+    if args.sdk:
+        sdk.generate(work, out, protoc, files, spec, names, run)
     if args.export:
         import shutil
 
@@ -242,12 +251,13 @@ def build(work, out, args):
 def main():
     os.chdir(ROOT)
     parser = argparse.ArgumentParser()
+    parser.add_argument("--sdk", action="store_true")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--lock", action="store_true")
     parser.add_argument("--surface", choices=COUNTS)
     parser.add_argument("--export", type=Path)
     args = parser.parse_args()
-    if args.surface and (args.lock or args.export):
+    if args.surface and (args.lock or args.export or args.sdk):
         parser.error("locking and exporting require a full checkout")
     if args.check and args.lock:
         parser.error("checks cannot update locks")
@@ -257,14 +267,27 @@ def main():
         out.mkdir()
         build(work, out, args)
         generated = {p.relative_to(out) for p in out.rglob("*") if p.is_file()}
-        existing = {p for p in Path(".").rglob("*.pb.go")}
-        if not args.surface and existing - generated:
+        if args.sdk:
+            existing = set(sdk.managed())
+        else:
+            existing = {
+                p
+                for p in Path(".").rglob("*.pb.go")
+                if p.parts[0] not in sdk.SDKS.values()
+            }
+        if args.sdk and not args.check:
+            for path in sorted(existing - generated):
+                path.unlink()
+        elif not args.surface and existing - generated:
             raise ValueError(f"unexpected outputs: {existing - generated}")
         for path in sorted(generated):
             if args.check:
                 if not path.exists() or path.read_bytes() != (out / path).read_bytes():
                     raise ValueError("missing or stale " + str(path))
             else:
+                if path.is_symlink():
+                    raise ValueError("unsafe output: " + str(path))
+                path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes((out / path).read_bytes())
 
 

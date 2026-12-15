@@ -14,3 +14,19 @@ export:
 .PHONY: common business openapi
 common business openapi:
 	$(PYTHON) -B tools/generate.py --surface $@
+
+.PHONY: sdk check-sdk
+sdk:
+	$(PYTHON) -B tools/generate.py --sdk
+check-sdk:
+	$(PYTHON) -B tools/generate.py --sdk --check
+	go test -mod=readonly -run "^TestSDK" .
+	$(PYTHON) -B tools/sdk_verify.py
+
+.PHONY: test-sdk-sync
+test-sdk-sync:
+	$(PYTHON) -B tools/sdk_flow_test.py
+
+.PHONY: resolve-sdk
+resolve-sdk:
+	$(PYTHON) -B tools/sdk_resolve.py

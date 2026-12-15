@@ -11,7 +11,82 @@
 
 [归属表](ownership.tsv)逐项记录 442 个 HTTP 操作的源文件、领域、受众、凭据位集、scope 组、线上 RPC 全名和输入输出。两个网关合计 430 个不同操作。受众取自[原始授权顺序表](tools/baseline.tsv)，不能按路径前缀推断。内部 Identity.Authenticate 单独使用 gRPC，不计入 HTTP 操作。
 
-## 使用 Go 客户端
+## 使用 Go SDK
+
+[业务 SDK](api-biz-go-sdk) 和 [开放 SDK](api-open-go-sdk) 是同一 Go 模块中的两个包。用已同步生成物的完整提交锁定版本，两个入口可以和原来的 Go 路径一起导入。无需在下游运行 protoc 或配置 replace。
+
+```sh
+go get "github.com/AsterLabsHQ/aster-proto/api-biz-go-sdk@$REV"
+go get "github.com/AsterLabsHQ/aster-proto/api-open-go-sdk@$REV"
+```
+
+| 导入路径（相对 github.com/AsterLabsHQ/aster-proto） | 构造和凭据 | 示例 |
+| --- | --- | --- |
+| `api-biz-go-sdk`，包名 `biz` | `biz.NewClient(origin, biz.Config{})`，按操作使用成员 `biz.Bearer(token)` 或 `biz.Session(cookie, csrf)` | [最近项目](examples/biz/main.go) |
+| `api-open-go-sdk`，包名 `open` | `open.NewClient(origin, open.Config{})`，用 `open.Basic(id, secret)` 换取安装令牌，再用 `open.Bearer(token)` | [OAuth](examples/open/main.go) |
+| `api-{biz,open}-go-sdk/<领域>/v1` | 消息、枚举、字段校验函数、Kratos 与 gRPC 低层客户端 | [同时导入两个 SDK 和旧包](examples/both/main.go) |
+
+在业务客户端调用共享操作的片段如下。origin 使用网关的 HTTPS 源地址，不附路径前缀、查询串或凭据。示例程序使用本地 httptest 和虚构凭据。
+
+```go
+import (
+    biz "github.com/AsterLabsHQ/aster-proto/api-biz-go-sdk"
+    search "github.com/AsterLabsHQ/aster-proto/api-biz-go-sdk/insights/v1"
+    "google.golang.org/protobuf/proto"
+)
+
+// ctx、origin 和 memberToken 由调用方提供。
+client, err := biz.NewClient(origin, biz.Config{})
+if err != nil { return err }
+defer client.Close()
+reply, err := client.SuggestSearch(ctx,
+    &search.SuggestSearchRequest{Q: proto.String("demo")},
+    biz.Bearer(memberToken))
+```
+
+### 生成文件和边界
+
+| 独立类别 | 业务 | 开放 | 用途 |
+| --- | ---: | ---: | --- |
+| `*.pb.go`（排除下方三个带下划线后缀） | 54 | 25 | protoc-gen-go 为各源文件的 public import 视图生成独有文件描述符、消息和枚举别名 |
+| `*.pb.validate.go` | 54 | 25 | 每个顶层消息的类型化校验函数，RPC 请求方法另生成在唯一的原定义包 |
+| `*_client.pb.go` | 1 | 1 | 聚合客户端，直接提供 429 或 109 个方法，调用前执行请求校验 |
+| `*_grpc.pb.go` | 41 | 17 | protoc-gen-go-grpc 的客户端绑定，可配合 grpc.ClientConnInterface 使用 |
+| `*_http.pb.go` | 41 | 17 | protoc-gen-go-http 的 Kratos 客户端接口、实现和 operation 常量 |
+
+[生成器](tools/sdk.py) 使用已通过入口、描述符和 OpenAPI 门禁的源文件。两个 SDK 分别含本侧专用和 common。业务管理 Agent 的操作仍归业务侧，12 个 Agent 专用操作和内部 Authenticate RPC 不在任何 SDK 内。相同消息只由原始 Go 包注册一次，别名保留同一类型、反射身份及方法集。合并服务只用于[服务端导出](tools/export.py)，不要将它也链接进客户端进程。
+
+每个入口按领域导入，例如 `api-open-go-sdk/identity/v1` 同时提供共享的 ApplicationsAPI 与专用 OAuthApplicationsAPI。拆分后的 41 和 17 个服务视图分别对应 27 和 16 个原始服务。两个标准插件的输出仅保留客户端段，gRPC 完整方法和 HTTP operation 依 [wireRPC](ownership.tsv) 恢复。生成 gRPC 绑定不表示线上开放了这些 RPC。两个低层客户端保留原插件调用方式，不自动做业务 HTTP 适配与校验。
+
+### 聚合客户端的 HTTP 行为
+
+- 复用 Kratos Client.Invoke，按字段注解区分路径、查询、请求头和 body。查询支持枚举拼写、重复键和显式 false。Cookie 由调用方持有，变更请求传 CSRF，显式要求 X-CSRF-Token 的字段仍需填写。每次调用只接受该入口和操作允许的凭据类型，令牌实际身份、权限和 scope 由网关和服务判定。
+- OAuth 和登录表单使用 form 编码。multipart 导入根据 format 设置文件后缀，文件与下载响应在内存中处理。CSV、Excel、YAML、HTML 返回 HttpBody。204 返回 Empty，303 不跟随重定向，可用 `biz.ResponseHeader(&header)` 读取 Location 和 Set-Cookie。默认超时 30 秒，可在 Config 设置 Timeout 和 Transport。
+- 仅接受契约的成功状态码。用 `errors.As` 读取 `*biz.HTTPError` 或 `*open.HTTPError` 的 Status、Header 和 Detail，令牌交换错误读取 OAuth。错误正文最多解析 1 MiB，无法解析时仍保留状态和头。请勿记录令牌、Cookie、完整响应头或敏感正文。
+- 根据自定义 option 处理 JSON 字段名、数字、枚举、VALUE 包装、显式 NullValue、组合及联合类型。联合响应按常量和匹配字段选择，平分时按声明顺序。普通 optional 标量不能区分未提供与显式 null，空集合也可能丢失存在性。google.protobuf.Value 中数字由双精度承载。要求精确保留这些差异的请求需按契约自行编码。
+- 契约使用 Aster 自定义规则。[校验实现](internal/sdk/value.go) 支持必需参数和 body、嵌套必填字段、枚举、const、长度、RE2 可识别的 pattern、数值边界、数组项数与去重、可解析的标量别名等。`req.Validate()` 返回首个错误，`req.ValidateAll()` 汇总字段错误。完整 JSON Schema 的跨字段条件、格式、补注、资源状态和授权仍由服务端校验。
+
+### 生成、校验和分支同步
+
+按下文安装依赖后在仓库根目录运行。
+
+```sh
+make sdk
+make check-sdk
+make test
+make test-sdk-sync
+REPORT="$(mktemp -d)"
+python3 -B tools/sdk_verify.py --report "$REPORT"
+```
+
+- `make sdk` 从空目录全量生成两个 SDK、原有 Go 绑定、请求校验方法和 ownership.tsv。两个 SDK 目录只放生成物，会清除过期受管文件。协议演进沿用文末的基线审查流程。生成和 CI 都不会自动批准协议或权限变化。
+- `make check-sdk` 重新生成、逐字节校验五类文件，再用独立临时 Go 模块编译运行单侧及联合示例，核对实际依赖和逐项出站的 HTTP operation、路径模板、方法、gRPC 全名及输入输出。可选的 `--report` 将清单和摘要写到指定目录，TSV 中的 scopeSets 以 JSON 数组保留分组和顺序。原始表沿用原格式。
+- [GitHub Actions](.github/workflows/go-sdk.yml) 对所有分支 push 和 PR 进行[干净重建](tools/sdk_ci.py)。只检出事件 SHA，排除两套 SDK、既有受管 Go 文件和归属表，再从空目录生成与测试。PR 测试合并候选，只读，允许分支生成文件滞后。普通合并、squash、rebase、仅产物漂移都会在目标分支再次触发全量重建。master、main 和改名后的分支走同一路径，不读取 PR 产物、其他分支或旧生成缓存。
+- 只有受信的 AsterLabsHQ/aster-proto 同仓分支 push 可由隔离作业使用 `contents: write`。写入作业不检出代码，只读本次构建的数据快照，检查摘要、目录、文件类别和源文件覆盖。比较 Git 树，仅更新两个 SDK、原有 common、business、openapi 下受管 Go 文件和 ownership.tsv。无变化不提交。使用 Ref ID 与 [expectedHeadOid](https://docs.github.com/en/graphql/reference/commits#createcommitonbranchinput) 原子追加，旧任务跳过，竞态由 GitHub 拒绝，无强推。使用 [GITHUB_TOKEN 的 push 不递归触发 push 工作流](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow)。仓库策略或分支保护不允许写入时，需在合并前本地生成并提交，流程不绕过保护。
+- 开发前先快进拉取机器人提交。合并或变基遇到冲突，先解决并暂存 Proto、补注、基线等源文件，再运行 `make resolve-sdk`。它按当前源文件重建，只自动暂存原先冲突的生成文件。检查其他生成差异后再继续合并或变基。不手工拼接两个分支的生成代码。
+- `make test-sdk-sync` 在临时 Git 仓库演练写入脚本和分支分歧，GitHub API 用本地对象与原子 ref 更新模拟。真实 runner、权限、规则集与事件投递需要远端实际运行确认。
+
+## 原有 Go 客户端
 
 在下游 Go 模块用完整提交锁定版本，例见[联合客户端测试](clients_test.go)。
 
@@ -37,7 +112,7 @@ cd aster-proto
 export GOTOOLCHAIN=go1.26.12 GOWORK=off
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r tools/requirements.txt
-make proto check-proto test
+make sdk check-sdk test
 make export OUT="$(mktemp -d)/snapshot"
 ```
 
@@ -61,5 +136,5 @@ make export OUT="$(mktemp -d)/snapshot"
 ## 更新与回滚
 
 1. 按归属修改 Proto 和补注。保留字段编号，移除字段时 reserved 旧名称与编号，新声明在 layout 登记顺序。涉及授权时逐项复核服务端权限和 scope。
-2. 核对完整描述符、OpenAPI、受众及导入闭包。公共目录中的 schema 和约束必须与共享操作通过参数、响应及嵌套引用所需的集合一致。常规生成不会刷新基线。只有批准的演进才可调整基线和入口数量，再运行 `python3 -B tools/generate.py --lock` 刷新视图指纹，执行 `make test` 并提交生成文件。
+2. 核对完整描述符、OpenAPI、受众及导入闭包。公共目录中的 schema 和约束必须与共享操作通过参数、响应及嵌套引用所需的集合一致。常规生成不会刷新基线。只有批准的演进才可调整基线和入口数量，再运行 `python3 -B tools/generate.py --lock` 刷新视图指纹，执行 `make sdk check-sdk test` 并提交生成文件。
 3. 在干净检出执行导出。服务端锁定 Git 提交及输入摘要，网关消费服务端授权表校验后的路由投影。回滚时重新导出上一版，连同配套的网关版本与归档摘要一起恢复。
