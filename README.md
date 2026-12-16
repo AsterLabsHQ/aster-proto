@@ -88,7 +88,7 @@ python3 -B tools/sdk_verify.py --report "$REPORT"
 
 ## 原有 Go 客户端
 
-在下游 Go 模块用完整提交锁定版本，例见[联合客户端测试](clients_test.go)。
+在下游 Go 模块用完整提交锁定版本。原有 Go 类型可与两个 SDK [同时导入](examples/both/main.go)。
 
 ```sh
 go get "github.com/AsterLabsHQ/aster-proto@$REV"
@@ -101,6 +101,13 @@ go get "github.com/AsterLabsHQ/aster-proto@$REV"
 | 开放令牌交换 | `openapi/oauth/v1` | `NewOAuthApplicationsAPIHTTPClient` |
 
 Kratos 生成类型化 HTTP 绑定。OAuth 使用 Basic 和表单编码，Cookie、CSRF、文件流、JSON 的 null、数字及联合类型需要按接口适配。默认 ProtoJSON 无法表达全部 HTTP 编码。
+
+## 文件命名
+
+- 所有文件名尽量简短清晰，避免重复目录名、包名或堆砌描述。
+- 每个测试文件必须与对应源码放在同一目录，保留完整主文件名，仅在扩展名前加该语言的测试后缀。Go 用 `_test.go`，Python 用 `_test.py`（如 `sdk.py` 对应 `sdk_test.py`）。
+- 每份源码最多对应一个测试文件，已有就追加。不得按功能、场景或测试类型（单元、集成等）拆分文件，用测试函数名和子测试区分。
+- 测试文件名禁止另加描述或编号。`user.go` 的测试只能写在 `user_test.go`，不得另建 `user_integration_test.go` 或 `user_2_test.go`。
 
 ## 本地生成
 
