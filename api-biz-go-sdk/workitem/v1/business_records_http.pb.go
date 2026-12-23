@@ -25,6 +25,7 @@ const OperationBusinessRecordsAPIDeleteRecord = "/aster.workitem.v1.RecordsAPI/D
 const OperationBusinessRecordsAPIFollowWorkItem = "/aster.workitem.v1.RecordsAPI/FollowWorkItem"
 const OperationBusinessRecordsAPIGetProjectRoleDefaultBindings = "/aster.workitem.v1.RecordsAPI/GetProjectRoleDefaultBindings"
 const OperationBusinessRecordsAPIGetProjectWorkspace = "/aster.workitem.v1.RecordsAPI/GetProjectWorkspace"
+const OperationBusinessRecordsAPIGroupRecords = "/aster.workitem.v1.RecordsAPI/GroupRecords"
 const OperationBusinessRecordsAPIListArchivedRecords = "/aster.workitem.v1.RecordsAPI/ListArchivedRecords"
 const OperationBusinessRecordsAPIListMyWork = "/aster.workitem.v1.RecordsAPI/ListMyWork"
 const OperationBusinessRecordsAPIListRecordHistory = "/aster.workitem.v1.RecordsAPI/ListRecordHistory"
@@ -42,6 +43,7 @@ type BusinessRecordsAPIHTTPClient interface {
 	FollowWorkItem(ctx context.Context, req *FollowWorkItemRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	GetProjectRoleDefaultBindings(ctx context.Context, req *GetProjectRoleDefaultBindingsRequest, opts ...http.CallOption) (rsp *ProjectRoleDefaultBindings, err error)
 	GetProjectWorkspace(ctx context.Context, req *GetProjectWorkspaceRequest, opts ...http.CallOption) (rsp *Workspace, err error)
+	GroupRecords(ctx context.Context, req *GroupRecordsRequest, opts ...http.CallOption) (rsp *RecordGroupResult, err error)
 	ListArchivedRecords(ctx context.Context, req *ListArchivedRecordsRequest, opts ...http.CallOption) (rsp *ArchivedRecordPage, err error)
 	ListMyWork(ctx context.Context, req *ListMyWorkRequest, opts ...http.CallOption) (rsp *MyWorkPage, err error)
 	ListRecordHistory(ctx context.Context, req *ListRecordHistoryRequest, opts ...http.CallOption) (rsp *RecordHistoryPage, err error)
@@ -153,6 +155,23 @@ func (c *BusinessRecordsAPIHTTPClientImpl) GetProjectWorkspace(ctx context.Conte
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessRecordsAPIHTTPClientImpl) GroupRecords(ctx context.Context, in *GroupRecordsRequest, opts ...http.CallOption) (*RecordGroupResult, error) {
+	var out RecordGroupResult
+	pattern := "/open/v1/projects/{projectId}/records:group"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPIGroupRecords),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

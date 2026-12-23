@@ -25,6 +25,7 @@ const OperationBusinessRecordsAPIDeleteRecord = "/aster.workitem.v1.RecordsAPI/D
 const OperationBusinessRecordsAPIFollowWorkItem = "/aster.workitem.v1.RecordsAPI/FollowWorkItem"
 const OperationBusinessRecordsAPIGetProjectRoleDefaultBindings = "/aster.workitem.v1.RecordsAPI/GetProjectRoleDefaultBindings"
 const OperationBusinessRecordsAPIGetProjectWorkspace = "/aster.workitem.v1.RecordsAPI/GetProjectWorkspace"
+const OperationBusinessRecordsAPIGroupRecords = "/aster.workitem.v1.RecordsAPI/GroupRecords"
 const OperationBusinessRecordsAPIListArchivedRecords = "/aster.workitem.v1.RecordsAPI/ListArchivedRecords"
 const OperationBusinessRecordsAPIListMyWork = "/aster.workitem.v1.RecordsAPI/ListMyWork"
 const OperationBusinessRecordsAPIListRecordHistory = "/aster.workitem.v1.RecordsAPI/ListRecordHistory"
@@ -42,6 +43,7 @@ type BusinessRecordsAPIHTTPServer interface {
 	FollowWorkItem(context.Context, *FollowWorkItemRequest) (*emptypb.Empty, error)
 	GetProjectRoleDefaultBindings(context.Context, *GetProjectRoleDefaultBindingsRequest) (*ProjectRoleDefaultBindings, error)
 	GetProjectWorkspace(context.Context, *GetProjectWorkspaceRequest) (*Workspace, error)
+	GroupRecords(context.Context, *GroupRecordsRequest) (*RecordGroupResult, error)
 	ListArchivedRecords(context.Context, *ListArchivedRecordsRequest) (*ArchivedRecordPage, error)
 	ListMyWork(context.Context, *ListMyWorkRequest) (*MyWorkPage, error)
 	ListRecordHistory(context.Context, *ListRecordHistoryRequest) (*RecordHistoryPage, error)
@@ -59,6 +61,7 @@ func RegisterBusinessRecordsAPIHTTPServer(s *http.Server, srv BusinessRecordsAPI
 	r.Handle("GET", "/open/v1/projects/{projectId}/role-default-bindings", _BusinessRecordsAPI_GetProjectRoleDefaultBindings0_HTTP_Handler(srv))
 	r.Handle("PUT", "/open/v1/projects/{projectId}/role-default-bindings", _BusinessRecordsAPI_ReplaceProjectRoleDefaultBindings0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/projects/{projectId}/workspace", _BusinessRecordsAPI_GetProjectWorkspace0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/projects/{projectId}/records:group", _BusinessRecordsAPI_GroupRecords0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/workflow-migrations:preview", _BusinessRecordsAPI_PreviewRecordWorkflowMigration0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/workflow-migrations:apply", _BusinessRecordsAPI_ApplyRecordWorkflowMigration0_HTTP_Handler(srv))
 	r.Handle("DELETE", "/open/v1/projects/{projectId}/records/{recordId}", _BusinessRecordsAPI_DeleteRecord0_HTTP_Handler(srv))
@@ -156,6 +159,31 @@ func _BusinessRecordsAPI_GetProjectWorkspace0_HTTP_Handler(srv BusinessRecordsAP
 			return err
 		}
 		reply := out.(*Workspace)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BusinessRecordsAPI_GroupRecords0_HTTP_Handler(srv BusinessRecordsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GroupRecordsRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessRecordsAPIGroupRecords)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GroupRecords(ctx, req.(*GroupRecordsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*RecordGroupResult)
 		return ctx.Result(200, reply)
 	}
 }
@@ -424,6 +452,7 @@ type BusinessRecordsAPIHTTPClient interface {
 	FollowWorkItem(ctx context.Context, req *FollowWorkItemRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	GetProjectRoleDefaultBindings(ctx context.Context, req *GetProjectRoleDefaultBindingsRequest, opts ...http.CallOption) (rsp *ProjectRoleDefaultBindings, err error)
 	GetProjectWorkspace(ctx context.Context, req *GetProjectWorkspaceRequest, opts ...http.CallOption) (rsp *Workspace, err error)
+	GroupRecords(ctx context.Context, req *GroupRecordsRequest, opts ...http.CallOption) (rsp *RecordGroupResult, err error)
 	ListArchivedRecords(ctx context.Context, req *ListArchivedRecordsRequest, opts ...http.CallOption) (rsp *ArchivedRecordPage, err error)
 	ListMyWork(ctx context.Context, req *ListMyWorkRequest, opts ...http.CallOption) (rsp *MyWorkPage, err error)
 	ListRecordHistory(ctx context.Context, req *ListRecordHistoryRequest, opts ...http.CallOption) (rsp *RecordHistoryPage, err error)
@@ -535,6 +564,23 @@ func (c *BusinessRecordsAPIHTTPClientImpl) GetProjectWorkspace(ctx context.Conte
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessRecordsAPIHTTPClientImpl) GroupRecords(ctx context.Context, in *GroupRecordsRequest, opts ...http.CallOption) (*RecordGroupResult, error) {
+	var out RecordGroupResult
+	pattern := "/open/v1/projects/{projectId}/records:group"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPIGroupRecords),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

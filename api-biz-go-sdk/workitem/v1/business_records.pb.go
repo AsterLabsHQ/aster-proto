@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/records.proto sha256: 5ebf524e94feac6ad7742d37a405e8b40debe9471509d24939a5de5ab0ee8083
+// business/workitem/v1/records.proto sha256: c3c9f325a3fd1fc3747ca9f778d7ba24124e081fcecc6a557e39446cc3a44c32
 // source: api-biz-go-sdk/workitem/v1/business_records.proto
 
 package workitemv1
@@ -28,6 +28,7 @@ type ListMyWorkRequest = v1.ListMyWorkRequest
 type GetProjectRoleDefaultBindingsRequest = v1.GetProjectRoleDefaultBindingsRequest
 type ReplaceProjectRoleDefaultBindingsRequest = v1.ReplaceProjectRoleDefaultBindingsRequest
 type GetProjectWorkspaceRequest = v1.GetProjectWorkspaceRequest
+type GroupRecordsRequest = v1.GroupRecordsRequest
 type PreviewRecordWorkflowMigrationRequest = v1.PreviewRecordWorkflowMigrationRequest
 type ApplyRecordWorkflowMigrationRequest = v1.ApplyRecordWorkflowMigrationRequest
 type DeleteRecordRequest = v1.DeleteRecordRequest

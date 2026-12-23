@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: 41c46d050275fed10d095317979ecdb9e0a800d76ac1c4b100573768fda3fe95
+// business/workitem/v1/models.proto sha256: 658c268d478950d432ee5fcf1ace9f2c0d368edcbfacf7c0bfa0e056abaa34eb
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -120,6 +120,16 @@ const CrossSpaceCandidateField_KIND_MULTI_SELECT = v1.CrossSpaceCandidateField_K
 
 var CrossSpaceCandidateField_KindKind_name = v1.CrossSpaceCandidateField_KindKind_name
 var CrossSpaceCandidateField_KindKind_value = v1.CrossSpaceCandidateField_KindKind_value
+
+type RecordGroupBy_PropertyKind = v1.RecordGroupBy_PropertyKind
+
+const RecordGroupBy_PROPERTY_UNSPECIFIED = v1.RecordGroupBy_PROPERTY_UNSPECIFIED
+const RecordGroupBy_PROPERTY_STATUS = v1.RecordGroupBy_PROPERTY_STATUS
+const RecordGroupBy_PROPERTY_TYPE = v1.RecordGroupBy_PROPERTY_TYPE
+const RecordGroupBy_PROPERTY_ASSIGNEE = v1.RecordGroupBy_PROPERTY_ASSIGNEE
+
+var RecordGroupBy_PropertyKind_name = v1.RecordGroupBy_PropertyKind_name
+var RecordGroupBy_PropertyKind_value = v1.RecordGroupBy_PropertyKind_value
 
 type RecordBatchNodeActionItem_ActionKind = v1.RecordBatchNodeActionItem_ActionKind
 
@@ -300,6 +310,10 @@ type RecordBatchTransitionInput = v1.RecordBatchTransitionInput
 type RecordPlacement = v1.RecordPlacement
 type RecordRankInput = v1.RecordRankInput
 type RecordBatchTransitionItem = v1.RecordBatchTransitionItem
+type RecordGroupInput = v1.RecordGroupInput
+type RecordGroupBy = v1.RecordGroupBy
+type RecordGroupResult = v1.RecordGroupResult
+type RecordGroup = v1.RecordGroup
 type RecordTransitionTargetsInput = v1.RecordTransitionTargetsInput
 type RecordTransitionTargets = v1.RecordTransitionTargets
 type RecordTransitionTargetItem = v1.RecordTransitionTargetItem
@@ -363,6 +377,7 @@ type ProjectCrossSpaceFieldBindings_OptionsItemValue = v1.ProjectCrossSpaceField
 type ProjectCrossSpaceFieldBindings_OptionsItemValue_SharedPathOptionsItemValue = v1.ProjectCrossSpaceFieldBindings_OptionsItemValue_SharedPathOptionsItemValue
 type CrossSpaceCandidateField_OptionsItemValue = v1.CrossSpaceCandidateField_OptionsItemValue
 type MyWorkPage_ItemsItemValue = v1.MyWorkPage_ItemsItemValue
+type RecordGroupInput_QueryValue = v1.RecordGroupInput_QueryValue
 type RecordBatchLifecyclePreview_ItemsItemValue = v1.RecordBatchLifecyclePreview_ItemsItemValue
 type WorkItemBatchLifecycleItem_RevisionValue = v1.WorkItemBatchLifecycleItem_RevisionValue
 type RecordNodeFlow_Fields2Value = v1.RecordNodeFlow_Fields2Value

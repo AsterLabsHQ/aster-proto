@@ -36,6 +36,14 @@ func (x *GetProjectWorkspaceRequest) ValidateAll() error {
 	return sdk.Validate(x, false, true)
 }
 
+func (x *GroupRecordsRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *GroupRecordsRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
 func (x *PreviewRecordWorkflowMigrationRequest) Validate() error {
 	return sdk.Validate(x, true, false)
 }

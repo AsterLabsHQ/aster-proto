@@ -6436,6 +6436,22 @@ func (c *Client) GetProjectWorkspace(ctx context.Context, in *workitem.GetProjec
 	return out, nil
 }
 
+// GroupRecords invokes POST /open/v1/projects/{projectId}/records:group.
+func (c *Client) GroupRecords(ctx context.Context, in *workitem.GroupRecordsRequest, opts ...CallOption) (*workitem.RecordGroupResult, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordGroupResult)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIGroupRecords, Method: "POST", Path: "/open/v1/projects/{projectId}/records:group", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PreviewRecordWorkflowMigration invokes POST /open/v1/projects/{projectId}/records/workflow-migrations:preview.
 func (c *Client) PreviewRecordWorkflowMigration(ctx context.Context, in *workitem.PreviewRecordWorkflowMigrationRequest, opts ...CallOption) (*workitem.RecordWorkflowMigrationPreview, error) {
 	if err := in.Validate(); err != nil {

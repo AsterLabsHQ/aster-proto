@@ -24,6 +24,7 @@ const (
 	BusinessRecordsAPI_GetProjectRoleDefaultBindings_FullMethodName     = "/aster.workitem.v1.RecordsAPI/GetProjectRoleDefaultBindings"
 	BusinessRecordsAPI_ReplaceProjectRoleDefaultBindings_FullMethodName = "/aster.workitem.v1.RecordsAPI/ReplaceProjectRoleDefaultBindings"
 	BusinessRecordsAPI_GetProjectWorkspace_FullMethodName               = "/aster.workitem.v1.RecordsAPI/GetProjectWorkspace"
+	BusinessRecordsAPI_GroupRecords_FullMethodName                      = "/aster.workitem.v1.RecordsAPI/GroupRecords"
 	BusinessRecordsAPI_PreviewRecordWorkflowMigration_FullMethodName    = "/aster.workitem.v1.RecordsAPI/PreviewRecordWorkflowMigration"
 	BusinessRecordsAPI_ApplyRecordWorkflowMigration_FullMethodName      = "/aster.workitem.v1.RecordsAPI/ApplyRecordWorkflowMigration"
 	BusinessRecordsAPI_DeleteRecord_FullMethodName                      = "/aster.workitem.v1.RecordsAPI/DeleteRecord"
@@ -45,6 +46,7 @@ type BusinessRecordsAPIClient interface {
 	GetProjectRoleDefaultBindings(ctx context.Context, in *GetProjectRoleDefaultBindingsRequest, opts ...grpc.CallOption) (*ProjectRoleDefaultBindings, error)
 	ReplaceProjectRoleDefaultBindings(ctx context.Context, in *ReplaceProjectRoleDefaultBindingsRequest, opts ...grpc.CallOption) (*ProjectRoleDefaultBindings, error)
 	GetProjectWorkspace(ctx context.Context, in *GetProjectWorkspaceRequest, opts ...grpc.CallOption) (*Workspace, error)
+	GroupRecords(ctx context.Context, in *GroupRecordsRequest, opts ...grpc.CallOption) (*RecordGroupResult, error)
 	PreviewRecordWorkflowMigration(ctx context.Context, in *PreviewRecordWorkflowMigrationRequest, opts ...grpc.CallOption) (*RecordWorkflowMigrationPreview, error)
 	ApplyRecordWorkflowMigration(ctx context.Context, in *ApplyRecordWorkflowMigrationRequest, opts ...grpc.CallOption) (*RecordWorkflowMigrationResult, error)
 	DeleteRecord(ctx context.Context, in *DeleteRecordRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
@@ -100,6 +102,16 @@ func (c *businessRecordsAPIClient) GetProjectWorkspace(ctx context.Context, in *
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Workspace)
 	err := c.cc.Invoke(ctx, BusinessRecordsAPI_GetProjectWorkspace_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) GroupRecords(ctx context.Context, in *GroupRecordsRequest, opts ...grpc.CallOption) (*RecordGroupResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordGroupResult)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_GroupRecords_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

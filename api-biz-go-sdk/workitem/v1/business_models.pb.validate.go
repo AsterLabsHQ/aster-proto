@@ -118,6 +118,14 @@ func ValidateRecordBatchTransitionItem(x *RecordBatchTransitionItem) error {
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateRecordGroupInput(x *RecordGroupInput) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordGroupBy(x *RecordGroupBy) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordGroupResult(x *RecordGroupResult) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordGroup(x *RecordGroup) error { return sdk.Validate(x, false, true) }
+
 func ValidateRecordTransitionTargetsInput(x *RecordTransitionTargetsInput) error {
 	return sdk.Validate(x, false, true)
 }

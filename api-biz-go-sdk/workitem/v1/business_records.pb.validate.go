@@ -14,6 +14,8 @@ func ValidateReplaceProjectRoleDefaultBindingsRequest(x *ReplaceProjectRoleDefau
 
 func ValidateGetProjectWorkspaceRequest(x *GetProjectWorkspaceRequest) error { return x.ValidateAll() }
 
+func ValidateGroupRecordsRequest(x *GroupRecordsRequest) error { return x.ValidateAll() }
+
 func ValidatePreviewRecordWorkflowMigrationRequest(x *PreviewRecordWorkflowMigrationRequest) error {
 	return x.ValidateAll()
 }

@@ -6243,6 +6243,9 @@ type RecordQueryInput struct {
 	Cursor                *string                    `protobuf:"bytes,15,opt,name=cursor,proto3,oneof" json:"cursor,omitempty"`
 	FieldSorts            []*v1.RecordQueryFieldSort `protobuf:"bytes,16,rep,name=fieldSorts,proto3" json:"fieldSorts,omitempty"`
 	IncludeTotal          *bool                      `protobuf:"varint,17,opt,name=includeTotal,proto3,oneof" json:"includeTotal,omitempty"`
+	Offset                *int64                     `protobuf:"varint,18,opt,name=offset,proto3,oneof" json:"offset,omitempty"`
+	PositionOf            *string                    `protobuf:"bytes,19,opt,name=positionOf,proto3,oneof" json:"positionOf,omitempty"`
+	Unassigned            *bool                      `protobuf:"varint,20,opt,name=unassigned,proto3,oneof" json:"unassigned,omitempty"`
 	unknownFields         protoimpl.UnknownFields
 	sizeCache             protoimpl.SizeCache
 }
@@ -6392,6 +6395,27 @@ func (x *RecordQueryInput) GetFieldSorts() []*v1.RecordQueryFieldSort {
 func (x *RecordQueryInput) GetIncludeTotal() bool {
 	if x != nil && x.IncludeTotal != nil {
 		return *x.IncludeTotal
+	}
+	return false
+}
+
+func (x *RecordQueryInput) GetOffset() int64 {
+	if x != nil && x.Offset != nil {
+		return *x.Offset
+	}
+	return 0
+}
+
+func (x *RecordQueryInput) GetPositionOf() string {
+	if x != nil && x.PositionOf != nil {
+		return *x.PositionOf
+	}
+	return ""
+}
+
+func (x *RecordQueryInput) GetUnassigned() bool {
+	if x != nil && x.Unassigned != nil {
+		return *x.Unassigned
 	}
 	return false
 }
@@ -7067,6 +7091,7 @@ type RecordQueryPage struct {
 	NextCursor     *string                     `protobuf:"bytes,3,opt,name=nextCursor,proto3,oneof" json:"nextCursor,omitempty"`
 	Items          []*v1.WorkItemQuerySnapshot `protobuf:"bytes,4,rep,name=items,proto3" json:"items,omitempty"`
 	Total          *int64                      `protobuf:"varint,5,opt,name=total,proto3,oneof" json:"total,omitempty"`
+	Position       *int64                      `protobuf:"varint,6,opt,name=position,proto3,oneof" json:"position,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -7132,6 +7157,13 @@ func (x *RecordQueryPage) GetItems() []*v1.WorkItemQuerySnapshot {
 func (x *RecordQueryPage) GetTotal() int64 {
 	if x != nil && x.Total != nil {
 		return *x.Total
+	}
+	return 0
+}
+
+func (x *RecordQueryPage) GetPosition() int64 {
+	if x != nil && x.Position != nil {
+		return *x.Position
 	}
 	return 0
 }
@@ -12096,7 +12128,7 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\b_message:]\xca\xf3\x18Y\b\x01*U{\"if\":{\"properties\":{\"canApply\":{\"const\":true}}},\"then\":{\"required\":[\"previewHash\"]}}B\x11\n" +
 	"\x0f_configRevisionB\v\n" +
 	"\t_canApplyB\x0e\n" +
-	"\f_previewHash\"\x8d\r\n" +
+	"\f_previewHash\"\xc1\r\n" +
 	"\x11RecordExportInput\x12E\n" +
 	"\x05query\x18\x01 \x01(\v2/.aster.workitem.v1.RecordExportInput.QueryValueR\x05query\x12q\n" +
 	"\trecordIds\x18\x02 \x03(\v2\x1b.aster.common.v1.WorkItemIdB6\xd2\xf3\x182\"0{\"minItems\":1,\"maxItems\":500,\"uniqueItems\":true}R\trecordIds\x12\xa7\x01\n" +
@@ -12105,10 +12137,10 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\x06format\x18\x05 \x01(\x0e2/.aster.workitem.v1.RecordExportInput.FormatKindB,\xd2\xf3\x18(\x1a\x13Export file format.\"\x11{\"default\":\"csv\"}H\x01R\x06format\x88\x01\x01\x12\xf6\x01\n" +
 	"\n" +
 	"importable\x18\x06 \x01(\bB\xd0\x01\xd2\xf3\x18\xcb\x01\x1a\xb5\x01When true, writes row 1 as field IDs, row 2 as display names, and formats multi-values, schedules and date ranges so the exported file can be re-imported directly as new work items.\"\x11{\"default\":false}H\x02R\n" +
-	"importable\x88\x01\x01\x1a\x95\x02\n" +
+	"importable\x88\x01\x01\x1a\xc9\x02\n" +
 	"\n" +
 	"QueryValue\x12W\n" +
-	"\x10recordQueryInput\x18\x01 \x01(\v2#.aster.workitem.v1.RecordQueryInputB\x06\xd2\xf3\x18\x02(\x01R\x10recordQueryInput:\xad\x01\xca\xf3\x18\xa8\x01\x18\x01*\xa3\x01{\"allOf\":[{\"not\":{\"anyOf\":[{\"required\":[\"cursor\"]},{\"required\":[\"limit\"]},{\"required\":[\"fieldIds\"]},{\"required\":[\"displayCode\"]},{\"required\":[\"includeTotal\"]}]}}]}\"X\n" +
+	"\x10recordQueryInput\x18\x01 \x01(\v2#.aster.workitem.v1.RecordQueryInputB\x06\xd2\xf3\x18\x02(\x01R\x10recordQueryInput:\xe1\x01\xca\xf3\x18\xdc\x01\x18\x01*\xd7\x01{\"allOf\":[{\"not\":{\"anyOf\":[{\"required\":[\"cursor\"]},{\"required\":[\"limit\"]},{\"required\":[\"fieldIds\"]},{\"required\":[\"displayCode\"]},{\"required\":[\"includeTotal\"]},{\"required\":[\"offset\"]},{\"required\":[\"positionOf\"]}]}}]}\"X\n" +
 	"\n" +
 	"FormatKind\x12\x16\n" +
 	"\x12FORMAT_UNSPECIFIED\x10\x00\x12\x17\n" +
@@ -12117,7 +12149,7 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\vFORMAT_XLSX\x10\x02\x1a\b\xda\xf3\x18\x04xlsx:\x86\x01\xca\xf3\x18\x81\x01\b\x01*}{\"additionalProperties\":false,\"not\":{\"required\":[\"query\",\"recordIds\"]},\"dependentRequired\":{\"omitUnavailable\":[\"recordIds\"]}}B\x12\n" +
 	"\x10_omitUnavailableB\t\n" +
 	"\a_formatB\r\n" +
-	"\v_importable\"\xa0\x1a\n" +
+	"\v_importable\"\xf2\x1f\n" +
 	"\x10RecordQueryInput\x12D\n" +
 	"\atypeIds\x18\x01 \x03(\v2\x13.aster.common.v1.IdB\x15\xd2\xf3\x18\x11\"\x0f{\"maxItems\":80}R\atypeIds\x12H\n" +
 	"\tstatusIds\x18\x02 \x03(\v2\x13.aster.common.v1.IdB\x15\xd2\xf3\x18\x11\"\x0f{\"maxItems\":80}R\tstatusIds\x124\n" +
@@ -12140,14 +12172,23 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"fieldSorts\x18\x10 \x03(\v2%.aster.common.v1.RecordQueryFieldSortB\x94\x01\xd2\xf3\x18\x8f\x01\x1apSort by up to three keys. The first key decides first. Equal keys use descending creation time and work item ID.\"\x1b{\"minItems\":1,\"maxItems\":3}R\n" +
 	"fieldSorts\x12\xdc\x01\n" +
-	"\fincludeTotal\x18\x11 \x01(\bB\xb2\x01\xd2\xf3\x18\xad\x01\x1a\x97\x01Also count every work item that matches this query. The count can take longer than the page, so request it separately when the first page must be fast.\"\x11{\"default\":false}H\bR\fincludeTotal\x88\x01\x01:\xa4\x05\xca\xf3\x18\x9f\x05\b\x01\"\xf6\x03Formula predicates and formulaSort require a single effective type, which\n" +
+	"\fincludeTotal\x18\x11 \x01(\bB\xb2\x01\xd2\xf3\x18\xad\x01\x1a\x97\x01Also count every work item that matches this query. The count can take longer than the page, so request it separately when the first page must be fast.\"\x11{\"default\":false}H\bR\fincludeTotal\x88\x01\x01\x12\x9b\x02\n" +
+	"\x06offset\x18\x12 \x01(\x03B\xfd\x01\xd2\xf3\x18\xf8\x01\x1a\xd4\x01Start at this position of the result, counted from 0, for a list that scrolls to any row. The page has no nextCursor. Rows can shift between two requests when others change the project; a cursor has no such gaps.\"\x1f{\"minimum\":0,\"maximum\":1000000}H\tR\x06offset\x88\x01\x01\x12\xba\x01\n" +
+	"\n" +
+	"positionOf\x18\x13 \x01(\tB\x94\x01\xd2\xf3\x18\x8f\x01\x1a\x80\x01Also return the position of this work item in the result. The page starts at offset, or at 0 without one, and has no nextCursor.b\n" +
+	"WorkItemIdH\n" +
+	"R\n" +
+	"positionOf\x88\x01\x01\x12]\n" +
+	"\n" +
+	"unassigned\x18\x14 \x01(\bB8\xd2\xf3\x184\x1a\"Only work items without assignees.\"\x0e{\"const\":true}H\vR\n" +
+	"unassigned\x88\x01\x01:\x93\x06\xca\xf3\x18\x8e\x06\b\x01\"\xf6\x03Formula predicates and formulaSort require a single effective type, which\n" +
 	"can come from the query or the selected saved view. When using a formula\n" +
 	"predicate or formulaSort, the service computes values for at most 2000\n" +
 	"visible candidates after applying eligible stored-field filters. Encoded\n" +
 	"formula operands are limited to 16 MiB in total. Exceeding either limit\n" +
 	"returns formula_query_limit with HTTP 400. Use ordinary criteria such as\n" +
 	"dates, status, title, or other stored fields to narrow the query.\n" +
-	"*\xa1\x01{\"additionalProperties\":false,\"not\":{\"anyOf\":[{\"required\":[\"sort\",\"formulaSort\"]},{\"required\":[\"sort\",\"fieldSorts\"]},{\"required\":[\"formulaSort\",\"fieldSorts\"]}]}}B\t\n" +
+	"*\x90\x02{\"additionalProperties\":false,\"not\":{\"anyOf\":[{\"required\":[\"sort\",\"formulaSort\"]},{\"required\":[\"sort\",\"fieldSorts\"]},{\"required\":[\"formulaSort\",\"fieldSorts\"]},{\"required\":[\"cursor\",\"offset\"]},{\"required\":[\"cursor\",\"positionOf\"]},{\"required\":[\"assigneeId\",\"unassigned\"]}]}}B\t\n" +
 	"\a_searchB\x0e\n" +
 	"\f_displayCodeB\r\n" +
 	"\v_assigneeIdB\x11\n" +
@@ -12156,7 +12197,10 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\a_viewIdB\b\n" +
 	"\x06_limitB\t\n" +
 	"\a_cursorB\x0f\n" +
-	"\r_includeTotal\"\xb3\a\n" +
+	"\r_includeTotalB\t\n" +
+	"\a_offsetB\r\n" +
+	"\v_positionOfB\r\n" +
+	"\v_unassigned\"\xb3\a\n" +
 	"\x1cCrossProjectRecordQueryInput\x12\xdb\x02\n" +
 	"\bprojects\x18\x01 \x03(\v2*.aster.workitem.v1.CrossRecordProjectQueryB\x92\x02\xd2\xf3\x18\x8d\x02\b\x01\x1a\xe9\x01Projects in the caller's tenant. Each project ID may appear once. The request may\n" +
 	"contain at most 200 sources across these projects. Each typeQueries entry counts\n" +
@@ -12300,7 +12344,7 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"_projectIdB\x11\n" +
 	"\x0f_configRevision:\x06\xca\xf3\x18\x02\b\x01B\r\n" +
-	"\v_nextCursor\"\x91\x04\n" +
+	"\v_nextCursor\"\x91\x06\n" +
 	"\x0fRecordQueryPage\x12=\n" +
 	"\x0econfigRevision\x18\x01 \x01(\x03B\x10\xd2\xf3\x18\f\b\x01b\bRevisionH\x00R\x0econfigRevision\x88\x01\x01\x12F\n" +
 	"\fviewRevision\x18\x02 \x01(\tB\x1d\xd2\xf3\x18\x19b\x17ProjectViewReadRevisionH\x01R\fviewRevision\x88\x01\x01\x12#\n" +
@@ -12308,11 +12352,13 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"nextCursor\x18\x03 \x01(\tH\x02R\n" +
 	"nextCursor\x88\x01\x01\x12D\n" +
 	"\x05items\x18\x04 \x03(\v2&.aster.common.v1.WorkItemQuerySnapshotB\x06\xd2\xf3\x18\x02\b\x02R\x05items\x12\xc6\x01\n" +
-	"\x05total\x18\x05 \x01(\x03B\xaa\x01\xd2\xf3\x18\xa5\x01\x1a\x93\x01Present when includeTotal is true. The number of matching work items visible to the caller across all pages, counted in the same snapshot as items.\"\r{\"minimum\":0}H\x03R\x05total\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\x11\n" +
+	"\x05total\x18\x05 \x01(\x03B\xaa\x01\xd2\xf3\x18\xa5\x01\x1a\x93\x01Present when includeTotal is true. The number of matching work items visible to the caller across all pages, counted in the same snapshot as items.\"\r{\"minimum\":0}H\x03R\x05total\x88\x01\x01\x12\xf0\x01\n" +
+	"\bposition\x18\x06 \x01(\x03B\xce\x01\xd2\xf3\x18\xc9\x01\x1a\xb7\x01Where the item named by positionOf stands in the whole result, counted from 0 in the same snapshot as items. Absent when the item does not match the query or the caller cannot see it.\"\r{\"minimum\":0}H\x04R\bposition\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\x11\n" +
 	"\x0f_configRevisionB\x0f\n" +
 	"\r_viewRevisionB\r\n" +
 	"\v_nextCursorB\b\n" +
-	"\x06_total\"\x93\x02\n" +
+	"\x06_totalB\v\n" +
+	"\t_position\"\x93\x02\n" +
 	"\x10WorkItemSnapshot\x12I\n" +
 	"\frecordFields\x18\x01 \x01(\v2\x1d.aster.common.v1.RecordFieldsB\x06\xd2\xf3\x18\x02(\x01R\frecordFields\x12R\n" +
 	"\afields2\x18\x02 \x01(\v20.aster.workitem.v1.WorkItemSnapshot.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1aV\n" +
