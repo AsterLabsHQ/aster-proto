@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/v1/models.proto sha256: a4392c02c9b197d98eb6aafd52acfb845cd4fc5d142f4707b76e1b36dbbc5328
+// common/v1/models.proto sha256: dbb37675761a96d6ce5d8ff2af40c1b142580932f4e4ac7febc90fa64111282c
 // source: api-open-go-sdk/common/v1/common_models.proto
 
 package commonv1
@@ -388,6 +388,29 @@ const RecordQueryFormulaSort_DIRECTION_DESC = v1.RecordQueryFormulaSort_DIRECTIO
 var RecordQueryFormulaSort_DirectionKind_name = v1.RecordQueryFormulaSort_DirectionKind_name
 var RecordQueryFormulaSort_DirectionKind_value = v1.RecordQueryFormulaSort_DirectionKind_value
 
+type RecordQueryFieldSort_PropertyKind = v1.RecordQueryFieldSort_PropertyKind
+
+const RecordQueryFieldSort_PROPERTY_UNSPECIFIED = v1.RecordQueryFieldSort_PROPERTY_UNSPECIFIED
+const RecordQueryFieldSort_PROPERTY_TITLE = v1.RecordQueryFieldSort_PROPERTY_TITLE
+const RecordQueryFieldSort_PROPERTY_NUMBER = v1.RecordQueryFieldSort_PROPERTY_NUMBER
+const RecordQueryFieldSort_PROPERTY_STATUS = v1.RecordQueryFieldSort_PROPERTY_STATUS
+const RecordQueryFieldSort_PROPERTY_CREATED_AT = v1.RecordQueryFieldSort_PROPERTY_CREATED_AT
+const RecordQueryFieldSort_PROPERTY_UPDATED_AT = v1.RecordQueryFieldSort_PROPERTY_UPDATED_AT
+const RecordQueryFieldSort_PROPERTY_START_DATE = v1.RecordQueryFieldSort_PROPERTY_START_DATE
+const RecordQueryFieldSort_PROPERTY_DUE_DATE = v1.RecordQueryFieldSort_PROPERTY_DUE_DATE
+
+var RecordQueryFieldSort_PropertyKind_name = v1.RecordQueryFieldSort_PropertyKind_name
+var RecordQueryFieldSort_PropertyKind_value = v1.RecordQueryFieldSort_PropertyKind_value
+
+type RecordQueryFieldSort_DirectionKind = v1.RecordQueryFieldSort_DirectionKind
+
+const RecordQueryFieldSort_DIRECTION_UNSPECIFIED = v1.RecordQueryFieldSort_DIRECTION_UNSPECIFIED
+const RecordQueryFieldSort_DIRECTION_ASC = v1.RecordQueryFieldSort_DIRECTION_ASC
+const RecordQueryFieldSort_DIRECTION_DESC = v1.RecordQueryFieldSort_DIRECTION_DESC
+
+var RecordQueryFieldSort_DirectionKind_name = v1.RecordQueryFieldSort_DirectionKind_name
+var RecordQueryFieldSort_DirectionKind_value = v1.RecordQueryFieldSort_DirectionKind_value
+
 type RecordQueryFilter_OperatorKind = v1.RecordQueryFilter_OperatorKind
 
 const RecordQueryFilter_OPERATOR_UNSPECIFIED = v1.RecordQueryFilter_OPERATOR_UNSPECIFIED
@@ -561,6 +584,7 @@ type MetricChartPivotAxis = v1.MetricChartPivotAxis
 type PanoramaQueryFilter = v1.PanoramaQueryFilter
 type RecordQuerySort = v1.RecordQuerySort
 type RecordQueryFormulaSort = v1.RecordQueryFormulaSort
+type RecordQueryFieldSort = v1.RecordQueryFieldSort
 type RecordQueryFilter = v1.RecordQueryFilter
 type RelativeDateRange = v1.RelativeDateRange
 type BusinessLineFilter = v1.BusinessLineFilter

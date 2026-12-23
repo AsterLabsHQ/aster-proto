@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/insights/v1/models.proto sha256: a4be1181b25c62754c92313f9bc489e2a320f4aea88daa77a2c60a7c7924eeae
+// business/insights/v1/models.proto sha256: 132101946eb45f22b86d178ebd3b5b43d4de76b91f11bb5a436baa0bccfa40bd
 // source: api-biz-go-sdk/insights/v1/business_models.proto
 
 package insightsv1
