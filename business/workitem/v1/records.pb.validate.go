@@ -44,6 +44,14 @@ func (x *GroupRecordsRequest) ValidateAll() error {
 	return sdk.Validate(x, true, true)
 }
 
+func (x *SelectRecordsRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *SelectRecordsRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
 func (x *PreviewRecordWorkflowMigrationRequest) Validate() error {
 	return sdk.Validate(x, true, false)
 }

@@ -34,6 +34,7 @@ const OperationBusinessRecordsAPIPreviewRecordWorkflowMigration = "/aster.workit
 const OperationBusinessRecordsAPIReplaceProjectRoleDefaultBindings = "/aster.workitem.v1.RecordsAPI/ReplaceProjectRoleDefaultBindings"
 const OperationBusinessRecordsAPIRestoreRecord = "/aster.workitem.v1.RecordsAPI/RestoreRecord"
 const OperationBusinessRecordsAPIRestoreRecordFromRecycleBin = "/aster.workitem.v1.RecordsAPI/RestoreRecordFromRecycleBin"
+const OperationBusinessRecordsAPISelectRecords = "/aster.workitem.v1.RecordsAPI/SelectRecords"
 const OperationBusinessRecordsAPIUnfollowWorkItem = "/aster.workitem.v1.RecordsAPI/UnfollowWorkItem"
 
 type BusinessRecordsAPIHTTPClient interface {
@@ -52,6 +53,7 @@ type BusinessRecordsAPIHTTPClient interface {
 	ReplaceProjectRoleDefaultBindings(ctx context.Context, req *ReplaceProjectRoleDefaultBindingsRequest, opts ...http.CallOption) (rsp *ProjectRoleDefaultBindings, err error)
 	RestoreRecord(ctx context.Context, req *RestoreRecordRequest, opts ...http.CallOption) (rsp *v1.WorkItemSnapshot, err error)
 	RestoreRecordFromRecycleBin(ctx context.Context, req *RestoreRecordFromRecycleBinRequest, opts ...http.CallOption) (rsp *RecordRecycleBinEntry, err error)
+	SelectRecords(ctx context.Context, req *SelectRecordsRequest, opts ...http.CallOption) (rsp *RecordSelection, err error)
 	UnfollowWorkItem(ctx context.Context, req *UnfollowWorkItemRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 }
 
@@ -301,6 +303,23 @@ func (c *BusinessRecordsAPIHTTPClientImpl) RestoreRecordFromRecycleBin(ctx conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBusinessRecordsAPIRestoreRecordFromRecycleBin),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessRecordsAPIHTTPClientImpl) SelectRecords(ctx context.Context, in *SelectRecordsRequest, opts ...http.CallOption) (*RecordSelection, error) {
+	var out RecordSelection
+	pattern := "/open/v1/projects/{projectId}/records:select"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPISelectRecords),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)

@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: f56f88592c9c89a9ec3d174806917c60e5c86c820973b631edbbea82d2d239f2
+// business/workitem/v1/models.proto sha256: 141494c05a2a2f17a3500abdea997c423a058af2343976ba03492e2e3000c974
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -310,6 +310,10 @@ type RecordBatchTransitionInput = v1.RecordBatchTransitionInput
 type RecordPlacement = v1.RecordPlacement
 type RecordRankInput = v1.RecordRankInput
 type RecordBatchTransitionItem = v1.RecordBatchTransitionItem
+type RecordSetQuery = v1.RecordSetQuery
+type RecordSelectionInput = v1.RecordSelectionInput
+type RecordSelection = v1.RecordSelection
+type RecordSelectionItem = v1.RecordSelectionItem
 type RecordGroupInput = v1.RecordGroupInput
 type RecordGroupBy = v1.RecordGroupBy
 type RecordGroupResult = v1.RecordGroupResult
@@ -377,7 +381,6 @@ type ProjectCrossSpaceFieldBindings_OptionsItemValue = v1.ProjectCrossSpaceField
 type ProjectCrossSpaceFieldBindings_OptionsItemValue_SharedPathOptionsItemValue = v1.ProjectCrossSpaceFieldBindings_OptionsItemValue_SharedPathOptionsItemValue
 type CrossSpaceCandidateField_OptionsItemValue = v1.CrossSpaceCandidateField_OptionsItemValue
 type MyWorkPage_ItemsItemValue = v1.MyWorkPage_ItemsItemValue
-type RecordGroupInput_QueryValue = v1.RecordGroupInput_QueryValue
 type RecordBatchLifecyclePreview_ItemsItemValue = v1.RecordBatchLifecyclePreview_ItemsItemValue
 type WorkItemBatchLifecycleItem_RevisionValue = v1.WorkItemBatchLifecycleItem_RevisionValue
 type RecordNodeFlow_Fields2Value = v1.RecordNodeFlow_Fields2Value

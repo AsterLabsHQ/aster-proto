@@ -16,6 +16,8 @@ func ValidateGetProjectWorkspaceRequest(x *GetProjectWorkspaceRequest) error { r
 
 func ValidateGroupRecordsRequest(x *GroupRecordsRequest) error { return x.ValidateAll() }
 
+func ValidateSelectRecordsRequest(x *SelectRecordsRequest) error { return x.ValidateAll() }
+
 func ValidatePreviewRecordWorkflowMigrationRequest(x *PreviewRecordWorkflowMigrationRequest) error {
 	return x.ValidateAll()
 }

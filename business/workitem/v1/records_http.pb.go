@@ -34,6 +34,7 @@ const OperationBusinessRecordsAPIPreviewRecordWorkflowMigration = "/aster.workit
 const OperationBusinessRecordsAPIReplaceProjectRoleDefaultBindings = "/aster.workitem.v1.RecordsAPI/ReplaceProjectRoleDefaultBindings"
 const OperationBusinessRecordsAPIRestoreRecord = "/aster.workitem.v1.RecordsAPI/RestoreRecord"
 const OperationBusinessRecordsAPIRestoreRecordFromRecycleBin = "/aster.workitem.v1.RecordsAPI/RestoreRecordFromRecycleBin"
+const OperationBusinessRecordsAPISelectRecords = "/aster.workitem.v1.RecordsAPI/SelectRecords"
 const OperationBusinessRecordsAPIUnfollowWorkItem = "/aster.workitem.v1.RecordsAPI/UnfollowWorkItem"
 
 type BusinessRecordsAPIHTTPServer interface {
@@ -52,6 +53,7 @@ type BusinessRecordsAPIHTTPServer interface {
 	ReplaceProjectRoleDefaultBindings(context.Context, *ReplaceProjectRoleDefaultBindingsRequest) (*ProjectRoleDefaultBindings, error)
 	RestoreRecord(context.Context, *RestoreRecordRequest) (*v1.WorkItemSnapshot, error)
 	RestoreRecordFromRecycleBin(context.Context, *RestoreRecordFromRecycleBinRequest) (*RecordRecycleBinEntry, error)
+	SelectRecords(context.Context, *SelectRecordsRequest) (*RecordSelection, error)
 	UnfollowWorkItem(context.Context, *UnfollowWorkItemRequest) (*emptypb.Empty, error)
 }
 
@@ -62,6 +64,7 @@ func RegisterBusinessRecordsAPIHTTPServer(s *http.Server, srv BusinessRecordsAPI
 	r.Handle("PUT", "/open/v1/projects/{projectId}/role-default-bindings", _BusinessRecordsAPI_ReplaceProjectRoleDefaultBindings0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/projects/{projectId}/workspace", _BusinessRecordsAPI_GetProjectWorkspace0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records:group", _BusinessRecordsAPI_GroupRecords0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/projects/{projectId}/records:select", _BusinessRecordsAPI_SelectRecords0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/workflow-migrations:preview", _BusinessRecordsAPI_PreviewRecordWorkflowMigration0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/workflow-migrations:apply", _BusinessRecordsAPI_ApplyRecordWorkflowMigration0_HTTP_Handler(srv))
 	r.Handle("DELETE", "/open/v1/projects/{projectId}/records/{recordId}", _BusinessRecordsAPI_DeleteRecord0_HTTP_Handler(srv))
@@ -184,6 +187,31 @@ func _BusinessRecordsAPI_GroupRecords0_HTTP_Handler(srv BusinessRecordsAPIHTTPSe
 			return err
 		}
 		reply := out.(*RecordGroupResult)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BusinessRecordsAPI_SelectRecords0_HTTP_Handler(srv BusinessRecordsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in SelectRecordsRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessRecordsAPISelectRecords)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SelectRecords(ctx, req.(*SelectRecordsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*RecordSelection)
 		return ctx.Result(200, reply)
 	}
 }
@@ -461,6 +489,7 @@ type BusinessRecordsAPIHTTPClient interface {
 	ReplaceProjectRoleDefaultBindings(ctx context.Context, req *ReplaceProjectRoleDefaultBindingsRequest, opts ...http.CallOption) (rsp *ProjectRoleDefaultBindings, err error)
 	RestoreRecord(ctx context.Context, req *RestoreRecordRequest, opts ...http.CallOption) (rsp *v1.WorkItemSnapshot, err error)
 	RestoreRecordFromRecycleBin(ctx context.Context, req *RestoreRecordFromRecycleBinRequest, opts ...http.CallOption) (rsp *RecordRecycleBinEntry, err error)
+	SelectRecords(ctx context.Context, req *SelectRecordsRequest, opts ...http.CallOption) (rsp *RecordSelection, err error)
 	UnfollowWorkItem(ctx context.Context, req *UnfollowWorkItemRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 }
 
@@ -710,6 +739,23 @@ func (c *BusinessRecordsAPIHTTPClientImpl) RestoreRecordFromRecycleBin(ctx conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBusinessRecordsAPIRestoreRecordFromRecycleBin),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessRecordsAPIHTTPClientImpl) SelectRecords(ctx context.Context, in *SelectRecordsRequest, opts ...http.CallOption) (*RecordSelection, error) {
+	var out RecordSelection
+	pattern := "/open/v1/projects/{projectId}/records:select"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPISelectRecords),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
