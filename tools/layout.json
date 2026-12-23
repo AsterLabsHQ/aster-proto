@@ -146,6 +146,7 @@
       "RecordQuerySort",
       "RecordQueryFormulaSort",
       "RecordQueryFilter",
+      "RelativeDateRange",
       "BusinessLineFilter",
       "ProjectTreeViewSettings",
       "ProjectTreeViewLevel",

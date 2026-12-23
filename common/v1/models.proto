@@ -1117,7 +1117,7 @@ message RecordQueryFormulaSort {
 }
 
 message RecordQueryFilter {
-  option (aster.common.v1.model) = { component: true description: "One leaf or one nonempty logical group. At most four levels and 32 nodes.\nField predicates require exactly one effective type. Record queries and\nquery exports accept formula leaves with numeric, boolean, text, or date\nresults and use the operators for the corresponding scalar kind. Formula\npredicates only consider results the caller is authorized to read. The\nis_empty operator matches an authorized empty result, including an empty\nstring from a readable text formula.\n" rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"all\"],\"not\":{\"anyOf\":[{\"required\":[\"any\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]}]}},{\"required\":[\"any\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]}]}},{\"required\":[\"fieldId\",\"operator\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"any\"]}]},\"if\":{\"properties\":{\"operator\":{\"enum\":[\"is_empty\",\"is_set\"]}}},\"then\":{\"not\":{\"required\":[\"value\"]}},\"else\":{\"required\":[\"value\"]}}]}" };
+  option (aster.common.v1.model) = { component: true description: "One leaf or one nonempty logical group. At most four levels and 32 nodes.\nField predicates require exactly one effective type. Record queries and\nquery exports accept formula leaves with numeric, boolean, text, or date\nresults and use the operators for the corresponding scalar kind. Formula\npredicates only consider results the caller is authorized to read. The\nis_empty operator matches an authorized empty result, including an empty\nstring from a readable text formula.\nRecord queries, query exports and saved project views accept includeCurrentMember\nand relativeDate. Other filters reject them. Detail form, panorama column\nand metric filters also reject any_of, none_of, all_of, not_contains and within.\n" rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"all\"],\"not\":{\"anyOf\":[{\"required\":[\"any\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}]}},{\"required\":[\"any\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}]}},{\"required\":[\"fieldId\",\"operator\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"any\"]}]},\"if\":{\"properties\":{\"operator\":{\"enum\":[\"is_empty\",\"is_set\"]}}},\"then\":{\"not\":{\"anyOf\":[{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}]}},\"else\":{\"anyOf\":[{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}],\"not\":{\"required\":[\"value\",\"relativeDate\"]}}}]}" };
 
   enum OperatorKind {
     OPERATOR_UNSPECIFIED = 0;
@@ -1130,13 +1130,35 @@ message RecordQueryFilter {
     OPERATOR_CONTAINS = 7 [(aster.common.v1.spelling) = "contains"];
     OPERATOR_IS_EMPTY = 8 [(aster.common.v1.spelling) = "is_empty"];
     OPERATOR_IS_SET = 9 [(aster.common.v1.spelling) = "is_set"];
+    OPERATOR_ANY_OF = 10 [(aster.common.v1.spelling) = "any_of"];
+    OPERATOR_NONE_OF = 11 [(aster.common.v1.spelling) = "none_of"];
+    OPERATOR_ALL_OF = 12 [(aster.common.v1.spelling) = "all_of"];
+    OPERATOR_NOT_CONTAINS = 13 [(aster.common.v1.spelling) = "not_contains"];
+    OPERATOR_WITHIN = 14 [(aster.common.v1.spelling) = "within"];
   }
 
   repeated RecordQueryFilter all = 1 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":32}" }];
   repeated RecordQueryFilter any = 2 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":32}" }];
   optional string fieldId = 3 [(aster.common.v1.member) = { alias: "Id" }];
-  optional OperatorKind operator = 4 [(aster.common.v1.member) = { description: "Ordering comparisons apply to numbers, percentages and calendar dates. Contains checks a case-insensitive literal substring in text or Markdown, or an exact ID or case-sensitive label in a multi-value field. Missing values do not match eq or ne." }];
+  optional OperatorKind operator = 4 [(aster.common.v1.member) = { description: "Ordering comparisons apply to numbers, percentages and calendar dates. Contains checks a case-insensitive literal substring in text or Markdown, or an exact ID or case-sensitive label in a multi-value field. Missing values do not match eq or ne. any_of and none_of take a list of option IDs, member IDs or tag labels for select, member and multi-value fields. all_of takes the same list for multi-value fields. not_contains is the opposite of contains. none_of and not_contains also match missing values. within matches a calendar date in a range that includes both ends." }];
   FieldValue value = 5 [(aster.common.v1.member) = { description: "Omit for is_empty and is_set. Attachments and compound fields support only these two operators. Multi-value contains takes one option ID, member ID or tag label. Equality of array values includes their order. Use an exact JSON number when comparing numeric formula results. Projected numeric formula values are returned as decimal strings." }];
+  optional bool includeCurrentMember = 6 [(aster.common.v1.member) = { description: "Adds the calling member to the list of any_of, none_of or all_of on a member field, so a shared view follows its viewer. value can then be omitted. Applications have no current member and cannot use it." rules: "{\"const\":true}" }];
+  RelativeDateRange relativeDate = 7 [(aster.common.v1.member) = { description: "Replaces value for lt, lte, gt, gte and within on a date field. lt and gte compare with the first day of the range, lte and gt with the last day." }];
+}
+
+message RelativeDateRange {
+  option (aster.common.v1.model) = { component: true description: "Whole days, weeks or months counted from today, both ends included. Today follows the base time zone of the project's space. Weeks start on Monday.\nFor example, day -6 to 0 is the last seven days, week 0 to 0 is this week, and month -1 to -1 is last month." rules: "{\"additionalProperties\":false}" };
+
+  enum UnitKind {
+    UNIT_UNSPECIFIED = 0;
+    UNIT_DAY = 1 [(aster.common.v1.spelling) = "day"];
+    UNIT_WEEK = 2 [(aster.common.v1.spelling) = "week"];
+    UNIT_MONTH = 3 [(aster.common.v1.spelling) = "month"];
+  }
+
+  optional UnitKind unit = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional int64 from = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":-999,\"maximum\":999}" }];
+  optional int64 to = 3 [(aster.common.v1.member) = { required: 3 description: "At least from." rules: "{\"minimum\":-999,\"maximum\":999}" }];
 }
 
 message BusinessLineFilter {
