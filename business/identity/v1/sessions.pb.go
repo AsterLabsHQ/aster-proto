@@ -748,6 +748,7 @@ func (*GetSignInMethodsRequest) Descriptor() ([]byte, []int) {
 type GetSignInMethodsReply struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Password      *bool                  `protobuf:"varint,1,opt,name=password,proto3,oneof" json:"password,omitempty"`
+	TenantName    *string                `protobuf:"bytes,2,opt,name=tenantName,proto3,oneof" json:"tenantName,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -787,6 +788,13 @@ func (x *GetSignInMethodsReply) GetPassword() bool {
 		return *x.Password
 	}
 	return false
+}
+
+func (x *GetSignInMethodsReply) GetTenantName() string {
+	if x != nil && x.TenantName != nil {
+		return *x.TenantName
+	}
+	return ""
 }
 
 type GetMemberSessionRequest struct {
@@ -1750,10 +1758,14 @@ const file_business_identity_v1_sessions_proto_rawDesc = "" +
 	"\x06ticket\x18\x02 \x01(\tB\x1a\xd2\xf3\x18\x16\b\x02\"\x12{\"writeOnly\":true}H\x01R\x06ticket\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\b\n" +
 	"\x06_stateB\t\n" +
 	"\a_ticket\"\x19\n" +
-	"\x17GetSignInMethodsRequest\"M\n" +
+	"\x17GetSignInMethodsRequest\"\xce\x01\n" +
 	"\x15GetSignInMethodsReply\x12'\n" +
-	"\bpassword\x18\x01 \x01(\bB\x06\xd2\xf3\x18\x02\b\x01H\x00R\bpassword\x88\x01\x01B\v\n" +
-	"\t_password\"\x19\n" +
+	"\bpassword\x18\x01 \x01(\bB\x06\xd2\xf3\x18\x02\b\x01H\x00R\bpassword\x88\x01\x01\x12p\n" +
+	"\n" +
+	"tenantName\x18\x02 \x01(\tBK\xd2\xf3\x18G\b\x02\x1aCThe name of the organization at this address, for the sign-in page.H\x01R\n" +
+	"tenantName\x88\x01\x01B\v\n" +
+	"\t_passwordB\r\n" +
+	"\v_tenantName\"\x19\n" +
 	"\x17GetMemberSessionRequest\"\xab\x03\n" +
 	"\x1cCreatePasswordSessionRequest\x12M\n" +
 	"\x04body\x18\x01 \x01(\v29.aster.identity.v1.CreatePasswordSessionRequest.BodyValueR\x04body\x1a\xbb\x02\n" +

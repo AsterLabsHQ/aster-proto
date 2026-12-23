@@ -5396,6 +5396,22 @@ func (c *Client) ListRecordTransitionTargets(ctx context.Context, in *workitem.L
 	return out, nil
 }
 
+// ListRecordCapabilities invokes POST /open/v1/projects/{projectId}/records:capabilities.
+func (c *Client) ListRecordCapabilities(ctx context.Context, in *workitem.ListRecordCapabilitiesRequest, opts ...CallOption) (*workitem.RecordCapabilities, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordCapabilities)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessBatchAPIListRecordCapabilities, Method: "POST", Path: "/open/v1/projects/{projectId}/records:capabilities", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // RankRecords invokes POST /open/v1/projects/{projectId}/records:rank.
 func (c *Client) RankRecords(ctx context.Context, in *workitem.RankRecordsRequest, opts ...CallOption) (*emptypb.Empty, error) {
 	if err := in.Validate(); err != nil {

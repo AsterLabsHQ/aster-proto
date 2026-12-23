@@ -196,6 +196,58 @@ func (x *ListRecordTransitionTargetsRequest) GetBody() *RecordTransitionTargetsI
 	return nil
 }
 
+type ListRecordCapabilitiesRequest struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	ProjectId     *string                  `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
+	Body          *RecordCapabilitiesInput `protobuf:"bytes,2,opt,name=body,proto3" json:"body,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListRecordCapabilitiesRequest) Reset() {
+	*x = ListRecordCapabilitiesRequest{}
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListRecordCapabilitiesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListRecordCapabilitiesRequest) ProtoMessage() {}
+
+func (x *ListRecordCapabilitiesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListRecordCapabilitiesRequest.ProtoReflect.Descriptor instead.
+func (*ListRecordCapabilitiesRequest) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_batch_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *ListRecordCapabilitiesRequest) GetProjectId() string {
+	if x != nil && x.ProjectId != nil {
+		return *x.ProjectId
+	}
+	return ""
+}
+
+func (x *ListRecordCapabilitiesRequest) GetBody() *RecordCapabilitiesInput {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
 type RankRecordsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ProjectId     *string                `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
@@ -206,7 +258,7 @@ type RankRecordsRequest struct {
 
 func (x *RankRecordsRequest) Reset() {
 	*x = RankRecordsRequest{}
-	mi := &file_business_workitem_v1_batch_proto_msgTypes[3]
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -218,7 +270,7 @@ func (x *RankRecordsRequest) String() string {
 func (*RankRecordsRequest) ProtoMessage() {}
 
 func (x *RankRecordsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_batch_proto_msgTypes[3]
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -231,7 +283,7 @@ func (x *RankRecordsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RankRecordsRequest.ProtoReflect.Descriptor instead.
 func (*RankRecordsRequest) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_batch_proto_rawDescGZIP(), []int{3}
+	return file_business_workitem_v1_batch_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *RankRecordsRequest) GetProjectId() string {
@@ -258,7 +310,7 @@ type PreviewRecordBatchNodeActionRequest struct {
 
 func (x *PreviewRecordBatchNodeActionRequest) Reset() {
 	*x = PreviewRecordBatchNodeActionRequest{}
-	mi := &file_business_workitem_v1_batch_proto_msgTypes[4]
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -270,7 +322,7 @@ func (x *PreviewRecordBatchNodeActionRequest) String() string {
 func (*PreviewRecordBatchNodeActionRequest) ProtoMessage() {}
 
 func (x *PreviewRecordBatchNodeActionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_batch_proto_msgTypes[4]
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -283,7 +335,7 @@ func (x *PreviewRecordBatchNodeActionRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use PreviewRecordBatchNodeActionRequest.ProtoReflect.Descriptor instead.
 func (*PreviewRecordBatchNodeActionRequest) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_batch_proto_rawDescGZIP(), []int{4}
+	return file_business_workitem_v1_batch_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *PreviewRecordBatchNodeActionRequest) GetProjectId() string {
@@ -311,7 +363,7 @@ type ApplyRecordBatchNodeActionRequest struct {
 
 func (x *ApplyRecordBatchNodeActionRequest) Reset() {
 	*x = ApplyRecordBatchNodeActionRequest{}
-	mi := &file_business_workitem_v1_batch_proto_msgTypes[5]
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -323,7 +375,7 @@ func (x *ApplyRecordBatchNodeActionRequest) String() string {
 func (*ApplyRecordBatchNodeActionRequest) ProtoMessage() {}
 
 func (x *ApplyRecordBatchNodeActionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_batch_proto_msgTypes[5]
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -336,7 +388,7 @@ func (x *ApplyRecordBatchNodeActionRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ApplyRecordBatchNodeActionRequest.ProtoReflect.Descriptor instead.
 func (*ApplyRecordBatchNodeActionRequest) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_batch_proto_rawDescGZIP(), []int{5}
+	return file_business_workitem_v1_batch_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ApplyRecordBatchNodeActionRequest) GetProjectId() string {
@@ -370,7 +422,7 @@ type PreviewRecordBatchLifecycleRequest struct {
 
 func (x *PreviewRecordBatchLifecycleRequest) Reset() {
 	*x = PreviewRecordBatchLifecycleRequest{}
-	mi := &file_business_workitem_v1_batch_proto_msgTypes[6]
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -382,7 +434,7 @@ func (x *PreviewRecordBatchLifecycleRequest) String() string {
 func (*PreviewRecordBatchLifecycleRequest) ProtoMessage() {}
 
 func (x *PreviewRecordBatchLifecycleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_batch_proto_msgTypes[6]
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -395,7 +447,7 @@ func (x *PreviewRecordBatchLifecycleRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use PreviewRecordBatchLifecycleRequest.ProtoReflect.Descriptor instead.
 func (*PreviewRecordBatchLifecycleRequest) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_batch_proto_rawDescGZIP(), []int{6}
+	return file_business_workitem_v1_batch_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *PreviewRecordBatchLifecycleRequest) GetProjectId() string {
@@ -423,7 +475,7 @@ type ApplyRecordBatchLifecycleRequest struct {
 
 func (x *ApplyRecordBatchLifecycleRequest) Reset() {
 	*x = ApplyRecordBatchLifecycleRequest{}
-	mi := &file_business_workitem_v1_batch_proto_msgTypes[7]
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -435,7 +487,7 @@ func (x *ApplyRecordBatchLifecycleRequest) String() string {
 func (*ApplyRecordBatchLifecycleRequest) ProtoMessage() {}
 
 func (x *ApplyRecordBatchLifecycleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_batch_proto_msgTypes[7]
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -448,7 +500,7 @@ func (x *ApplyRecordBatchLifecycleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplyRecordBatchLifecycleRequest.ProtoReflect.Descriptor instead.
 func (*ApplyRecordBatchLifecycleRequest) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_batch_proto_rawDescGZIP(), []int{7}
+	return file_business_workitem_v1_batch_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ApplyRecordBatchLifecycleRequest) GetProjectId() string {
@@ -481,7 +533,7 @@ type PreviewRecordBatchTransitionRequest_BodyValue struct {
 
 func (x *PreviewRecordBatchTransitionRequest_BodyValue) Reset() {
 	*x = PreviewRecordBatchTransitionRequest_BodyValue{}
-	mi := &file_business_workitem_v1_batch_proto_msgTypes[8]
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -493,7 +545,7 @@ func (x *PreviewRecordBatchTransitionRequest_BodyValue) String() string {
 func (*PreviewRecordBatchTransitionRequest_BodyValue) ProtoMessage() {}
 
 func (x *PreviewRecordBatchTransitionRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_batch_proto_msgTypes[8]
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -525,7 +577,7 @@ type ApplyRecordBatchTransitionRequest_BodyValue struct {
 
 func (x *ApplyRecordBatchTransitionRequest_BodyValue) Reset() {
 	*x = ApplyRecordBatchTransitionRequest_BodyValue{}
-	mi := &file_business_workitem_v1_batch_proto_msgTypes[9]
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -537,7 +589,7 @@ func (x *ApplyRecordBatchTransitionRequest_BodyValue) String() string {
 func (*ApplyRecordBatchTransitionRequest_BodyValue) ProtoMessage() {}
 
 func (x *ApplyRecordBatchTransitionRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_batch_proto_msgTypes[9]
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -569,7 +621,7 @@ type PreviewRecordBatchNodeActionRequest_BodyValue struct {
 
 func (x *PreviewRecordBatchNodeActionRequest_BodyValue) Reset() {
 	*x = PreviewRecordBatchNodeActionRequest_BodyValue{}
-	mi := &file_business_workitem_v1_batch_proto_msgTypes[10]
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -581,7 +633,7 @@ func (x *PreviewRecordBatchNodeActionRequest_BodyValue) String() string {
 func (*PreviewRecordBatchNodeActionRequest_BodyValue) ProtoMessage() {}
 
 func (x *PreviewRecordBatchNodeActionRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_batch_proto_msgTypes[10]
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -594,7 +646,7 @@ func (x *PreviewRecordBatchNodeActionRequest_BodyValue) ProtoReflect() protorefl
 
 // Deprecated: Use PreviewRecordBatchNodeActionRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*PreviewRecordBatchNodeActionRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_batch_proto_rawDescGZIP(), []int{4, 0}
+	return file_business_workitem_v1_batch_proto_rawDescGZIP(), []int{5, 0}
 }
 
 func (x *PreviewRecordBatchNodeActionRequest_BodyValue) GetRecordBatchNodeActionInput() *RecordBatchNodeActionInput {
@@ -613,7 +665,7 @@ type ApplyRecordBatchNodeActionRequest_BodyValue struct {
 
 func (x *ApplyRecordBatchNodeActionRequest_BodyValue) Reset() {
 	*x = ApplyRecordBatchNodeActionRequest_BodyValue{}
-	mi := &file_business_workitem_v1_batch_proto_msgTypes[11]
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -625,7 +677,7 @@ func (x *ApplyRecordBatchNodeActionRequest_BodyValue) String() string {
 func (*ApplyRecordBatchNodeActionRequest_BodyValue) ProtoMessage() {}
 
 func (x *ApplyRecordBatchNodeActionRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_batch_proto_msgTypes[11]
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -638,7 +690,7 @@ func (x *ApplyRecordBatchNodeActionRequest_BodyValue) ProtoReflect() protoreflec
 
 // Deprecated: Use ApplyRecordBatchNodeActionRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*ApplyRecordBatchNodeActionRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_batch_proto_rawDescGZIP(), []int{5, 0}
+	return file_business_workitem_v1_batch_proto_rawDescGZIP(), []int{6, 0}
 }
 
 func (x *ApplyRecordBatchNodeActionRequest_BodyValue) GetRecordBatchNodeActionInput() *RecordBatchNodeActionInput {
@@ -657,7 +709,7 @@ type PreviewRecordBatchLifecycleRequest_BodyValue struct {
 
 func (x *PreviewRecordBatchLifecycleRequest_BodyValue) Reset() {
 	*x = PreviewRecordBatchLifecycleRequest_BodyValue{}
-	mi := &file_business_workitem_v1_batch_proto_msgTypes[12]
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -669,7 +721,7 @@ func (x *PreviewRecordBatchLifecycleRequest_BodyValue) String() string {
 func (*PreviewRecordBatchLifecycleRequest_BodyValue) ProtoMessage() {}
 
 func (x *PreviewRecordBatchLifecycleRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_batch_proto_msgTypes[12]
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -682,7 +734,7 @@ func (x *PreviewRecordBatchLifecycleRequest_BodyValue) ProtoReflect() protorefle
 
 // Deprecated: Use PreviewRecordBatchLifecycleRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*PreviewRecordBatchLifecycleRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_batch_proto_rawDescGZIP(), []int{6, 0}
+	return file_business_workitem_v1_batch_proto_rawDescGZIP(), []int{7, 0}
 }
 
 func (x *PreviewRecordBatchLifecycleRequest_BodyValue) GetRecordBatchLifecycleInput() *RecordBatchLifecycleInput {
@@ -701,7 +753,7 @@ type ApplyRecordBatchLifecycleRequest_BodyValue struct {
 
 func (x *ApplyRecordBatchLifecycleRequest_BodyValue) Reset() {
 	*x = ApplyRecordBatchLifecycleRequest_BodyValue{}
-	mi := &file_business_workitem_v1_batch_proto_msgTypes[13]
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -713,7 +765,7 @@ func (x *ApplyRecordBatchLifecycleRequest_BodyValue) String() string {
 func (*ApplyRecordBatchLifecycleRequest_BodyValue) ProtoMessage() {}
 
 func (x *ApplyRecordBatchLifecycleRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_batch_proto_msgTypes[13]
+	mi := &file_business_workitem_v1_batch_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -726,7 +778,7 @@ func (x *ApplyRecordBatchLifecycleRequest_BodyValue) ProtoReflect() protoreflect
 
 // Deprecated: Use ApplyRecordBatchLifecycleRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*ApplyRecordBatchLifecycleRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_batch_proto_rawDescGZIP(), []int{7, 0}
+	return file_business_workitem_v1_batch_proto_rawDescGZIP(), []int{8, 0}
 }
 
 func (x *ApplyRecordBatchLifecycleRequest_BodyValue) GetRecordBatchLifecycleInput() *RecordBatchLifecycleInput {
@@ -760,6 +812,11 @@ const file_business_workitem_v1_batch_proto_rawDesc = "" +
 	"\"ListRecordTransitionTargetsRequest\x12<\n" +
 	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12C\n" +
 	"\x04body\x18\x02 \x01(\v2/.aster.workitem.v1.RecordTransitionTargetsInputR\x04bodyB\f\n" +
+	"\n" +
+	"_projectId\"\xab\x01\n" +
+	"\x1dListRecordCapabilitiesRequest\x12<\n" +
+	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12>\n" +
+	"\x04body\x18\x02 \x01(\v2*.aster.workitem.v1.RecordCapabilitiesInputR\x04bodyB\f\n" +
 	"\n" +
 	"_projectId\"\x98\x01\n" +
 	"\x12RankRecordsRequest\x12<\n" +
@@ -798,14 +855,16 @@ const file_business_workitem_v1_batch_proto_rawDesc = "" +
 	"\x19recordBatchLifecycleInput\x18\x01 \x01(\v2,.aster.workitem.v1.RecordBatchLifecycleInputB\x06\xd2\xf3\x18\x02(\x01R\x19recordBatchLifecycleInput:0\xca\xf3\x18,\x18\x01*({\"allOf\":[{\"required\":[\"previewHash\"]}]}B\f\n" +
 	"\n" +
 	"_projectIdB\x11\n" +
-	"\x0f_idempotencyKey2\xf6\x0e\n" +
+	"\x0f_idempotencyKey2\xcb\x10\n" +
 	"\x10BusinessBatchAPI\x12\xf6\x01\n" +
 	"\x1cPreviewRecordBatchTransition\x126.aster.workitem.v1.PreviewRecordBatchTransitionRequest\x1a+.aster.workitem.v1.RecordBatchUpdatePreview\"q\xe2\xf3\x18!\n" +
 	"\x1cpreviewRecordBatchTransition\x10\xc8\x01\x82\xd3\xe4\x93\x02F:\x04body\">/open/v1/projects/{projectId}/records/batch-transition:preview\x12\xe9\x01\n" +
 	"\x1aApplyRecordBatchTransition\x124.aster.workitem.v1.ApplyRecordBatchTransitionRequest\x1a&.aster.workitem.v1.WorkItemBatchResult\"m\xe2\xf3\x18\x1f\n" +
 	"\x1aapplyRecordBatchTransition\x10\xc8\x01\x82\xd3\xe4\x93\x02D:\x04body\"</open/v1/projects/{projectId}/records/batch-transition:apply\x12\xf2\x01\n" +
 	"\x1bListRecordTransitionTargets\x125.aster.workitem.v1.ListRecordTransitionTargetsRequest\x1a*.aster.workitem.v1.RecordTransitionTargets\"p\xe2\xf3\x18 \n" +
-	"\x1blistRecordTransitionTargets\x10\xc8\x01\x82\xd3\xe4\x93\x02F:\x04body\">/open/v1/projects/{projectId}/records/batch-transition:targets\x12\x9a\x01\n" +
+	"\x1blistRecordTransitionTargets\x10\xc8\x01\x82\xd3\xe4\x93\x02F:\x04body\">/open/v1/projects/{projectId}/records/batch-transition:targets\x12\xd2\x01\n" +
+	"\x16ListRecordCapabilities\x120.aster.workitem.v1.ListRecordCapabilitiesRequest\x1a%.aster.workitem.v1.RecordCapabilities\"_\xe2\xf3\x18\x1b\n" +
+	"\x16listRecordCapabilities\x10\xc8\x01\x82\xd3\xe4\x93\x02::\x04body\"2/open/v1/projects/{projectId}/records:capabilities\x12\x9a\x01\n" +
 	"\vRankRecords\x12%.aster.workitem.v1.RankRecordsRequest\x1a\x16.google.protobuf.Empty\"L\xe2\xf3\x18\x10\n" +
 	"\vrankRecords\x10\xcc\x01\x82\xd3\xe4\x93\x022:\x04body\"*/open/v1/projects/{projectId}/records:rank\x12\xf7\x01\n" +
 	"\x1cPreviewRecordBatchNodeAction\x126.aster.workitem.v1.PreviewRecordBatchNodeActionRequest\x1a+.aster.workitem.v1.RecordBatchUpdatePreview\"r\xe2\xf3\x18!\n" +
@@ -829,71 +888,77 @@ func file_business_workitem_v1_batch_proto_rawDescGZIP() []byte {
 	return file_business_workitem_v1_batch_proto_rawDescData
 }
 
-var file_business_workitem_v1_batch_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_business_workitem_v1_batch_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_business_workitem_v1_batch_proto_goTypes = []any{
 	(*PreviewRecordBatchTransitionRequest)(nil),           // 0: aster.workitem.v1.PreviewRecordBatchTransitionRequest
 	(*ApplyRecordBatchTransitionRequest)(nil),             // 1: aster.workitem.v1.ApplyRecordBatchTransitionRequest
 	(*ListRecordTransitionTargetsRequest)(nil),            // 2: aster.workitem.v1.ListRecordTransitionTargetsRequest
-	(*RankRecordsRequest)(nil),                            // 3: aster.workitem.v1.RankRecordsRequest
-	(*PreviewRecordBatchNodeActionRequest)(nil),           // 4: aster.workitem.v1.PreviewRecordBatchNodeActionRequest
-	(*ApplyRecordBatchNodeActionRequest)(nil),             // 5: aster.workitem.v1.ApplyRecordBatchNodeActionRequest
-	(*PreviewRecordBatchLifecycleRequest)(nil),            // 6: aster.workitem.v1.PreviewRecordBatchLifecycleRequest
-	(*ApplyRecordBatchLifecycleRequest)(nil),              // 7: aster.workitem.v1.ApplyRecordBatchLifecycleRequest
-	(*PreviewRecordBatchTransitionRequest_BodyValue)(nil), // 8: aster.workitem.v1.PreviewRecordBatchTransitionRequest.BodyValue
-	(*ApplyRecordBatchTransitionRequest_BodyValue)(nil),   // 9: aster.workitem.v1.ApplyRecordBatchTransitionRequest.BodyValue
-	(*PreviewRecordBatchNodeActionRequest_BodyValue)(nil), // 10: aster.workitem.v1.PreviewRecordBatchNodeActionRequest.BodyValue
-	(*ApplyRecordBatchNodeActionRequest_BodyValue)(nil),   // 11: aster.workitem.v1.ApplyRecordBatchNodeActionRequest.BodyValue
-	(*PreviewRecordBatchLifecycleRequest_BodyValue)(nil),  // 12: aster.workitem.v1.PreviewRecordBatchLifecycleRequest.BodyValue
-	(*ApplyRecordBatchLifecycleRequest_BodyValue)(nil),    // 13: aster.workitem.v1.ApplyRecordBatchLifecycleRequest.BodyValue
-	(*RecordTransitionTargetsInput)(nil),                  // 14: aster.workitem.v1.RecordTransitionTargetsInput
-	(*RecordRankInput)(nil),                               // 15: aster.workitem.v1.RecordRankInput
-	(*RecordBatchTransitionInput)(nil),                    // 16: aster.workitem.v1.RecordBatchTransitionInput
-	(*RecordBatchNodeActionInput)(nil),                    // 17: aster.workitem.v1.RecordBatchNodeActionInput
-	(*RecordBatchLifecycleInput)(nil),                     // 18: aster.workitem.v1.RecordBatchLifecycleInput
-	(*v1.RecordBatchUpdatePreview)(nil),                   // 19: aster.workitem.v1.RecordBatchUpdatePreview
-	(*v1.WorkItemBatchResult)(nil),                        // 20: aster.workitem.v1.WorkItemBatchResult
-	(*RecordTransitionTargets)(nil),                       // 21: aster.workitem.v1.RecordTransitionTargets
-	(*emptypb.Empty)(nil),                                 // 22: google.protobuf.Empty
-	(*RecordNodeIntentReceipt)(nil),                       // 23: aster.workitem.v1.RecordNodeIntentReceipt
-	(*RecordBatchLifecyclePreview)(nil),                   // 24: aster.workitem.v1.RecordBatchLifecyclePreview
-	(*RecordBatchLifecycleResult)(nil),                    // 25: aster.workitem.v1.RecordBatchLifecycleResult
+	(*ListRecordCapabilitiesRequest)(nil),                 // 3: aster.workitem.v1.ListRecordCapabilitiesRequest
+	(*RankRecordsRequest)(nil),                            // 4: aster.workitem.v1.RankRecordsRequest
+	(*PreviewRecordBatchNodeActionRequest)(nil),           // 5: aster.workitem.v1.PreviewRecordBatchNodeActionRequest
+	(*ApplyRecordBatchNodeActionRequest)(nil),             // 6: aster.workitem.v1.ApplyRecordBatchNodeActionRequest
+	(*PreviewRecordBatchLifecycleRequest)(nil),            // 7: aster.workitem.v1.PreviewRecordBatchLifecycleRequest
+	(*ApplyRecordBatchLifecycleRequest)(nil),              // 8: aster.workitem.v1.ApplyRecordBatchLifecycleRequest
+	(*PreviewRecordBatchTransitionRequest_BodyValue)(nil), // 9: aster.workitem.v1.PreviewRecordBatchTransitionRequest.BodyValue
+	(*ApplyRecordBatchTransitionRequest_BodyValue)(nil),   // 10: aster.workitem.v1.ApplyRecordBatchTransitionRequest.BodyValue
+	(*PreviewRecordBatchNodeActionRequest_BodyValue)(nil), // 11: aster.workitem.v1.PreviewRecordBatchNodeActionRequest.BodyValue
+	(*ApplyRecordBatchNodeActionRequest_BodyValue)(nil),   // 12: aster.workitem.v1.ApplyRecordBatchNodeActionRequest.BodyValue
+	(*PreviewRecordBatchLifecycleRequest_BodyValue)(nil),  // 13: aster.workitem.v1.PreviewRecordBatchLifecycleRequest.BodyValue
+	(*ApplyRecordBatchLifecycleRequest_BodyValue)(nil),    // 14: aster.workitem.v1.ApplyRecordBatchLifecycleRequest.BodyValue
+	(*RecordTransitionTargetsInput)(nil),                  // 15: aster.workitem.v1.RecordTransitionTargetsInput
+	(*RecordCapabilitiesInput)(nil),                       // 16: aster.workitem.v1.RecordCapabilitiesInput
+	(*RecordRankInput)(nil),                               // 17: aster.workitem.v1.RecordRankInput
+	(*RecordBatchTransitionInput)(nil),                    // 18: aster.workitem.v1.RecordBatchTransitionInput
+	(*RecordBatchNodeActionInput)(nil),                    // 19: aster.workitem.v1.RecordBatchNodeActionInput
+	(*RecordBatchLifecycleInput)(nil),                     // 20: aster.workitem.v1.RecordBatchLifecycleInput
+	(*v1.RecordBatchUpdatePreview)(nil),                   // 21: aster.workitem.v1.RecordBatchUpdatePreview
+	(*v1.WorkItemBatchResult)(nil),                        // 22: aster.workitem.v1.WorkItemBatchResult
+	(*RecordTransitionTargets)(nil),                       // 23: aster.workitem.v1.RecordTransitionTargets
+	(*RecordCapabilities)(nil),                            // 24: aster.workitem.v1.RecordCapabilities
+	(*emptypb.Empty)(nil),                                 // 25: google.protobuf.Empty
+	(*RecordNodeIntentReceipt)(nil),                       // 26: aster.workitem.v1.RecordNodeIntentReceipt
+	(*RecordBatchLifecyclePreview)(nil),                   // 27: aster.workitem.v1.RecordBatchLifecyclePreview
+	(*RecordBatchLifecycleResult)(nil),                    // 28: aster.workitem.v1.RecordBatchLifecycleResult
 }
 var file_business_workitem_v1_batch_proto_depIdxs = []int32{
-	8,  // 0: aster.workitem.v1.PreviewRecordBatchTransitionRequest.body:type_name -> aster.workitem.v1.PreviewRecordBatchTransitionRequest.BodyValue
-	9,  // 1: aster.workitem.v1.ApplyRecordBatchTransitionRequest.body:type_name -> aster.workitem.v1.ApplyRecordBatchTransitionRequest.BodyValue
-	14, // 2: aster.workitem.v1.ListRecordTransitionTargetsRequest.body:type_name -> aster.workitem.v1.RecordTransitionTargetsInput
-	15, // 3: aster.workitem.v1.RankRecordsRequest.body:type_name -> aster.workitem.v1.RecordRankInput
-	10, // 4: aster.workitem.v1.PreviewRecordBatchNodeActionRequest.body:type_name -> aster.workitem.v1.PreviewRecordBatchNodeActionRequest.BodyValue
-	11, // 5: aster.workitem.v1.ApplyRecordBatchNodeActionRequest.body:type_name -> aster.workitem.v1.ApplyRecordBatchNodeActionRequest.BodyValue
-	12, // 6: aster.workitem.v1.PreviewRecordBatchLifecycleRequest.body:type_name -> aster.workitem.v1.PreviewRecordBatchLifecycleRequest.BodyValue
-	13, // 7: aster.workitem.v1.ApplyRecordBatchLifecycleRequest.body:type_name -> aster.workitem.v1.ApplyRecordBatchLifecycleRequest.BodyValue
-	16, // 8: aster.workitem.v1.PreviewRecordBatchTransitionRequest.BodyValue.recordBatchTransitionInput:type_name -> aster.workitem.v1.RecordBatchTransitionInput
-	16, // 9: aster.workitem.v1.ApplyRecordBatchTransitionRequest.BodyValue.recordBatchTransitionInput:type_name -> aster.workitem.v1.RecordBatchTransitionInput
-	17, // 10: aster.workitem.v1.PreviewRecordBatchNodeActionRequest.BodyValue.recordBatchNodeActionInput:type_name -> aster.workitem.v1.RecordBatchNodeActionInput
-	17, // 11: aster.workitem.v1.ApplyRecordBatchNodeActionRequest.BodyValue.recordBatchNodeActionInput:type_name -> aster.workitem.v1.RecordBatchNodeActionInput
-	18, // 12: aster.workitem.v1.PreviewRecordBatchLifecycleRequest.BodyValue.recordBatchLifecycleInput:type_name -> aster.workitem.v1.RecordBatchLifecycleInput
-	18, // 13: aster.workitem.v1.ApplyRecordBatchLifecycleRequest.BodyValue.recordBatchLifecycleInput:type_name -> aster.workitem.v1.RecordBatchLifecycleInput
-	0,  // 14: aster.workitem.v1.BusinessBatchAPI.PreviewRecordBatchTransition:input_type -> aster.workitem.v1.PreviewRecordBatchTransitionRequest
-	1,  // 15: aster.workitem.v1.BusinessBatchAPI.ApplyRecordBatchTransition:input_type -> aster.workitem.v1.ApplyRecordBatchTransitionRequest
-	2,  // 16: aster.workitem.v1.BusinessBatchAPI.ListRecordTransitionTargets:input_type -> aster.workitem.v1.ListRecordTransitionTargetsRequest
-	3,  // 17: aster.workitem.v1.BusinessBatchAPI.RankRecords:input_type -> aster.workitem.v1.RankRecordsRequest
-	4,  // 18: aster.workitem.v1.BusinessBatchAPI.PreviewRecordBatchNodeAction:input_type -> aster.workitem.v1.PreviewRecordBatchNodeActionRequest
-	5,  // 19: aster.workitem.v1.BusinessBatchAPI.ApplyRecordBatchNodeAction:input_type -> aster.workitem.v1.ApplyRecordBatchNodeActionRequest
-	6,  // 20: aster.workitem.v1.BusinessBatchAPI.PreviewRecordBatchLifecycle:input_type -> aster.workitem.v1.PreviewRecordBatchLifecycleRequest
-	7,  // 21: aster.workitem.v1.BusinessBatchAPI.ApplyRecordBatchLifecycle:input_type -> aster.workitem.v1.ApplyRecordBatchLifecycleRequest
-	19, // 22: aster.workitem.v1.BusinessBatchAPI.PreviewRecordBatchTransition:output_type -> aster.workitem.v1.RecordBatchUpdatePreview
-	20, // 23: aster.workitem.v1.BusinessBatchAPI.ApplyRecordBatchTransition:output_type -> aster.workitem.v1.WorkItemBatchResult
-	21, // 24: aster.workitem.v1.BusinessBatchAPI.ListRecordTransitionTargets:output_type -> aster.workitem.v1.RecordTransitionTargets
-	22, // 25: aster.workitem.v1.BusinessBatchAPI.RankRecords:output_type -> google.protobuf.Empty
-	19, // 26: aster.workitem.v1.BusinessBatchAPI.PreviewRecordBatchNodeAction:output_type -> aster.workitem.v1.RecordBatchUpdatePreview
-	23, // 27: aster.workitem.v1.BusinessBatchAPI.ApplyRecordBatchNodeAction:output_type -> aster.workitem.v1.RecordNodeIntentReceipt
-	24, // 28: aster.workitem.v1.BusinessBatchAPI.PreviewRecordBatchLifecycle:output_type -> aster.workitem.v1.RecordBatchLifecyclePreview
-	25, // 29: aster.workitem.v1.BusinessBatchAPI.ApplyRecordBatchLifecycle:output_type -> aster.workitem.v1.RecordBatchLifecycleResult
-	22, // [22:30] is the sub-list for method output_type
-	14, // [14:22] is the sub-list for method input_type
-	14, // [14:14] is the sub-list for extension type_name
-	14, // [14:14] is the sub-list for extension extendee
-	0,  // [0:14] is the sub-list for field type_name
+	9,  // 0: aster.workitem.v1.PreviewRecordBatchTransitionRequest.body:type_name -> aster.workitem.v1.PreviewRecordBatchTransitionRequest.BodyValue
+	10, // 1: aster.workitem.v1.ApplyRecordBatchTransitionRequest.body:type_name -> aster.workitem.v1.ApplyRecordBatchTransitionRequest.BodyValue
+	15, // 2: aster.workitem.v1.ListRecordTransitionTargetsRequest.body:type_name -> aster.workitem.v1.RecordTransitionTargetsInput
+	16, // 3: aster.workitem.v1.ListRecordCapabilitiesRequest.body:type_name -> aster.workitem.v1.RecordCapabilitiesInput
+	17, // 4: aster.workitem.v1.RankRecordsRequest.body:type_name -> aster.workitem.v1.RecordRankInput
+	11, // 5: aster.workitem.v1.PreviewRecordBatchNodeActionRequest.body:type_name -> aster.workitem.v1.PreviewRecordBatchNodeActionRequest.BodyValue
+	12, // 6: aster.workitem.v1.ApplyRecordBatchNodeActionRequest.body:type_name -> aster.workitem.v1.ApplyRecordBatchNodeActionRequest.BodyValue
+	13, // 7: aster.workitem.v1.PreviewRecordBatchLifecycleRequest.body:type_name -> aster.workitem.v1.PreviewRecordBatchLifecycleRequest.BodyValue
+	14, // 8: aster.workitem.v1.ApplyRecordBatchLifecycleRequest.body:type_name -> aster.workitem.v1.ApplyRecordBatchLifecycleRequest.BodyValue
+	18, // 9: aster.workitem.v1.PreviewRecordBatchTransitionRequest.BodyValue.recordBatchTransitionInput:type_name -> aster.workitem.v1.RecordBatchTransitionInput
+	18, // 10: aster.workitem.v1.ApplyRecordBatchTransitionRequest.BodyValue.recordBatchTransitionInput:type_name -> aster.workitem.v1.RecordBatchTransitionInput
+	19, // 11: aster.workitem.v1.PreviewRecordBatchNodeActionRequest.BodyValue.recordBatchNodeActionInput:type_name -> aster.workitem.v1.RecordBatchNodeActionInput
+	19, // 12: aster.workitem.v1.ApplyRecordBatchNodeActionRequest.BodyValue.recordBatchNodeActionInput:type_name -> aster.workitem.v1.RecordBatchNodeActionInput
+	20, // 13: aster.workitem.v1.PreviewRecordBatchLifecycleRequest.BodyValue.recordBatchLifecycleInput:type_name -> aster.workitem.v1.RecordBatchLifecycleInput
+	20, // 14: aster.workitem.v1.ApplyRecordBatchLifecycleRequest.BodyValue.recordBatchLifecycleInput:type_name -> aster.workitem.v1.RecordBatchLifecycleInput
+	0,  // 15: aster.workitem.v1.BusinessBatchAPI.PreviewRecordBatchTransition:input_type -> aster.workitem.v1.PreviewRecordBatchTransitionRequest
+	1,  // 16: aster.workitem.v1.BusinessBatchAPI.ApplyRecordBatchTransition:input_type -> aster.workitem.v1.ApplyRecordBatchTransitionRequest
+	2,  // 17: aster.workitem.v1.BusinessBatchAPI.ListRecordTransitionTargets:input_type -> aster.workitem.v1.ListRecordTransitionTargetsRequest
+	3,  // 18: aster.workitem.v1.BusinessBatchAPI.ListRecordCapabilities:input_type -> aster.workitem.v1.ListRecordCapabilitiesRequest
+	4,  // 19: aster.workitem.v1.BusinessBatchAPI.RankRecords:input_type -> aster.workitem.v1.RankRecordsRequest
+	5,  // 20: aster.workitem.v1.BusinessBatchAPI.PreviewRecordBatchNodeAction:input_type -> aster.workitem.v1.PreviewRecordBatchNodeActionRequest
+	6,  // 21: aster.workitem.v1.BusinessBatchAPI.ApplyRecordBatchNodeAction:input_type -> aster.workitem.v1.ApplyRecordBatchNodeActionRequest
+	7,  // 22: aster.workitem.v1.BusinessBatchAPI.PreviewRecordBatchLifecycle:input_type -> aster.workitem.v1.PreviewRecordBatchLifecycleRequest
+	8,  // 23: aster.workitem.v1.BusinessBatchAPI.ApplyRecordBatchLifecycle:input_type -> aster.workitem.v1.ApplyRecordBatchLifecycleRequest
+	21, // 24: aster.workitem.v1.BusinessBatchAPI.PreviewRecordBatchTransition:output_type -> aster.workitem.v1.RecordBatchUpdatePreview
+	22, // 25: aster.workitem.v1.BusinessBatchAPI.ApplyRecordBatchTransition:output_type -> aster.workitem.v1.WorkItemBatchResult
+	23, // 26: aster.workitem.v1.BusinessBatchAPI.ListRecordTransitionTargets:output_type -> aster.workitem.v1.RecordTransitionTargets
+	24, // 27: aster.workitem.v1.BusinessBatchAPI.ListRecordCapabilities:output_type -> aster.workitem.v1.RecordCapabilities
+	25, // 28: aster.workitem.v1.BusinessBatchAPI.RankRecords:output_type -> google.protobuf.Empty
+	21, // 29: aster.workitem.v1.BusinessBatchAPI.PreviewRecordBatchNodeAction:output_type -> aster.workitem.v1.RecordBatchUpdatePreview
+	26, // 30: aster.workitem.v1.BusinessBatchAPI.ApplyRecordBatchNodeAction:output_type -> aster.workitem.v1.RecordNodeIntentReceipt
+	27, // 31: aster.workitem.v1.BusinessBatchAPI.PreviewRecordBatchLifecycle:output_type -> aster.workitem.v1.RecordBatchLifecyclePreview
+	28, // 32: aster.workitem.v1.BusinessBatchAPI.ApplyRecordBatchLifecycle:output_type -> aster.workitem.v1.RecordBatchLifecycleResult
+	24, // [24:33] is the sub-list for method output_type
+	15, // [15:24] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_business_workitem_v1_batch_proto_init() }
@@ -910,13 +975,14 @@ func file_business_workitem_v1_batch_proto_init() {
 	file_business_workitem_v1_batch_proto_msgTypes[5].OneofWrappers = []any{}
 	file_business_workitem_v1_batch_proto_msgTypes[6].OneofWrappers = []any{}
 	file_business_workitem_v1_batch_proto_msgTypes[7].OneofWrappers = []any{}
+	file_business_workitem_v1_batch_proto_msgTypes[8].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_business_workitem_v1_batch_proto_rawDesc), len(file_business_workitem_v1_batch_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   14,
+			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

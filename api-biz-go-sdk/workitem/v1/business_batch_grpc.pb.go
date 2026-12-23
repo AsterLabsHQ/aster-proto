@@ -23,6 +23,7 @@ const (
 	BusinessBatchAPI_PreviewRecordBatchTransition_FullMethodName = "/aster.workitem.v1.BatchAPI/PreviewRecordBatchTransition"
 	BusinessBatchAPI_ApplyRecordBatchTransition_FullMethodName   = "/aster.workitem.v1.BatchAPI/ApplyRecordBatchTransition"
 	BusinessBatchAPI_ListRecordTransitionTargets_FullMethodName  = "/aster.workitem.v1.BatchAPI/ListRecordTransitionTargets"
+	BusinessBatchAPI_ListRecordCapabilities_FullMethodName       = "/aster.workitem.v1.BatchAPI/ListRecordCapabilities"
 	BusinessBatchAPI_RankRecords_FullMethodName                  = "/aster.workitem.v1.BatchAPI/RankRecords"
 	BusinessBatchAPI_PreviewRecordBatchNodeAction_FullMethodName = "/aster.workitem.v1.BatchAPI/PreviewRecordBatchNodeAction"
 	BusinessBatchAPI_ApplyRecordBatchNodeAction_FullMethodName   = "/aster.workitem.v1.BatchAPI/ApplyRecordBatchNodeAction"
@@ -37,6 +38,7 @@ type BusinessBatchAPIClient interface {
 	PreviewRecordBatchTransition(ctx context.Context, in *PreviewRecordBatchTransitionRequest, opts ...grpc.CallOption) (*v1.RecordBatchUpdatePreview, error)
 	ApplyRecordBatchTransition(ctx context.Context, in *ApplyRecordBatchTransitionRequest, opts ...grpc.CallOption) (*v1.WorkItemBatchResult, error)
 	ListRecordTransitionTargets(ctx context.Context, in *ListRecordTransitionTargetsRequest, opts ...grpc.CallOption) (*RecordTransitionTargets, error)
+	ListRecordCapabilities(ctx context.Context, in *ListRecordCapabilitiesRequest, opts ...grpc.CallOption) (*RecordCapabilities, error)
 	RankRecords(ctx context.Context, in *RankRecordsRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	PreviewRecordBatchNodeAction(ctx context.Context, in *PreviewRecordBatchNodeActionRequest, opts ...grpc.CallOption) (*v1.RecordBatchUpdatePreview, error)
 	ApplyRecordBatchNodeAction(ctx context.Context, in *ApplyRecordBatchNodeActionRequest, opts ...grpc.CallOption) (*RecordNodeIntentReceipt, error)
@@ -76,6 +78,16 @@ func (c *businessBatchAPIClient) ListRecordTransitionTargets(ctx context.Context
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RecordTransitionTargets)
 	err := c.cc.Invoke(ctx, BusinessBatchAPI_ListRecordTransitionTargets_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessBatchAPIClient) ListRecordCapabilities(ctx context.Context, in *ListRecordCapabilitiesRequest, opts ...grpc.CallOption) (*RecordCapabilities, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordCapabilities)
+	err := c.cc.Invoke(ctx, BusinessBatchAPI_ListRecordCapabilities_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

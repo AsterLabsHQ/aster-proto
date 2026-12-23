@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/batch.proto sha256: bbe7dc7203e296337710ba23078c092967cd604a5dd8f5d600d94e416e0ac09a
+// business/workitem/v1/batch.proto sha256: aa62b505fad574fda2ed40cab8556303078b63d6ff0625bfa007bb99ddd90ca8
 // source: api-biz-go-sdk/workitem/v1/business_batch.proto
 
 package workitemv1
@@ -27,6 +27,7 @@ const (
 type PreviewRecordBatchTransitionRequest = v1.PreviewRecordBatchTransitionRequest
 type ApplyRecordBatchTransitionRequest = v1.ApplyRecordBatchTransitionRequest
 type ListRecordTransitionTargetsRequest = v1.ListRecordTransitionTargetsRequest
+type ListRecordCapabilitiesRequest = v1.ListRecordCapabilitiesRequest
 type RankRecordsRequest = v1.RankRecordsRequest
 type PreviewRecordBatchNodeActionRequest = v1.PreviewRecordBatchNodeActionRequest
 type ApplyRecordBatchNodeActionRequest = v1.ApplyRecordBatchNodeActionRequest

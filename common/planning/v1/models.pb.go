@@ -6691,15 +6691,16 @@ const file_common_planning_v1_models_proto_rawDesc = "" +
 	"\x06_value\"\xc5\x01\n" +
 	"\x14PlanActivityRevision\x12=\n" +
 	"\x05value\x18\x01 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[a-f0-9]{64}$\"}H\x00R\x05value\x88\x01\x01:d\xca\xf3\x18`\b\x01\x10\x01\"ZOpaque caller-scoped revision bound to a named plan activity and its visible dependencies.B\b\n" +
-	"\x06_value\"\xf2\x05\n" +
+	"\x06_value\"\xdd\x06\n" +
 	"\x10ScheduleRevision\x12=\n" +
-	"\x05value\x18\x01 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[a-f0-9]{64}$\"}H\x00R\x05value\x88\x01\x01:\x94\x05\xca\xf3\x18\x8f\x05\b\x01\x10\x01\"\x88\x05Opaque proof for an exact task or workflow node edit. Read scheduleRevision from the target\n" +
+	"\x05value\x18\x01 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[a-f0-9]{64}$\"}H\x00R\x05value\x88\x01\x01:\xff\x05\xca\xf3\x18\xfa\x05\b\x01\x10\x01\"\xf3\x05Opaque proof for an exact task or workflow node edit. Read scheduleRevision from the target\n" +
 	"activity on the plan or its scheduling scope and send it unchanged as expectedScheduleRevision\n" +
 	"with the same schedule in preview and apply. It binds the member, tenant, project, plan root,\n" +
 	"activity, workflow, settings, calendar and the plan's scheduling inputs, including durations,\n" +
 	"dependencies and task-to-node bindings. Changes to unrelated custom fields do not invalidate it.\n" +
 	"A stale draft returns 409 stale_record_plan_schedule_draft. Reload before previewing again.\n" +
-	"This proof grants no permissions. Both preview and apply require current authority.\n" +
+	"This proof grants no permissions. Both preview and apply require current authority. For a caller\n" +
+	"without full scheduling authority, it covers only the activities and links that they can see.\n" +
 	"B\b\n" +
 	"\x06_value\"\x88\x02\n" +
 	"\x18NodePersonalPlanRevision\x12=\n" +
@@ -7450,7 +7451,7 @@ const file_common_planning_v1_models_proto_rawDesc = "" +
 	"\x15KIND_FINISH_TO_FINISH\x10\x02\x1a\x14\xda\xf3\x18\x10finish_to_finish:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x10\n" +
 	"\x0e_predecessorIdB\a\n" +
 	"\x05_kindB\x11\n" +
-	"\x0f_scheduleLinked\"\xb1:\n" +
+	"\x0f_scheduleLinked\"\xbf:\n" +
 	"\n" +
 	"RecordPlan\x123\n" +
 	"\brecordId\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
@@ -7475,15 +7476,15 @@ const file_common_planning_v1_models_proto_rawDesc = "" +
 	"\brevision\x18\x03 \x01(\tB\x1f\xd2\xf3\x18\x1b\b\x03b\x17PendingDateRuleRevisionH\x02R\brevision\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\b\n" +
 	"\x06_sinceB\x0e\n" +
 	"\f_needsReviewB\v\n" +
-	"\t_revision\x1a\x90(\n" +
+	"\t_revision\x1a\x9e(\n" +
 	"\rRowsItemValue\x12]\n" +
 	"\x02id\x18\x01 \x01(\tBH\xd2\xf3\x18D\b\x01\x1a@Plan row key. Distinct from the underlying work item or node ID.H\x00R\x02id\x88\x01\x01\x12;\n" +
 	"\bparentId\x18\x02 \x01(\tB\x1a\xd2\xf3\x18\x16\x1a\x14Parent plan row key.H\x01R\bparentId\x88\x01\x01\x123\n" +
 	"\brecordId\x18\x03 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x02b\n" +
 	"WorkItemIdH\x02R\brecordId\x88\x01\x01\x12\x91\x01\n" +
 	"\x0erecordRevision\x18\x04 \x01(\tBd\xd2\xf3\x18`\x1aLCaller-scoped revision of a work item or task. Node rows omit this property.b\x10WorkItemRevisionH\x03R\x0erecordRevision\x88\x01\x01\x12\xab\x01\n" +
-	"\x10activityRevision\x18\x05 \x01(\tBz\xd2\xf3\x18v\x1a^Caller-scoped revision used to edit this activity's dependencies and cross-project date rules.b\x14PlanActivityRevisionH\x04R\x10activityRevision\x88\x01\x01\x12\x9b\x01\n" +
-	"\x10scheduleRevision\x18\x06 \x01(\tBj\xd2\xf3\x18f\x1aRIssued only for tasks and nodes in a complete plan with full scheduling authority.b\x10ScheduleRevisionH\x05R\x10scheduleRevision\x88\x01\x01\x12%\n" +
+	"\x10activityRevision\x18\x05 \x01(\tBz\xd2\xf3\x18v\x1a^Caller-scoped revision used to edit this activity's dependencies and cross-project date rules.b\x14PlanActivityRevisionH\x04R\x10activityRevision\x88\x01\x01\x12\xa9\x01\n" +
+	"\x10scheduleRevision\x18\x06 \x01(\tBx\xd2\xf3\x18t\x1a`Present on tasks and nodes whose dates the caller may change. Absent when the plan is truncated.b\x10ScheduleRevisionH\x05R\x10scheduleRevision\x88\x01\x01\x12%\n" +
 	"\x06nodeId\x18\a \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x06R\x06nodeId\x88\x01\x01\x12/\n" +
 	"\vmilestoneId\x18\b \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\aR\vmilestoneId\x88\x01\x01\x12\x96\x01\n" +
 	"\visMilestone\x18\t \x01(\bBo\xd2\xf3\x18k\x1aiPresent as true for a milestone in the pinned workflow. Its row keeps kind node and the node activity ID.H\bR\visMilestone\x88\x01\x01\x12U\n" +

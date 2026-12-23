@@ -28,6 +28,14 @@ func (x *ListRecordTransitionTargetsRequest) ValidateAll() error {
 	return sdk.Validate(x, true, true)
 }
 
+func (x *ListRecordCapabilitiesRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *ListRecordCapabilitiesRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
 func (x *RankRecordsRequest) Validate() error {
 	return sdk.Validate(x, true, false)
 }

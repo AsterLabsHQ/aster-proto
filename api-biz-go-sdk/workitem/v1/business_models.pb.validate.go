@@ -134,6 +134,14 @@ func ValidateRecordGroupResult(x *RecordGroupResult) error { return sdk.Validate
 
 func ValidateRecordGroup(x *RecordGroup) error { return sdk.Validate(x, false, true) }
 
+func ValidateRecordCapabilitiesInput(x *RecordCapabilitiesInput) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordCapabilities(x *RecordCapabilities) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordCapabilityItem(x *RecordCapabilityItem) error { return sdk.Validate(x, false, true) }
+
 func ValidateRecordTransitionTargetsInput(x *RecordTransitionTargetsInput) error {
 	return sdk.Validate(x, false, true)
 }

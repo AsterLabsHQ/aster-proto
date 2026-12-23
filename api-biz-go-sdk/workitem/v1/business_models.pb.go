@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: 141494c05a2a2f17a3500abdea997c423a058af2343976ba03492e2e3000c974
+// business/workitem/v1/models.proto sha256: 28f05602b0dff3db58317430af571d953dad2795ddbefb428703f079add4778e
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -130,6 +130,19 @@ const RecordGroupBy_PROPERTY_ASSIGNEE = v1.RecordGroupBy_PROPERTY_ASSIGNEE
 
 var RecordGroupBy_PropertyKind_name = v1.RecordGroupBy_PropertyKind_name
 var RecordGroupBy_PropertyKind_value = v1.RecordGroupBy_PropertyKind_value
+
+type RecordCapabilityItem_ActionKind = v1.RecordCapabilityItem_ActionKind
+
+const RecordCapabilityItem_ACTION_UNSPECIFIED = v1.RecordCapabilityItem_ACTION_UNSPECIFIED
+const RecordCapabilityItem_ACTION_UPDATE = v1.RecordCapabilityItem_ACTION_UPDATE
+const RecordCapabilityItem_ACTION_BATCH_UPDATE = v1.RecordCapabilityItem_ACTION_BATCH_UPDATE
+const RecordCapabilityItem_ACTION_TRANSITION = v1.RecordCapabilityItem_ACTION_TRANSITION
+const RecordCapabilityItem_ACTION_ARCHIVE = v1.RecordCapabilityItem_ACTION_ARCHIVE
+const RecordCapabilityItem_ACTION_DELETE = v1.RecordCapabilityItem_ACTION_DELETE
+const RecordCapabilityItem_ACTION_EXPORT = v1.RecordCapabilityItem_ACTION_EXPORT
+
+var RecordCapabilityItem_ActionKind_name = v1.RecordCapabilityItem_ActionKind_name
+var RecordCapabilityItem_ActionKind_value = v1.RecordCapabilityItem_ActionKind_value
 
 type RecordBatchNodeActionItem_ActionKind = v1.RecordBatchNodeActionItem_ActionKind
 
@@ -318,6 +331,9 @@ type RecordGroupInput = v1.RecordGroupInput
 type RecordGroupBy = v1.RecordGroupBy
 type RecordGroupResult = v1.RecordGroupResult
 type RecordGroup = v1.RecordGroup
+type RecordCapabilitiesInput = v1.RecordCapabilitiesInput
+type RecordCapabilities = v1.RecordCapabilities
+type RecordCapabilityItem = v1.RecordCapabilityItem
 type RecordTransitionTargetsInput = v1.RecordTransitionTargetsInput
 type RecordTransitionTargets = v1.RecordTransitionTargets
 type RecordTransitionTargetItem = v1.RecordTransitionTargetItem
