@@ -58,6 +58,23 @@
       "description": "Account identity and session"
     }
   },
+  "renewAccountSession": {
+    "summary": "Extend the current account session",
+    "description": "Moves expiresAt to eight hours from now, but not past renewableUntil, seven days after the password was checked. The cookie value and the CSRF token stay the same, so that several tabs can renew at once. A revoked or expired session returns 401 invalid_account_session.",
+    "security": [
+      {
+        "accountSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The extended account session"
+    }
+  },
   "deleteAccountSession": {
     "summary": "Revoke the account session and the member sessions it issued",
     "security": [
@@ -217,6 +234,26 @@
     },
     "success": {
       "description": "Information about the current browser session."
+    }
+  },
+  "renewMemberSession": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Extend the current member session",
+    "description": "Moves expiresAt to eight hours from now, but not past renewableUntil, seven days after the password was checked. Call it while the member is active, for example when less than half of the time is left. The cookie value and the CSRF token stay the same, so that several tabs can renew at once and requests in flight stay valid. The account session that issued this session is extended with it. A session that ended through sign-out, a password change, removal of the member or expiry returns 401 unauthenticated and cannot be renewed.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The extended session, with the same CSRF token."
     }
   },
   "createPasswordSession": {

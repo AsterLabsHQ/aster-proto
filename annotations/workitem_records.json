@@ -366,6 +366,29 @@
       "description": "The selected items, read in one snapshot."
     }
   },
+  "listRecordChanges": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "List the work items of a project that changed since a cursor",
+    "description": "Keeps an open page current without loading it again. First get a cursor by a call without one, then load the page, then call with the last cursor every few seconds while the page is visible. The answer names the changed items in commit order and does not contain their content: read the rows or the detail that the page shows again. Changes cover fields, status, people, links, comments, work time, workflow nodes and the plan. A manual order, a view and a formula value over other items have no change of their own. One answer covers up to 1000 events. A cursor that is more than 20000 events old, or that a restored database does not know, returns 410 record_change_cursor_expired: load the page again and start without a cursor. Loss of access to the project or the end of the session shows as the usual 401, 403 or 404. When using a member session cookie, send its CSRF header.",
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The changed items and the next cursor."
+    }
+  },
   "queryRecords": {
     "tags": [
       "Records"

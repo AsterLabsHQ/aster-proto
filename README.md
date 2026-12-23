@@ -5,11 +5,11 @@
 | 目录 | 唯一定义 | 客户端可见操作 |
 | --- | --- | ---: |
 | [common/v1](common/v1) 和 [common 下各领域](common) | 基础类型、扩展注解、跨域值、共享方法和依赖 | 108 |
-| [business](business) | 326 项业务专用操作 | 434 |
+| [business](business) | 329 项业务专用操作 | 437 |
 | [openapi](openapi) | [POST /oauth/token](openapi/oauth/v1/applications.proto) 及专用请求和成功响应 | 109 |
 | [business/support](business/support) | 12 项 Agent 专用操作及内部 mTLS 身份 RPC | 两个网关均不可见 |
 
-[归属表](ownership.tsv)逐项记录 447 个 HTTP 操作的源文件、领域、受众、凭据位集、scope 组、线上 RPC 全名和输入输出。两个网关合计 435 个不同操作。受众取自[原始授权顺序表](tools/baseline.tsv)，不能按路径前缀推断。内部 Identity.Authenticate 单独使用 gRPC，不计入 HTTP 操作。
+[归属表](ownership.tsv)逐项记录 450 个 HTTP 操作的源文件、领域、受众、凭据位集、scope 组、线上 RPC 全名和输入输出。两个网关合计 438 个不同操作。受众取自[原始授权顺序表](tools/baseline.tsv)，不能按路径前缀推断。内部 Identity.Authenticate 单独使用 gRPC，不计入 HTTP 操作。
 
 ## 使用 Go SDK
 

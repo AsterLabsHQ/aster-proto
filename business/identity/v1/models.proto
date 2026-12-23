@@ -416,6 +416,7 @@ message MemberSession {
   optional bool tenantAdmin = 4 [(aster.common.v1.member) = { required: 4 }];
   optional string expiresAt = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"format\":\"date-time\"}" }];
   optional string csrfToken = 6 [(aster.common.v1.member) = { required: 6 }];
+  optional string renewableUntil = 7 [(aster.common.v1.member) = { required: 7 description: "A renewal cannot move expiresAt past this time. The member then has to sign in again." rules: "{\"format\":\"date-time\"}" }];
 }
 
 message MemberLoginName {

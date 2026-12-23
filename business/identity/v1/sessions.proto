@@ -27,6 +27,10 @@ service SessionsAPI {
     option (google.api.http) = { get: "/open/v1/account/session" };
     option (aster.common.v1.operation) = { id: "getAccountSession" status: 200 };
   }
+  rpc RenewAccountSession(RenewAccountSessionRequest) returns (RenewAccountSessionReply) {
+    option (google.api.http) = { post: "/open/v1/account/session:renew" };
+    option (aster.common.v1.operation) = { id: "renewAccountSession" status: 200 };
+  }
   rpc DeleteAccountSession(DeleteAccountSessionRequest) returns (google.protobuf.Empty) {
     option (google.api.http) = { delete: "/open/v1/account/session" };
     option (aster.common.v1.operation) = { id: "deleteAccountSession" status: 204 };
@@ -66,6 +70,10 @@ service SessionsAPI {
   rpc GetMemberSession(GetMemberSessionRequest) returns (MemberSession) {
     option (google.api.http) = { get: "/open/v1/auth/session" };
     option (aster.common.v1.operation) = { id: "getMemberSession" status: 200 };
+  }
+  rpc RenewMemberSession(RenewMemberSessionRequest) returns (MemberSession) {
+    option (google.api.http) = { post: "/open/v1/auth/session:renew" };
+    option (aster.common.v1.operation) = { id: "renewMemberSession" status: 200 };
   }
   rpc CreatePasswordSession(CreatePasswordSessionRequest) returns (google.protobuf.Empty) {
     option (google.api.http) = { post: "/open/v1/auth/session" body: "body" };
@@ -117,6 +125,19 @@ message GetAccountSessionReply {
   optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
   optional string expiresAt = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"date-time\"}" }];
   optional string csrfToken = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional string renewableUntil = 5 [(aster.common.v1.member) = { required: 5 description: "A renewal cannot move expiresAt past this time. The person then has to sign in again." rules: "{\"format\":\"date-time\"}" }];
+}
+
+message RenewAccountSessionRequest {
+  optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "AccountSessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/account/session." } rules: "{\"minLength\":1}" }];
+}
+
+message RenewAccountSessionReply {
+  optional string userId = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string expiresAt = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"date-time\"}" }];
+  optional string csrfToken = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional string renewableUntil = 5 [(aster.common.v1.member) = { required: 5 description: "A renewal cannot move expiresAt past this time. The person then has to sign in again." rules: "{\"format\":\"date-time\"}" }];
 }
 
 message DeleteAccountSessionRequest {
@@ -206,6 +227,10 @@ message GetSignInMethodsReply {
 }
 
 message GetMemberSessionRequest {}
+
+message RenewMemberSessionRequest {
+  optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER required: true description: "The csrfToken of the current session. A renewal keeps it." } rules: "{\"minLength\":1}" }];
+}
 
 message CreatePasswordSessionRequest {
   message BodyValue {

@@ -543,6 +543,23 @@ message RecordSelectionItem {
   optional string revision = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemRevision" }];
 }
 
+message RecordChangeInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string cursor = 1 [(aster.common.v1.member) = { description: "The cursor of the previous answer. Omit it to get a cursor for the current state." rules: "{\"minLength\":1}" }];
+  repeated aster.common.v1.WorkItemId recordIds = 2 [(aster.common.v1.member) = { description: "The items that the client shows. The answer names those that are no longer available to the caller." rules: "{\"maxItems\":500,\"uniqueItems\":true}" }];
+}
+
+message RecordChangePage {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string cursor = 1 [(aster.common.v1.member) = { required: 1 description: "Where the next call continues." }];
+  optional bool hasMore = 2 [(aster.common.v1.member) = { required: 2 description: "There are more changes already. Call again without waiting." }];
+  optional int64 configRevision = 3 [(aster.common.v1.member) = { required: 3 alias: "Revision" description: "The current definition of the project. Read the definition again when it differs from the one in use." }];
+  repeated RecordSelectionItem items = 4 [(aster.common.v1.member) = { required: 4 description: "The active items that the caller can read and that changed, each once, in the order of the last change. An unchanged revision means that something other than the fields, status or people changed, such as a comment, a link or the plan." }];
+  repeated aster.common.v1.WorkItemId unavailableIds = 5 [(aster.common.v1.member) = { required: 5 description: "Those of the submitted recordIds that are archived, deleted or not readable. The answer does not tell which." rules: "{\"maxItems\":500}" }];
+}
+
 message RecordGroupInput {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
 
@@ -1081,7 +1098,7 @@ message RecordRecycleBinRestoreInput {
 }
 
 message RecordCommentBody {
-  option (aster.common.v1.model) = { component: true description: "Markdown source, 1 to 16000 UTF-8 bytes after trimming outer whitespace. Internal line breaks and tabs are retained. The NUL character is disallowed. Write a mention as the Markdown link [name](aster:member/<member ID>) and list the same member in mentionMemberIds. The server does not read mentions from the text, and it notifies only the listed members." layout: VALUE };
+  option (aster.common.v1.model) = { component: true description: "Markdown source, 1 to 16000 UTF-8 bytes after trimming outer whitespace. Internal line breaks and tabs are retained. The NUL character is disallowed. The syntax and the object links are those of a rich_text field value. Write a mention as the Markdown link [name](aster:member/<member ID>) and list the same member in mentionMemberIds. The server does not read mentions from the text, and it notifies only the listed members." layout: VALUE };
 
   optional string value = 1 [(aster.common.v1.member) = { rules: "{\"minLength\":1}" }];
 }
