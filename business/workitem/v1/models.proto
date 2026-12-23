@@ -513,16 +513,40 @@ message RecordBatchTransitionItem {
   map<string, aster.common.v1.NullableFieldValue> transitionValues = 4 [(aster.common.v1.member) = { description: "Field values for this item's pinned transition form." rules: "{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
 }
 
+message RecordSetQuery {
+  option (aster.common.v1.model) = { component: true implicit_object: true description: "The conditions and the order of a record query, without its paging members." rules: "{\"allOf\":[{\"not\":{\"anyOf\":[{\"required\":[\"cursor\"]},{\"required\":[\"limit\"]},{\"required\":[\"fieldIds\"]},{\"required\":[\"includeTotal\"]},{\"required\":[\"offset\"]},{\"required\":[\"positionOf\"]}]}}]}" };
+
+  RecordQueryInput recordQueryInput = 1 [(aster.common.v1.member) = { all_of: 1 }];
+}
+
+message RecordSelectionInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  RecordSetQuery query = 1;
+  optional int64 offset = 2 [(aster.common.v1.member) = { description: "The first position to select, counted from 0." rules: "{\"minimum\":0,\"maximum\":1000000,\"default\":0}" }];
+  optional int64 limit = 3 [(aster.common.v1.member) = { rules: "{\"minimum\":1,\"maximum\":5000,\"default\":5000}" }];
+}
+
+message RecordSelection {
+  option (aster.common.v1.model) = { component: true };
+
+  optional int64 configRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
+  optional string viewRevision = 2 [(aster.common.v1.member) = { alias: "ProjectViewReadRevision" }];
+  optional int64 total = 3 [(aster.common.v1.member) = { required: 2 description: "The number of items that match the query, which can be more than were selected." rules: "{\"minimum\":0}" }];
+  repeated RecordSelectionItem items = 4 [(aster.common.v1.member) = { required: 3 description: "The selected items in query order." rules: "{\"maxItems\":5000}" }];
+}
+
+message RecordSelectionItem {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string revision = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemRevision" }];
+}
+
 message RecordGroupInput {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
 
-  message QueryValue {
-    option (aster.common.v1.model) = { implicit_object: true rules: "{\"allOf\":[{\"not\":{\"anyOf\":[{\"required\":[\"cursor\"]},{\"required\":[\"limit\"]},{\"required\":[\"fieldIds\"]},{\"required\":[\"includeTotal\"]},{\"required\":[\"offset\"]},{\"required\":[\"positionOf\"]}]}}]}" };
-
-    RecordQueryInput recordQueryInput = 1 [(aster.common.v1.member) = { all_of: 1 }];
-  }
-
-  QueryValue query = 1 [(aster.common.v1.member) = { description: "The items to group. Omit to group every active item. The sort has no effect." }];
+  RecordSetQuery query = 1 [(aster.common.v1.member) = { description: "The items to group. Omit to group every active item. The sort has no effect." }];
   RecordGroupBy groupBy = 2 [(aster.common.v1.member) = { required: 1 }];
 }
 
@@ -1118,7 +1142,7 @@ message RecordHistoryEntry {
   optional string type = 2 [(aster.common.v1.member) = { required: 2 description: "Event type, such as work_item.updated or work_item.linked. Future event types may be added." }];
   optional string occurredAt = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"date-time\"}" }];
   RecordHistoryActor actor = 4 [(aster.common.v1.member) = { required: 4 }];
-  map<string, google.protobuf.Value> data = 5 [(aster.common.v1.member) = { required: 5 description: "Event-specific details, such as the previous and new status or the linked record IDs. Link history includes events for a visible peer only when the caller can read the current relation selector. Review history hides inaccessible deliverable and issue IDs. It omits all identifiers for a restricted node the caller cannot access." open_object: true rules: "{\"additionalProperties\":true}" }];
+  map<string, google.protobuf.Value> data = 5 [(aster.common.v1.member) = { required: 5 description: "Event-specific details. The response has no names for the IDs in it. work_item.created has typeId, ownerId (empty without a task owner, absent when the owner is hidden) and, when set, workflowId, businessLineId, displayCode, origin (import) and importId. work_item.updated has titleChanged and fieldIds. work_item.status_changed has the status IDs previousStatus and status. work_item.schedule_changed has previousSchedule and schedule, each null or an object with startDate, dueDate and estimateMinutes. work_item.assignees_changed has previousAssigneeIds and assigneeIds. work_item.roles_changed has roleIds, and work_item.role_appearance_changed has activatedRoleIds and deactivatedRoleIds. work_item.business_line_changed has previousBusinessLineId and businessLineId, null when unset. work_item.archived has archivedAt, work_item.restored previousArchivedAt, work_item.deleted deletedAt and work_item.recovered previousDeletedAt. work_item.workflow_migrated has previousWorkflowId, workflowId, previousStatus, status, previousProjectRevision and projectRevision. work_item.linked and work_item.unlinked have relationId, sourceId and targetId. work_item.comment_created, comment_updated and comment_deleted have recordId, commentId and commentRevision. work_item.plan_baseline_created and plan_baseline_deleted have baselineId. The node events node_activated, node_confirmed, node_completed and node_returned have nodeId, attempt and workflowId. node_confirmed adds completed and may add conclusionId and conclusionRevised, both only for the voter and administrators, and conclusionBlocked. node_completed adds selectedSuccessorIds and may add confirmationOverridden, completionTrigger (deliverables), conclusionId, conclusionOutcome (passed, failed or neutral) and conclusionSource (single, rule, independent or override). node_returned adds targetNodeId and targetAttempt and may add delegated. node_assignees_changed has nodeId and workflowId. review_element_added and review_element_trimmed have workflowId, nodeId and deliverableId, and review_issue_raised has workflowId, nodeId and issueRecordId. Other event types, such as work_item.comment_mentioned, may have no details. Link history includes events for a visible peer only when the caller can read the current relation selector. Review history hides inaccessible deliverable and issue IDs. It omits all identifiers for a restricted node the caller cannot access." open_object: true rules: "{\"additionalProperties\":true}" }];
   repeated RecordHistoryChange changes = 6 [(aster.common.v1.member) = { description: "Exact changes recorded with this event. An accepted review vote records one personal opinion change on work_item.node_confirmed, including the vote that completes the node. Opinion history and override reasons are only visible to the author and administrators with access to this work item. Older audit entries may omit this property." }];
 }
 

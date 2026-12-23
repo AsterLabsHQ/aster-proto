@@ -343,6 +343,29 @@
       "description": "Group sizes in display order, counted in one snapshot."
     }
   },
+  "selectRecords": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Select the IDs and revisions of the work items of a query",
+    "description": "Fixes the result of a query for a batch command, for \"select all\" and for a range of rows that is not loaded yet. Items that match later are not part of the selection. Remove unwanted items and send the rest to a batch command in parts of at most 500; each part is applied completely or not at all, and an item that changed after the selection is rejected as stale. When using a member session cookie, send its CSRF header.",
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The selected items, read in one snapshot."
+    }
+  },
   "queryRecords": {
     "tags": [
       "Records"

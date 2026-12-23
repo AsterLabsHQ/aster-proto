@@ -33,6 +33,10 @@ service BusinessRecordsAPI {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records:group" body: "body" };
     option (aster.common.v1.operation) = { id: "groupRecords" status: 200 };
   }
+  rpc SelectRecords(SelectRecordsRequest) returns (RecordSelection) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records:select" body: "body" };
+    option (aster.common.v1.operation) = { id: "selectRecords" status: 200 };
+  }
   rpc PreviewRecordWorkflowMigration(PreviewRecordWorkflowMigrationRequest) returns (RecordWorkflowMigrationPreview) {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/workflow-migrations:preview" body: "body" };
     option (aster.common.v1.operation) = { id: "previewRecordWorkflowMigration" status: 200 };
@@ -108,6 +112,11 @@ message GetProjectWorkspaceRequest {
 message GroupRecordsRequest {
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
   RecordGroupInput body = 2;
+}
+
+message SelectRecordsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  RecordSelectionInput body = 2;
 }
 
 message PreviewRecordWorkflowMigrationRequest {
