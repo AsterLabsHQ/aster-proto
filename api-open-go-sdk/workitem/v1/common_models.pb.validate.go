@@ -182,9 +182,17 @@ func ValidateRecordBatchUpdateInput(x *RecordBatchUpdateInput) error {
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateRecordBatchUpdateItem(x *RecordBatchUpdateItem) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateWorkItemBatchItem(x *WorkItemBatchItem) error { return sdk.Validate(x, false, true) }
 
 func ValidateWorkItemBatchResult(x *WorkItemBatchResult) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordBatchFieldError(x *RecordBatchFieldError) error {
+	return sdk.Validate(x, false, true)
+}
 
 func ValidateRecordBatchUpdatePreview(x *RecordBatchUpdatePreview) error {
 	return sdk.Validate(x, false, true)

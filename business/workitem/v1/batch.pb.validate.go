@@ -20,6 +20,14 @@ func (x *ApplyRecordBatchTransitionRequest) ValidateAll() error {
 	return sdk.Validate(x, true, true)
 }
 
+func (x *ListRecordTransitionTargetsRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *ListRecordTransitionTargetsRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
 func (x *PreviewRecordBatchNodeActionRequest) Validate() error {
 	return sdk.Validate(x, true, false)
 }

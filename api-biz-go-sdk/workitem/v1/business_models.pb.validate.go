@@ -114,6 +114,22 @@ func ValidateRecordBatchTransitionItem(x *RecordBatchTransitionItem) error {
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateRecordTransitionTargetsInput(x *RecordTransitionTargetsInput) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordTransitionTargets(x *RecordTransitionTargets) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordTransitionTargetItem(x *RecordTransitionTargetItem) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordTransitionTarget(x *RecordTransitionTarget) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateRecordBatchNodeActionInput(x *RecordBatchNodeActionInput) error {
 	return sdk.Validate(x, false, true)
 }

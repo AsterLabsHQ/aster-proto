@@ -10,6 +10,10 @@ func ValidateApplyRecordBatchTransitionRequest(x *ApplyRecordBatchTransitionRequ
 	return x.ValidateAll()
 }
 
+func ValidateListRecordTransitionTargetsRequest(x *ListRecordTransitionTargetsRequest) error {
+	return x.ValidateAll()
+}
+
 func ValidatePreviewRecordBatchNodeActionRequest(x *PreviewRecordBatchNodeActionRequest) error {
 	return x.ValidateAll()
 }

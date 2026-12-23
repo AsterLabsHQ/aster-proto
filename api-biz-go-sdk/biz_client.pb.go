@@ -5380,6 +5380,22 @@ func (c *Client) ApplyRecordBatchTransition(ctx context.Context, in *workitem.Ap
 	return out, nil
 }
 
+// ListRecordTransitionTargets invokes POST /open/v1/projects/{projectId}/records/batch-transition:targets.
+func (c *Client) ListRecordTransitionTargets(ctx context.Context, in *workitem.ListRecordTransitionTargetsRequest, opts ...CallOption) (*workitem.RecordTransitionTargets, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordTransitionTargets)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessBatchAPIListRecordTransitionTargets, Method: "POST", Path: "/open/v1/projects/{projectId}/records/batch-transition:targets", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PreviewRecordBatchNodeAction invokes POST /open/v1/projects/{projectId}/records/batch-node-action:preview.
 func (c *Client) PreviewRecordBatchNodeAction(ctx context.Context, in *workitem.PreviewRecordBatchNodeActionRequest, opts ...CallOption) (*workitem.RecordBatchUpdatePreview, error) {
 	if err := in.Validate(); err != nil {

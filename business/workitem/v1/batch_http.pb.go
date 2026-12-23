@@ -21,6 +21,7 @@ const _ = http.SupportPackageIsVersion3
 const OperationBusinessBatchAPIApplyRecordBatchLifecycle = "/aster.workitem.v1.BatchAPI/ApplyRecordBatchLifecycle"
 const OperationBusinessBatchAPIApplyRecordBatchNodeAction = "/aster.workitem.v1.BatchAPI/ApplyRecordBatchNodeAction"
 const OperationBusinessBatchAPIApplyRecordBatchTransition = "/aster.workitem.v1.BatchAPI/ApplyRecordBatchTransition"
+const OperationBusinessBatchAPIListRecordTransitionTargets = "/aster.workitem.v1.BatchAPI/ListRecordTransitionTargets"
 const OperationBusinessBatchAPIPreviewRecordBatchLifecycle = "/aster.workitem.v1.BatchAPI/PreviewRecordBatchLifecycle"
 const OperationBusinessBatchAPIPreviewRecordBatchNodeAction = "/aster.workitem.v1.BatchAPI/PreviewRecordBatchNodeAction"
 const OperationBusinessBatchAPIPreviewRecordBatchTransition = "/aster.workitem.v1.BatchAPI/PreviewRecordBatchTransition"
@@ -29,6 +30,7 @@ type BusinessBatchAPIHTTPServer interface {
 	ApplyRecordBatchLifecycle(context.Context, *ApplyRecordBatchLifecycleRequest) (*RecordBatchLifecycleResult, error)
 	ApplyRecordBatchNodeAction(context.Context, *ApplyRecordBatchNodeActionRequest) (*RecordNodeIntentReceipt, error)
 	ApplyRecordBatchTransition(context.Context, *ApplyRecordBatchTransitionRequest) (*v1.WorkItemBatchResult, error)
+	ListRecordTransitionTargets(context.Context, *ListRecordTransitionTargetsRequest) (*RecordTransitionTargets, error)
 	PreviewRecordBatchLifecycle(context.Context, *PreviewRecordBatchLifecycleRequest) (*RecordBatchLifecyclePreview, error)
 	PreviewRecordBatchNodeAction(context.Context, *PreviewRecordBatchNodeActionRequest) (*v1.RecordBatchUpdatePreview, error)
 	PreviewRecordBatchTransition(context.Context, *PreviewRecordBatchTransitionRequest) (*v1.RecordBatchUpdatePreview, error)
@@ -38,6 +40,7 @@ func RegisterBusinessBatchAPIHTTPServer(s *http.Server, srv BusinessBatchAPIHTTP
 	r := s.Route("/")
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/batch-transition:preview", _BusinessBatchAPI_PreviewRecordBatchTransition0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/batch-transition:apply", _BusinessBatchAPI_ApplyRecordBatchTransition0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/projects/{projectId}/records/batch-transition:targets", _BusinessBatchAPI_ListRecordTransitionTargets0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/batch-node-action:preview", _BusinessBatchAPI_PreviewRecordBatchNodeAction0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/batch-node-action:apply", _BusinessBatchAPI_ApplyRecordBatchNodeAction0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/batch-lifecycle:preview", _BusinessBatchAPI_PreviewRecordBatchLifecycle0_HTTP_Handler(srv))
@@ -90,6 +93,31 @@ func _BusinessBatchAPI_ApplyRecordBatchTransition0_HTTP_Handler(srv BusinessBatc
 			return err
 		}
 		reply := out.(*v1.WorkItemBatchResult)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BusinessBatchAPI_ListRecordTransitionTargets0_HTTP_Handler(srv BusinessBatchAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListRecordTransitionTargetsRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessBatchAPIListRecordTransitionTargets)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListRecordTransitionTargets(ctx, req.(*ListRecordTransitionTargetsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*RecordTransitionTargets)
 		return ctx.Result(200, reply)
 	}
 }
@@ -198,6 +226,7 @@ type BusinessBatchAPIHTTPClient interface {
 	ApplyRecordBatchLifecycle(ctx context.Context, req *ApplyRecordBatchLifecycleRequest, opts ...http.CallOption) (rsp *RecordBatchLifecycleResult, err error)
 	ApplyRecordBatchNodeAction(ctx context.Context, req *ApplyRecordBatchNodeActionRequest, opts ...http.CallOption) (rsp *RecordNodeIntentReceipt, err error)
 	ApplyRecordBatchTransition(ctx context.Context, req *ApplyRecordBatchTransitionRequest, opts ...http.CallOption) (rsp *v1.WorkItemBatchResult, err error)
+	ListRecordTransitionTargets(ctx context.Context, req *ListRecordTransitionTargetsRequest, opts ...http.CallOption) (rsp *RecordTransitionTargets, err error)
 	PreviewRecordBatchLifecycle(ctx context.Context, req *PreviewRecordBatchLifecycleRequest, opts ...http.CallOption) (rsp *RecordBatchLifecyclePreview, err error)
 	PreviewRecordBatchNodeAction(ctx context.Context, req *PreviewRecordBatchNodeActionRequest, opts ...http.CallOption) (rsp *v1.RecordBatchUpdatePreview, err error)
 	PreviewRecordBatchTransition(ctx context.Context, req *PreviewRecordBatchTransitionRequest, opts ...http.CallOption) (rsp *v1.RecordBatchUpdatePreview, err error)
@@ -253,6 +282,23 @@ func (c *BusinessBatchAPIHTTPClientImpl) ApplyRecordBatchTransition(ctx context.
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBusinessBatchAPIApplyRecordBatchTransition),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessBatchAPIHTTPClientImpl) ListRecordTransitionTargets(ctx context.Context, in *ListRecordTransitionTargetsRequest, opts ...http.CallOption) (*RecordTransitionTargets, error) {
+	var out RecordTransitionTargets
+	pattern := "/open/v1/projects/{projectId}/records/batch-transition:targets"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessBatchAPIListRecordTransitionTargets),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)

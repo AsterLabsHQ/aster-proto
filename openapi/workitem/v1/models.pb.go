@@ -186,6 +186,16 @@ const FileUpload_STATE_DISCARDED = v1.FileUpload_STATE_DISCARDED
 var FileUpload_StateKind_name = v1.FileUpload_StateKind_name
 var FileUpload_StateKind_value = v1.FileUpload_StateKind_value
 
+type RecordBatchFieldError_PropertyKind = v1.RecordBatchFieldError_PropertyKind
+
+const RecordBatchFieldError_PROPERTY_UNSPECIFIED = v1.RecordBatchFieldError_PROPERTY_UNSPECIFIED
+const RecordBatchFieldError_PROPERTY_TITLE = v1.RecordBatchFieldError_PROPERTY_TITLE
+const RecordBatchFieldError_PROPERTY_ASSIGNEES = v1.RecordBatchFieldError_PROPERTY_ASSIGNEES
+const RecordBatchFieldError_PROPERTY_SCHEDULE = v1.RecordBatchFieldError_PROPERTY_SCHEDULE
+
+var RecordBatchFieldError_PropertyKind_name = v1.RecordBatchFieldError_PropertyKind_name
+var RecordBatchFieldError_PropertyKind_value = v1.RecordBatchFieldError_PropertyKind_value
+
 type RecordExportInput_FormatKind = v1.RecordExportInput_FormatKind
 
 const RecordExportInput_FORMAT_UNSPECIFIED = v1.RecordExportInput_FORMAT_UNSPECIFIED
@@ -341,8 +351,10 @@ type FileCompletionInput = v1.FileCompletionInput
 type WorkItemAttachmentDownload = v1.WorkItemAttachmentDownload
 type FileSignedRequest = v1.FileSignedRequest
 type RecordBatchUpdateInput = v1.RecordBatchUpdateInput
+type RecordBatchUpdateItem = v1.RecordBatchUpdateItem
 type WorkItemBatchItem = v1.WorkItemBatchItem
 type WorkItemBatchResult = v1.WorkItemBatchResult
+type RecordBatchFieldError = v1.RecordBatchFieldError
 type RecordBatchUpdatePreview = v1.RecordBatchUpdatePreview
 type RecordExportInput = v1.RecordExportInput
 type RecordQueryInput = v1.RecordQueryInput
