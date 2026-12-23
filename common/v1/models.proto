@@ -1158,7 +1158,7 @@ message RecordQueryFieldSort {
 }
 
 message RecordQueryFilter {
-  option (aster.common.v1.model) = { component: true description: "One leaf or one nonempty logical group. At most four levels and 32 nodes.\nField predicates require exactly one effective type. Record queries and\nquery exports accept formula leaves with numeric, boolean, text, or date\nresults and use the operators for the corresponding scalar kind. Formula\npredicates only consider results the caller is authorized to read. The\nis_empty operator matches an authorized empty result, including an empty\nstring from a readable text formula.\nRecord queries, query exports and saved project views accept includeCurrentMember\nand relativeDate. Other filters reject them. Detail form, panorama column\nand metric filters also reject any_of, none_of, all_of, not_contains and within.\n" rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"all\"],\"not\":{\"anyOf\":[{\"required\":[\"any\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}]}},{\"required\":[\"any\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}]}},{\"required\":[\"fieldId\",\"operator\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"any\"]}]},\"if\":{\"properties\":{\"operator\":{\"enum\":[\"is_empty\",\"is_set\"]}}},\"then\":{\"not\":{\"anyOf\":[{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}]}},\"else\":{\"anyOf\":[{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}],\"not\":{\"required\":[\"value\",\"relativeDate\"]}}}]}" };
+  option (aster.common.v1.model) = { component: true description: "One leaf or one nonempty logical group. At most four levels and 32 nodes.\nField predicates require exactly one effective type. Record queries and\nquery exports accept formula leaves with numeric, boolean, text, or date\nresults and use the operators for the corresponding scalar kind. Formula\npredicates only consider results the caller is authorized to read. The\nis_empty operator matches an authorized empty result, including an empty\nstring from a readable text formula.\nRecord queries, query exports and saved project views accept property, part,\nincludeCurrentMember and relativeDate. Other filters reject them. A condition\non a property needs no work item type. Detail form, panorama column\nand metric filters also reject any_of, none_of, all_of, not_contains and within.\n" rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"all\"],\"not\":{\"anyOf\":[{\"required\":[\"any\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]},{\"required\":[\"part\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}]}},{\"required\":[\"any\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]},{\"required\":[\"part\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}]}},{\"required\":[\"operator\"],\"oneOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"property\"],\"not\":{\"required\":[\"part\"]}}],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"any\"]}]},\"if\":{\"properties\":{\"operator\":{\"enum\":[\"is_empty\",\"is_set\"]}}},\"then\":{\"not\":{\"anyOf\":[{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}]}},\"else\":{\"anyOf\":[{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}],\"not\":{\"required\":[\"value\",\"relativeDate\"]}}}]}" };
 
   enum OperatorKind {
     OPERATOR_UNSPECIFIED = 0;
@@ -1178,6 +1178,26 @@ message RecordQueryFilter {
     OPERATOR_WITHIN = 14 [(aster.common.v1.spelling) = "within"];
   }
 
+  enum PropertyKind {
+    PROPERTY_UNSPECIFIED = 0;
+    PROPERTY_TITLE = 1 [(aster.common.v1.spelling) = "title"];
+    PROPERTY_NUMBER = 2 [(aster.common.v1.spelling) = "number"];
+    PROPERTY_TYPE = 3 [(aster.common.v1.spelling) = "type"];
+    PROPERTY_STATUS = 4 [(aster.common.v1.spelling) = "status"];
+    PROPERTY_ASSIGNEE = 5 [(aster.common.v1.spelling) = "assignee"];
+    PROPERTY_CREATED_AT = 6 [(aster.common.v1.spelling) = "created_at"];
+    PROPERTY_UPDATED_AT = 7 [(aster.common.v1.spelling) = "updated_at"];
+    PROPERTY_START_DATE = 8 [(aster.common.v1.spelling) = "start_date"];
+    PROPERTY_DUE_DATE = 9 [(aster.common.v1.spelling) = "due_date"];
+    PROPERTY_ESTIMATE_MINUTES = 10 [(aster.common.v1.spelling) = "estimate_minutes"];
+  }
+
+  enum PartKind {
+    PART_UNSPECIFIED = 0;
+    PART_START = 1 [(aster.common.v1.spelling) = "start"];
+    PART_END = 2 [(aster.common.v1.spelling) = "end"];
+  }
+
   repeated RecordQueryFilter all = 1 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":32}" }];
   repeated RecordQueryFilter any = 2 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":32}" }];
   optional string fieldId = 3 [(aster.common.v1.member) = { alias: "Id" }];
@@ -1185,6 +1205,8 @@ message RecordQueryFilter {
   FieldValue value = 5 [(aster.common.v1.member) = { description: "Omit for is_empty and is_set. Attachments and compound fields support only these two operators. Multi-value contains takes one option ID, member ID or tag label. Equality of array values includes their order. Use an exact JSON number when comparing numeric formula results. Projected numeric formula values are returned as decimal strings." }];
   optional bool includeCurrentMember = 6 [(aster.common.v1.member) = { description: "Adds the calling member to the list of any_of, none_of or all_of on a member field, so a shared view follows its viewer. value can then be omitted. Applications have no current member and cannot use it." rules: "{\"const\":true}" }];
   RelativeDateRange relativeDate = 7 [(aster.common.v1.member) = { description: "Replaces value for lt, lte, gt, gte and within on a date field, and for within on a date range field. lt and gte compare with the first day of the range, lte and gt with the last day." }];
+  optional PropertyKind property = 8 [(aster.common.v1.member) = { description: "A built-in property in place of fieldId. title is a text; number and estimate_minutes are numbers; type and status are single choices whose values are IDs; assignee is a list of members and does not accept eq and ne; the others are calendar dates. created_at and updated_at compare the day in the time zone of the space. A status ID that no current workflow has is accepted, because items can keep an earlier version." }];
+  optional PartKind part = 9 [(aster.common.v1.member) = { description: "Compares only the start or the end of a date range field, with the operators of a date field." }];
 }
 
 message RelativeDateRange {
@@ -1225,6 +1247,9 @@ message RecordTreePageFields {
   optional bool truncated = 3 [(aster.common.v1.member) = { required: 2 description: "True when the expansion cannot return all requested rows." }];
   optional int64 configRevision = 4 [(aster.common.v1.member) = { required: 3 alias: "Revision" }];
   optional string viewRevision = 5 [(aster.common.v1.member) = { required: 4 alias: "ProjectViewReadRevision" }];
+  optional int64 total = 6 [(aster.common.v1.member) = { description: "Number of displayed rows at the submitted expansion. Present when the query uses offset or positionOf." rules: "{\"minimum\":0}" }];
+  optional int64 position = 7 [(aster.common.v1.member) = { description: "Row number of the positionOf item, counted from 0. Absent when the item is not displayed." rules: "{\"minimum\":0}" }];
+  optional string layoutRevision = 8 [(aster.common.v1.member) = { description: "Changes when a displayed row is added, removed or moved. Rows of two answers fit together only when it is equal. Present when the query uses offset or positionOf." }];
 }
 
 message RecordTreeRow {
@@ -1244,6 +1269,8 @@ message RecordTreeRow {
   optional bool hasChildren = 6 [(aster.common.v1.member) = { required: 5 description: "True when this view can expand at least one child, including a context child." }];
   optional bool context = 7 [(aster.common.v1.member) = { required: 6 description: "True when the row is included to show a matching descendant." }];
   optional string childCursor = 8 [(aster.common.v1.member) = { description: "Continuation when this expansion returned some but fewer than all of this parent’s visible children. When none fit, expand the parent without a cursor." rules: "{\"maxLength\":2048}" }];
+  optional int64 posInSet = 9 [(aster.common.v1.member) = { description: "Place among the displayed siblings, counted from 1. Present when the query uses offset or positionOf." rules: "{\"minimum\":1}" }];
+  optional int64 setSize = 10 [(aster.common.v1.member) = { description: "Number of displayed siblings, including this row. Present together with posInSet." rules: "{\"minimum\":1}" }];
 }
 
 message WorkItemQuerySnapshot {
@@ -1260,6 +1287,13 @@ message WorkItemQuerySnapshot {
 message RecordQueryItemFields {
   option (aster.common.v1.model) = { component: true };
 
+  enum StatusCategoryKind {
+    STATUS_CATEGORY_UNSPECIFIED = 0;
+    STATUS_CATEGORY_TODO = 1 [(aster.common.v1.spelling) = "todo"];
+    STATUS_CATEGORY_IN_PROGRESS = 2 [(aster.common.v1.spelling) = "in_progress"];
+    STATUS_CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
+  }
+
   optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
   optional string displayCode = 2 [(aster.common.v1.member) = { description: "Assigned project-local work item code, when available in this projection." alias: "RecordDisplayCode" rules: "{\"readOnly\":true}" }];
   optional string typeId = 3 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
@@ -1273,6 +1307,9 @@ message RecordQueryItemFields {
   optional bool hasNewWorkflowVersion = 11 [(aster.common.v1.member) = { description: "Present in project and cross-project work item queries. True when the pinned workflow has changed or been retired in the current published definition." rules: "{\"readOnly\":true}" }];
   RecordHierarchyParent parent = 12;
   optional int64 childCount = 13 [(aster.common.v1.member) = { description: "Number of active direct children visible to the caller. Present in project and cross-project work item queries." rules: "{\"format\":\"int64\",\"minimum\":0,\"readOnly\":true}" }];
+  Schedule schedule = 14 [(aster.common.v1.member) = { description: "The planned dates and effort of the work item itself, independent of fieldIds. Present in project and cross-project work item queries and in view rows when at least one of them is set." }];
+  optional string statusName = 15 [(aster.common.v1.member) = { description: "Name of the status in the workflow that the work item uses, which can be an earlier version than the published one. Present in project and cross-project work item queries and in view rows." rules: "{\"readOnly\":true}" }];
+  optional StatusCategoryKind statusCategory = 16 [(aster.common.v1.member) = { description: "Category of the status in that workflow. Present together with statusName." rules: "{\"readOnly\":true}" }];
 }
 
 message RecordHierarchyParent {

@@ -597,8 +597,17 @@ message RecordGroupResult {
 message RecordGroup {
   option (aster.common.v1.model) = { component: true };
 
+  enum StatusCategoryKind {
+    STATUS_CATEGORY_UNSPECIFIED = 0;
+    STATUS_CATEGORY_TODO = 1 [(aster.common.v1.spelling) = "todo"];
+    STATUS_CATEGORY_IN_PROGRESS = 2 [(aster.common.v1.spelling) = "in_progress"];
+    STATUS_CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
+  }
+
   optional string key = 1 [(aster.common.v1.member) = { description: "The status, type, option or member ID, the tag, or true or false. Absent for items without a value." }];
   optional int64 count = 2 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":1}" }];
+  optional string statusName = 3 [(aster.common.v1.member) = { description: "Name of the status when grouping by status. Different types and workflow versions can give one ID several names; the latest version that has an item with this status decides." }];
+  optional StatusCategoryKind statusCategory = 4 [(aster.common.v1.member) = { description: "Category of the status, from the same workflow as statusName." }];
 }
 
 message RecordCapabilitiesInput {

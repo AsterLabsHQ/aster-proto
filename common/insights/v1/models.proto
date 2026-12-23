@@ -671,14 +671,17 @@ message RecordTreeQuery {
 }
 
 message RecordTreeQueryFields {
-  option (aster.common.v1.model) = { component: true rules: "{\"dependentRequired\":{\"parentId\":[\"parentLevel\"],\"parentLevel\":[\"parentId\"]}}" };
+  option (aster.common.v1.model) = { component: true rules: "{\"dependentRequired\":{\"parentId\":[\"parentLevel\"],\"parentLevel\":[\"parentId\"]},\"if\":{\"anyOf\":[{\"required\":[\"offset\"]},{\"required\":[\"positionOf\"]}]},\"then\":{\"not\":{\"anyOf\":[{\"required\":[\"cursor\"]},{\"required\":[\"parentId\"]}]}},\"else\":{\"not\":{\"required\":[\"toggledIds\"]}}}" };
 
-  optional int64 limit = 1 [(aster.common.v1.member) = { description: "Sibling count at the requested page level. The expansion has a separate overall row limit." rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
+  optional int64 limit = 1 [(aster.common.v1.member) = { description: "Sibling count at the requested page level. The expansion has a separate overall row limit. With offset or positionOf, the number of displayed rows of any level." rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
   optional string cursor = 2 [(aster.common.v1.member) = { description: "Continuation bound to the caller, authorized view, search, and parent coordinate. Page size and expansion depth can change." rules: "{\"maxLength\":2048}" }];
   optional string parentId = 3 [(aster.common.v1.member) = { alias: "WorkItemId" }];
   optional int64 parentLevel = 4 [(aster.common.v1.member) = { description: "Displayed level of the parent. It must be strictly less than the configured tree depth." rules: "{\"minimum\":1,\"maximum\":9}" }];
   optional int64 expandDepth = 5 [(aster.common.v1.member) = { description: "Levels to return including the requested sibling level. Expansion stops at the configured final level." rules: "{\"minimum\":1,\"maximum\":10,\"default\":1}" }];
   optional string search = 6 [(aster.common.v1.member) = { description: "Additional search applied to the readable fields of every level." rules: "{\"maxLength\":200}" }];
+  optional int64 offset = 7 [(aster.common.v1.member) = { description: "Number of the first row to return, counted from 0 over the displayed rows from top to bottom. The answer has the rows of all levels in display order, without cursors. At most 20000 rows can be displayed at once; collapse branches or narrow the query beyond that." rules: "{\"minimum\":0,\"maximum\":1000000}" }];
+  optional string positionOf = 8 [(aster.common.v1.member) = { description: "Also return the row number of this work item. Without offset, the rows start at the top." alias: "WorkItemId" }];
+  repeated aster.common.v1.WorkItemId toggledIds = 9 [(aster.common.v1.member) = { description: "Items whose expansion differs from expandDepth: closed ones at the levels that expandDepth opens, open ones below. Only together with offset or positionOf. A list schedule has a single level and ignores them." rules: "{\"maxItems\":1000,\"uniqueItems\":true}" }];
 }
 
 message RecordScheduleQuery {
@@ -686,7 +689,7 @@ message RecordScheduleQuery {
 
   RecordTreeQueryFields recordTreeQueryFields = 1 [(aster.common.v1.member) = { all_of: 1 }];
   optional string startDate = 2 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"date\"}" }];
-  optional string endDate = 3 [(aster.common.v1.member) = { required: 2 description: "Inclusive end date within 366 calendar days of startDate." rules: "{\"format\":\"date\"}" }];
+  optional string endDate = 3 [(aster.common.v1.member) = { required: 2 description: "Inclusive end date. The window can span 3660 calendar days." rules: "{\"format\":\"date\"}" }];
 }
 
 message RecordSchedulePage {
