@@ -25,7 +25,7 @@
   },
   "createAccountSession": {
     "summary": "Sign in to the account center with a personal account password",
-    "description": "Single-address deployments may also establish a member session.",
+    "description": "Single-address deployments may also establish a member session.\nA wrong password, an unknown login and a login that is locked after repeated failures all return 401 invalid_login_credentials. 401 unauthenticated means that the address is not the account center. Too many attempts return 429 rate_limit_exceeded or auth_busy.",
     "security": [],
     "responses": {
       "401": {
@@ -104,7 +104,8 @@
     },
     "success": {
       "description": "Form to post to the canonical organization address"
-    }
+    },
+    "description": "401 invalid_sign_in_ticket means that the handoff is expired, used or for an organization without an active membership. Start the sign-in again."
   },
   "changeAccountPassword": {
     "summary": "Change a personal account password with recent authentication",
@@ -120,7 +121,8 @@
     },
     "success": {
       "description": "Password changed and session rotated"
-    }
+    },
+    "description": "400 invalid_password means that the new password does not have 10 to 256 characters. A wrong current password returns 403 invalid_current_password, and 429 login_temporarily_locked after repeated failures. 403 recent_authentication_required means that the last password sign-in is more than 15 minutes ago."
   },
   "inspectAccountPasswordSetup": {
     "summary": "Inspect the operator-issued personal password setup",
@@ -135,7 +137,8 @@
     },
     "success": {
       "description": "Personal password setup metadata"
-    }
+    },
+    "description": "404 invalid_password_setup means that the invitation is unknown, used, replaced or expired. Too many attempts return 429 rate_limit_exceeded."
   },
   "completeAccountPasswordSetup": {
     "summary": "Consume operator-issued setup and revoke older account and member sessions",
@@ -150,7 +153,8 @@
     },
     "success": {
       "description": "Password set and new account session issued"
-    }
+    },
+    "description": "404 invalid_password_setup means that the invitation is unknown, used, replaced or expired. 400 invalid_password means that the password does not have 10 to 256 characters. Too many attempts return 429 rate_limit_exceeded or auth_busy."
   },
   "startOrganizationSignIn": {
     "summary": "Bind a browser to this organization before account-center handoff",
@@ -162,7 +166,8 @@
     },
     "success": {
       "description": "Continue on the account center"
-    }
+    },
+    "description": "401 unauthenticated means that the address belongs to no organization."
   },
   "completeOrganizationSignIn": {
     "summary": "Redeem an organization ticket in the originating browser",
@@ -181,7 +186,8 @@
     },
     "success": {
       "description": "Member session issued, continue to the organization"
-    }
+    },
+    "description": "401 invalid_sign_in_ticket means that the handoff is expired, used or for an organization without an active membership. Start the sign-in again."
   },
   "getSignInMethods": {
     "tags": [
@@ -191,7 +197,8 @@
     "security": [],
     "success": {
       "description": "The available sign-in methods."
-    }
+    },
+    "description": "401 unauthenticated means that the address belongs to no organization."
   },
   "getMemberSession": {
     "tags": [
@@ -217,7 +224,7 @@
       "Member Identity"
     ],
     "summary": "Sign in with a local account password",
-    "description": "The canonical organization host determines the tenant for both personal and managed accounts.",
+    "description": "The canonical organization host determines the tenant for both personal and managed accounts.\nA wrong password, an unknown login, a login without an active membership and a login that is locked after repeated failures all return 401 invalid_login_credentials. 401 unauthenticated means that the address belongs to no organization. Too many attempts return 429 rate_limit_exceeded or auth_busy.",
     "security": [],
     "responses": {
       "400": {
@@ -300,14 +307,15 @@
     },
     "success": {
       "description": "The intended tenant, member and login of this invitation."
-    }
+    },
+    "description": "404 invalid_password_setup means that the invitation is unknown, used, replaced or expired. Too many attempts return 429 rate_limit_exceeded."
   },
   "completePasswordSetup": {
     "tags": [
       "Member Identity"
     ],
     "summary": "Use an invitation to set the password and sign in",
-    "description": "A successful request consumes the invitation and revokes earlier browser sessions for the account.",
+    "description": "A successful request consumes the invitation and revokes earlier browser sessions for the account.\n404 invalid_password_setup means that the invitation is unknown, used, replaced or expired. 400 invalid_password means that the password does not have 10 to 256 characters. Too many attempts return 429 rate_limit_exceeded or auth_busy.",
     "security": [],
     "responses": {
       "400": {
@@ -374,7 +382,7 @@
       "Member Identity"
     ],
     "summary": "Change the signed-in account's local password",
-    "description": "Supply the current password. A successful change revokes the account's other browser sessions and retains the current session.",
+    "description": "Supply the current password. A successful change revokes the account's other browser sessions and retains the current session.\n400 invalid_password means that the new password does not have 10 to 256 characters. A wrong current password returns 403 invalid_current_password, and 429 login_temporarily_locked after repeated failures. 403 recent_authentication_required means that the last password sign-in is more than 15 minutes ago. 403 account_password_required means that the person changes this password in the account center.",
     "security": [
       {
         "memberSessionCookie": []

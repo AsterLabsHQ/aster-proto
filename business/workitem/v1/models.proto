@@ -548,10 +548,12 @@ message RecordGroupInput {
 
   RecordSetQuery query = 1 [(aster.common.v1.member) = { description: "The items to group. Omit to group every active item. The sort has no effect." }];
   RecordGroupBy groupBy = 2 [(aster.common.v1.member) = { required: 1 }];
+  optional string search = 3 [(aster.common.v1.member) = { description: "Return only the tags that contain this text, ignoring case. Only for a tags field. The total still counts every matching item." rules: "{\"maxLength\":200}" }];
+  optional int64 limit = 4 [(aster.common.v1.member) = { description: "Return only the first groups. hasMore tells whether there are others." rules: "{\"minimum\":1,\"maximum\":1000}" }];
 }
 
 message RecordGroupBy {
-  option (aster.common.v1.model) = { component: true description: "A custom field or a built-in property. Custom fields need one effective work item type and a select, multi_select, member, multi_member or boolean kind." rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]}]}" };
+  option (aster.common.v1.model) = { component: true description: "A custom field or a built-in property. Custom fields need one effective work item type and a select, multi_select, member, multi_member, boolean or tags kind." rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]}]}" };
 
   enum PropertyKind {
     PROPERTY_UNSPECIFIED = 0;
@@ -571,13 +573,14 @@ message RecordGroupResult {
   optional string viewRevision = 2 [(aster.common.v1.member) = { alias: "ProjectViewReadRevision" }];
   optional int64 total = 3 [(aster.common.v1.member) = { required: 2 description: "The number of matching items. An item with several assignees or options counts once here and once in each of its groups." rules: "{\"minimum\":0}" }];
   optional int64 unreadable = 4 [(aster.common.v1.member) = { required: 3 description: "Matching items whose value of the field the caller cannot read. They are in no group." rules: "{\"minimum\":0}" }];
-  repeated RecordGroup groups = 5 [(aster.common.v1.member) = { required: 4 description: "Groups that have items, in the order of the statuses, types or options, or by member name. The group without a value comes last." rules: "{\"maxItems\":1000}" }];
+  repeated RecordGroup groups = 5 [(aster.common.v1.member) = { required: 4 description: "Groups that have items, in the order of the statuses, types or options, or by member name. Tags are ordered by their number of items, the most used first. The group without a value comes last." rules: "{\"maxItems\":1000}" }];
+  optional bool hasMore = 6 [(aster.common.v1.member) = { description: "True when the limit left out groups. Omitted otherwise." }];
 }
 
 message RecordGroup {
   option (aster.common.v1.model) = { component: true };
 
-  optional string key = 1 [(aster.common.v1.member) = { description: "The status, type, option or member ID, or true or false. Absent for items without a value." }];
+  optional string key = 1 [(aster.common.v1.member) = { description: "The status, type, option or member ID, the tag, or true or false. Absent for items without a value." }];
   optional int64 count = 2 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":1}" }];
 }
 
