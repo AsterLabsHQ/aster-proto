@@ -498,6 +498,45 @@ message RecordBatchTransitionItem {
   map<string, aster.common.v1.NullableFieldValue> transitionValues = 4 [(aster.common.v1.member) = { description: "Field values for this item's pinned transition form." rules: "{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
 }
 
+message RecordTransitionTargetsInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated aster.common.v1.WorkItemId recordIds = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minItems\":1,\"maxItems\":50,\"uniqueItems\":true}" }];
+}
+
+message RecordTransitionTargets {
+  option (aster.common.v1.model) = { component: true };
+
+  optional int64 configRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
+  repeated RecordTransitionTargetItem items = 2 [(aster.common.v1.member) = { required: 2 description: "One entry for each requested ID, in request order." }];
+}
+
+// The statuses that one work item can move to directly. The code explains why an
+// item cannot move at all, for example because it is not visible, uses a node
+// workflow, or the caller may not transition it.
+message RecordTransitionTargetItem {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  aster.common.v1.RecordStatus status = 2 [(aster.common.v1.member) = { description: "The current status. Absent when the item is not visible." }];
+  optional string code = 3;
+  optional string message = 4;
+  optional bool batchAllowed = 6 [(aster.common.v1.member) = { required: 3 description: "The caller may include this item in a batch command. Without it, the item can still move on its own." }];
+  repeated RecordTransitionTarget targets = 5 [(aster.common.v1.member) = { required: 2 description: "Statuses that a transition connects to the current one. No other status can be reached directly." }];
+}
+
+message RecordTransitionTarget {
+  option (aster.common.v1.model) = { component: true };
+
+  aster.common.v1.RecordStatus status = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional bool allowed = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional bool hasForm = 3 [(aster.common.v1.member) = { description: "The transition has a form." }];
+  optional bool requiresForm = 4 [(aster.common.v1.member) = { description: "The transition is allowed only with form values that the item does not hold yet. The preview checks them together with the conditions that depend on them." }];
+  optional bool willArchive = 5 [(aster.common.v1.member) = { description: "Entering this status archives the item." }];
+  optional string code = 6 [(aster.common.v1.member) = { description: "Why the item cannot move to this status now." }];
+  optional string message = 7;
+}
+
 message RecordBatchNodeActionInput {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
 

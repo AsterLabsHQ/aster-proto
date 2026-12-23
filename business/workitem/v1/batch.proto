@@ -19,6 +19,10 @@ service BusinessBatchAPI {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/batch-transition:apply" body: "body" };
     option (aster.common.v1.operation) = { id: "applyRecordBatchTransition" status: 200 };
   }
+  rpc ListRecordTransitionTargets(ListRecordTransitionTargetsRequest) returns (RecordTransitionTargets) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/batch-transition:targets" body: "body" };
+    option (aster.common.v1.operation) = { id: "listRecordTransitionTargets" status: 200 };
+  }
   rpc PreviewRecordBatchNodeAction(PreviewRecordBatchNodeActionRequest) returns (RecordBatchUpdatePreview) {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/batch-node-action:preview" body: "body" };
     option (aster.common.v1.operation) = { id: "previewRecordBatchNodeAction" status: 200 };
@@ -58,6 +62,11 @@ message ApplyRecordBatchTransitionRequest {
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
   optional string idempotencyKey = 2 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER description: "Retry the same confirmed batch and receive its original result if still authorized." } alias: "Id" }];
   BodyValue body = 3;
+}
+
+message ListRecordTransitionTargetsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  RecordTransitionTargetsInput body = 2;
 }
 
 message PreviewRecordBatchNodeActionRequest {

@@ -3,8 +3,8 @@
     "tags": [
       "Records"
     ],
-    "summary": "Preflight a shared edit across selected work items",
-    "description": "A read-only check of revisions, visibility, the ordinary edit and batch edit grants, and the requested data. A blocked item prevents the batch from being confirmed.",
+    "summary": "Preflight edits to selected work items",
+    "description": "A read-only check of revisions, visibility, the ordinary edit and batch edit grants, and the requested data. All items take the same changes, or each item brings its own. A blocked item prevents the batch from being confirmed and names the changes that fail on their own.",
     "security": [
       {
         "bearerAuth": []
@@ -173,6 +173,29 @@
           }
         }
       }
+    }
+  },
+  "listRecordTransitionTargets": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "List the statuses that selected work items can move to",
+    "description": "Checks every direct transition of each item with the rules of a single status change, without form values. A board can call this when a drag starts, to mark the columns that accept the cards. The answer changes nothing and reserves nothing; the preview and the apply command check again. Items with a node workflow return the code record_uses_node_flow, because node commands move them. Browser session requests require the current CSRF token.\n",
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The direct transitions of each requested item."
     }
   },
   "previewRecordBatchNodeAction": {

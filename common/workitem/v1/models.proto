@@ -927,15 +927,32 @@ message FileSignedRequest {
   optional string expiresAt = 3 [(aster.common.v1.member) = { required: 2 rules: "{\"format\":\"date-time\"}" }];
 }
 
+// Changes one set of work items in a single transaction: either the same
+// changes on every item, or separate changes on each item. The request may not
+// combine the two. Every item changes, or none does.
 message RecordBatchUpdateInput {
-  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"anyOf\":[{\"required\":[\"values\"]},{\"required\":[\"assigneeIds\"]},{\"required\":[\"schedule\"]}]}" };
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"anyOf\":[{\"required\":[\"values\"]},{\"required\":[\"assigneeIds\"]},{\"required\":[\"schedule\"]},{\"properties\":{\"items\":{\"items\":{\"minProperties\":3}}}}]}" };
 
   optional int64 expectedConfigRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
-  repeated WorkItemBatchItem items = 2 [(aster.common.v1.member) = { required: 2 description: "Each record ID may occur only once." rules: "{\"minItems\":1,\"maxItems\":50}" }];
+  repeated RecordBatchUpdateItem items = 2 [(aster.common.v1.member) = { required: 2 description: "Each record ID may occur only once." rules: "{\"minItems\":1,\"maxItems\":500}" }];
   map<string, aster.common.v1.NullableFieldValue> values = 3 [(aster.common.v1.member) = { description: "Shared field assignments. A null field value clears an optional field. Attachment updates can only clear existing attachments." rules: "{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
   repeated aster.common.v1.Id assigneeIds = 4 [(aster.common.v1.member) = { description: "Replace assignees on each record. An empty array clears assignees. Applications may not change assignees." }];
   aster.common.v1.Schedule schedule = 5 [(aster.common.v1.member) = { description: "Replace the schedule on each record. An empty object clears it." }];
   optional string previewHash = 6 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
+}
+
+// One work item of a batch update. Without shared changes on the request, every
+// item carries at least one change of its own, so that rows can take different
+// values, as in a paste from a spreadsheet.
+message RecordBatchUpdateItem {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string revision = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemRevision" }];
+  optional string title = 3 [(aster.common.v1.member) = { description: "1 to 200 characters after trimming. The preview reports an invalid title on this item." }];
+  map<string, aster.common.v1.NullableFieldValue> values = 4 [(aster.common.v1.member) = { description: "Field assignments of this item. A null field value clears an optional field. Attachment updates can only clear existing attachments." rules: "{\"minProperties\":1,\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
+  repeated aster.common.v1.Id assigneeIds = 5 [(aster.common.v1.member) = { description: "Replace the assignees. An empty array clears them. Applications may not change assignees." }];
+  aster.common.v1.Schedule schedule = 6 [(aster.common.v1.member) = { description: "Replace the schedule. An empty object clears it." }];
 }
 
 message WorkItemBatchItem {
@@ -952,6 +969,23 @@ message WorkItemBatchResult {
   repeated WorkItemBatchItem items = 2 [(aster.common.v1.member) = { required: 2 }];
 }
 
+// Names one rejected change of a batch item: a custom field, or a built-in property.
+message RecordBatchFieldError {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]}]}" };
+
+  enum PropertyKind {
+    PROPERTY_UNSPECIFIED = 0;
+    PROPERTY_TITLE = 1 [(aster.common.v1.spelling) = "title"];
+    PROPERTY_ASSIGNEES = 2 [(aster.common.v1.spelling) = "assignees"];
+    PROPERTY_SCHEDULE = 3 [(aster.common.v1.spelling) = "schedule"];
+  }
+
+  optional string fieldId = 1 [(aster.common.v1.member) = { alias: "Id" }];
+  optional PropertyKind property = 2;
+  optional string code = 3 [(aster.common.v1.member) = { required: 1 }];
+  optional string message = 4 [(aster.common.v1.member) = { required: 2 }];
+}
+
 message RecordBatchUpdatePreview {
   option (aster.common.v1.model) = { component: true rules: "{\"if\":{\"properties\":{\"canApply\":{\"const\":true}}},\"then\":{\"required\":[\"previewHash\"]}}" };
 
@@ -961,6 +995,7 @@ message RecordBatchUpdatePreview {
     optional bool willArchive = 3 [(aster.common.v1.member) = { description: "Present when an allowed status transition will archive the work item on entry." }];
     optional string code = 4;
     optional string message = 5;
+    repeated RecordBatchFieldError fieldErrors = 6 [(aster.common.v1.member) = { description: "The rejected changes of this item that fail on their own. Absent when the item is rejected as a whole, for example because it changed or is not writable, or when only a combination of changes fails." }];
   }
 
   optional int64 configRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
