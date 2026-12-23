@@ -11248,11 +11248,11 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"_startDateB\n" +
 	"\n" +
-	"\b_endDate\"\xa8\x11\n" +
+	"\b_endDate\"\xe6\x15\n" +
 	"\n" +
 	"FieldValue\x12O\n" +
 	"\x10scalarFieldValue\x18\x01 \x01(\v2!.aster.common.v1.ScalarFieldValueH\x00R\x10scalarFieldValue\x12U\n" +
-	"\x12compoundFieldValue\x18\x02 \x01(\v2#.aster.common.v1.CompoundFieldValueH\x00R\x12compoundFieldValue:\xe6\x0f\xca\xf3\x18\xe1\x0f\b\x01\x10\x03\"\xda\x0fShape follows the bound field kind. A rich_text value is Markdown source, preserved as a string of up to 32768 UTF-8 bytes.\n" +
+	"\x12compoundFieldValue\x18\x02 \x01(\v2#.aster.common.v1.CompoundFieldValueH\x00R\x12compoundFieldValue:\xa4\x14\xca\xf3\x18\x9f\x14\b\x01\x10\x03\"\x98\x14Shape follows the bound field kind. A rich_text value is Markdown source, preserved as a string of up to 32768 UTF-8 bytes. The server keeps every character and does not interpret the text. Clients read CommonMark with tables, task lists, strikethrough and autolinks as in GitHub Flavored Markdown, and show HTML as text. An editor keeps source that it does not support unchanged. Object links are [name](aster:member/<member ID>), [title](aster:work-item/<project ID>/<work item ID>) and ![description](aster:file/<file ID>) for a file in an attachment field of the same work item. A link grants no access: a client reads the object with its own operation and shows only the text when that fails.\n" +
 	"A tags value is an ordered array of up to 50 distinct, case-sensitive labels. Each label has 1 to 64 Unicode code points, no control characters, and no leading or trailing whitespace.\n" +
 	"An attachment value is an ordered array of up to 20 distinct file IDs. Each new ID must be a verified upload created by this caller in the same project. Reusing a consumed upload under a different command key returns 409 upload_consumed to its original uploader. A bound ID belongs to its original record and field. Removing it schedules the file for recycling. Attachment fields do not accept configuration defaults or task template presets.\n" +
 	"A compound value is an ordered list of groups. Each group is an object with cells keyed by the configured child IDs. Reading or replacing the whole value requires the parent's field permission.\n" +

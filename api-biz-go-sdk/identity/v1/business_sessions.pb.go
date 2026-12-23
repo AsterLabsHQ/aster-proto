@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/identity/v1/sessions.proto sha256: 48921f12583b28421df41818fb791cf768f25efddd832ed9d4d1acf8f40f6af1
+// business/identity/v1/sessions.proto sha256: da7c04d2223632fe8b04d0364b0a4359c1133f397d7f581c9d99a74b492eb131
 // source: api-biz-go-sdk/identity/v1/business_sessions.proto
 
 package identityv1
@@ -29,6 +29,8 @@ type GetAccountEnterRequest = v1.GetAccountEnterRequest
 type CreateAccountSessionRequest = v1.CreateAccountSessionRequest
 type GetAccountSessionRequest = v1.GetAccountSessionRequest
 type GetAccountSessionReply = v1.GetAccountSessionReply
+type RenewAccountSessionRequest = v1.RenewAccountSessionRequest
+type RenewAccountSessionReply = v1.RenewAccountSessionReply
 type DeleteAccountSessionRequest = v1.DeleteAccountSessionRequest
 type ListAccountOrganizationsRequest = v1.ListAccountOrganizationsRequest
 type ListAccountOrganizationsReply = v1.ListAccountOrganizationsReply
@@ -42,6 +44,7 @@ type CompleteOrganizationSignInRequest = v1.CompleteOrganizationSignInRequest
 type GetSignInMethodsRequest = v1.GetSignInMethodsRequest
 type GetSignInMethodsReply = v1.GetSignInMethodsReply
 type GetMemberSessionRequest = v1.GetMemberSessionRequest
+type RenewMemberSessionRequest = v1.RenewMemberSessionRequest
 type CreatePasswordSessionRequest = v1.CreatePasswordSessionRequest
 type LogoutMemberSessionRequest = v1.LogoutMemberSessionRequest
 type InspectPasswordSetupRequest = v1.InspectPasswordSetupRequest

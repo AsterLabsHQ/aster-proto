@@ -38,6 +38,8 @@ const OperationSessionsAPIIssueOrganizationSignInTicket = "/aster.identity.v1.Se
 const OperationSessionsAPIIssuePasswordSetup = "/aster.identity.v1.SessionsAPI/IssuePasswordSetup"
 const OperationSessionsAPIListAccountOrganizations = "/aster.identity.v1.SessionsAPI/ListAccountOrganizations"
 const OperationSessionsAPILogoutMemberSession = "/aster.identity.v1.SessionsAPI/LogoutMemberSession"
+const OperationSessionsAPIRenewAccountSession = "/aster.identity.v1.SessionsAPI/RenewAccountSession"
+const OperationSessionsAPIRenewMemberSession = "/aster.identity.v1.SessionsAPI/RenewMemberSession"
 const OperationSessionsAPIStartOrganizationSignIn = "/aster.identity.v1.SessionsAPI/StartOrganizationSignIn"
 
 type SessionsAPIHTTPServer interface {
@@ -60,6 +62,8 @@ type SessionsAPIHTTPServer interface {
 	IssuePasswordSetup(context.Context, *IssuePasswordSetupRequest) (*PasswordSetup, error)
 	ListAccountOrganizations(context.Context, *ListAccountOrganizationsRequest) (*ListAccountOrganizationsReply, error)
 	LogoutMemberSession(context.Context, *LogoutMemberSessionRequest) (*emptypb.Empty, error)
+	RenewAccountSession(context.Context, *RenewAccountSessionRequest) (*RenewAccountSessionReply, error)
+	RenewMemberSession(context.Context, *RenewMemberSessionRequest) (*MemberSession, error)
 	StartOrganizationSignIn(context.Context, *StartOrganizationSignInRequest) (*emptypb.Empty, error)
 }
 
@@ -69,6 +73,7 @@ func RegisterSessionsAPIHTTPServer(s *http.Server, srv SessionsAPIHTTPServer) {
 	r.Handle("GET", "/open/v1/account/enter", _SessionsAPI_GetAccountEnter0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/account/session", _SessionsAPI_CreateAccountSession0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/account/session", _SessionsAPI_GetAccountSession0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/account/session:renew", _SessionsAPI_RenewAccountSession0_HTTP_Handler(srv))
 	r.Handle("DELETE", "/open/v1/account/session", _SessionsAPI_DeleteAccountSession0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/account/organizations", _SessionsAPI_ListAccountOrganizations0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/account/enter:issue", _SessionsAPI_IssueOrganizationSignInTicket0_HTTP_Handler(srv))
@@ -79,6 +84,7 @@ func RegisterSessionsAPIHTTPServer(s *http.Server, srv SessionsAPIHTTPServer) {
 	r.Handle("POST", "/open/v1/auth/enter:complete", _SessionsAPI_CompleteOrganizationSignIn0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/auth/methods", _SessionsAPI_GetSignInMethods0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/auth/session", _SessionsAPI_GetMemberSession0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/auth/session:renew", _SessionsAPI_RenewMemberSession0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/auth/session", _SessionsAPI_CreatePasswordSession0_HTTP_Handler(srv))
 	r.Handle("DELETE", "/open/v1/auth/session", _SessionsAPI_LogoutMemberSession0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/auth/password-setup:inspect", _SessionsAPI_InspectPasswordSetup0_HTTP_Handler(srv))
@@ -162,6 +168,25 @@ func _SessionsAPI_GetAccountSession0_HTTP_Handler(srv SessionsAPIHTTPServer) fun
 			return err
 		}
 		reply := out.(*GetAccountSessionReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SessionsAPI_RenewAccountSession0_HTTP_Handler(srv SessionsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RenewAccountSessionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSessionsAPIRenewAccountSession)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RenewAccountSession(ctx, req.(*RenewAccountSessionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*RenewAccountSessionReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -371,6 +396,25 @@ func _SessionsAPI_GetMemberSession0_HTTP_Handler(srv SessionsAPIHTTPServer) func
 	}
 }
 
+func _SessionsAPI_RenewMemberSession0_HTTP_Handler(srv SessionsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RenewMemberSessionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSessionsAPIRenewMemberSession)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RenewMemberSession(ctx, req.(*RenewMemberSessionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MemberSession)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _SessionsAPI_CreatePasswordSession0_HTTP_Handler(srv SessionsAPIHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in CreatePasswordSessionRequest
@@ -520,6 +564,8 @@ type SessionsAPIHTTPClient interface {
 	IssuePasswordSetup(ctx context.Context, req *IssuePasswordSetupRequest, opts ...http.CallOption) (rsp *PasswordSetup, err error)
 	ListAccountOrganizations(ctx context.Context, req *ListAccountOrganizationsRequest, opts ...http.CallOption) (rsp *ListAccountOrganizationsReply, err error)
 	LogoutMemberSession(ctx context.Context, req *LogoutMemberSessionRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	RenewAccountSession(ctx context.Context, req *RenewAccountSessionRequest, opts ...http.CallOption) (rsp *RenewAccountSessionReply, err error)
+	RenewMemberSession(ctx context.Context, req *RenewMemberSessionRequest, opts ...http.CallOption) (rsp *MemberSession, err error)
 	StartOrganizationSignIn(ctx context.Context, req *StartOrganizationSignInRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 }
 
@@ -839,6 +885,38 @@ func (c *SessionsAPIHTTPClientImpl) LogoutMemberSession(ctx context.Context, in 
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "DELETE", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SessionsAPIHTTPClientImpl) RenewAccountSession(ctx context.Context, in *RenewAccountSessionRequest, opts ...http.CallOption) (*RenewAccountSessionReply, error) {
+	var out RenewAccountSessionReply
+	pattern := "/open/v1/account/session:renew"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSessionsAPIRenewAccountSession),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SessionsAPIHTTPClientImpl) RenewMemberSession(ctx context.Context, in *RenewMemberSessionRequest, opts ...http.CallOption) (*MemberSession, error) {
+	var out MemberSession
+	pattern := "/open/v1/auth/session:renew"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSessionsAPIRenewMemberSession),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

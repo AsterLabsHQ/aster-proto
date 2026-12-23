@@ -26,6 +26,7 @@ const (
 	BusinessRecordsAPI_GetProjectWorkspace_FullMethodName               = "/aster.workitem.v1.RecordsAPI/GetProjectWorkspace"
 	BusinessRecordsAPI_GroupRecords_FullMethodName                      = "/aster.workitem.v1.RecordsAPI/GroupRecords"
 	BusinessRecordsAPI_SelectRecords_FullMethodName                     = "/aster.workitem.v1.RecordsAPI/SelectRecords"
+	BusinessRecordsAPI_ListRecordChanges_FullMethodName                 = "/aster.workitem.v1.RecordsAPI/ListRecordChanges"
 	BusinessRecordsAPI_PreviewRecordWorkflowMigration_FullMethodName    = "/aster.workitem.v1.RecordsAPI/PreviewRecordWorkflowMigration"
 	BusinessRecordsAPI_ApplyRecordWorkflowMigration_FullMethodName      = "/aster.workitem.v1.RecordsAPI/ApplyRecordWorkflowMigration"
 	BusinessRecordsAPI_DeleteRecord_FullMethodName                      = "/aster.workitem.v1.RecordsAPI/DeleteRecord"
@@ -49,6 +50,7 @@ type BusinessRecordsAPIClient interface {
 	GetProjectWorkspace(ctx context.Context, in *GetProjectWorkspaceRequest, opts ...grpc.CallOption) (*Workspace, error)
 	GroupRecords(ctx context.Context, in *GroupRecordsRequest, opts ...grpc.CallOption) (*RecordGroupResult, error)
 	SelectRecords(ctx context.Context, in *SelectRecordsRequest, opts ...grpc.CallOption) (*RecordSelection, error)
+	ListRecordChanges(ctx context.Context, in *ListRecordChangesRequest, opts ...grpc.CallOption) (*RecordChangePage, error)
 	PreviewRecordWorkflowMigration(ctx context.Context, in *PreviewRecordWorkflowMigrationRequest, opts ...grpc.CallOption) (*RecordWorkflowMigrationPreview, error)
 	ApplyRecordWorkflowMigration(ctx context.Context, in *ApplyRecordWorkflowMigrationRequest, opts ...grpc.CallOption) (*RecordWorkflowMigrationResult, error)
 	DeleteRecord(ctx context.Context, in *DeleteRecordRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
@@ -124,6 +126,16 @@ func (c *businessRecordsAPIClient) SelectRecords(ctx context.Context, in *Select
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RecordSelection)
 	err := c.cc.Invoke(ctx, BusinessRecordsAPI_SelectRecords_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) ListRecordChanges(ctx context.Context, in *ListRecordChangesRequest, opts ...grpc.CallOption) (*RecordChangePage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordChangePage)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_ListRecordChanges_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

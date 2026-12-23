@@ -28,6 +28,7 @@ const OperationBusinessRecordsAPIGetProjectWorkspace = "/aster.workitem.v1.Recor
 const OperationBusinessRecordsAPIGroupRecords = "/aster.workitem.v1.RecordsAPI/GroupRecords"
 const OperationBusinessRecordsAPIListArchivedRecords = "/aster.workitem.v1.RecordsAPI/ListArchivedRecords"
 const OperationBusinessRecordsAPIListMyWork = "/aster.workitem.v1.RecordsAPI/ListMyWork"
+const OperationBusinessRecordsAPIListRecordChanges = "/aster.workitem.v1.RecordsAPI/ListRecordChanges"
 const OperationBusinessRecordsAPIListRecordHistory = "/aster.workitem.v1.RecordsAPI/ListRecordHistory"
 const OperationBusinessRecordsAPIListRecordRecycleBin = "/aster.workitem.v1.RecordsAPI/ListRecordRecycleBin"
 const OperationBusinessRecordsAPIPreviewRecordWorkflowMigration = "/aster.workitem.v1.RecordsAPI/PreviewRecordWorkflowMigration"
@@ -47,6 +48,7 @@ type BusinessRecordsAPIHTTPClient interface {
 	GroupRecords(ctx context.Context, req *GroupRecordsRequest, opts ...http.CallOption) (rsp *RecordGroupResult, err error)
 	ListArchivedRecords(ctx context.Context, req *ListArchivedRecordsRequest, opts ...http.CallOption) (rsp *ArchivedRecordPage, err error)
 	ListMyWork(ctx context.Context, req *ListMyWorkRequest, opts ...http.CallOption) (rsp *MyWorkPage, err error)
+	ListRecordChanges(ctx context.Context, req *ListRecordChangesRequest, opts ...http.CallOption) (rsp *RecordChangePage, err error)
 	ListRecordHistory(ctx context.Context, req *ListRecordHistoryRequest, opts ...http.CallOption) (rsp *RecordHistoryPage, err error)
 	ListRecordRecycleBin(ctx context.Context, req *ListRecordRecycleBinRequest, opts ...http.CallOption) (rsp *RecordRecycleBinPage, err error)
 	PreviewRecordWorkflowMigration(ctx context.Context, req *PreviewRecordWorkflowMigrationRequest, opts ...http.CallOption) (rsp *RecordWorkflowMigrationPreview, err error)
@@ -206,6 +208,23 @@ func (c *BusinessRecordsAPIHTTPClientImpl) ListMyWork(ctx context.Context, in *L
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessRecordsAPIHTTPClientImpl) ListRecordChanges(ctx context.Context, in *ListRecordChangesRequest, opts ...http.CallOption) (*RecordChangePage, error) {
+	var out RecordChangePage
+	pattern := "/open/v1/projects/{projectId}/records:changes"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPIListRecordChanges),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

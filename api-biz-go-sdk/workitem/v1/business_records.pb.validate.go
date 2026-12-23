@@ -18,6 +18,8 @@ func ValidateGroupRecordsRequest(x *GroupRecordsRequest) error { return x.Valida
 
 func ValidateSelectRecordsRequest(x *SelectRecordsRequest) error { return x.ValidateAll() }
 
+func ValidateListRecordChangesRequest(x *ListRecordChangesRequest) error { return x.ValidateAll() }
+
 func ValidatePreviewRecordWorkflowMigrationRequest(x *PreviewRecordWorkflowMigrationRequest) error {
 	return x.ValidateAll()
 }

@@ -38,6 +38,8 @@ const OperationSessionsAPIIssueOrganizationSignInTicket = "/aster.identity.v1.Se
 const OperationSessionsAPIIssuePasswordSetup = "/aster.identity.v1.SessionsAPI/IssuePasswordSetup"
 const OperationSessionsAPIListAccountOrganizations = "/aster.identity.v1.SessionsAPI/ListAccountOrganizations"
 const OperationSessionsAPILogoutMemberSession = "/aster.identity.v1.SessionsAPI/LogoutMemberSession"
+const OperationSessionsAPIRenewAccountSession = "/aster.identity.v1.SessionsAPI/RenewAccountSession"
+const OperationSessionsAPIRenewMemberSession = "/aster.identity.v1.SessionsAPI/RenewMemberSession"
 const OperationSessionsAPIStartOrganizationSignIn = "/aster.identity.v1.SessionsAPI/StartOrganizationSignIn"
 
 type SessionsAPIHTTPClient interface {
@@ -60,6 +62,8 @@ type SessionsAPIHTTPClient interface {
 	IssuePasswordSetup(ctx context.Context, req *IssuePasswordSetupRequest, opts ...http.CallOption) (rsp *PasswordSetup, err error)
 	ListAccountOrganizations(ctx context.Context, req *ListAccountOrganizationsRequest, opts ...http.CallOption) (rsp *ListAccountOrganizationsReply, err error)
 	LogoutMemberSession(ctx context.Context, req *LogoutMemberSessionRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	RenewAccountSession(ctx context.Context, req *RenewAccountSessionRequest, opts ...http.CallOption) (rsp *RenewAccountSessionReply, err error)
+	RenewMemberSession(ctx context.Context, req *RenewMemberSessionRequest, opts ...http.CallOption) (rsp *MemberSession, err error)
 	StartOrganizationSignIn(ctx context.Context, req *StartOrganizationSignInRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 }
 
@@ -379,6 +383,38 @@ func (c *SessionsAPIHTTPClientImpl) LogoutMemberSession(ctx context.Context, in 
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "DELETE", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SessionsAPIHTTPClientImpl) RenewAccountSession(ctx context.Context, in *RenewAccountSessionRequest, opts ...http.CallOption) (*RenewAccountSessionReply, error) {
+	var out RenewAccountSessionReply
+	pattern := "/open/v1/account/session:renew"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSessionsAPIRenewAccountSession),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SessionsAPIHTTPClientImpl) RenewMemberSession(ctx context.Context, in *RenewMemberSessionRequest, opts ...http.CallOption) (*MemberSession, error) {
+	var out MemberSession
+	pattern := "/open/v1/auth/session:renew"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSessionsAPIRenewMemberSession),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

@@ -24,6 +24,7 @@ const (
 	SessionsAPI_GetAccountEnter_FullMethodName               = "/aster.identity.v1.SessionsAPI/GetAccountEnter"
 	SessionsAPI_CreateAccountSession_FullMethodName          = "/aster.identity.v1.SessionsAPI/CreateAccountSession"
 	SessionsAPI_GetAccountSession_FullMethodName             = "/aster.identity.v1.SessionsAPI/GetAccountSession"
+	SessionsAPI_RenewAccountSession_FullMethodName           = "/aster.identity.v1.SessionsAPI/RenewAccountSession"
 	SessionsAPI_DeleteAccountSession_FullMethodName          = "/aster.identity.v1.SessionsAPI/DeleteAccountSession"
 	SessionsAPI_ListAccountOrganizations_FullMethodName      = "/aster.identity.v1.SessionsAPI/ListAccountOrganizations"
 	SessionsAPI_IssueOrganizationSignInTicket_FullMethodName = "/aster.identity.v1.SessionsAPI/IssueOrganizationSignInTicket"
@@ -34,6 +35,7 @@ const (
 	SessionsAPI_CompleteOrganizationSignIn_FullMethodName    = "/aster.identity.v1.SessionsAPI/CompleteOrganizationSignIn"
 	SessionsAPI_GetSignInMethods_FullMethodName              = "/aster.identity.v1.SessionsAPI/GetSignInMethods"
 	SessionsAPI_GetMemberSession_FullMethodName              = "/aster.identity.v1.SessionsAPI/GetMemberSession"
+	SessionsAPI_RenewMemberSession_FullMethodName            = "/aster.identity.v1.SessionsAPI/RenewMemberSession"
 	SessionsAPI_CreatePasswordSession_FullMethodName         = "/aster.identity.v1.SessionsAPI/CreatePasswordSession"
 	SessionsAPI_LogoutMemberSession_FullMethodName           = "/aster.identity.v1.SessionsAPI/LogoutMemberSession"
 	SessionsAPI_InspectPasswordSetup_FullMethodName          = "/aster.identity.v1.SessionsAPI/InspectPasswordSetup"
@@ -50,6 +52,7 @@ type SessionsAPIClient interface {
 	GetAccountEnter(ctx context.Context, in *GetAccountEnterRequest, opts ...grpc.CallOption) (*httpbody.HttpBody, error)
 	CreateAccountSession(ctx context.Context, in *CreateAccountSessionRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	GetAccountSession(ctx context.Context, in *GetAccountSessionRequest, opts ...grpc.CallOption) (*GetAccountSessionReply, error)
+	RenewAccountSession(ctx context.Context, in *RenewAccountSessionRequest, opts ...grpc.CallOption) (*RenewAccountSessionReply, error)
 	DeleteAccountSession(ctx context.Context, in *DeleteAccountSessionRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	ListAccountOrganizations(ctx context.Context, in *ListAccountOrganizationsRequest, opts ...grpc.CallOption) (*ListAccountOrganizationsReply, error)
 	IssueOrganizationSignInTicket(ctx context.Context, in *IssueOrganizationSignInTicketRequest, opts ...grpc.CallOption) (*httpbody.HttpBody, error)
@@ -60,6 +63,7 @@ type SessionsAPIClient interface {
 	CompleteOrganizationSignIn(ctx context.Context, in *CompleteOrganizationSignInRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	GetSignInMethods(ctx context.Context, in *GetSignInMethodsRequest, opts ...grpc.CallOption) (*GetSignInMethodsReply, error)
 	GetMemberSession(ctx context.Context, in *GetMemberSessionRequest, opts ...grpc.CallOption) (*MemberSession, error)
+	RenewMemberSession(ctx context.Context, in *RenewMemberSessionRequest, opts ...grpc.CallOption) (*MemberSession, error)
 	CreatePasswordSession(ctx context.Context, in *CreatePasswordSessionRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	LogoutMemberSession(ctx context.Context, in *LogoutMemberSessionRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	InspectPasswordSetup(ctx context.Context, in *InspectPasswordSetupRequest, opts ...grpc.CallOption) (*PasswordSetupInvitation, error)
@@ -110,6 +114,16 @@ func (c *sessionsAPIClient) GetAccountSession(ctx context.Context, in *GetAccoun
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetAccountSessionReply)
 	err := c.cc.Invoke(ctx, SessionsAPI_GetAccountSession_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) RenewAccountSession(ctx context.Context, in *RenewAccountSessionRequest, opts ...grpc.CallOption) (*RenewAccountSessionReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RenewAccountSessionReply)
+	err := c.cc.Invoke(ctx, SessionsAPI_RenewAccountSession_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -210,6 +224,16 @@ func (c *sessionsAPIClient) GetMemberSession(ctx context.Context, in *GetMemberS
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(MemberSession)
 	err := c.cc.Invoke(ctx, SessionsAPI_GetMemberSession_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) RenewMemberSession(ctx context.Context, in *RenewMemberSessionRequest, opts ...grpc.CallOption) (*MemberSession, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MemberSession)
+	err := c.cc.Invoke(ctx, SessionsAPI_RenewMemberSession_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

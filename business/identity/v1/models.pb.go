@@ -2853,15 +2853,16 @@ func (x *OrganizationReportingLine) GetManagerId() string {
 }
 
 type MemberSession struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	TenantId      *string                `protobuf:"bytes,1,opt,name=tenantId,proto3,oneof" json:"tenantId,omitempty"`
-	MemberId      *string                `protobuf:"bytes,2,opt,name=memberId,proto3,oneof" json:"memberId,omitempty"`
-	Name          *string                `protobuf:"bytes,3,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	TenantAdmin   *bool                  `protobuf:"varint,4,opt,name=tenantAdmin,proto3,oneof" json:"tenantAdmin,omitempty"`
-	ExpiresAt     *string                `protobuf:"bytes,5,opt,name=expiresAt,proto3,oneof" json:"expiresAt,omitempty"`
-	CsrfToken     *string                `protobuf:"bytes,6,opt,name=csrfToken,proto3,oneof" json:"csrfToken,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	TenantId       *string                `protobuf:"bytes,1,opt,name=tenantId,proto3,oneof" json:"tenantId,omitempty"`
+	MemberId       *string                `protobuf:"bytes,2,opt,name=memberId,proto3,oneof" json:"memberId,omitempty"`
+	Name           *string                `protobuf:"bytes,3,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	TenantAdmin    *bool                  `protobuf:"varint,4,opt,name=tenantAdmin,proto3,oneof" json:"tenantAdmin,omitempty"`
+	ExpiresAt      *string                `protobuf:"bytes,5,opt,name=expiresAt,proto3,oneof" json:"expiresAt,omitempty"`
+	CsrfToken      *string                `protobuf:"bytes,6,opt,name=csrfToken,proto3,oneof" json:"csrfToken,omitempty"`
+	RenewableUntil *string                `protobuf:"bytes,7,opt,name=renewableUntil,proto3,oneof" json:"renewableUntil,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *MemberSession) Reset() {
@@ -2932,6 +2933,13 @@ func (x *MemberSession) GetExpiresAt() string {
 func (x *MemberSession) GetCsrfToken() string {
 	if x != nil && x.CsrfToken != nil {
 		return *x.CsrfToken
+	}
+	return ""
+}
+
+func (x *MemberSession) GetRenewableUntil() string {
+	if x != nil && x.RenewableUntil != nil {
+		return *x.RenewableUntil
 	}
 	return ""
 }
@@ -5312,7 +5320,7 @@ const file_business_identity_v1_models_proto_rawDesc = "" +
 	"\xd2\xf3\x18\x06\b\x02b\x02IdH\x01R\tmanagerId\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
 	"\t_memberIdB\f\n" +
 	"\n" +
-	"_managerId\"\xfe\x02\n" +
+	"_managerId\"\xb6\x04\n" +
 	"\rMemberSession\x12+\n" +
 	"\btenantId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\btenantId\x88\x01\x01\x12+\n" +
@@ -5321,7 +5329,8 @@ const file_business_identity_v1_models_proto_rawDesc = "" +
 	"\x04name\x18\x03 \x01(\tB\x06\xd2\xf3\x18\x02\b\x03H\x02R\x04name\x88\x01\x01\x12-\n" +
 	"\vtenantAdmin\x18\x04 \x01(\bB\x06\xd2\xf3\x18\x02\b\x04H\x03R\vtenantAdmin\x88\x01\x01\x12A\n" +
 	"\texpiresAt\x18\x05 \x01(\tB\x1e\xd2\xf3\x18\x1a\b\x05\"\x16{\"format\":\"date-time\"}H\x04R\texpiresAt\x88\x01\x01\x12)\n" +
-	"\tcsrfToken\x18\x06 \x01(\tB\x06\xd2\xf3\x18\x02\b\x06H\x05R\tcsrfToken\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\v\n" +
+	"\tcsrfToken\x18\x06 \x01(\tB\x06\xd2\xf3\x18\x02\b\x06H\x05R\tcsrfToken\x88\x01\x01\x12\xa2\x01\n" +
+	"\x0erenewableUntil\x18\a \x01(\tBu\xd2\xf3\x18q\b\a\x1aUA renewal cannot move expiresAt past this time. The member then has to sign in again.\"\x16{\"format\":\"date-time\"}H\x06R\x0erenewableUntil\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\v\n" +
 	"\t_tenantIdB\v\n" +
 	"\t_memberIdB\a\n" +
 	"\x05_nameB\x0e\n" +
@@ -5329,7 +5338,8 @@ const file_business_identity_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"_expiresAtB\f\n" +
 	"\n" +
-	"_csrfToken\"\x95\x02\n" +
+	"_csrfTokenB\x11\n" +
+	"\x0f_renewableUntil\"\x95\x02\n" +
 	"\x0fMemberLoginName\x12@\n" +
 	"\x05value\x18\x01 \x01(\tB%\xd2\xf3\x18!\"\x1f{\"minLength\":3,\"maxLength\":254}H\x00R\x05value\x88\x01\x01:\xb5\x01\xca\xf3\x18\xb0\x01\b\x01\x10\x01\"\xa9\x01Managed login. The server trims and lowercases the value. It starts with an ASCII letter and contains ASCII letters, digits, periods, underscores, plus signs or hyphens.B\b\n" +
 	"\x06_value\"\xc8\x01\n" +

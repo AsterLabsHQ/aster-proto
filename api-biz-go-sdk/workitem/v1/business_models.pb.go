@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: 4676e9602b192d4f67122aa78e9c32cd03b04098db1bd857bb09313d16d8d527
+// business/workitem/v1/models.proto sha256: a5b17ba36358c20ba8b8061286a3c4a53d0e261fe716200a1ffe761c6e1dd542
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -327,6 +327,8 @@ type RecordSetQuery = v1.RecordSetQuery
 type RecordSelectionInput = v1.RecordSelectionInput
 type RecordSelection = v1.RecordSelection
 type RecordSelectionItem = v1.RecordSelectionItem
+type RecordChangeInput = v1.RecordChangeInput
+type RecordChangePage = v1.RecordChangePage
 type RecordGroupInput = v1.RecordGroupInput
 type RecordGroupBy = v1.RecordGroupBy
 type RecordGroupResult = v1.RecordGroupResult

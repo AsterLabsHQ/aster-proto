@@ -126,6 +126,10 @@ func ValidateRecordSelection(x *RecordSelection) error { return sdk.Validate(x, 
 
 func ValidateRecordSelectionItem(x *RecordSelectionItem) error { return sdk.Validate(x, false, true) }
 
+func ValidateRecordChangeInput(x *RecordChangeInput) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordChangePage(x *RecordChangePage) error { return sdk.Validate(x, false, true) }
+
 func ValidateRecordGroupInput(x *RecordGroupInput) error { return sdk.Validate(x, false, true) }
 
 func ValidateRecordGroupBy(x *RecordGroupBy) error { return sdk.Validate(x, false, true) }

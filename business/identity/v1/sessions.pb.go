@@ -186,13 +186,14 @@ func (*GetAccountSessionRequest) Descriptor() ([]byte, []int) {
 }
 
 type GetAccountSessionReply struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	UserId        *string                `protobuf:"bytes,1,opt,name=userId,proto3,oneof" json:"userId,omitempty"`
-	Name          *string                `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	ExpiresAt     *string                `protobuf:"bytes,3,opt,name=expiresAt,proto3,oneof" json:"expiresAt,omitempty"`
-	CsrfToken     *string                `protobuf:"bytes,4,opt,name=csrfToken,proto3,oneof" json:"csrfToken,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	UserId         *string                `protobuf:"bytes,1,opt,name=userId,proto3,oneof" json:"userId,omitempty"`
+	Name           *string                `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	ExpiresAt      *string                `protobuf:"bytes,3,opt,name=expiresAt,proto3,oneof" json:"expiresAt,omitempty"`
+	CsrfToken      *string                `protobuf:"bytes,4,opt,name=csrfToken,proto3,oneof" json:"csrfToken,omitempty"`
+	RenewableUntil *string                `protobuf:"bytes,5,opt,name=renewableUntil,proto3,oneof" json:"renewableUntil,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *GetAccountSessionReply) Reset() {
@@ -253,6 +254,133 @@ func (x *GetAccountSessionReply) GetCsrfToken() string {
 	return ""
 }
 
+func (x *GetAccountSessionReply) GetRenewableUntil() string {
+	if x != nil && x.RenewableUntil != nil {
+		return *x.RenewableUntil
+	}
+	return ""
+}
+
+type RenewAccountSessionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	XCSRFToken    *string                `protobuf:"bytes,1,opt,name=xCSRFToken,json=X-CSRF-Token,proto3,oneof" json:"xCSRFToken,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RenewAccountSessionRequest) Reset() {
+	*x = RenewAccountSessionRequest{}
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RenewAccountSessionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RenewAccountSessionRequest) ProtoMessage() {}
+
+func (x *RenewAccountSessionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RenewAccountSessionRequest.ProtoReflect.Descriptor instead.
+func (*RenewAccountSessionRequest) Descriptor() ([]byte, []int) {
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *RenewAccountSessionRequest) GetXCSRFToken() string {
+	if x != nil && x.XCSRFToken != nil {
+		return *x.XCSRFToken
+	}
+	return ""
+}
+
+type RenewAccountSessionReply struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	UserId         *string                `protobuf:"bytes,1,opt,name=userId,proto3,oneof" json:"userId,omitempty"`
+	Name           *string                `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	ExpiresAt      *string                `protobuf:"bytes,3,opt,name=expiresAt,proto3,oneof" json:"expiresAt,omitempty"`
+	CsrfToken      *string                `protobuf:"bytes,4,opt,name=csrfToken,proto3,oneof" json:"csrfToken,omitempty"`
+	RenewableUntil *string                `protobuf:"bytes,5,opt,name=renewableUntil,proto3,oneof" json:"renewableUntil,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *RenewAccountSessionReply) Reset() {
+	*x = RenewAccountSessionReply{}
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RenewAccountSessionReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RenewAccountSessionReply) ProtoMessage() {}
+
+func (x *RenewAccountSessionReply) ProtoReflect() protoreflect.Message {
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RenewAccountSessionReply.ProtoReflect.Descriptor instead.
+func (*RenewAccountSessionReply) Descriptor() ([]byte, []int) {
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *RenewAccountSessionReply) GetUserId() string {
+	if x != nil && x.UserId != nil {
+		return *x.UserId
+	}
+	return ""
+}
+
+func (x *RenewAccountSessionReply) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *RenewAccountSessionReply) GetExpiresAt() string {
+	if x != nil && x.ExpiresAt != nil {
+		return *x.ExpiresAt
+	}
+	return ""
+}
+
+func (x *RenewAccountSessionReply) GetCsrfToken() string {
+	if x != nil && x.CsrfToken != nil {
+		return *x.CsrfToken
+	}
+	return ""
+}
+
+func (x *RenewAccountSessionReply) GetRenewableUntil() string {
+	if x != nil && x.RenewableUntil != nil {
+		return *x.RenewableUntil
+	}
+	return ""
+}
+
 type DeleteAccountSessionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	XCSRFToken    *string                `protobuf:"bytes,1,opt,name=xCSRFToken,json=X-CSRF-Token,proto3,oneof" json:"xCSRFToken,omitempty"`
@@ -262,7 +390,7 @@ type DeleteAccountSessionRequest struct {
 
 func (x *DeleteAccountSessionRequest) Reset() {
 	*x = DeleteAccountSessionRequest{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[5]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -274,7 +402,7 @@ func (x *DeleteAccountSessionRequest) String() string {
 func (*DeleteAccountSessionRequest) ProtoMessage() {}
 
 func (x *DeleteAccountSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[5]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -287,7 +415,7 @@ func (x *DeleteAccountSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteAccountSessionRequest.ProtoReflect.Descriptor instead.
 func (*DeleteAccountSessionRequest) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{5}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *DeleteAccountSessionRequest) GetXCSRFToken() string {
@@ -305,7 +433,7 @@ type ListAccountOrganizationsRequest struct {
 
 func (x *ListAccountOrganizationsRequest) Reset() {
 	*x = ListAccountOrganizationsRequest{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[6]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -317,7 +445,7 @@ func (x *ListAccountOrganizationsRequest) String() string {
 func (*ListAccountOrganizationsRequest) ProtoMessage() {}
 
 func (x *ListAccountOrganizationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[6]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -330,7 +458,7 @@ func (x *ListAccountOrganizationsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAccountOrganizationsRequest.ProtoReflect.Descriptor instead.
 func (*ListAccountOrganizationsRequest) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{6}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{8}
 }
 
 type ListAccountOrganizationsReply struct {
@@ -342,7 +470,7 @@ type ListAccountOrganizationsReply struct {
 
 func (x *ListAccountOrganizationsReply) Reset() {
 	*x = ListAccountOrganizationsReply{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[7]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -354,7 +482,7 @@ func (x *ListAccountOrganizationsReply) String() string {
 func (*ListAccountOrganizationsReply) ProtoMessage() {}
 
 func (x *ListAccountOrganizationsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[7]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -367,7 +495,7 @@ func (x *ListAccountOrganizationsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAccountOrganizationsReply.ProtoReflect.Descriptor instead.
 func (*ListAccountOrganizationsReply) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{7}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ListAccountOrganizationsReply) GetItems() []*ListAccountOrganizationsReply_ItemsItemValue {
@@ -387,7 +515,7 @@ type IssueOrganizationSignInTicketRequest struct {
 
 func (x *IssueOrganizationSignInTicketRequest) Reset() {
 	*x = IssueOrganizationSignInTicketRequest{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[8]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -399,7 +527,7 @@ func (x *IssueOrganizationSignInTicketRequest) String() string {
 func (*IssueOrganizationSignInTicketRequest) ProtoMessage() {}
 
 func (x *IssueOrganizationSignInTicketRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[8]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -412,7 +540,7 @@ func (x *IssueOrganizationSignInTicketRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use IssueOrganizationSignInTicketRequest.ProtoReflect.Descriptor instead.
 func (*IssueOrganizationSignInTicketRequest) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{8}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *IssueOrganizationSignInTicketRequest) GetXCSRFToken() string {
@@ -439,7 +567,7 @@ type ChangeAccountPasswordRequest struct {
 
 func (x *ChangeAccountPasswordRequest) Reset() {
 	*x = ChangeAccountPasswordRequest{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[9]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -451,7 +579,7 @@ func (x *ChangeAccountPasswordRequest) String() string {
 func (*ChangeAccountPasswordRequest) ProtoMessage() {}
 
 func (x *ChangeAccountPasswordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[9]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -464,7 +592,7 @@ func (x *ChangeAccountPasswordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangeAccountPasswordRequest.ProtoReflect.Descriptor instead.
 func (*ChangeAccountPasswordRequest) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{9}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ChangeAccountPasswordRequest) GetXCSRFToken() string {
@@ -490,7 +618,7 @@ type InspectAccountPasswordSetupRequest struct {
 
 func (x *InspectAccountPasswordSetupRequest) Reset() {
 	*x = InspectAccountPasswordSetupRequest{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[10]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -502,7 +630,7 @@ func (x *InspectAccountPasswordSetupRequest) String() string {
 func (*InspectAccountPasswordSetupRequest) ProtoMessage() {}
 
 func (x *InspectAccountPasswordSetupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[10]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -515,7 +643,7 @@ func (x *InspectAccountPasswordSetupRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use InspectAccountPasswordSetupRequest.ProtoReflect.Descriptor instead.
 func (*InspectAccountPasswordSetupRequest) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{10}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *InspectAccountPasswordSetupRequest) GetBody() *InspectAccountPasswordSetupRequest_BodyValue {
@@ -536,7 +664,7 @@ type InspectAccountPasswordSetupReply struct {
 
 func (x *InspectAccountPasswordSetupReply) Reset() {
 	*x = InspectAccountPasswordSetupReply{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[11]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -548,7 +676,7 @@ func (x *InspectAccountPasswordSetupReply) String() string {
 func (*InspectAccountPasswordSetupReply) ProtoMessage() {}
 
 func (x *InspectAccountPasswordSetupReply) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[11]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -561,7 +689,7 @@ func (x *InspectAccountPasswordSetupReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InspectAccountPasswordSetupReply.ProtoReflect.Descriptor instead.
 func (*InspectAccountPasswordSetupReply) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{11}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *InspectAccountPasswordSetupReply) GetName() string {
@@ -594,7 +722,7 @@ type CompleteAccountPasswordSetupRequest struct {
 
 func (x *CompleteAccountPasswordSetupRequest) Reset() {
 	*x = CompleteAccountPasswordSetupRequest{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[12]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -606,7 +734,7 @@ func (x *CompleteAccountPasswordSetupRequest) String() string {
 func (*CompleteAccountPasswordSetupRequest) ProtoMessage() {}
 
 func (x *CompleteAccountPasswordSetupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[12]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -619,7 +747,7 @@ func (x *CompleteAccountPasswordSetupRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use CompleteAccountPasswordSetupRequest.ProtoReflect.Descriptor instead.
 func (*CompleteAccountPasswordSetupRequest) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{12}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *CompleteAccountPasswordSetupRequest) GetBody() *CompleteAccountPasswordSetupRequest_BodyValue {
@@ -637,7 +765,7 @@ type StartOrganizationSignInRequest struct {
 
 func (x *StartOrganizationSignInRequest) Reset() {
 	*x = StartOrganizationSignInRequest{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[13]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -649,7 +777,7 @@ func (x *StartOrganizationSignInRequest) String() string {
 func (*StartOrganizationSignInRequest) ProtoMessage() {}
 
 func (x *StartOrganizationSignInRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[13]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -662,7 +790,7 @@ func (x *StartOrganizationSignInRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartOrganizationSignInRequest.ProtoReflect.Descriptor instead.
 func (*StartOrganizationSignInRequest) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{13}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{15}
 }
 
 type CompleteOrganizationSignInRequest struct {
@@ -674,7 +802,7 @@ type CompleteOrganizationSignInRequest struct {
 
 func (x *CompleteOrganizationSignInRequest) Reset() {
 	*x = CompleteOrganizationSignInRequest{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[14]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -686,7 +814,7 @@ func (x *CompleteOrganizationSignInRequest) String() string {
 func (*CompleteOrganizationSignInRequest) ProtoMessage() {}
 
 func (x *CompleteOrganizationSignInRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[14]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -699,7 +827,7 @@ func (x *CompleteOrganizationSignInRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use CompleteOrganizationSignInRequest.ProtoReflect.Descriptor instead.
 func (*CompleteOrganizationSignInRequest) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{14}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *CompleteOrganizationSignInRequest) GetBody() *CompleteOrganizationSignInRequest_BodyValue {
@@ -717,7 +845,7 @@ type GetSignInMethodsRequest struct {
 
 func (x *GetSignInMethodsRequest) Reset() {
 	*x = GetSignInMethodsRequest{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[15]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -729,7 +857,7 @@ func (x *GetSignInMethodsRequest) String() string {
 func (*GetSignInMethodsRequest) ProtoMessage() {}
 
 func (x *GetSignInMethodsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[15]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -742,7 +870,7 @@ func (x *GetSignInMethodsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSignInMethodsRequest.ProtoReflect.Descriptor instead.
 func (*GetSignInMethodsRequest) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{15}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{17}
 }
 
 type GetSignInMethodsReply struct {
@@ -755,7 +883,7 @@ type GetSignInMethodsReply struct {
 
 func (x *GetSignInMethodsReply) Reset() {
 	*x = GetSignInMethodsReply{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[16]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -767,7 +895,7 @@ func (x *GetSignInMethodsReply) String() string {
 func (*GetSignInMethodsReply) ProtoMessage() {}
 
 func (x *GetSignInMethodsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[16]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -780,7 +908,7 @@ func (x *GetSignInMethodsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSignInMethodsReply.ProtoReflect.Descriptor instead.
 func (*GetSignInMethodsReply) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{16}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *GetSignInMethodsReply) GetPassword() bool {
@@ -805,7 +933,7 @@ type GetMemberSessionRequest struct {
 
 func (x *GetMemberSessionRequest) Reset() {
 	*x = GetMemberSessionRequest{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[17]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -817,7 +945,7 @@ func (x *GetMemberSessionRequest) String() string {
 func (*GetMemberSessionRequest) ProtoMessage() {}
 
 func (x *GetMemberSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[17]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -830,7 +958,51 @@ func (x *GetMemberSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMemberSessionRequest.ProtoReflect.Descriptor instead.
 func (*GetMemberSessionRequest) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{17}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{19}
+}
+
+type RenewMemberSessionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	XCSRFToken    *string                `protobuf:"bytes,1,opt,name=xCSRFToken,json=X-CSRF-Token,proto3,oneof" json:"xCSRFToken,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RenewMemberSessionRequest) Reset() {
+	*x = RenewMemberSessionRequest{}
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RenewMemberSessionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RenewMemberSessionRequest) ProtoMessage() {}
+
+func (x *RenewMemberSessionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RenewMemberSessionRequest.ProtoReflect.Descriptor instead.
+func (*RenewMemberSessionRequest) Descriptor() ([]byte, []int) {
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *RenewMemberSessionRequest) GetXCSRFToken() string {
+	if x != nil && x.XCSRFToken != nil {
+		return *x.XCSRFToken
+	}
+	return ""
 }
 
 type CreatePasswordSessionRequest struct {
@@ -842,7 +1014,7 @@ type CreatePasswordSessionRequest struct {
 
 func (x *CreatePasswordSessionRequest) Reset() {
 	*x = CreatePasswordSessionRequest{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[18]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -854,7 +1026,7 @@ func (x *CreatePasswordSessionRequest) String() string {
 func (*CreatePasswordSessionRequest) ProtoMessage() {}
 
 func (x *CreatePasswordSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[18]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -867,7 +1039,7 @@ func (x *CreatePasswordSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePasswordSessionRequest.ProtoReflect.Descriptor instead.
 func (*CreatePasswordSessionRequest) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{18}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *CreatePasswordSessionRequest) GetBody() *CreatePasswordSessionRequest_BodyValue {
@@ -886,7 +1058,7 @@ type LogoutMemberSessionRequest struct {
 
 func (x *LogoutMemberSessionRequest) Reset() {
 	*x = LogoutMemberSessionRequest{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[19]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -898,7 +1070,7 @@ func (x *LogoutMemberSessionRequest) String() string {
 func (*LogoutMemberSessionRequest) ProtoMessage() {}
 
 func (x *LogoutMemberSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[19]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -911,7 +1083,7 @@ func (x *LogoutMemberSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LogoutMemberSessionRequest.ProtoReflect.Descriptor instead.
 func (*LogoutMemberSessionRequest) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{19}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *LogoutMemberSessionRequest) GetXCSRFToken() string {
@@ -930,7 +1102,7 @@ type InspectPasswordSetupRequest struct {
 
 func (x *InspectPasswordSetupRequest) Reset() {
 	*x = InspectPasswordSetupRequest{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[20]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -942,7 +1114,7 @@ func (x *InspectPasswordSetupRequest) String() string {
 func (*InspectPasswordSetupRequest) ProtoMessage() {}
 
 func (x *InspectPasswordSetupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[20]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -955,7 +1127,7 @@ func (x *InspectPasswordSetupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InspectPasswordSetupRequest.ProtoReflect.Descriptor instead.
 func (*InspectPasswordSetupRequest) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{20}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *InspectPasswordSetupRequest) GetBody() *InspectPasswordSetupRequest_BodyValue {
@@ -974,7 +1146,7 @@ type CompletePasswordSetupRequest struct {
 
 func (x *CompletePasswordSetupRequest) Reset() {
 	*x = CompletePasswordSetupRequest{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[21]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -986,7 +1158,7 @@ func (x *CompletePasswordSetupRequest) String() string {
 func (*CompletePasswordSetupRequest) ProtoMessage() {}
 
 func (x *CompletePasswordSetupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[21]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -999,7 +1171,7 @@ func (x *CompletePasswordSetupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompletePasswordSetupRequest.ProtoReflect.Descriptor instead.
 func (*CompletePasswordSetupRequest) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{21}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *CompletePasswordSetupRequest) GetBody() *CompletePasswordSetupRequest_BodyValue {
@@ -1019,7 +1191,7 @@ type IssuePasswordSetupRequest struct {
 
 func (x *IssuePasswordSetupRequest) Reset() {
 	*x = IssuePasswordSetupRequest{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[22]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1031,7 +1203,7 @@ func (x *IssuePasswordSetupRequest) String() string {
 func (*IssuePasswordSetupRequest) ProtoMessage() {}
 
 func (x *IssuePasswordSetupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[22]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1044,7 +1216,7 @@ func (x *IssuePasswordSetupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IssuePasswordSetupRequest.ProtoReflect.Descriptor instead.
 func (*IssuePasswordSetupRequest) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{22}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *IssuePasswordSetupRequest) GetMemberId() string {
@@ -1071,7 +1243,7 @@ type ChangeOwnPasswordRequest struct {
 
 func (x *ChangeOwnPasswordRequest) Reset() {
 	*x = ChangeOwnPasswordRequest{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[23]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1083,7 +1255,7 @@ func (x *ChangeOwnPasswordRequest) String() string {
 func (*ChangeOwnPasswordRequest) ProtoMessage() {}
 
 func (x *ChangeOwnPasswordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[23]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1096,7 +1268,7 @@ func (x *ChangeOwnPasswordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangeOwnPasswordRequest.ProtoReflect.Descriptor instead.
 func (*ChangeOwnPasswordRequest) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{23}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ChangeOwnPasswordRequest) GetXCSRFToken() string {
@@ -1123,7 +1295,7 @@ type CreateAccountSessionRequest_BodyValue struct {
 
 func (x *CreateAccountSessionRequest_BodyValue) Reset() {
 	*x = CreateAccountSessionRequest_BodyValue{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[24]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1135,7 +1307,7 @@ func (x *CreateAccountSessionRequest_BodyValue) String() string {
 func (*CreateAccountSessionRequest_BodyValue) ProtoMessage() {}
 
 func (x *CreateAccountSessionRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[24]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1176,7 +1348,7 @@ type ListAccountOrganizationsReply_ItemsItemValue struct {
 
 func (x *ListAccountOrganizationsReply_ItemsItemValue) Reset() {
 	*x = ListAccountOrganizationsReply_ItemsItemValue{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[25]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1188,7 +1360,7 @@ func (x *ListAccountOrganizationsReply_ItemsItemValue) String() string {
 func (*ListAccountOrganizationsReply_ItemsItemValue) ProtoMessage() {}
 
 func (x *ListAccountOrganizationsReply_ItemsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[25]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1201,7 +1373,7 @@ func (x *ListAccountOrganizationsReply_ItemsItemValue) ProtoReflect() protorefle
 
 // Deprecated: Use ListAccountOrganizationsReply_ItemsItemValue.ProtoReflect.Descriptor instead.
 func (*ListAccountOrganizationsReply_ItemsItemValue) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{7, 0}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{9, 0}
 }
 
 func (x *ListAccountOrganizationsReply_ItemsItemValue) GetSlug() string {
@@ -1234,7 +1406,7 @@ type IssueOrganizationSignInTicketRequest_BodyValue struct {
 
 func (x *IssueOrganizationSignInTicketRequest_BodyValue) Reset() {
 	*x = IssueOrganizationSignInTicketRequest_BodyValue{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[26]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1246,7 +1418,7 @@ func (x *IssueOrganizationSignInTicketRequest_BodyValue) String() string {
 func (*IssueOrganizationSignInTicketRequest_BodyValue) ProtoMessage() {}
 
 func (x *IssueOrganizationSignInTicketRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[26]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1259,7 +1431,7 @@ func (x *IssueOrganizationSignInTicketRequest_BodyValue) ProtoReflect() protoref
 
 // Deprecated: Use IssueOrganizationSignInTicketRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*IssueOrganizationSignInTicketRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{8, 0}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{10, 0}
 }
 
 func (x *IssueOrganizationSignInTicketRequest_BodyValue) GetState() string {
@@ -1279,7 +1451,7 @@ type ChangeAccountPasswordRequest_BodyValue struct {
 
 func (x *ChangeAccountPasswordRequest_BodyValue) Reset() {
 	*x = ChangeAccountPasswordRequest_BodyValue{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[27]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1291,7 +1463,7 @@ func (x *ChangeAccountPasswordRequest_BodyValue) String() string {
 func (*ChangeAccountPasswordRequest_BodyValue) ProtoMessage() {}
 
 func (x *ChangeAccountPasswordRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[27]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1304,7 +1476,7 @@ func (x *ChangeAccountPasswordRequest_BodyValue) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ChangeAccountPasswordRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*ChangeAccountPasswordRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{9, 0}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{11, 0}
 }
 
 func (x *ChangeAccountPasswordRequest_BodyValue) GetCurrentPassword() string {
@@ -1330,7 +1502,7 @@ type InspectAccountPasswordSetupRequest_BodyValue struct {
 
 func (x *InspectAccountPasswordSetupRequest_BodyValue) Reset() {
 	*x = InspectAccountPasswordSetupRequest_BodyValue{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[28]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1342,7 +1514,7 @@ func (x *InspectAccountPasswordSetupRequest_BodyValue) String() string {
 func (*InspectAccountPasswordSetupRequest_BodyValue) ProtoMessage() {}
 
 func (x *InspectAccountPasswordSetupRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[28]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1355,7 +1527,7 @@ func (x *InspectAccountPasswordSetupRequest_BodyValue) ProtoReflect() protorefle
 
 // Deprecated: Use InspectAccountPasswordSetupRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*InspectAccountPasswordSetupRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{10, 0}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{12, 0}
 }
 
 func (x *InspectAccountPasswordSetupRequest_BodyValue) GetToken() string {
@@ -1375,7 +1547,7 @@ type CompleteAccountPasswordSetupRequest_BodyValue struct {
 
 func (x *CompleteAccountPasswordSetupRequest_BodyValue) Reset() {
 	*x = CompleteAccountPasswordSetupRequest_BodyValue{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[29]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1387,7 +1559,7 @@ func (x *CompleteAccountPasswordSetupRequest_BodyValue) String() string {
 func (*CompleteAccountPasswordSetupRequest_BodyValue) ProtoMessage() {}
 
 func (x *CompleteAccountPasswordSetupRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[29]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1400,7 +1572,7 @@ func (x *CompleteAccountPasswordSetupRequest_BodyValue) ProtoReflect() protorefl
 
 // Deprecated: Use CompleteAccountPasswordSetupRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*CompleteAccountPasswordSetupRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{12, 0}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{14, 0}
 }
 
 func (x *CompleteAccountPasswordSetupRequest_BodyValue) GetToken() string {
@@ -1427,7 +1599,7 @@ type CompleteOrganizationSignInRequest_BodyValue struct {
 
 func (x *CompleteOrganizationSignInRequest_BodyValue) Reset() {
 	*x = CompleteOrganizationSignInRequest_BodyValue{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[30]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1439,7 +1611,7 @@ func (x *CompleteOrganizationSignInRequest_BodyValue) String() string {
 func (*CompleteOrganizationSignInRequest_BodyValue) ProtoMessage() {}
 
 func (x *CompleteOrganizationSignInRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[30]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1452,7 +1624,7 @@ func (x *CompleteOrganizationSignInRequest_BodyValue) ProtoReflect() protoreflec
 
 // Deprecated: Use CompleteOrganizationSignInRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*CompleteOrganizationSignInRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{14, 0}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{16, 0}
 }
 
 func (x *CompleteOrganizationSignInRequest_BodyValue) GetState() string {
@@ -1479,7 +1651,7 @@ type CreatePasswordSessionRequest_BodyValue struct {
 
 func (x *CreatePasswordSessionRequest_BodyValue) Reset() {
 	*x = CreatePasswordSessionRequest_BodyValue{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[31]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1491,7 +1663,7 @@ func (x *CreatePasswordSessionRequest_BodyValue) String() string {
 func (*CreatePasswordSessionRequest_BodyValue) ProtoMessage() {}
 
 func (x *CreatePasswordSessionRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[31]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1504,7 +1676,7 @@ func (x *CreatePasswordSessionRequest_BodyValue) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use CreatePasswordSessionRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*CreatePasswordSessionRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{18, 0}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{21, 0}
 }
 
 func (x *CreatePasswordSessionRequest_BodyValue) GetLogin() string {
@@ -1530,7 +1702,7 @@ type InspectPasswordSetupRequest_BodyValue struct {
 
 func (x *InspectPasswordSetupRequest_BodyValue) Reset() {
 	*x = InspectPasswordSetupRequest_BodyValue{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[32]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1542,7 +1714,7 @@ func (x *InspectPasswordSetupRequest_BodyValue) String() string {
 func (*InspectPasswordSetupRequest_BodyValue) ProtoMessage() {}
 
 func (x *InspectPasswordSetupRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[32]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1555,7 +1727,7 @@ func (x *InspectPasswordSetupRequest_BodyValue) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use InspectPasswordSetupRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*InspectPasswordSetupRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{20, 0}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{23, 0}
 }
 
 func (x *InspectPasswordSetupRequest_BodyValue) GetToken() string {
@@ -1575,7 +1747,7 @@ type CompletePasswordSetupRequest_BodyValue struct {
 
 func (x *CompletePasswordSetupRequest_BodyValue) Reset() {
 	*x = CompletePasswordSetupRequest_BodyValue{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[33]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1587,7 +1759,7 @@ func (x *CompletePasswordSetupRequest_BodyValue) String() string {
 func (*CompletePasswordSetupRequest_BodyValue) ProtoMessage() {}
 
 func (x *CompletePasswordSetupRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[33]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1600,7 +1772,7 @@ func (x *CompletePasswordSetupRequest_BodyValue) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use CompletePasswordSetupRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*CompletePasswordSetupRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{21, 0}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{24, 0}
 }
 
 func (x *CompletePasswordSetupRequest_BodyValue) GetToken() string {
@@ -1627,7 +1799,7 @@ type ChangeOwnPasswordRequest_BodyValue struct {
 
 func (x *ChangeOwnPasswordRequest_BodyValue) Reset() {
 	*x = ChangeOwnPasswordRequest_BodyValue{}
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[34]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1639,7 +1811,7 @@ func (x *ChangeOwnPasswordRequest_BodyValue) String() string {
 func (*ChangeOwnPasswordRequest_BodyValue) ProtoMessage() {}
 
 func (x *ChangeOwnPasswordRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_sessions_proto_msgTypes[34]
+	mi := &file_business_identity_v1_sessions_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1652,7 +1824,7 @@ func (x *ChangeOwnPasswordRequest_BodyValue) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ChangeOwnPasswordRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*ChangeOwnPasswordRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{23, 0}
+	return file_business_identity_v1_sessions_proto_rawDescGZIP(), []int{26, 0}
 }
 
 func (x *ChangeOwnPasswordRequest_BodyValue) GetCurrentPassword() string {
@@ -1686,18 +1858,37 @@ const file_business_identity_v1_sessions_proto_rawDesc = "" +
 	"\bpassword\x18\x02 \x01(\tB>\xd2\xf3\x18:\b\x02\"6{\"format\":\"password\",\"writeOnly\":true,\"maxLength\":256}H\x01R\bpassword\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\b\n" +
 	"\x06_loginB\v\n" +
 	"\t_password\"\x1a\n" +
-	"\x18GetAccountSessionRequest\"\x8f\x02\n" +
+	"\x18GetAccountSessionRequest\"\xc7\x03\n" +
 	"\x16GetAccountSessionReply\x126\n" +
 	"\x06userId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15\b\x01\"\x11{\"format\":\"uuid\"}H\x00R\x06userId\x88\x01\x01\x12\x1f\n" +
 	"\x04name\x18\x02 \x01(\tB\x06\xd2\xf3\x18\x02\b\x02H\x01R\x04name\x88\x01\x01\x12A\n" +
 	"\texpiresAt\x18\x03 \x01(\tB\x1e\xd2\xf3\x18\x1a\b\x03\"\x16{\"format\":\"date-time\"}H\x02R\texpiresAt\x88\x01\x01\x12)\n" +
-	"\tcsrfToken\x18\x04 \x01(\tB\x06\xd2\xf3\x18\x02\b\x04H\x03R\tcsrfToken\x88\x01\x01B\t\n" +
+	"\tcsrfToken\x18\x04 \x01(\tB\x06\xd2\xf3\x18\x02\b\x04H\x03R\tcsrfToken\x88\x01\x01\x12\xa2\x01\n" +
+	"\x0erenewableUntil\x18\x05 \x01(\tBu\xd2\xf3\x18q\b\x05\x1aUA renewal cannot move expiresAt past this time. The person then has to sign in again.\"\x16{\"format\":\"date-time\"}H\x04R\x0erenewableUntil\x88\x01\x01B\t\n" +
 	"\a_userIdB\a\n" +
 	"\x05_nameB\f\n" +
 	"\n" +
 	"_expiresAtB\f\n" +
 	"\n" +
-	"_csrfToken\"\xc3\x01\n" +
+	"_csrfTokenB\x11\n" +
+	"\x0f_renewableUntil\"\xc2\x01\n" +
+	"\x1aRenewAccountSessionRequest\x12\x94\x01\n" +
+	"\n" +
+	"xCSRFToken\x18\x01 \x01(\tBm\xd2\xf3\x18i\"\x0f{\"minLength\":1}:V\b\x02\x12\x12AccountSessionCSRF \x01*<Current CSRF token returned by GET /open/v1/account/session.H\x00R\fX-CSRF-Token\x88\x01\x01B\r\n" +
+	"\v_xCSRFToken\"\xc9\x03\n" +
+	"\x18RenewAccountSessionReply\x126\n" +
+	"\x06userId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15\b\x01\"\x11{\"format\":\"uuid\"}H\x00R\x06userId\x88\x01\x01\x12\x1f\n" +
+	"\x04name\x18\x02 \x01(\tB\x06\xd2\xf3\x18\x02\b\x02H\x01R\x04name\x88\x01\x01\x12A\n" +
+	"\texpiresAt\x18\x03 \x01(\tB\x1e\xd2\xf3\x18\x1a\b\x03\"\x16{\"format\":\"date-time\"}H\x02R\texpiresAt\x88\x01\x01\x12)\n" +
+	"\tcsrfToken\x18\x04 \x01(\tB\x06\xd2\xf3\x18\x02\b\x04H\x03R\tcsrfToken\x88\x01\x01\x12\xa2\x01\n" +
+	"\x0erenewableUntil\x18\x05 \x01(\tBu\xd2\xf3\x18q\b\x05\x1aUA renewal cannot move expiresAt past this time. The person then has to sign in again.\"\x16{\"format\":\"date-time\"}H\x04R\x0erenewableUntil\x88\x01\x01B\t\n" +
+	"\a_userIdB\a\n" +
+	"\x05_nameB\f\n" +
+	"\n" +
+	"_expiresAtB\f\n" +
+	"\n" +
+	"_csrfTokenB\x11\n" +
+	"\x0f_renewableUntil\"\xc3\x01\n" +
 	"\x1bDeleteAccountSessionRequest\x12\x94\x01\n" +
 	"\n" +
 	"xCSRFToken\x18\x01 \x01(\tBm\xd2\xf3\x18i\"\x0f{\"minLength\":1}:V\b\x02\x12\x12AccountSessionCSRF \x01*<Current CSRF token returned by GET /open/v1/account/session.H\x00R\fX-CSRF-Token\x88\x01\x01B\r\n" +
@@ -1766,7 +1957,11 @@ const file_business_identity_v1_sessions_proto_rawDesc = "" +
 	"tenantName\x88\x01\x01B\v\n" +
 	"\t_passwordB\r\n" +
 	"\v_tenantName\"\x19\n" +
-	"\x17GetMemberSessionRequest\"\xab\x03\n" +
+	"\x17GetMemberSessionRequest\"\xa9\x01\n" +
+	"\x19RenewMemberSessionRequest\x12}\n" +
+	"\n" +
+	"xCSRFToken\x18\x01 \x01(\tBV\xd2\xf3\x18R\"\x0f{\"minLength\":1}:?\b\x02 \x01*9The csrfToken of the current session. A renewal keeps it.H\x00R\fX-CSRF-Token\x88\x01\x01B\r\n" +
+	"\v_xCSRFToken\"\xab\x03\n" +
 	"\x1cCreatePasswordSessionRequest\x12M\n" +
 	"\x04body\x18\x01 \x01(\v29.aster.identity.v1.CreatePasswordSessionRequest.BodyValueR\x04body\x1a\xbb\x02\n" +
 	"\tBodyValue\x12B\n" +
@@ -1805,7 +2000,7 @@ const file_business_identity_v1_sessions_proto_rawDesc = "" +
 	"\vnewPassword\x18\x02 \x01(\tB\x19\xd2\xf3\x18\x15\b\x02b\x11NewMemberPasswordH\x01R\vnewPassword\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\x12\n" +
 	"\x10_currentPasswordB\x0e\n" +
 	"\f_newPasswordB\r\n" +
-	"\v_xCSRFToken2\xec\x1b\n" +
+	"\v_xCSRFToken2\xcb\x1e\n" +
 	"\vSessionsAPI\x12\x89\x01\n" +
 	"\x10GetAccountCenter\x12*.aster.identity.v1.GetAccountCenterRequest\x1a\x14.google.api.HttpBody\"3\xe2\xf3\x18\x17\n" +
 	"\x10getAccountCenter\x10\xc8\x01\x18\x01\x82\xd3\xe4\x93\x02\x12\x12\x10/open/v1/account\x12\x8c\x01\n" +
@@ -1814,7 +2009,9 @@ const file_business_identity_v1_sessions_proto_rawDesc = "" +
 	"\x14CreateAccountSession\x12..aster.identity.v1.CreateAccountSessionRequest\x1a\x16.google.protobuf.Empty\"C\xe2\xf3\x18\x19\n" +
 	"\x14createAccountSession\x10\xcc\x01\x82\xd3\xe4\x93\x02 :\x04body\"\x18/open/v1/account/session\x12\xa7\x01\n" +
 	"\x11GetAccountSession\x12+.aster.identity.v1.GetAccountSessionRequest\x1a).aster.identity.v1.GetAccountSessionReply\":\xe2\xf3\x18\x16\n" +
-	"\x11getAccountSession\x10\xc8\x01\x82\xd3\xe4\x93\x02\x1a\x12\x18/open/v1/account/session\x12\x9d\x01\n" +
+	"\x11getAccountSession\x10\xc8\x01\x82\xd3\xe4\x93\x02\x1a\x12\x18/open/v1/account/session\x12\xb5\x01\n" +
+	"\x13RenewAccountSession\x12-.aster.identity.v1.RenewAccountSessionRequest\x1a+.aster.identity.v1.RenewAccountSessionReply\"B\xe2\xf3\x18\x18\n" +
+	"\x13renewAccountSession\x10\xc8\x01\x82\xd3\xe4\x93\x02 \"\x1e/open/v1/account/session:renew\x12\x9d\x01\n" +
 	"\x14DeleteAccountSession\x12..aster.identity.v1.DeleteAccountSessionRequest\x1a\x16.google.protobuf.Empty\"=\xe2\xf3\x18\x19\n" +
 	"\x14deleteAccountSession\x10\xcc\x01\x82\xd3\xe4\x93\x02\x1a*\x18/open/v1/account/session\x12\xc9\x01\n" +
 	"\x18ListAccountOrganizations\x122.aster.identity.v1.ListAccountOrganizationsRequest\x1a0.aster.identity.v1.ListAccountOrganizationsReply\"G\xe2\xf3\x18\x1d\n" +
@@ -1835,7 +2032,9 @@ const file_business_identity_v1_sessions_proto_rawDesc = "" +
 	"\x10GetSignInMethods\x12*.aster.identity.v1.GetSignInMethodsRequest\x1a(.aster.identity.v1.GetSignInMethodsReply\"6\xe2\xf3\x18\x15\n" +
 	"\x10getSignInMethods\x10\xc8\x01\x82\xd3\xe4\x93\x02\x17\x12\x15/open/v1/auth/methods\x12\x98\x01\n" +
 	"\x10GetMemberSession\x12*.aster.identity.v1.GetMemberSessionRequest\x1a .aster.identity.v1.MemberSession\"6\xe2\xf3\x18\x15\n" +
-	"\x10getMemberSession\x10\xc8\x01\x82\xd3\xe4\x93\x02\x17\x12\x15/open/v1/auth/session\x12\xa3\x01\n" +
+	"\x10getMemberSession\x10\xc8\x01\x82\xd3\xe4\x93\x02\x17\x12\x15/open/v1/auth/session\x12\xa4\x01\n" +
+	"\x12RenewMemberSession\x12,.aster.identity.v1.RenewMemberSessionRequest\x1a .aster.identity.v1.MemberSession\">\xe2\xf3\x18\x17\n" +
+	"\x12renewMemberSession\x10\xc8\x01\x82\xd3\xe4\x93\x02\x1d\"\x1b/open/v1/auth/session:renew\x12\xa3\x01\n" +
 	"\x15CreatePasswordSession\x12/.aster.identity.v1.CreatePasswordSessionRequest\x1a\x16.google.protobuf.Empty\"A\xe2\xf3\x18\x1a\n" +
 	"\x15createPasswordSession\x10\xcc\x01\x82\xd3\xe4\x93\x02\x1d:\x04body\"\x15/open/v1/auth/session\x12\x97\x01\n" +
 	"\x13LogoutMemberSession\x12-.aster.identity.v1.LogoutMemberSessionRequest\x1a\x16.google.protobuf.Empty\"9\xe2\xf3\x18\x18\n" +
@@ -1861,103 +2060,110 @@ func file_business_identity_v1_sessions_proto_rawDescGZIP() []byte {
 	return file_business_identity_v1_sessions_proto_rawDescData
 }
 
-var file_business_identity_v1_sessions_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
+var file_business_identity_v1_sessions_proto_msgTypes = make([]protoimpl.MessageInfo, 38)
 var file_business_identity_v1_sessions_proto_goTypes = []any{
 	(*GetAccountCenterRequest)(nil),                        // 0: aster.identity.v1.GetAccountCenterRequest
 	(*GetAccountEnterRequest)(nil),                         // 1: aster.identity.v1.GetAccountEnterRequest
 	(*CreateAccountSessionRequest)(nil),                    // 2: aster.identity.v1.CreateAccountSessionRequest
 	(*GetAccountSessionRequest)(nil),                       // 3: aster.identity.v1.GetAccountSessionRequest
 	(*GetAccountSessionReply)(nil),                         // 4: aster.identity.v1.GetAccountSessionReply
-	(*DeleteAccountSessionRequest)(nil),                    // 5: aster.identity.v1.DeleteAccountSessionRequest
-	(*ListAccountOrganizationsRequest)(nil),                // 6: aster.identity.v1.ListAccountOrganizationsRequest
-	(*ListAccountOrganizationsReply)(nil),                  // 7: aster.identity.v1.ListAccountOrganizationsReply
-	(*IssueOrganizationSignInTicketRequest)(nil),           // 8: aster.identity.v1.IssueOrganizationSignInTicketRequest
-	(*ChangeAccountPasswordRequest)(nil),                   // 9: aster.identity.v1.ChangeAccountPasswordRequest
-	(*InspectAccountPasswordSetupRequest)(nil),             // 10: aster.identity.v1.InspectAccountPasswordSetupRequest
-	(*InspectAccountPasswordSetupReply)(nil),               // 11: aster.identity.v1.InspectAccountPasswordSetupReply
-	(*CompleteAccountPasswordSetupRequest)(nil),            // 12: aster.identity.v1.CompleteAccountPasswordSetupRequest
-	(*StartOrganizationSignInRequest)(nil),                 // 13: aster.identity.v1.StartOrganizationSignInRequest
-	(*CompleteOrganizationSignInRequest)(nil),              // 14: aster.identity.v1.CompleteOrganizationSignInRequest
-	(*GetSignInMethodsRequest)(nil),                        // 15: aster.identity.v1.GetSignInMethodsRequest
-	(*GetSignInMethodsReply)(nil),                          // 16: aster.identity.v1.GetSignInMethodsReply
-	(*GetMemberSessionRequest)(nil),                        // 17: aster.identity.v1.GetMemberSessionRequest
-	(*CreatePasswordSessionRequest)(nil),                   // 18: aster.identity.v1.CreatePasswordSessionRequest
-	(*LogoutMemberSessionRequest)(nil),                     // 19: aster.identity.v1.LogoutMemberSessionRequest
-	(*InspectPasswordSetupRequest)(nil),                    // 20: aster.identity.v1.InspectPasswordSetupRequest
-	(*CompletePasswordSetupRequest)(nil),                   // 21: aster.identity.v1.CompletePasswordSetupRequest
-	(*IssuePasswordSetupRequest)(nil),                      // 22: aster.identity.v1.IssuePasswordSetupRequest
-	(*ChangeOwnPasswordRequest)(nil),                       // 23: aster.identity.v1.ChangeOwnPasswordRequest
-	(*CreateAccountSessionRequest_BodyValue)(nil),          // 24: aster.identity.v1.CreateAccountSessionRequest.BodyValue
-	(*ListAccountOrganizationsReply_ItemsItemValue)(nil),   // 25: aster.identity.v1.ListAccountOrganizationsReply.ItemsItemValue
-	(*IssueOrganizationSignInTicketRequest_BodyValue)(nil), // 26: aster.identity.v1.IssueOrganizationSignInTicketRequest.BodyValue
-	(*ChangeAccountPasswordRequest_BodyValue)(nil),         // 27: aster.identity.v1.ChangeAccountPasswordRequest.BodyValue
-	(*InspectAccountPasswordSetupRequest_BodyValue)(nil),   // 28: aster.identity.v1.InspectAccountPasswordSetupRequest.BodyValue
-	(*CompleteAccountPasswordSetupRequest_BodyValue)(nil),  // 29: aster.identity.v1.CompleteAccountPasswordSetupRequest.BodyValue
-	(*CompleteOrganizationSignInRequest_BodyValue)(nil),    // 30: aster.identity.v1.CompleteOrganizationSignInRequest.BodyValue
-	(*CreatePasswordSessionRequest_BodyValue)(nil),         // 31: aster.identity.v1.CreatePasswordSessionRequest.BodyValue
-	(*InspectPasswordSetupRequest_BodyValue)(nil),          // 32: aster.identity.v1.InspectPasswordSetupRequest.BodyValue
-	(*CompletePasswordSetupRequest_BodyValue)(nil),         // 33: aster.identity.v1.CompletePasswordSetupRequest.BodyValue
-	(*ChangeOwnPasswordRequest_BodyValue)(nil),             // 34: aster.identity.v1.ChangeOwnPasswordRequest.BodyValue
-	(*httpbody.HttpBody)(nil),                              // 35: google.api.HttpBody
-	(*emptypb.Empty)(nil),                                  // 36: google.protobuf.Empty
-	(*MemberSession)(nil),                                  // 37: aster.identity.v1.MemberSession
-	(*PasswordSetupInvitation)(nil),                        // 38: aster.identity.v1.PasswordSetupInvitation
-	(*PasswordSetup)(nil),                                  // 39: aster.identity.v1.PasswordSetup
+	(*RenewAccountSessionRequest)(nil),                     // 5: aster.identity.v1.RenewAccountSessionRequest
+	(*RenewAccountSessionReply)(nil),                       // 6: aster.identity.v1.RenewAccountSessionReply
+	(*DeleteAccountSessionRequest)(nil),                    // 7: aster.identity.v1.DeleteAccountSessionRequest
+	(*ListAccountOrganizationsRequest)(nil),                // 8: aster.identity.v1.ListAccountOrganizationsRequest
+	(*ListAccountOrganizationsReply)(nil),                  // 9: aster.identity.v1.ListAccountOrganizationsReply
+	(*IssueOrganizationSignInTicketRequest)(nil),           // 10: aster.identity.v1.IssueOrganizationSignInTicketRequest
+	(*ChangeAccountPasswordRequest)(nil),                   // 11: aster.identity.v1.ChangeAccountPasswordRequest
+	(*InspectAccountPasswordSetupRequest)(nil),             // 12: aster.identity.v1.InspectAccountPasswordSetupRequest
+	(*InspectAccountPasswordSetupReply)(nil),               // 13: aster.identity.v1.InspectAccountPasswordSetupReply
+	(*CompleteAccountPasswordSetupRequest)(nil),            // 14: aster.identity.v1.CompleteAccountPasswordSetupRequest
+	(*StartOrganizationSignInRequest)(nil),                 // 15: aster.identity.v1.StartOrganizationSignInRequest
+	(*CompleteOrganizationSignInRequest)(nil),              // 16: aster.identity.v1.CompleteOrganizationSignInRequest
+	(*GetSignInMethodsRequest)(nil),                        // 17: aster.identity.v1.GetSignInMethodsRequest
+	(*GetSignInMethodsReply)(nil),                          // 18: aster.identity.v1.GetSignInMethodsReply
+	(*GetMemberSessionRequest)(nil),                        // 19: aster.identity.v1.GetMemberSessionRequest
+	(*RenewMemberSessionRequest)(nil),                      // 20: aster.identity.v1.RenewMemberSessionRequest
+	(*CreatePasswordSessionRequest)(nil),                   // 21: aster.identity.v1.CreatePasswordSessionRequest
+	(*LogoutMemberSessionRequest)(nil),                     // 22: aster.identity.v1.LogoutMemberSessionRequest
+	(*InspectPasswordSetupRequest)(nil),                    // 23: aster.identity.v1.InspectPasswordSetupRequest
+	(*CompletePasswordSetupRequest)(nil),                   // 24: aster.identity.v1.CompletePasswordSetupRequest
+	(*IssuePasswordSetupRequest)(nil),                      // 25: aster.identity.v1.IssuePasswordSetupRequest
+	(*ChangeOwnPasswordRequest)(nil),                       // 26: aster.identity.v1.ChangeOwnPasswordRequest
+	(*CreateAccountSessionRequest_BodyValue)(nil),          // 27: aster.identity.v1.CreateAccountSessionRequest.BodyValue
+	(*ListAccountOrganizationsReply_ItemsItemValue)(nil),   // 28: aster.identity.v1.ListAccountOrganizationsReply.ItemsItemValue
+	(*IssueOrganizationSignInTicketRequest_BodyValue)(nil), // 29: aster.identity.v1.IssueOrganizationSignInTicketRequest.BodyValue
+	(*ChangeAccountPasswordRequest_BodyValue)(nil),         // 30: aster.identity.v1.ChangeAccountPasswordRequest.BodyValue
+	(*InspectAccountPasswordSetupRequest_BodyValue)(nil),   // 31: aster.identity.v1.InspectAccountPasswordSetupRequest.BodyValue
+	(*CompleteAccountPasswordSetupRequest_BodyValue)(nil),  // 32: aster.identity.v1.CompleteAccountPasswordSetupRequest.BodyValue
+	(*CompleteOrganizationSignInRequest_BodyValue)(nil),    // 33: aster.identity.v1.CompleteOrganizationSignInRequest.BodyValue
+	(*CreatePasswordSessionRequest_BodyValue)(nil),         // 34: aster.identity.v1.CreatePasswordSessionRequest.BodyValue
+	(*InspectPasswordSetupRequest_BodyValue)(nil),          // 35: aster.identity.v1.InspectPasswordSetupRequest.BodyValue
+	(*CompletePasswordSetupRequest_BodyValue)(nil),         // 36: aster.identity.v1.CompletePasswordSetupRequest.BodyValue
+	(*ChangeOwnPasswordRequest_BodyValue)(nil),             // 37: aster.identity.v1.ChangeOwnPasswordRequest.BodyValue
+	(*httpbody.HttpBody)(nil),                              // 38: google.api.HttpBody
+	(*emptypb.Empty)(nil),                                  // 39: google.protobuf.Empty
+	(*MemberSession)(nil),                                  // 40: aster.identity.v1.MemberSession
+	(*PasswordSetupInvitation)(nil),                        // 41: aster.identity.v1.PasswordSetupInvitation
+	(*PasswordSetup)(nil),                                  // 42: aster.identity.v1.PasswordSetup
 }
 var file_business_identity_v1_sessions_proto_depIdxs = []int32{
-	24, // 0: aster.identity.v1.CreateAccountSessionRequest.body:type_name -> aster.identity.v1.CreateAccountSessionRequest.BodyValue
-	25, // 1: aster.identity.v1.ListAccountOrganizationsReply.items:type_name -> aster.identity.v1.ListAccountOrganizationsReply.ItemsItemValue
-	26, // 2: aster.identity.v1.IssueOrganizationSignInTicketRequest.body:type_name -> aster.identity.v1.IssueOrganizationSignInTicketRequest.BodyValue
-	27, // 3: aster.identity.v1.ChangeAccountPasswordRequest.body:type_name -> aster.identity.v1.ChangeAccountPasswordRequest.BodyValue
-	28, // 4: aster.identity.v1.InspectAccountPasswordSetupRequest.body:type_name -> aster.identity.v1.InspectAccountPasswordSetupRequest.BodyValue
-	29, // 5: aster.identity.v1.CompleteAccountPasswordSetupRequest.body:type_name -> aster.identity.v1.CompleteAccountPasswordSetupRequest.BodyValue
-	30, // 6: aster.identity.v1.CompleteOrganizationSignInRequest.body:type_name -> aster.identity.v1.CompleteOrganizationSignInRequest.BodyValue
-	31, // 7: aster.identity.v1.CreatePasswordSessionRequest.body:type_name -> aster.identity.v1.CreatePasswordSessionRequest.BodyValue
-	32, // 8: aster.identity.v1.InspectPasswordSetupRequest.body:type_name -> aster.identity.v1.InspectPasswordSetupRequest.BodyValue
-	33, // 9: aster.identity.v1.CompletePasswordSetupRequest.body:type_name -> aster.identity.v1.CompletePasswordSetupRequest.BodyValue
-	34, // 10: aster.identity.v1.ChangeOwnPasswordRequest.body:type_name -> aster.identity.v1.ChangeOwnPasswordRequest.BodyValue
+	27, // 0: aster.identity.v1.CreateAccountSessionRequest.body:type_name -> aster.identity.v1.CreateAccountSessionRequest.BodyValue
+	28, // 1: aster.identity.v1.ListAccountOrganizationsReply.items:type_name -> aster.identity.v1.ListAccountOrganizationsReply.ItemsItemValue
+	29, // 2: aster.identity.v1.IssueOrganizationSignInTicketRequest.body:type_name -> aster.identity.v1.IssueOrganizationSignInTicketRequest.BodyValue
+	30, // 3: aster.identity.v1.ChangeAccountPasswordRequest.body:type_name -> aster.identity.v1.ChangeAccountPasswordRequest.BodyValue
+	31, // 4: aster.identity.v1.InspectAccountPasswordSetupRequest.body:type_name -> aster.identity.v1.InspectAccountPasswordSetupRequest.BodyValue
+	32, // 5: aster.identity.v1.CompleteAccountPasswordSetupRequest.body:type_name -> aster.identity.v1.CompleteAccountPasswordSetupRequest.BodyValue
+	33, // 6: aster.identity.v1.CompleteOrganizationSignInRequest.body:type_name -> aster.identity.v1.CompleteOrganizationSignInRequest.BodyValue
+	34, // 7: aster.identity.v1.CreatePasswordSessionRequest.body:type_name -> aster.identity.v1.CreatePasswordSessionRequest.BodyValue
+	35, // 8: aster.identity.v1.InspectPasswordSetupRequest.body:type_name -> aster.identity.v1.InspectPasswordSetupRequest.BodyValue
+	36, // 9: aster.identity.v1.CompletePasswordSetupRequest.body:type_name -> aster.identity.v1.CompletePasswordSetupRequest.BodyValue
+	37, // 10: aster.identity.v1.ChangeOwnPasswordRequest.body:type_name -> aster.identity.v1.ChangeOwnPasswordRequest.BodyValue
 	0,  // 11: aster.identity.v1.SessionsAPI.GetAccountCenter:input_type -> aster.identity.v1.GetAccountCenterRequest
 	1,  // 12: aster.identity.v1.SessionsAPI.GetAccountEnter:input_type -> aster.identity.v1.GetAccountEnterRequest
 	2,  // 13: aster.identity.v1.SessionsAPI.CreateAccountSession:input_type -> aster.identity.v1.CreateAccountSessionRequest
 	3,  // 14: aster.identity.v1.SessionsAPI.GetAccountSession:input_type -> aster.identity.v1.GetAccountSessionRequest
-	5,  // 15: aster.identity.v1.SessionsAPI.DeleteAccountSession:input_type -> aster.identity.v1.DeleteAccountSessionRequest
-	6,  // 16: aster.identity.v1.SessionsAPI.ListAccountOrganizations:input_type -> aster.identity.v1.ListAccountOrganizationsRequest
-	8,  // 17: aster.identity.v1.SessionsAPI.IssueOrganizationSignInTicket:input_type -> aster.identity.v1.IssueOrganizationSignInTicketRequest
-	9,  // 18: aster.identity.v1.SessionsAPI.ChangeAccountPassword:input_type -> aster.identity.v1.ChangeAccountPasswordRequest
-	10, // 19: aster.identity.v1.SessionsAPI.InspectAccountPasswordSetup:input_type -> aster.identity.v1.InspectAccountPasswordSetupRequest
-	12, // 20: aster.identity.v1.SessionsAPI.CompleteAccountPasswordSetup:input_type -> aster.identity.v1.CompleteAccountPasswordSetupRequest
-	13, // 21: aster.identity.v1.SessionsAPI.StartOrganizationSignIn:input_type -> aster.identity.v1.StartOrganizationSignInRequest
-	14, // 22: aster.identity.v1.SessionsAPI.CompleteOrganizationSignIn:input_type -> aster.identity.v1.CompleteOrganizationSignInRequest
-	15, // 23: aster.identity.v1.SessionsAPI.GetSignInMethods:input_type -> aster.identity.v1.GetSignInMethodsRequest
-	17, // 24: aster.identity.v1.SessionsAPI.GetMemberSession:input_type -> aster.identity.v1.GetMemberSessionRequest
-	18, // 25: aster.identity.v1.SessionsAPI.CreatePasswordSession:input_type -> aster.identity.v1.CreatePasswordSessionRequest
-	19, // 26: aster.identity.v1.SessionsAPI.LogoutMemberSession:input_type -> aster.identity.v1.LogoutMemberSessionRequest
-	20, // 27: aster.identity.v1.SessionsAPI.InspectPasswordSetup:input_type -> aster.identity.v1.InspectPasswordSetupRequest
-	21, // 28: aster.identity.v1.SessionsAPI.CompletePasswordSetup:input_type -> aster.identity.v1.CompletePasswordSetupRequest
-	22, // 29: aster.identity.v1.SessionsAPI.IssuePasswordSetup:input_type -> aster.identity.v1.IssuePasswordSetupRequest
-	23, // 30: aster.identity.v1.SessionsAPI.ChangeOwnPassword:input_type -> aster.identity.v1.ChangeOwnPasswordRequest
-	35, // 31: aster.identity.v1.SessionsAPI.GetAccountCenter:output_type -> google.api.HttpBody
-	35, // 32: aster.identity.v1.SessionsAPI.GetAccountEnter:output_type -> google.api.HttpBody
-	36, // 33: aster.identity.v1.SessionsAPI.CreateAccountSession:output_type -> google.protobuf.Empty
-	4,  // 34: aster.identity.v1.SessionsAPI.GetAccountSession:output_type -> aster.identity.v1.GetAccountSessionReply
-	36, // 35: aster.identity.v1.SessionsAPI.DeleteAccountSession:output_type -> google.protobuf.Empty
-	7,  // 36: aster.identity.v1.SessionsAPI.ListAccountOrganizations:output_type -> aster.identity.v1.ListAccountOrganizationsReply
-	35, // 37: aster.identity.v1.SessionsAPI.IssueOrganizationSignInTicket:output_type -> google.api.HttpBody
-	36, // 38: aster.identity.v1.SessionsAPI.ChangeAccountPassword:output_type -> google.protobuf.Empty
-	11, // 39: aster.identity.v1.SessionsAPI.InspectAccountPasswordSetup:output_type -> aster.identity.v1.InspectAccountPasswordSetupReply
-	36, // 40: aster.identity.v1.SessionsAPI.CompleteAccountPasswordSetup:output_type -> google.protobuf.Empty
-	36, // 41: aster.identity.v1.SessionsAPI.StartOrganizationSignIn:output_type -> google.protobuf.Empty
-	36, // 42: aster.identity.v1.SessionsAPI.CompleteOrganizationSignIn:output_type -> google.protobuf.Empty
-	16, // 43: aster.identity.v1.SessionsAPI.GetSignInMethods:output_type -> aster.identity.v1.GetSignInMethodsReply
-	37, // 44: aster.identity.v1.SessionsAPI.GetMemberSession:output_type -> aster.identity.v1.MemberSession
-	36, // 45: aster.identity.v1.SessionsAPI.CreatePasswordSession:output_type -> google.protobuf.Empty
-	36, // 46: aster.identity.v1.SessionsAPI.LogoutMemberSession:output_type -> google.protobuf.Empty
-	38, // 47: aster.identity.v1.SessionsAPI.InspectPasswordSetup:output_type -> aster.identity.v1.PasswordSetupInvitation
-	36, // 48: aster.identity.v1.SessionsAPI.CompletePasswordSetup:output_type -> google.protobuf.Empty
-	39, // 49: aster.identity.v1.SessionsAPI.IssuePasswordSetup:output_type -> aster.identity.v1.PasswordSetup
-	36, // 50: aster.identity.v1.SessionsAPI.ChangeOwnPassword:output_type -> google.protobuf.Empty
-	31, // [31:51] is the sub-list for method output_type
-	11, // [11:31] is the sub-list for method input_type
+	5,  // 15: aster.identity.v1.SessionsAPI.RenewAccountSession:input_type -> aster.identity.v1.RenewAccountSessionRequest
+	7,  // 16: aster.identity.v1.SessionsAPI.DeleteAccountSession:input_type -> aster.identity.v1.DeleteAccountSessionRequest
+	8,  // 17: aster.identity.v1.SessionsAPI.ListAccountOrganizations:input_type -> aster.identity.v1.ListAccountOrganizationsRequest
+	10, // 18: aster.identity.v1.SessionsAPI.IssueOrganizationSignInTicket:input_type -> aster.identity.v1.IssueOrganizationSignInTicketRequest
+	11, // 19: aster.identity.v1.SessionsAPI.ChangeAccountPassword:input_type -> aster.identity.v1.ChangeAccountPasswordRequest
+	12, // 20: aster.identity.v1.SessionsAPI.InspectAccountPasswordSetup:input_type -> aster.identity.v1.InspectAccountPasswordSetupRequest
+	14, // 21: aster.identity.v1.SessionsAPI.CompleteAccountPasswordSetup:input_type -> aster.identity.v1.CompleteAccountPasswordSetupRequest
+	15, // 22: aster.identity.v1.SessionsAPI.StartOrganizationSignIn:input_type -> aster.identity.v1.StartOrganizationSignInRequest
+	16, // 23: aster.identity.v1.SessionsAPI.CompleteOrganizationSignIn:input_type -> aster.identity.v1.CompleteOrganizationSignInRequest
+	17, // 24: aster.identity.v1.SessionsAPI.GetSignInMethods:input_type -> aster.identity.v1.GetSignInMethodsRequest
+	19, // 25: aster.identity.v1.SessionsAPI.GetMemberSession:input_type -> aster.identity.v1.GetMemberSessionRequest
+	20, // 26: aster.identity.v1.SessionsAPI.RenewMemberSession:input_type -> aster.identity.v1.RenewMemberSessionRequest
+	21, // 27: aster.identity.v1.SessionsAPI.CreatePasswordSession:input_type -> aster.identity.v1.CreatePasswordSessionRequest
+	22, // 28: aster.identity.v1.SessionsAPI.LogoutMemberSession:input_type -> aster.identity.v1.LogoutMemberSessionRequest
+	23, // 29: aster.identity.v1.SessionsAPI.InspectPasswordSetup:input_type -> aster.identity.v1.InspectPasswordSetupRequest
+	24, // 30: aster.identity.v1.SessionsAPI.CompletePasswordSetup:input_type -> aster.identity.v1.CompletePasswordSetupRequest
+	25, // 31: aster.identity.v1.SessionsAPI.IssuePasswordSetup:input_type -> aster.identity.v1.IssuePasswordSetupRequest
+	26, // 32: aster.identity.v1.SessionsAPI.ChangeOwnPassword:input_type -> aster.identity.v1.ChangeOwnPasswordRequest
+	38, // 33: aster.identity.v1.SessionsAPI.GetAccountCenter:output_type -> google.api.HttpBody
+	38, // 34: aster.identity.v1.SessionsAPI.GetAccountEnter:output_type -> google.api.HttpBody
+	39, // 35: aster.identity.v1.SessionsAPI.CreateAccountSession:output_type -> google.protobuf.Empty
+	4,  // 36: aster.identity.v1.SessionsAPI.GetAccountSession:output_type -> aster.identity.v1.GetAccountSessionReply
+	6,  // 37: aster.identity.v1.SessionsAPI.RenewAccountSession:output_type -> aster.identity.v1.RenewAccountSessionReply
+	39, // 38: aster.identity.v1.SessionsAPI.DeleteAccountSession:output_type -> google.protobuf.Empty
+	9,  // 39: aster.identity.v1.SessionsAPI.ListAccountOrganizations:output_type -> aster.identity.v1.ListAccountOrganizationsReply
+	38, // 40: aster.identity.v1.SessionsAPI.IssueOrganizationSignInTicket:output_type -> google.api.HttpBody
+	39, // 41: aster.identity.v1.SessionsAPI.ChangeAccountPassword:output_type -> google.protobuf.Empty
+	13, // 42: aster.identity.v1.SessionsAPI.InspectAccountPasswordSetup:output_type -> aster.identity.v1.InspectAccountPasswordSetupReply
+	39, // 43: aster.identity.v1.SessionsAPI.CompleteAccountPasswordSetup:output_type -> google.protobuf.Empty
+	39, // 44: aster.identity.v1.SessionsAPI.StartOrganizationSignIn:output_type -> google.protobuf.Empty
+	39, // 45: aster.identity.v1.SessionsAPI.CompleteOrganizationSignIn:output_type -> google.protobuf.Empty
+	18, // 46: aster.identity.v1.SessionsAPI.GetSignInMethods:output_type -> aster.identity.v1.GetSignInMethodsReply
+	40, // 47: aster.identity.v1.SessionsAPI.GetMemberSession:output_type -> aster.identity.v1.MemberSession
+	40, // 48: aster.identity.v1.SessionsAPI.RenewMemberSession:output_type -> aster.identity.v1.MemberSession
+	39, // 49: aster.identity.v1.SessionsAPI.CreatePasswordSession:output_type -> google.protobuf.Empty
+	39, // 50: aster.identity.v1.SessionsAPI.LogoutMemberSession:output_type -> google.protobuf.Empty
+	41, // 51: aster.identity.v1.SessionsAPI.InspectPasswordSetup:output_type -> aster.identity.v1.PasswordSetupInvitation
+	39, // 52: aster.identity.v1.SessionsAPI.CompletePasswordSetup:output_type -> google.protobuf.Empty
+	42, // 53: aster.identity.v1.SessionsAPI.IssuePasswordSetup:output_type -> aster.identity.v1.PasswordSetup
+	39, // 54: aster.identity.v1.SessionsAPI.ChangeOwnPassword:output_type -> google.protobuf.Empty
+	33, // [33:55] is the sub-list for method output_type
+	11, // [11:33] is the sub-list for method input_type
 	11, // [11:11] is the sub-list for extension type_name
 	11, // [11:11] is the sub-list for extension extendee
 	0,  // [0:11] is the sub-list for field type_name
@@ -1972,14 +2178,14 @@ func file_business_identity_v1_sessions_proto_init() {
 	file_business_identity_v1_sessions_proto_msgTypes[1].OneofWrappers = []any{}
 	file_business_identity_v1_sessions_proto_msgTypes[4].OneofWrappers = []any{}
 	file_business_identity_v1_sessions_proto_msgTypes[5].OneofWrappers = []any{}
-	file_business_identity_v1_sessions_proto_msgTypes[8].OneofWrappers = []any{}
-	file_business_identity_v1_sessions_proto_msgTypes[9].OneofWrappers = []any{}
+	file_business_identity_v1_sessions_proto_msgTypes[6].OneofWrappers = []any{}
+	file_business_identity_v1_sessions_proto_msgTypes[7].OneofWrappers = []any{}
+	file_business_identity_v1_sessions_proto_msgTypes[10].OneofWrappers = []any{}
 	file_business_identity_v1_sessions_proto_msgTypes[11].OneofWrappers = []any{}
-	file_business_identity_v1_sessions_proto_msgTypes[16].OneofWrappers = []any{}
-	file_business_identity_v1_sessions_proto_msgTypes[19].OneofWrappers = []any{}
+	file_business_identity_v1_sessions_proto_msgTypes[13].OneofWrappers = []any{}
+	file_business_identity_v1_sessions_proto_msgTypes[18].OneofWrappers = []any{}
+	file_business_identity_v1_sessions_proto_msgTypes[20].OneofWrappers = []any{}
 	file_business_identity_v1_sessions_proto_msgTypes[22].OneofWrappers = []any{}
-	file_business_identity_v1_sessions_proto_msgTypes[23].OneofWrappers = []any{}
-	file_business_identity_v1_sessions_proto_msgTypes[24].OneofWrappers = []any{}
 	file_business_identity_v1_sessions_proto_msgTypes[25].OneofWrappers = []any{}
 	file_business_identity_v1_sessions_proto_msgTypes[26].OneofWrappers = []any{}
 	file_business_identity_v1_sessions_proto_msgTypes[27].OneofWrappers = []any{}
@@ -1990,13 +2196,16 @@ func file_business_identity_v1_sessions_proto_init() {
 	file_business_identity_v1_sessions_proto_msgTypes[32].OneofWrappers = []any{}
 	file_business_identity_v1_sessions_proto_msgTypes[33].OneofWrappers = []any{}
 	file_business_identity_v1_sessions_proto_msgTypes[34].OneofWrappers = []any{}
+	file_business_identity_v1_sessions_proto_msgTypes[35].OneofWrappers = []any{}
+	file_business_identity_v1_sessions_proto_msgTypes[36].OneofWrappers = []any{}
+	file_business_identity_v1_sessions_proto_msgTypes[37].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_business_identity_v1_sessions_proto_rawDesc), len(file_business_identity_v1_sessions_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   35,
+			NumMessages:   38,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

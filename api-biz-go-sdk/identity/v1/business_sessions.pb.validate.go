@@ -18,6 +18,12 @@ func ValidateGetAccountSessionReply(x *GetAccountSessionReply) error {
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateRenewAccountSessionRequest(x *RenewAccountSessionRequest) error { return x.ValidateAll() }
+
+func ValidateRenewAccountSessionReply(x *RenewAccountSessionReply) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateDeleteAccountSessionRequest(x *DeleteAccountSessionRequest) error {
 	return x.ValidateAll()
 }
@@ -65,6 +71,8 @@ func ValidateGetSignInMethodsReply(x *GetSignInMethodsReply) error {
 }
 
 func ValidateGetMemberSessionRequest(x *GetMemberSessionRequest) error { return x.ValidateAll() }
+
+func ValidateRenewMemberSessionRequest(x *RenewMemberSessionRequest) error { return x.ValidateAll() }
 
 func ValidateCreatePasswordSessionRequest(x *CreatePasswordSessionRequest) error {
 	return x.ValidateAll()

@@ -36,6 +36,14 @@ func (x *GetAccountSessionRequest) ValidateAll() error {
 	return sdk.Validate(x, false, true)
 }
 
+func (x *RenewAccountSessionRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *RenewAccountSessionRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
 func (x *DeleteAccountSessionRequest) Validate() error {
 	return sdk.Validate(x, false, false)
 }
@@ -113,6 +121,14 @@ func (x *GetMemberSessionRequest) Validate() error {
 }
 
 func (x *GetMemberSessionRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *RenewMemberSessionRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *RenewMemberSessionRequest) ValidateAll() error {
 	return sdk.Validate(x, false, true)
 }
 
