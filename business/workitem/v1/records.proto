@@ -29,6 +29,10 @@ service BusinessRecordsAPI {
     option (google.api.http) = { get: "/open/v1/projects/{projectId}/workspace" };
     option (aster.common.v1.operation) = { id: "getProjectWorkspace" status: 200 };
   }
+  rpc GroupRecords(GroupRecordsRequest) returns (RecordGroupResult) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records:group" body: "body" };
+    option (aster.common.v1.operation) = { id: "groupRecords" status: 200 };
+  }
   rpc PreviewRecordWorkflowMigration(PreviewRecordWorkflowMigrationRequest) returns (RecordWorkflowMigrationPreview) {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/workflow-migrations:preview" body: "body" };
     option (aster.common.v1.operation) = { id: "previewRecordWorkflowMigration" status: 200 };
@@ -99,6 +103,11 @@ message ReplaceProjectRoleDefaultBindingsRequest {
 
 message GetProjectWorkspaceRequest {
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+}
+
+message GroupRecordsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  RecordGroupInput body = 2;
 }
 
 message PreviewRecordWorkflowMigrationRequest {

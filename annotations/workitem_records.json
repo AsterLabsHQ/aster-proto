@@ -320,6 +320,29 @@
       }
     }
   },
+  "groupRecords": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Count the work items of each group of a query",
+    "description": "Gives a board its columns and a grouped table its group rows. To read the items of a group, send the same query to queryRecords with the group's status, type, assignee or field value, and with an offset. More than 1000 groups return too_many_record_groups. When using a member session cookie, send its CSRF header.",
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "Group sizes in display order, counted in one snapshot."
+    }
+  },
   "queryRecords": {
     "tags": [
       "Records"
