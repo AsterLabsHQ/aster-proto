@@ -7211,11 +7211,11 @@ const file_common_planning_v1_models_proto_rawDesc = "" +
 	"\x04rows\x18\x04 \x03(\v2/.aster.planning.v1.RecordPlanBaselineCompareRowB\x06\xd2\xf3\x18\x02\b\x03R\x04rows\x12\xb2\x01\n" +
 	"\apartial\x18\x05 \x01(\bB\x92\x01\xd2\xf3\x18\x8d\x01\x1a\x8a\x01True when the caller's read scope is permission-filtered, the live plan is truncated, or a snapshotted record has been permanently purged.H\x00R\apartial\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\n" +
 	"\n" +
-	"\b_partial\"\x99\x06\n" +
+	"\b_partial\"\xd3\x06\n" +
 	"\x19RecordPlanSchedulePreview\x12K\n" +
 	"\vpreviewHash\x18\x01 \x01(\tB$\xd2\xf3\x18 \b\x01\"\x1c{\"pattern\":\"^[a-f0-9]{64}$\"}H\x00R\vpreviewHash\x88\x01\x01\x12M\n" +
-	"\x10calendarRevision\x18\x02 \x01(\x03B\x1c\xd2\xf3\x18\x18\b\x02b\x14WorkCalendarRevisionH\x01R\x10calendarRevision\x88\x01\x01\x12>\n" +
-	"\fplanRevision\x18\x03 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x03\"\r{\"minimum\":0}H\x02R\fplanRevision\x88\x01\x01\x12Y\n" +
+	"\x10calendarRevision\x18\x02 \x01(\x03B\x1c\xd2\xf3\x18\x18\b\x02b\x14WorkCalendarRevisionH\x01R\x10calendarRevision\x88\x01\x01\x12x\n" +
+	"\fplanRevision\x18\x03 \x01(\x03BO\xd2\xf3\x18K\b\x03\x1a8Always 0 for a caller without full scheduling authority.\"\r{\"minimum\":0}H\x02R\fplanRevision\x88\x01\x01\x12Y\n" +
 	"\x05items\x18\x04 \x03(\v2).aster.planning.v1.RecordPlanScheduleItemB\x18\xd2\xf3\x18\x14\b\x04\"\x10{\"maxItems\":551}R\x05items:\x8e\x03\xca\xf3\x18\x89\x03\b\x01\"\x84\x03For direct scheduling, previewHash binds the request and scheduling snapshot, including\n" +
 	"dependencies, durations, settings and calendar. It excludes unrelated storage revisions.\n" +
 	"Shared draft publication still checks storage revisions. Apply checks authority and\n" +
@@ -7273,10 +7273,10 @@ const file_common_planning_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"\b_changedB\x11\n" +
 	"\x0f_milestonePhaseB\t\n" +
-	"\a_reason\"\xfc\x03\n" +
+	"\a_reason\"\xb6\x04\n" +
 	"\x1dRecordPlanScheduleApplyResult\x12M\n" +
-	"\x10calendarRevision\x18\x01 \x01(\x03B\x1c\xd2\xf3\x18\x18\b\x01b\x14WorkCalendarRevisionH\x00R\x10calendarRevision\x88\x01\x01\x12>\n" +
-	"\fplanRevision\x18\x02 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x02\"\r{\"minimum\":0}H\x01R\fplanRevision\x88\x01\x01\x12L\n" +
+	"\x10calendarRevision\x18\x01 \x01(\x03B\x1c\xd2\xf3\x18\x18\b\x01b\x14WorkCalendarRevisionH\x00R\x10calendarRevision\x88\x01\x01\x12x\n" +
+	"\fplanRevision\x18\x02 \x01(\x03BO\xd2\xf3\x18K\b\x02\x1a8Always 0 for a caller without full scheduling authority.\"\r{\"minimum\":0}H\x01R\fplanRevision\x88\x01\x01\x12L\n" +
 	"\fchangedCount\x18\x03 \x01(\x03B#\xd2\xf3\x18\x1f\b\x03\"\x1b{\"minimum\":0,\"maximum\":551}H\x02R\fchangedCount\x88\x01\x01\x12\xac\x01\n" +
 	"\rapplicationId\x18\x04 \x01(\tB\x80\x01\xd2\xf3\x18|\x1agReceipt for undoing a successful application. Present only on apply when at least one activity changed.\"\x11{\"format\":\"uuid\"}H\x03R\rapplicationId\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\x13\n" +
 	"\x11_calendarRevisionB\x0f\n" +
