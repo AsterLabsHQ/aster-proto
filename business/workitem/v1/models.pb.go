@@ -4317,6 +4317,8 @@ type RecordGroupInput struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Query         *RecordSetQuery        `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
 	GroupBy       *RecordGroupBy         `protobuf:"bytes,2,opt,name=groupBy,proto3" json:"groupBy,omitempty"`
+	Search        *string                `protobuf:"bytes,3,opt,name=search,proto3,oneof" json:"search,omitempty"`
+	Limit         *int64                 `protobuf:"varint,4,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4363,6 +4365,20 @@ func (x *RecordGroupInput) GetGroupBy() *RecordGroupBy {
 		return x.GroupBy
 	}
 	return nil
+}
+
+func (x *RecordGroupInput) GetSearch() string {
+	if x != nil && x.Search != nil {
+		return *x.Search
+	}
+	return ""
+}
+
+func (x *RecordGroupInput) GetLimit() int64 {
+	if x != nil && x.Limit != nil {
+		return *x.Limit
+	}
+	return 0
 }
 
 type RecordGroupBy struct {
@@ -4424,6 +4440,7 @@ type RecordGroupResult struct {
 	Total          *int64                 `protobuf:"varint,3,opt,name=total,proto3,oneof" json:"total,omitempty"`
 	Unreadable     *int64                 `protobuf:"varint,4,opt,name=unreadable,proto3,oneof" json:"unreadable,omitempty"`
 	Groups         []*RecordGroup         `protobuf:"bytes,5,rep,name=groups,proto3" json:"groups,omitempty"`
+	HasMore        *bool                  `protobuf:"varint,6,opt,name=hasMore,proto3,oneof" json:"hasMore,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -4491,6 +4508,13 @@ func (x *RecordGroupResult) GetGroups() []*RecordGroup {
 		return x.Groups
 	}
 	return nil
+}
+
+func (x *RecordGroupResult) GetHasMore() bool {
+	if x != nil && x.HasMore != nil {
+		return *x.HasMore
+	}
+	return false
 }
 
 type RecordGroup struct {
@@ -10749,10 +10773,14 @@ const file_business_workitem_v1_models_proto_rawDesc = "" +
 	"WorkItemIdH\x00R\x02id\x88\x01\x01\x129\n" +
 	"\brevision\x18\x02 \x01(\tB\x18\xd2\xf3\x18\x14\b\x02b\x10WorkItemRevisionH\x01R\brevision\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\x05\n" +
 	"\x03_idB\v\n" +
-	"\t_revision\"\x8c\x02\n" +
+	"\t_revision\"\xe1\x04\n" +
 	"\x10RecordGroupInput\x12\x8b\x01\n" +
 	"\x05query\x18\x01 \x01(\v2!.aster.workitem.v1.RecordSetQueryBR\xd2\xf3\x18N\x1aLThe items to group. Omit to group every active item. The sort has no effect.R\x05query\x12B\n" +
-	"\agroupBy\x18\x02 \x01(\v2 .aster.workitem.v1.RecordGroupByB\x06\xd2\xf3\x18\x02\b\x01R\agroupBy:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xb1\x04\n" +
+	"\agroupBy\x18\x02 \x01(\v2 .aster.workitem.v1.RecordGroupByB\x06\xd2\xf3\x18\x02\b\x01R\agroupBy\x12\xb6\x01\n" +
+	"\x06search\x18\x03 \x01(\tB\x98\x01\xd2\xf3\x18\x93\x01\x1a~Return only the tags that contain this text, ignoring case. Only for a tags field. The total still counts every matching item.\"\x11{\"maxLength\":200}H\x00R\x06search\x88\x01\x01\x12\x84\x01\n" +
+	"\x05limit\x18\x04 \x01(\x03Bi\xd2\xf3\x18e\x1aEReturn only the first groups. hasMore tells whether there are others.\"\x1c{\"minimum\":1,\"maximum\":1000}H\x01R\x05limit\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\t\n" +
+	"\a_searchB\b\n" +
+	"\x06_limit\"\xb7\x04\n" +
 	"\rRecordGroupBy\x12'\n" +
 	"\afieldId\x18\x01 \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x00R\afieldId\x88\x01\x01\x12N\n" +
 	"\bproperty\x18\x02 \x01(\x0e2-.aster.workitem.v1.RecordGroupBy.PropertyKindH\x01R\bproperty\x88\x01\x01\"\x8b\x01\n" +
@@ -10761,24 +10789,27 @@ const file_business_workitem_v1_models_proto_rawDesc = "" +
 	"\x0fPROPERTY_STATUS\x10\x01\x1a\n" +
 	"\xda\xf3\x18\x06status\x12\x1b\n" +
 	"\rPROPERTY_TYPE\x10\x02\x1a\b\xda\xf3\x18\x04type\x12#\n" +
-	"\x11PROPERTY_ASSIGNEE\x10\x03\x1a\f\xda\xf3\x18\bassignee:\xff\x01\xca\xf3\x18\xfa\x01\b\x01\"\x98\x01A custom field or a built-in property. Custom fields need one effective work item type and a select, multi_select, member, multi_member or boolean kind.*[{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]}]}B\n" +
+	"\x11PROPERTY_ASSIGNEE\x10\x03\x1a\f\xda\xf3\x18\bassignee:\x85\x02\xca\xf3\x18\x80\x02\b\x01\"\x9e\x01A custom field or a built-in property. Custom fields need one effective work item type and a select, multi_select, member, multi_member, boolean or tags kind.*[{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]}]}B\n" +
 	"\n" +
 	"\b_fieldIdB\v\n" +
-	"\t_property\"\xfb\x05\n" +
+	"\t_property\"\xa5\a\n" +
 	"\x11RecordGroupResult\x12=\n" +
 	"\x0econfigRevision\x18\x01 \x01(\x03B\x10\xd2\xf3\x18\f\b\x01b\bRevisionH\x00R\x0econfigRevision\x88\x01\x01\x12F\n" +
 	"\fviewRevision\x18\x02 \x01(\tB\x1d\xd2\xf3\x18\x19b\x17ProjectViewReadRevisionH\x01R\fviewRevision\x88\x01\x01\x12\xac\x01\n" +
 	"\x05total\x18\x03 \x01(\x03B\x90\x01\xd2\xf3\x18\x8b\x01\b\x02\x1axThe number of matching items. An item with several assignees or options counts once here and once in each of its groups.\"\r{\"minimum\":0}H\x02R\x05total\x88\x01\x01\x12\x91\x01\n" +
 	"\n" +
 	"unreadable\x18\x04 \x01(\x03Bl\xd2\xf3\x18h\b\x03\x1aUMatching items whose value of the field the caller cannot read. They are in no group.\"\r{\"minimum\":0}H\x03R\n" +
-	"unreadable\x88\x01\x01\x12\xd6\x01\n" +
-	"\x06groups\x18\x05 \x03(\v2\x1e.aster.workitem.v1.RecordGroupB\x9d\x01\xd2\xf3\x18\x98\x01\b\x04\x1a\x80\x01Groups that have items, in the order of the statuses, types or options, or by member name. The group without a value comes last.\"\x11{\"maxItems\":1000}R\x06groups:\x06\xca\xf3\x18\x02\b\x01B\x11\n" +
+	"unreadable\x88\x01\x01\x12\x96\x02\n" +
+	"\x06groups\x18\x05 \x03(\v2\x1e.aster.workitem.v1.RecordGroupB\xdd\x01\xd2\xf3\x18\xd8\x01\b\x04\x1a\xc0\x01Groups that have items, in the order of the statuses, types or options, or by member name. Tags are ordered by their number of items, the most used first. The group without a value comes last.\"\x11{\"maxItems\":1000}R\x06groups\x12\\\n" +
+	"\ahasMore\x18\x06 \x01(\bB=\xd2\xf3\x189\x1a7True when the limit left out groups. Omitted otherwise.H\x04R\ahasMore\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\x11\n" +
 	"\x0f_configRevisionB\x0f\n" +
 	"\r_viewRevisionB\b\n" +
 	"\x06_totalB\r\n" +
-	"\v_unreadable\"\xd2\x01\n" +
-	"\vRecordGroup\x12w\n" +
-	"\x03key\x18\x01 \x01(\tB`\xd2\xf3\x18\\\x1aZThe status, type, option or member ID, or true or false. Absent for items without a value.H\x00R\x03key\x88\x01\x01\x120\n" +
+	"\v_unreadableB\n" +
+	"\n" +
+	"\b_hasMore\"\xdc\x01\n" +
+	"\vRecordGroup\x12\x80\x01\n" +
+	"\x03key\x18\x01 \x01(\tBi\xd2\xf3\x18e\x1acThe status, type, option or member ID, the tag, or true or false. Absent for items without a value.H\x00R\x03key\x88\x01\x01\x120\n" +
 	"\x05count\x18\x02 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x01\"\r{\"minimum\":1}H\x01R\x05count\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\x06\n" +
 	"\x04_keyB\b\n" +
 	"\x06_count\"\xb6\x01\n" +
@@ -11909,6 +11940,7 @@ func file_business_workitem_v1_models_proto_init() {
 	file_business_workitem_v1_models_proto_msgTypes[33].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[34].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[35].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[36].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[37].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[38].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[39].OneofWrappers = []any{}
