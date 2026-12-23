@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/v1/models.proto sha256: 2dda44c5c89753b1c31b66892a8abd07475d248651015c14476012ef0159a4e0
+// common/v1/models.proto sha256: a4392c02c9b197d98eb6aafd52acfb845cd4fc5d142f4707b76e1b36dbbc5328
 // source: api-biz-go-sdk/common/v1/common_models.proto
 
 package commonv1
@@ -400,9 +400,24 @@ const RecordQueryFilter_OPERATOR_GTE = v1.RecordQueryFilter_OPERATOR_GTE
 const RecordQueryFilter_OPERATOR_CONTAINS = v1.RecordQueryFilter_OPERATOR_CONTAINS
 const RecordQueryFilter_OPERATOR_IS_EMPTY = v1.RecordQueryFilter_OPERATOR_IS_EMPTY
 const RecordQueryFilter_OPERATOR_IS_SET = v1.RecordQueryFilter_OPERATOR_IS_SET
+const RecordQueryFilter_OPERATOR_ANY_OF = v1.RecordQueryFilter_OPERATOR_ANY_OF
+const RecordQueryFilter_OPERATOR_NONE_OF = v1.RecordQueryFilter_OPERATOR_NONE_OF
+const RecordQueryFilter_OPERATOR_ALL_OF = v1.RecordQueryFilter_OPERATOR_ALL_OF
+const RecordQueryFilter_OPERATOR_NOT_CONTAINS = v1.RecordQueryFilter_OPERATOR_NOT_CONTAINS
+const RecordQueryFilter_OPERATOR_WITHIN = v1.RecordQueryFilter_OPERATOR_WITHIN
 
 var RecordQueryFilter_OperatorKind_name = v1.RecordQueryFilter_OperatorKind_name
 var RecordQueryFilter_OperatorKind_value = v1.RecordQueryFilter_OperatorKind_value
+
+type RelativeDateRange_UnitKind = v1.RelativeDateRange_UnitKind
+
+const RelativeDateRange_UNIT_UNSPECIFIED = v1.RelativeDateRange_UNIT_UNSPECIFIED
+const RelativeDateRange_UNIT_DAY = v1.RelativeDateRange_UNIT_DAY
+const RelativeDateRange_UNIT_WEEK = v1.RelativeDateRange_UNIT_WEEK
+const RelativeDateRange_UNIT_MONTH = v1.RelativeDateRange_UNIT_MONTH
+
+var RelativeDateRange_UnitKind_name = v1.RelativeDateRange_UnitKind_name
+var RelativeDateRange_UnitKind_value = v1.RelativeDateRange_UnitKind_value
 
 type NodeScheduleMode_ValueKind = v1.NodeScheduleMode_ValueKind
 
@@ -547,6 +562,7 @@ type PanoramaQueryFilter = v1.PanoramaQueryFilter
 type RecordQuerySort = v1.RecordQuerySort
 type RecordQueryFormulaSort = v1.RecordQueryFormulaSort
 type RecordQueryFilter = v1.RecordQueryFilter
+type RelativeDateRange = v1.RelativeDateRange
 type BusinessLineFilter = v1.BusinessLineFilter
 type RecordTreePage = v1.RecordTreePage
 type RecordTreePageFields = v1.RecordTreePageFields

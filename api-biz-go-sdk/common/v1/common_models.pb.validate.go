@@ -244,6 +244,8 @@ func ValidateRecordQueryFormulaSort(x *RecordQueryFormulaSort) error {
 
 func ValidateRecordQueryFilter(x *RecordQueryFilter) error { return sdk.Validate(x, false, true) }
 
+func ValidateRelativeDateRange(x *RelativeDateRange) error { return sdk.Validate(x, false, true) }
+
 func ValidateBusinessLineFilter(x *BusinessLineFilter) error { return sdk.Validate(x, false, true) }
 
 func ValidateRecordTreePage(x *RecordTreePage) error { return sdk.Validate(x, false, true) }
