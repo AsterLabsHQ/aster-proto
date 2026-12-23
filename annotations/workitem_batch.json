@@ -198,6 +198,29 @@
       "description": "The direct transitions of each requested item."
     }
   },
+  "rankRecords": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Move work items in the project's saved order",
+    "description": "Places the items next to an anchor item. The caller needs write access to the project and must see every item and the anchor. The order is shared by everyone in the project and appears in queries that sort by the property manual. It is not part of an item's revision or history. A missing or hidden anchor returns stale_record_placement and changes nothing. When two people move items at the same time, the last command wins. Browser session requests require the current CSRF token.\n",
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The items are at the requested place."
+    }
+  },
   "previewRecordBatchNodeAction": {
     "tags": [
       "Records"

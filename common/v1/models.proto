@@ -1128,6 +1128,7 @@ message RecordQueryFieldSort {
     PROPERTY_UPDATED_AT = 5 [(aster.common.v1.spelling) = "updated_at"];
     PROPERTY_START_DATE = 6 [(aster.common.v1.spelling) = "start_date"];
     PROPERTY_DUE_DATE = 7 [(aster.common.v1.spelling) = "due_date"];
+    PROPERTY_MANUAL = 8 [(aster.common.v1.spelling) = "manual"];
   }
 
   enum DirectionKind {
@@ -1137,7 +1138,7 @@ message RecordQueryFieldSort {
   }
 
   optional string fieldId = 1 [(aster.common.v1.member) = { alias: "Id" }];
-  optional PropertyKind property = 2 [(aster.common.v1.member) = { description: "number is the project-local work item number. status follows todo, in_progress and done, then the order in the work item's workflow. start_date and due_date are the planned dates." }];
+  optional PropertyKind property = 2 [(aster.common.v1.member) = { description: "number is the project-local work item number. status follows todo, in_progress and done, then the order in the work item's workflow. start_date and due_date are the planned dates. manual is the project's saved order, which rankRecords changes; new items come last in it." }];
   optional DirectionKind direction = 3 [(aster.common.v1.member) = { required: 1 }];
 }
 

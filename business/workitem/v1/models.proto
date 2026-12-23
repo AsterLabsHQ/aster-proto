@@ -487,6 +487,21 @@ message RecordBatchTransitionInput {
   optional int64 expectedConfigRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
   repeated RecordBatchTransitionItem items = 2 [(aster.common.v1.member) = { required: 2 description: "Each work item ID may occur once." rules: "{\"minItems\":1,\"maxItems\":50}" }];
   optional string previewHash = 3 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
+  RecordPlacement placement = 4 [(aster.common.v1.member) = { description: "Also moves the items, in the order given here, to this place in the project's saved order. The status and the order change together or not at all." }];
+}
+
+message RecordPlacement {
+  option (aster.common.v1.model) = { component: true description: "A place next to another work item in the project's saved order. The order covers all items of the project, so the anchor can be in another status or outside the current filter." rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"beforeId\"]},{\"required\":[\"afterId\"]}]}" };
+
+  optional string beforeId = 1 [(aster.common.v1.member) = { alias: "WorkItemId" }];
+  optional string afterId = 2 [(aster.common.v1.member) = { alias: "WorkItemId" }];
+}
+
+message RecordRankInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated aster.common.v1.WorkItemId recordIds = 1 [(aster.common.v1.member) = { required: 1 description: "The items to move, in the order they take. The anchor cannot be one of them." rules: "{\"minItems\":1,\"maxItems\":50,\"uniqueItems\":true}" }];
+  RecordPlacement placement = 2 [(aster.common.v1.member) = { required: 2 }];
 }
 
 message RecordBatchTransitionItem {
