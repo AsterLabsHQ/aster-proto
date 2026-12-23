@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/v1/models.proto sha256: 80fa5f2f33db3c384861f3141b7c18267b17182fb133a0d5472c3017b21c4a66
+// common/v1/models.proto sha256: c6d34cdb3b16d1e7509fd06d0dfadf3a15490767e890e042bbafd5673ea893c6
 // source: api-open-go-sdk/common/v1/common_models.proto
 
 package commonv1
@@ -138,6 +138,23 @@ const TaskScheduleDirection_VALUE_BACKWARD = v1.TaskScheduleDirection_VALUE_BACK
 
 var TaskScheduleDirection_ValueKind_name = v1.TaskScheduleDirection_ValueKind_name
 var TaskScheduleDirection_ValueKind_value = v1.TaskScheduleDirection_ValueKind_value
+
+type FieldOption_ColorKind = v1.FieldOption_ColorKind
+
+const FieldOption_COLOR_UNSPECIFIED = v1.FieldOption_COLOR_UNSPECIFIED
+const FieldOption_COLOR_GRAY = v1.FieldOption_COLOR_GRAY
+const FieldOption_COLOR_RED = v1.FieldOption_COLOR_RED
+const FieldOption_COLOR_ORANGE = v1.FieldOption_COLOR_ORANGE
+const FieldOption_COLOR_YELLOW = v1.FieldOption_COLOR_YELLOW
+const FieldOption_COLOR_GREEN = v1.FieldOption_COLOR_GREEN
+const FieldOption_COLOR_TEAL = v1.FieldOption_COLOR_TEAL
+const FieldOption_COLOR_BLUE = v1.FieldOption_COLOR_BLUE
+const FieldOption_COLOR_PURPLE = v1.FieldOption_COLOR_PURPLE
+const FieldOption_COLOR_PINK = v1.FieldOption_COLOR_PINK
+const FieldOption_COLOR_BROWN = v1.FieldOption_COLOR_BROWN
+
+var FieldOption_ColorKind_name = v1.FieldOption_ColorKind_name
+var FieldOption_ColorKind_value = v1.FieldOption_ColorKind_value
 
 type WorkflowStatus_CategoryKind = v1.WorkflowStatus_CategoryKind
 

@@ -10836,9 +10836,9 @@ const file_business_workitem_v1_models_proto_rawDesc = "" +
 	"\v_archivedAt\"\x8e\x01\n" +
 	"\x1cRecordRecycleBinRestoreInput\x129\n" +
 	"\brevision\x18\x01 \x01(\tB\x18\xd2\xf3\x18\x14\b\x01b\x10WorkItemRevisionH\x00R\brevision\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
-	"\t_revision\"\xf3\x01\n" +
+	"\t_revision\"\xc1\x03\n" +
 	"\x11RecordCommentBody\x120\n" +
-	"\x05value\x18\x01 \x01(\tB\x15\xd2\xf3\x18\x11\"\x0f{\"minLength\":1}H\x00R\x05value\x88\x01\x01:\xa1\x01\xca\xf3\x18\x9c\x01\b\x01\x10\x01\"\x95\x01Markdown source, 1 to 16000 UTF-8 bytes after trimming outer whitespace. Internal line breaks and tabs are retained. The NUL character is disallowed.B\b\n" +
+	"\x05value\x18\x01 \x01(\tB\x15\xd2\xf3\x18\x11\"\x0f{\"minLength\":1}H\x00R\x05value\x88\x01\x01:\xef\x02\xca\xf3\x18\xea\x02\b\x01\x10\x01\"\xe3\x02Markdown source, 1 to 16000 UTF-8 bytes after trimming outer whitespace. Internal line breaks and tabs are retained. The NUL character is disallowed. Write a mention as the Markdown link [name](aster:member/<member ID>) and list the same member in mentionMemberIds. The server does not read mentions from the text, and it notifies only the listed members.B\b\n" +
 	"\x06_value\"~\n" +
 	"\x1dRecordCommentMentionMemberIds\x12S\n" +
 	"\x05value\x18\x01 \x03(\v2\x13.aster.common.v1.IdB(\xd2\xf3\x18$\"\"{\"maxItems\":20,\"uniqueItems\":true}R\x05value:\b\xca\xf3\x18\x04\b\x01\x10\x01\"\xf2\x03\n" +

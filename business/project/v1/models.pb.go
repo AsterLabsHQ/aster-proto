@@ -3494,6 +3494,55 @@ func (ProjectDefinitionChangeAction_ValueKind) EnumDescriptor() ([]byte, []int) 
 	return file_business_project_v1_models_proto_rawDescGZIP(), []int{152, 0}
 }
 
+type ProjectMember_KindKind int32
+
+const (
+	ProjectMember_KIND_UNSPECIFIED ProjectMember_KindKind = 0
+	ProjectMember_KIND_HUMAN       ProjectMember_KindKind = 1
+	ProjectMember_KIND_AGENT       ProjectMember_KindKind = 2
+)
+
+// Enum value maps for ProjectMember_KindKind.
+var (
+	ProjectMember_KindKind_name = map[int32]string{
+		0: "KIND_UNSPECIFIED",
+		1: "KIND_HUMAN",
+		2: "KIND_AGENT",
+	}
+	ProjectMember_KindKind_value = map[string]int32{
+		"KIND_UNSPECIFIED": 0,
+		"KIND_HUMAN":       1,
+		"KIND_AGENT":       2,
+	}
+)
+
+func (x ProjectMember_KindKind) Enum() *ProjectMember_KindKind {
+	p := new(ProjectMember_KindKind)
+	*p = x
+	return p
+}
+
+func (x ProjectMember_KindKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ProjectMember_KindKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_project_v1_models_proto_enumTypes[62].Descriptor()
+}
+
+func (ProjectMember_KindKind) Type() protoreflect.EnumType {
+	return &file_business_project_v1_models_proto_enumTypes[62]
+}
+
+func (x ProjectMember_KindKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ProjectMember_KindKind.Descriptor instead.
+func (ProjectMember_KindKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_project_v1_models_proto_rawDescGZIP(), []int{168, 0}
+}
+
 type TemplateSimulationDeliverableOutcomes_ValueEntryValueValue_ValueKind int32
 
 const (
@@ -3530,11 +3579,11 @@ func (x TemplateSimulationDeliverableOutcomes_ValueEntryValueValue_ValueKind) St
 }
 
 func (TemplateSimulationDeliverableOutcomes_ValueEntryValueValue_ValueKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_project_v1_models_proto_enumTypes[62].Descriptor()
+	return file_business_project_v1_models_proto_enumTypes[63].Descriptor()
 }
 
 func (TemplateSimulationDeliverableOutcomes_ValueEntryValueValue_ValueKind) Type() protoreflect.EnumType {
-	return &file_business_project_v1_models_proto_enumTypes[62]
+	return &file_business_project_v1_models_proto_enumTypes[63]
 }
 
 func (x TemplateSimulationDeliverableOutcomes_ValueEntryValueValue_ValueKind) Number() protoreflect.EnumNumber {
@@ -16320,10 +16369,11 @@ func (x *ProjectPermissionPreview) GetRecord() *ProjectPermissionPreview_RecordV
 }
 
 type ProjectMember struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            *string                `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	Name          *string                `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	Role          *v11.ProjectRole       `protobuf:"bytes,3,opt,name=role,proto3" json:"role,omitempty"`
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Id            *string                 `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	Name          *string                 `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	Role          *v11.ProjectRole        `protobuf:"bytes,3,opt,name=role,proto3" json:"role,omitempty"`
+	Kind          *ProjectMember_KindKind `protobuf:"varint,4,opt,name=kind,proto3,enum=aster.project.v1.ProjectMember_KindKind,oneof" json:"kind,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -16377,6 +16427,13 @@ func (x *ProjectMember) GetRole() *v11.ProjectRole {
 		return x.Role
 	}
 	return nil
+}
+
+func (x *ProjectMember) GetKind() ProjectMember_KindKind {
+	if x != nil && x.Kind != nil {
+		return *x.Kind
+	}
+	return ProjectMember_KIND_UNSPECIFIED
 }
 
 type MetricDigestChartRef struct {
@@ -22569,14 +22626,22 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\x0f_configRevisionB\v\n" +
 	"\t_memberIdB\t\n" +
 	"\a_typeIdB\v\n" +
-	"\t_recordId\"\xa3\x01\n" +
+	"\t_recordId\"\xcf\x02\n" +
 	"\rProjectMember\x12\x1f\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\x04name\x18\x02 \x01(\tB\x06\xd2\xf3\x18\x02\b\x02H\x01R\x04name\x88\x01\x01\x128\n" +
-	"\x04role\x18\x03 \x01(\v2\x1c.aster.common.v1.ProjectRoleB\x06\xd2\xf3\x18\x02\b\x03R\x04role:\x06\xca\xf3\x18\x02\b\x01B\x05\n" +
+	"\x04role\x18\x03 \x01(\v2\x1c.aster.common.v1.ProjectRoleB\x06\xd2\xf3\x18\x02\b\x03R\x04role\x12I\n" +
+	"\x04kind\x18\x04 \x01(\x0e2(.aster.project.v1.ProjectMember.KindKindB\x06\xd2\xf3\x18\x02\b\x04H\x02R\x04kind\x88\x01\x01\"V\n" +
+	"\bKindKind\x12\x14\n" +
+	"\x10KIND_UNSPECIFIED\x10\x00\x12\x19\n" +
+	"\n" +
+	"KIND_HUMAN\x10\x01\x1a\t\xda\xf3\x18\x05human\x12\x19\n" +
+	"\n" +
+	"KIND_AGENT\x10\x02\x1a\t\xda\xf3\x18\x05agent:\x06\xca\xf3\x18\x02\b\x01B\x05\n" +
 	"\x03_idB\a\n" +
-	"\x05_name\"\xaf\x01\n" +
+	"\x05_nameB\a\n" +
+	"\x05_kind\"\xaf\x01\n" +
 	"\x14MetricDigestChartRef\x12;\n" +
 	"\x04base\x18\x01 \x01(\v2\x1f.aster.common.v1.MetricChartRefB\x06\xd2\xf3\x18\x020\x01R\x04base:Z\xca\xf3\x18V\b\x01\x18\x01*P{\"properties\":{\"kind\":{\"enum\":[\"panorama_view\",\"project_view\",\"metric_board\"]}}}\"\xb2\x06\n" +
 	"%TemplateSimulationDeliverableOutcomes\x12\xa7\x01\n" +
@@ -22613,7 +22678,7 @@ func file_business_project_v1_models_proto_rawDescGZIP() []byte {
 	return file_business_project_v1_models_proto_rawDescData
 }
 
-var file_business_project_v1_models_proto_enumTypes = make([]protoimpl.EnumInfo, 63)
+var file_business_project_v1_models_proto_enumTypes = make([]protoimpl.EnumInfo, 64)
 var file_business_project_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 243)
 var file_business_project_v1_models_proto_goTypes = []any{
 	(PermissionGroupUsageSourceKind_ValueKind)(0),                                             // 0: aster.project.v1.PermissionGroupUsageSourceKind.ValueKind
@@ -22678,657 +22743,659 @@ var file_business_project_v1_models_proto_goTypes = []any{
 	(ProjectWorkflowUpgradeStatus_ItemsItemValue_StatusKind)(0),                               // 59: aster.project.v1.ProjectWorkflowUpgradeStatus.ItemsItemValue.StatusKind
 	(ProjectDefinitionChangeKind_ValueKind)(0),                                                // 60: aster.project.v1.ProjectDefinitionChangeKind.ValueKind
 	(ProjectDefinitionChangeAction_ValueKind)(0),                                              // 61: aster.project.v1.ProjectDefinitionChangeAction.ValueKind
-	(TemplateSimulationDeliverableOutcomes_ValueEntryValueValue_ValueKind)(0),                 // 62: aster.project.v1.TemplateSimulationDeliverableOutcomes.ValueEntryValueValue.ValueKind
-	(*PermissionGroupUsageSourceKind)(nil),                                                    // 63: aster.project.v1.PermissionGroupUsageSourceKind
-	(*PermissionGroupUsageReference)(nil),                                                     // 64: aster.project.v1.PermissionGroupUsageReference
-	(*PermissionGroupUsageSource)(nil),                                                        // 65: aster.project.v1.PermissionGroupUsageSource
-	(*PermissionGroupUsagePage)(nil),                                                          // 66: aster.project.v1.PermissionGroupUsagePage
-	(*PermissionGroupHistoricalReference)(nil),                                                // 67: aster.project.v1.PermissionGroupHistoricalReference
-	(*PermissionGroupHistoricalUsagePage)(nil),                                                // 68: aster.project.v1.PermissionGroupHistoricalUsagePage
-	(*OrganizationDepartmentOption)(nil),                                                      // 69: aster.project.v1.OrganizationDepartmentOption
-	(*MemberNotification)(nil),                                                                // 70: aster.project.v1.MemberNotification
-	(*MemberSpaceAccessNotification)(nil),                                                     // 71: aster.project.v1.MemberSpaceAccessNotification
-	(*MemberAutomationWorkItemNotification)(nil),                                              // 72: aster.project.v1.MemberAutomationWorkItemNotification
-	(*MemberFollowedWorkItemNotification)(nil),                                                // 73: aster.project.v1.MemberFollowedWorkItemNotification
-	(*MemberCommentMentionNotification)(nil),                                                  // 74: aster.project.v1.MemberCommentMentionNotification
-	(*MemberMetricDigestNotification)(nil),                                                    // 75: aster.project.v1.MemberMetricDigestNotification
-	(*MemberRecordImportNotification)(nil),                                                    // 76: aster.project.v1.MemberRecordImportNotification
-	(*MemberAgentNotification)(nil),                                                           // 77: aster.project.v1.MemberAgentNotification
-	(*MemberNodeConsentRevokedNotification)(nil),                                              // 78: aster.project.v1.MemberNodeConsentRevokedNotification
-	(*MemberNotificationActor)(nil),                                                           // 79: aster.project.v1.MemberNotificationActor
-	(*MemberNotificationRule)(nil),                                                            // 80: aster.project.v1.MemberNotificationRule
-	(*NotificationContent)(nil),                                                               // 81: aster.project.v1.NotificationContent
-	(*NotificationMetricDigest)(nil),                                                          // 82: aster.project.v1.NotificationMetricDigest
-	(*NotificationMetricDigestChart)(nil),                                                     // 83: aster.project.v1.NotificationMetricDigestChart
-	(*NotificationAction)(nil),                                                                // 84: aster.project.v1.NotificationAction
-	(*NotificationLink)(nil),                                                                  // 85: aster.project.v1.NotificationLink
-	(*MemberNotificationPage)(nil),                                                            // 86: aster.project.v1.MemberNotificationPage
-	(*NotificationChannelKind)(nil),                                                           // 87: aster.project.v1.NotificationChannelKind
-	(*NotificationChannelId)(nil),                                                             // 88: aster.project.v1.NotificationChannelId
-	(*NotificationChannel)(nil),                                                               // 89: aster.project.v1.NotificationChannel
-	(*NotificationChannelList)(nil),                                                           // 90: aster.project.v1.NotificationChannelList
-	(*NotificationChannelChoice)(nil),                                                         // 91: aster.project.v1.NotificationChannelChoice
-	(*NotificationChannelChoiceList)(nil),                                                     // 92: aster.project.v1.NotificationChannelChoiceList
-	(*NotificationChannelEndpoint)(nil),                                                       // 93: aster.project.v1.NotificationChannelEndpoint
-	(*NotificationChannelSigningSecret)(nil),                                                  // 94: aster.project.v1.NotificationChannelSigningSecret
-	(*CreateNotificationChannelInput)(nil),                                                    // 95: aster.project.v1.CreateNotificationChannelInput
-	(*UpdateNotificationChannelInput)(nil),                                                    // 96: aster.project.v1.UpdateNotificationChannelInput
-	(*NotificationChannelResult)(nil),                                                         // 97: aster.project.v1.NotificationChannelResult
-	(*SpaceAccessApproverMemberIds)(nil),                                                      // 98: aster.project.v1.SpaceAccessApproverMemberIds
-	(*SpaceAccessPolicy)(nil),                                                                 // 99: aster.project.v1.SpaceAccessPolicy
-	(*ReplaceSpaceAccessPolicy)(nil),                                                          // 100: aster.project.v1.ReplaceSpaceAccessPolicy
-	(*SpaceAccessRequestStatus)(nil),                                                          // 101: aster.project.v1.SpaceAccessRequestStatus
-	(*SpaceAccessRequest)(nil),                                                                // 102: aster.project.v1.SpaceAccessRequest
-	(*SpaceAccessRequestPage)(nil),                                                            // 103: aster.project.v1.SpaceAccessRequestPage
-	(*SubmitSpaceAccessRequest)(nil),                                                          // 104: aster.project.v1.SubmitSpaceAccessRequest
-	(*DecideSpaceAccessRequest)(nil),                                                          // 105: aster.project.v1.DecideSpaceAccessRequest
-	(*SpaceDepartmentGrants)(nil),                                                             // 106: aster.project.v1.SpaceDepartmentGrants
-	(*SpaceUserGroupDirectory)(nil),                                                           // 107: aster.project.v1.SpaceUserGroupDirectory
-	(*SpaceRole)(nil),                                                                         // 108: aster.project.v1.SpaceRole
-	(*Space)(nil),                                                                             // 109: aster.project.v1.Space
-	(*SpaceIconKey)(nil),                                                                      // 110: aster.project.v1.SpaceIconKey
-	(*SpaceBaseTimeZone)(nil),                                                                 // 111: aster.project.v1.SpaceBaseTimeZone
-	(*RecycleSpaceInput)(nil),                                                                 // 112: aster.project.v1.RecycleSpaceInput
-	(*SpaceRecycleBinEntry)(nil),                                                              // 113: aster.project.v1.SpaceRecycleBinEntry
-	(*SpaceRecycleBinPage)(nil),                                                               // 114: aster.project.v1.SpaceRecycleBinPage
-	(*SpaceSettings)(nil),                                                                     // 115: aster.project.v1.SpaceSettings
-	(*UpdateSpaceSettings)(nil),                                                               // 116: aster.project.v1.UpdateSpaceSettings
-	(*ReplaceBusinessLineDirectory)(nil),                                                      // 117: aster.project.v1.ReplaceBusinessLineDirectory
-	(*BusinessLineNodeGrants)(nil),                                                            // 118: aster.project.v1.BusinessLineNodeGrants
-	(*ReplaceBusinessLineNodeGrants)(nil),                                                     // 119: aster.project.v1.ReplaceBusinessLineNodeGrants
-	(*BusinessLineNodeGrantEntries)(nil),                                                      // 120: aster.project.v1.BusinessLineNodeGrantEntries
-	(*SpaceMember)(nil),                                                                       // 121: aster.project.v1.SpaceMember
-	(*SpaceAuditTimestamp)(nil),                                                               // 122: aster.project.v1.SpaceAuditTimestamp
-	(*SpaceAuditActor)(nil),                                                                   // 123: aster.project.v1.SpaceAuditActor
-	(*SpaceAuditResource)(nil),                                                                // 124: aster.project.v1.SpaceAuditResource
-	(*SpaceAuditEntry)(nil),                                                                   // 125: aster.project.v1.SpaceAuditEntry
-	(*SpaceAuditPage)(nil),                                                                    // 126: aster.project.v1.SpaceAuditPage
-	(*SpaceAuditDetail)(nil),                                                                  // 127: aster.project.v1.SpaceAuditDetail
-	(*ProjectConfigurationAuditActor)(nil),                                                    // 128: aster.project.v1.ProjectConfigurationAuditActor
-	(*ProjectConfigurationAuditEntry)(nil),                                                    // 129: aster.project.v1.ProjectConfigurationAuditEntry
-	(*ProjectConfigurationAuditPage)(nil),                                                     // 130: aster.project.v1.ProjectConfigurationAuditPage
-	(*ProjectConfigurationAuditDetail)(nil),                                                   // 131: aster.project.v1.ProjectConfigurationAuditDetail
-	(*AutomationTrigger)(nil),                                                                 // 132: aster.project.v1.AutomationTrigger
-	(*AutomationSchedule)(nil),                                                                // 133: aster.project.v1.AutomationSchedule
-	(*AutomationCollectionSchedule)(nil),                                                      // 134: aster.project.v1.AutomationCollectionSchedule
-	(*AutomationCollectionFilter)(nil),                                                        // 135: aster.project.v1.AutomationCollectionFilter
-	(*AutomationCollectionFilterIds)(nil),                                                     // 136: aster.project.v1.AutomationCollectionFilterIds
-	(*AutomationCollectionDateWindowFilter)(nil),                                              // 137: aster.project.v1.AutomationCollectionDateWindowFilter
-	(*AutomationDeadline)(nil),                                                                // 138: aster.project.v1.AutomationDeadline
-	(*AutomationDeadlineRecurrence)(nil),                                                      // 139: aster.project.v1.AutomationDeadlineRecurrence
-	(*AutomationDwell)(nil),                                                                   // 140: aster.project.v1.AutomationDwell
-	(*AutomationConditions)(nil),                                                              // 141: aster.project.v1.AutomationConditions
-	(*AutomationAction)(nil),                                                                  // 142: aster.project.v1.AutomationAction
-	(*NotificationTemplate)(nil),                                                              // 143: aster.project.v1.NotificationTemplate
-	(*AutomationNotificationRecipient)(nil),                                                   // 144: aster.project.v1.AutomationNotificationRecipient
-	(*AutomationTemplateFields)(nil),                                                          // 145: aster.project.v1.AutomationTemplateFields
-	(*AutomationTemplate)(nil),                                                                // 146: aster.project.v1.AutomationTemplate
-	(*AutomationRuleInput)(nil),                                                               // 147: aster.project.v1.AutomationRuleInput
-	(*AutomationRule)(nil),                                                                    // 148: aster.project.v1.AutomationRule
-	(*AutomationPreviewInput)(nil),                                                            // 149: aster.project.v1.AutomationPreviewInput
-	(*AutomationPreview)(nil),                                                                 // 150: aster.project.v1.AutomationPreview
-	(*AutomationNotificationRecipientResolution)(nil),                                         // 151: aster.project.v1.AutomationNotificationRecipientResolution
-	(*AutomationRun)(nil),                                                                     // 152: aster.project.v1.AutomationRun
-	(*NotificationChannelDeliveryReceipt)(nil),                                                // 153: aster.project.v1.NotificationChannelDeliveryReceipt
-	(*AutomationCollectionPreview)(nil),                                                       // 154: aster.project.v1.AutomationCollectionPreview
-	(*AutomationCollectionSample)(nil),                                                        // 155: aster.project.v1.AutomationCollectionSample
-	(*AutomationCollectionBatchPage)(nil),                                                     // 156: aster.project.v1.AutomationCollectionBatchPage
-	(*AutomationCollectionBatch)(nil),                                                         // 157: aster.project.v1.AutomationCollectionBatch
-	(*ProjectRecycleBinEntry)(nil),                                                            // 158: aster.project.v1.ProjectRecycleBinEntry
-	(*ProjectRecycleBinPage)(nil),                                                             // 159: aster.project.v1.ProjectRecycleBinPage
-	(*CreateProject)(nil),                                                                     // 160: aster.project.v1.CreateProject
-	(*TemplateConfigurationSummary)(nil),                                                      // 161: aster.project.v1.TemplateConfigurationSummary
-	(*ProjectCreationPreview)(nil),                                                            // 162: aster.project.v1.ProjectCreationPreview
-	(*ProjectTemplate)(nil),                                                                   // 163: aster.project.v1.ProjectTemplate
-	(*CreateTemplate)(nil),                                                                    // 164: aster.project.v1.CreateTemplate
-	(*TemplateRecycleBinPage)(nil),                                                            // 165: aster.project.v1.TemplateRecycleBinPage
-	(*TemplateRecycleBinEntry)(nil),                                                           // 166: aster.project.v1.TemplateRecycleBinEntry
-	(*ProjectTemplateRevision)(nil),                                                           // 167: aster.project.v1.ProjectTemplateRevision
-	(*ProjectTemplateDraftSummary)(nil),                                                       // 168: aster.project.v1.ProjectTemplateDraftSummary
-	(*ProjectTemplateDefinition)(nil),                                                         // 169: aster.project.v1.ProjectTemplateDefinition
-	(*ProjectTemplateDraft)(nil),                                                              // 170: aster.project.v1.ProjectTemplateDraft
-	(*TemplateCapturePreviewHash)(nil),                                                        // 171: aster.project.v1.TemplateCapturePreviewHash
-	(*ProjectTemplateCapturePreview)(nil),                                                     // 172: aster.project.v1.ProjectTemplateCapturePreview
-	(*ProjectTemplatePublicationPreview)(nil),                                                 // 173: aster.project.v1.ProjectTemplatePublicationPreview
-	(*TemplatePublicationLocation)(nil),                                                       // 174: aster.project.v1.TemplatePublicationLocation
-	(*TemplateSimulationValues)(nil),                                                          // 175: aster.project.v1.TemplateSimulationValues
-	(*TemplateSimulationInput)(nil),                                                           // 176: aster.project.v1.TemplateSimulationInput
-	(*DefinitionSimulationInput)(nil),                                                         // 177: aster.project.v1.DefinitionSimulationInput
-	(*TemplateSimulationStep)(nil),                                                            // 178: aster.project.v1.TemplateSimulationStep
-	(*TemplateSimulationIssue)(nil),                                                           // 179: aster.project.v1.TemplateSimulationIssue
-	(*TemplateSimulationResult)(nil),                                                          // 180: aster.project.v1.TemplateSimulationResult
-	(*ProjectTemplateRelease)(nil),                                                            // 181: aster.project.v1.ProjectTemplateRelease
-	(*ProjectTemplateImportComponentKind)(nil),                                                // 182: aster.project.v1.ProjectTemplateImportComponentKind
-	(*ProjectTemplateImportReference)(nil),                                                    // 183: aster.project.v1.ProjectTemplateImportReference
-	(*ProjectTemplateImportRename)(nil),                                                       // 184: aster.project.v1.ProjectTemplateImportRename
-	(*ProjectTemplateImportOptions)(nil),                                                      // 185: aster.project.v1.ProjectTemplateImportOptions
-	(*ProjectTemplateUpgradeProject)(nil),                                                     // 186: aster.project.v1.ProjectTemplateUpgradeProject
-	(*ProjectTemplateUpgradeOptions)(nil),                                                     // 187: aster.project.v1.ProjectTemplateUpgradeOptions
-	(*ProjectTemplateUpgradeInput)(nil),                                                       // 188: aster.project.v1.ProjectTemplateUpgradeInput
-	(*ApplyProjectTemplateUpgradeInput)(nil),                                                  // 189: aster.project.v1.ApplyProjectTemplateUpgradeInput
-	(*ProjectTemplateUpgradeChange)(nil),                                                      // 190: aster.project.v1.ProjectTemplateUpgradeChange
-	(*ProjectTemplateUpgradeEntry)(nil),                                                       // 191: aster.project.v1.ProjectTemplateUpgradeEntry
-	(*ProjectTemplateUpgradeResult)(nil),                                                      // 192: aster.project.v1.ProjectTemplateUpgradeResult
-	(*ProjectTemplateImportInput)(nil),                                                        // 193: aster.project.v1.ProjectTemplateImportInput
-	(*ProjectTemplateImportCommit)(nil),                                                       // 194: aster.project.v1.ProjectTemplateImportCommit
-	(*ProjectTemplateImportItem)(nil),                                                         // 195: aster.project.v1.ProjectTemplateImportItem
-	(*ProjectTemplateImportPreview)(nil),                                                      // 196: aster.project.v1.ProjectTemplateImportPreview
-	(*ProjectTemplateImportHash)(nil),                                                         // 197: aster.project.v1.ProjectTemplateImportHash
-	(*ProjectTemplateSharedView)(nil),                                                         // 198: aster.project.v1.ProjectTemplateSharedView
-	(*SaveProjectTemplateDraft)(nil),                                                          // 199: aster.project.v1.SaveProjectTemplateDraft
-	(*ProjectDefinitionTemplateUpgrade)(nil),                                                  // 200: aster.project.v1.ProjectDefinitionTemplateUpgrade
-	(*CreateWorkItemTypeReuse)(nil),                                                           // 201: aster.project.v1.CreateWorkItemTypeReuse
-	(*WorkItemTypeReuse)(nil),                                                                 // 202: aster.project.v1.WorkItemTypeReuse
-	(*ProjectDefinitionDraft)(nil),                                                            // 203: aster.project.v1.ProjectDefinitionDraft
-	(*SaveProjectDefinitionDraft)(nil),                                                        // 204: aster.project.v1.SaveProjectDefinitionDraft
-	(*PreviewProjectDefinitionDraft)(nil),                                                     // 205: aster.project.v1.PreviewProjectDefinitionDraft
-	(*PublishProjectDefinitionDraft)(nil),                                                     // 206: aster.project.v1.PublishProjectDefinitionDraft
-	(*ProjectDefinitionSimulationInput)(nil),                                                  // 207: aster.project.v1.ProjectDefinitionSimulationInput
-	(*ProjectDefinitionSimulationResult)(nil),                                                 // 208: aster.project.v1.ProjectDefinitionSimulationResult
-	(*ProjectDefinitionPublishPreview)(nil),                                                   // 209: aster.project.v1.ProjectDefinitionPublishPreview
-	(*ProjectWorkflowUpgradeCounts)(nil),                                                      // 210: aster.project.v1.ProjectWorkflowUpgradeCounts
-	(*ProjectWorkflowUpgradeState)(nil),                                                       // 211: aster.project.v1.ProjectWorkflowUpgradeState
-	(*ProjectWorkflowUpgradeStatus)(nil),                                                      // 212: aster.project.v1.ProjectWorkflowUpgradeStatus
-	(*ProjectDefinitionPublishChange)(nil),                                                    // 213: aster.project.v1.ProjectDefinitionPublishChange
-	(*ProjectDefinitionChangeKind)(nil),                                                       // 214: aster.project.v1.ProjectDefinitionChangeKind
-	(*ProjectDefinitionChangeAction)(nil),                                                     // 215: aster.project.v1.ProjectDefinitionChangeAction
-	(*ProjectDefinitionPublishTypeImpact)(nil),                                                // 216: aster.project.v1.ProjectDefinitionPublishTypeImpact
-	(*ProjectDefinitionPublishIssue)(nil),                                                     // 217: aster.project.v1.ProjectDefinitionPublishIssue
-	(*ProjectDefinitionReleaseSummary)(nil),                                                   // 218: aster.project.v1.ProjectDefinitionReleaseSummary
-	(*ProjectDefinitionReleasePage)(nil),                                                      // 219: aster.project.v1.ProjectDefinitionReleasePage
-	(*ProjectDefinitionRelease)(nil),                                                          // 220: aster.project.v1.ProjectDefinitionRelease
-	(*CompareProjectDefinitionReleases)(nil),                                                  // 221: aster.project.v1.CompareProjectDefinitionReleases
-	(*ProjectDefinitionReleaseComparison)(nil),                                                // 222: aster.project.v1.ProjectDefinitionReleaseComparison
-	(*ProjectDefinitionReleaseChange)(nil),                                                    // 223: aster.project.v1.ProjectDefinitionReleaseChange
-	(*RestoreProjectDefinitionDraft)(nil),                                                     // 224: aster.project.v1.RestoreProjectDefinitionDraft
-	(*ProjectContent)(nil),                                                                    // 225: aster.project.v1.ProjectContent
-	(*ProjectConfiguration)(nil),                                                              // 226: aster.project.v1.ProjectConfiguration
-	(*RecordNumberSeries)(nil),                                                                // 227: aster.project.v1.RecordNumberSeries
-	(*ProjectPermissionPreviewInput)(nil),                                                     // 228: aster.project.v1.ProjectPermissionPreviewInput
-	(*ProjectPermissionDecision)(nil),                                                         // 229: aster.project.v1.ProjectPermissionDecision
-	(*ProjectPermissionPreview)(nil),                                                          // 230: aster.project.v1.ProjectPermissionPreview
-	(*ProjectMember)(nil),                                                                     // 231: aster.project.v1.ProjectMember
-	(*MetricDigestChartRef)(nil),                                                              // 232: aster.project.v1.MetricDigestChartRef
-	(*TemplateSimulationDeliverableOutcomes)(nil),                                             // 233: aster.project.v1.TemplateSimulationDeliverableOutcomes
-	(*MemberAgentNotification_ContentValue)(nil),                                              // 234: aster.project.v1.MemberAgentNotification.ContentValue
-	(*MemberNodeConsentRevokedNotification_ContentValue)(nil),                                 // 235: aster.project.v1.MemberNodeConsentRevokedNotification.ContentValue
-	(*NotificationContent_FieldsItemValue)(nil),                                               // 236: aster.project.v1.NotificationContent.FieldsItemValue
-	(*NotificationMetricDigestChart_RowsItemValue)(nil),                                       // 237: aster.project.v1.NotificationMetricDigestChart.RowsItemValue
-	(*NotificationMetricDigestChart_RowsItemValue_ValueItemValue)(nil),                        // 238: aster.project.v1.NotificationMetricDigestChart.RowsItemValue.ValueItemValue
-	(*SpaceUserGroupDirectory_SystemGroupsItemValue)(nil),                                     // 239: aster.project.v1.SpaceUserGroupDirectory.SystemGroupsItemValue
-	(*RecycleSpaceInput_RevisionValue)(nil),                                                   // 240: aster.project.v1.RecycleSpaceInput.RevisionValue
-	(*ReplaceBusinessLineDirectory_ItemsItemValue)(nil),                                       // 241: aster.project.v1.ReplaceBusinessLineDirectory.ItemsItemValue
-	(*BusinessLineNodeGrantEntries_ValueItemValue)(nil),                                       // 242: aster.project.v1.BusinessLineNodeGrantEntries.ValueItemValue
-	(*SpaceAuditDetail_Fields2Value)(nil),                                                     // 243: aster.project.v1.SpaceAuditDetail.Fields2Value
-	nil,                                                                                       // 244: aster.project.v1.SpaceAuditDetail.Fields2Value.DetailsEntry
-	(*ProjectConfigurationAuditDetail_Fields2Value)(nil),                                      // 245: aster.project.v1.ProjectConfigurationAuditDetail.Fields2Value
-	nil, // 246: aster.project.v1.ProjectConfigurationAuditDetail.Fields2Value.DetailsEntry
-	(*AutomationCollectionSchedule_MonthDayValue)(nil),                         // 247: aster.project.v1.AutomationCollectionSchedule.MonthDayValue
-	(*AutomationCollectionFilter_StatusValue)(nil),                             // 248: aster.project.v1.AutomationCollectionFilter.StatusValue
-	(*AutomationCollectionFilter_StatusCategoryValue)(nil),                     // 249: aster.project.v1.AutomationCollectionFilter.StatusCategoryValue
-	(*AutomationCollectionFilter_KindValue)(nil),                               // 250: aster.project.v1.AutomationCollectionFilter.KindValue
-	(*AutomationCollectionFilter_StatusCategoryValue_CategoriesItemValue)(nil), // 251: aster.project.v1.AutomationCollectionFilter.StatusCategoryValue.CategoriesItemValue
-	(*AutomationConditions_ValueItemValue)(nil),                                // 252: aster.project.v1.AutomationConditions.ValueItemValue
-	(*AutomationConditions_ValueItemValue_EqualsValue)(nil),                    // 253: aster.project.v1.AutomationConditions.ValueItemValue.EqualsValue
-	nil, // 254: aster.project.v1.AutomationAction.ValuesEntry
-	(*NotificationTemplate_FieldsItemValue)(nil),                       // 255: aster.project.v1.NotificationTemplate.FieldsItemValue
-	(*AutomationNotificationRecipientResolution_SkippedItemValue)(nil), // 256: aster.project.v1.AutomationNotificationRecipientResolution.SkippedItemValue
-	(*AutomationCollectionPreview_ActionIssueValue)(nil),               // 257: aster.project.v1.AutomationCollectionPreview.ActionIssueValue
-	(*CreateProject_TemplatePartsItemValue)(nil),                       // 258: aster.project.v1.CreateProject.TemplatePartsItemValue
-	nil, // 259: aster.project.v1.CreateProject.GroupMappingsEntry
-	(*ProjectCreationPreview_TemplatePartsItemValue)(nil),                                       // 260: aster.project.v1.ProjectCreationPreview.TemplatePartsItemValue
-	(*ProjectCreationPreview_DependenciesValue)(nil),                                            // 261: aster.project.v1.ProjectCreationPreview.DependenciesValue
-	(*ProjectCreationPreview_IssuesItemValue)(nil),                                              // 262: aster.project.v1.ProjectCreationPreview.IssuesItemValue
-	(*ProjectCreationPreview_DependenciesValue_PermissionGroupsItemValue)(nil),                  // 263: aster.project.v1.ProjectCreationPreview.DependenciesValue.PermissionGroupsItemValue
-	(*ProjectCreationPreview_DependenciesValue_PermissionGroupBindingsItemValue)(nil),           // 264: aster.project.v1.ProjectCreationPreview.DependenciesValue.PermissionGroupBindingsItemValue
-	(*ProjectCreationPreview_DependenciesValue_BusinessLineRoutingValue)(nil),                   // 265: aster.project.v1.ProjectCreationPreview.DependenciesValue.BusinessLineRoutingValue
-	(*ProjectCreationPreview_DependenciesValue_BusinessLineRoutingValue_BindingsItemValue)(nil), // 266: aster.project.v1.ProjectCreationPreview.DependenciesValue.BusinessLineRoutingValue.BindingsItemValue
-	(*TemplateRecycleBinEntry_RevisionValue)(nil),                                               // 267: aster.project.v1.TemplateRecycleBinEntry.RevisionValue
-	(*ProjectTemplateDraftSummary_Fields2Value)(nil),                                            // 268: aster.project.v1.ProjectTemplateDraftSummary.Fields2Value
-	(*ProjectTemplateDraft_Fields2Value)(nil),                                                   // 269: aster.project.v1.ProjectTemplateDraft.Fields2Value
-	(*ProjectTemplatePublicationPreview_IssuesItemValue)(nil),                                   // 270: aster.project.v1.ProjectTemplatePublicationPreview.IssuesItemValue
-	nil, // 271: aster.project.v1.TemplateSimulationValues.ValueEntry
-	(*DefinitionSimulationInput_NodeAssigneesEntryValueValue)(nil),               // 272: aster.project.v1.DefinitionSimulationInput.NodeAssigneesEntryValueValue
-	(*DefinitionSimulationInput_NodeAssigneeBindingsEntryValueValue)(nil),        // 273: aster.project.v1.DefinitionSimulationInput.NodeAssigneeBindingsEntryValueValue
-	(*DefinitionSimulationInput_CompletedNodeDeliverableIdsEntryValueValue)(nil), // 274: aster.project.v1.DefinitionSimulationInput.CompletedNodeDeliverableIdsEntryValueValue
-	(*DefinitionSimulationInput_TrimmedNodeElementKeysEntryValueValue)(nil),      // 275: aster.project.v1.DefinitionSimulationInput.TrimmedNodeElementKeysEntryValueValue
-	nil, // 276: aster.project.v1.DefinitionSimulationInput.NodeAssigneesEntry
-	nil, // 277: aster.project.v1.DefinitionSimulationInput.NodeAssigneeBindingsEntry
-	nil, // 278: aster.project.v1.DefinitionSimulationInput.CompletedNodeDeliverableIdsEntry
-	nil, // 279: aster.project.v1.DefinitionSimulationInput.NodeDeliverableOutcomesEntry
-	nil, // 280: aster.project.v1.DefinitionSimulationInput.TrimmedNodeElementKeysEntry
-	(*TemplateSimulationResult_StepsItemValue)(nil), // 281: aster.project.v1.TemplateSimulationResult.StepsItemValue
-	nil, // 282: aster.project.v1.TemplateSimulationResult.ValuesEntry
-	(*ProjectTemplateRelease_Fields2Value)(nil),                                        // 283: aster.project.v1.ProjectTemplateRelease.Fields2Value
-	(*ProjectTemplateUpgradeOptions_ProjectsItemValue)(nil),                            // 284: aster.project.v1.ProjectTemplateUpgradeOptions.ProjectsItemValue
-	(*ProjectTemplateUpgradeOptions_ProjectsItemValue_ResolutionsEntryValueValue)(nil), // 285: aster.project.v1.ProjectTemplateUpgradeOptions.ProjectsItemValue.ResolutionsEntryValueValue
-	nil, // 286: aster.project.v1.ProjectTemplateUpgradeOptions.ProjectsItemValue.ResolutionsEntry
-	(*ApplyProjectTemplateUpgradeInput_Fields2Value)(nil),     // 287: aster.project.v1.ApplyProjectTemplateUpgradeInput.Fields2Value
-	(*ProjectTemplateUpgradeEntry_IssuesItemValue)(nil),       // 288: aster.project.v1.ProjectTemplateUpgradeEntry.IssuesItemValue
-	(*ProjectTemplateImportCommit_Fields2Value)(nil),          // 289: aster.project.v1.ProjectTemplateImportCommit.Fields2Value
-	(*ProjectTemplateImportPreview_ValidationIssueValue)(nil), // 290: aster.project.v1.ProjectTemplateImportPreview.ValidationIssueValue
-	nil, // 291: aster.project.v1.CreateWorkItemTypeReuse.GroupMappingsEntry
-	(*ProjectDefinitionDraft_ConfigurationValue)(nil),                                        // 292: aster.project.v1.ProjectDefinitionDraft.ConfigurationValue
-	(*ProjectDefinitionSimulationInput_Fields2Value)(nil),                                    // 293: aster.project.v1.ProjectDefinitionSimulationInput.Fields2Value
-	(*ProjectDefinitionSimulationInput_Fields2Value_RoleDefaultBindingsEntryValueValue)(nil), // 294: aster.project.v1.ProjectDefinitionSimulationInput.Fields2Value.RoleDefaultBindingsEntryValueValue
-	nil, // 295: aster.project.v1.ProjectDefinitionSimulationInput.Fields2Value.RoleDefaultBindingsEntry
-	(*ProjectDefinitionSimulationResult_Fields2Value)(nil), // 296: aster.project.v1.ProjectDefinitionSimulationResult.Fields2Value
-	(*ProjectWorkflowUpgradeStatus_ItemsItemValue)(nil),    // 297: aster.project.v1.ProjectWorkflowUpgradeStatus.ItemsItemValue
-	(*ProjectDefinitionRelease_Fields2Value)(nil),          // 298: aster.project.v1.ProjectDefinitionRelease.Fields2Value
-	nil, // 299: aster.project.v1.ProjectDefinitionReleaseChange.BeforeEntry
-	nil, // 300: aster.project.v1.ProjectDefinitionReleaseChange.AfterEntry
-	(*ProjectPermissionPreview_ModulesItemValue)(nil),                  // 301: aster.project.v1.ProjectPermissionPreview.ModulesItemValue
-	(*ProjectPermissionPreview_RecordValue)(nil),                       // 302: aster.project.v1.ProjectPermissionPreview.RecordValue
-	(*ProjectPermissionPreview_RecordValue_FieldsItemValue)(nil),       // 303: aster.project.v1.ProjectPermissionPreview.RecordValue.FieldsItemValue
-	(*TemplateSimulationDeliverableOutcomes_ValueEntryValueValue)(nil), // 304: aster.project.v1.TemplateSimulationDeliverableOutcomes.ValueEntryValueValue
-	nil,                                      // 305: aster.project.v1.TemplateSimulationDeliverableOutcomes.ValueEntry
-	(*v1.MetricChartSnapshotSummary)(nil),    // 306: aster.common.v1.MetricChartSnapshotSummary
-	(*v1.Id)(nil),                            // 307: aster.common.v1.Id
-	(*v11.PermissionGroupDepartmentIds)(nil), // 308: aster.common.v1.PermissionGroupDepartmentIds
-	(*v11.TenantPermissionGroupSummary)(nil), // 309: aster.common.v1.TenantPermissionGroupSummary
-	(*v1.Member)(nil),                        // 310: aster.common.v1.Member
-	(*v11.ProjectCrossProjectDateRuleBindingList)(nil), // 311: aster.common.v1.ProjectCrossProjectDateRuleBindingList
-	(*v11.BusinessDefinitionConfiguration)(nil),        // 312: aster.common.v1.BusinessDefinitionConfiguration
-	(*v1.RecordRoleAssignments)(nil),                   // 313: aster.common.v1.RecordRoleAssignments
-	(*v1.RoleAppearanceOverrides)(nil),                 // 314: aster.common.v1.RoleAppearanceOverrides
-	(*v1.RecordStatus)(nil),                            // 315: aster.common.v1.RecordStatus
-	(*v1.ProjectRoleDefinition)(nil),                   // 316: aster.common.v1.ProjectRoleDefinition
-	(*v1.WorkflowStatus)(nil),                          // 317: aster.common.v1.WorkflowStatus
-	(*v1.RecordFlowTransition)(nil),                    // 318: aster.common.v1.RecordFlowTransition
-	(*v11.RecordNodeFlowSnapshot)(nil),                 // 319: aster.common.v1.RecordNodeFlowSnapshot
-	(*v11.ProjectTreeViewSettings)(nil),                // 320: aster.common.v1.ProjectTreeViewSettings
-	(*v11.ProjectViewScheduleSettings)(nil),            // 321: aster.common.v1.ProjectViewScheduleSettings
-	(*v1.RecordQueryFilter)(nil),                       // 322: aster.common.v1.RecordQueryFilter
-	(*v1.RecordQueryFormulaSort)(nil),                  // 323: aster.common.v1.RecordQueryFormulaSort
-	(*v1.BusinessLineFilter)(nil),                      // 324: aster.common.v1.BusinessLineFilter
-	(*v1.RecordQueryFieldSort)(nil),                    // 325: aster.common.v1.RecordQueryFieldSort
-	(*v11.ProjectModule)(nil),                          // 326: aster.common.v1.ProjectModule
-	(*v1.TaskTemplate)(nil),                            // 327: aster.common.v1.TaskTemplate
-	(*v11.RecordType)(nil),                             // 328: aster.common.v1.RecordType
-	(*v1.Relation)(nil),                                // 329: aster.common.v1.Relation
-	(*v11.ProjectRole)(nil),                            // 330: aster.common.v1.ProjectRole
-	(*v1.MetricChartRef)(nil),                          // 331: aster.common.v1.MetricChartRef
-	(*v1.Revision)(nil),                                // 332: aster.common.v1.Revision
-	(*structpb.Value)(nil),                             // 333: google.protobuf.Value
-	(*v1.NullableFieldValue)(nil),                      // 334: aster.common.v1.NullableFieldValue
-	(*v11.ProjectCrossSpaceField)(nil),                 // 335: aster.common.v1.ProjectCrossSpaceField
-	(*v11.ProjectCrossProjectDateRuleSlot)(nil),        // 336: aster.common.v1.ProjectCrossProjectDateRuleSlot
-	(*v11.ConfigurationIssue)(nil),                     // 337: aster.common.v1.ConfigurationIssue
-	(*v11.ProjectDefinition)(nil),                      // 338: aster.common.v1.ProjectDefinition
+	(ProjectMember_KindKind)(0),                                                               // 62: aster.project.v1.ProjectMember.KindKind
+	(TemplateSimulationDeliverableOutcomes_ValueEntryValueValue_ValueKind)(0),                 // 63: aster.project.v1.TemplateSimulationDeliverableOutcomes.ValueEntryValueValue.ValueKind
+	(*PermissionGroupUsageSourceKind)(nil),                                                    // 64: aster.project.v1.PermissionGroupUsageSourceKind
+	(*PermissionGroupUsageReference)(nil),                                                     // 65: aster.project.v1.PermissionGroupUsageReference
+	(*PermissionGroupUsageSource)(nil),                                                        // 66: aster.project.v1.PermissionGroupUsageSource
+	(*PermissionGroupUsagePage)(nil),                                                          // 67: aster.project.v1.PermissionGroupUsagePage
+	(*PermissionGroupHistoricalReference)(nil),                                                // 68: aster.project.v1.PermissionGroupHistoricalReference
+	(*PermissionGroupHistoricalUsagePage)(nil),                                                // 69: aster.project.v1.PermissionGroupHistoricalUsagePage
+	(*OrganizationDepartmentOption)(nil),                                                      // 70: aster.project.v1.OrganizationDepartmentOption
+	(*MemberNotification)(nil),                                                                // 71: aster.project.v1.MemberNotification
+	(*MemberSpaceAccessNotification)(nil),                                                     // 72: aster.project.v1.MemberSpaceAccessNotification
+	(*MemberAutomationWorkItemNotification)(nil),                                              // 73: aster.project.v1.MemberAutomationWorkItemNotification
+	(*MemberFollowedWorkItemNotification)(nil),                                                // 74: aster.project.v1.MemberFollowedWorkItemNotification
+	(*MemberCommentMentionNotification)(nil),                                                  // 75: aster.project.v1.MemberCommentMentionNotification
+	(*MemberMetricDigestNotification)(nil),                                                    // 76: aster.project.v1.MemberMetricDigestNotification
+	(*MemberRecordImportNotification)(nil),                                                    // 77: aster.project.v1.MemberRecordImportNotification
+	(*MemberAgentNotification)(nil),                                                           // 78: aster.project.v1.MemberAgentNotification
+	(*MemberNodeConsentRevokedNotification)(nil),                                              // 79: aster.project.v1.MemberNodeConsentRevokedNotification
+	(*MemberNotificationActor)(nil),                                                           // 80: aster.project.v1.MemberNotificationActor
+	(*MemberNotificationRule)(nil),                                                            // 81: aster.project.v1.MemberNotificationRule
+	(*NotificationContent)(nil),                                                               // 82: aster.project.v1.NotificationContent
+	(*NotificationMetricDigest)(nil),                                                          // 83: aster.project.v1.NotificationMetricDigest
+	(*NotificationMetricDigestChart)(nil),                                                     // 84: aster.project.v1.NotificationMetricDigestChart
+	(*NotificationAction)(nil),                                                                // 85: aster.project.v1.NotificationAction
+	(*NotificationLink)(nil),                                                                  // 86: aster.project.v1.NotificationLink
+	(*MemberNotificationPage)(nil),                                                            // 87: aster.project.v1.MemberNotificationPage
+	(*NotificationChannelKind)(nil),                                                           // 88: aster.project.v1.NotificationChannelKind
+	(*NotificationChannelId)(nil),                                                             // 89: aster.project.v1.NotificationChannelId
+	(*NotificationChannel)(nil),                                                               // 90: aster.project.v1.NotificationChannel
+	(*NotificationChannelList)(nil),                                                           // 91: aster.project.v1.NotificationChannelList
+	(*NotificationChannelChoice)(nil),                                                         // 92: aster.project.v1.NotificationChannelChoice
+	(*NotificationChannelChoiceList)(nil),                                                     // 93: aster.project.v1.NotificationChannelChoiceList
+	(*NotificationChannelEndpoint)(nil),                                                       // 94: aster.project.v1.NotificationChannelEndpoint
+	(*NotificationChannelSigningSecret)(nil),                                                  // 95: aster.project.v1.NotificationChannelSigningSecret
+	(*CreateNotificationChannelInput)(nil),                                                    // 96: aster.project.v1.CreateNotificationChannelInput
+	(*UpdateNotificationChannelInput)(nil),                                                    // 97: aster.project.v1.UpdateNotificationChannelInput
+	(*NotificationChannelResult)(nil),                                                         // 98: aster.project.v1.NotificationChannelResult
+	(*SpaceAccessApproverMemberIds)(nil),                                                      // 99: aster.project.v1.SpaceAccessApproverMemberIds
+	(*SpaceAccessPolicy)(nil),                                                                 // 100: aster.project.v1.SpaceAccessPolicy
+	(*ReplaceSpaceAccessPolicy)(nil),                                                          // 101: aster.project.v1.ReplaceSpaceAccessPolicy
+	(*SpaceAccessRequestStatus)(nil),                                                          // 102: aster.project.v1.SpaceAccessRequestStatus
+	(*SpaceAccessRequest)(nil),                                                                // 103: aster.project.v1.SpaceAccessRequest
+	(*SpaceAccessRequestPage)(nil),                                                            // 104: aster.project.v1.SpaceAccessRequestPage
+	(*SubmitSpaceAccessRequest)(nil),                                                          // 105: aster.project.v1.SubmitSpaceAccessRequest
+	(*DecideSpaceAccessRequest)(nil),                                                          // 106: aster.project.v1.DecideSpaceAccessRequest
+	(*SpaceDepartmentGrants)(nil),                                                             // 107: aster.project.v1.SpaceDepartmentGrants
+	(*SpaceUserGroupDirectory)(nil),                                                           // 108: aster.project.v1.SpaceUserGroupDirectory
+	(*SpaceRole)(nil),                                                                         // 109: aster.project.v1.SpaceRole
+	(*Space)(nil),                                                                             // 110: aster.project.v1.Space
+	(*SpaceIconKey)(nil),                                                                      // 111: aster.project.v1.SpaceIconKey
+	(*SpaceBaseTimeZone)(nil),                                                                 // 112: aster.project.v1.SpaceBaseTimeZone
+	(*RecycleSpaceInput)(nil),                                                                 // 113: aster.project.v1.RecycleSpaceInput
+	(*SpaceRecycleBinEntry)(nil),                                                              // 114: aster.project.v1.SpaceRecycleBinEntry
+	(*SpaceRecycleBinPage)(nil),                                                               // 115: aster.project.v1.SpaceRecycleBinPage
+	(*SpaceSettings)(nil),                                                                     // 116: aster.project.v1.SpaceSettings
+	(*UpdateSpaceSettings)(nil),                                                               // 117: aster.project.v1.UpdateSpaceSettings
+	(*ReplaceBusinessLineDirectory)(nil),                                                      // 118: aster.project.v1.ReplaceBusinessLineDirectory
+	(*BusinessLineNodeGrants)(nil),                                                            // 119: aster.project.v1.BusinessLineNodeGrants
+	(*ReplaceBusinessLineNodeGrants)(nil),                                                     // 120: aster.project.v1.ReplaceBusinessLineNodeGrants
+	(*BusinessLineNodeGrantEntries)(nil),                                                      // 121: aster.project.v1.BusinessLineNodeGrantEntries
+	(*SpaceMember)(nil),                                                                       // 122: aster.project.v1.SpaceMember
+	(*SpaceAuditTimestamp)(nil),                                                               // 123: aster.project.v1.SpaceAuditTimestamp
+	(*SpaceAuditActor)(nil),                                                                   // 124: aster.project.v1.SpaceAuditActor
+	(*SpaceAuditResource)(nil),                                                                // 125: aster.project.v1.SpaceAuditResource
+	(*SpaceAuditEntry)(nil),                                                                   // 126: aster.project.v1.SpaceAuditEntry
+	(*SpaceAuditPage)(nil),                                                                    // 127: aster.project.v1.SpaceAuditPage
+	(*SpaceAuditDetail)(nil),                                                                  // 128: aster.project.v1.SpaceAuditDetail
+	(*ProjectConfigurationAuditActor)(nil),                                                    // 129: aster.project.v1.ProjectConfigurationAuditActor
+	(*ProjectConfigurationAuditEntry)(nil),                                                    // 130: aster.project.v1.ProjectConfigurationAuditEntry
+	(*ProjectConfigurationAuditPage)(nil),                                                     // 131: aster.project.v1.ProjectConfigurationAuditPage
+	(*ProjectConfigurationAuditDetail)(nil),                                                   // 132: aster.project.v1.ProjectConfigurationAuditDetail
+	(*AutomationTrigger)(nil),                                                                 // 133: aster.project.v1.AutomationTrigger
+	(*AutomationSchedule)(nil),                                                                // 134: aster.project.v1.AutomationSchedule
+	(*AutomationCollectionSchedule)(nil),                                                      // 135: aster.project.v1.AutomationCollectionSchedule
+	(*AutomationCollectionFilter)(nil),                                                        // 136: aster.project.v1.AutomationCollectionFilter
+	(*AutomationCollectionFilterIds)(nil),                                                     // 137: aster.project.v1.AutomationCollectionFilterIds
+	(*AutomationCollectionDateWindowFilter)(nil),                                              // 138: aster.project.v1.AutomationCollectionDateWindowFilter
+	(*AutomationDeadline)(nil),                                                                // 139: aster.project.v1.AutomationDeadline
+	(*AutomationDeadlineRecurrence)(nil),                                                      // 140: aster.project.v1.AutomationDeadlineRecurrence
+	(*AutomationDwell)(nil),                                                                   // 141: aster.project.v1.AutomationDwell
+	(*AutomationConditions)(nil),                                                              // 142: aster.project.v1.AutomationConditions
+	(*AutomationAction)(nil),                                                                  // 143: aster.project.v1.AutomationAction
+	(*NotificationTemplate)(nil),                                                              // 144: aster.project.v1.NotificationTemplate
+	(*AutomationNotificationRecipient)(nil),                                                   // 145: aster.project.v1.AutomationNotificationRecipient
+	(*AutomationTemplateFields)(nil),                                                          // 146: aster.project.v1.AutomationTemplateFields
+	(*AutomationTemplate)(nil),                                                                // 147: aster.project.v1.AutomationTemplate
+	(*AutomationRuleInput)(nil),                                                               // 148: aster.project.v1.AutomationRuleInput
+	(*AutomationRule)(nil),                                                                    // 149: aster.project.v1.AutomationRule
+	(*AutomationPreviewInput)(nil),                                                            // 150: aster.project.v1.AutomationPreviewInput
+	(*AutomationPreview)(nil),                                                                 // 151: aster.project.v1.AutomationPreview
+	(*AutomationNotificationRecipientResolution)(nil),                                         // 152: aster.project.v1.AutomationNotificationRecipientResolution
+	(*AutomationRun)(nil),                                                                     // 153: aster.project.v1.AutomationRun
+	(*NotificationChannelDeliveryReceipt)(nil),                                                // 154: aster.project.v1.NotificationChannelDeliveryReceipt
+	(*AutomationCollectionPreview)(nil),                                                       // 155: aster.project.v1.AutomationCollectionPreview
+	(*AutomationCollectionSample)(nil),                                                        // 156: aster.project.v1.AutomationCollectionSample
+	(*AutomationCollectionBatchPage)(nil),                                                     // 157: aster.project.v1.AutomationCollectionBatchPage
+	(*AutomationCollectionBatch)(nil),                                                         // 158: aster.project.v1.AutomationCollectionBatch
+	(*ProjectRecycleBinEntry)(nil),                                                            // 159: aster.project.v1.ProjectRecycleBinEntry
+	(*ProjectRecycleBinPage)(nil),                                                             // 160: aster.project.v1.ProjectRecycleBinPage
+	(*CreateProject)(nil),                                                                     // 161: aster.project.v1.CreateProject
+	(*TemplateConfigurationSummary)(nil),                                                      // 162: aster.project.v1.TemplateConfigurationSummary
+	(*ProjectCreationPreview)(nil),                                                            // 163: aster.project.v1.ProjectCreationPreview
+	(*ProjectTemplate)(nil),                                                                   // 164: aster.project.v1.ProjectTemplate
+	(*CreateTemplate)(nil),                                                                    // 165: aster.project.v1.CreateTemplate
+	(*TemplateRecycleBinPage)(nil),                                                            // 166: aster.project.v1.TemplateRecycleBinPage
+	(*TemplateRecycleBinEntry)(nil),                                                           // 167: aster.project.v1.TemplateRecycleBinEntry
+	(*ProjectTemplateRevision)(nil),                                                           // 168: aster.project.v1.ProjectTemplateRevision
+	(*ProjectTemplateDraftSummary)(nil),                                                       // 169: aster.project.v1.ProjectTemplateDraftSummary
+	(*ProjectTemplateDefinition)(nil),                                                         // 170: aster.project.v1.ProjectTemplateDefinition
+	(*ProjectTemplateDraft)(nil),                                                              // 171: aster.project.v1.ProjectTemplateDraft
+	(*TemplateCapturePreviewHash)(nil),                                                        // 172: aster.project.v1.TemplateCapturePreviewHash
+	(*ProjectTemplateCapturePreview)(nil),                                                     // 173: aster.project.v1.ProjectTemplateCapturePreview
+	(*ProjectTemplatePublicationPreview)(nil),                                                 // 174: aster.project.v1.ProjectTemplatePublicationPreview
+	(*TemplatePublicationLocation)(nil),                                                       // 175: aster.project.v1.TemplatePublicationLocation
+	(*TemplateSimulationValues)(nil),                                                          // 176: aster.project.v1.TemplateSimulationValues
+	(*TemplateSimulationInput)(nil),                                                           // 177: aster.project.v1.TemplateSimulationInput
+	(*DefinitionSimulationInput)(nil),                                                         // 178: aster.project.v1.DefinitionSimulationInput
+	(*TemplateSimulationStep)(nil),                                                            // 179: aster.project.v1.TemplateSimulationStep
+	(*TemplateSimulationIssue)(nil),                                                           // 180: aster.project.v1.TemplateSimulationIssue
+	(*TemplateSimulationResult)(nil),                                                          // 181: aster.project.v1.TemplateSimulationResult
+	(*ProjectTemplateRelease)(nil),                                                            // 182: aster.project.v1.ProjectTemplateRelease
+	(*ProjectTemplateImportComponentKind)(nil),                                                // 183: aster.project.v1.ProjectTemplateImportComponentKind
+	(*ProjectTemplateImportReference)(nil),                                                    // 184: aster.project.v1.ProjectTemplateImportReference
+	(*ProjectTemplateImportRename)(nil),                                                       // 185: aster.project.v1.ProjectTemplateImportRename
+	(*ProjectTemplateImportOptions)(nil),                                                      // 186: aster.project.v1.ProjectTemplateImportOptions
+	(*ProjectTemplateUpgradeProject)(nil),                                                     // 187: aster.project.v1.ProjectTemplateUpgradeProject
+	(*ProjectTemplateUpgradeOptions)(nil),                                                     // 188: aster.project.v1.ProjectTemplateUpgradeOptions
+	(*ProjectTemplateUpgradeInput)(nil),                                                       // 189: aster.project.v1.ProjectTemplateUpgradeInput
+	(*ApplyProjectTemplateUpgradeInput)(nil),                                                  // 190: aster.project.v1.ApplyProjectTemplateUpgradeInput
+	(*ProjectTemplateUpgradeChange)(nil),                                                      // 191: aster.project.v1.ProjectTemplateUpgradeChange
+	(*ProjectTemplateUpgradeEntry)(nil),                                                       // 192: aster.project.v1.ProjectTemplateUpgradeEntry
+	(*ProjectTemplateUpgradeResult)(nil),                                                      // 193: aster.project.v1.ProjectTemplateUpgradeResult
+	(*ProjectTemplateImportInput)(nil),                                                        // 194: aster.project.v1.ProjectTemplateImportInput
+	(*ProjectTemplateImportCommit)(nil),                                                       // 195: aster.project.v1.ProjectTemplateImportCommit
+	(*ProjectTemplateImportItem)(nil),                                                         // 196: aster.project.v1.ProjectTemplateImportItem
+	(*ProjectTemplateImportPreview)(nil),                                                      // 197: aster.project.v1.ProjectTemplateImportPreview
+	(*ProjectTemplateImportHash)(nil),                                                         // 198: aster.project.v1.ProjectTemplateImportHash
+	(*ProjectTemplateSharedView)(nil),                                                         // 199: aster.project.v1.ProjectTemplateSharedView
+	(*SaveProjectTemplateDraft)(nil),                                                          // 200: aster.project.v1.SaveProjectTemplateDraft
+	(*ProjectDefinitionTemplateUpgrade)(nil),                                                  // 201: aster.project.v1.ProjectDefinitionTemplateUpgrade
+	(*CreateWorkItemTypeReuse)(nil),                                                           // 202: aster.project.v1.CreateWorkItemTypeReuse
+	(*WorkItemTypeReuse)(nil),                                                                 // 203: aster.project.v1.WorkItemTypeReuse
+	(*ProjectDefinitionDraft)(nil),                                                            // 204: aster.project.v1.ProjectDefinitionDraft
+	(*SaveProjectDefinitionDraft)(nil),                                                        // 205: aster.project.v1.SaveProjectDefinitionDraft
+	(*PreviewProjectDefinitionDraft)(nil),                                                     // 206: aster.project.v1.PreviewProjectDefinitionDraft
+	(*PublishProjectDefinitionDraft)(nil),                                                     // 207: aster.project.v1.PublishProjectDefinitionDraft
+	(*ProjectDefinitionSimulationInput)(nil),                                                  // 208: aster.project.v1.ProjectDefinitionSimulationInput
+	(*ProjectDefinitionSimulationResult)(nil),                                                 // 209: aster.project.v1.ProjectDefinitionSimulationResult
+	(*ProjectDefinitionPublishPreview)(nil),                                                   // 210: aster.project.v1.ProjectDefinitionPublishPreview
+	(*ProjectWorkflowUpgradeCounts)(nil),                                                      // 211: aster.project.v1.ProjectWorkflowUpgradeCounts
+	(*ProjectWorkflowUpgradeState)(nil),                                                       // 212: aster.project.v1.ProjectWorkflowUpgradeState
+	(*ProjectWorkflowUpgradeStatus)(nil),                                                      // 213: aster.project.v1.ProjectWorkflowUpgradeStatus
+	(*ProjectDefinitionPublishChange)(nil),                                                    // 214: aster.project.v1.ProjectDefinitionPublishChange
+	(*ProjectDefinitionChangeKind)(nil),                                                       // 215: aster.project.v1.ProjectDefinitionChangeKind
+	(*ProjectDefinitionChangeAction)(nil),                                                     // 216: aster.project.v1.ProjectDefinitionChangeAction
+	(*ProjectDefinitionPublishTypeImpact)(nil),                                                // 217: aster.project.v1.ProjectDefinitionPublishTypeImpact
+	(*ProjectDefinitionPublishIssue)(nil),                                                     // 218: aster.project.v1.ProjectDefinitionPublishIssue
+	(*ProjectDefinitionReleaseSummary)(nil),                                                   // 219: aster.project.v1.ProjectDefinitionReleaseSummary
+	(*ProjectDefinitionReleasePage)(nil),                                                      // 220: aster.project.v1.ProjectDefinitionReleasePage
+	(*ProjectDefinitionRelease)(nil),                                                          // 221: aster.project.v1.ProjectDefinitionRelease
+	(*CompareProjectDefinitionReleases)(nil),                                                  // 222: aster.project.v1.CompareProjectDefinitionReleases
+	(*ProjectDefinitionReleaseComparison)(nil),                                                // 223: aster.project.v1.ProjectDefinitionReleaseComparison
+	(*ProjectDefinitionReleaseChange)(nil),                                                    // 224: aster.project.v1.ProjectDefinitionReleaseChange
+	(*RestoreProjectDefinitionDraft)(nil),                                                     // 225: aster.project.v1.RestoreProjectDefinitionDraft
+	(*ProjectContent)(nil),                                                                    // 226: aster.project.v1.ProjectContent
+	(*ProjectConfiguration)(nil),                                                              // 227: aster.project.v1.ProjectConfiguration
+	(*RecordNumberSeries)(nil),                                                                // 228: aster.project.v1.RecordNumberSeries
+	(*ProjectPermissionPreviewInput)(nil),                                                     // 229: aster.project.v1.ProjectPermissionPreviewInput
+	(*ProjectPermissionDecision)(nil),                                                         // 230: aster.project.v1.ProjectPermissionDecision
+	(*ProjectPermissionPreview)(nil),                                                          // 231: aster.project.v1.ProjectPermissionPreview
+	(*ProjectMember)(nil),                                                                     // 232: aster.project.v1.ProjectMember
+	(*MetricDigestChartRef)(nil),                                                              // 233: aster.project.v1.MetricDigestChartRef
+	(*TemplateSimulationDeliverableOutcomes)(nil),                                             // 234: aster.project.v1.TemplateSimulationDeliverableOutcomes
+	(*MemberAgentNotification_ContentValue)(nil),                                              // 235: aster.project.v1.MemberAgentNotification.ContentValue
+	(*MemberNodeConsentRevokedNotification_ContentValue)(nil),                                 // 236: aster.project.v1.MemberNodeConsentRevokedNotification.ContentValue
+	(*NotificationContent_FieldsItemValue)(nil),                                               // 237: aster.project.v1.NotificationContent.FieldsItemValue
+	(*NotificationMetricDigestChart_RowsItemValue)(nil),                                       // 238: aster.project.v1.NotificationMetricDigestChart.RowsItemValue
+	(*NotificationMetricDigestChart_RowsItemValue_ValueItemValue)(nil),                        // 239: aster.project.v1.NotificationMetricDigestChart.RowsItemValue.ValueItemValue
+	(*SpaceUserGroupDirectory_SystemGroupsItemValue)(nil),                                     // 240: aster.project.v1.SpaceUserGroupDirectory.SystemGroupsItemValue
+	(*RecycleSpaceInput_RevisionValue)(nil),                                                   // 241: aster.project.v1.RecycleSpaceInput.RevisionValue
+	(*ReplaceBusinessLineDirectory_ItemsItemValue)(nil),                                       // 242: aster.project.v1.ReplaceBusinessLineDirectory.ItemsItemValue
+	(*BusinessLineNodeGrantEntries_ValueItemValue)(nil),                                       // 243: aster.project.v1.BusinessLineNodeGrantEntries.ValueItemValue
+	(*SpaceAuditDetail_Fields2Value)(nil),                                                     // 244: aster.project.v1.SpaceAuditDetail.Fields2Value
+	nil,                                                                                       // 245: aster.project.v1.SpaceAuditDetail.Fields2Value.DetailsEntry
+	(*ProjectConfigurationAuditDetail_Fields2Value)(nil),                                      // 246: aster.project.v1.ProjectConfigurationAuditDetail.Fields2Value
+	nil, // 247: aster.project.v1.ProjectConfigurationAuditDetail.Fields2Value.DetailsEntry
+	(*AutomationCollectionSchedule_MonthDayValue)(nil),                         // 248: aster.project.v1.AutomationCollectionSchedule.MonthDayValue
+	(*AutomationCollectionFilter_StatusValue)(nil),                             // 249: aster.project.v1.AutomationCollectionFilter.StatusValue
+	(*AutomationCollectionFilter_StatusCategoryValue)(nil),                     // 250: aster.project.v1.AutomationCollectionFilter.StatusCategoryValue
+	(*AutomationCollectionFilter_KindValue)(nil),                               // 251: aster.project.v1.AutomationCollectionFilter.KindValue
+	(*AutomationCollectionFilter_StatusCategoryValue_CategoriesItemValue)(nil), // 252: aster.project.v1.AutomationCollectionFilter.StatusCategoryValue.CategoriesItemValue
+	(*AutomationConditions_ValueItemValue)(nil),                                // 253: aster.project.v1.AutomationConditions.ValueItemValue
+	(*AutomationConditions_ValueItemValue_EqualsValue)(nil),                    // 254: aster.project.v1.AutomationConditions.ValueItemValue.EqualsValue
+	nil, // 255: aster.project.v1.AutomationAction.ValuesEntry
+	(*NotificationTemplate_FieldsItemValue)(nil),                       // 256: aster.project.v1.NotificationTemplate.FieldsItemValue
+	(*AutomationNotificationRecipientResolution_SkippedItemValue)(nil), // 257: aster.project.v1.AutomationNotificationRecipientResolution.SkippedItemValue
+	(*AutomationCollectionPreview_ActionIssueValue)(nil),               // 258: aster.project.v1.AutomationCollectionPreview.ActionIssueValue
+	(*CreateProject_TemplatePartsItemValue)(nil),                       // 259: aster.project.v1.CreateProject.TemplatePartsItemValue
+	nil, // 260: aster.project.v1.CreateProject.GroupMappingsEntry
+	(*ProjectCreationPreview_TemplatePartsItemValue)(nil),                                       // 261: aster.project.v1.ProjectCreationPreview.TemplatePartsItemValue
+	(*ProjectCreationPreview_DependenciesValue)(nil),                                            // 262: aster.project.v1.ProjectCreationPreview.DependenciesValue
+	(*ProjectCreationPreview_IssuesItemValue)(nil),                                              // 263: aster.project.v1.ProjectCreationPreview.IssuesItemValue
+	(*ProjectCreationPreview_DependenciesValue_PermissionGroupsItemValue)(nil),                  // 264: aster.project.v1.ProjectCreationPreview.DependenciesValue.PermissionGroupsItemValue
+	(*ProjectCreationPreview_DependenciesValue_PermissionGroupBindingsItemValue)(nil),           // 265: aster.project.v1.ProjectCreationPreview.DependenciesValue.PermissionGroupBindingsItemValue
+	(*ProjectCreationPreview_DependenciesValue_BusinessLineRoutingValue)(nil),                   // 266: aster.project.v1.ProjectCreationPreview.DependenciesValue.BusinessLineRoutingValue
+	(*ProjectCreationPreview_DependenciesValue_BusinessLineRoutingValue_BindingsItemValue)(nil), // 267: aster.project.v1.ProjectCreationPreview.DependenciesValue.BusinessLineRoutingValue.BindingsItemValue
+	(*TemplateRecycleBinEntry_RevisionValue)(nil),                                               // 268: aster.project.v1.TemplateRecycleBinEntry.RevisionValue
+	(*ProjectTemplateDraftSummary_Fields2Value)(nil),                                            // 269: aster.project.v1.ProjectTemplateDraftSummary.Fields2Value
+	(*ProjectTemplateDraft_Fields2Value)(nil),                                                   // 270: aster.project.v1.ProjectTemplateDraft.Fields2Value
+	(*ProjectTemplatePublicationPreview_IssuesItemValue)(nil),                                   // 271: aster.project.v1.ProjectTemplatePublicationPreview.IssuesItemValue
+	nil, // 272: aster.project.v1.TemplateSimulationValues.ValueEntry
+	(*DefinitionSimulationInput_NodeAssigneesEntryValueValue)(nil),               // 273: aster.project.v1.DefinitionSimulationInput.NodeAssigneesEntryValueValue
+	(*DefinitionSimulationInput_NodeAssigneeBindingsEntryValueValue)(nil),        // 274: aster.project.v1.DefinitionSimulationInput.NodeAssigneeBindingsEntryValueValue
+	(*DefinitionSimulationInput_CompletedNodeDeliverableIdsEntryValueValue)(nil), // 275: aster.project.v1.DefinitionSimulationInput.CompletedNodeDeliverableIdsEntryValueValue
+	(*DefinitionSimulationInput_TrimmedNodeElementKeysEntryValueValue)(nil),      // 276: aster.project.v1.DefinitionSimulationInput.TrimmedNodeElementKeysEntryValueValue
+	nil, // 277: aster.project.v1.DefinitionSimulationInput.NodeAssigneesEntry
+	nil, // 278: aster.project.v1.DefinitionSimulationInput.NodeAssigneeBindingsEntry
+	nil, // 279: aster.project.v1.DefinitionSimulationInput.CompletedNodeDeliverableIdsEntry
+	nil, // 280: aster.project.v1.DefinitionSimulationInput.NodeDeliverableOutcomesEntry
+	nil, // 281: aster.project.v1.DefinitionSimulationInput.TrimmedNodeElementKeysEntry
+	(*TemplateSimulationResult_StepsItemValue)(nil), // 282: aster.project.v1.TemplateSimulationResult.StepsItemValue
+	nil, // 283: aster.project.v1.TemplateSimulationResult.ValuesEntry
+	(*ProjectTemplateRelease_Fields2Value)(nil),                                        // 284: aster.project.v1.ProjectTemplateRelease.Fields2Value
+	(*ProjectTemplateUpgradeOptions_ProjectsItemValue)(nil),                            // 285: aster.project.v1.ProjectTemplateUpgradeOptions.ProjectsItemValue
+	(*ProjectTemplateUpgradeOptions_ProjectsItemValue_ResolutionsEntryValueValue)(nil), // 286: aster.project.v1.ProjectTemplateUpgradeOptions.ProjectsItemValue.ResolutionsEntryValueValue
+	nil, // 287: aster.project.v1.ProjectTemplateUpgradeOptions.ProjectsItemValue.ResolutionsEntry
+	(*ApplyProjectTemplateUpgradeInput_Fields2Value)(nil),     // 288: aster.project.v1.ApplyProjectTemplateUpgradeInput.Fields2Value
+	(*ProjectTemplateUpgradeEntry_IssuesItemValue)(nil),       // 289: aster.project.v1.ProjectTemplateUpgradeEntry.IssuesItemValue
+	(*ProjectTemplateImportCommit_Fields2Value)(nil),          // 290: aster.project.v1.ProjectTemplateImportCommit.Fields2Value
+	(*ProjectTemplateImportPreview_ValidationIssueValue)(nil), // 291: aster.project.v1.ProjectTemplateImportPreview.ValidationIssueValue
+	nil, // 292: aster.project.v1.CreateWorkItemTypeReuse.GroupMappingsEntry
+	(*ProjectDefinitionDraft_ConfigurationValue)(nil),                                        // 293: aster.project.v1.ProjectDefinitionDraft.ConfigurationValue
+	(*ProjectDefinitionSimulationInput_Fields2Value)(nil),                                    // 294: aster.project.v1.ProjectDefinitionSimulationInput.Fields2Value
+	(*ProjectDefinitionSimulationInput_Fields2Value_RoleDefaultBindingsEntryValueValue)(nil), // 295: aster.project.v1.ProjectDefinitionSimulationInput.Fields2Value.RoleDefaultBindingsEntryValueValue
+	nil, // 296: aster.project.v1.ProjectDefinitionSimulationInput.Fields2Value.RoleDefaultBindingsEntry
+	(*ProjectDefinitionSimulationResult_Fields2Value)(nil), // 297: aster.project.v1.ProjectDefinitionSimulationResult.Fields2Value
+	(*ProjectWorkflowUpgradeStatus_ItemsItemValue)(nil),    // 298: aster.project.v1.ProjectWorkflowUpgradeStatus.ItemsItemValue
+	(*ProjectDefinitionRelease_Fields2Value)(nil),          // 299: aster.project.v1.ProjectDefinitionRelease.Fields2Value
+	nil, // 300: aster.project.v1.ProjectDefinitionReleaseChange.BeforeEntry
+	nil, // 301: aster.project.v1.ProjectDefinitionReleaseChange.AfterEntry
+	(*ProjectPermissionPreview_ModulesItemValue)(nil),                  // 302: aster.project.v1.ProjectPermissionPreview.ModulesItemValue
+	(*ProjectPermissionPreview_RecordValue)(nil),                       // 303: aster.project.v1.ProjectPermissionPreview.RecordValue
+	(*ProjectPermissionPreview_RecordValue_FieldsItemValue)(nil),       // 304: aster.project.v1.ProjectPermissionPreview.RecordValue.FieldsItemValue
+	(*TemplateSimulationDeliverableOutcomes_ValueEntryValueValue)(nil), // 305: aster.project.v1.TemplateSimulationDeliverableOutcomes.ValueEntryValueValue
+	nil,                                      // 306: aster.project.v1.TemplateSimulationDeliverableOutcomes.ValueEntry
+	(*v1.MetricChartSnapshotSummary)(nil),    // 307: aster.common.v1.MetricChartSnapshotSummary
+	(*v1.Id)(nil),                            // 308: aster.common.v1.Id
+	(*v11.PermissionGroupDepartmentIds)(nil), // 309: aster.common.v1.PermissionGroupDepartmentIds
+	(*v11.TenantPermissionGroupSummary)(nil), // 310: aster.common.v1.TenantPermissionGroupSummary
+	(*v1.Member)(nil),                        // 311: aster.common.v1.Member
+	(*v11.ProjectCrossProjectDateRuleBindingList)(nil), // 312: aster.common.v1.ProjectCrossProjectDateRuleBindingList
+	(*v11.BusinessDefinitionConfiguration)(nil),        // 313: aster.common.v1.BusinessDefinitionConfiguration
+	(*v1.RecordRoleAssignments)(nil),                   // 314: aster.common.v1.RecordRoleAssignments
+	(*v1.RoleAppearanceOverrides)(nil),                 // 315: aster.common.v1.RoleAppearanceOverrides
+	(*v1.RecordStatus)(nil),                            // 316: aster.common.v1.RecordStatus
+	(*v1.ProjectRoleDefinition)(nil),                   // 317: aster.common.v1.ProjectRoleDefinition
+	(*v1.WorkflowStatus)(nil),                          // 318: aster.common.v1.WorkflowStatus
+	(*v1.RecordFlowTransition)(nil),                    // 319: aster.common.v1.RecordFlowTransition
+	(*v11.RecordNodeFlowSnapshot)(nil),                 // 320: aster.common.v1.RecordNodeFlowSnapshot
+	(*v11.ProjectTreeViewSettings)(nil),                // 321: aster.common.v1.ProjectTreeViewSettings
+	(*v11.ProjectViewScheduleSettings)(nil),            // 322: aster.common.v1.ProjectViewScheduleSettings
+	(*v1.RecordQueryFilter)(nil),                       // 323: aster.common.v1.RecordQueryFilter
+	(*v1.RecordQueryFormulaSort)(nil),                  // 324: aster.common.v1.RecordQueryFormulaSort
+	(*v1.BusinessLineFilter)(nil),                      // 325: aster.common.v1.BusinessLineFilter
+	(*v1.RecordQueryFieldSort)(nil),                    // 326: aster.common.v1.RecordQueryFieldSort
+	(*v11.ProjectModule)(nil),                          // 327: aster.common.v1.ProjectModule
+	(*v1.TaskTemplate)(nil),                            // 328: aster.common.v1.TaskTemplate
+	(*v11.RecordType)(nil),                             // 329: aster.common.v1.RecordType
+	(*v1.Relation)(nil),                                // 330: aster.common.v1.Relation
+	(*v11.ProjectRole)(nil),                            // 331: aster.common.v1.ProjectRole
+	(*v1.MetricChartRef)(nil),                          // 332: aster.common.v1.MetricChartRef
+	(*v1.Revision)(nil),                                // 333: aster.common.v1.Revision
+	(*structpb.Value)(nil),                             // 334: google.protobuf.Value
+	(*v1.NullableFieldValue)(nil),                      // 335: aster.common.v1.NullableFieldValue
+	(*v11.ProjectCrossSpaceField)(nil),                 // 336: aster.common.v1.ProjectCrossSpaceField
+	(*v11.ProjectCrossProjectDateRuleSlot)(nil),        // 337: aster.common.v1.ProjectCrossProjectDateRuleSlot
+	(*v11.ConfigurationIssue)(nil),                     // 338: aster.common.v1.ConfigurationIssue
+	(*v11.ProjectDefinition)(nil),                      // 339: aster.common.v1.ProjectDefinition
 }
 var file_business_project_v1_models_proto_depIdxs = []int32{
 	0,   // 0: aster.project.v1.PermissionGroupUsageSourceKind.value:type_name -> aster.project.v1.PermissionGroupUsageSourceKind.ValueKind
 	1,   // 1: aster.project.v1.PermissionGroupUsageReference.targetKind:type_name -> aster.project.v1.PermissionGroupUsageReference.TargetKindKind
 	2,   // 2: aster.project.v1.PermissionGroupUsageReference.permission:type_name -> aster.project.v1.PermissionGroupUsageReference.PermissionKind
-	63,  // 3: aster.project.v1.PermissionGroupUsageSource.kind:type_name -> aster.project.v1.PermissionGroupUsageSourceKind
+	64,  // 3: aster.project.v1.PermissionGroupUsageSource.kind:type_name -> aster.project.v1.PermissionGroupUsageSourceKind
 	3,   // 4: aster.project.v1.PermissionGroupUsageSource.state:type_name -> aster.project.v1.PermissionGroupUsageSource.StateKind
-	64,  // 5: aster.project.v1.PermissionGroupUsageSource.references:type_name -> aster.project.v1.PermissionGroupUsageReference
-	65,  // 6: aster.project.v1.PermissionGroupUsagePage.items:type_name -> aster.project.v1.PermissionGroupUsageSource
+	65,  // 5: aster.project.v1.PermissionGroupUsageSource.references:type_name -> aster.project.v1.PermissionGroupUsageReference
+	66,  // 6: aster.project.v1.PermissionGroupUsagePage.items:type_name -> aster.project.v1.PermissionGroupUsageSource
 	4,   // 7: aster.project.v1.PermissionGroupHistoricalReference.kind:type_name -> aster.project.v1.PermissionGroupHistoricalReference.KindKind
 	5,   // 8: aster.project.v1.PermissionGroupHistoricalReference.permission:type_name -> aster.project.v1.PermissionGroupHistoricalReference.PermissionKind
-	67,  // 9: aster.project.v1.PermissionGroupHistoricalUsagePage.items:type_name -> aster.project.v1.PermissionGroupHistoricalReference
-	71,  // 10: aster.project.v1.MemberNotification.memberSpaceAccessNotification:type_name -> aster.project.v1.MemberSpaceAccessNotification
-	72,  // 11: aster.project.v1.MemberNotification.memberAutomationWorkItemNotification:type_name -> aster.project.v1.MemberAutomationWorkItemNotification
-	73,  // 12: aster.project.v1.MemberNotification.memberFollowedWorkItemNotification:type_name -> aster.project.v1.MemberFollowedWorkItemNotification
-	74,  // 13: aster.project.v1.MemberNotification.memberCommentMentionNotification:type_name -> aster.project.v1.MemberCommentMentionNotification
-	75,  // 14: aster.project.v1.MemberNotification.memberMetricDigestNotification:type_name -> aster.project.v1.MemberMetricDigestNotification
-	76,  // 15: aster.project.v1.MemberNotification.memberRecordImportNotification:type_name -> aster.project.v1.MemberRecordImportNotification
-	78,  // 16: aster.project.v1.MemberNotification.memberNodeConsentRevokedNotification:type_name -> aster.project.v1.MemberNodeConsentRevokedNotification
-	77,  // 17: aster.project.v1.MemberNotification.memberAgentNotification:type_name -> aster.project.v1.MemberAgentNotification
+	68,  // 9: aster.project.v1.PermissionGroupHistoricalUsagePage.items:type_name -> aster.project.v1.PermissionGroupHistoricalReference
+	72,  // 10: aster.project.v1.MemberNotification.memberSpaceAccessNotification:type_name -> aster.project.v1.MemberSpaceAccessNotification
+	73,  // 11: aster.project.v1.MemberNotification.memberAutomationWorkItemNotification:type_name -> aster.project.v1.MemberAutomationWorkItemNotification
+	74,  // 12: aster.project.v1.MemberNotification.memberFollowedWorkItemNotification:type_name -> aster.project.v1.MemberFollowedWorkItemNotification
+	75,  // 13: aster.project.v1.MemberNotification.memberCommentMentionNotification:type_name -> aster.project.v1.MemberCommentMentionNotification
+	76,  // 14: aster.project.v1.MemberNotification.memberMetricDigestNotification:type_name -> aster.project.v1.MemberMetricDigestNotification
+	77,  // 15: aster.project.v1.MemberNotification.memberRecordImportNotification:type_name -> aster.project.v1.MemberRecordImportNotification
+	79,  // 16: aster.project.v1.MemberNotification.memberNodeConsentRevokedNotification:type_name -> aster.project.v1.MemberNodeConsentRevokedNotification
+	78,  // 17: aster.project.v1.MemberNotification.memberAgentNotification:type_name -> aster.project.v1.MemberAgentNotification
 	6,   // 18: aster.project.v1.MemberSpaceAccessNotification.kind:type_name -> aster.project.v1.MemberSpaceAccessNotification.KindKind
-	101, // 19: aster.project.v1.MemberSpaceAccessNotification.status:type_name -> aster.project.v1.SpaceAccessRequestStatus
-	79,  // 20: aster.project.v1.MemberSpaceAccessNotification.triggerActor:type_name -> aster.project.v1.MemberNotificationActor
-	81,  // 21: aster.project.v1.MemberAutomationWorkItemNotification.content:type_name -> aster.project.v1.NotificationContent
-	79,  // 22: aster.project.v1.MemberAutomationWorkItemNotification.triggerActor:type_name -> aster.project.v1.MemberNotificationActor
-	80,  // 23: aster.project.v1.MemberAutomationWorkItemNotification.sourceRule:type_name -> aster.project.v1.MemberNotificationRule
+	102, // 19: aster.project.v1.MemberSpaceAccessNotification.status:type_name -> aster.project.v1.SpaceAccessRequestStatus
+	80,  // 20: aster.project.v1.MemberSpaceAccessNotification.triggerActor:type_name -> aster.project.v1.MemberNotificationActor
+	82,  // 21: aster.project.v1.MemberAutomationWorkItemNotification.content:type_name -> aster.project.v1.NotificationContent
+	80,  // 22: aster.project.v1.MemberAutomationWorkItemNotification.triggerActor:type_name -> aster.project.v1.MemberNotificationActor
+	81,  // 23: aster.project.v1.MemberAutomationWorkItemNotification.sourceRule:type_name -> aster.project.v1.MemberNotificationRule
 	7,   // 24: aster.project.v1.MemberFollowedWorkItemNotification.eventType:type_name -> aster.project.v1.MemberFollowedWorkItemNotification.EventTypeKind
-	81,  // 25: aster.project.v1.MemberFollowedWorkItemNotification.content:type_name -> aster.project.v1.NotificationContent
-	79,  // 26: aster.project.v1.MemberFollowedWorkItemNotification.triggerActor:type_name -> aster.project.v1.MemberNotificationActor
-	81,  // 27: aster.project.v1.MemberCommentMentionNotification.content:type_name -> aster.project.v1.NotificationContent
-	79,  // 28: aster.project.v1.MemberCommentMentionNotification.triggerActor:type_name -> aster.project.v1.MemberNotificationActor
-	81,  // 29: aster.project.v1.MemberMetricDigestNotification.content:type_name -> aster.project.v1.NotificationContent
+	82,  // 25: aster.project.v1.MemberFollowedWorkItemNotification.content:type_name -> aster.project.v1.NotificationContent
+	80,  // 26: aster.project.v1.MemberFollowedWorkItemNotification.triggerActor:type_name -> aster.project.v1.MemberNotificationActor
+	82,  // 27: aster.project.v1.MemberCommentMentionNotification.content:type_name -> aster.project.v1.NotificationContent
+	80,  // 28: aster.project.v1.MemberCommentMentionNotification.triggerActor:type_name -> aster.project.v1.MemberNotificationActor
+	82,  // 29: aster.project.v1.MemberMetricDigestNotification.content:type_name -> aster.project.v1.NotificationContent
 	8,   // 30: aster.project.v1.MemberRecordImportNotification.status:type_name -> aster.project.v1.MemberRecordImportNotification.StatusKind
-	81,  // 31: aster.project.v1.MemberRecordImportNotification.content:type_name -> aster.project.v1.NotificationContent
+	82,  // 31: aster.project.v1.MemberRecordImportNotification.content:type_name -> aster.project.v1.NotificationContent
 	9,   // 32: aster.project.v1.MemberAgentNotification.kind:type_name -> aster.project.v1.MemberAgentNotification.KindKind
-	234, // 33: aster.project.v1.MemberAgentNotification.content:type_name -> aster.project.v1.MemberAgentNotification.ContentValue
-	235, // 34: aster.project.v1.MemberNodeConsentRevokedNotification.content:type_name -> aster.project.v1.MemberNodeConsentRevokedNotification.ContentValue
+	235, // 33: aster.project.v1.MemberAgentNotification.content:type_name -> aster.project.v1.MemberAgentNotification.ContentValue
+	236, // 34: aster.project.v1.MemberNodeConsentRevokedNotification.content:type_name -> aster.project.v1.MemberNodeConsentRevokedNotification.ContentValue
 	10,  // 35: aster.project.v1.MemberNotificationActor.kind:type_name -> aster.project.v1.MemberNotificationActor.KindKind
-	236, // 36: aster.project.v1.NotificationContent.fields:type_name -> aster.project.v1.NotificationContent.FieldsItemValue
-	85,  // 37: aster.project.v1.NotificationContent.link:type_name -> aster.project.v1.NotificationLink
-	82,  // 38: aster.project.v1.NotificationContent.metricDigest:type_name -> aster.project.v1.NotificationMetricDigest
-	84,  // 39: aster.project.v1.NotificationContent.actions:type_name -> aster.project.v1.NotificationAction
-	83,  // 40: aster.project.v1.NotificationMetricDigest.charts:type_name -> aster.project.v1.NotificationMetricDigestChart
-	232, // 41: aster.project.v1.NotificationMetricDigestChart.chart:type_name -> aster.project.v1.MetricDigestChartRef
-	237, // 42: aster.project.v1.NotificationMetricDigestChart.rows:type_name -> aster.project.v1.NotificationMetricDigestChart.RowsItemValue
-	306, // 43: aster.project.v1.NotificationMetricDigestChart.snapshot:type_name -> aster.common.v1.MetricChartSnapshotSummary
+	237, // 36: aster.project.v1.NotificationContent.fields:type_name -> aster.project.v1.NotificationContent.FieldsItemValue
+	86,  // 37: aster.project.v1.NotificationContent.link:type_name -> aster.project.v1.NotificationLink
+	83,  // 38: aster.project.v1.NotificationContent.metricDigest:type_name -> aster.project.v1.NotificationMetricDigest
+	85,  // 39: aster.project.v1.NotificationContent.actions:type_name -> aster.project.v1.NotificationAction
+	84,  // 40: aster.project.v1.NotificationMetricDigest.charts:type_name -> aster.project.v1.NotificationMetricDigestChart
+	233, // 41: aster.project.v1.NotificationMetricDigestChart.chart:type_name -> aster.project.v1.MetricDigestChartRef
+	238, // 42: aster.project.v1.NotificationMetricDigestChart.rows:type_name -> aster.project.v1.NotificationMetricDigestChart.RowsItemValue
+	307, // 43: aster.project.v1.NotificationMetricDigestChart.snapshot:type_name -> aster.common.v1.MetricChartSnapshotSummary
 	11,  // 44: aster.project.v1.NotificationAction.action:type_name -> aster.project.v1.NotificationAction.ActionKind
-	70,  // 45: aster.project.v1.MemberNotificationPage.items:type_name -> aster.project.v1.MemberNotification
+	71,  // 45: aster.project.v1.MemberNotificationPage.items:type_name -> aster.project.v1.MemberNotification
 	12,  // 46: aster.project.v1.NotificationChannelKind.value:type_name -> aster.project.v1.NotificationChannelKind.ValueKind
-	87,  // 47: aster.project.v1.NotificationChannel.kind:type_name -> aster.project.v1.NotificationChannelKind
-	89,  // 48: aster.project.v1.NotificationChannelList.items:type_name -> aster.project.v1.NotificationChannel
-	87,  // 49: aster.project.v1.NotificationChannelChoice.kind:type_name -> aster.project.v1.NotificationChannelKind
-	91,  // 50: aster.project.v1.NotificationChannelChoiceList.items:type_name -> aster.project.v1.NotificationChannelChoice
-	87,  // 51: aster.project.v1.CreateNotificationChannelInput.kind:type_name -> aster.project.v1.NotificationChannelKind
-	89,  // 52: aster.project.v1.NotificationChannelResult.channel:type_name -> aster.project.v1.NotificationChannel
-	307, // 53: aster.project.v1.SpaceAccessApproverMemberIds.value:type_name -> aster.common.v1.Id
-	98,  // 54: aster.project.v1.SpaceAccessPolicy.approverMemberIds:type_name -> aster.project.v1.SpaceAccessApproverMemberIds
-	98,  // 55: aster.project.v1.ReplaceSpaceAccessPolicy.approverMemberIds:type_name -> aster.project.v1.SpaceAccessApproverMemberIds
+	88,  // 47: aster.project.v1.NotificationChannel.kind:type_name -> aster.project.v1.NotificationChannelKind
+	90,  // 48: aster.project.v1.NotificationChannelList.items:type_name -> aster.project.v1.NotificationChannel
+	88,  // 49: aster.project.v1.NotificationChannelChoice.kind:type_name -> aster.project.v1.NotificationChannelKind
+	92,  // 50: aster.project.v1.NotificationChannelChoiceList.items:type_name -> aster.project.v1.NotificationChannelChoice
+	88,  // 51: aster.project.v1.CreateNotificationChannelInput.kind:type_name -> aster.project.v1.NotificationChannelKind
+	90,  // 52: aster.project.v1.NotificationChannelResult.channel:type_name -> aster.project.v1.NotificationChannel
+	308, // 53: aster.project.v1.SpaceAccessApproverMemberIds.value:type_name -> aster.common.v1.Id
+	99,  // 54: aster.project.v1.SpaceAccessPolicy.approverMemberIds:type_name -> aster.project.v1.SpaceAccessApproverMemberIds
+	99,  // 55: aster.project.v1.ReplaceSpaceAccessPolicy.approverMemberIds:type_name -> aster.project.v1.SpaceAccessApproverMemberIds
 	13,  // 56: aster.project.v1.SpaceAccessRequestStatus.value:type_name -> aster.project.v1.SpaceAccessRequestStatus.ValueKind
-	101, // 57: aster.project.v1.SpaceAccessRequest.status:type_name -> aster.project.v1.SpaceAccessRequestStatus
-	102, // 58: aster.project.v1.SpaceAccessRequestPage.items:type_name -> aster.project.v1.SpaceAccessRequest
+	102, // 57: aster.project.v1.SpaceAccessRequest.status:type_name -> aster.project.v1.SpaceAccessRequestStatus
+	103, // 58: aster.project.v1.SpaceAccessRequestPage.items:type_name -> aster.project.v1.SpaceAccessRequest
 	14,  // 59: aster.project.v1.DecideSpaceAccessRequest.decision:type_name -> aster.project.v1.DecideSpaceAccessRequest.DecisionKind
-	308, // 60: aster.project.v1.SpaceDepartmentGrants.adminDepartmentIds:type_name -> aster.common.v1.PermissionGroupDepartmentIds
-	308, // 61: aster.project.v1.SpaceDepartmentGrants.memberDepartmentIds:type_name -> aster.common.v1.PermissionGroupDepartmentIds
-	239, // 62: aster.project.v1.SpaceUserGroupDirectory.systemGroups:type_name -> aster.project.v1.SpaceUserGroupDirectory.SystemGroupsItemValue
-	309, // 63: aster.project.v1.SpaceUserGroupDirectory.customGroups:type_name -> aster.common.v1.TenantPermissionGroupSummary
+	309, // 60: aster.project.v1.SpaceDepartmentGrants.adminDepartmentIds:type_name -> aster.common.v1.PermissionGroupDepartmentIds
+	309, // 61: aster.project.v1.SpaceDepartmentGrants.memberDepartmentIds:type_name -> aster.common.v1.PermissionGroupDepartmentIds
+	240, // 62: aster.project.v1.SpaceUserGroupDirectory.systemGroups:type_name -> aster.project.v1.SpaceUserGroupDirectory.SystemGroupsItemValue
+	310, // 63: aster.project.v1.SpaceUserGroupDirectory.customGroups:type_name -> aster.common.v1.TenantPermissionGroupSummary
 	16,  // 64: aster.project.v1.SpaceRole.value:type_name -> aster.project.v1.SpaceRole.ValueKind
-	108, // 65: aster.project.v1.Space.role:type_name -> aster.project.v1.SpaceRole
-	110, // 66: aster.project.v1.Space.iconKey:type_name -> aster.project.v1.SpaceIconKey
+	109, // 65: aster.project.v1.Space.role:type_name -> aster.project.v1.SpaceRole
+	111, // 66: aster.project.v1.Space.iconKey:type_name -> aster.project.v1.SpaceIconKey
 	17,  // 67: aster.project.v1.SpaceIconKey.value:type_name -> aster.project.v1.SpaceIconKey.ValueKind
-	240, // 68: aster.project.v1.RecycleSpaceInput.revision:type_name -> aster.project.v1.RecycleSpaceInput.RevisionValue
-	113, // 69: aster.project.v1.SpaceRecycleBinPage.items:type_name -> aster.project.v1.SpaceRecycleBinEntry
-	110, // 70: aster.project.v1.SpaceSettings.iconKey:type_name -> aster.project.v1.SpaceIconKey
-	110, // 71: aster.project.v1.UpdateSpaceSettings.iconKey:type_name -> aster.project.v1.SpaceIconKey
-	241, // 72: aster.project.v1.ReplaceBusinessLineDirectory.items:type_name -> aster.project.v1.ReplaceBusinessLineDirectory.ItemsItemValue
-	120, // 73: aster.project.v1.BusinessLineNodeGrants.grants:type_name -> aster.project.v1.BusinessLineNodeGrantEntries
-	310, // 74: aster.project.v1.BusinessLineNodeGrants.candidates:type_name -> aster.common.v1.Member
-	120, // 75: aster.project.v1.ReplaceBusinessLineNodeGrants.grants:type_name -> aster.project.v1.BusinessLineNodeGrantEntries
-	242, // 76: aster.project.v1.BusinessLineNodeGrantEntries.value:type_name -> aster.project.v1.BusinessLineNodeGrantEntries.ValueItemValue
-	108, // 77: aster.project.v1.SpaceMember.role:type_name -> aster.project.v1.SpaceRole
+	241, // 68: aster.project.v1.RecycleSpaceInput.revision:type_name -> aster.project.v1.RecycleSpaceInput.RevisionValue
+	114, // 69: aster.project.v1.SpaceRecycleBinPage.items:type_name -> aster.project.v1.SpaceRecycleBinEntry
+	111, // 70: aster.project.v1.SpaceSettings.iconKey:type_name -> aster.project.v1.SpaceIconKey
+	111, // 71: aster.project.v1.UpdateSpaceSettings.iconKey:type_name -> aster.project.v1.SpaceIconKey
+	242, // 72: aster.project.v1.ReplaceBusinessLineDirectory.items:type_name -> aster.project.v1.ReplaceBusinessLineDirectory.ItemsItemValue
+	121, // 73: aster.project.v1.BusinessLineNodeGrants.grants:type_name -> aster.project.v1.BusinessLineNodeGrantEntries
+	311, // 74: aster.project.v1.BusinessLineNodeGrants.candidates:type_name -> aster.common.v1.Member
+	121, // 75: aster.project.v1.ReplaceBusinessLineNodeGrants.grants:type_name -> aster.project.v1.BusinessLineNodeGrantEntries
+	243, // 76: aster.project.v1.BusinessLineNodeGrantEntries.value:type_name -> aster.project.v1.BusinessLineNodeGrantEntries.ValueItemValue
+	109, // 77: aster.project.v1.SpaceMember.role:type_name -> aster.project.v1.SpaceRole
 	19,  // 78: aster.project.v1.SpaceAuditActor.kind:type_name -> aster.project.v1.SpaceAuditActor.KindKind
-	123, // 79: aster.project.v1.SpaceAuditEntry.actor:type_name -> aster.project.v1.SpaceAuditActor
-	124, // 80: aster.project.v1.SpaceAuditEntry.resource:type_name -> aster.project.v1.SpaceAuditResource
-	125, // 81: aster.project.v1.SpaceAuditPage.items:type_name -> aster.project.v1.SpaceAuditEntry
-	125, // 82: aster.project.v1.SpaceAuditDetail.spaceAuditEntry:type_name -> aster.project.v1.SpaceAuditEntry
-	243, // 83: aster.project.v1.SpaceAuditDetail.fields2:type_name -> aster.project.v1.SpaceAuditDetail.Fields2Value
+	124, // 79: aster.project.v1.SpaceAuditEntry.actor:type_name -> aster.project.v1.SpaceAuditActor
+	125, // 80: aster.project.v1.SpaceAuditEntry.resource:type_name -> aster.project.v1.SpaceAuditResource
+	126, // 81: aster.project.v1.SpaceAuditPage.items:type_name -> aster.project.v1.SpaceAuditEntry
+	126, // 82: aster.project.v1.SpaceAuditDetail.spaceAuditEntry:type_name -> aster.project.v1.SpaceAuditEntry
+	244, // 83: aster.project.v1.SpaceAuditDetail.fields2:type_name -> aster.project.v1.SpaceAuditDetail.Fields2Value
 	20,  // 84: aster.project.v1.ProjectConfigurationAuditActor.kind:type_name -> aster.project.v1.ProjectConfigurationAuditActor.KindKind
-	128, // 85: aster.project.v1.ProjectConfigurationAuditEntry.actor:type_name -> aster.project.v1.ProjectConfigurationAuditActor
-	124, // 86: aster.project.v1.ProjectConfigurationAuditEntry.resource:type_name -> aster.project.v1.SpaceAuditResource
-	129, // 87: aster.project.v1.ProjectConfigurationAuditPage.items:type_name -> aster.project.v1.ProjectConfigurationAuditEntry
-	129, // 88: aster.project.v1.ProjectConfigurationAuditDetail.projectConfigurationAuditEntry:type_name -> aster.project.v1.ProjectConfigurationAuditEntry
-	245, // 89: aster.project.v1.ProjectConfigurationAuditDetail.fields2:type_name -> aster.project.v1.ProjectConfigurationAuditDetail.Fields2Value
+	129, // 85: aster.project.v1.ProjectConfigurationAuditEntry.actor:type_name -> aster.project.v1.ProjectConfigurationAuditActor
+	125, // 86: aster.project.v1.ProjectConfigurationAuditEntry.resource:type_name -> aster.project.v1.SpaceAuditResource
+	130, // 87: aster.project.v1.ProjectConfigurationAuditPage.items:type_name -> aster.project.v1.ProjectConfigurationAuditEntry
+	130, // 88: aster.project.v1.ProjectConfigurationAuditDetail.projectConfigurationAuditEntry:type_name -> aster.project.v1.ProjectConfigurationAuditEntry
+	246, // 89: aster.project.v1.ProjectConfigurationAuditDetail.fields2:type_name -> aster.project.v1.ProjectConfigurationAuditDetail.Fields2Value
 	21,  // 90: aster.project.v1.AutomationTrigger.eventType:type_name -> aster.project.v1.AutomationTrigger.EventTypeKind
-	307, // 91: aster.project.v1.AutomationTrigger.nodeIds:type_name -> aster.common.v1.Id
-	138, // 92: aster.project.v1.AutomationTrigger.deadline:type_name -> aster.project.v1.AutomationDeadline
-	140, // 93: aster.project.v1.AutomationTrigger.dwell:type_name -> aster.project.v1.AutomationDwell
-	134, // 94: aster.project.v1.AutomationTrigger.collection:type_name -> aster.project.v1.AutomationCollectionSchedule
-	133, // 95: aster.project.v1.AutomationTrigger.schedule:type_name -> aster.project.v1.AutomationSchedule
-	134, // 96: aster.project.v1.AutomationSchedule.base:type_name -> aster.project.v1.AutomationCollectionSchedule
+	308, // 91: aster.project.v1.AutomationTrigger.nodeIds:type_name -> aster.common.v1.Id
+	139, // 92: aster.project.v1.AutomationTrigger.deadline:type_name -> aster.project.v1.AutomationDeadline
+	141, // 93: aster.project.v1.AutomationTrigger.dwell:type_name -> aster.project.v1.AutomationDwell
+	135, // 94: aster.project.v1.AutomationTrigger.collection:type_name -> aster.project.v1.AutomationCollectionSchedule
+	134, // 95: aster.project.v1.AutomationTrigger.schedule:type_name -> aster.project.v1.AutomationSchedule
+	135, // 96: aster.project.v1.AutomationSchedule.base:type_name -> aster.project.v1.AutomationCollectionSchedule
 	22,  // 97: aster.project.v1.AutomationCollectionSchedule.frequency:type_name -> aster.project.v1.AutomationCollectionSchedule.FrequencyKind
-	247, // 98: aster.project.v1.AutomationCollectionSchedule.monthDay:type_name -> aster.project.v1.AutomationCollectionSchedule.MonthDayValue
-	135, // 99: aster.project.v1.AutomationCollectionSchedule.filters:type_name -> aster.project.v1.AutomationCollectionFilter
-	248, // 100: aster.project.v1.AutomationCollectionFilter.status:type_name -> aster.project.v1.AutomationCollectionFilter.StatusValue
-	249, // 101: aster.project.v1.AutomationCollectionFilter.status_category:type_name -> aster.project.v1.AutomationCollectionFilter.StatusCategoryValue
-	250, // 102: aster.project.v1.AutomationCollectionFilter.kind:type_name -> aster.project.v1.AutomationCollectionFilter.KindValue
-	137, // 103: aster.project.v1.AutomationCollectionFilter.automationCollectionDateWindowFilter:type_name -> aster.project.v1.AutomationCollectionDateWindowFilter
-	307, // 104: aster.project.v1.AutomationCollectionFilterIds.value:type_name -> aster.common.v1.Id
+	248, // 98: aster.project.v1.AutomationCollectionSchedule.monthDay:type_name -> aster.project.v1.AutomationCollectionSchedule.MonthDayValue
+	136, // 99: aster.project.v1.AutomationCollectionSchedule.filters:type_name -> aster.project.v1.AutomationCollectionFilter
+	249, // 100: aster.project.v1.AutomationCollectionFilter.status:type_name -> aster.project.v1.AutomationCollectionFilter.StatusValue
+	250, // 101: aster.project.v1.AutomationCollectionFilter.status_category:type_name -> aster.project.v1.AutomationCollectionFilter.StatusCategoryValue
+	251, // 102: aster.project.v1.AutomationCollectionFilter.kind:type_name -> aster.project.v1.AutomationCollectionFilter.KindValue
+	138, // 103: aster.project.v1.AutomationCollectionFilter.automationCollectionDateWindowFilter:type_name -> aster.project.v1.AutomationCollectionDateWindowFilter
+	308, // 104: aster.project.v1.AutomationCollectionFilterIds.value:type_name -> aster.common.v1.Id
 	27,  // 105: aster.project.v1.AutomationCollectionDateWindowFilter.source:type_name -> aster.project.v1.AutomationCollectionDateWindowFilter.SourceKind
 	28,  // 106: aster.project.v1.AutomationDeadline.source:type_name -> aster.project.v1.AutomationDeadline.SourceKind
-	139, // 107: aster.project.v1.AutomationDeadline.recurrence:type_name -> aster.project.v1.AutomationDeadlineRecurrence
-	141, // 108: aster.project.v1.AutomationDeadlineRecurrence.stopWhen:type_name -> aster.project.v1.AutomationConditions
+	140, // 107: aster.project.v1.AutomationDeadline.recurrence:type_name -> aster.project.v1.AutomationDeadlineRecurrence
+	142, // 108: aster.project.v1.AutomationDeadlineRecurrence.stopWhen:type_name -> aster.project.v1.AutomationConditions
 	29,  // 109: aster.project.v1.AutomationDwell.source:type_name -> aster.project.v1.AutomationDwell.SourceKind
-	252, // 110: aster.project.v1.AutomationConditions.value:type_name -> aster.project.v1.AutomationConditions.ValueItemValue
+	253, // 110: aster.project.v1.AutomationConditions.value:type_name -> aster.project.v1.AutomationConditions.ValueItemValue
 	30,  // 111: aster.project.v1.AutomationAction.kind:type_name -> aster.project.v1.AutomationAction.KindKind
-	254, // 112: aster.project.v1.AutomationAction.values:type_name -> aster.project.v1.AutomationAction.ValuesEntry
-	144, // 113: aster.project.v1.AutomationAction.recipients:type_name -> aster.project.v1.AutomationNotificationRecipient
-	143, // 114: aster.project.v1.AutomationAction.notificationTemplate:type_name -> aster.project.v1.NotificationTemplate
-	232, // 115: aster.project.v1.AutomationAction.charts:type_name -> aster.project.v1.MetricDigestChartRef
-	307, // 116: aster.project.v1.AutomationAction.memberIds:type_name -> aster.common.v1.Id
-	255, // 117: aster.project.v1.NotificationTemplate.fields:type_name -> aster.project.v1.NotificationTemplate.FieldsItemValue
+	255, // 112: aster.project.v1.AutomationAction.values:type_name -> aster.project.v1.AutomationAction.ValuesEntry
+	145, // 113: aster.project.v1.AutomationAction.recipients:type_name -> aster.project.v1.AutomationNotificationRecipient
+	144, // 114: aster.project.v1.AutomationAction.notificationTemplate:type_name -> aster.project.v1.NotificationTemplate
+	233, // 115: aster.project.v1.AutomationAction.charts:type_name -> aster.project.v1.MetricDigestChartRef
+	308, // 116: aster.project.v1.AutomationAction.memberIds:type_name -> aster.common.v1.Id
+	256, // 117: aster.project.v1.NotificationTemplate.fields:type_name -> aster.project.v1.NotificationTemplate.FieldsItemValue
 	31,  // 118: aster.project.v1.AutomationNotificationRecipient.kind:type_name -> aster.project.v1.AutomationNotificationRecipient.KindKind
-	307, // 119: aster.project.v1.AutomationNotificationRecipient.memberIds:type_name -> aster.common.v1.Id
-	307, // 120: aster.project.v1.AutomationNotificationRecipient.roleIds:type_name -> aster.common.v1.Id
-	132, // 121: aster.project.v1.AutomationTemplateFields.trigger:type_name -> aster.project.v1.AutomationTrigger
-	141, // 122: aster.project.v1.AutomationTemplateFields.conditions:type_name -> aster.project.v1.AutomationConditions
-	142, // 123: aster.project.v1.AutomationTemplateFields.action:type_name -> aster.project.v1.AutomationAction
-	145, // 124: aster.project.v1.AutomationTemplate.automationTemplateFields:type_name -> aster.project.v1.AutomationTemplateFields
-	132, // 125: aster.project.v1.AutomationRuleInput.trigger:type_name -> aster.project.v1.AutomationTrigger
-	141, // 126: aster.project.v1.AutomationRuleInput.conditions:type_name -> aster.project.v1.AutomationConditions
-	142, // 127: aster.project.v1.AutomationRuleInput.action:type_name -> aster.project.v1.AutomationAction
-	132, // 128: aster.project.v1.AutomationRule.trigger:type_name -> aster.project.v1.AutomationTrigger
-	141, // 129: aster.project.v1.AutomationRule.conditions:type_name -> aster.project.v1.AutomationConditions
-	142, // 130: aster.project.v1.AutomationRule.action:type_name -> aster.project.v1.AutomationAction
+	308, // 119: aster.project.v1.AutomationNotificationRecipient.memberIds:type_name -> aster.common.v1.Id
+	308, // 120: aster.project.v1.AutomationNotificationRecipient.roleIds:type_name -> aster.common.v1.Id
+	133, // 121: aster.project.v1.AutomationTemplateFields.trigger:type_name -> aster.project.v1.AutomationTrigger
+	142, // 122: aster.project.v1.AutomationTemplateFields.conditions:type_name -> aster.project.v1.AutomationConditions
+	143, // 123: aster.project.v1.AutomationTemplateFields.action:type_name -> aster.project.v1.AutomationAction
+	146, // 124: aster.project.v1.AutomationTemplate.automationTemplateFields:type_name -> aster.project.v1.AutomationTemplateFields
+	133, // 125: aster.project.v1.AutomationRuleInput.trigger:type_name -> aster.project.v1.AutomationTrigger
+	142, // 126: aster.project.v1.AutomationRuleInput.conditions:type_name -> aster.project.v1.AutomationConditions
+	143, // 127: aster.project.v1.AutomationRuleInput.action:type_name -> aster.project.v1.AutomationAction
+	133, // 128: aster.project.v1.AutomationRule.trigger:type_name -> aster.project.v1.AutomationTrigger
+	142, // 129: aster.project.v1.AutomationRule.conditions:type_name -> aster.project.v1.AutomationConditions
+	143, // 130: aster.project.v1.AutomationRule.action:type_name -> aster.project.v1.AutomationAction
 	32,  // 131: aster.project.v1.AutomationPreview.datePhase:type_name -> aster.project.v1.AutomationPreview.DatePhaseKind
 	33,  // 132: aster.project.v1.AutomationPreview.actionKind:type_name -> aster.project.v1.AutomationPreview.ActionKindKind
 	34,  // 133: aster.project.v1.AutomationPreview.status:type_name -> aster.project.v1.AutomationPreview.StatusKind
-	151, // 134: aster.project.v1.AutomationPreview.recipientResolution:type_name -> aster.project.v1.AutomationNotificationRecipientResolution
-	307, // 135: aster.project.v1.AutomationNotificationRecipientResolution.memberIds:type_name -> aster.common.v1.Id
-	256, // 136: aster.project.v1.AutomationNotificationRecipientResolution.skipped:type_name -> aster.project.v1.AutomationNotificationRecipientResolution.SkippedItemValue
+	152, // 134: aster.project.v1.AutomationPreview.recipientResolution:type_name -> aster.project.v1.AutomationNotificationRecipientResolution
+	308, // 135: aster.project.v1.AutomationNotificationRecipientResolution.memberIds:type_name -> aster.common.v1.Id
+	257, // 136: aster.project.v1.AutomationNotificationRecipientResolution.skipped:type_name -> aster.project.v1.AutomationNotificationRecipientResolution.SkippedItemValue
 	36,  // 137: aster.project.v1.AutomationRun.originKind:type_name -> aster.project.v1.AutomationRun.OriginKindKind
 	37,  // 138: aster.project.v1.AutomationRun.datePhase:type_name -> aster.project.v1.AutomationRun.DatePhaseKind
 	38,  // 139: aster.project.v1.AutomationRun.status:type_name -> aster.project.v1.AutomationRun.StatusKind
-	153, // 140: aster.project.v1.AutomationRun.channelDelivery:type_name -> aster.project.v1.NotificationChannelDeliveryReceipt
-	87,  // 141: aster.project.v1.NotificationChannelDeliveryReceipt.channelKind:type_name -> aster.project.v1.NotificationChannelKind
+	154, // 140: aster.project.v1.AutomationRun.channelDelivery:type_name -> aster.project.v1.NotificationChannelDeliveryReceipt
+	88,  // 141: aster.project.v1.NotificationChannelDeliveryReceipt.channelKind:type_name -> aster.project.v1.NotificationChannelKind
 	39,  // 142: aster.project.v1.NotificationChannelDeliveryReceipt.status:type_name -> aster.project.v1.NotificationChannelDeliveryReceipt.StatusKind
-	155, // 143: aster.project.v1.AutomationCollectionPreview.samples:type_name -> aster.project.v1.AutomationCollectionSample
-	257, // 144: aster.project.v1.AutomationCollectionPreview.actionIssue:type_name -> aster.project.v1.AutomationCollectionPreview.ActionIssueValue
+	156, // 143: aster.project.v1.AutomationCollectionPreview.samples:type_name -> aster.project.v1.AutomationCollectionSample
+	258, // 144: aster.project.v1.AutomationCollectionPreview.actionIssue:type_name -> aster.project.v1.AutomationCollectionPreview.ActionIssueValue
 	41,  // 145: aster.project.v1.AutomationCollectionSample.actionStatus:type_name -> aster.project.v1.AutomationCollectionSample.ActionStatusKind
-	151, // 146: aster.project.v1.AutomationCollectionSample.recipientResolution:type_name -> aster.project.v1.AutomationNotificationRecipientResolution
-	157, // 147: aster.project.v1.AutomationCollectionBatchPage.items:type_name -> aster.project.v1.AutomationCollectionBatch
+	152, // 146: aster.project.v1.AutomationCollectionSample.recipientResolution:type_name -> aster.project.v1.AutomationNotificationRecipientResolution
+	158, // 147: aster.project.v1.AutomationCollectionBatchPage.items:type_name -> aster.project.v1.AutomationCollectionBatch
 	42,  // 148: aster.project.v1.AutomationCollectionBatch.status:type_name -> aster.project.v1.AutomationCollectionBatch.StatusKind
-	158, // 149: aster.project.v1.ProjectRecycleBinPage.items:type_name -> aster.project.v1.ProjectRecycleBinEntry
-	258, // 150: aster.project.v1.CreateProject.templateParts:type_name -> aster.project.v1.CreateProject.TemplatePartsItemValue
-	259, // 151: aster.project.v1.CreateProject.groupMappings:type_name -> aster.project.v1.CreateProject.GroupMappingsEntry
-	311, // 152: aster.project.v1.CreateProject.crossProjectDateRuleBindings:type_name -> aster.common.v1.ProjectCrossProjectDateRuleBindingList
-	260, // 153: aster.project.v1.ProjectCreationPreview.templateParts:type_name -> aster.project.v1.ProjectCreationPreview.TemplatePartsItemValue
-	161, // 154: aster.project.v1.ProjectCreationPreview.summary:type_name -> aster.project.v1.TemplateConfigurationSummary
-	261, // 155: aster.project.v1.ProjectCreationPreview.dependencies:type_name -> aster.project.v1.ProjectCreationPreview.DependenciesValue
-	262, // 156: aster.project.v1.ProjectCreationPreview.issues:type_name -> aster.project.v1.ProjectCreationPreview.IssuesItemValue
-	166, // 157: aster.project.v1.TemplateRecycleBinPage.items:type_name -> aster.project.v1.TemplateRecycleBinEntry
-	267, // 158: aster.project.v1.TemplateRecycleBinEntry.revision:type_name -> aster.project.v1.TemplateRecycleBinEntry.RevisionValue
-	163, // 159: aster.project.v1.ProjectTemplateRevision.projectTemplate:type_name -> aster.project.v1.ProjectTemplate
-	163, // 160: aster.project.v1.ProjectTemplateDraftSummary.projectTemplate:type_name -> aster.project.v1.ProjectTemplate
-	268, // 161: aster.project.v1.ProjectTemplateDraftSummary.fields2:type_name -> aster.project.v1.ProjectTemplateDraftSummary.Fields2Value
-	312, // 162: aster.project.v1.ProjectTemplateDefinition.businessDefinitionConfiguration:type_name -> aster.common.v1.BusinessDefinitionConfiguration
-	168, // 163: aster.project.v1.ProjectTemplateDraft.projectTemplateDraftSummary:type_name -> aster.project.v1.ProjectTemplateDraftSummary
-	269, // 164: aster.project.v1.ProjectTemplateDraft.fields2:type_name -> aster.project.v1.ProjectTemplateDraft.Fields2Value
-	226, // 165: aster.project.v1.ProjectTemplateCapturePreview.configuration:type_name -> aster.project.v1.ProjectConfiguration
-	169, // 166: aster.project.v1.ProjectTemplateCapturePreview.definition:type_name -> aster.project.v1.ProjectTemplateDefinition
-	198, // 167: aster.project.v1.ProjectTemplateCapturePreview.sharedViews:type_name -> aster.project.v1.ProjectTemplateSharedView
-	270, // 168: aster.project.v1.ProjectTemplatePublicationPreview.issues:type_name -> aster.project.v1.ProjectTemplatePublicationPreview.IssuesItemValue
-	161, // 169: aster.project.v1.ProjectTemplatePublicationPreview.summary:type_name -> aster.project.v1.TemplateConfigurationSummary
+	159, // 149: aster.project.v1.ProjectRecycleBinPage.items:type_name -> aster.project.v1.ProjectRecycleBinEntry
+	259, // 150: aster.project.v1.CreateProject.templateParts:type_name -> aster.project.v1.CreateProject.TemplatePartsItemValue
+	260, // 151: aster.project.v1.CreateProject.groupMappings:type_name -> aster.project.v1.CreateProject.GroupMappingsEntry
+	312, // 152: aster.project.v1.CreateProject.crossProjectDateRuleBindings:type_name -> aster.common.v1.ProjectCrossProjectDateRuleBindingList
+	261, // 153: aster.project.v1.ProjectCreationPreview.templateParts:type_name -> aster.project.v1.ProjectCreationPreview.TemplatePartsItemValue
+	162, // 154: aster.project.v1.ProjectCreationPreview.summary:type_name -> aster.project.v1.TemplateConfigurationSummary
+	262, // 155: aster.project.v1.ProjectCreationPreview.dependencies:type_name -> aster.project.v1.ProjectCreationPreview.DependenciesValue
+	263, // 156: aster.project.v1.ProjectCreationPreview.issues:type_name -> aster.project.v1.ProjectCreationPreview.IssuesItemValue
+	167, // 157: aster.project.v1.TemplateRecycleBinPage.items:type_name -> aster.project.v1.TemplateRecycleBinEntry
+	268, // 158: aster.project.v1.TemplateRecycleBinEntry.revision:type_name -> aster.project.v1.TemplateRecycleBinEntry.RevisionValue
+	164, // 159: aster.project.v1.ProjectTemplateRevision.projectTemplate:type_name -> aster.project.v1.ProjectTemplate
+	164, // 160: aster.project.v1.ProjectTemplateDraftSummary.projectTemplate:type_name -> aster.project.v1.ProjectTemplate
+	269, // 161: aster.project.v1.ProjectTemplateDraftSummary.fields2:type_name -> aster.project.v1.ProjectTemplateDraftSummary.Fields2Value
+	313, // 162: aster.project.v1.ProjectTemplateDefinition.businessDefinitionConfiguration:type_name -> aster.common.v1.BusinessDefinitionConfiguration
+	169, // 163: aster.project.v1.ProjectTemplateDraft.projectTemplateDraftSummary:type_name -> aster.project.v1.ProjectTemplateDraftSummary
+	270, // 164: aster.project.v1.ProjectTemplateDraft.fields2:type_name -> aster.project.v1.ProjectTemplateDraft.Fields2Value
+	227, // 165: aster.project.v1.ProjectTemplateCapturePreview.configuration:type_name -> aster.project.v1.ProjectConfiguration
+	170, // 166: aster.project.v1.ProjectTemplateCapturePreview.definition:type_name -> aster.project.v1.ProjectTemplateDefinition
+	199, // 167: aster.project.v1.ProjectTemplateCapturePreview.sharedViews:type_name -> aster.project.v1.ProjectTemplateSharedView
+	271, // 168: aster.project.v1.ProjectTemplatePublicationPreview.issues:type_name -> aster.project.v1.ProjectTemplatePublicationPreview.IssuesItemValue
+	162, // 169: aster.project.v1.ProjectTemplatePublicationPreview.summary:type_name -> aster.project.v1.TemplateConfigurationSummary
 	45,  // 170: aster.project.v1.TemplatePublicationLocation.section:type_name -> aster.project.v1.TemplatePublicationLocation.SectionKind
-	271, // 171: aster.project.v1.TemplateSimulationValues.value:type_name -> aster.project.v1.TemplateSimulationValues.ValueEntry
-	177, // 172: aster.project.v1.TemplateSimulationInput.definitionSimulationInput:type_name -> aster.project.v1.DefinitionSimulationInput
-	175, // 173: aster.project.v1.DefinitionSimulationInput.values:type_name -> aster.project.v1.TemplateSimulationValues
-	313, // 174: aster.project.v1.DefinitionSimulationInput.roleAssignments:type_name -> aster.common.v1.RecordRoleAssignments
-	276, // 175: aster.project.v1.DefinitionSimulationInput.nodeAssignees:type_name -> aster.project.v1.DefinitionSimulationInput.NodeAssigneesEntry
-	277, // 176: aster.project.v1.DefinitionSimulationInput.nodeAssigneeBindings:type_name -> aster.project.v1.DefinitionSimulationInput.NodeAssigneeBindingsEntry
-	307, // 177: aster.project.v1.DefinitionSimulationInput.completedTaskDeliverableIds:type_name -> aster.common.v1.Id
-	278, // 178: aster.project.v1.DefinitionSimulationInput.completedNodeDeliverableIds:type_name -> aster.project.v1.DefinitionSimulationInput.CompletedNodeDeliverableIdsEntry
-	233, // 179: aster.project.v1.DefinitionSimulationInput.taskDeliverableOutcomes:type_name -> aster.project.v1.TemplateSimulationDeliverableOutcomes
-	279, // 180: aster.project.v1.DefinitionSimulationInput.nodeDeliverableOutcomes:type_name -> aster.project.v1.DefinitionSimulationInput.NodeDeliverableOutcomesEntry
-	280, // 181: aster.project.v1.DefinitionSimulationInput.trimmedNodeElementKeys:type_name -> aster.project.v1.DefinitionSimulationInput.TrimmedNodeElementKeysEntry
-	314, // 182: aster.project.v1.DefinitionSimulationInput.roleAppearanceOverrides:type_name -> aster.common.v1.RoleAppearanceOverrides
-	178, // 183: aster.project.v1.DefinitionSimulationInput.steps:type_name -> aster.project.v1.TemplateSimulationStep
+	272, // 171: aster.project.v1.TemplateSimulationValues.value:type_name -> aster.project.v1.TemplateSimulationValues.ValueEntry
+	178, // 172: aster.project.v1.TemplateSimulationInput.definitionSimulationInput:type_name -> aster.project.v1.DefinitionSimulationInput
+	176, // 173: aster.project.v1.DefinitionSimulationInput.values:type_name -> aster.project.v1.TemplateSimulationValues
+	314, // 174: aster.project.v1.DefinitionSimulationInput.roleAssignments:type_name -> aster.common.v1.RecordRoleAssignments
+	277, // 175: aster.project.v1.DefinitionSimulationInput.nodeAssignees:type_name -> aster.project.v1.DefinitionSimulationInput.NodeAssigneesEntry
+	278, // 176: aster.project.v1.DefinitionSimulationInput.nodeAssigneeBindings:type_name -> aster.project.v1.DefinitionSimulationInput.NodeAssigneeBindingsEntry
+	308, // 177: aster.project.v1.DefinitionSimulationInput.completedTaskDeliverableIds:type_name -> aster.common.v1.Id
+	279, // 178: aster.project.v1.DefinitionSimulationInput.completedNodeDeliverableIds:type_name -> aster.project.v1.DefinitionSimulationInput.CompletedNodeDeliverableIdsEntry
+	234, // 179: aster.project.v1.DefinitionSimulationInput.taskDeliverableOutcomes:type_name -> aster.project.v1.TemplateSimulationDeliverableOutcomes
+	280, // 180: aster.project.v1.DefinitionSimulationInput.nodeDeliverableOutcomes:type_name -> aster.project.v1.DefinitionSimulationInput.NodeDeliverableOutcomesEntry
+	281, // 181: aster.project.v1.DefinitionSimulationInput.trimmedNodeElementKeys:type_name -> aster.project.v1.DefinitionSimulationInput.TrimmedNodeElementKeysEntry
+	315, // 182: aster.project.v1.DefinitionSimulationInput.roleAppearanceOverrides:type_name -> aster.common.v1.RoleAppearanceOverrides
+	179, // 183: aster.project.v1.DefinitionSimulationInput.steps:type_name -> aster.project.v1.TemplateSimulationStep
 	46,  // 184: aster.project.v1.TemplateSimulationStep.action:type_name -> aster.project.v1.TemplateSimulationStep.ActionKind
-	175, // 185: aster.project.v1.TemplateSimulationStep.values:type_name -> aster.project.v1.TemplateSimulationValues
+	176, // 185: aster.project.v1.TemplateSimulationStep.values:type_name -> aster.project.v1.TemplateSimulationValues
 	47,  // 186: aster.project.v1.TemplateSimulationResult.mode:type_name -> aster.project.v1.TemplateSimulationResult.ModeKind
-	315, // 187: aster.project.v1.TemplateSimulationResult.status:type_name -> aster.common.v1.RecordStatus
-	282, // 188: aster.project.v1.TemplateSimulationResult.values:type_name -> aster.project.v1.TemplateSimulationResult.ValuesEntry
-	313, // 189: aster.project.v1.TemplateSimulationResult.roleAssignments:type_name -> aster.common.v1.RecordRoleAssignments
-	316, // 190: aster.project.v1.TemplateSimulationResult.roleDefinitions:type_name -> aster.common.v1.ProjectRoleDefinition
-	317, // 191: aster.project.v1.TemplateSimulationResult.statuses:type_name -> aster.common.v1.WorkflowStatus
-	318, // 192: aster.project.v1.TemplateSimulationResult.transitions:type_name -> aster.common.v1.RecordFlowTransition
-	319, // 193: aster.project.v1.TemplateSimulationResult.nodeFlow:type_name -> aster.common.v1.RecordNodeFlowSnapshot
-	281, // 194: aster.project.v1.TemplateSimulationResult.steps:type_name -> aster.project.v1.TemplateSimulationResult.StepsItemValue
-	179, // 195: aster.project.v1.TemplateSimulationResult.creationIssue:type_name -> aster.project.v1.TemplateSimulationIssue
-	167, // 196: aster.project.v1.ProjectTemplateRelease.projectTemplateRevision:type_name -> aster.project.v1.ProjectTemplateRevision
-	283, // 197: aster.project.v1.ProjectTemplateRelease.fields2:type_name -> aster.project.v1.ProjectTemplateRelease.Fields2Value
+	316, // 187: aster.project.v1.TemplateSimulationResult.status:type_name -> aster.common.v1.RecordStatus
+	283, // 188: aster.project.v1.TemplateSimulationResult.values:type_name -> aster.project.v1.TemplateSimulationResult.ValuesEntry
+	314, // 189: aster.project.v1.TemplateSimulationResult.roleAssignments:type_name -> aster.common.v1.RecordRoleAssignments
+	317, // 190: aster.project.v1.TemplateSimulationResult.roleDefinitions:type_name -> aster.common.v1.ProjectRoleDefinition
+	318, // 191: aster.project.v1.TemplateSimulationResult.statuses:type_name -> aster.common.v1.WorkflowStatus
+	319, // 192: aster.project.v1.TemplateSimulationResult.transitions:type_name -> aster.common.v1.RecordFlowTransition
+	320, // 193: aster.project.v1.TemplateSimulationResult.nodeFlow:type_name -> aster.common.v1.RecordNodeFlowSnapshot
+	282, // 194: aster.project.v1.TemplateSimulationResult.steps:type_name -> aster.project.v1.TemplateSimulationResult.StepsItemValue
+	180, // 195: aster.project.v1.TemplateSimulationResult.creationIssue:type_name -> aster.project.v1.TemplateSimulationIssue
+	168, // 196: aster.project.v1.ProjectTemplateRelease.projectTemplateRevision:type_name -> aster.project.v1.ProjectTemplateRevision
+	284, // 197: aster.project.v1.ProjectTemplateRelease.fields2:type_name -> aster.project.v1.ProjectTemplateRelease.Fields2Value
 	48,  // 198: aster.project.v1.ProjectTemplateImportComponentKind.value:type_name -> aster.project.v1.ProjectTemplateImportComponentKind.ValueKind
-	182, // 199: aster.project.v1.ProjectTemplateImportReference.kind:type_name -> aster.project.v1.ProjectTemplateImportComponentKind
-	182, // 200: aster.project.v1.ProjectTemplateImportRename.kind:type_name -> aster.project.v1.ProjectTemplateImportComponentKind
-	183, // 201: aster.project.v1.ProjectTemplateImportOptions.selections:type_name -> aster.project.v1.ProjectTemplateImportReference
-	184, // 202: aster.project.v1.ProjectTemplateImportOptions.renames:type_name -> aster.project.v1.ProjectTemplateImportRename
-	284, // 203: aster.project.v1.ProjectTemplateUpgradeOptions.projects:type_name -> aster.project.v1.ProjectTemplateUpgradeOptions.ProjectsItemValue
-	187, // 204: aster.project.v1.ProjectTemplateUpgradeInput.projectTemplateUpgradeOptions:type_name -> aster.project.v1.ProjectTemplateUpgradeOptions
-	187, // 205: aster.project.v1.ApplyProjectTemplateUpgradeInput.projectTemplateUpgradeOptions:type_name -> aster.project.v1.ProjectTemplateUpgradeOptions
-	287, // 206: aster.project.v1.ApplyProjectTemplateUpgradeInput.fields2:type_name -> aster.project.v1.ApplyProjectTemplateUpgradeInput.Fields2Value
+	183, // 199: aster.project.v1.ProjectTemplateImportReference.kind:type_name -> aster.project.v1.ProjectTemplateImportComponentKind
+	183, // 200: aster.project.v1.ProjectTemplateImportRename.kind:type_name -> aster.project.v1.ProjectTemplateImportComponentKind
+	184, // 201: aster.project.v1.ProjectTemplateImportOptions.selections:type_name -> aster.project.v1.ProjectTemplateImportReference
+	185, // 202: aster.project.v1.ProjectTemplateImportOptions.renames:type_name -> aster.project.v1.ProjectTemplateImportRename
+	285, // 203: aster.project.v1.ProjectTemplateUpgradeOptions.projects:type_name -> aster.project.v1.ProjectTemplateUpgradeOptions.ProjectsItemValue
+	188, // 204: aster.project.v1.ProjectTemplateUpgradeInput.projectTemplateUpgradeOptions:type_name -> aster.project.v1.ProjectTemplateUpgradeOptions
+	188, // 205: aster.project.v1.ApplyProjectTemplateUpgradeInput.projectTemplateUpgradeOptions:type_name -> aster.project.v1.ProjectTemplateUpgradeOptions
+	288, // 206: aster.project.v1.ApplyProjectTemplateUpgradeInput.fields2:type_name -> aster.project.v1.ApplyProjectTemplateUpgradeInput.Fields2Value
 	50,  // 207: aster.project.v1.ProjectTemplateUpgradeChange.action:type_name -> aster.project.v1.ProjectTemplateUpgradeChange.ActionKind
 	51,  // 208: aster.project.v1.ProjectTemplateUpgradeChange.resolution:type_name -> aster.project.v1.ProjectTemplateUpgradeChange.ResolutionKind
 	52,  // 209: aster.project.v1.ProjectTemplateUpgradeEntry.status:type_name -> aster.project.v1.ProjectTemplateUpgradeEntry.StatusKind
-	190, // 210: aster.project.v1.ProjectTemplateUpgradeEntry.changes:type_name -> aster.project.v1.ProjectTemplateUpgradeChange
-	288, // 211: aster.project.v1.ProjectTemplateUpgradeEntry.issues:type_name -> aster.project.v1.ProjectTemplateUpgradeEntry.IssuesItemValue
-	191, // 212: aster.project.v1.ProjectTemplateUpgradeResult.projects:type_name -> aster.project.v1.ProjectTemplateUpgradeEntry
-	185, // 213: aster.project.v1.ProjectTemplateImportInput.projectTemplateImportOptions:type_name -> aster.project.v1.ProjectTemplateImportOptions
-	185, // 214: aster.project.v1.ProjectTemplateImportCommit.projectTemplateImportOptions:type_name -> aster.project.v1.ProjectTemplateImportOptions
-	289, // 215: aster.project.v1.ProjectTemplateImportCommit.fields2:type_name -> aster.project.v1.ProjectTemplateImportCommit.Fields2Value
-	182, // 216: aster.project.v1.ProjectTemplateImportItem.kind:type_name -> aster.project.v1.ProjectTemplateImportComponentKind
+	191, // 210: aster.project.v1.ProjectTemplateUpgradeEntry.changes:type_name -> aster.project.v1.ProjectTemplateUpgradeChange
+	289, // 211: aster.project.v1.ProjectTemplateUpgradeEntry.issues:type_name -> aster.project.v1.ProjectTemplateUpgradeEntry.IssuesItemValue
+	192, // 212: aster.project.v1.ProjectTemplateUpgradeResult.projects:type_name -> aster.project.v1.ProjectTemplateUpgradeEntry
+	186, // 213: aster.project.v1.ProjectTemplateImportInput.projectTemplateImportOptions:type_name -> aster.project.v1.ProjectTemplateImportOptions
+	186, // 214: aster.project.v1.ProjectTemplateImportCommit.projectTemplateImportOptions:type_name -> aster.project.v1.ProjectTemplateImportOptions
+	290, // 215: aster.project.v1.ProjectTemplateImportCommit.fields2:type_name -> aster.project.v1.ProjectTemplateImportCommit.Fields2Value
+	183, // 216: aster.project.v1.ProjectTemplateImportItem.kind:type_name -> aster.project.v1.ProjectTemplateImportComponentKind
 	53,  // 217: aster.project.v1.ProjectTemplateImportItem.action:type_name -> aster.project.v1.ProjectTemplateImportItem.ActionKind
 	54,  // 218: aster.project.v1.ProjectTemplateImportItem.conflictReason:type_name -> aster.project.v1.ProjectTemplateImportItem.ConflictReasonKind
-	183, // 219: aster.project.v1.ProjectTemplateImportItem.dependencies:type_name -> aster.project.v1.ProjectTemplateImportReference
-	195, // 220: aster.project.v1.ProjectTemplateImportPreview.items:type_name -> aster.project.v1.ProjectTemplateImportItem
-	290, // 221: aster.project.v1.ProjectTemplateImportPreview.validationIssue:type_name -> aster.project.v1.ProjectTemplateImportPreview.ValidationIssueValue
+	184, // 219: aster.project.v1.ProjectTemplateImportItem.dependencies:type_name -> aster.project.v1.ProjectTemplateImportReference
+	196, // 220: aster.project.v1.ProjectTemplateImportPreview.items:type_name -> aster.project.v1.ProjectTemplateImportItem
+	291, // 221: aster.project.v1.ProjectTemplateImportPreview.validationIssue:type_name -> aster.project.v1.ProjectTemplateImportPreview.ValidationIssueValue
 	55,  // 222: aster.project.v1.ProjectTemplateSharedView.criteriaAudience:type_name -> aster.project.v1.ProjectTemplateSharedView.CriteriaAudienceKind
 	56,  // 223: aster.project.v1.ProjectTemplateSharedView.mode:type_name -> aster.project.v1.ProjectTemplateSharedView.ModeKind
-	320, // 224: aster.project.v1.ProjectTemplateSharedView.tree:type_name -> aster.common.v1.ProjectTreeViewSettings
-	321, // 225: aster.project.v1.ProjectTemplateSharedView.schedule:type_name -> aster.common.v1.ProjectViewScheduleSettings
-	307, // 226: aster.project.v1.ProjectTemplateSharedView.columns:type_name -> aster.common.v1.Id
-	322, // 227: aster.project.v1.ProjectTemplateSharedView.filter:type_name -> aster.common.v1.RecordQueryFilter
-	323, // 228: aster.project.v1.ProjectTemplateSharedView.formulaSort:type_name -> aster.common.v1.RecordQueryFormulaSort
-	324, // 229: aster.project.v1.ProjectTemplateSharedView.businessLineFilter:type_name -> aster.common.v1.BusinessLineFilter
-	325, // 230: aster.project.v1.ProjectTemplateSharedView.fieldSorts:type_name -> aster.common.v1.RecordQueryFieldSort
-	312, // 231: aster.project.v1.SaveProjectTemplateDraft.definition:type_name -> aster.common.v1.BusinessDefinitionConfiguration
-	326, // 232: aster.project.v1.SaveProjectTemplateDraft.modules:type_name -> aster.common.v1.ProjectModule
-	327, // 233: aster.project.v1.SaveProjectTemplateDraft.taskTemplates:type_name -> aster.common.v1.TaskTemplate
-	198, // 234: aster.project.v1.SaveProjectTemplateDraft.sharedViews:type_name -> aster.project.v1.ProjectTemplateSharedView
-	146, // 235: aster.project.v1.SaveProjectTemplateDraft.automationTemplates:type_name -> aster.project.v1.AutomationTemplate
-	227, // 236: aster.project.v1.SaveProjectTemplateDraft.recordNumberSeries:type_name -> aster.project.v1.RecordNumberSeries
-	190, // 237: aster.project.v1.ProjectDefinitionTemplateUpgrade.conflicts:type_name -> aster.project.v1.ProjectTemplateUpgradeChange
-	291, // 238: aster.project.v1.CreateWorkItemTypeReuse.groupMappings:type_name -> aster.project.v1.CreateWorkItemTypeReuse.GroupMappingsEntry
+	321, // 224: aster.project.v1.ProjectTemplateSharedView.tree:type_name -> aster.common.v1.ProjectTreeViewSettings
+	322, // 225: aster.project.v1.ProjectTemplateSharedView.schedule:type_name -> aster.common.v1.ProjectViewScheduleSettings
+	308, // 226: aster.project.v1.ProjectTemplateSharedView.columns:type_name -> aster.common.v1.Id
+	323, // 227: aster.project.v1.ProjectTemplateSharedView.filter:type_name -> aster.common.v1.RecordQueryFilter
+	324, // 228: aster.project.v1.ProjectTemplateSharedView.formulaSort:type_name -> aster.common.v1.RecordQueryFormulaSort
+	325, // 229: aster.project.v1.ProjectTemplateSharedView.businessLineFilter:type_name -> aster.common.v1.BusinessLineFilter
+	326, // 230: aster.project.v1.ProjectTemplateSharedView.fieldSorts:type_name -> aster.common.v1.RecordQueryFieldSort
+	313, // 231: aster.project.v1.SaveProjectTemplateDraft.definition:type_name -> aster.common.v1.BusinessDefinitionConfiguration
+	327, // 232: aster.project.v1.SaveProjectTemplateDraft.modules:type_name -> aster.common.v1.ProjectModule
+	328, // 233: aster.project.v1.SaveProjectTemplateDraft.taskTemplates:type_name -> aster.common.v1.TaskTemplate
+	199, // 234: aster.project.v1.SaveProjectTemplateDraft.sharedViews:type_name -> aster.project.v1.ProjectTemplateSharedView
+	147, // 235: aster.project.v1.SaveProjectTemplateDraft.automationTemplates:type_name -> aster.project.v1.AutomationTemplate
+	228, // 236: aster.project.v1.SaveProjectTemplateDraft.recordNumberSeries:type_name -> aster.project.v1.RecordNumberSeries
+	191, // 237: aster.project.v1.ProjectDefinitionTemplateUpgrade.conflicts:type_name -> aster.project.v1.ProjectTemplateUpgradeChange
+	292, // 238: aster.project.v1.CreateWorkItemTypeReuse.groupMappings:type_name -> aster.project.v1.CreateWorkItemTypeReuse.GroupMappingsEntry
 	57,  // 239: aster.project.v1.WorkItemTypeReuse.state:type_name -> aster.project.v1.WorkItemTypeReuse.StateKind
-	292, // 240: aster.project.v1.ProjectDefinitionDraft.configuration:type_name -> aster.project.v1.ProjectDefinitionDraft.ConfigurationValue
-	200, // 241: aster.project.v1.ProjectDefinitionDraft.templateUpgrade:type_name -> aster.project.v1.ProjectDefinitionTemplateUpgrade
-	312, // 242: aster.project.v1.SaveProjectDefinitionDraft.configuration:type_name -> aster.common.v1.BusinessDefinitionConfiguration
-	177, // 243: aster.project.v1.ProjectDefinitionSimulationInput.definitionSimulationInput:type_name -> aster.project.v1.DefinitionSimulationInput
-	293, // 244: aster.project.v1.ProjectDefinitionSimulationInput.fields2:type_name -> aster.project.v1.ProjectDefinitionSimulationInput.Fields2Value
-	180, // 245: aster.project.v1.ProjectDefinitionSimulationResult.templateSimulationResult:type_name -> aster.project.v1.TemplateSimulationResult
-	296, // 246: aster.project.v1.ProjectDefinitionSimulationResult.fields2:type_name -> aster.project.v1.ProjectDefinitionSimulationResult.Fields2Value
-	200, // 247: aster.project.v1.ProjectDefinitionPublishPreview.templateUpgrade:type_name -> aster.project.v1.ProjectDefinitionTemplateUpgrade
-	213, // 248: aster.project.v1.ProjectDefinitionPublishPreview.changes:type_name -> aster.project.v1.ProjectDefinitionPublishChange
-	216, // 249: aster.project.v1.ProjectDefinitionPublishPreview.affectedTypes:type_name -> aster.project.v1.ProjectDefinitionPublishTypeImpact
-	217, // 250: aster.project.v1.ProjectDefinitionPublishPreview.issues:type_name -> aster.project.v1.ProjectDefinitionPublishIssue
-	210, // 251: aster.project.v1.ProjectDefinitionPublishPreview.workflowUpgrade:type_name -> aster.project.v1.ProjectWorkflowUpgradeCounts
+	293, // 240: aster.project.v1.ProjectDefinitionDraft.configuration:type_name -> aster.project.v1.ProjectDefinitionDraft.ConfigurationValue
+	201, // 241: aster.project.v1.ProjectDefinitionDraft.templateUpgrade:type_name -> aster.project.v1.ProjectDefinitionTemplateUpgrade
+	313, // 242: aster.project.v1.SaveProjectDefinitionDraft.configuration:type_name -> aster.common.v1.BusinessDefinitionConfiguration
+	178, // 243: aster.project.v1.ProjectDefinitionSimulationInput.definitionSimulationInput:type_name -> aster.project.v1.DefinitionSimulationInput
+	294, // 244: aster.project.v1.ProjectDefinitionSimulationInput.fields2:type_name -> aster.project.v1.ProjectDefinitionSimulationInput.Fields2Value
+	181, // 245: aster.project.v1.ProjectDefinitionSimulationResult.templateSimulationResult:type_name -> aster.project.v1.TemplateSimulationResult
+	297, // 246: aster.project.v1.ProjectDefinitionSimulationResult.fields2:type_name -> aster.project.v1.ProjectDefinitionSimulationResult.Fields2Value
+	201, // 247: aster.project.v1.ProjectDefinitionPublishPreview.templateUpgrade:type_name -> aster.project.v1.ProjectDefinitionTemplateUpgrade
+	214, // 248: aster.project.v1.ProjectDefinitionPublishPreview.changes:type_name -> aster.project.v1.ProjectDefinitionPublishChange
+	217, // 249: aster.project.v1.ProjectDefinitionPublishPreview.affectedTypes:type_name -> aster.project.v1.ProjectDefinitionPublishTypeImpact
+	218, // 250: aster.project.v1.ProjectDefinitionPublishPreview.issues:type_name -> aster.project.v1.ProjectDefinitionPublishIssue
+	211, // 251: aster.project.v1.ProjectDefinitionPublishPreview.workflowUpgrade:type_name -> aster.project.v1.ProjectWorkflowUpgradeCounts
 	58,  // 252: aster.project.v1.ProjectWorkflowUpgradeState.value:type_name -> aster.project.v1.ProjectWorkflowUpgradeState.ValueKind
-	211, // 253: aster.project.v1.ProjectWorkflowUpgradeStatus.state:type_name -> aster.project.v1.ProjectWorkflowUpgradeState
-	297, // 254: aster.project.v1.ProjectWorkflowUpgradeStatus.items:type_name -> aster.project.v1.ProjectWorkflowUpgradeStatus.ItemsItemValue
-	214, // 255: aster.project.v1.ProjectDefinitionPublishChange.kind:type_name -> aster.project.v1.ProjectDefinitionChangeKind
-	215, // 256: aster.project.v1.ProjectDefinitionPublishChange.action:type_name -> aster.project.v1.ProjectDefinitionChangeAction
+	212, // 253: aster.project.v1.ProjectWorkflowUpgradeStatus.state:type_name -> aster.project.v1.ProjectWorkflowUpgradeState
+	298, // 254: aster.project.v1.ProjectWorkflowUpgradeStatus.items:type_name -> aster.project.v1.ProjectWorkflowUpgradeStatus.ItemsItemValue
+	215, // 255: aster.project.v1.ProjectDefinitionPublishChange.kind:type_name -> aster.project.v1.ProjectDefinitionChangeKind
+	216, // 256: aster.project.v1.ProjectDefinitionPublishChange.action:type_name -> aster.project.v1.ProjectDefinitionChangeAction
 	60,  // 257: aster.project.v1.ProjectDefinitionChangeKind.value:type_name -> aster.project.v1.ProjectDefinitionChangeKind.ValueKind
 	61,  // 258: aster.project.v1.ProjectDefinitionChangeAction.value:type_name -> aster.project.v1.ProjectDefinitionChangeAction.ValueKind
-	174, // 259: aster.project.v1.ProjectDefinitionPublishIssue.location:type_name -> aster.project.v1.TemplatePublicationLocation
-	211, // 260: aster.project.v1.ProjectDefinitionReleaseSummary.workflowUpgradeState:type_name -> aster.project.v1.ProjectWorkflowUpgradeState
-	218, // 261: aster.project.v1.ProjectDefinitionReleasePage.items:type_name -> aster.project.v1.ProjectDefinitionReleaseSummary
-	218, // 262: aster.project.v1.ProjectDefinitionRelease.projectDefinitionReleaseSummary:type_name -> aster.project.v1.ProjectDefinitionReleaseSummary
-	298, // 263: aster.project.v1.ProjectDefinitionRelease.fields2:type_name -> aster.project.v1.ProjectDefinitionRelease.Fields2Value
-	223, // 264: aster.project.v1.ProjectDefinitionReleaseComparison.changes:type_name -> aster.project.v1.ProjectDefinitionReleaseChange
-	214, // 265: aster.project.v1.ProjectDefinitionReleaseChange.kind:type_name -> aster.project.v1.ProjectDefinitionChangeKind
-	215, // 266: aster.project.v1.ProjectDefinitionReleaseChange.action:type_name -> aster.project.v1.ProjectDefinitionChangeAction
-	299, // 267: aster.project.v1.ProjectDefinitionReleaseChange.before:type_name -> aster.project.v1.ProjectDefinitionReleaseChange.BeforeEntry
-	300, // 268: aster.project.v1.ProjectDefinitionReleaseChange.after:type_name -> aster.project.v1.ProjectDefinitionReleaseChange.AfterEntry
-	326, // 269: aster.project.v1.ProjectContent.modules:type_name -> aster.common.v1.ProjectModule
-	327, // 270: aster.project.v1.ProjectContent.taskTemplates:type_name -> aster.common.v1.TaskTemplate
-	146, // 271: aster.project.v1.ProjectContent.automationTemplates:type_name -> aster.project.v1.AutomationTemplate
-	227, // 272: aster.project.v1.ProjectContent.recordNumberSeries:type_name -> aster.project.v1.RecordNumberSeries
-	328, // 273: aster.project.v1.ProjectConfiguration.types:type_name -> aster.common.v1.RecordType
-	326, // 274: aster.project.v1.ProjectConfiguration.modules:type_name -> aster.common.v1.ProjectModule
-	329, // 275: aster.project.v1.ProjectConfiguration.relations:type_name -> aster.common.v1.Relation
-	327, // 276: aster.project.v1.ProjectConfiguration.taskTemplates:type_name -> aster.common.v1.TaskTemplate
-	146, // 277: aster.project.v1.ProjectConfiguration.automationTemplates:type_name -> aster.project.v1.AutomationTemplate
-	227, // 278: aster.project.v1.ProjectConfiguration.recordNumberSeries:type_name -> aster.project.v1.RecordNumberSeries
-	307, // 279: aster.project.v1.RecordNumberSeries.typeIds:type_name -> aster.common.v1.Id
-	330, // 280: aster.project.v1.ProjectPermissionPreview.projectRole:type_name -> aster.common.v1.ProjectRole
-	301, // 281: aster.project.v1.ProjectPermissionPreview.modules:type_name -> aster.project.v1.ProjectPermissionPreview.ModulesItemValue
-	229, // 282: aster.project.v1.ProjectPermissionPreview.create:type_name -> aster.project.v1.ProjectPermissionDecision
-	302, // 283: aster.project.v1.ProjectPermissionPreview.record:type_name -> aster.project.v1.ProjectPermissionPreview.RecordValue
-	330, // 284: aster.project.v1.ProjectMember.role:type_name -> aster.common.v1.ProjectRole
-	331, // 285: aster.project.v1.MetricDigestChartRef.base:type_name -> aster.common.v1.MetricChartRef
-	305, // 286: aster.project.v1.TemplateSimulationDeliverableOutcomes.value:type_name -> aster.project.v1.TemplateSimulationDeliverableOutcomes.ValueEntry
-	238, // 287: aster.project.v1.NotificationMetricDigestChart.RowsItemValue.value:type_name -> aster.project.v1.NotificationMetricDigestChart.RowsItemValue.ValueItemValue
-	15,  // 288: aster.project.v1.SpaceUserGroupDirectory.SystemGroupsItemValue.id:type_name -> aster.project.v1.SpaceUserGroupDirectory.SystemGroupsItemValue.IdKind
-	307, // 289: aster.project.v1.SpaceUserGroupDirectory.SystemGroupsItemValue.memberIds:type_name -> aster.common.v1.Id
-	308, // 290: aster.project.v1.SpaceUserGroupDirectory.SystemGroupsItemValue.departmentIds:type_name -> aster.common.v1.PermissionGroupDepartmentIds
-	332, // 291: aster.project.v1.RecycleSpaceInput.RevisionValue.revision:type_name -> aster.common.v1.Revision
-	18,  // 292: aster.project.v1.BusinessLineNodeGrantEntries.ValueItemValue.role:type_name -> aster.project.v1.BusinessLineNodeGrantEntries.ValueItemValue.RoleKind
-	244, // 293: aster.project.v1.SpaceAuditDetail.Fields2Value.details:type_name -> aster.project.v1.SpaceAuditDetail.Fields2Value.DetailsEntry
-	333, // 294: aster.project.v1.SpaceAuditDetail.Fields2Value.DetailsEntry.value:type_name -> google.protobuf.Value
-	246, // 295: aster.project.v1.ProjectConfigurationAuditDetail.Fields2Value.details:type_name -> aster.project.v1.ProjectConfigurationAuditDetail.Fields2Value.DetailsEntry
-	333, // 296: aster.project.v1.ProjectConfigurationAuditDetail.Fields2Value.DetailsEntry.value:type_name -> google.protobuf.Value
-	23,  // 297: aster.project.v1.AutomationCollectionFilter.StatusValue.operator:type_name -> aster.project.v1.AutomationCollectionFilter.StatusValue.OperatorKind
-	136, // 298: aster.project.v1.AutomationCollectionFilter.StatusValue.statusIds:type_name -> aster.project.v1.AutomationCollectionFilterIds
-	24,  // 299: aster.project.v1.AutomationCollectionFilter.StatusCategoryValue.operator:type_name -> aster.project.v1.AutomationCollectionFilter.StatusCategoryValue.OperatorKind
-	251, // 300: aster.project.v1.AutomationCollectionFilter.StatusCategoryValue.categories:type_name -> aster.project.v1.AutomationCollectionFilter.StatusCategoryValue.CategoriesItemValue
-	26,  // 301: aster.project.v1.AutomationCollectionFilter.KindValue.kind:type_name -> aster.project.v1.AutomationCollectionFilter.KindValue.KindKind
-	136, // 302: aster.project.v1.AutomationCollectionFilter.KindValue.nodeIds:type_name -> aster.project.v1.AutomationCollectionFilterIds
-	25,  // 303: aster.project.v1.AutomationCollectionFilter.StatusCategoryValue.CategoriesItemValue.value:type_name -> aster.project.v1.AutomationCollectionFilter.StatusCategoryValue.CategoriesItemValue.ValueKind
-	253, // 304: aster.project.v1.AutomationConditions.ValueItemValue.equals:type_name -> aster.project.v1.AutomationConditions.ValueItemValue.EqualsValue
-	334, // 305: aster.project.v1.AutomationAction.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
-	35,  // 306: aster.project.v1.AutomationNotificationRecipientResolution.SkippedItemValue.reasonCode:type_name -> aster.project.v1.AutomationNotificationRecipientResolution.SkippedItemValue.ReasonCodeKind
-	40,  // 307: aster.project.v1.AutomationCollectionPreview.ActionIssueValue.code:type_name -> aster.project.v1.AutomationCollectionPreview.ActionIssueValue.CodeKind
-	43,  // 308: aster.project.v1.CreateProject.TemplatePartsItemValue.value:type_name -> aster.project.v1.CreateProject.TemplatePartsItemValue.ValueKind
-	307, // 309: aster.project.v1.CreateProject.GroupMappingsEntry.value:type_name -> aster.common.v1.Id
-	44,  // 310: aster.project.v1.ProjectCreationPreview.TemplatePartsItemValue.value:type_name -> aster.project.v1.ProjectCreationPreview.TemplatePartsItemValue.ValueKind
-	263, // 311: aster.project.v1.ProjectCreationPreview.DependenciesValue.permissionGroups:type_name -> aster.project.v1.ProjectCreationPreview.DependenciesValue.PermissionGroupsItemValue
-	264, // 312: aster.project.v1.ProjectCreationPreview.DependenciesValue.permissionGroupBindings:type_name -> aster.project.v1.ProjectCreationPreview.DependenciesValue.PermissionGroupBindingsItemValue
-	316, // 313: aster.project.v1.ProjectCreationPreview.DependenciesValue.roles:type_name -> aster.common.v1.ProjectRoleDefinition
-	307, // 314: aster.project.v1.ProjectCreationPreview.DependenciesValue.roleDefaultBindingKeys:type_name -> aster.common.v1.Id
-	265, // 315: aster.project.v1.ProjectCreationPreview.DependenciesValue.businessLineRouting:type_name -> aster.project.v1.ProjectCreationPreview.DependenciesValue.BusinessLineRoutingValue
-	335, // 316: aster.project.v1.ProjectCreationPreview.DependenciesValue.crossSpaceFields:type_name -> aster.common.v1.ProjectCrossSpaceField
-	336, // 317: aster.project.v1.ProjectCreationPreview.DependenciesValue.crossProjectDateRuleSlots:type_name -> aster.common.v1.ProjectCrossProjectDateRuleSlot
-	266, // 318: aster.project.v1.ProjectCreationPreview.DependenciesValue.BusinessLineRoutingValue.bindings:type_name -> aster.project.v1.ProjectCreationPreview.DependenciesValue.BusinessLineRoutingValue.BindingsItemValue
-	307, // 319: aster.project.v1.ProjectCreationPreview.DependenciesValue.BusinessLineRoutingValue.BindingsItemValue.businessLineIds:type_name -> aster.common.v1.Id
-	332, // 320: aster.project.v1.TemplateRecycleBinEntry.RevisionValue.revision:type_name -> aster.common.v1.Revision
-	226, // 321: aster.project.v1.ProjectTemplateDraft.Fields2Value.configuration:type_name -> aster.project.v1.ProjectConfiguration
-	169, // 322: aster.project.v1.ProjectTemplateDraft.Fields2Value.definition:type_name -> aster.project.v1.ProjectTemplateDefinition
-	198, // 323: aster.project.v1.ProjectTemplateDraft.Fields2Value.sharedViews:type_name -> aster.project.v1.ProjectTemplateSharedView
-	174, // 324: aster.project.v1.ProjectTemplatePublicationPreview.IssuesItemValue.location:type_name -> aster.project.v1.TemplatePublicationLocation
-	334, // 325: aster.project.v1.TemplateSimulationValues.ValueEntry.value:type_name -> aster.common.v1.NullableFieldValue
-	307, // 326: aster.project.v1.DefinitionSimulationInput.NodeAssigneesEntryValueValue.value:type_name -> aster.common.v1.Id
-	307, // 327: aster.project.v1.DefinitionSimulationInput.NodeAssigneeBindingsEntryValueValue.value:type_name -> aster.common.v1.Id
-	307, // 328: aster.project.v1.DefinitionSimulationInput.CompletedNodeDeliverableIdsEntryValueValue.value:type_name -> aster.common.v1.Id
-	307, // 329: aster.project.v1.DefinitionSimulationInput.TrimmedNodeElementKeysEntryValueValue.value:type_name -> aster.common.v1.Id
-	272, // 330: aster.project.v1.DefinitionSimulationInput.NodeAssigneesEntry.value:type_name -> aster.project.v1.DefinitionSimulationInput.NodeAssigneesEntryValueValue
-	273, // 331: aster.project.v1.DefinitionSimulationInput.NodeAssigneeBindingsEntry.value:type_name -> aster.project.v1.DefinitionSimulationInput.NodeAssigneeBindingsEntryValueValue
-	274, // 332: aster.project.v1.DefinitionSimulationInput.CompletedNodeDeliverableIdsEntry.value:type_name -> aster.project.v1.DefinitionSimulationInput.CompletedNodeDeliverableIdsEntryValueValue
-	233, // 333: aster.project.v1.DefinitionSimulationInput.NodeDeliverableOutcomesEntry.value:type_name -> aster.project.v1.TemplateSimulationDeliverableOutcomes
-	275, // 334: aster.project.v1.DefinitionSimulationInput.TrimmedNodeElementKeysEntry.value:type_name -> aster.project.v1.DefinitionSimulationInput.TrimmedNodeElementKeysEntryValueValue
-	315, // 335: aster.project.v1.TemplateSimulationResult.StepsItemValue.status:type_name -> aster.common.v1.RecordStatus
-	179, // 336: aster.project.v1.TemplateSimulationResult.StepsItemValue.issue:type_name -> aster.project.v1.TemplateSimulationIssue
-	334, // 337: aster.project.v1.TemplateSimulationResult.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
-	226, // 338: aster.project.v1.ProjectTemplateRelease.Fields2Value.configuration:type_name -> aster.project.v1.ProjectConfiguration
-	169, // 339: aster.project.v1.ProjectTemplateRelease.Fields2Value.definition:type_name -> aster.project.v1.ProjectTemplateDefinition
-	198, // 340: aster.project.v1.ProjectTemplateRelease.Fields2Value.sharedViews:type_name -> aster.project.v1.ProjectTemplateSharedView
-	286, // 341: aster.project.v1.ProjectTemplateUpgradeOptions.ProjectsItemValue.resolutions:type_name -> aster.project.v1.ProjectTemplateUpgradeOptions.ProjectsItemValue.ResolutionsEntry
-	49,  // 342: aster.project.v1.ProjectTemplateUpgradeOptions.ProjectsItemValue.ResolutionsEntryValueValue.value:type_name -> aster.project.v1.ProjectTemplateUpgradeOptions.ProjectsItemValue.ResolutionsEntryValueValue.ValueKind
-	285, // 343: aster.project.v1.ProjectTemplateUpgradeOptions.ProjectsItemValue.ResolutionsEntry.value:type_name -> aster.project.v1.ProjectTemplateUpgradeOptions.ProjectsItemValue.ResolutionsEntryValueValue
-	307, // 344: aster.project.v1.CreateWorkItemTypeReuse.GroupMappingsEntry.value:type_name -> aster.common.v1.Id
-	312, // 345: aster.project.v1.ProjectDefinitionDraft.ConfigurationValue.businessDefinitionConfiguration:type_name -> aster.common.v1.BusinessDefinitionConfiguration
-	295, // 346: aster.project.v1.ProjectDefinitionSimulationInput.Fields2Value.roleDefaultBindings:type_name -> aster.project.v1.ProjectDefinitionSimulationInput.Fields2Value.RoleDefaultBindingsEntry
-	307, // 347: aster.project.v1.ProjectDefinitionSimulationInput.Fields2Value.RoleDefaultBindingsEntryValueValue.value:type_name -> aster.common.v1.Id
-	294, // 348: aster.project.v1.ProjectDefinitionSimulationInput.Fields2Value.RoleDefaultBindingsEntry.value:type_name -> aster.project.v1.ProjectDefinitionSimulationInput.Fields2Value.RoleDefaultBindingsEntryValueValue
-	59,  // 349: aster.project.v1.ProjectWorkflowUpgradeStatus.ItemsItemValue.status:type_name -> aster.project.v1.ProjectWorkflowUpgradeStatus.ItemsItemValue.StatusKind
-	337, // 350: aster.project.v1.ProjectWorkflowUpgradeStatus.ItemsItemValue.issues:type_name -> aster.common.v1.ConfigurationIssue
-	338, // 351: aster.project.v1.ProjectDefinitionRelease.Fields2Value.configuration:type_name -> aster.common.v1.ProjectDefinition
-	333, // 352: aster.project.v1.ProjectDefinitionReleaseChange.BeforeEntry.value:type_name -> google.protobuf.Value
-	333, // 353: aster.project.v1.ProjectDefinitionReleaseChange.AfterEntry.value:type_name -> google.protobuf.Value
-	229, // 354: aster.project.v1.ProjectPermissionPreview.RecordValue.read:type_name -> aster.project.v1.ProjectPermissionDecision
-	229, // 355: aster.project.v1.ProjectPermissionPreview.RecordValue.update:type_name -> aster.project.v1.ProjectPermissionDecision
-	229, // 356: aster.project.v1.ProjectPermissionPreview.RecordValue.batchUpdate:type_name -> aster.project.v1.ProjectPermissionDecision
-	229, // 357: aster.project.v1.ProjectPermissionPreview.RecordValue.export:type_name -> aster.project.v1.ProjectPermissionDecision
-	229, // 358: aster.project.v1.ProjectPermissionPreview.RecordValue.teamWorkTime:type_name -> aster.project.v1.ProjectPermissionDecision
-	229, // 359: aster.project.v1.ProjectPermissionPreview.RecordValue.teamWorkload:type_name -> aster.project.v1.ProjectPermissionDecision
-	229, // 360: aster.project.v1.ProjectPermissionPreview.RecordValue.transition:type_name -> aster.project.v1.ProjectPermissionDecision
-	229, // 361: aster.project.v1.ProjectPermissionPreview.RecordValue.archive:type_name -> aster.project.v1.ProjectPermissionDecision
-	229, // 362: aster.project.v1.ProjectPermissionPreview.RecordValue.restore:type_name -> aster.project.v1.ProjectPermissionDecision
-	229, // 363: aster.project.v1.ProjectPermissionPreview.RecordValue.delete:type_name -> aster.project.v1.ProjectPermissionDecision
-	303, // 364: aster.project.v1.ProjectPermissionPreview.RecordValue.fields:type_name -> aster.project.v1.ProjectPermissionPreview.RecordValue.FieldsItemValue
-	62,  // 365: aster.project.v1.TemplateSimulationDeliverableOutcomes.ValueEntryValueValue.value:type_name -> aster.project.v1.TemplateSimulationDeliverableOutcomes.ValueEntryValueValue.ValueKind
-	304, // 366: aster.project.v1.TemplateSimulationDeliverableOutcomes.ValueEntry.value:type_name -> aster.project.v1.TemplateSimulationDeliverableOutcomes.ValueEntryValueValue
-	367, // [367:367] is the sub-list for method output_type
-	367, // [367:367] is the sub-list for method input_type
-	367, // [367:367] is the sub-list for extension type_name
-	367, // [367:367] is the sub-list for extension extendee
-	0,   // [0:367] is the sub-list for field type_name
+	175, // 259: aster.project.v1.ProjectDefinitionPublishIssue.location:type_name -> aster.project.v1.TemplatePublicationLocation
+	212, // 260: aster.project.v1.ProjectDefinitionReleaseSummary.workflowUpgradeState:type_name -> aster.project.v1.ProjectWorkflowUpgradeState
+	219, // 261: aster.project.v1.ProjectDefinitionReleasePage.items:type_name -> aster.project.v1.ProjectDefinitionReleaseSummary
+	219, // 262: aster.project.v1.ProjectDefinitionRelease.projectDefinitionReleaseSummary:type_name -> aster.project.v1.ProjectDefinitionReleaseSummary
+	299, // 263: aster.project.v1.ProjectDefinitionRelease.fields2:type_name -> aster.project.v1.ProjectDefinitionRelease.Fields2Value
+	224, // 264: aster.project.v1.ProjectDefinitionReleaseComparison.changes:type_name -> aster.project.v1.ProjectDefinitionReleaseChange
+	215, // 265: aster.project.v1.ProjectDefinitionReleaseChange.kind:type_name -> aster.project.v1.ProjectDefinitionChangeKind
+	216, // 266: aster.project.v1.ProjectDefinitionReleaseChange.action:type_name -> aster.project.v1.ProjectDefinitionChangeAction
+	300, // 267: aster.project.v1.ProjectDefinitionReleaseChange.before:type_name -> aster.project.v1.ProjectDefinitionReleaseChange.BeforeEntry
+	301, // 268: aster.project.v1.ProjectDefinitionReleaseChange.after:type_name -> aster.project.v1.ProjectDefinitionReleaseChange.AfterEntry
+	327, // 269: aster.project.v1.ProjectContent.modules:type_name -> aster.common.v1.ProjectModule
+	328, // 270: aster.project.v1.ProjectContent.taskTemplates:type_name -> aster.common.v1.TaskTemplate
+	147, // 271: aster.project.v1.ProjectContent.automationTemplates:type_name -> aster.project.v1.AutomationTemplate
+	228, // 272: aster.project.v1.ProjectContent.recordNumberSeries:type_name -> aster.project.v1.RecordNumberSeries
+	329, // 273: aster.project.v1.ProjectConfiguration.types:type_name -> aster.common.v1.RecordType
+	327, // 274: aster.project.v1.ProjectConfiguration.modules:type_name -> aster.common.v1.ProjectModule
+	330, // 275: aster.project.v1.ProjectConfiguration.relations:type_name -> aster.common.v1.Relation
+	328, // 276: aster.project.v1.ProjectConfiguration.taskTemplates:type_name -> aster.common.v1.TaskTemplate
+	147, // 277: aster.project.v1.ProjectConfiguration.automationTemplates:type_name -> aster.project.v1.AutomationTemplate
+	228, // 278: aster.project.v1.ProjectConfiguration.recordNumberSeries:type_name -> aster.project.v1.RecordNumberSeries
+	308, // 279: aster.project.v1.RecordNumberSeries.typeIds:type_name -> aster.common.v1.Id
+	331, // 280: aster.project.v1.ProjectPermissionPreview.projectRole:type_name -> aster.common.v1.ProjectRole
+	302, // 281: aster.project.v1.ProjectPermissionPreview.modules:type_name -> aster.project.v1.ProjectPermissionPreview.ModulesItemValue
+	230, // 282: aster.project.v1.ProjectPermissionPreview.create:type_name -> aster.project.v1.ProjectPermissionDecision
+	303, // 283: aster.project.v1.ProjectPermissionPreview.record:type_name -> aster.project.v1.ProjectPermissionPreview.RecordValue
+	331, // 284: aster.project.v1.ProjectMember.role:type_name -> aster.common.v1.ProjectRole
+	62,  // 285: aster.project.v1.ProjectMember.kind:type_name -> aster.project.v1.ProjectMember.KindKind
+	332, // 286: aster.project.v1.MetricDigestChartRef.base:type_name -> aster.common.v1.MetricChartRef
+	306, // 287: aster.project.v1.TemplateSimulationDeliverableOutcomes.value:type_name -> aster.project.v1.TemplateSimulationDeliverableOutcomes.ValueEntry
+	239, // 288: aster.project.v1.NotificationMetricDigestChart.RowsItemValue.value:type_name -> aster.project.v1.NotificationMetricDigestChart.RowsItemValue.ValueItemValue
+	15,  // 289: aster.project.v1.SpaceUserGroupDirectory.SystemGroupsItemValue.id:type_name -> aster.project.v1.SpaceUserGroupDirectory.SystemGroupsItemValue.IdKind
+	308, // 290: aster.project.v1.SpaceUserGroupDirectory.SystemGroupsItemValue.memberIds:type_name -> aster.common.v1.Id
+	309, // 291: aster.project.v1.SpaceUserGroupDirectory.SystemGroupsItemValue.departmentIds:type_name -> aster.common.v1.PermissionGroupDepartmentIds
+	333, // 292: aster.project.v1.RecycleSpaceInput.RevisionValue.revision:type_name -> aster.common.v1.Revision
+	18,  // 293: aster.project.v1.BusinessLineNodeGrantEntries.ValueItemValue.role:type_name -> aster.project.v1.BusinessLineNodeGrantEntries.ValueItemValue.RoleKind
+	245, // 294: aster.project.v1.SpaceAuditDetail.Fields2Value.details:type_name -> aster.project.v1.SpaceAuditDetail.Fields2Value.DetailsEntry
+	334, // 295: aster.project.v1.SpaceAuditDetail.Fields2Value.DetailsEntry.value:type_name -> google.protobuf.Value
+	247, // 296: aster.project.v1.ProjectConfigurationAuditDetail.Fields2Value.details:type_name -> aster.project.v1.ProjectConfigurationAuditDetail.Fields2Value.DetailsEntry
+	334, // 297: aster.project.v1.ProjectConfigurationAuditDetail.Fields2Value.DetailsEntry.value:type_name -> google.protobuf.Value
+	23,  // 298: aster.project.v1.AutomationCollectionFilter.StatusValue.operator:type_name -> aster.project.v1.AutomationCollectionFilter.StatusValue.OperatorKind
+	137, // 299: aster.project.v1.AutomationCollectionFilter.StatusValue.statusIds:type_name -> aster.project.v1.AutomationCollectionFilterIds
+	24,  // 300: aster.project.v1.AutomationCollectionFilter.StatusCategoryValue.operator:type_name -> aster.project.v1.AutomationCollectionFilter.StatusCategoryValue.OperatorKind
+	252, // 301: aster.project.v1.AutomationCollectionFilter.StatusCategoryValue.categories:type_name -> aster.project.v1.AutomationCollectionFilter.StatusCategoryValue.CategoriesItemValue
+	26,  // 302: aster.project.v1.AutomationCollectionFilter.KindValue.kind:type_name -> aster.project.v1.AutomationCollectionFilter.KindValue.KindKind
+	137, // 303: aster.project.v1.AutomationCollectionFilter.KindValue.nodeIds:type_name -> aster.project.v1.AutomationCollectionFilterIds
+	25,  // 304: aster.project.v1.AutomationCollectionFilter.StatusCategoryValue.CategoriesItemValue.value:type_name -> aster.project.v1.AutomationCollectionFilter.StatusCategoryValue.CategoriesItemValue.ValueKind
+	254, // 305: aster.project.v1.AutomationConditions.ValueItemValue.equals:type_name -> aster.project.v1.AutomationConditions.ValueItemValue.EqualsValue
+	335, // 306: aster.project.v1.AutomationAction.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
+	35,  // 307: aster.project.v1.AutomationNotificationRecipientResolution.SkippedItemValue.reasonCode:type_name -> aster.project.v1.AutomationNotificationRecipientResolution.SkippedItemValue.ReasonCodeKind
+	40,  // 308: aster.project.v1.AutomationCollectionPreview.ActionIssueValue.code:type_name -> aster.project.v1.AutomationCollectionPreview.ActionIssueValue.CodeKind
+	43,  // 309: aster.project.v1.CreateProject.TemplatePartsItemValue.value:type_name -> aster.project.v1.CreateProject.TemplatePartsItemValue.ValueKind
+	308, // 310: aster.project.v1.CreateProject.GroupMappingsEntry.value:type_name -> aster.common.v1.Id
+	44,  // 311: aster.project.v1.ProjectCreationPreview.TemplatePartsItemValue.value:type_name -> aster.project.v1.ProjectCreationPreview.TemplatePartsItemValue.ValueKind
+	264, // 312: aster.project.v1.ProjectCreationPreview.DependenciesValue.permissionGroups:type_name -> aster.project.v1.ProjectCreationPreview.DependenciesValue.PermissionGroupsItemValue
+	265, // 313: aster.project.v1.ProjectCreationPreview.DependenciesValue.permissionGroupBindings:type_name -> aster.project.v1.ProjectCreationPreview.DependenciesValue.PermissionGroupBindingsItemValue
+	317, // 314: aster.project.v1.ProjectCreationPreview.DependenciesValue.roles:type_name -> aster.common.v1.ProjectRoleDefinition
+	308, // 315: aster.project.v1.ProjectCreationPreview.DependenciesValue.roleDefaultBindingKeys:type_name -> aster.common.v1.Id
+	266, // 316: aster.project.v1.ProjectCreationPreview.DependenciesValue.businessLineRouting:type_name -> aster.project.v1.ProjectCreationPreview.DependenciesValue.BusinessLineRoutingValue
+	336, // 317: aster.project.v1.ProjectCreationPreview.DependenciesValue.crossSpaceFields:type_name -> aster.common.v1.ProjectCrossSpaceField
+	337, // 318: aster.project.v1.ProjectCreationPreview.DependenciesValue.crossProjectDateRuleSlots:type_name -> aster.common.v1.ProjectCrossProjectDateRuleSlot
+	267, // 319: aster.project.v1.ProjectCreationPreview.DependenciesValue.BusinessLineRoutingValue.bindings:type_name -> aster.project.v1.ProjectCreationPreview.DependenciesValue.BusinessLineRoutingValue.BindingsItemValue
+	308, // 320: aster.project.v1.ProjectCreationPreview.DependenciesValue.BusinessLineRoutingValue.BindingsItemValue.businessLineIds:type_name -> aster.common.v1.Id
+	333, // 321: aster.project.v1.TemplateRecycleBinEntry.RevisionValue.revision:type_name -> aster.common.v1.Revision
+	227, // 322: aster.project.v1.ProjectTemplateDraft.Fields2Value.configuration:type_name -> aster.project.v1.ProjectConfiguration
+	170, // 323: aster.project.v1.ProjectTemplateDraft.Fields2Value.definition:type_name -> aster.project.v1.ProjectTemplateDefinition
+	199, // 324: aster.project.v1.ProjectTemplateDraft.Fields2Value.sharedViews:type_name -> aster.project.v1.ProjectTemplateSharedView
+	175, // 325: aster.project.v1.ProjectTemplatePublicationPreview.IssuesItemValue.location:type_name -> aster.project.v1.TemplatePublicationLocation
+	335, // 326: aster.project.v1.TemplateSimulationValues.ValueEntry.value:type_name -> aster.common.v1.NullableFieldValue
+	308, // 327: aster.project.v1.DefinitionSimulationInput.NodeAssigneesEntryValueValue.value:type_name -> aster.common.v1.Id
+	308, // 328: aster.project.v1.DefinitionSimulationInput.NodeAssigneeBindingsEntryValueValue.value:type_name -> aster.common.v1.Id
+	308, // 329: aster.project.v1.DefinitionSimulationInput.CompletedNodeDeliverableIdsEntryValueValue.value:type_name -> aster.common.v1.Id
+	308, // 330: aster.project.v1.DefinitionSimulationInput.TrimmedNodeElementKeysEntryValueValue.value:type_name -> aster.common.v1.Id
+	273, // 331: aster.project.v1.DefinitionSimulationInput.NodeAssigneesEntry.value:type_name -> aster.project.v1.DefinitionSimulationInput.NodeAssigneesEntryValueValue
+	274, // 332: aster.project.v1.DefinitionSimulationInput.NodeAssigneeBindingsEntry.value:type_name -> aster.project.v1.DefinitionSimulationInput.NodeAssigneeBindingsEntryValueValue
+	275, // 333: aster.project.v1.DefinitionSimulationInput.CompletedNodeDeliverableIdsEntry.value:type_name -> aster.project.v1.DefinitionSimulationInput.CompletedNodeDeliverableIdsEntryValueValue
+	234, // 334: aster.project.v1.DefinitionSimulationInput.NodeDeliverableOutcomesEntry.value:type_name -> aster.project.v1.TemplateSimulationDeliverableOutcomes
+	276, // 335: aster.project.v1.DefinitionSimulationInput.TrimmedNodeElementKeysEntry.value:type_name -> aster.project.v1.DefinitionSimulationInput.TrimmedNodeElementKeysEntryValueValue
+	316, // 336: aster.project.v1.TemplateSimulationResult.StepsItemValue.status:type_name -> aster.common.v1.RecordStatus
+	180, // 337: aster.project.v1.TemplateSimulationResult.StepsItemValue.issue:type_name -> aster.project.v1.TemplateSimulationIssue
+	335, // 338: aster.project.v1.TemplateSimulationResult.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
+	227, // 339: aster.project.v1.ProjectTemplateRelease.Fields2Value.configuration:type_name -> aster.project.v1.ProjectConfiguration
+	170, // 340: aster.project.v1.ProjectTemplateRelease.Fields2Value.definition:type_name -> aster.project.v1.ProjectTemplateDefinition
+	199, // 341: aster.project.v1.ProjectTemplateRelease.Fields2Value.sharedViews:type_name -> aster.project.v1.ProjectTemplateSharedView
+	287, // 342: aster.project.v1.ProjectTemplateUpgradeOptions.ProjectsItemValue.resolutions:type_name -> aster.project.v1.ProjectTemplateUpgradeOptions.ProjectsItemValue.ResolutionsEntry
+	49,  // 343: aster.project.v1.ProjectTemplateUpgradeOptions.ProjectsItemValue.ResolutionsEntryValueValue.value:type_name -> aster.project.v1.ProjectTemplateUpgradeOptions.ProjectsItemValue.ResolutionsEntryValueValue.ValueKind
+	286, // 344: aster.project.v1.ProjectTemplateUpgradeOptions.ProjectsItemValue.ResolutionsEntry.value:type_name -> aster.project.v1.ProjectTemplateUpgradeOptions.ProjectsItemValue.ResolutionsEntryValueValue
+	308, // 345: aster.project.v1.CreateWorkItemTypeReuse.GroupMappingsEntry.value:type_name -> aster.common.v1.Id
+	313, // 346: aster.project.v1.ProjectDefinitionDraft.ConfigurationValue.businessDefinitionConfiguration:type_name -> aster.common.v1.BusinessDefinitionConfiguration
+	296, // 347: aster.project.v1.ProjectDefinitionSimulationInput.Fields2Value.roleDefaultBindings:type_name -> aster.project.v1.ProjectDefinitionSimulationInput.Fields2Value.RoleDefaultBindingsEntry
+	308, // 348: aster.project.v1.ProjectDefinitionSimulationInput.Fields2Value.RoleDefaultBindingsEntryValueValue.value:type_name -> aster.common.v1.Id
+	295, // 349: aster.project.v1.ProjectDefinitionSimulationInput.Fields2Value.RoleDefaultBindingsEntry.value:type_name -> aster.project.v1.ProjectDefinitionSimulationInput.Fields2Value.RoleDefaultBindingsEntryValueValue
+	59,  // 350: aster.project.v1.ProjectWorkflowUpgradeStatus.ItemsItemValue.status:type_name -> aster.project.v1.ProjectWorkflowUpgradeStatus.ItemsItemValue.StatusKind
+	338, // 351: aster.project.v1.ProjectWorkflowUpgradeStatus.ItemsItemValue.issues:type_name -> aster.common.v1.ConfigurationIssue
+	339, // 352: aster.project.v1.ProjectDefinitionRelease.Fields2Value.configuration:type_name -> aster.common.v1.ProjectDefinition
+	334, // 353: aster.project.v1.ProjectDefinitionReleaseChange.BeforeEntry.value:type_name -> google.protobuf.Value
+	334, // 354: aster.project.v1.ProjectDefinitionReleaseChange.AfterEntry.value:type_name -> google.protobuf.Value
+	230, // 355: aster.project.v1.ProjectPermissionPreview.RecordValue.read:type_name -> aster.project.v1.ProjectPermissionDecision
+	230, // 356: aster.project.v1.ProjectPermissionPreview.RecordValue.update:type_name -> aster.project.v1.ProjectPermissionDecision
+	230, // 357: aster.project.v1.ProjectPermissionPreview.RecordValue.batchUpdate:type_name -> aster.project.v1.ProjectPermissionDecision
+	230, // 358: aster.project.v1.ProjectPermissionPreview.RecordValue.export:type_name -> aster.project.v1.ProjectPermissionDecision
+	230, // 359: aster.project.v1.ProjectPermissionPreview.RecordValue.teamWorkTime:type_name -> aster.project.v1.ProjectPermissionDecision
+	230, // 360: aster.project.v1.ProjectPermissionPreview.RecordValue.teamWorkload:type_name -> aster.project.v1.ProjectPermissionDecision
+	230, // 361: aster.project.v1.ProjectPermissionPreview.RecordValue.transition:type_name -> aster.project.v1.ProjectPermissionDecision
+	230, // 362: aster.project.v1.ProjectPermissionPreview.RecordValue.archive:type_name -> aster.project.v1.ProjectPermissionDecision
+	230, // 363: aster.project.v1.ProjectPermissionPreview.RecordValue.restore:type_name -> aster.project.v1.ProjectPermissionDecision
+	230, // 364: aster.project.v1.ProjectPermissionPreview.RecordValue.delete:type_name -> aster.project.v1.ProjectPermissionDecision
+	304, // 365: aster.project.v1.ProjectPermissionPreview.RecordValue.fields:type_name -> aster.project.v1.ProjectPermissionPreview.RecordValue.FieldsItemValue
+	63,  // 366: aster.project.v1.TemplateSimulationDeliverableOutcomes.ValueEntryValueValue.value:type_name -> aster.project.v1.TemplateSimulationDeliverableOutcomes.ValueEntryValueValue.ValueKind
+	305, // 367: aster.project.v1.TemplateSimulationDeliverableOutcomes.ValueEntry.value:type_name -> aster.project.v1.TemplateSimulationDeliverableOutcomes.ValueEntryValueValue
+	368, // [368:368] is the sub-list for method output_type
+	368, // [368:368] is the sub-list for method input_type
+	368, // [368:368] is the sub-list for extension type_name
+	368, // [368:368] is the sub-list for extension extendee
+	0,   // [0:368] is the sub-list for field type_name
 }
 
 func init() { file_business_project_v1_models_proto_init() }
@@ -23547,7 +23614,7 @@ func file_business_project_v1_models_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_business_project_v1_models_proto_rawDesc), len(file_business_project_v1_models_proto_rawDesc)),
-			NumEnums:      63,
+			NumEnums:      64,
 			NumMessages:   243,
 			NumExtensions: 0,
 			NumServices:   0,

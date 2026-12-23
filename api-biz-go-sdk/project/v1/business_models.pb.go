@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/project/v1/models.proto sha256: 54780d388e28559206b45a2ae990f957ab3deb4906f0777801c4ff0f663e6817
+// business/project/v1/models.proto sha256: a8aa87e09387fdba09fd3cabf6e040753aa30d1ae21bf5a32949e66327bce471
 // source: api-biz-go-sdk/project/v1/business_models.proto
 
 package projectv1
@@ -725,6 +725,15 @@ const ProjectDefinitionChangeAction_VALUE_REMOVED = v1.ProjectDefinitionChangeAc
 
 var ProjectDefinitionChangeAction_ValueKind_name = v1.ProjectDefinitionChangeAction_ValueKind_name
 var ProjectDefinitionChangeAction_ValueKind_value = v1.ProjectDefinitionChangeAction_ValueKind_value
+
+type ProjectMember_KindKind = v1.ProjectMember_KindKind
+
+const ProjectMember_KIND_UNSPECIFIED = v1.ProjectMember_KIND_UNSPECIFIED
+const ProjectMember_KIND_HUMAN = v1.ProjectMember_KIND_HUMAN
+const ProjectMember_KIND_AGENT = v1.ProjectMember_KIND_AGENT
+
+var ProjectMember_KindKind_name = v1.ProjectMember_KindKind_name
+var ProjectMember_KindKind_value = v1.ProjectMember_KindKind_value
 
 type TemplateSimulationDeliverableOutcomes_ValueEntryValueValue_ValueKind = v1.TemplateSimulationDeliverableOutcomes_ValueEntryValueValue_ValueKind
 
