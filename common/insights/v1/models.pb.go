@@ -4266,6 +4266,9 @@ type RecordTreeQueryFields struct {
 	ParentLevel   *int64                 `protobuf:"varint,4,opt,name=parentLevel,proto3,oneof" json:"parentLevel,omitempty"`
 	ExpandDepth   *int64                 `protobuf:"varint,5,opt,name=expandDepth,proto3,oneof" json:"expandDepth,omitempty"`
 	Search        *string                `protobuf:"bytes,6,opt,name=search,proto3,oneof" json:"search,omitempty"`
+	Offset        *int64                 `protobuf:"varint,7,opt,name=offset,proto3,oneof" json:"offset,omitempty"`
+	PositionOf    *string                `protobuf:"bytes,8,opt,name=positionOf,proto3,oneof" json:"positionOf,omitempty"`
+	ToggledIds    []*v1.WorkItemId       `protobuf:"bytes,9,rep,name=toggledIds,proto3" json:"toggledIds,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4340,6 +4343,27 @@ func (x *RecordTreeQueryFields) GetSearch() string {
 		return *x.Search
 	}
 	return ""
+}
+
+func (x *RecordTreeQueryFields) GetOffset() int64 {
+	if x != nil && x.Offset != nil {
+		return *x.Offset
+	}
+	return 0
+}
+
+func (x *RecordTreeQueryFields) GetPositionOf() string {
+	if x != nil && x.PositionOf != nil {
+		return *x.PositionOf
+	}
+	return ""
+}
+
+func (x *RecordTreeQueryFields) GetToggledIds() []*v1.WorkItemId {
+	if x != nil {
+		return x.ToggledIds
+	}
+	return nil
 }
 
 type RecordScheduleQuery struct {
@@ -6410,25 +6434,35 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\a_columnB\v\n" +
 	"\t_rowCount\"\xa2\x01\n" +
 	"\x0fRecordTreeQuery\x12f\n" +
-	"\x15recordTreeQueryFields\x18\x01 \x01(\v2(.aster.insights.v1.RecordTreeQueryFieldsB\x06\xd2\xf3\x18\x02(\x01R\x15recordTreeQueryFields:'\xca\xf3\x18#\b\x01*\x1f{\"unevaluatedProperties\":false}\"\xa9\b\n" +
-	"\x15RecordTreeQueryFields\x12\xa7\x01\n" +
-	"\x05limit\x18\x01 \x01(\x03B\x8b\x01\xd2\xf3\x18\x86\x01\x1aZSibling count at the requested page level. The expansion has a separate overall row limit.\"({\"minimum\":1,\"maximum\":100,\"default\":50}H\x00R\x05limit\x88\x01\x01\x12\xb4\x01\n" +
+	"\x15recordTreeQueryFields\x18\x01 \x01(\v2(.aster.insights.v1.RecordTreeQueryFieldsB\x06\xd2\xf3\x18\x02(\x01R\x15recordTreeQueryFields:'\xca\xf3\x18#\b\x01*\x1f{\"unevaluatedProperties\":false}\"\xeb\x10\n" +
+	"\x15RecordTreeQueryFields\x12\xee\x01\n" +
+	"\x05limit\x18\x01 \x01(\x03B\xd2\x01\xd2\xf3\x18\xcd\x01\x1a\xa0\x01Sibling count at the requested page level. The expansion has a separate overall row limit. With offset or positionOf, the number of displayed rows of any level.\"({\"minimum\":1,\"maximum\":100,\"default\":50}H\x00R\x05limit\x88\x01\x01\x12\xb4\x01\n" +
 	"\x06cursor\x18\x02 \x01(\tB\x96\x01\xd2\xf3\x18\x91\x01\x1a{Continuation bound to the caller, authorized view, search, and parent coordinate. Page size and expansion depth can change.\"\x12{\"maxLength\":2048}H\x01R\x06cursor\x88\x01\x01\x121\n" +
 	"\bparentId\x18\x03 \x01(\tB\x10\xd2\xf3\x18\fb\n" +
 	"WorkItemIdH\x02R\bparentId\x88\x01\x01\x12\x9f\x01\n" +
 	"\vparentLevel\x18\x04 \x01(\x03Bx\xd2\xf3\x18t\x1aWDisplayed level of the parent. It must be strictly less than the configured tree depth.\"\x19{\"minimum\":1,\"maximum\":9}H\x03R\vparentLevel\x88\x01\x01\x12\xbd\x01\n" +
 	"\vexpandDepth\x18\x05 \x01(\x03B\x95\x01\xd2\xf3\x18\x90\x01\x1afLevels to return including the requested sibling level. Expansion stops at the configured final level.\"&{\"minimum\":1,\"maximum\":10,\"default\":1}H\x04R\vexpandDepth\x88\x01\x01\x12v\n" +
-	"\x06search\x18\x06 \x01(\tBY\xd2\xf3\x18U\x1a@Additional search applied to the readable fields of every level.\"\x11{\"maxLength\":200}H\x05R\x06search\x88\x01\x01:U\xca\xf3\x18Q\b\x01*M{\"dependentRequired\":{\"parentId\":[\"parentLevel\"],\"parentLevel\":[\"parentId\"]}}B\b\n" +
+	"\x06search\x18\x06 \x01(\tBY\xd2\xf3\x18U\x1a@Additional search applied to the readable fields of every level.\"\x11{\"maxLength\":200}H\x05R\x06search\x88\x01\x01\x12\xcd\x02\n" +
+	"\x06offset\x18\a \x01(\x03B\xaf\x02\xd2\xf3\x18\xaa\x02\x1a\x86\x02Number of the first row to return, counted from 0 over the displayed rows from top to bottom. The answer has the rows of all levels in display order, without cursors. At most 20000 rows can be displayed at once; collapse branches or narrow the query beyond that.\"\x1f{\"minimum\":0,\"maximum\":1000000}H\x06R\x06offset\x88\x01\x01\x12\x8f\x01\n" +
+	"\n" +
+	"positionOf\x18\b \x01(\tBj\xd2\xf3\x18f\x1aXAlso return the row number of this work item. Without offset, the rows start at the top.b\n" +
+	"WorkItemIdH\aR\n" +
+	"positionOf\x88\x01\x01\x12\xbc\x02\n" +
+	"\n" +
+	"toggledIds\x18\t \x03(\v2\x1b.aster.common.v1.WorkItemIdB\xfe\x01\xd2\xf3\x18\xf9\x01\x1a\xd0\x01Items whose expansion differs from expandDepth: closed ones at the levels that expandDepth opens, open ones below. Only together with offset or positionOf. A list schedule has a single level and ignores them.\"${\"maxItems\":1000,\"uniqueItems\":true}R\n" +
+	"toggledIds:\x94\x02\xca\xf3\x18\x8f\x02\b\x01*\x8a\x02{\"dependentRequired\":{\"parentId\":[\"parentLevel\"],\"parentLevel\":[\"parentId\"]},\"if\":{\"anyOf\":[{\"required\":[\"offset\"]},{\"required\":[\"positionOf\"]}]},\"then\":{\"not\":{\"anyOf\":[{\"required\":[\"cursor\"]},{\"required\":[\"parentId\"]}]}},\"else\":{\"not\":{\"required\":[\"toggledIds\"]}}}B\b\n" +
 	"\x06_limitB\t\n" +
 	"\a_cursorB\v\n" +
 	"\t_parentIdB\x0e\n" +
 	"\f_parentLevelB\x0e\n" +
 	"\f_expandDepthB\t\n" +
-	"\a_search\"\xf3\x02\n" +
+	"\a_searchB\t\n" +
+	"\a_offsetB\r\n" +
+	"\v_positionOf\"\xf5\x02\n" +
 	"\x13RecordScheduleQuery\x12f\n" +
 	"\x15recordTreeQueryFields\x18\x01 \x01(\v2(.aster.insights.v1.RecordTreeQueryFieldsB\x06\xd2\xf3\x18\x02(\x01R\x15recordTreeQueryFields\x12<\n" +
-	"\tstartDate\x18\x02 \x01(\tB\x19\xd2\xf3\x18\x15\b\x01\"\x11{\"format\":\"date\"}H\x00R\tstartDate\x88\x01\x01\x12s\n" +
-	"\aendDate\x18\x03 \x01(\tBT\xd2\xf3\x18P\b\x02\x1a9Inclusive end date within 366 calendar days of startDate.\"\x11{\"format\":\"date\"}H\x01R\aendDate\x88\x01\x01:'\xca\xf3\x18#\b\x01*\x1f{\"unevaluatedProperties\":false}B\f\n" +
+	"\tstartDate\x18\x02 \x01(\tB\x19\xd2\xf3\x18\x15\b\x01\"\x11{\"format\":\"date\"}H\x00R\tstartDate\x88\x01\x01\x12u\n" +
+	"\aendDate\x18\x03 \x01(\tBV\xd2\xf3\x18R\b\x02\x1a;Inclusive end date. The window can span 3660 calendar days.\"\x11{\"format\":\"date\"}H\x01R\aendDate\x88\x01\x01:'\xca\xf3\x18#\b\x01*\x1f{\"unevaluatedProperties\":false}B\f\n" +
 	"\n" +
 	"_startDateB\n" +
 	"\n" +
@@ -6665,9 +6699,10 @@ var file_common_insights_v1_models_proto_goTypes = []any{
 	(*v1.MetricChartDisplay)(nil),         // 98: aster.common.v1.MetricChartDisplay
 	(*v1.MetricChartUpdateMode)(nil),      // 99: aster.common.v1.MetricChartUpdateMode
 	(*v1.MetricChartRef)(nil),             // 100: aster.common.v1.MetricChartRef
-	(*v1.RecordTreePageFields)(nil),       // 101: aster.common.v1.RecordTreePageFields
-	(*v1.RecordPlanRowCriticalPath)(nil),  // 102: aster.common.v1.RecordPlanRowCriticalPath
-	(*structpb.Value)(nil),                // 103: google.protobuf.Value
+	(*v1.WorkItemId)(nil),                 // 101: aster.common.v1.WorkItemId
+	(*v1.RecordTreePageFields)(nil),       // 102: aster.common.v1.RecordTreePageFields
+	(*v1.RecordPlanRowCriticalPath)(nil),  // 103: aster.common.v1.RecordPlanRowCriticalPath
+	(*structpb.Value)(nil),                // 104: google.protobuf.Value
 }
 var file_common_insights_v1_models_proto_depIdxs = []int32{
 	0,   // 0: aster.insights.v1.SearchCategory.value:type_name -> aster.insights.v1.SearchCategory.ValueKind
@@ -6761,35 +6796,36 @@ var file_common_insights_v1_models_proto_depIdxs = []int32{
 	89,  // 88: aster.insights.v1.MetricChartPivotKeys.value:type_name -> aster.insights.v1.MetricChartPivotKeys.ValueItemValue
 	91,  // 89: aster.insights.v1.MetricChartPivotCell.values:type_name -> aster.insights.v1.MetricChartPivotCell.ValuesEntry
 	61,  // 90: aster.insights.v1.RecordTreeQuery.recordTreeQueryFields:type_name -> aster.insights.v1.RecordTreeQueryFields
-	61,  // 91: aster.insights.v1.RecordScheduleQuery.recordTreeQueryFields:type_name -> aster.insights.v1.RecordTreeQueryFields
-	101, // 92: aster.insights.v1.RecordSchedulePage.recordTreePageFields:type_name -> aster.common.v1.RecordTreePageFields
-	64,  // 93: aster.insights.v1.RecordSchedulePage.bars:type_name -> aster.insights.v1.RecordScheduleBar
-	64,  // 94: aster.insights.v1.RecordSchedulePage.peerBars:type_name -> aster.insights.v1.RecordScheduleBar
-	66,  // 95: aster.insights.v1.RecordSchedulePage.dependencies:type_name -> aster.insights.v1.RecordScheduleDependency
-	67,  // 96: aster.insights.v1.RecordSchedulePage.criticalPaths:type_name -> aster.insights.v1.RecordScheduleCriticalPath
-	10,  // 97: aster.insights.v1.RecordScheduleBar.kind:type_name -> aster.insights.v1.RecordScheduleBar.KindKind
-	92,  // 98: aster.insights.v1.RecordScheduleBar.assigneeIds:type_name -> aster.common.v1.Id
-	102, // 99: aster.insights.v1.RecordScheduleBar.criticalPath:type_name -> aster.common.v1.RecordPlanRowCriticalPath
-	65,  // 100: aster.insights.v1.RecordScheduleDependency.predecessor:type_name -> aster.insights.v1.RecordScheduleEndpoint
-	65,  // 101: aster.insights.v1.RecordScheduleDependency.target:type_name -> aster.insights.v1.RecordScheduleEndpoint
-	11,  // 102: aster.insights.v1.RecordScheduleDependency.kind:type_name -> aster.insights.v1.RecordScheduleDependency.KindKind
-	12,  // 103: aster.insights.v1.RecordScheduleDependency.source:type_name -> aster.insights.v1.RecordScheduleDependency.SourceKind
-	70,  // 104: aster.insights.v1.SearchItemFields.SnippetValue.highlights:type_name -> aster.insights.v1.SearchItemFields.SnippetValue.HighlightsItemValue
-	3,   // 105: aster.insights.v1.RecentSearchItem.Fields2Value.kind:type_name -> aster.insights.v1.RecentSearchItem.Fields2Value.KindKind
-	75,  // 106: aster.insights.v1.PanoramaMetricBucket.ValuesEntry.value:type_name -> aster.insights.v1.PanoramaMetricBucket.ValuesEntryValueValue
-	35,  // 107: aster.insights.v1.MetricChartDrilldownItem.Fields2Value.object:type_name -> aster.insights.v1.PanoramaMetricDrilldownObject
-	80,  // 108: aster.insights.v1.MetricChartDrilldownItem.Fields2Value.contributions:type_name -> aster.insights.v1.MetricChartDrilldownItem.Fields2Value.ContributionsEntry
-	25,  // 109: aster.insights.v1.MetricBoardChartSource.ColumnsItemValue.panoramaViewColumn:type_name -> aster.insights.v1.PanoramaViewColumn
-	103, // 110: aster.insights.v1.MetricBoardChartLayout.ValueEntry.value:type_name -> google.protobuf.Value
-	50,  // 111: aster.insights.v1.MetricBoardChart.OwnerValue.metricChartOwner:type_name -> aster.insights.v1.MetricChartOwner
-	34,  // 112: aster.insights.v1.RecordDetailMetricChartDrilldownPage.ItemsItemValue.metricChartDrilldownItem:type_name -> aster.insights.v1.MetricChartDrilldownItem
-	55,  // 113: aster.insights.v1.MetricChartSnapshotHistory.ItemsItemValue.metricChartSnapshot:type_name -> aster.insights.v1.MetricChartSnapshot
-	90,  // 114: aster.insights.v1.MetricChartPivotCell.ValuesEntry.value:type_name -> aster.insights.v1.MetricChartPivotCell.ValuesEntryValueValue
-	115, // [115:115] is the sub-list for method output_type
-	115, // [115:115] is the sub-list for method input_type
-	115, // [115:115] is the sub-list for extension type_name
-	115, // [115:115] is the sub-list for extension extendee
-	0,   // [0:115] is the sub-list for field type_name
+	101, // 91: aster.insights.v1.RecordTreeQueryFields.toggledIds:type_name -> aster.common.v1.WorkItemId
+	61,  // 92: aster.insights.v1.RecordScheduleQuery.recordTreeQueryFields:type_name -> aster.insights.v1.RecordTreeQueryFields
+	102, // 93: aster.insights.v1.RecordSchedulePage.recordTreePageFields:type_name -> aster.common.v1.RecordTreePageFields
+	64,  // 94: aster.insights.v1.RecordSchedulePage.bars:type_name -> aster.insights.v1.RecordScheduleBar
+	64,  // 95: aster.insights.v1.RecordSchedulePage.peerBars:type_name -> aster.insights.v1.RecordScheduleBar
+	66,  // 96: aster.insights.v1.RecordSchedulePage.dependencies:type_name -> aster.insights.v1.RecordScheduleDependency
+	67,  // 97: aster.insights.v1.RecordSchedulePage.criticalPaths:type_name -> aster.insights.v1.RecordScheduleCriticalPath
+	10,  // 98: aster.insights.v1.RecordScheduleBar.kind:type_name -> aster.insights.v1.RecordScheduleBar.KindKind
+	92,  // 99: aster.insights.v1.RecordScheduleBar.assigneeIds:type_name -> aster.common.v1.Id
+	103, // 100: aster.insights.v1.RecordScheduleBar.criticalPath:type_name -> aster.common.v1.RecordPlanRowCriticalPath
+	65,  // 101: aster.insights.v1.RecordScheduleDependency.predecessor:type_name -> aster.insights.v1.RecordScheduleEndpoint
+	65,  // 102: aster.insights.v1.RecordScheduleDependency.target:type_name -> aster.insights.v1.RecordScheduleEndpoint
+	11,  // 103: aster.insights.v1.RecordScheduleDependency.kind:type_name -> aster.insights.v1.RecordScheduleDependency.KindKind
+	12,  // 104: aster.insights.v1.RecordScheduleDependency.source:type_name -> aster.insights.v1.RecordScheduleDependency.SourceKind
+	70,  // 105: aster.insights.v1.SearchItemFields.SnippetValue.highlights:type_name -> aster.insights.v1.SearchItemFields.SnippetValue.HighlightsItemValue
+	3,   // 106: aster.insights.v1.RecentSearchItem.Fields2Value.kind:type_name -> aster.insights.v1.RecentSearchItem.Fields2Value.KindKind
+	75,  // 107: aster.insights.v1.PanoramaMetricBucket.ValuesEntry.value:type_name -> aster.insights.v1.PanoramaMetricBucket.ValuesEntryValueValue
+	35,  // 108: aster.insights.v1.MetricChartDrilldownItem.Fields2Value.object:type_name -> aster.insights.v1.PanoramaMetricDrilldownObject
+	80,  // 109: aster.insights.v1.MetricChartDrilldownItem.Fields2Value.contributions:type_name -> aster.insights.v1.MetricChartDrilldownItem.Fields2Value.ContributionsEntry
+	25,  // 110: aster.insights.v1.MetricBoardChartSource.ColumnsItemValue.panoramaViewColumn:type_name -> aster.insights.v1.PanoramaViewColumn
+	104, // 111: aster.insights.v1.MetricBoardChartLayout.ValueEntry.value:type_name -> google.protobuf.Value
+	50,  // 112: aster.insights.v1.MetricBoardChart.OwnerValue.metricChartOwner:type_name -> aster.insights.v1.MetricChartOwner
+	34,  // 113: aster.insights.v1.RecordDetailMetricChartDrilldownPage.ItemsItemValue.metricChartDrilldownItem:type_name -> aster.insights.v1.MetricChartDrilldownItem
+	55,  // 114: aster.insights.v1.MetricChartSnapshotHistory.ItemsItemValue.metricChartSnapshot:type_name -> aster.insights.v1.MetricChartSnapshot
+	90,  // 115: aster.insights.v1.MetricChartPivotCell.ValuesEntry.value:type_name -> aster.insights.v1.MetricChartPivotCell.ValuesEntryValueValue
+	116, // [116:116] is the sub-list for method output_type
+	116, // [116:116] is the sub-list for method input_type
+	116, // [116:116] is the sub-list for extension type_name
+	116, // [116:116] is the sub-list for extension extendee
+	0,   // [0:116] is the sub-list for field type_name
 }
 
 func init() { file_common_insights_v1_models_proto_init() }

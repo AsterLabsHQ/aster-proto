@@ -2026,6 +2026,128 @@ func (RecordQueryFilter_OperatorKind) EnumDescriptor() ([]byte, []int) {
 	return file_common_v1_models_proto_rawDescGZIP(), []int{83, 0}
 }
 
+type RecordQueryFilter_PropertyKind int32
+
+const (
+	RecordQueryFilter_PROPERTY_UNSPECIFIED      RecordQueryFilter_PropertyKind = 0
+	RecordQueryFilter_PROPERTY_TITLE            RecordQueryFilter_PropertyKind = 1
+	RecordQueryFilter_PROPERTY_NUMBER           RecordQueryFilter_PropertyKind = 2
+	RecordQueryFilter_PROPERTY_TYPE             RecordQueryFilter_PropertyKind = 3
+	RecordQueryFilter_PROPERTY_STATUS           RecordQueryFilter_PropertyKind = 4
+	RecordQueryFilter_PROPERTY_ASSIGNEE         RecordQueryFilter_PropertyKind = 5
+	RecordQueryFilter_PROPERTY_CREATED_AT       RecordQueryFilter_PropertyKind = 6
+	RecordQueryFilter_PROPERTY_UPDATED_AT       RecordQueryFilter_PropertyKind = 7
+	RecordQueryFilter_PROPERTY_START_DATE       RecordQueryFilter_PropertyKind = 8
+	RecordQueryFilter_PROPERTY_DUE_DATE         RecordQueryFilter_PropertyKind = 9
+	RecordQueryFilter_PROPERTY_ESTIMATE_MINUTES RecordQueryFilter_PropertyKind = 10
+)
+
+// Enum value maps for RecordQueryFilter_PropertyKind.
+var (
+	RecordQueryFilter_PropertyKind_name = map[int32]string{
+		0:  "PROPERTY_UNSPECIFIED",
+		1:  "PROPERTY_TITLE",
+		2:  "PROPERTY_NUMBER",
+		3:  "PROPERTY_TYPE",
+		4:  "PROPERTY_STATUS",
+		5:  "PROPERTY_ASSIGNEE",
+		6:  "PROPERTY_CREATED_AT",
+		7:  "PROPERTY_UPDATED_AT",
+		8:  "PROPERTY_START_DATE",
+		9:  "PROPERTY_DUE_DATE",
+		10: "PROPERTY_ESTIMATE_MINUTES",
+	}
+	RecordQueryFilter_PropertyKind_value = map[string]int32{
+		"PROPERTY_UNSPECIFIED":      0,
+		"PROPERTY_TITLE":            1,
+		"PROPERTY_NUMBER":           2,
+		"PROPERTY_TYPE":             3,
+		"PROPERTY_STATUS":           4,
+		"PROPERTY_ASSIGNEE":         5,
+		"PROPERTY_CREATED_AT":       6,
+		"PROPERTY_UPDATED_AT":       7,
+		"PROPERTY_START_DATE":       8,
+		"PROPERTY_DUE_DATE":         9,
+		"PROPERTY_ESTIMATE_MINUTES": 10,
+	}
+)
+
+func (x RecordQueryFilter_PropertyKind) Enum() *RecordQueryFilter_PropertyKind {
+	p := new(RecordQueryFilter_PropertyKind)
+	*p = x
+	return p
+}
+
+func (x RecordQueryFilter_PropertyKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RecordQueryFilter_PropertyKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_common_v1_models_proto_enumTypes[33].Descriptor()
+}
+
+func (RecordQueryFilter_PropertyKind) Type() protoreflect.EnumType {
+	return &file_common_v1_models_proto_enumTypes[33]
+}
+
+func (x RecordQueryFilter_PropertyKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RecordQueryFilter_PropertyKind.Descriptor instead.
+func (RecordQueryFilter_PropertyKind) EnumDescriptor() ([]byte, []int) {
+	return file_common_v1_models_proto_rawDescGZIP(), []int{83, 1}
+}
+
+type RecordQueryFilter_PartKind int32
+
+const (
+	RecordQueryFilter_PART_UNSPECIFIED RecordQueryFilter_PartKind = 0
+	RecordQueryFilter_PART_START       RecordQueryFilter_PartKind = 1
+	RecordQueryFilter_PART_END         RecordQueryFilter_PartKind = 2
+)
+
+// Enum value maps for RecordQueryFilter_PartKind.
+var (
+	RecordQueryFilter_PartKind_name = map[int32]string{
+		0: "PART_UNSPECIFIED",
+		1: "PART_START",
+		2: "PART_END",
+	}
+	RecordQueryFilter_PartKind_value = map[string]int32{
+		"PART_UNSPECIFIED": 0,
+		"PART_START":       1,
+		"PART_END":         2,
+	}
+)
+
+func (x RecordQueryFilter_PartKind) Enum() *RecordQueryFilter_PartKind {
+	p := new(RecordQueryFilter_PartKind)
+	*p = x
+	return p
+}
+
+func (x RecordQueryFilter_PartKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RecordQueryFilter_PartKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_common_v1_models_proto_enumTypes[34].Descriptor()
+}
+
+func (RecordQueryFilter_PartKind) Type() protoreflect.EnumType {
+	return &file_common_v1_models_proto_enumTypes[34]
+}
+
+func (x RecordQueryFilter_PartKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RecordQueryFilter_PartKind.Descriptor instead.
+func (RecordQueryFilter_PartKind) EnumDescriptor() ([]byte, []int) {
+	return file_common_v1_models_proto_rawDescGZIP(), []int{83, 2}
+}
+
 type RelativeDateRange_UnitKind int32
 
 const (
@@ -2062,11 +2184,11 @@ func (x RelativeDateRange_UnitKind) String() string {
 }
 
 func (RelativeDateRange_UnitKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_common_v1_models_proto_enumTypes[33].Descriptor()
+	return file_common_v1_models_proto_enumTypes[35].Descriptor()
 }
 
 func (RelativeDateRange_UnitKind) Type() protoreflect.EnumType {
-	return &file_common_v1_models_proto_enumTypes[33]
+	return &file_common_v1_models_proto_enumTypes[35]
 }
 
 func (x RelativeDateRange_UnitKind) Number() protoreflect.EnumNumber {
@@ -2076,6 +2198,58 @@ func (x RelativeDateRange_UnitKind) Number() protoreflect.EnumNumber {
 // Deprecated: Use RelativeDateRange_UnitKind.Descriptor instead.
 func (RelativeDateRange_UnitKind) EnumDescriptor() ([]byte, []int) {
 	return file_common_v1_models_proto_rawDescGZIP(), []int{84, 0}
+}
+
+type RecordQueryItemFields_StatusCategoryKind int32
+
+const (
+	RecordQueryItemFields_STATUS_CATEGORY_UNSPECIFIED RecordQueryItemFields_StatusCategoryKind = 0
+	RecordQueryItemFields_STATUS_CATEGORY_TODO        RecordQueryItemFields_StatusCategoryKind = 1
+	RecordQueryItemFields_STATUS_CATEGORY_IN_PROGRESS RecordQueryItemFields_StatusCategoryKind = 2
+	RecordQueryItemFields_STATUS_CATEGORY_DONE        RecordQueryItemFields_StatusCategoryKind = 3
+)
+
+// Enum value maps for RecordQueryItemFields_StatusCategoryKind.
+var (
+	RecordQueryItemFields_StatusCategoryKind_name = map[int32]string{
+		0: "STATUS_CATEGORY_UNSPECIFIED",
+		1: "STATUS_CATEGORY_TODO",
+		2: "STATUS_CATEGORY_IN_PROGRESS",
+		3: "STATUS_CATEGORY_DONE",
+	}
+	RecordQueryItemFields_StatusCategoryKind_value = map[string]int32{
+		"STATUS_CATEGORY_UNSPECIFIED": 0,
+		"STATUS_CATEGORY_TODO":        1,
+		"STATUS_CATEGORY_IN_PROGRESS": 2,
+		"STATUS_CATEGORY_DONE":        3,
+	}
+)
+
+func (x RecordQueryItemFields_StatusCategoryKind) Enum() *RecordQueryItemFields_StatusCategoryKind {
+	p := new(RecordQueryItemFields_StatusCategoryKind)
+	*p = x
+	return p
+}
+
+func (x RecordQueryItemFields_StatusCategoryKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RecordQueryItemFields_StatusCategoryKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_common_v1_models_proto_enumTypes[36].Descriptor()
+}
+
+func (RecordQueryItemFields_StatusCategoryKind) Type() protoreflect.EnumType {
+	return &file_common_v1_models_proto_enumTypes[36]
+}
+
+func (x RecordQueryItemFields_StatusCategoryKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RecordQueryItemFields_StatusCategoryKind.Descriptor instead.
+func (RecordQueryItemFields_StatusCategoryKind) EnumDescriptor() ([]byte, []int) {
+	return file_common_v1_models_proto_rawDescGZIP(), []int{90, 0}
 }
 
 type NodeScheduleMode_ValueKind int32
@@ -2114,11 +2288,11 @@ func (x NodeScheduleMode_ValueKind) String() string {
 }
 
 func (NodeScheduleMode_ValueKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_common_v1_models_proto_enumTypes[34].Descriptor()
+	return file_common_v1_models_proto_enumTypes[37].Descriptor()
 }
 
 func (NodeScheduleMode_ValueKind) Type() protoreflect.EnumType {
-	return &file_common_v1_models_proto_enumTypes[34]
+	return &file_common_v1_models_proto_enumTypes[37]
 }
 
 func (x NodeScheduleMode_ValueKind) Number() protoreflect.EnumNumber {
@@ -2163,11 +2337,11 @@ func (x ProjectPlanDeliverableRelation_DirectionKind) String() string {
 }
 
 func (ProjectPlanDeliverableRelation_DirectionKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_common_v1_models_proto_enumTypes[35].Descriptor()
+	return file_common_v1_models_proto_enumTypes[38].Descriptor()
 }
 
 func (ProjectPlanDeliverableRelation_DirectionKind) Type() protoreflect.EnumType {
-	return &file_common_v1_models_proto_enumTypes[35]
+	return &file_common_v1_models_proto_enumTypes[38]
 }
 
 func (x ProjectPlanDeliverableRelation_DirectionKind) Number() protoreflect.EnumNumber {
@@ -2212,11 +2386,11 @@ func (x PlanRuleDateEndpoint_ValueKind) String() string {
 }
 
 func (PlanRuleDateEndpoint_ValueKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_common_v1_models_proto_enumTypes[36].Descriptor()
+	return file_common_v1_models_proto_enumTypes[39].Descriptor()
 }
 
 func (PlanRuleDateEndpoint_ValueKind) Type() protoreflect.EnumType {
-	return &file_common_v1_models_proto_enumTypes[36]
+	return &file_common_v1_models_proto_enumTypes[39]
 }
 
 func (x PlanRuleDateEndpoint_ValueKind) Number() protoreflect.EnumNumber {
@@ -2267,11 +2441,11 @@ func (x WorkTimeTrackingMode_ValueKind) String() string {
 }
 
 func (WorkTimeTrackingMode_ValueKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_common_v1_models_proto_enumTypes[37].Descriptor()
+	return file_common_v1_models_proto_enumTypes[40].Descriptor()
 }
 
 func (WorkTimeTrackingMode_ValueKind) Type() protoreflect.EnumType {
-	return &file_common_v1_models_proto_enumTypes[37]
+	return &file_common_v1_models_proto_enumTypes[40]
 }
 
 func (x WorkTimeTrackingMode_ValueKind) Number() protoreflect.EnumNumber {
@@ -7450,6 +7624,8 @@ type RecordQueryFilter struct {
 	Value                *FieldValue                     `protobuf:"bytes,5,opt,name=value,proto3" json:"value,omitempty"`
 	IncludeCurrentMember *bool                           `protobuf:"varint,6,opt,name=includeCurrentMember,proto3,oneof" json:"includeCurrentMember,omitempty"`
 	RelativeDate         *RelativeDateRange              `protobuf:"bytes,7,opt,name=relativeDate,proto3" json:"relativeDate,omitempty"`
+	Property             *RecordQueryFilter_PropertyKind `protobuf:"varint,8,opt,name=property,proto3,enum=aster.common.v1.RecordQueryFilter_PropertyKind,oneof" json:"property,omitempty"`
+	Part                 *RecordQueryFilter_PartKind     `protobuf:"varint,9,opt,name=part,proto3,enum=aster.common.v1.RecordQueryFilter_PartKind,oneof" json:"part,omitempty"`
 	unknownFields        protoimpl.UnknownFields
 	sizeCache            protoimpl.SizeCache
 }
@@ -7531,6 +7707,20 @@ func (x *RecordQueryFilter) GetRelativeDate() *RelativeDateRange {
 		return x.RelativeDate
 	}
 	return nil
+}
+
+func (x *RecordQueryFilter) GetProperty() RecordQueryFilter_PropertyKind {
+	if x != nil && x.Property != nil {
+		return *x.Property
+	}
+	return RecordQueryFilter_PROPERTY_UNSPECIFIED
+}
+
+func (x *RecordQueryFilter) GetPart() RecordQueryFilter_PartKind {
+	if x != nil && x.Part != nil {
+		return *x.Part
+	}
+	return RecordQueryFilter_PART_UNSPECIFIED
 }
 
 type RelativeDateRange struct {
@@ -7712,6 +7902,9 @@ type RecordTreePageFields struct {
 	Truncated      *bool                  `protobuf:"varint,3,opt,name=truncated,proto3,oneof" json:"truncated,omitempty"`
 	ConfigRevision *int64                 `protobuf:"varint,4,opt,name=configRevision,proto3,oneof" json:"configRevision,omitempty"`
 	ViewRevision   *string                `protobuf:"bytes,5,opt,name=viewRevision,proto3,oneof" json:"viewRevision,omitempty"`
+	Total          *int64                 `protobuf:"varint,6,opt,name=total,proto3,oneof" json:"total,omitempty"`
+	Position       *int64                 `protobuf:"varint,7,opt,name=position,proto3,oneof" json:"position,omitempty"`
+	LayoutRevision *string                `protobuf:"bytes,8,opt,name=layoutRevision,proto3,oneof" json:"layoutRevision,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -7781,6 +7974,27 @@ func (x *RecordTreePageFields) GetViewRevision() string {
 	return ""
 }
 
+func (x *RecordTreePageFields) GetTotal() int64 {
+	if x != nil && x.Total != nil {
+		return *x.Total
+	}
+	return 0
+}
+
+func (x *RecordTreePageFields) GetPosition() int64 {
+	if x != nil && x.Position != nil {
+		return *x.Position
+	}
+	return 0
+}
+
+func (x *RecordTreePageFields) GetLayoutRevision() string {
+	if x != nil && x.LayoutRevision != nil {
+		return *x.LayoutRevision
+	}
+	return ""
+}
+
 type RecordTreeRow struct {
 	state         protoimpl.MessageState     `protogen:"open.v1"`
 	Record        *RecordTreeRow_RecordValue `protobuf:"bytes,1,opt,name=record,proto3" json:"record,omitempty"`
@@ -7791,6 +8005,8 @@ type RecordTreeRow struct {
 	HasChildren   *bool                      `protobuf:"varint,6,opt,name=hasChildren,proto3,oneof" json:"hasChildren,omitempty"`
 	Context       *bool                      `protobuf:"varint,7,opt,name=context,proto3,oneof" json:"context,omitempty"`
 	ChildCursor   *string                    `protobuf:"bytes,8,opt,name=childCursor,proto3,oneof" json:"childCursor,omitempty"`
+	PosInSet      *int64                     `protobuf:"varint,9,opt,name=posInSet,proto3,oneof" json:"posInSet,omitempty"`
+	SetSize       *int64                     `protobuf:"varint,10,opt,name=setSize,proto3,oneof" json:"setSize,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -7881,6 +8097,20 @@ func (x *RecordTreeRow) GetChildCursor() string {
 	return ""
 }
 
+func (x *RecordTreeRow) GetPosInSet() int64 {
+	if x != nil && x.PosInSet != nil {
+		return *x.PosInSet
+	}
+	return 0
+}
+
+func (x *RecordTreeRow) GetSetSize() int64 {
+	if x != nil && x.SetSize != nil {
+		return *x.SetSize
+	}
+	return 0
+}
+
 type WorkItemQuerySnapshot struct {
 	state                 protoimpl.MessageState              `protogen:"open.v1"`
 	RecordQueryItemFields *RecordQueryItemFields              `protobuf:"bytes,1,opt,name=recordQueryItemFields,proto3" json:"recordQueryItemFields,omitempty"`
@@ -7934,20 +8164,23 @@ func (x *WorkItemQuerySnapshot) GetFields2() *WorkItemQuerySnapshot_Fields2Value
 }
 
 type RecordQueryItemFields struct {
-	state                 protoimpl.MessageState `protogen:"open.v1"`
-	Id                    *string                `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	DisplayCode           *string                `protobuf:"bytes,2,opt,name=displayCode,proto3,oneof" json:"displayCode,omitempty"`
-	TypeId                *string                `protobuf:"bytes,3,opt,name=typeId,proto3,oneof" json:"typeId,omitempty"`
-	Title                 *string                `protobuf:"bytes,4,opt,name=title,proto3,oneof" json:"title,omitempty"`
-	Status                *RecordStatus          `protobuf:"bytes,5,opt,name=status,proto3" json:"status,omitempty"`
-	BusinessLineId        *string                `protobuf:"bytes,6,opt,name=businessLineId,proto3,oneof" json:"businessLineId,omitempty"`
-	Values                *Values                `protobuf:"bytes,7,opt,name=values,proto3" json:"values,omitempty"`
-	AssigneeIds           []*Id                  `protobuf:"bytes,8,rep,name=assigneeIds,proto3" json:"assigneeIds,omitempty"`
-	CreatedAt             *string                `protobuf:"bytes,9,opt,name=createdAt,proto3,oneof" json:"createdAt,omitempty"`
-	CanEdit               *bool                  `protobuf:"varint,10,opt,name=canEdit,proto3,oneof" json:"canEdit,omitempty"`
-	HasNewWorkflowVersion *bool                  `protobuf:"varint,11,opt,name=hasNewWorkflowVersion,proto3,oneof" json:"hasNewWorkflowVersion,omitempty"`
-	Parent                *RecordHierarchyParent `protobuf:"bytes,12,opt,name=parent,proto3" json:"parent,omitempty"`
-	ChildCount            *int64                 `protobuf:"varint,13,opt,name=childCount,proto3,oneof" json:"childCount,omitempty"`
+	state                 protoimpl.MessageState                    `protogen:"open.v1"`
+	Id                    *string                                   `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	DisplayCode           *string                                   `protobuf:"bytes,2,opt,name=displayCode,proto3,oneof" json:"displayCode,omitempty"`
+	TypeId                *string                                   `protobuf:"bytes,3,opt,name=typeId,proto3,oneof" json:"typeId,omitempty"`
+	Title                 *string                                   `protobuf:"bytes,4,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	Status                *RecordStatus                             `protobuf:"bytes,5,opt,name=status,proto3" json:"status,omitempty"`
+	BusinessLineId        *string                                   `protobuf:"bytes,6,opt,name=businessLineId,proto3,oneof" json:"businessLineId,omitempty"`
+	Values                *Values                                   `protobuf:"bytes,7,opt,name=values,proto3" json:"values,omitempty"`
+	AssigneeIds           []*Id                                     `protobuf:"bytes,8,rep,name=assigneeIds,proto3" json:"assigneeIds,omitempty"`
+	CreatedAt             *string                                   `protobuf:"bytes,9,opt,name=createdAt,proto3,oneof" json:"createdAt,omitempty"`
+	CanEdit               *bool                                     `protobuf:"varint,10,opt,name=canEdit,proto3,oneof" json:"canEdit,omitempty"`
+	HasNewWorkflowVersion *bool                                     `protobuf:"varint,11,opt,name=hasNewWorkflowVersion,proto3,oneof" json:"hasNewWorkflowVersion,omitempty"`
+	Parent                *RecordHierarchyParent                    `protobuf:"bytes,12,opt,name=parent,proto3" json:"parent,omitempty"`
+	ChildCount            *int64                                    `protobuf:"varint,13,opt,name=childCount,proto3,oneof" json:"childCount,omitempty"`
+	Schedule              *Schedule                                 `protobuf:"bytes,14,opt,name=schedule,proto3" json:"schedule,omitempty"`
+	StatusName            *string                                   `protobuf:"bytes,15,opt,name=statusName,proto3,oneof" json:"statusName,omitempty"`
+	StatusCategory        *RecordQueryItemFields_StatusCategoryKind `protobuf:"varint,16,opt,name=statusCategory,proto3,enum=aster.common.v1.RecordQueryItemFields_StatusCategoryKind,oneof" json:"statusCategory,omitempty"`
 	unknownFields         protoimpl.UnknownFields
 	sizeCache             protoimpl.SizeCache
 }
@@ -8071,6 +8304,27 @@ func (x *RecordQueryItemFields) GetChildCount() int64 {
 		return *x.ChildCount
 	}
 	return 0
+}
+
+func (x *RecordQueryItemFields) GetSchedule() *Schedule {
+	if x != nil {
+		return x.Schedule
+	}
+	return nil
+}
+
+func (x *RecordQueryItemFields) GetStatusName() string {
+	if x != nil && x.StatusName != nil {
+		return *x.StatusName
+	}
+	return ""
+}
+
+func (x *RecordQueryItemFields) GetStatusCategory() RecordQueryItemFields_StatusCategoryKind {
+	if x != nil && x.StatusCategory != nil {
+		return *x.StatusCategory
+	}
+	return RecordQueryItemFields_STATUS_CATEGORY_UNSPECIFIED
 }
 
 type RecordHierarchyParent struct {
@@ -11613,7 +11867,7 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"\b_fieldIdB\v\n" +
 	"\t_propertyB\f\n" +
 	"\n" +
-	"_direction\"\xd3\x1f\n" +
+	"_direction\"\xfd*\n" +
 	"\x11RecordQueryFilter\x12X\n" +
 	"\x03all\x18\x01 \x03(\v2\".aster.common.v1.RecordQueryFilterB\"\xd2\xf3\x18\x1e\"\x1c{\"minItems\":1,\"maxItems\":32}R\x03all\x12X\n" +
 	"\x03any\x18\x02 \x03(\v2\".aster.common.v1.RecordQueryFilterB\"\xd2\xf3\x18\x1e\"\x1c{\"minItems\":1,\"maxItems\":32}R\x03any\x12'\n" +
@@ -11621,7 +11875,9 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"\boperator\x18\x04 \x01(\x0e2/.aster.common.v1.RecordQueryFilter.OperatorKindB\xfa\x04\xd2\xf3\x18\xf5\x04\x1a\xf2\x04Ordering comparisons apply to numbers, percentages and calendar dates. Contains checks a case-insensitive literal substring in text or Markdown, or an exact ID or case-sensitive label in a multi-value field. Missing values do not match eq or ne. any_of and none_of take a list of option IDs, member IDs or tag labels for select, member and multi-value fields. all_of takes the same list for multi-value fields. not_contains is the opposite of contains. none_of and not_contains also match missing values. within matches a calendar date in a range that includes both ends, and a date range that shares at least one day with it.H\x01R\boperator\x88\x01\x01\x12\x8f\x03\n" +
 	"\x05value\x18\x05 \x01(\v2\x1b.aster.common.v1.FieldValueB\xdb\x02\xd2\xf3\x18\xd6\x02\x1a\xd3\x02Omit for is_empty and is_set. Attachments and compound fields support only these two operators. Multi-value contains takes one option ID, member ID or tag label. Equality of array values includes their order. Use an exact JSON number when comparing numeric formula results. Projected numeric formula values are returned as decimal strings.R\x05value\x12\x9c\x02\n" +
 	"\x14includeCurrentMember\x18\x06 \x01(\bB\xe2\x01\xd2\xf3\x18\xdd\x01\x1a\xca\x01Adds the calling member to the list of any_of, none_of or all_of on a member field, so a shared view follows its viewer. value can then be omitted. Applications have no current member and cannot use it.\"\x0e{\"const\":true}H\x02R\x14includeCurrentMember\x88\x01\x01\x12\x88\x02\n" +
-	"\frelativeDate\x18\a \x01(\v2\".aster.common.v1.RelativeDateRangeB\xbf\x01\xd2\xf3\x18\xba\x01\x1a\xb7\x01Replaces value for lt, lte, gt, gte and within on a date field, and for within on a date range field. lt and gte compare with the first day of the range, lte and gt with the last day.R\frelativeDate\"\xe0\x03\n" +
+	"\frelativeDate\x18\a \x01(\v2\".aster.common.v1.RelativeDateRangeB\xbf\x01\xd2\xf3\x18\xba\x01\x1a\xb7\x01Replaces value for lt, lte, gt, gte and within on a date field, and for within on a date range field. lt and gte compare with the first day of the range, lte and gt with the last day.R\frelativeDate\x12\xfc\x03\n" +
+	"\bproperty\x18\b \x01(\x0e2/.aster.common.v1.RecordQueryFilter.PropertyKindB\xa9\x03\xd2\xf3\x18\xa4\x03\x1a\xa1\x03A built-in property in place of fieldId. title is a text; number and estimate_minutes are numbers; type and status are single choices whose values are IDs; assignee is a list of members and does not accept eq and ne; the others are calendar dates. created_at and updated_at compare the day in the time zone of the space. A status ID that no current workflow has is accepted, because items can keep an earlier version.H\x03R\bproperty\x88\x01\x01\x12\xa9\x01\n" +
+	"\x04part\x18\t \x01(\x0e2+.aster.common.v1.RecordQueryFilter.PartKindBc\xd2\xf3\x18_\x1a]Compares only the start or the end of a date range field, with the operators of a date field.H\x04R\x04part\x88\x01\x01\"\xe0\x03\n" +
 	"\fOperatorKind\x12\x18\n" +
 	"\x14OPERATOR_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\vOPERATOR_EQ\x10\x01\x1a\x06\xda\xf3\x18\x02eq\x12\x17\n" +
@@ -11642,21 +11898,47 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"\xda\xf3\x18\x06all_of\x12+\n" +
 	"\x15OPERATOR_NOT_CONTAINS\x10\r\x1a\x10\xda\xf3\x18\fnot_contains\x12\x1f\n" +
 	"\x0fOPERATOR_WITHIN\x10\x0e\x1a\n" +
-	"\xda\xf3\x18\x06within:\xbf\f\xca\xf3\x18\xba\f\b\x01\"\xc6\x05One leaf or one nonempty logical group. At most four levels and 32 nodes.\n" +
+	"\xda\xf3\x18\x06within\"\xa0\x03\n" +
+	"\fPropertyKind\x12\x18\n" +
+	"\x14PROPERTY_UNSPECIFIED\x10\x00\x12\x1d\n" +
+	"\x0ePROPERTY_TITLE\x10\x01\x1a\t\xda\xf3\x18\x05title\x12\x1f\n" +
+	"\x0fPROPERTY_NUMBER\x10\x02\x1a\n" +
+	"\xda\xf3\x18\x06number\x12\x1b\n" +
+	"\rPROPERTY_TYPE\x10\x03\x1a\b\xda\xf3\x18\x04type\x12\x1f\n" +
+	"\x0fPROPERTY_STATUS\x10\x04\x1a\n" +
+	"\xda\xf3\x18\x06status\x12#\n" +
+	"\x11PROPERTY_ASSIGNEE\x10\x05\x1a\f\xda\xf3\x18\bassignee\x12'\n" +
+	"\x13PROPERTY_CREATED_AT\x10\x06\x1a\x0e\xda\xf3\x18\n" +
+	"created_at\x12'\n" +
+	"\x13PROPERTY_UPDATED_AT\x10\a\x1a\x0e\xda\xf3\x18\n" +
+	"updated_at\x12'\n" +
+	"\x13PROPERTY_START_DATE\x10\b\x1a\x0e\xda\xf3\x18\n" +
+	"start_date\x12#\n" +
+	"\x11PROPERTY_DUE_DATE\x10\t\x1a\f\xda\xf3\x18\bdue_date\x123\n" +
+	"\x19PROPERTY_ESTIMATE_MINUTES\x10\n" +
+	"\x1a\x14\xda\xf3\x18\x10estimate_minutes\"R\n" +
+	"\bPartKind\x12\x14\n" +
+	"\x10PART_UNSPECIFIED\x10\x00\x12\x19\n" +
+	"\n" +
+	"PART_START\x10\x01\x1a\t\xda\xf3\x18\x05start\x12\x15\n" +
+	"\bPART_END\x10\x02\x1a\a\xda\xf3\x18\x03end:\xb1\x0e\xca\xf3\x18\xac\x0e\b\x01\"\x89\x06One leaf or one nonempty logical group. At most four levels and 32 nodes.\n" +
 	"Field predicates require exactly one effective type. Record queries and\n" +
 	"query exports accept formula leaves with numeric, boolean, text, or date\n" +
 	"results and use the operators for the corresponding scalar kind. Formula\n" +
 	"predicates only consider results the caller is authorized to read. The\n" +
 	"is_empty operator matches an authorized empty result, including an empty\n" +
 	"string from a readable text formula.\n" +
-	"Record queries, query exports and saved project views accept includeCurrentMember\n" +
-	"and relativeDate. Other filters reject them. Detail form, panorama column\n" +
+	"Record queries, query exports and saved project views accept property, part,\n" +
+	"includeCurrentMember and relativeDate. Other filters reject them. A condition\n" +
+	"on a property needs no work item type. Detail form, panorama column\n" +
 	"and metric filters also reject any_of, none_of, all_of, not_contains and within.\n" +
-	"*\xec\x06{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"all\"],\"not\":{\"anyOf\":[{\"required\":[\"any\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}]}},{\"required\":[\"any\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}]}},{\"required\":[\"fieldId\",\"operator\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"any\"]}]},\"if\":{\"properties\":{\"operator\":{\"enum\":[\"is_empty\",\"is_set\"]}}},\"then\":{\"not\":{\"anyOf\":[{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}]}},\"else\":{\"anyOf\":[{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}],\"not\":{\"required\":[\"value\",\"relativeDate\"]}}}]}B\n" +
+	"*\x9b\b{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"all\"],\"not\":{\"anyOf\":[{\"required\":[\"any\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]},{\"required\":[\"part\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}]}},{\"required\":[\"any\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]},{\"required\":[\"part\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}]}},{\"required\":[\"operator\"],\"oneOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"property\"],\"not\":{\"required\":[\"part\"]}}],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"any\"]}]},\"if\":{\"properties\":{\"operator\":{\"enum\":[\"is_empty\",\"is_set\"]}}},\"then\":{\"not\":{\"anyOf\":[{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}]}},\"else\":{\"anyOf\":[{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}],\"not\":{\"required\":[\"value\",\"relativeDate\"]}}}]}B\n" +
 	"\n" +
 	"\b_fieldIdB\v\n" +
 	"\t_operatorB\x17\n" +
-	"\x15_includeCurrentMember\"\xa2\x05\n" +
+	"\x15_includeCurrentMemberB\v\n" +
+	"\t_propertyB\a\n" +
+	"\x05_part\"\xa2\x05\n" +
 	"\x11RelativeDateRange\x12L\n" +
 	"\x04unit\x18\x01 \x01(\x0e2+.aster.common.v1.RelativeDateRange.UnitKindB\x06\xd2\xf3\x18\x02\b\x01H\x00R\x04unit\x88\x01\x01\x12?\n" +
 	"\x04from\x18\x02 \x01(\x03B&\xd2\xf3\x18\"\b\x02\"\x1e{\"minimum\":-999,\"maximum\":999}H\x01R\x04from\x88\x01\x01\x12K\n" +
@@ -11680,7 +11962,7 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"\x13_includeDescendantsB\x14\n" +
 	"\x12_includeUnassigned\"\x9c\x01\n" +
 	"\x0eRecordTreePage\x12a\n" +
-	"\x14recordTreePageFields\x18\x01 \x01(\v2%.aster.common.v1.RecordTreePageFieldsB\x06\xd2\xf3\x18\x02(\x01R\x14recordTreePageFields:'\xca\xf3\x18#\b\x01*\x1f{\"unevaluatedProperties\":false}\"\x95\x04\n" +
+	"\x14recordTreePageFields\x18\x01 \x01(\v2%.aster.common.v1.RecordTreePageFieldsB\x06\xd2\xf3\x18\x02(\x01R\x14recordTreePageFields:'\xca\xf3\x18#\b\x01*\x1f{\"unevaluatedProperties\":false}\"\xc5\b\n" +
 	"\x14RecordTreePageFields\x12M\n" +
 	"\x04rows\x18\x01 \x03(\v2\x1e.aster.common.v1.RecordTreeRowB\x19\xd2\xf3\x18\x15\b\x01\"\x11{\"maxItems\":2000}R\x04rows\x12v\n" +
 	"\n" +
@@ -11688,12 +11970,18 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"nextCursor\x88\x01\x01\x12d\n" +
 	"\ttruncated\x18\x03 \x01(\bBA\xd2\xf3\x18=\b\x02\x1a9True when the expansion cannot return all requested rows.H\x01R\ttruncated\x88\x01\x01\x12=\n" +
 	"\x0econfigRevision\x18\x04 \x01(\x03B\x10\xd2\xf3\x18\f\b\x03b\bRevisionH\x02R\x0econfigRevision\x88\x01\x01\x12H\n" +
-	"\fviewRevision\x18\x05 \x01(\tB\x1f\xd2\xf3\x18\x1b\b\x04b\x17ProjectViewReadRevisionH\x03R\fviewRevision\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\r\n" +
+	"\fviewRevision\x18\x05 \x01(\tB\x1f\xd2\xf3\x18\x1b\b\x04b\x17ProjectViewReadRevisionH\x03R\fviewRevision\x88\x01\x01\x12\x96\x01\n" +
+	"\x05total\x18\x06 \x01(\x03B{\xd2\xf3\x18w\x1afNumber of displayed rows at the submitted expansion. Present when the query uses offset or positionOf.\"\r{\"minimum\":0}H\x04R\x05total\x88\x01\x01\x12\x8f\x01\n" +
+	"\bposition\x18\a \x01(\x03Bn\xd2\xf3\x18j\x1aYRow number of the positionOf item, counted from 0. Absent when the item is not displayed.\"\r{\"minimum\":0}H\x05R\bposition\x88\x01\x01\x12\xd8\x01\n" +
+	"\x0elayoutRevision\x18\b \x01(\tB\xaa\x01\xd2\xf3\x18\xa5\x01\x1a\xa2\x01Changes when a displayed row is added, removed or moved. Rows of two answers fit together only when it is equal. Present when the query uses offset or positionOf.H\x06R\x0elayoutRevision\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\r\n" +
 	"\v_nextCursorB\f\n" +
 	"\n" +
 	"_truncatedB\x11\n" +
 	"\x0f_configRevisionB\x0f\n" +
-	"\r_viewRevision\"\x91\t\n" +
+	"\r_viewRevisionB\b\n" +
+	"\x06_totalB\v\n" +
+	"\t_positionB\x11\n" +
+	"\x0f_layoutRevision\"\xd0\v\n" +
 	"\rRecordTreeRow\x12J\n" +
 	"\x06record\x18\x01 \x01(\v2*.aster.common.v1.RecordTreeRow.RecordValueB\x06\xd2\xf3\x18\x02\b\x01R\x06record\x12-\n" +
 	"\tprojectId\x18\x02 \x01(\tB\n" +
@@ -11706,7 +11994,10 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"childCount\x88\x01\x01\x12|\n" +
 	"\vhasChildren\x18\x06 \x01(\bBU\xd2\xf3\x18Q\b\x05\x1aMTrue when this view can expand at least one child, including a context child.H\x04R\vhasChildren\x88\x01\x01\x12c\n" +
 	"\acontext\x18\a \x01(\bBD\xd2\xf3\x18@\b\x06\x1a<True when the row is included to show a matching descendant.H\x05R\acontext\x88\x01\x01\x12\xdd\x01\n" +
-	"\vchildCursor\x18\b \x01(\tB\xb5\x01\xd2\xf3\x18\xb0\x01\x1a\x99\x01Continuation when this expansion returned some but fewer than all of this parent’s visible children. When none fit, expand the parent without a cursor.\"\x12{\"maxLength\":2048}H\x06R\vchildCursor\x88\x01\x01\x1a\xbb\x01\n" +
+	"\vchildCursor\x18\b \x01(\tB\xb5\x01\xd2\xf3\x18\xb0\x01\x1a\x99\x01Continuation when this expansion returned some but fewer than all of this parent’s visible children. When none fit, expand the parent without a cursor.\"\x12{\"maxLength\":2048}H\x06R\vchildCursor\x88\x01\x01\x12\x9b\x01\n" +
+	"\bposInSet\x18\t \x01(\x03Bz\xd2\xf3\x18v\x1aePlace among the displayed siblings, counted from 1. Present when the query uses offset or positionOf.\"\r{\"minimum\":1}H\aR\bposInSet\x88\x01\x01\x12\x85\x01\n" +
+	"\asetSize\x18\n" +
+	" \x01(\x03Bf\xd2\xf3\x18b\x1aQNumber of displayed siblings, including this row. Present together with posInSet.\"\r{\"minimum\":1}H\bR\asetSize\x88\x01\x01\x1a\xbb\x01\n" +
 	"\vRecordValue\x12d\n" +
 	"\x15workItemQuerySnapshot\x18\x01 \x01(\v2&.aster.common.v1.WorkItemQuerySnapshotB\x06\xd2\xf3\x18\x02(\x01R\x15workItemQuerySnapshot:F\xca\xf3\x18B\x18\x01*>{\"allOf\":[{\"properties\":{\"parent\":false,\"childCount\":false}}]}:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\f\n" +
 	"\n" +
@@ -11717,13 +12008,16 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"\f_hasChildrenB\n" +
 	"\n" +
 	"\b_contextB\x0e\n" +
-	"\f_childCursor\"\xb6\x02\n" +
+	"\f_childCursorB\v\n" +
+	"\t_posInSetB\n" +
+	"\n" +
+	"\b_setSize\"\xb6\x02\n" +
 	"\x15WorkItemQuerySnapshot\x12d\n" +
 	"\x15recordQueryItemFields\x18\x01 \x01(\v2&.aster.common.v1.RecordQueryItemFieldsB\x06\xd2\xf3\x18\x02(\x01R\x15recordQueryItemFields\x12U\n" +
 	"\afields2\x18\x02 \x01(\v23.aster.common.v1.WorkItemQuerySnapshot.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1aV\n" +
 	"\fFields2Value\x129\n" +
 	"\brevision\x18\x01 \x01(\tB\x18\xd2\xf3\x18\x14\b\x01b\x10WorkItemRevisionH\x00R\brevision\x88\x01\x01B\v\n" +
-	"\t_revision:\b\xca\xf3\x18\x04\b\x01\x18\x01\"\xa5\v\n" +
+	"\t_revision:\b\xca\xf3\x18\x04\b\x01\x18\x01\"\xc2\x12\n" +
 	"\x15RecordQueryItemFields\x12'\n" +
 	"\x02id\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
 	"WorkItemIdH\x00R\x02id\x88\x01\x01\x12\x9c\x01\n" +
@@ -11742,7 +12036,18 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"\x06parent\x18\f \x01(\v2&.aster.common.v1.RecordHierarchyParentR\x06parent\x12\xcc\x01\n" +
 	"\n" +
 	"childCount\x18\r \x01(\x03B\xa6\x01\xd2\xf3\x18\xa1\x01\x1aoNumber of active direct children visible to the caller. Present in project and cross-project work item queries.\".{\"format\":\"int64\",\"minimum\":0,\"readOnly\":true}H\bR\n" +
-	"childCount\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\x05\n" +
+	"childCount\x88\x01\x01\x12\xf8\x01\n" +
+	"\bschedule\x18\x0e \x01(\v2\x19.aster.common.v1.ScheduleB\xc0\x01\xd2\xf3\x18\xbb\x01\x1a\xb8\x01The planned dates and effort of the work item itself, independent of fieldIds. Present in project and cross-project work item queries and in view rows when at least one of them is set.R\bschedule\x12\xfd\x01\n" +
+	"\n" +
+	"statusName\x18\x0f \x01(\tB\xd7\x01\xd2\xf3\x18\xd2\x01\x1a\xbc\x01Name of the status in the workflow that the work item uses, which can be an earlier version than the published one. Present in project and cross-project work item queries and in view rows.\"\x11{\"readOnly\":true}H\tR\n" +
+	"statusName\x88\x01\x01\x12\xcb\x01\n" +
+	"\x0estatusCategory\x18\x10 \x01(\x0e29.aster.common.v1.RecordQueryItemFields.StatusCategoryKindBc\xd2\xf3\x18_\x1aJCategory of the status in that workflow. Present together with statusName.\"\x11{\"readOnly\":true}H\n" +
+	"R\x0estatusCategory\x88\x01\x01\"\xaf\x01\n" +
+	"\x12StatusCategoryKind\x12\x1f\n" +
+	"\x1bSTATUS_CATEGORY_UNSPECIFIED\x10\x00\x12\"\n" +
+	"\x14STATUS_CATEGORY_TODO\x10\x01\x1a\b\xda\xf3\x18\x04todo\x120\n" +
+	"\x1bSTATUS_CATEGORY_IN_PROGRESS\x10\x02\x1a\x0f\xda\xf3\x18\vin_progress\x12\"\n" +
+	"\x14STATUS_CATEGORY_DONE\x10\x03\x1a\b\xda\xf3\x18\x04done:\x06\xca\xf3\x18\x02\b\x01B\x05\n" +
 	"\x03_idB\x0e\n" +
 	"\f_displayCodeB\t\n" +
 	"\a_typeIdB\b\n" +
@@ -11753,7 +12058,9 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"\b_canEditB\x18\n" +
 	"\x16_hasNewWorkflowVersionB\r\n" +
-	"\v_childCount\"\xba\x02\n" +
+	"\v_childCountB\r\n" +
+	"\v_statusNameB\x11\n" +
+	"\x0f_statusCategory\"\xba\x02\n" +
 	"\x15RecordHierarchyParent\x12'\n" +
 	"\x02id\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
 	"WorkItemIdH\x00R\x02id\x88\x01\x01\x12!\n" +
@@ -11930,7 +12237,7 @@ func file_common_v1_models_proto_rawDescGZIP() []byte {
 	return file_common_v1_models_proto_rawDescData
 }
 
-var file_common_v1_models_proto_enumTypes = make([]protoimpl.EnumInfo, 38)
+var file_common_v1_models_proto_enumTypes = make([]protoimpl.EnumInfo, 41)
 var file_common_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 139)
 var file_common_v1_models_proto_goTypes = []any{
 	(ProjectCrossProjectDateRulePreset_DirectionKind)(0),             // 0: aster.common.v1.ProjectCrossProjectDateRulePreset.DirectionKind
@@ -11966,338 +12273,345 @@ var file_common_v1_models_proto_goTypes = []any{
 	(RecordQueryFieldSort_PropertyKind)(0),                           // 30: aster.common.v1.RecordQueryFieldSort.PropertyKind
 	(RecordQueryFieldSort_DirectionKind)(0),                          // 31: aster.common.v1.RecordQueryFieldSort.DirectionKind
 	(RecordQueryFilter_OperatorKind)(0),                              // 32: aster.common.v1.RecordQueryFilter.OperatorKind
-	(RelativeDateRange_UnitKind)(0),                                  // 33: aster.common.v1.RelativeDateRange.UnitKind
-	(NodeScheduleMode_ValueKind)(0),                                  // 34: aster.common.v1.NodeScheduleMode.ValueKind
-	(ProjectPlanDeliverableRelation_DirectionKind)(0),                // 35: aster.common.v1.ProjectPlanDeliverableRelation.DirectionKind
-	(PlanRuleDateEndpoint_ValueKind)(0),                              // 36: aster.common.v1.PlanRuleDateEndpoint.ValueKind
-	(WorkTimeTrackingMode_ValueKind)(0),                              // 37: aster.common.v1.WorkTimeTrackingMode.ValueKind
-	(*Revision)(nil),                                                 // 38: aster.common.v1.Revision
-	(*WorkCalendarRevision)(nil),                                     // 39: aster.common.v1.WorkCalendarRevision
-	(*BusinessLineDirectoryRevision)(nil),                            // 40: aster.common.v1.BusinessLineDirectoryRevision
-	(*RoleDefaultsRevision)(nil),                                     // 41: aster.common.v1.RoleDefaultsRevision
-	(*ProjectViewReadRevision)(nil),                                  // 42: aster.common.v1.ProjectViewReadRevision
-	(*MetricBoardIdentifier)(nil),                                    // 43: aster.common.v1.MetricBoardIdentifier
-	(*MetricChartIdentifier)(nil),                                    // 44: aster.common.v1.MetricChartIdentifier
-	(*MetricChartSnapshotIdentifier)(nil),                            // 45: aster.common.v1.MetricChartSnapshotIdentifier
-	(*RecordDisplayCode)(nil),                                        // 46: aster.common.v1.RecordDisplayCode
-	(*PlanRuleWorkdayOffset)(nil),                                    // 47: aster.common.v1.PlanRuleWorkdayOffset
-	(*WorkTimeDate)(nil),                                             // 48: aster.common.v1.WorkTimeDate
-	(*WorkItemRevision)(nil),                                         // 49: aster.common.v1.WorkItemRevision
-	(*Id)(nil),                                                       // 50: aster.common.v1.Id
-	(*WorkItemId)(nil),                                               // 51: aster.common.v1.WorkItemId
-	(*PermissionGroupIds)(nil),                                       // 52: aster.common.v1.PermissionGroupIds
-	(*PlanningTeamUUID)(nil),                                         // 53: aster.common.v1.PlanningTeamUUID
-	(*Error)(nil),                                                    // 54: aster.common.v1.Error
-	(*BusinessLine)(nil),                                             // 55: aster.common.v1.BusinessLine
-	(*WorkItemOverallSchedule)(nil),                                  // 56: aster.common.v1.WorkItemOverallSchedule
-	(*ProjectRoleDefinition)(nil),                                    // 57: aster.common.v1.ProjectRoleDefinition
-	(*ProjectCrossProjectDateRulePreset)(nil),                        // 58: aster.common.v1.ProjectCrossProjectDateRulePreset
-	(*CrossSpaceRelatedViewFilter)(nil),                              // 59: aster.common.v1.CrossSpaceRelatedViewFilter
-	(*RelatedViewFieldKind)(nil),                                     // 60: aster.common.v1.RelatedViewFieldKind
-	(*ProjectDetailLayoutGroup)(nil),                                 // 61: aster.common.v1.ProjectDetailLayoutGroup
-	(*ProjectFormCondition)(nil),                                     // 62: aster.common.v1.ProjectFormCondition
-	(*WorkflowSelectionRules)(nil),                                   // 63: aster.common.v1.WorkflowSelectionRules
-	(*RoleDefaultRules)(nil),                                         // 64: aster.common.v1.RoleDefaultRules
-	(*RoleDefaultBusinessLineModes)(nil),                             // 65: aster.common.v1.RoleDefaultBusinessLineModes
-	(*RoleAppearancePolicies)(nil),                                   // 66: aster.common.v1.RoleAppearancePolicies
-	(*RoleAppearanceOverrides)(nil),                                  // 67: aster.common.v1.RoleAppearanceOverrides
-	(*Project)(nil),                                                  // 68: aster.common.v1.Project
-	(*TaskTemplate)(nil),                                             // 69: aster.common.v1.TaskTemplate
-	(*TaskTemplateNodeDependency)(nil),                               // 70: aster.common.v1.TaskTemplateNodeDependency
-	(*TaskTemplateScheduleEndpoint)(nil),                             // 71: aster.common.v1.TaskTemplateScheduleEndpoint
-	(*TaskTemplateScheduleRule)(nil),                                 // 72: aster.common.v1.TaskTemplateScheduleRule
-	(*TaskTemplateCreateCondition)(nil),                              // 73: aster.common.v1.TaskTemplateCreateCondition
-	(*TaskTemplateInitialLink)(nil),                                  // 74: aster.common.v1.TaskTemplateInitialLink
-	(*TaskTemplateItemAssignments)(nil),                              // 75: aster.common.v1.TaskTemplateItemAssignments
-	(*TaskTemplateItemValues)(nil),                                   // 76: aster.common.v1.TaskTemplateItemValues
-	(*TaskScheduleDirection)(nil),                                    // 77: aster.common.v1.TaskScheduleDirection
-	(*Member)(nil),                                                   // 78: aster.common.v1.Member
-	(*FieldOption)(nil),                                              // 79: aster.common.v1.FieldOption
-	(*FieldHelpLinks)(nil),                                           // 80: aster.common.v1.FieldHelpLinks
-	(*FieldHelpLink)(nil),                                            // 81: aster.common.v1.FieldHelpLink
-	(*Field)(nil),                                                    // 82: aster.common.v1.Field
-	(*Workflow)(nil),                                                 // 83: aster.common.v1.Workflow
-	(*WorkflowStatus)(nil),                                           // 84: aster.common.v1.WorkflowStatus
-	(*WorkflowTransition)(nil),                                       // 85: aster.common.v1.WorkflowTransition
-	(*Relation)(nil),                                                 // 86: aster.common.v1.Relation
-	(*RecordRelatedViewColumnFilter)(nil),                            // 87: aster.common.v1.RecordRelatedViewColumnFilter
-	(*RelatedViewFilterValue)(nil),                                   // 88: aster.common.v1.RelatedViewFilterValue
-	(*FieldKind)(nil),                                                // 89: aster.common.v1.FieldKind
-	(*FormulaResultKind)(nil),                                        // 90: aster.common.v1.FormulaResultKind
-	(*FieldFormula)(nil),                                             // 91: aster.common.v1.FieldFormula
-	(*FormulaExpression)(nil),                                        // 92: aster.common.v1.FormulaExpression
-	(*CompoundFieldLayout)(nil),                                      // 93: aster.common.v1.CompoundFieldLayout
-	(*CompoundFieldChildren)(nil),                                    // 94: aster.common.v1.CompoundFieldChildren
-	(*CompoundFieldChild)(nil),                                       // 95: aster.common.v1.CompoundFieldChild
-	(*FieldDateRange)(nil),                                           // 96: aster.common.v1.FieldDateRange
-	(*FieldValue)(nil),                                               // 97: aster.common.v1.FieldValue
-	(*ScalarFieldValue)(nil),                                         // 98: aster.common.v1.ScalarFieldValue
-	(*CompoundFieldValue)(nil),                                       // 99: aster.common.v1.CompoundFieldValue
-	(*NullableFieldValue)(nil),                                       // 100: aster.common.v1.NullableFieldValue
-	(*Values)(nil),                                                   // 101: aster.common.v1.Values
-	(*PanoramaMetricQueryInput)(nil),                                 // 102: aster.common.v1.PanoramaMetricQueryInput
-	(*PanoramaMetricDateRange)(nil),                                  // 103: aster.common.v1.PanoramaMetricDateRange
-	(*PanoramaMetricActualDateRange)(nil),                            // 104: aster.common.v1.PanoramaMetricActualDateRange
-	(*PanoramaMetricDimension)(nil),                                  // 105: aster.common.v1.PanoramaMetricDimension
-	(*PanoramaMetricMeasure)(nil),                                    // 106: aster.common.v1.PanoramaMetricMeasure
-	(*PanoramaMetricFormula)(nil),                                    // 107: aster.common.v1.PanoramaMetricFormula
-	(*PanoramaMetricFormulaOperand)(nil),                             // 108: aster.common.v1.PanoramaMetricFormulaOperand
-	(*MetricChartUpdateMode)(nil),                                    // 109: aster.common.v1.MetricChartUpdateMode
-	(*MetricChartRef)(nil),                                           // 110: aster.common.v1.MetricChartRef
-	(*MetricChartSnapshotSummary)(nil),                               // 111: aster.common.v1.MetricChartSnapshotSummary
-	(*MetricChartDisplay)(nil),                                       // 112: aster.common.v1.MetricChartDisplay
-	(*MetricChartDimensionIndex)(nil),                                // 113: aster.common.v1.MetricChartDimensionIndex
-	(*MetricChartSort)(nil),                                          // 114: aster.common.v1.MetricChartSort
-	(*MetricChartPivot)(nil),                                         // 115: aster.common.v1.MetricChartPivot
-	(*MetricChartPivotAxis)(nil),                                     // 116: aster.common.v1.MetricChartPivotAxis
-	(*PanoramaQueryFilter)(nil),                                      // 117: aster.common.v1.PanoramaQueryFilter
-	(*RecordQuerySort)(nil),                                          // 118: aster.common.v1.RecordQuerySort
-	(*RecordQueryFormulaSort)(nil),                                   // 119: aster.common.v1.RecordQueryFormulaSort
-	(*RecordQueryFieldSort)(nil),                                     // 120: aster.common.v1.RecordQueryFieldSort
-	(*RecordQueryFilter)(nil),                                        // 121: aster.common.v1.RecordQueryFilter
-	(*RelativeDateRange)(nil),                                        // 122: aster.common.v1.RelativeDateRange
-	(*BusinessLineFilter)(nil),                                       // 123: aster.common.v1.BusinessLineFilter
-	(*RecordTreePage)(nil),                                           // 124: aster.common.v1.RecordTreePage
-	(*RecordTreePageFields)(nil),                                     // 125: aster.common.v1.RecordTreePageFields
-	(*RecordTreeRow)(nil),                                            // 126: aster.common.v1.RecordTreeRow
-	(*WorkItemQuerySnapshot)(nil),                                    // 127: aster.common.v1.WorkItemQuerySnapshot
-	(*RecordQueryItemFields)(nil),                                    // 128: aster.common.v1.RecordQueryItemFields
-	(*RecordHierarchyParent)(nil),                                    // 129: aster.common.v1.RecordHierarchyParent
-	(*RecordStatus)(nil),                                             // 130: aster.common.v1.RecordStatus
-	(*NodeScheduleMode)(nil),                                         // 131: aster.common.v1.NodeScheduleMode
-	(*ProjectPlanDeliverableRelation)(nil),                           // 132: aster.common.v1.ProjectPlanDeliverableRelation
-	(*PlanActivityId)(nil),                                           // 133: aster.common.v1.PlanActivityId
-	(*PlanRuleDateEndpoint)(nil),                                     // 134: aster.common.v1.PlanRuleDateEndpoint
-	(*RecordPlanRowCriticalPath)(nil),                                // 135: aster.common.v1.RecordPlanRowCriticalPath
-	(*Schedule)(nil),                                                 // 136: aster.common.v1.Schedule
-	(*RecordFields)(nil),                                             // 137: aster.common.v1.RecordFields
-	(*RecordRoleAssignments)(nil),                                    // 138: aster.common.v1.RecordRoleAssignments
-	(*RecordFlowTransition)(nil),                                     // 139: aster.common.v1.RecordFlowTransition
-	(*RecordTransitionForm)(nil),                                     // 140: aster.common.v1.RecordTransitionForm
-	(*WorkTimeTrackingMode)(nil),                                     // 141: aster.common.v1.WorkTimeTrackingMode
-	(*OAuthErrorPayload)(nil),                                        // 142: aster.common.v1.OAuthErrorPayload
-	nil,                                                              // 143: aster.common.v1.Error.DetailsEntry
-	(*ProjectFormCondition_EqualsValue)(nil),                         // 144: aster.common.v1.ProjectFormCondition.EqualsValue
-	(*WorkflowSelectionRules_ValueItemValue)(nil),                    // 145: aster.common.v1.WorkflowSelectionRules.ValueItemValue
-	(*RoleDefaultRules_ValueItemValue)(nil),                          // 146: aster.common.v1.RoleDefaultRules.ValueItemValue
-	(*RoleDefaultBusinessLineModes_ValueEntryValueValue)(nil),        // 147: aster.common.v1.RoleDefaultBusinessLineModes.ValueEntryValueValue
-	nil, // 148: aster.common.v1.RoleDefaultBusinessLineModes.ValueEntry
-	(*RoleAppearancePolicies_ValueEntryValueValue)(nil), // 149: aster.common.v1.RoleAppearancePolicies.ValueEntryValueValue
-	nil, // 150: aster.common.v1.RoleAppearancePolicies.ValueEntry
-	(*RoleAppearancePolicies_ValueEntryValueValue_GroupsItemValue)(nil), // 151: aster.common.v1.RoleAppearancePolicies.ValueEntryValueValue.GroupsItemValue
-	nil,                                 // 152: aster.common.v1.RoleAppearanceOverrides.ValueEntry
-	(*TaskTemplate_ItemsItemValue)(nil), // 153: aster.common.v1.TaskTemplate.ItemsItemValue
-	(*TaskTemplateItemAssignments_ValueEntryValueValue)(nil), // 154: aster.common.v1.TaskTemplateItemAssignments.ValueEntryValueValue
-	nil, // 155: aster.common.v1.TaskTemplateItemAssignments.ValueEntry
-	(*TaskTemplateItemValues_ValueEntryValueValue)(nil), // 156: aster.common.v1.TaskTemplateItemValues.ValueEntryValueValue
-	nil, // 157: aster.common.v1.TaskTemplateItemValues.ValueEntry
-	(*RelatedViewFilterValue_ArrayValue)(nil), // 158: aster.common.v1.RelatedViewFilterValue.ArrayValue
-	(*FormulaExpression_ValueValue)(nil),      // 159: aster.common.v1.FormulaExpression.ValueValue
-	(*ScalarFieldValue_ArrayValue)(nil),       // 160: aster.common.v1.ScalarFieldValue.ArrayValue
-	(*CompoundFieldValue_ValueItemValue)(nil), // 161: aster.common.v1.CompoundFieldValue.ValueItemValue
-	nil, // 162: aster.common.v1.CompoundFieldValue.ValueItemValue.ValueEntry
-	nil, // 163: aster.common.v1.Values.ValueEntry
-	(*PanoramaMetricDimension_ProjectValue)(nil),        // 164: aster.common.v1.PanoramaMetricDimension.ProjectValue
-	(*PanoramaMetricDimension_ColumnValue)(nil),         // 165: aster.common.v1.PanoramaMetricDimension.ColumnValue
-	(*PanoramaMetricMeasure_IdValue)(nil),               // 166: aster.common.v1.PanoramaMetricMeasure.IdValue
-	(*PanoramaMetricMeasure_Id2Value)(nil),              // 167: aster.common.v1.PanoramaMetricMeasure.Id2Value
-	(*PanoramaMetricMeasure_Id3Value)(nil),              // 168: aster.common.v1.PanoramaMetricMeasure.Id3Value
-	(*PanoramaMetricFormulaOperand_MeasureIdValue)(nil), // 169: aster.common.v1.PanoramaMetricFormulaOperand.MeasureIdValue
-	(*PanoramaMetricFormulaOperand_Value2Value)(nil),    // 170: aster.common.v1.PanoramaMetricFormulaOperand.Value2Value
-	(*PanoramaQueryFilter_ValueValue)(nil),              // 171: aster.common.v1.PanoramaQueryFilter.ValueValue
-	(*RecordTreeRow_RecordValue)(nil),                   // 172: aster.common.v1.RecordTreeRow.RecordValue
-	(*WorkItemQuerySnapshot_Fields2Value)(nil),          // 173: aster.common.v1.WorkItemQuerySnapshot.Fields2Value
-	(*RecordFields_TaskTemplateApplicationValue)(nil),   // 174: aster.common.v1.RecordFields.TaskTemplateApplicationValue
-	(*RecordRoleAssignments_ValueEntryValueValue)(nil),  // 175: aster.common.v1.RecordRoleAssignments.ValueEntryValueValue
-	nil,                     // 176: aster.common.v1.RecordRoleAssignments.ValueEntry
-	(structpb.NullValue)(0), // 177: google.protobuf.NullValue
-	(*structpb.Value)(nil),  // 178: google.protobuf.Value
+	(RecordQueryFilter_PropertyKind)(0),                              // 33: aster.common.v1.RecordQueryFilter.PropertyKind
+	(RecordQueryFilter_PartKind)(0),                                  // 34: aster.common.v1.RecordQueryFilter.PartKind
+	(RelativeDateRange_UnitKind)(0),                                  // 35: aster.common.v1.RelativeDateRange.UnitKind
+	(RecordQueryItemFields_StatusCategoryKind)(0),                    // 36: aster.common.v1.RecordQueryItemFields.StatusCategoryKind
+	(NodeScheduleMode_ValueKind)(0),                                  // 37: aster.common.v1.NodeScheduleMode.ValueKind
+	(ProjectPlanDeliverableRelation_DirectionKind)(0),                // 38: aster.common.v1.ProjectPlanDeliverableRelation.DirectionKind
+	(PlanRuleDateEndpoint_ValueKind)(0),                              // 39: aster.common.v1.PlanRuleDateEndpoint.ValueKind
+	(WorkTimeTrackingMode_ValueKind)(0),                              // 40: aster.common.v1.WorkTimeTrackingMode.ValueKind
+	(*Revision)(nil),                                                 // 41: aster.common.v1.Revision
+	(*WorkCalendarRevision)(nil),                                     // 42: aster.common.v1.WorkCalendarRevision
+	(*BusinessLineDirectoryRevision)(nil),                            // 43: aster.common.v1.BusinessLineDirectoryRevision
+	(*RoleDefaultsRevision)(nil),                                     // 44: aster.common.v1.RoleDefaultsRevision
+	(*ProjectViewReadRevision)(nil),                                  // 45: aster.common.v1.ProjectViewReadRevision
+	(*MetricBoardIdentifier)(nil),                                    // 46: aster.common.v1.MetricBoardIdentifier
+	(*MetricChartIdentifier)(nil),                                    // 47: aster.common.v1.MetricChartIdentifier
+	(*MetricChartSnapshotIdentifier)(nil),                            // 48: aster.common.v1.MetricChartSnapshotIdentifier
+	(*RecordDisplayCode)(nil),                                        // 49: aster.common.v1.RecordDisplayCode
+	(*PlanRuleWorkdayOffset)(nil),                                    // 50: aster.common.v1.PlanRuleWorkdayOffset
+	(*WorkTimeDate)(nil),                                             // 51: aster.common.v1.WorkTimeDate
+	(*WorkItemRevision)(nil),                                         // 52: aster.common.v1.WorkItemRevision
+	(*Id)(nil),                                                       // 53: aster.common.v1.Id
+	(*WorkItemId)(nil),                                               // 54: aster.common.v1.WorkItemId
+	(*PermissionGroupIds)(nil),                                       // 55: aster.common.v1.PermissionGroupIds
+	(*PlanningTeamUUID)(nil),                                         // 56: aster.common.v1.PlanningTeamUUID
+	(*Error)(nil),                                                    // 57: aster.common.v1.Error
+	(*BusinessLine)(nil),                                             // 58: aster.common.v1.BusinessLine
+	(*WorkItemOverallSchedule)(nil),                                  // 59: aster.common.v1.WorkItemOverallSchedule
+	(*ProjectRoleDefinition)(nil),                                    // 60: aster.common.v1.ProjectRoleDefinition
+	(*ProjectCrossProjectDateRulePreset)(nil),                        // 61: aster.common.v1.ProjectCrossProjectDateRulePreset
+	(*CrossSpaceRelatedViewFilter)(nil),                              // 62: aster.common.v1.CrossSpaceRelatedViewFilter
+	(*RelatedViewFieldKind)(nil),                                     // 63: aster.common.v1.RelatedViewFieldKind
+	(*ProjectDetailLayoutGroup)(nil),                                 // 64: aster.common.v1.ProjectDetailLayoutGroup
+	(*ProjectFormCondition)(nil),                                     // 65: aster.common.v1.ProjectFormCondition
+	(*WorkflowSelectionRules)(nil),                                   // 66: aster.common.v1.WorkflowSelectionRules
+	(*RoleDefaultRules)(nil),                                         // 67: aster.common.v1.RoleDefaultRules
+	(*RoleDefaultBusinessLineModes)(nil),                             // 68: aster.common.v1.RoleDefaultBusinessLineModes
+	(*RoleAppearancePolicies)(nil),                                   // 69: aster.common.v1.RoleAppearancePolicies
+	(*RoleAppearanceOverrides)(nil),                                  // 70: aster.common.v1.RoleAppearanceOverrides
+	(*Project)(nil),                                                  // 71: aster.common.v1.Project
+	(*TaskTemplate)(nil),                                             // 72: aster.common.v1.TaskTemplate
+	(*TaskTemplateNodeDependency)(nil),                               // 73: aster.common.v1.TaskTemplateNodeDependency
+	(*TaskTemplateScheduleEndpoint)(nil),                             // 74: aster.common.v1.TaskTemplateScheduleEndpoint
+	(*TaskTemplateScheduleRule)(nil),                                 // 75: aster.common.v1.TaskTemplateScheduleRule
+	(*TaskTemplateCreateCondition)(nil),                              // 76: aster.common.v1.TaskTemplateCreateCondition
+	(*TaskTemplateInitialLink)(nil),                                  // 77: aster.common.v1.TaskTemplateInitialLink
+	(*TaskTemplateItemAssignments)(nil),                              // 78: aster.common.v1.TaskTemplateItemAssignments
+	(*TaskTemplateItemValues)(nil),                                   // 79: aster.common.v1.TaskTemplateItemValues
+	(*TaskScheduleDirection)(nil),                                    // 80: aster.common.v1.TaskScheduleDirection
+	(*Member)(nil),                                                   // 81: aster.common.v1.Member
+	(*FieldOption)(nil),                                              // 82: aster.common.v1.FieldOption
+	(*FieldHelpLinks)(nil),                                           // 83: aster.common.v1.FieldHelpLinks
+	(*FieldHelpLink)(nil),                                            // 84: aster.common.v1.FieldHelpLink
+	(*Field)(nil),                                                    // 85: aster.common.v1.Field
+	(*Workflow)(nil),                                                 // 86: aster.common.v1.Workflow
+	(*WorkflowStatus)(nil),                                           // 87: aster.common.v1.WorkflowStatus
+	(*WorkflowTransition)(nil),                                       // 88: aster.common.v1.WorkflowTransition
+	(*Relation)(nil),                                                 // 89: aster.common.v1.Relation
+	(*RecordRelatedViewColumnFilter)(nil),                            // 90: aster.common.v1.RecordRelatedViewColumnFilter
+	(*RelatedViewFilterValue)(nil),                                   // 91: aster.common.v1.RelatedViewFilterValue
+	(*FieldKind)(nil),                                                // 92: aster.common.v1.FieldKind
+	(*FormulaResultKind)(nil),                                        // 93: aster.common.v1.FormulaResultKind
+	(*FieldFormula)(nil),                                             // 94: aster.common.v1.FieldFormula
+	(*FormulaExpression)(nil),                                        // 95: aster.common.v1.FormulaExpression
+	(*CompoundFieldLayout)(nil),                                      // 96: aster.common.v1.CompoundFieldLayout
+	(*CompoundFieldChildren)(nil),                                    // 97: aster.common.v1.CompoundFieldChildren
+	(*CompoundFieldChild)(nil),                                       // 98: aster.common.v1.CompoundFieldChild
+	(*FieldDateRange)(nil),                                           // 99: aster.common.v1.FieldDateRange
+	(*FieldValue)(nil),                                               // 100: aster.common.v1.FieldValue
+	(*ScalarFieldValue)(nil),                                         // 101: aster.common.v1.ScalarFieldValue
+	(*CompoundFieldValue)(nil),                                       // 102: aster.common.v1.CompoundFieldValue
+	(*NullableFieldValue)(nil),                                       // 103: aster.common.v1.NullableFieldValue
+	(*Values)(nil),                                                   // 104: aster.common.v1.Values
+	(*PanoramaMetricQueryInput)(nil),                                 // 105: aster.common.v1.PanoramaMetricQueryInput
+	(*PanoramaMetricDateRange)(nil),                                  // 106: aster.common.v1.PanoramaMetricDateRange
+	(*PanoramaMetricActualDateRange)(nil),                            // 107: aster.common.v1.PanoramaMetricActualDateRange
+	(*PanoramaMetricDimension)(nil),                                  // 108: aster.common.v1.PanoramaMetricDimension
+	(*PanoramaMetricMeasure)(nil),                                    // 109: aster.common.v1.PanoramaMetricMeasure
+	(*PanoramaMetricFormula)(nil),                                    // 110: aster.common.v1.PanoramaMetricFormula
+	(*PanoramaMetricFormulaOperand)(nil),                             // 111: aster.common.v1.PanoramaMetricFormulaOperand
+	(*MetricChartUpdateMode)(nil),                                    // 112: aster.common.v1.MetricChartUpdateMode
+	(*MetricChartRef)(nil),                                           // 113: aster.common.v1.MetricChartRef
+	(*MetricChartSnapshotSummary)(nil),                               // 114: aster.common.v1.MetricChartSnapshotSummary
+	(*MetricChartDisplay)(nil),                                       // 115: aster.common.v1.MetricChartDisplay
+	(*MetricChartDimensionIndex)(nil),                                // 116: aster.common.v1.MetricChartDimensionIndex
+	(*MetricChartSort)(nil),                                          // 117: aster.common.v1.MetricChartSort
+	(*MetricChartPivot)(nil),                                         // 118: aster.common.v1.MetricChartPivot
+	(*MetricChartPivotAxis)(nil),                                     // 119: aster.common.v1.MetricChartPivotAxis
+	(*PanoramaQueryFilter)(nil),                                      // 120: aster.common.v1.PanoramaQueryFilter
+	(*RecordQuerySort)(nil),                                          // 121: aster.common.v1.RecordQuerySort
+	(*RecordQueryFormulaSort)(nil),                                   // 122: aster.common.v1.RecordQueryFormulaSort
+	(*RecordQueryFieldSort)(nil),                                     // 123: aster.common.v1.RecordQueryFieldSort
+	(*RecordQueryFilter)(nil),                                        // 124: aster.common.v1.RecordQueryFilter
+	(*RelativeDateRange)(nil),                                        // 125: aster.common.v1.RelativeDateRange
+	(*BusinessLineFilter)(nil),                                       // 126: aster.common.v1.BusinessLineFilter
+	(*RecordTreePage)(nil),                                           // 127: aster.common.v1.RecordTreePage
+	(*RecordTreePageFields)(nil),                                     // 128: aster.common.v1.RecordTreePageFields
+	(*RecordTreeRow)(nil),                                            // 129: aster.common.v1.RecordTreeRow
+	(*WorkItemQuerySnapshot)(nil),                                    // 130: aster.common.v1.WorkItemQuerySnapshot
+	(*RecordQueryItemFields)(nil),                                    // 131: aster.common.v1.RecordQueryItemFields
+	(*RecordHierarchyParent)(nil),                                    // 132: aster.common.v1.RecordHierarchyParent
+	(*RecordStatus)(nil),                                             // 133: aster.common.v1.RecordStatus
+	(*NodeScheduleMode)(nil),                                         // 134: aster.common.v1.NodeScheduleMode
+	(*ProjectPlanDeliverableRelation)(nil),                           // 135: aster.common.v1.ProjectPlanDeliverableRelation
+	(*PlanActivityId)(nil),                                           // 136: aster.common.v1.PlanActivityId
+	(*PlanRuleDateEndpoint)(nil),                                     // 137: aster.common.v1.PlanRuleDateEndpoint
+	(*RecordPlanRowCriticalPath)(nil),                                // 138: aster.common.v1.RecordPlanRowCriticalPath
+	(*Schedule)(nil),                                                 // 139: aster.common.v1.Schedule
+	(*RecordFields)(nil),                                             // 140: aster.common.v1.RecordFields
+	(*RecordRoleAssignments)(nil),                                    // 141: aster.common.v1.RecordRoleAssignments
+	(*RecordFlowTransition)(nil),                                     // 142: aster.common.v1.RecordFlowTransition
+	(*RecordTransitionForm)(nil),                                     // 143: aster.common.v1.RecordTransitionForm
+	(*WorkTimeTrackingMode)(nil),                                     // 144: aster.common.v1.WorkTimeTrackingMode
+	(*OAuthErrorPayload)(nil),                                        // 145: aster.common.v1.OAuthErrorPayload
+	nil,                                                              // 146: aster.common.v1.Error.DetailsEntry
+	(*ProjectFormCondition_EqualsValue)(nil),                         // 147: aster.common.v1.ProjectFormCondition.EqualsValue
+	(*WorkflowSelectionRules_ValueItemValue)(nil),                    // 148: aster.common.v1.WorkflowSelectionRules.ValueItemValue
+	(*RoleDefaultRules_ValueItemValue)(nil),                          // 149: aster.common.v1.RoleDefaultRules.ValueItemValue
+	(*RoleDefaultBusinessLineModes_ValueEntryValueValue)(nil),        // 150: aster.common.v1.RoleDefaultBusinessLineModes.ValueEntryValueValue
+	nil, // 151: aster.common.v1.RoleDefaultBusinessLineModes.ValueEntry
+	(*RoleAppearancePolicies_ValueEntryValueValue)(nil), // 152: aster.common.v1.RoleAppearancePolicies.ValueEntryValueValue
+	nil, // 153: aster.common.v1.RoleAppearancePolicies.ValueEntry
+	(*RoleAppearancePolicies_ValueEntryValueValue_GroupsItemValue)(nil), // 154: aster.common.v1.RoleAppearancePolicies.ValueEntryValueValue.GroupsItemValue
+	nil,                                 // 155: aster.common.v1.RoleAppearanceOverrides.ValueEntry
+	(*TaskTemplate_ItemsItemValue)(nil), // 156: aster.common.v1.TaskTemplate.ItemsItemValue
+	(*TaskTemplateItemAssignments_ValueEntryValueValue)(nil), // 157: aster.common.v1.TaskTemplateItemAssignments.ValueEntryValueValue
+	nil, // 158: aster.common.v1.TaskTemplateItemAssignments.ValueEntry
+	(*TaskTemplateItemValues_ValueEntryValueValue)(nil), // 159: aster.common.v1.TaskTemplateItemValues.ValueEntryValueValue
+	nil, // 160: aster.common.v1.TaskTemplateItemValues.ValueEntry
+	(*RelatedViewFilterValue_ArrayValue)(nil), // 161: aster.common.v1.RelatedViewFilterValue.ArrayValue
+	(*FormulaExpression_ValueValue)(nil),      // 162: aster.common.v1.FormulaExpression.ValueValue
+	(*ScalarFieldValue_ArrayValue)(nil),       // 163: aster.common.v1.ScalarFieldValue.ArrayValue
+	(*CompoundFieldValue_ValueItemValue)(nil), // 164: aster.common.v1.CompoundFieldValue.ValueItemValue
+	nil, // 165: aster.common.v1.CompoundFieldValue.ValueItemValue.ValueEntry
+	nil, // 166: aster.common.v1.Values.ValueEntry
+	(*PanoramaMetricDimension_ProjectValue)(nil),        // 167: aster.common.v1.PanoramaMetricDimension.ProjectValue
+	(*PanoramaMetricDimension_ColumnValue)(nil),         // 168: aster.common.v1.PanoramaMetricDimension.ColumnValue
+	(*PanoramaMetricMeasure_IdValue)(nil),               // 169: aster.common.v1.PanoramaMetricMeasure.IdValue
+	(*PanoramaMetricMeasure_Id2Value)(nil),              // 170: aster.common.v1.PanoramaMetricMeasure.Id2Value
+	(*PanoramaMetricMeasure_Id3Value)(nil),              // 171: aster.common.v1.PanoramaMetricMeasure.Id3Value
+	(*PanoramaMetricFormulaOperand_MeasureIdValue)(nil), // 172: aster.common.v1.PanoramaMetricFormulaOperand.MeasureIdValue
+	(*PanoramaMetricFormulaOperand_Value2Value)(nil),    // 173: aster.common.v1.PanoramaMetricFormulaOperand.Value2Value
+	(*PanoramaQueryFilter_ValueValue)(nil),              // 174: aster.common.v1.PanoramaQueryFilter.ValueValue
+	(*RecordTreeRow_RecordValue)(nil),                   // 175: aster.common.v1.RecordTreeRow.RecordValue
+	(*WorkItemQuerySnapshot_Fields2Value)(nil),          // 176: aster.common.v1.WorkItemQuerySnapshot.Fields2Value
+	(*RecordFields_TaskTemplateApplicationValue)(nil),   // 177: aster.common.v1.RecordFields.TaskTemplateApplicationValue
+	(*RecordRoleAssignments_ValueEntryValueValue)(nil),  // 178: aster.common.v1.RecordRoleAssignments.ValueEntryValueValue
+	nil,                     // 179: aster.common.v1.RecordRoleAssignments.ValueEntry
+	(structpb.NullValue)(0), // 180: google.protobuf.NullValue
+	(*structpb.Value)(nil),  // 181: google.protobuf.Value
 }
 var file_common_v1_models_proto_depIdxs = []int32{
-	50,  // 0: aster.common.v1.PermissionGroupIds.value:type_name -> aster.common.v1.Id
-	143, // 1: aster.common.v1.Error.details:type_name -> aster.common.v1.Error.DetailsEntry
-	50,  // 2: aster.common.v1.WorkItemOverallSchedule.roleIds:type_name -> aster.common.v1.Id
+	53,  // 0: aster.common.v1.PermissionGroupIds.value:type_name -> aster.common.v1.Id
+	146, // 1: aster.common.v1.Error.details:type_name -> aster.common.v1.Error.DetailsEntry
+	53,  // 2: aster.common.v1.WorkItemOverallSchedule.roleIds:type_name -> aster.common.v1.Id
 	0,   // 3: aster.common.v1.ProjectCrossProjectDateRulePreset.direction:type_name -> aster.common.v1.ProjectCrossProjectDateRulePreset.DirectionKind
-	134, // 4: aster.common.v1.ProjectCrossProjectDateRulePreset.sourceDate:type_name -> aster.common.v1.PlanRuleDateEndpoint
-	134, // 5: aster.common.v1.ProjectCrossProjectDateRulePreset.targetDate:type_name -> aster.common.v1.PlanRuleDateEndpoint
-	59,  // 6: aster.common.v1.CrossSpaceRelatedViewFilter.all:type_name -> aster.common.v1.CrossSpaceRelatedViewFilter
-	59,  // 7: aster.common.v1.CrossSpaceRelatedViewFilter.any:type_name -> aster.common.v1.CrossSpaceRelatedViewFilter
-	60,  // 8: aster.common.v1.CrossSpaceRelatedViewFilter.fieldKind:type_name -> aster.common.v1.RelatedViewFieldKind
+	137, // 4: aster.common.v1.ProjectCrossProjectDateRulePreset.sourceDate:type_name -> aster.common.v1.PlanRuleDateEndpoint
+	137, // 5: aster.common.v1.ProjectCrossProjectDateRulePreset.targetDate:type_name -> aster.common.v1.PlanRuleDateEndpoint
+	62,  // 6: aster.common.v1.CrossSpaceRelatedViewFilter.all:type_name -> aster.common.v1.CrossSpaceRelatedViewFilter
+	62,  // 7: aster.common.v1.CrossSpaceRelatedViewFilter.any:type_name -> aster.common.v1.CrossSpaceRelatedViewFilter
+	63,  // 8: aster.common.v1.CrossSpaceRelatedViewFilter.fieldKind:type_name -> aster.common.v1.RelatedViewFieldKind
 	1,   // 9: aster.common.v1.CrossSpaceRelatedViewFilter.operator:type_name -> aster.common.v1.CrossSpaceRelatedViewFilter.OperatorKind
-	88,  // 10: aster.common.v1.CrossSpaceRelatedViewFilter.value:type_name -> aster.common.v1.RelatedViewFilterValue
+	91,  // 10: aster.common.v1.CrossSpaceRelatedViewFilter.value:type_name -> aster.common.v1.RelatedViewFilterValue
 	2,   // 11: aster.common.v1.RelatedViewFieldKind.value:type_name -> aster.common.v1.RelatedViewFieldKind.ValueKind
-	50,  // 12: aster.common.v1.ProjectDetailLayoutGroup.fieldIds:type_name -> aster.common.v1.Id
-	144, // 13: aster.common.v1.ProjectFormCondition.equals:type_name -> aster.common.v1.ProjectFormCondition.EqualsValue
-	145, // 14: aster.common.v1.WorkflowSelectionRules.value:type_name -> aster.common.v1.WorkflowSelectionRules.ValueItemValue
-	146, // 15: aster.common.v1.RoleDefaultRules.value:type_name -> aster.common.v1.RoleDefaultRules.ValueItemValue
-	148, // 16: aster.common.v1.RoleDefaultBusinessLineModes.value:type_name -> aster.common.v1.RoleDefaultBusinessLineModes.ValueEntry
-	150, // 17: aster.common.v1.RoleAppearancePolicies.value:type_name -> aster.common.v1.RoleAppearancePolicies.ValueEntry
-	152, // 18: aster.common.v1.RoleAppearanceOverrides.value:type_name -> aster.common.v1.RoleAppearanceOverrides.ValueEntry
-	70,  // 19: aster.common.v1.TaskTemplate.nodeDependencies:type_name -> aster.common.v1.TaskTemplateNodeDependency
-	72,  // 20: aster.common.v1.TaskTemplate.scheduleRules:type_name -> aster.common.v1.TaskTemplateScheduleRule
-	73,  // 21: aster.common.v1.TaskTemplate.createCondition:type_name -> aster.common.v1.TaskTemplateCreateCondition
-	153, // 22: aster.common.v1.TaskTemplate.items:type_name -> aster.common.v1.TaskTemplate.ItemsItemValue
+	53,  // 12: aster.common.v1.ProjectDetailLayoutGroup.fieldIds:type_name -> aster.common.v1.Id
+	147, // 13: aster.common.v1.ProjectFormCondition.equals:type_name -> aster.common.v1.ProjectFormCondition.EqualsValue
+	148, // 14: aster.common.v1.WorkflowSelectionRules.value:type_name -> aster.common.v1.WorkflowSelectionRules.ValueItemValue
+	149, // 15: aster.common.v1.RoleDefaultRules.value:type_name -> aster.common.v1.RoleDefaultRules.ValueItemValue
+	151, // 16: aster.common.v1.RoleDefaultBusinessLineModes.value:type_name -> aster.common.v1.RoleDefaultBusinessLineModes.ValueEntry
+	153, // 17: aster.common.v1.RoleAppearancePolicies.value:type_name -> aster.common.v1.RoleAppearancePolicies.ValueEntry
+	155, // 18: aster.common.v1.RoleAppearanceOverrides.value:type_name -> aster.common.v1.RoleAppearanceOverrides.ValueEntry
+	73,  // 19: aster.common.v1.TaskTemplate.nodeDependencies:type_name -> aster.common.v1.TaskTemplateNodeDependency
+	75,  // 20: aster.common.v1.TaskTemplate.scheduleRules:type_name -> aster.common.v1.TaskTemplateScheduleRule
+	76,  // 21: aster.common.v1.TaskTemplate.createCondition:type_name -> aster.common.v1.TaskTemplateCreateCondition
+	156, // 22: aster.common.v1.TaskTemplate.items:type_name -> aster.common.v1.TaskTemplate.ItemsItemValue
 	5,   // 23: aster.common.v1.TaskTemplateNodeDependency.direction:type_name -> aster.common.v1.TaskTemplateNodeDependency.DirectionKind
 	6,   // 24: aster.common.v1.TaskTemplateNodeDependency.kind:type_name -> aster.common.v1.TaskTemplateNodeDependency.KindKind
-	71,  // 25: aster.common.v1.TaskTemplateScheduleRule.source:type_name -> aster.common.v1.TaskTemplateScheduleEndpoint
+	74,  // 25: aster.common.v1.TaskTemplateScheduleRule.source:type_name -> aster.common.v1.TaskTemplateScheduleEndpoint
 	7,   // 26: aster.common.v1.TaskTemplateScheduleRule.sourceDate:type_name -> aster.common.v1.TaskTemplateScheduleRule.SourceDateKind
-	71,  // 27: aster.common.v1.TaskTemplateScheduleRule.target:type_name -> aster.common.v1.TaskTemplateScheduleEndpoint
+	74,  // 27: aster.common.v1.TaskTemplateScheduleRule.target:type_name -> aster.common.v1.TaskTemplateScheduleEndpoint
 	8,   // 28: aster.common.v1.TaskTemplateScheduleRule.targetDate:type_name -> aster.common.v1.TaskTemplateScheduleRule.TargetDateKind
 	9,   // 29: aster.common.v1.TaskTemplateInitialLink.direction:type_name -> aster.common.v1.TaskTemplateInitialLink.DirectionKind
-	155, // 30: aster.common.v1.TaskTemplateItemAssignments.value:type_name -> aster.common.v1.TaskTemplateItemAssignments.ValueEntry
-	157, // 31: aster.common.v1.TaskTemplateItemValues.value:type_name -> aster.common.v1.TaskTemplateItemValues.ValueEntry
+	158, // 30: aster.common.v1.TaskTemplateItemAssignments.value:type_name -> aster.common.v1.TaskTemplateItemAssignments.ValueEntry
+	160, // 31: aster.common.v1.TaskTemplateItemValues.value:type_name -> aster.common.v1.TaskTemplateItemValues.ValueEntry
 	10,  // 32: aster.common.v1.TaskScheduleDirection.value:type_name -> aster.common.v1.TaskScheduleDirection.ValueKind
 	11,  // 33: aster.common.v1.FieldOption.color:type_name -> aster.common.v1.FieldOption.ColorKind
-	81,  // 34: aster.common.v1.FieldHelpLinks.value:type_name -> aster.common.v1.FieldHelpLink
-	80,  // 35: aster.common.v1.Field.helpLinks:type_name -> aster.common.v1.FieldHelpLinks
-	89,  // 36: aster.common.v1.Field.kind:type_name -> aster.common.v1.FieldKind
-	50,  // 37: aster.common.v1.Field.readRoleIds:type_name -> aster.common.v1.Id
-	50,  // 38: aster.common.v1.Field.writeRoleIds:type_name -> aster.common.v1.Id
-	52,  // 39: aster.common.v1.Field.readGroupIds:type_name -> aster.common.v1.PermissionGroupIds
-	52,  // 40: aster.common.v1.Field.writeGroupIds:type_name -> aster.common.v1.PermissionGroupIds
-	79,  // 41: aster.common.v1.Field.options:type_name -> aster.common.v1.FieldOption
-	94,  // 42: aster.common.v1.Field.children:type_name -> aster.common.v1.CompoundFieldChildren
-	93,  // 43: aster.common.v1.Field.compoundLayout:type_name -> aster.common.v1.CompoundFieldLayout
-	91,  // 44: aster.common.v1.Field.formula:type_name -> aster.common.v1.FieldFormula
-	84,  // 45: aster.common.v1.Workflow.statuses:type_name -> aster.common.v1.WorkflowStatus
-	85,  // 46: aster.common.v1.Workflow.transitions:type_name -> aster.common.v1.WorkflowTransition
+	84,  // 34: aster.common.v1.FieldHelpLinks.value:type_name -> aster.common.v1.FieldHelpLink
+	83,  // 35: aster.common.v1.Field.helpLinks:type_name -> aster.common.v1.FieldHelpLinks
+	92,  // 36: aster.common.v1.Field.kind:type_name -> aster.common.v1.FieldKind
+	53,  // 37: aster.common.v1.Field.readRoleIds:type_name -> aster.common.v1.Id
+	53,  // 38: aster.common.v1.Field.writeRoleIds:type_name -> aster.common.v1.Id
+	55,  // 39: aster.common.v1.Field.readGroupIds:type_name -> aster.common.v1.PermissionGroupIds
+	55,  // 40: aster.common.v1.Field.writeGroupIds:type_name -> aster.common.v1.PermissionGroupIds
+	82,  // 41: aster.common.v1.Field.options:type_name -> aster.common.v1.FieldOption
+	97,  // 42: aster.common.v1.Field.children:type_name -> aster.common.v1.CompoundFieldChildren
+	96,  // 43: aster.common.v1.Field.compoundLayout:type_name -> aster.common.v1.CompoundFieldLayout
+	94,  // 44: aster.common.v1.Field.formula:type_name -> aster.common.v1.FieldFormula
+	87,  // 45: aster.common.v1.Workflow.statuses:type_name -> aster.common.v1.WorkflowStatus
+	88,  // 46: aster.common.v1.Workflow.transitions:type_name -> aster.common.v1.WorkflowTransition
 	12,  // 47: aster.common.v1.WorkflowStatus.category:type_name -> aster.common.v1.WorkflowStatus.CategoryKind
-	87,  // 48: aster.common.v1.RecordRelatedViewColumnFilter.all:type_name -> aster.common.v1.RecordRelatedViewColumnFilter
-	87,  // 49: aster.common.v1.RecordRelatedViewColumnFilter.any:type_name -> aster.common.v1.RecordRelatedViewColumnFilter
+	90,  // 48: aster.common.v1.RecordRelatedViewColumnFilter.all:type_name -> aster.common.v1.RecordRelatedViewColumnFilter
+	90,  // 49: aster.common.v1.RecordRelatedViewColumnFilter.any:type_name -> aster.common.v1.RecordRelatedViewColumnFilter
 	13,  // 50: aster.common.v1.RecordRelatedViewColumnFilter.operator:type_name -> aster.common.v1.RecordRelatedViewColumnFilter.OperatorKind
-	88,  // 51: aster.common.v1.RecordRelatedViewColumnFilter.value:type_name -> aster.common.v1.RelatedViewFilterValue
-	158, // 52: aster.common.v1.RelatedViewFilterValue.array:type_name -> aster.common.v1.RelatedViewFilterValue.ArrayValue
-	96,  // 53: aster.common.v1.RelatedViewFilterValue.fieldDateRange:type_name -> aster.common.v1.FieldDateRange
+	91,  // 51: aster.common.v1.RecordRelatedViewColumnFilter.value:type_name -> aster.common.v1.RelatedViewFilterValue
+	161, // 52: aster.common.v1.RelatedViewFilterValue.array:type_name -> aster.common.v1.RelatedViewFilterValue.ArrayValue
+	99,  // 53: aster.common.v1.RelatedViewFilterValue.fieldDateRange:type_name -> aster.common.v1.FieldDateRange
 	14,  // 54: aster.common.v1.FieldKind.value:type_name -> aster.common.v1.FieldKind.ValueKind
 	15,  // 55: aster.common.v1.FormulaResultKind.value:type_name -> aster.common.v1.FormulaResultKind.ValueKind
-	90,  // 56: aster.common.v1.FieldFormula.resultKind:type_name -> aster.common.v1.FormulaResultKind
-	92,  // 57: aster.common.v1.FieldFormula.expression:type_name -> aster.common.v1.FormulaExpression
+	93,  // 56: aster.common.v1.FieldFormula.resultKind:type_name -> aster.common.v1.FormulaResultKind
+	95,  // 57: aster.common.v1.FieldFormula.expression:type_name -> aster.common.v1.FormulaExpression
 	16,  // 58: aster.common.v1.FormulaExpression.op:type_name -> aster.common.v1.FormulaExpression.OpKind
 	17,  // 59: aster.common.v1.FormulaExpression.statusCategory:type_name -> aster.common.v1.FormulaExpression.StatusCategoryKind
-	90,  // 60: aster.common.v1.FormulaExpression.kind:type_name -> aster.common.v1.FormulaResultKind
-	159, // 61: aster.common.v1.FormulaExpression.value:type_name -> aster.common.v1.FormulaExpression.ValueValue
-	92,  // 62: aster.common.v1.FormulaExpression.args:type_name -> aster.common.v1.FormulaExpression
+	93,  // 60: aster.common.v1.FormulaExpression.kind:type_name -> aster.common.v1.FormulaResultKind
+	162, // 61: aster.common.v1.FormulaExpression.value:type_name -> aster.common.v1.FormulaExpression.ValueValue
+	95,  // 62: aster.common.v1.FormulaExpression.args:type_name -> aster.common.v1.FormulaExpression
 	18,  // 63: aster.common.v1.CompoundFieldLayout.value:type_name -> aster.common.v1.CompoundFieldLayout.ValueKind
-	95,  // 64: aster.common.v1.CompoundFieldChildren.value:type_name -> aster.common.v1.CompoundFieldChild
-	80,  // 65: aster.common.v1.CompoundFieldChild.helpLinks:type_name -> aster.common.v1.FieldHelpLinks
+	98,  // 64: aster.common.v1.CompoundFieldChildren.value:type_name -> aster.common.v1.CompoundFieldChild
+	83,  // 65: aster.common.v1.CompoundFieldChild.helpLinks:type_name -> aster.common.v1.FieldHelpLinks
 	19,  // 66: aster.common.v1.CompoundFieldChild.kind:type_name -> aster.common.v1.CompoundFieldChild.KindKind
-	79,  // 67: aster.common.v1.CompoundFieldChild.options:type_name -> aster.common.v1.FieldOption
-	98,  // 68: aster.common.v1.FieldValue.scalarFieldValue:type_name -> aster.common.v1.ScalarFieldValue
-	99,  // 69: aster.common.v1.FieldValue.compoundFieldValue:type_name -> aster.common.v1.CompoundFieldValue
-	160, // 70: aster.common.v1.ScalarFieldValue.array:type_name -> aster.common.v1.ScalarFieldValue.ArrayValue
-	96,  // 71: aster.common.v1.ScalarFieldValue.fieldDateRange:type_name -> aster.common.v1.FieldDateRange
-	161, // 72: aster.common.v1.CompoundFieldValue.value:type_name -> aster.common.v1.CompoundFieldValue.ValueItemValue
-	97,  // 73: aster.common.v1.NullableFieldValue.fieldValue:type_name -> aster.common.v1.FieldValue
-	177, // 74: aster.common.v1.NullableFieldValue.null:type_name -> google.protobuf.NullValue
-	163, // 75: aster.common.v1.Values.value:type_name -> aster.common.v1.Values.ValueEntry
+	82,  // 67: aster.common.v1.CompoundFieldChild.options:type_name -> aster.common.v1.FieldOption
+	101, // 68: aster.common.v1.FieldValue.scalarFieldValue:type_name -> aster.common.v1.ScalarFieldValue
+	102, // 69: aster.common.v1.FieldValue.compoundFieldValue:type_name -> aster.common.v1.CompoundFieldValue
+	163, // 70: aster.common.v1.ScalarFieldValue.array:type_name -> aster.common.v1.ScalarFieldValue.ArrayValue
+	99,  // 71: aster.common.v1.ScalarFieldValue.fieldDateRange:type_name -> aster.common.v1.FieldDateRange
+	164, // 72: aster.common.v1.CompoundFieldValue.value:type_name -> aster.common.v1.CompoundFieldValue.ValueItemValue
+	100, // 73: aster.common.v1.NullableFieldValue.fieldValue:type_name -> aster.common.v1.FieldValue
+	180, // 74: aster.common.v1.NullableFieldValue.null:type_name -> google.protobuf.NullValue
+	166, // 75: aster.common.v1.Values.value:type_name -> aster.common.v1.Values.ValueEntry
 	20,  // 76: aster.common.v1.PanoramaMetricQueryInput.object:type_name -> aster.common.v1.PanoramaMetricQueryInput.ObjectKind
-	53,  // 77: aster.common.v1.PanoramaMetricQueryInput.teamIds:type_name -> aster.common.v1.PlanningTeamUUID
-	103, // 78: aster.common.v1.PanoramaMetricQueryInput.dateRange:type_name -> aster.common.v1.PanoramaMetricDateRange
-	104, // 79: aster.common.v1.PanoramaMetricQueryInput.actualDateRange:type_name -> aster.common.v1.PanoramaMetricActualDateRange
-	117, // 80: aster.common.v1.PanoramaMetricQueryInput.filter:type_name -> aster.common.v1.PanoramaQueryFilter
-	105, // 81: aster.common.v1.PanoramaMetricQueryInput.dimension:type_name -> aster.common.v1.PanoramaMetricDimension
-	105, // 82: aster.common.v1.PanoramaMetricQueryInput.dimensions:type_name -> aster.common.v1.PanoramaMetricDimension
-	106, // 83: aster.common.v1.PanoramaMetricQueryInput.measures:type_name -> aster.common.v1.PanoramaMetricMeasure
-	164, // 84: aster.common.v1.PanoramaMetricDimension.project:type_name -> aster.common.v1.PanoramaMetricDimension.ProjectValue
-	165, // 85: aster.common.v1.PanoramaMetricDimension.column:type_name -> aster.common.v1.PanoramaMetricDimension.ColumnValue
-	166, // 86: aster.common.v1.PanoramaMetricMeasure.id:type_name -> aster.common.v1.PanoramaMetricMeasure.IdValue
-	167, // 87: aster.common.v1.PanoramaMetricMeasure.id2:type_name -> aster.common.v1.PanoramaMetricMeasure.Id2Value
-	168, // 88: aster.common.v1.PanoramaMetricMeasure.id3:type_name -> aster.common.v1.PanoramaMetricMeasure.Id3Value
+	56,  // 77: aster.common.v1.PanoramaMetricQueryInput.teamIds:type_name -> aster.common.v1.PlanningTeamUUID
+	106, // 78: aster.common.v1.PanoramaMetricQueryInput.dateRange:type_name -> aster.common.v1.PanoramaMetricDateRange
+	107, // 79: aster.common.v1.PanoramaMetricQueryInput.actualDateRange:type_name -> aster.common.v1.PanoramaMetricActualDateRange
+	120, // 80: aster.common.v1.PanoramaMetricQueryInput.filter:type_name -> aster.common.v1.PanoramaQueryFilter
+	108, // 81: aster.common.v1.PanoramaMetricQueryInput.dimension:type_name -> aster.common.v1.PanoramaMetricDimension
+	108, // 82: aster.common.v1.PanoramaMetricQueryInput.dimensions:type_name -> aster.common.v1.PanoramaMetricDimension
+	109, // 83: aster.common.v1.PanoramaMetricQueryInput.measures:type_name -> aster.common.v1.PanoramaMetricMeasure
+	167, // 84: aster.common.v1.PanoramaMetricDimension.project:type_name -> aster.common.v1.PanoramaMetricDimension.ProjectValue
+	168, // 85: aster.common.v1.PanoramaMetricDimension.column:type_name -> aster.common.v1.PanoramaMetricDimension.ColumnValue
+	169, // 86: aster.common.v1.PanoramaMetricMeasure.id:type_name -> aster.common.v1.PanoramaMetricMeasure.IdValue
+	170, // 87: aster.common.v1.PanoramaMetricMeasure.id2:type_name -> aster.common.v1.PanoramaMetricMeasure.Id2Value
+	171, // 88: aster.common.v1.PanoramaMetricMeasure.id3:type_name -> aster.common.v1.PanoramaMetricMeasure.Id3Value
 	22,  // 89: aster.common.v1.PanoramaMetricFormula.operator:type_name -> aster.common.v1.PanoramaMetricFormula.OperatorKind
-	108, // 90: aster.common.v1.PanoramaMetricFormula.left:type_name -> aster.common.v1.PanoramaMetricFormulaOperand
-	108, // 91: aster.common.v1.PanoramaMetricFormula.right:type_name -> aster.common.v1.PanoramaMetricFormulaOperand
-	169, // 92: aster.common.v1.PanoramaMetricFormulaOperand.measureId:type_name -> aster.common.v1.PanoramaMetricFormulaOperand.MeasureIdValue
-	170, // 93: aster.common.v1.PanoramaMetricFormulaOperand.value2:type_name -> aster.common.v1.PanoramaMetricFormulaOperand.Value2Value
+	111, // 90: aster.common.v1.PanoramaMetricFormula.left:type_name -> aster.common.v1.PanoramaMetricFormulaOperand
+	111, // 91: aster.common.v1.PanoramaMetricFormula.right:type_name -> aster.common.v1.PanoramaMetricFormulaOperand
+	172, // 92: aster.common.v1.PanoramaMetricFormulaOperand.measureId:type_name -> aster.common.v1.PanoramaMetricFormulaOperand.MeasureIdValue
+	173, // 93: aster.common.v1.PanoramaMetricFormulaOperand.value2:type_name -> aster.common.v1.PanoramaMetricFormulaOperand.Value2Value
 	23,  // 94: aster.common.v1.MetricChartUpdateMode.value:type_name -> aster.common.v1.MetricChartUpdateMode.ValueKind
 	24,  // 95: aster.common.v1.MetricChartRef.kind:type_name -> aster.common.v1.MetricChartRef.KindKind
 	25,  // 96: aster.common.v1.MetricChartDisplay.type:type_name -> aster.common.v1.MetricChartDisplay.TypeKind
-	113, // 97: aster.common.v1.MetricChartDisplay.dimensions:type_name -> aster.common.v1.MetricChartDimensionIndex
-	50,  // 98: aster.common.v1.MetricChartDisplay.measureIds:type_name -> aster.common.v1.Id
-	114, // 99: aster.common.v1.MetricChartDisplay.sort:type_name -> aster.common.v1.MetricChartSort
-	115, // 100: aster.common.v1.MetricChartDisplay.pivot:type_name -> aster.common.v1.MetricChartPivot
+	116, // 97: aster.common.v1.MetricChartDisplay.dimensions:type_name -> aster.common.v1.MetricChartDimensionIndex
+	53,  // 98: aster.common.v1.MetricChartDisplay.measureIds:type_name -> aster.common.v1.Id
+	117, // 99: aster.common.v1.MetricChartDisplay.sort:type_name -> aster.common.v1.MetricChartSort
+	118, // 100: aster.common.v1.MetricChartDisplay.pivot:type_name -> aster.common.v1.MetricChartPivot
 	26,  // 101: aster.common.v1.MetricChartSort.direction:type_name -> aster.common.v1.MetricChartSort.DirectionKind
-	116, // 102: aster.common.v1.MetricChartPivot.rowDimensions:type_name -> aster.common.v1.MetricChartPivotAxis
-	116, // 103: aster.common.v1.MetricChartPivot.columnDimensions:type_name -> aster.common.v1.MetricChartPivotAxis
-	113, // 104: aster.common.v1.MetricChartPivotAxis.value:type_name -> aster.common.v1.MetricChartDimensionIndex
-	117, // 105: aster.common.v1.PanoramaQueryFilter.all:type_name -> aster.common.v1.PanoramaQueryFilter
-	117, // 106: aster.common.v1.PanoramaQueryFilter.any:type_name -> aster.common.v1.PanoramaQueryFilter
+	119, // 102: aster.common.v1.MetricChartPivot.rowDimensions:type_name -> aster.common.v1.MetricChartPivotAxis
+	119, // 103: aster.common.v1.MetricChartPivot.columnDimensions:type_name -> aster.common.v1.MetricChartPivotAxis
+	116, // 104: aster.common.v1.MetricChartPivotAxis.value:type_name -> aster.common.v1.MetricChartDimensionIndex
+	120, // 105: aster.common.v1.PanoramaQueryFilter.all:type_name -> aster.common.v1.PanoramaQueryFilter
+	120, // 106: aster.common.v1.PanoramaQueryFilter.any:type_name -> aster.common.v1.PanoramaQueryFilter
 	27,  // 107: aster.common.v1.PanoramaQueryFilter.operator:type_name -> aster.common.v1.PanoramaQueryFilter.OperatorKind
-	171, // 108: aster.common.v1.PanoramaQueryFilter.value:type_name -> aster.common.v1.PanoramaQueryFilter.ValueValue
+	174, // 108: aster.common.v1.PanoramaQueryFilter.value:type_name -> aster.common.v1.PanoramaQueryFilter.ValueValue
 	28,  // 109: aster.common.v1.RecordQuerySort.value:type_name -> aster.common.v1.RecordQuerySort.ValueKind
 	29,  // 110: aster.common.v1.RecordQueryFormulaSort.direction:type_name -> aster.common.v1.RecordQueryFormulaSort.DirectionKind
 	30,  // 111: aster.common.v1.RecordQueryFieldSort.property:type_name -> aster.common.v1.RecordQueryFieldSort.PropertyKind
 	31,  // 112: aster.common.v1.RecordQueryFieldSort.direction:type_name -> aster.common.v1.RecordQueryFieldSort.DirectionKind
-	121, // 113: aster.common.v1.RecordQueryFilter.all:type_name -> aster.common.v1.RecordQueryFilter
-	121, // 114: aster.common.v1.RecordQueryFilter.any:type_name -> aster.common.v1.RecordQueryFilter
+	124, // 113: aster.common.v1.RecordQueryFilter.all:type_name -> aster.common.v1.RecordQueryFilter
+	124, // 114: aster.common.v1.RecordQueryFilter.any:type_name -> aster.common.v1.RecordQueryFilter
 	32,  // 115: aster.common.v1.RecordQueryFilter.operator:type_name -> aster.common.v1.RecordQueryFilter.OperatorKind
-	97,  // 116: aster.common.v1.RecordQueryFilter.value:type_name -> aster.common.v1.FieldValue
-	122, // 117: aster.common.v1.RecordQueryFilter.relativeDate:type_name -> aster.common.v1.RelativeDateRange
-	33,  // 118: aster.common.v1.RelativeDateRange.unit:type_name -> aster.common.v1.RelativeDateRange.UnitKind
-	50,  // 119: aster.common.v1.BusinessLineFilter.lineIds:type_name -> aster.common.v1.Id
-	50,  // 120: aster.common.v1.BusinessLineFilter.routingKeys:type_name -> aster.common.v1.Id
-	125, // 121: aster.common.v1.RecordTreePage.recordTreePageFields:type_name -> aster.common.v1.RecordTreePageFields
-	126, // 122: aster.common.v1.RecordTreePageFields.rows:type_name -> aster.common.v1.RecordTreeRow
-	172, // 123: aster.common.v1.RecordTreeRow.record:type_name -> aster.common.v1.RecordTreeRow.RecordValue
-	128, // 124: aster.common.v1.WorkItemQuerySnapshot.recordQueryItemFields:type_name -> aster.common.v1.RecordQueryItemFields
-	173, // 125: aster.common.v1.WorkItemQuerySnapshot.fields2:type_name -> aster.common.v1.WorkItemQuerySnapshot.Fields2Value
-	130, // 126: aster.common.v1.RecordQueryItemFields.status:type_name -> aster.common.v1.RecordStatus
-	101, // 127: aster.common.v1.RecordQueryItemFields.values:type_name -> aster.common.v1.Values
-	50,  // 128: aster.common.v1.RecordQueryItemFields.assigneeIds:type_name -> aster.common.v1.Id
-	129, // 129: aster.common.v1.RecordQueryItemFields.parent:type_name -> aster.common.v1.RecordHierarchyParent
-	34,  // 130: aster.common.v1.NodeScheduleMode.value:type_name -> aster.common.v1.NodeScheduleMode.ValueKind
-	35,  // 131: aster.common.v1.ProjectPlanDeliverableRelation.direction:type_name -> aster.common.v1.ProjectPlanDeliverableRelation.DirectionKind
-	36,  // 132: aster.common.v1.PlanRuleDateEndpoint.value:type_name -> aster.common.v1.PlanRuleDateEndpoint.ValueKind
-	130, // 133: aster.common.v1.RecordFields.status:type_name -> aster.common.v1.RecordStatus
-	101, // 134: aster.common.v1.RecordFields.values:type_name -> aster.common.v1.Values
-	136, // 135: aster.common.v1.RecordFields.schedule:type_name -> aster.common.v1.Schedule
-	129, // 136: aster.common.v1.RecordFields.parent:type_name -> aster.common.v1.RecordHierarchyParent
-	51,  // 137: aster.common.v1.RecordFields.predecessorIds:type_name -> aster.common.v1.WorkItemId
-	83,  // 138: aster.common.v1.RecordFields.workflow:type_name -> aster.common.v1.Workflow
-	138, // 139: aster.common.v1.RecordFields.roleAssignments:type_name -> aster.common.v1.RecordRoleAssignments
-	57,  // 140: aster.common.v1.RecordFields.roleDefinitions:type_name -> aster.common.v1.ProjectRoleDefinition
-	139, // 141: aster.common.v1.RecordFields.flowTransitions:type_name -> aster.common.v1.RecordFlowTransition
-	174, // 142: aster.common.v1.RecordFields.taskTemplateApplication:type_name -> aster.common.v1.RecordFields.TaskTemplateApplicationValue
-	50,  // 143: aster.common.v1.RecordFields.assigneeIds:type_name -> aster.common.v1.Id
-	176, // 144: aster.common.v1.RecordRoleAssignments.value:type_name -> aster.common.v1.RecordRoleAssignments.ValueEntry
-	50,  // 145: aster.common.v1.RecordFlowTransition.roleIds:type_name -> aster.common.v1.Id
-	140, // 146: aster.common.v1.RecordFlowTransition.form:type_name -> aster.common.v1.RecordTransitionForm
-	82,  // 147: aster.common.v1.RecordTransitionForm.fields:type_name -> aster.common.v1.Field
-	37,  // 148: aster.common.v1.WorkTimeTrackingMode.value:type_name -> aster.common.v1.WorkTimeTrackingMode.ValueKind
-	178, // 149: aster.common.v1.Error.DetailsEntry.value:type_name -> google.protobuf.Value
-	62,  // 150: aster.common.v1.WorkflowSelectionRules.ValueItemValue.conditions:type_name -> aster.common.v1.ProjectFormCondition
-	62,  // 151: aster.common.v1.RoleDefaultRules.ValueItemValue.conditions:type_name -> aster.common.v1.ProjectFormCondition
-	3,   // 152: aster.common.v1.RoleDefaultBusinessLineModes.ValueEntryValueValue.value:type_name -> aster.common.v1.RoleDefaultBusinessLineModes.ValueEntryValueValue.ValueKind
-	147, // 153: aster.common.v1.RoleDefaultBusinessLineModes.ValueEntry.value:type_name -> aster.common.v1.RoleDefaultBusinessLineModes.ValueEntryValueValue
-	4,   // 154: aster.common.v1.RoleAppearancePolicies.ValueEntryValueValue.mode:type_name -> aster.common.v1.RoleAppearancePolicies.ValueEntryValueValue.ModeKind
-	151, // 155: aster.common.v1.RoleAppearancePolicies.ValueEntryValueValue.groups:type_name -> aster.common.v1.RoleAppearancePolicies.ValueEntryValueValue.GroupsItemValue
-	149, // 156: aster.common.v1.RoleAppearancePolicies.ValueEntry.value:type_name -> aster.common.v1.RoleAppearancePolicies.ValueEntryValueValue
-	62,  // 157: aster.common.v1.RoleAppearancePolicies.ValueEntryValueValue.GroupsItemValue.conditions:type_name -> aster.common.v1.ProjectFormCondition
-	101, // 158: aster.common.v1.TaskTemplate.ItemsItemValue.values:type_name -> aster.common.v1.Values
-	50,  // 159: aster.common.v1.TaskTemplate.ItemsItemValue.inputFieldIds:type_name -> aster.common.v1.Id
-	50,  // 160: aster.common.v1.TaskTemplate.ItemsItemValue.dependsOn:type_name -> aster.common.v1.Id
-	50,  // 161: aster.common.v1.TaskTemplate.ItemsItemValue.scheduleExcludedPredecessorIds:type_name -> aster.common.v1.Id
-	74,  // 162: aster.common.v1.TaskTemplate.ItemsItemValue.initialLinks:type_name -> aster.common.v1.TaskTemplateInitialLink
-	50,  // 163: aster.common.v1.TaskTemplateItemAssignments.ValueEntryValueValue.assigneeIds:type_name -> aster.common.v1.Id
-	138, // 164: aster.common.v1.TaskTemplateItemAssignments.ValueEntryValueValue.roleAssignments:type_name -> aster.common.v1.RecordRoleAssignments
-	154, // 165: aster.common.v1.TaskTemplateItemAssignments.ValueEntry.value:type_name -> aster.common.v1.TaskTemplateItemAssignments.ValueEntryValueValue
-	101, // 166: aster.common.v1.TaskTemplateItemValues.ValueEntryValueValue.values:type_name -> aster.common.v1.Values
-	156, // 167: aster.common.v1.TaskTemplateItemValues.ValueEntry.value:type_name -> aster.common.v1.TaskTemplateItemValues.ValueEntryValueValue
-	162, // 168: aster.common.v1.CompoundFieldValue.ValueItemValue.value:type_name -> aster.common.v1.CompoundFieldValue.ValueItemValue.ValueEntry
-	98,  // 169: aster.common.v1.CompoundFieldValue.ValueItemValue.ValueEntry.value:type_name -> aster.common.v1.ScalarFieldValue
-	97,  // 170: aster.common.v1.Values.ValueEntry.value:type_name -> aster.common.v1.FieldValue
-	117, // 171: aster.common.v1.PanoramaMetricMeasure.IdValue.filter:type_name -> aster.common.v1.PanoramaQueryFilter
-	21,  // 172: aster.common.v1.PanoramaMetricMeasure.Id2Value.operation:type_name -> aster.common.v1.PanoramaMetricMeasure.Id2Value.OperationKind
-	117, // 173: aster.common.v1.PanoramaMetricMeasure.Id2Value.filter:type_name -> aster.common.v1.PanoramaQueryFilter
-	107, // 174: aster.common.v1.PanoramaMetricMeasure.Id3Value.formula:type_name -> aster.common.v1.PanoramaMetricFormula
-	127, // 175: aster.common.v1.RecordTreeRow.RecordValue.workItemQuerySnapshot:type_name -> aster.common.v1.WorkItemQuerySnapshot
-	51,  // 176: aster.common.v1.RecordFields.TaskTemplateApplicationValue.taskIds:type_name -> aster.common.v1.WorkItemId
-	50,  // 177: aster.common.v1.RecordRoleAssignments.ValueEntryValueValue.value:type_name -> aster.common.v1.Id
-	175, // 178: aster.common.v1.RecordRoleAssignments.ValueEntry.value:type_name -> aster.common.v1.RecordRoleAssignments.ValueEntryValueValue
-	179, // [179:179] is the sub-list for method output_type
-	179, // [179:179] is the sub-list for method input_type
-	179, // [179:179] is the sub-list for extension type_name
-	179, // [179:179] is the sub-list for extension extendee
-	0,   // [0:179] is the sub-list for field type_name
+	100, // 116: aster.common.v1.RecordQueryFilter.value:type_name -> aster.common.v1.FieldValue
+	125, // 117: aster.common.v1.RecordQueryFilter.relativeDate:type_name -> aster.common.v1.RelativeDateRange
+	33,  // 118: aster.common.v1.RecordQueryFilter.property:type_name -> aster.common.v1.RecordQueryFilter.PropertyKind
+	34,  // 119: aster.common.v1.RecordQueryFilter.part:type_name -> aster.common.v1.RecordQueryFilter.PartKind
+	35,  // 120: aster.common.v1.RelativeDateRange.unit:type_name -> aster.common.v1.RelativeDateRange.UnitKind
+	53,  // 121: aster.common.v1.BusinessLineFilter.lineIds:type_name -> aster.common.v1.Id
+	53,  // 122: aster.common.v1.BusinessLineFilter.routingKeys:type_name -> aster.common.v1.Id
+	128, // 123: aster.common.v1.RecordTreePage.recordTreePageFields:type_name -> aster.common.v1.RecordTreePageFields
+	129, // 124: aster.common.v1.RecordTreePageFields.rows:type_name -> aster.common.v1.RecordTreeRow
+	175, // 125: aster.common.v1.RecordTreeRow.record:type_name -> aster.common.v1.RecordTreeRow.RecordValue
+	131, // 126: aster.common.v1.WorkItemQuerySnapshot.recordQueryItemFields:type_name -> aster.common.v1.RecordQueryItemFields
+	176, // 127: aster.common.v1.WorkItemQuerySnapshot.fields2:type_name -> aster.common.v1.WorkItemQuerySnapshot.Fields2Value
+	133, // 128: aster.common.v1.RecordQueryItemFields.status:type_name -> aster.common.v1.RecordStatus
+	104, // 129: aster.common.v1.RecordQueryItemFields.values:type_name -> aster.common.v1.Values
+	53,  // 130: aster.common.v1.RecordQueryItemFields.assigneeIds:type_name -> aster.common.v1.Id
+	132, // 131: aster.common.v1.RecordQueryItemFields.parent:type_name -> aster.common.v1.RecordHierarchyParent
+	139, // 132: aster.common.v1.RecordQueryItemFields.schedule:type_name -> aster.common.v1.Schedule
+	36,  // 133: aster.common.v1.RecordQueryItemFields.statusCategory:type_name -> aster.common.v1.RecordQueryItemFields.StatusCategoryKind
+	37,  // 134: aster.common.v1.NodeScheduleMode.value:type_name -> aster.common.v1.NodeScheduleMode.ValueKind
+	38,  // 135: aster.common.v1.ProjectPlanDeliverableRelation.direction:type_name -> aster.common.v1.ProjectPlanDeliverableRelation.DirectionKind
+	39,  // 136: aster.common.v1.PlanRuleDateEndpoint.value:type_name -> aster.common.v1.PlanRuleDateEndpoint.ValueKind
+	133, // 137: aster.common.v1.RecordFields.status:type_name -> aster.common.v1.RecordStatus
+	104, // 138: aster.common.v1.RecordFields.values:type_name -> aster.common.v1.Values
+	139, // 139: aster.common.v1.RecordFields.schedule:type_name -> aster.common.v1.Schedule
+	132, // 140: aster.common.v1.RecordFields.parent:type_name -> aster.common.v1.RecordHierarchyParent
+	54,  // 141: aster.common.v1.RecordFields.predecessorIds:type_name -> aster.common.v1.WorkItemId
+	86,  // 142: aster.common.v1.RecordFields.workflow:type_name -> aster.common.v1.Workflow
+	141, // 143: aster.common.v1.RecordFields.roleAssignments:type_name -> aster.common.v1.RecordRoleAssignments
+	60,  // 144: aster.common.v1.RecordFields.roleDefinitions:type_name -> aster.common.v1.ProjectRoleDefinition
+	142, // 145: aster.common.v1.RecordFields.flowTransitions:type_name -> aster.common.v1.RecordFlowTransition
+	177, // 146: aster.common.v1.RecordFields.taskTemplateApplication:type_name -> aster.common.v1.RecordFields.TaskTemplateApplicationValue
+	53,  // 147: aster.common.v1.RecordFields.assigneeIds:type_name -> aster.common.v1.Id
+	179, // 148: aster.common.v1.RecordRoleAssignments.value:type_name -> aster.common.v1.RecordRoleAssignments.ValueEntry
+	53,  // 149: aster.common.v1.RecordFlowTransition.roleIds:type_name -> aster.common.v1.Id
+	143, // 150: aster.common.v1.RecordFlowTransition.form:type_name -> aster.common.v1.RecordTransitionForm
+	85,  // 151: aster.common.v1.RecordTransitionForm.fields:type_name -> aster.common.v1.Field
+	40,  // 152: aster.common.v1.WorkTimeTrackingMode.value:type_name -> aster.common.v1.WorkTimeTrackingMode.ValueKind
+	181, // 153: aster.common.v1.Error.DetailsEntry.value:type_name -> google.protobuf.Value
+	65,  // 154: aster.common.v1.WorkflowSelectionRules.ValueItemValue.conditions:type_name -> aster.common.v1.ProjectFormCondition
+	65,  // 155: aster.common.v1.RoleDefaultRules.ValueItemValue.conditions:type_name -> aster.common.v1.ProjectFormCondition
+	3,   // 156: aster.common.v1.RoleDefaultBusinessLineModes.ValueEntryValueValue.value:type_name -> aster.common.v1.RoleDefaultBusinessLineModes.ValueEntryValueValue.ValueKind
+	150, // 157: aster.common.v1.RoleDefaultBusinessLineModes.ValueEntry.value:type_name -> aster.common.v1.RoleDefaultBusinessLineModes.ValueEntryValueValue
+	4,   // 158: aster.common.v1.RoleAppearancePolicies.ValueEntryValueValue.mode:type_name -> aster.common.v1.RoleAppearancePolicies.ValueEntryValueValue.ModeKind
+	154, // 159: aster.common.v1.RoleAppearancePolicies.ValueEntryValueValue.groups:type_name -> aster.common.v1.RoleAppearancePolicies.ValueEntryValueValue.GroupsItemValue
+	152, // 160: aster.common.v1.RoleAppearancePolicies.ValueEntry.value:type_name -> aster.common.v1.RoleAppearancePolicies.ValueEntryValueValue
+	65,  // 161: aster.common.v1.RoleAppearancePolicies.ValueEntryValueValue.GroupsItemValue.conditions:type_name -> aster.common.v1.ProjectFormCondition
+	104, // 162: aster.common.v1.TaskTemplate.ItemsItemValue.values:type_name -> aster.common.v1.Values
+	53,  // 163: aster.common.v1.TaskTemplate.ItemsItemValue.inputFieldIds:type_name -> aster.common.v1.Id
+	53,  // 164: aster.common.v1.TaskTemplate.ItemsItemValue.dependsOn:type_name -> aster.common.v1.Id
+	53,  // 165: aster.common.v1.TaskTemplate.ItemsItemValue.scheduleExcludedPredecessorIds:type_name -> aster.common.v1.Id
+	77,  // 166: aster.common.v1.TaskTemplate.ItemsItemValue.initialLinks:type_name -> aster.common.v1.TaskTemplateInitialLink
+	53,  // 167: aster.common.v1.TaskTemplateItemAssignments.ValueEntryValueValue.assigneeIds:type_name -> aster.common.v1.Id
+	141, // 168: aster.common.v1.TaskTemplateItemAssignments.ValueEntryValueValue.roleAssignments:type_name -> aster.common.v1.RecordRoleAssignments
+	157, // 169: aster.common.v1.TaskTemplateItemAssignments.ValueEntry.value:type_name -> aster.common.v1.TaskTemplateItemAssignments.ValueEntryValueValue
+	104, // 170: aster.common.v1.TaskTemplateItemValues.ValueEntryValueValue.values:type_name -> aster.common.v1.Values
+	159, // 171: aster.common.v1.TaskTemplateItemValues.ValueEntry.value:type_name -> aster.common.v1.TaskTemplateItemValues.ValueEntryValueValue
+	165, // 172: aster.common.v1.CompoundFieldValue.ValueItemValue.value:type_name -> aster.common.v1.CompoundFieldValue.ValueItemValue.ValueEntry
+	101, // 173: aster.common.v1.CompoundFieldValue.ValueItemValue.ValueEntry.value:type_name -> aster.common.v1.ScalarFieldValue
+	100, // 174: aster.common.v1.Values.ValueEntry.value:type_name -> aster.common.v1.FieldValue
+	120, // 175: aster.common.v1.PanoramaMetricMeasure.IdValue.filter:type_name -> aster.common.v1.PanoramaQueryFilter
+	21,  // 176: aster.common.v1.PanoramaMetricMeasure.Id2Value.operation:type_name -> aster.common.v1.PanoramaMetricMeasure.Id2Value.OperationKind
+	120, // 177: aster.common.v1.PanoramaMetricMeasure.Id2Value.filter:type_name -> aster.common.v1.PanoramaQueryFilter
+	110, // 178: aster.common.v1.PanoramaMetricMeasure.Id3Value.formula:type_name -> aster.common.v1.PanoramaMetricFormula
+	130, // 179: aster.common.v1.RecordTreeRow.RecordValue.workItemQuerySnapshot:type_name -> aster.common.v1.WorkItemQuerySnapshot
+	54,  // 180: aster.common.v1.RecordFields.TaskTemplateApplicationValue.taskIds:type_name -> aster.common.v1.WorkItemId
+	53,  // 181: aster.common.v1.RecordRoleAssignments.ValueEntryValueValue.value:type_name -> aster.common.v1.Id
+	178, // 182: aster.common.v1.RecordRoleAssignments.ValueEntry.value:type_name -> aster.common.v1.RecordRoleAssignments.ValueEntryValueValue
+	183, // [183:183] is the sub-list for method output_type
+	183, // [183:183] is the sub-list for method input_type
+	183, // [183:183] is the sub-list for extension type_name
+	183, // [183:183] is the sub-list for extension extendee
+	0,   // [0:183] is the sub-list for field type_name
 }
 
 func init() { file_common_v1_models_proto_init() }
@@ -12456,7 +12770,7 @@ func file_common_v1_models_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_common_v1_models_proto_rawDesc), len(file_common_v1_models_proto_rawDesc)),
-			NumEnums:      38,
+			NumEnums:      41,
 			NumMessages:   139,
 			NumExtensions: 0,
 			NumServices:   0,

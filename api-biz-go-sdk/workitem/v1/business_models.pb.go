@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: a5b17ba36358c20ba8b8061286a3c4a53d0e261fe716200a1ffe761c6e1dd542
+// business/workitem/v1/models.proto sha256: e107c0cc218b09fc2b7d3acd7704b5e79fc9fa20165465450b9b9306e877e1e8
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -130,6 +130,16 @@ const RecordGroupBy_PROPERTY_ASSIGNEE = v1.RecordGroupBy_PROPERTY_ASSIGNEE
 
 var RecordGroupBy_PropertyKind_name = v1.RecordGroupBy_PropertyKind_name
 var RecordGroupBy_PropertyKind_value = v1.RecordGroupBy_PropertyKind_value
+
+type RecordGroup_StatusCategoryKind = v1.RecordGroup_StatusCategoryKind
+
+const RecordGroup_STATUS_CATEGORY_UNSPECIFIED = v1.RecordGroup_STATUS_CATEGORY_UNSPECIFIED
+const RecordGroup_STATUS_CATEGORY_TODO = v1.RecordGroup_STATUS_CATEGORY_TODO
+const RecordGroup_STATUS_CATEGORY_IN_PROGRESS = v1.RecordGroup_STATUS_CATEGORY_IN_PROGRESS
+const RecordGroup_STATUS_CATEGORY_DONE = v1.RecordGroup_STATUS_CATEGORY_DONE
+
+var RecordGroup_StatusCategoryKind_name = v1.RecordGroup_StatusCategoryKind_name
+var RecordGroup_StatusCategoryKind_value = v1.RecordGroup_StatusCategoryKind_value
 
 type RecordCapabilityItem_ActionKind = v1.RecordCapabilityItem_ActionKind
 
