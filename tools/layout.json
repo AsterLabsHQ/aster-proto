@@ -145,6 +145,7 @@
       "PanoramaQueryFilter",
       "RecordQuerySort",
       "RecordQueryFormulaSort",
+      "RecordQueryFieldSort",
       "RecordQueryFilter",
       "RelativeDateRange",
       "BusinessLineFilter",

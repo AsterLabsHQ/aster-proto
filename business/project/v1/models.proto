@@ -2154,6 +2154,7 @@ message ProjectTemplateSharedView {
   aster.common.v1.RecordQueryFilter filter = 15 [(aster.common.v1.member) = { description: "Shared structured filter for the selected work item type. Evaluated in the destination project using each caller's permissions." }];
   aster.common.v1.RecordQueryFormulaSort formulaSort = 16 [(aster.common.v1.member) = { description: "Shared formula ordering for the selected work item type. An explicit query order takes precedence." }];
   aster.common.v1.BusinessLineFilter businessLineFilter = 17 [(aster.common.v1.member) = { description: "Portable condition evaluated in the destination project's space. Source line IDs cannot be carried in a template." rules: "{\"not\":{\"required\":[\"lineIds\"],\"properties\":{\"lineIds\":{\"minItems\":1}}}}" }];
+  repeated aster.common.v1.RecordQueryFieldSort fieldSorts = 18 [(aster.common.v1.member) = { description: "Shared ordering for list and board views, not combined with formulaSort." rules: "{\"minItems\":1,\"maxItems\":3}" }];
 }
 
 message SaveProjectTemplateDraft {

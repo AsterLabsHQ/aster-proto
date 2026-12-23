@@ -120,6 +120,7 @@ message SavedViewWritableFields {
   aster.common.v1.RecordQueryFormulaSort formulaSort = 15 [(aster.common.v1.member) = { description: "Saved formula ordering for the selected work item type. An explicit sort or formulaSort in a query or query export takes precedence." }];
   aster.common.v1.BusinessLineFilter businessLineFilter = 16 [(aster.common.v1.member) = { description: "Local line IDs must belong to this project's space. Shared views with local IDs are excluded when capturing a reusable project template." }];
   optional string groupFieldId = 17 [(aster.common.v1.member) = { description: "Optional select field to group the board of a single work item type." alias: "Id" }];
+  repeated aster.common.v1.RecordQueryFieldSort fieldSorts = 18 [(aster.common.v1.member) = { description: "Saved ordering for list and board views, not combined with formulaSort. An explicit sort, formulaSort or fieldSorts in a query or query export takes precedence. Tree and schedule queries keep their own order." rules: "{\"minItems\":1,\"maxItems\":3}" }];
 }
 
 message ViewRecycleBinPage {
@@ -256,6 +257,7 @@ message SavedViewMetadata {
   optional bool canDelete = 22 [(aster.common.v1.member) = { required: 8 description: "The caller can delete the view subject to existing module bindings." }];
   optional bool canManageAccess = 23 [(aster.common.v1.member) = { required: 9 description: "The caller can read and replace access settings on the shared view." }];
   optional bool stale = 24 [(aster.common.v1.member) = { description: "Some saved filters, formula ordering, columns, or grouping settings need review after project configuration changes." }];
+  repeated aster.common.v1.RecordQueryFieldSort fieldSorts = 25;
 }
 
 message ViewAccessMode {

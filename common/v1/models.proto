@@ -1116,6 +1116,31 @@ message RecordQueryFormulaSort {
   optional DirectionKind direction = 2 [(aster.common.v1.member) = { required: 2 }];
 }
 
+message RecordQueryFieldSort {
+  option (aster.common.v1.model) = { component: true description: "One sort key: a custom field or a built-in property. Custom fields need one\neffective work item type and a text, url, number, percentage, date, date_range,\nboolean, select or member kind. Formula fields use formulaSort. Options follow\ntheir configured order, members their display name, date ranges their start and\nthen their end, and false comes before true. Text is lowercased and compared by\nthe byte order of its first 128 characters. A value that is missing, empty or not\nreadable by the caller sorts last in both directions.\n" rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]}]}" };
+
+  enum PropertyKind {
+    PROPERTY_UNSPECIFIED = 0;
+    PROPERTY_TITLE = 1 [(aster.common.v1.spelling) = "title"];
+    PROPERTY_NUMBER = 2 [(aster.common.v1.spelling) = "number"];
+    PROPERTY_STATUS = 3 [(aster.common.v1.spelling) = "status"];
+    PROPERTY_CREATED_AT = 4 [(aster.common.v1.spelling) = "created_at"];
+    PROPERTY_UPDATED_AT = 5 [(aster.common.v1.spelling) = "updated_at"];
+    PROPERTY_START_DATE = 6 [(aster.common.v1.spelling) = "start_date"];
+    PROPERTY_DUE_DATE = 7 [(aster.common.v1.spelling) = "due_date"];
+  }
+
+  enum DirectionKind {
+    DIRECTION_UNSPECIFIED = 0;
+    DIRECTION_ASC = 1 [(aster.common.v1.spelling) = "asc"];
+    DIRECTION_DESC = 2 [(aster.common.v1.spelling) = "desc"];
+  }
+
+  optional string fieldId = 1 [(aster.common.v1.member) = { alias: "Id" }];
+  optional PropertyKind property = 2 [(aster.common.v1.member) = { description: "number is the project-local work item number. status follows todo, in_progress and done, then the order in the work item's workflow. start_date and due_date are the planned dates." }];
+  optional DirectionKind direction = 3 [(aster.common.v1.member) = { required: 1 }];
+}
+
 message RecordQueryFilter {
   option (aster.common.v1.model) = { component: true description: "One leaf or one nonempty logical group. At most four levels and 32 nodes.\nField predicates require exactly one effective type. Record queries and\nquery exports accept formula leaves with numeric, boolean, text, or date\nresults and use the operators for the corresponding scalar kind. Formula\npredicates only consider results the caller is authorized to read. The\nis_empty operator matches an authorized empty result, including an empty\nstring from a readable text formula.\nRecord queries, query exports and saved project views accept includeCurrentMember\nand relativeDate. Other filters reject them. Detail form, panorama column\nand metric filters also reject any_of, none_of, all_of, not_contains and within.\n" rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"all\"],\"not\":{\"anyOf\":[{\"required\":[\"any\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}]}},{\"required\":[\"any\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}]}},{\"required\":[\"fieldId\",\"operator\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"any\"]}]},\"if\":{\"properties\":{\"operator\":{\"enum\":[\"is_empty\",\"is_set\"]}}},\"then\":{\"not\":{\"anyOf\":[{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}]}},\"else\":{\"anyOf\":[{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}],\"not\":{\"required\":[\"value\",\"relativeDate\"]}}}]}" };
 

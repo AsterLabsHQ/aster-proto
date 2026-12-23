@@ -973,7 +973,7 @@ message RecordExportInput {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"not\":{\"required\":[\"query\",\"recordIds\"]},\"dependentRequired\":{\"omitUnavailable\":[\"recordIds\"]}}" };
 
   message QueryValue {
-    option (aster.common.v1.model) = { implicit_object: true rules: "{\"allOf\":[{\"not\":{\"anyOf\":[{\"required\":[\"cursor\"]},{\"required\":[\"limit\"]},{\"required\":[\"fieldIds\"]},{\"required\":[\"displayCode\"]}]}}]}" };
+    option (aster.common.v1.model) = { implicit_object: true rules: "{\"allOf\":[{\"not\":{\"anyOf\":[{\"required\":[\"cursor\"]},{\"required\":[\"limit\"]},{\"required\":[\"fieldIds\"]},{\"required\":[\"displayCode\"]},{\"required\":[\"includeTotal\"]}]}}]}" };
 
     RecordQueryInput recordQueryInput = 1 [(aster.common.v1.member) = { all_of: 1 }];
   }
@@ -993,7 +993,7 @@ message RecordExportInput {
 }
 
 message RecordQueryInput {
-  option (aster.common.v1.model) = { component: true description: "Formula predicates and formulaSort require a single effective type, which\ncan come from the query or the selected saved view. When using a formula\npredicate or formulaSort, the service computes values for at most 2000\nvisible candidates after applying eligible stored-field filters. Encoded\nformula operands are limited to 16 MiB in total. Exceeding either limit\nreturns formula_query_limit with HTTP 400. Use ordinary criteria such as\ndates, status, title, or other stored fields to narrow the query.\n" rules: "{\"additionalProperties\":false,\"not\":{\"required\":[\"sort\",\"formulaSort\"]}}" };
+  option (aster.common.v1.model) = { component: true description: "Formula predicates and formulaSort require a single effective type, which\ncan come from the query or the selected saved view. When using a formula\npredicate or formulaSort, the service computes values for at most 2000\nvisible candidates after applying eligible stored-field filters. Encoded\nformula operands are limited to 16 MiB in total. Exceeding either limit\nreturns formula_query_limit with HTTP 400. Use ordinary criteria such as\ndates, status, title, or other stored fields to narrow the query.\n" rules: "{\"additionalProperties\":false,\"not\":{\"anyOf\":[{\"required\":[\"sort\",\"formulaSort\"]},{\"required\":[\"sort\",\"fieldSorts\"]},{\"required\":[\"formulaSort\",\"fieldSorts\"]}]}}" };
 
   repeated aster.common.v1.Id typeIds = 1 [(aster.common.v1.member) = { rules: "{\"maxItems\":80}" }];
   repeated aster.common.v1.Id statusIds = 2 [(aster.common.v1.member) = { rules: "{\"maxItems\":80}" }];
@@ -1010,6 +1010,8 @@ message RecordQueryInput {
   aster.common.v1.RecordQueryFormulaSort formulaSort = 13 [(aster.common.v1.member) = { description: "Explicit sort by a formula field for this query." }];
   optional int64 limit = 14 [(aster.common.v1.member) = { rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
   optional string cursor = 15 [(aster.common.v1.member) = { description: "Use the same filters and sort as the previous page. Changes to the project configuration or saved view return stale_query_cursor. A business line directory revision change also expires cursors for routing-key or descendant filters. Changes to the ordered formula result set may also make a cursor stale." rules: "{\"maxLength\":4096}" }];
+  repeated aster.common.v1.RecordQueryFieldSort fieldSorts = 16 [(aster.common.v1.member) = { description: "Sort by up to three keys. The first key decides first. Equal keys use descending creation time and work item ID." rules: "{\"minItems\":1,\"maxItems\":3}" }];
+  optional bool includeTotal = 17 [(aster.common.v1.member) = { description: "Also count every work item that matches this query. The count can take longer than the page, so request it separately when the first page must be fast." rules: "{\"default\":false}" }];
 }
 
 message CrossProjectRecordQueryInput {
@@ -1145,6 +1147,7 @@ message RecordQueryPage {
   optional string viewRevision = 2 [(aster.common.v1.member) = { alias: "ProjectViewReadRevision" }];
   optional string nextCursor = 3;
   repeated aster.common.v1.WorkItemQuerySnapshot items = 4 [(aster.common.v1.member) = { required: 2 }];
+  optional int64 total = 5 [(aster.common.v1.member) = { description: "Present when includeTotal is true. The number of matching work items visible to the caller across all pages, counted in the same snapshot as items." rules: "{\"minimum\":0}" }];
 }
 
 message WorkItemSnapshot {
