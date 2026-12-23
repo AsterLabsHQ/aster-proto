@@ -14,6 +14,8 @@ func ValidateListRecordTransitionTargetsRequest(x *ListRecordTransitionTargetsRe
 	return x.ValidateAll()
 }
 
+func ValidateRankRecordsRequest(x *RankRecordsRequest) error { return x.ValidateAll() }
+
 func ValidatePreviewRecordBatchNodeActionRequest(x *PreviewRecordBatchNodeActionRequest) error {
 	return x.ValidateAll()
 }

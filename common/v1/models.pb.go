@@ -1763,6 +1763,7 @@ const (
 	RecordQueryFieldSort_PROPERTY_UPDATED_AT  RecordQueryFieldSort_PropertyKind = 5
 	RecordQueryFieldSort_PROPERTY_START_DATE  RecordQueryFieldSort_PropertyKind = 6
 	RecordQueryFieldSort_PROPERTY_DUE_DATE    RecordQueryFieldSort_PropertyKind = 7
+	RecordQueryFieldSort_PROPERTY_MANUAL      RecordQueryFieldSort_PropertyKind = 8
 )
 
 // Enum value maps for RecordQueryFieldSort_PropertyKind.
@@ -1776,6 +1777,7 @@ var (
 		5: "PROPERTY_UPDATED_AT",
 		6: "PROPERTY_START_DATE",
 		7: "PROPERTY_DUE_DATE",
+		8: "PROPERTY_MANUAL",
 	}
 	RecordQueryFieldSort_PropertyKind_value = map[string]int32{
 		"PROPERTY_UNSPECIFIED": 0,
@@ -1786,6 +1788,7 @@ var (
 		"PROPERTY_UPDATED_AT":  5,
 		"PROPERTY_START_DATE":  6,
 		"PROPERTY_DUE_DATE":    7,
+		"PROPERTY_MANUAL":      8,
 	}
 )
 
@@ -11471,11 +11474,11 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"\b_fieldIdB\f\n" +
 	"\n" +
-	"_direction\"\xe9\v\n" +
+	"_direction\"\xe5\f\n" +
 	"\x14RecordQueryFieldSort\x12'\n" +
-	"\afieldId\x18\x01 \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x00R\afieldId\x88\x01\x01\x12\x91\x02\n" +
-	"\bproperty\x18\x02 \x01(\x0e22.aster.common.v1.RecordQueryFieldSort.PropertyKindB\xbb\x01\xd2\xf3\x18\xb6\x01\x1a\xb3\x01number is the project-local work item number. status follows todo, in_progress and done, then the order in the work item's workflow. start_date and due_date are the planned dates.H\x01R\bproperty\x88\x01\x01\x12^\n" +
-	"\tdirection\x18\x03 \x01(\x0e23.aster.common.v1.RecordQueryFieldSort.DirectionKindB\x06\xd2\xf3\x18\x02\b\x01H\x02R\tdirection\x88\x01\x01\"\xa9\x02\n" +
+	"\afieldId\x18\x01 \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x00R\afieldId\x88\x01\x01\x12\xec\x02\n" +
+	"\bproperty\x18\x02 \x01(\x0e22.aster.common.v1.RecordQueryFieldSort.PropertyKindB\x96\x02\xd2\xf3\x18\x91\x02\x1a\x8e\x02number is the project-local work item number. status follows todo, in_progress and done, then the order in the work item's workflow. start_date and due_date are the planned dates. manual is the project's saved order, which rankRecords changes; new items come last in it.H\x01R\bproperty\x88\x01\x01\x12^\n" +
+	"\tdirection\x18\x03 \x01(\x0e23.aster.common.v1.RecordQueryFieldSort.DirectionKindB\x06\xd2\xf3\x18\x02\b\x01H\x02R\tdirection\x88\x01\x01\"\xca\x02\n" +
 	"\fPropertyKind\x12\x18\n" +
 	"\x14PROPERTY_UNSPECIFIED\x10\x00\x12\x1d\n" +
 	"\x0ePROPERTY_TITLE\x10\x01\x1a\t\xda\xf3\x18\x05title\x12\x1f\n" +
@@ -11489,7 +11492,9 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"updated_at\x12'\n" +
 	"\x13PROPERTY_START_DATE\x10\x06\x1a\x0e\xda\xf3\x18\n" +
 	"start_date\x12#\n" +
-	"\x11PROPERTY_DUE_DATE\x10\a\x1a\f\xda\xf3\x18\bdue_date\"d\n" +
+	"\x11PROPERTY_DUE_DATE\x10\a\x1a\f\xda\xf3\x18\bdue_date\x12\x1f\n" +
+	"\x0fPROPERTY_MANUAL\x10\b\x1a\n" +
+	"\xda\xf3\x18\x06manual\"d\n" +
 	"\rDirectionKind\x12\x19\n" +
 	"\x15DIRECTION_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\rDIRECTION_ASC\x10\x01\x1a\a\xda\xf3\x18\x03asc\x12\x1c\n" +

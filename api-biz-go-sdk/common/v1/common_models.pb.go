@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/v1/models.proto sha256: dbb37675761a96d6ce5d8ff2af40c1b142580932f4e4ac7febc90fa64111282c
+// common/v1/models.proto sha256: 80fa5f2f33db3c384861f3141b7c18267b17182fb133a0d5472c3017b21c4a66
 // source: api-biz-go-sdk/common/v1/common_models.proto
 
 package commonv1
@@ -398,6 +398,7 @@ const RecordQueryFieldSort_PROPERTY_CREATED_AT = v1.RecordQueryFieldSort_PROPERT
 const RecordQueryFieldSort_PROPERTY_UPDATED_AT = v1.RecordQueryFieldSort_PROPERTY_UPDATED_AT
 const RecordQueryFieldSort_PROPERTY_START_DATE = v1.RecordQueryFieldSort_PROPERTY_START_DATE
 const RecordQueryFieldSort_PROPERTY_DUE_DATE = v1.RecordQueryFieldSort_PROPERTY_DUE_DATE
+const RecordQueryFieldSort_PROPERTY_MANUAL = v1.RecordQueryFieldSort_PROPERTY_MANUAL
 
 var RecordQueryFieldSort_PropertyKind_name = v1.RecordQueryFieldSort_PropertyKind_name
 var RecordQueryFieldSort_PropertyKind_value = v1.RecordQueryFieldSort_PropertyKind_value

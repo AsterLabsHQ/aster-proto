@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: 431eb2ce86b7b2fb34eeadb7bbdaa3514c8fbcc4fb5fcbb0bc70dcf116df8a3a
+// business/workitem/v1/models.proto sha256: 41c46d050275fed10d095317979ecdb9e0a800d76ac1c4b100573768fda3fe95
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -297,6 +297,8 @@ type ProjectCrossSpaceFieldBindings = v1.ProjectCrossSpaceFieldBindings
 type CrossSpaceCandidateField = v1.CrossSpaceCandidateField
 type MyWorkPage = v1.MyWorkPage
 type RecordBatchTransitionInput = v1.RecordBatchTransitionInput
+type RecordPlacement = v1.RecordPlacement
+type RecordRankInput = v1.RecordRankInput
 type RecordBatchTransitionItem = v1.RecordBatchTransitionItem
 type RecordTransitionTargetsInput = v1.RecordTransitionTargetsInput
 type RecordTransitionTargets = v1.RecordTransitionTargets

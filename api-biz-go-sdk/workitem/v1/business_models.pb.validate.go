@@ -110,6 +110,10 @@ func ValidateRecordBatchTransitionInput(x *RecordBatchTransitionInput) error {
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateRecordPlacement(x *RecordPlacement) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordRankInput(x *RecordRankInput) error { return sdk.Validate(x, false, true) }
+
 func ValidateRecordBatchTransitionItem(x *RecordBatchTransitionItem) error {
 	return sdk.Validate(x, false, true)
 }
