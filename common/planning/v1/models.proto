@@ -21,7 +21,7 @@ message PlanActivityRevision {
 }
 
 message ScheduleRevision {
-  option (aster.common.v1.model) = { component: true description: "Opaque proof for an exact task or workflow node edit. Read scheduleRevision from the target\nactivity on the plan or its scheduling scope and send it unchanged as expectedScheduleRevision\nwith the same schedule in preview and apply. It binds the member, tenant, project, plan root,\nactivity, workflow, settings, calendar and the plan's scheduling inputs, including durations,\ndependencies and task-to-node bindings. Changes to unrelated custom fields do not invalidate it.\nA stale draft returns 409 stale_record_plan_schedule_draft. Reload before previewing again.\nThis proof grants no permissions. Both preview and apply require current authority.\n" layout: VALUE };
+  option (aster.common.v1.model) = { component: true description: "Opaque proof for an exact task or workflow node edit. Read scheduleRevision from the target\nactivity on the plan or its scheduling scope and send it unchanged as expectedScheduleRevision\nwith the same schedule in preview and apply. It binds the member, tenant, project, plan root,\nactivity, workflow, settings, calendar and the plan's scheduling inputs, including durations,\ndependencies and task-to-node bindings. Changes to unrelated custom fields do not invalidate it.\nA stale draft returns 409 stale_record_plan_schedule_draft. Reload before previewing again.\nThis proof grants no permissions. Both preview and apply require current authority. For a caller\nwithout full scheduling authority, it covers only the activities and links that they can see.\n" layout: VALUE };
 
   optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[a-f0-9]{64}$\"}" }];
 }
@@ -784,7 +784,7 @@ message RecordPlan {
     optional string recordId = 3 [(aster.common.v1.member) = { required: 2 alias: "WorkItemId" }];
     optional string recordRevision = 4 [(aster.common.v1.member) = { description: "Caller-scoped revision of a work item or task. Node rows omit this property." alias: "WorkItemRevision" }];
     optional string activityRevision = 5 [(aster.common.v1.member) = { description: "Caller-scoped revision used to edit this activity's dependencies and cross-project date rules." alias: "PlanActivityRevision" }];
-    optional string scheduleRevision = 6 [(aster.common.v1.member) = { description: "Issued only for tasks and nodes in a complete plan with full scheduling authority." alias: "ScheduleRevision" }];
+    optional string scheduleRevision = 6 [(aster.common.v1.member) = { description: "Present on tasks and nodes whose dates the caller may change. Absent when the plan is truncated." alias: "ScheduleRevision" }];
     optional string nodeId = 7 [(aster.common.v1.member) = { alias: "Id" }];
     optional string milestoneId = 8 [(aster.common.v1.member) = { alias: "Id" }];
     optional bool isMilestone = 9 [(aster.common.v1.member) = { description: "Present as true for a milestone in the pinned workflow. Its row keeps kind node and the node activity ID." }];

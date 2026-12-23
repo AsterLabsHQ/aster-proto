@@ -198,6 +198,29 @@
       "description": "The direct transitions of each requested item."
     }
   },
+  "listRecordCapabilities": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "List what the caller may do with work items",
+    "description": "Answers for up to 100 items which actions the caller may use and which custom fields they may change, with the rules of the commands themselves. A table can call this for the rows that it shows, to open only editable cells. The answer changes nothing and reserves nothing. A command checks again, and it can still refuse because of values, workflow conditions or newer changes. Browser session requests require the current CSRF token.\n",
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The capabilities of the caller for each requested item."
+    }
+  },
   "rankRecords": {
     "tags": [
       "Records"

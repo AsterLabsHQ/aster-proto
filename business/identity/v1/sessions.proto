@@ -202,6 +202,7 @@ message GetSignInMethodsRequest {}
 
 message GetSignInMethodsReply {
   optional bool password = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional string tenantName = 2 [(aster.common.v1.member) = { required: 2 description: "The name of the organization at this address, for the sign-in page." }];
 }
 
 message GetMemberSessionRequest {}

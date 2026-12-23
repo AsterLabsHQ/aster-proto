@@ -581,6 +581,39 @@ message RecordGroup {
   optional int64 count = 2 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":1}" }];
 }
 
+message RecordCapabilitiesInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated aster.common.v1.WorkItemId recordIds = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minItems\":1,\"maxItems\":100,\"uniqueItems\":true}" }];
+}
+
+message RecordCapabilities {
+  option (aster.common.v1.model) = { component: true };
+
+  optional int64 configRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
+  repeated RecordCapabilityItem items = 2 [(aster.common.v1.member) = { required: 2 description: "One entry for each requested ID, in request order." }];
+}
+
+message RecordCapabilityItem {
+  option (aster.common.v1.model) = { component: true };
+
+  enum ActionKind {
+    ACTION_UNSPECIFIED = 0;
+    ACTION_UPDATE = 1 [(aster.common.v1.spelling) = "update"];
+    ACTION_BATCH_UPDATE = 2 [(aster.common.v1.spelling) = "batchUpdate"];
+    ACTION_TRANSITION = 3 [(aster.common.v1.spelling) = "transition"];
+    ACTION_ARCHIVE = 4 [(aster.common.v1.spelling) = "archive"];
+    ACTION_DELETE = 5 [(aster.common.v1.spelling) = "delete"];
+    ACTION_EXPORT = 6 [(aster.common.v1.spelling) = "export"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string code = 2 [(aster.common.v1.member) = { description: "Present as record_not_found when the item does not exist or is not visible." }];
+  optional string message = 3;
+  repeated ActionKind actions = 4 [(aster.common.v1.member) = { required: 2 description: "What the caller may do with the item. An item with a node workflow never lists transition, because node commands move it." rules: "{\"uniqueItems\":true}" }];
+  repeated string writableFieldIds = 5 [(aster.common.v1.member) = { required: 3 description: "Custom fields that the caller may change on this item, in the order of its type. Empty when update is not listed." }];
+}
+
 message RecordTransitionTargetsInput {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
 
