@@ -1021,7 +1021,7 @@ message RecordRecycleBinRestoreInput {
 }
 
 message RecordCommentBody {
-  option (aster.common.v1.model) = { component: true description: "Markdown source, 1 to 16000 UTF-8 bytes after trimming outer whitespace. Internal line breaks and tabs are retained. The NUL character is disallowed." layout: VALUE };
+  option (aster.common.v1.model) = { component: true description: "Markdown source, 1 to 16000 UTF-8 bytes after trimming outer whitespace. Internal line breaks and tabs are retained. The NUL character is disallowed. Write a mention as the Markdown link [name](aster:member/<member ID>) and list the same member in mentionMemberIds. The server does not read mentions from the text, and it notifies only the listed members." layout: VALUE };
 
   optional string value = 1 [(aster.common.v1.member) = { rules: "{\"minLength\":1}" }];
 }
