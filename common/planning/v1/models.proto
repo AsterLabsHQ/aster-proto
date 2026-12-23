@@ -537,7 +537,7 @@ message RecordPlanSchedulePreview {
 
   optional string previewHash = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"pattern\":\"^[a-f0-9]{64}$\"}" }];
   optional int64 calendarRevision = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkCalendarRevision" }];
-  optional int64 planRevision = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minimum\":0}" }];
+  optional int64 planRevision = 3 [(aster.common.v1.member) = { required: 3 description: "Always 0 for a caller without full scheduling authority." rules: "{\"minimum\":0}" }];
   repeated RecordPlanScheduleItem items = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"maxItems\":551}" }];
 }
 
@@ -585,7 +585,7 @@ message RecordPlanScheduleApplyResult {
   option (aster.common.v1.model) = { component: true };
 
   optional int64 calendarRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkCalendarRevision" }];
-  optional int64 planRevision = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":0}" }];
+  optional int64 planRevision = 2 [(aster.common.v1.member) = { required: 2 description: "Always 0 for a caller without full scheduling authority." rules: "{\"minimum\":0}" }];
   optional int64 changedCount = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minimum\":0,\"maximum\":551}" }];
   optional string applicationId = 4 [(aster.common.v1.member) = { description: "Receipt for undoing a successful application. Present only on apply when at least one activity changed." rules: "{\"format\":\"uuid\"}" }];
 }
