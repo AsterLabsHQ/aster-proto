@@ -4734,6 +4734,8 @@ type RecordScheduleDependency struct {
 	Source         *RecordScheduleDependency_SourceKind `protobuf:"varint,4,opt,name=source,proto3,enum=aster.insights.v1.RecordScheduleDependency_SourceKind,oneof" json:"source,omitempty"`
 	OffsetWorkdays *int64                               `protobuf:"varint,5,opt,name=offsetWorkdays,proto3,oneof" json:"offsetWorkdays,omitempty"`
 	ScheduleLinked *bool                                `protobuf:"varint,6,opt,name=scheduleLinked,proto3,oneof" json:"scheduleLinked,omitempty"`
+	Violated       *bool                                `protobuf:"varint,7,opt,name=violated,proto3,oneof" json:"violated,omitempty"`
+	Critical       *bool                                `protobuf:"varint,8,opt,name=critical,proto3,oneof" json:"critical,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -4806,6 +4808,20 @@ func (x *RecordScheduleDependency) GetOffsetWorkdays() int64 {
 func (x *RecordScheduleDependency) GetScheduleLinked() bool {
 	if x != nil && x.ScheduleLinked != nil {
 		return *x.ScheduleLinked
+	}
+	return false
+}
+
+func (x *RecordScheduleDependency) GetViolated() bool {
+	if x != nil && x.Violated != nil {
+		return *x.Violated
+	}
+	return false
+}
+
+func (x *RecordScheduleDependency) GetCritical() bool {
+	if x != nil && x.Critical != nil {
+		return *x.Critical
 	}
 	return false
 }
@@ -6416,11 +6432,11 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"_startDateB\n" +
 	"\n" +
-	"\b_endDate\"\xb3\x05\n" +
+	"\b_endDate\"\xcf\x06\n" +
 	"\x12RecordSchedulePage\x12a\n" +
 	"\x14recordTreePageFields\x18\x01 \x01(\v2%.aster.common.v1.RecordTreePageFieldsB\x06\xd2\xf3\x18\x02(\x01R\x14recordTreePageFields\x12S\n" +
-	"\x04bars\x18\x02 \x03(\v2$.aster.insights.v1.RecordScheduleBarB\x19\xd2\xf3\x18\x15\b\x01\"\x11{\"maxItems\":2000}R\x04bars\x12\xf2\x01\n" +
-	"\bpeerBars\x18\x03 \x03(\v2$.aster.insights.v1.RecordScheduleBarB\xaf\x01\xd2\xf3\x18\xaa\x01\b\x02\x1a\x92\x01Readable in-window bars directly connected to this page. Each peer activity counts toward the overall limit of 2000 displayed rows and activities.\"\x11{\"maxItems\":2000}R\bpeerBars\x12W\n" +
+	"\x04bars\x18\x02 \x03(\v2$.aster.insights.v1.RecordScheduleBarB\x19\xd2\xf3\x18\x15\b\x01\"\x11{\"maxItems\":2000}R\x04bars\x12\x8e\x03\n" +
+	"\bpeerBars\x18\x03 \x03(\v2$.aster.insights.v1.RecordScheduleBarB\xcb\x02\xd2\xf3\x18\xc6\x02\b\x02\x1a\xae\x02Readable bars at the other end of a dependency of this page: in-window activities of other projects, and activities of the page's own plans that lie outside the window or belong to a row that is not on this page. Each peer activity counts toward the overall limit of 2000 displayed rows and activities.\"\x11{\"maxItems\":2000}R\bpeerBars\x12W\n" +
 	"\fdependencies\x18\x04 \x03(\v2+.aster.insights.v1.RecordScheduleDependencyB\x06\xd2\xf3\x18\x02\b\x03R\fdependencies\x12n\n" +
 	"\rcriticalPaths\x18\x05 \x03(\v2-.aster.insights.v1.RecordScheduleCriticalPathB\x19\xd2\xf3\x18\x15\b\x04\"\x11{\"maxItems\":2000}R\rcriticalPaths:'\xca\xf3\x18#\b\x01*\x1f{\"unevaluatedProperties\":false}\"\x9e\f\n" +
 	"\x11RecordScheduleBar\x12-\n" +
@@ -6492,14 +6508,16 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"_projectIdB\r\n" +
 	"\v_planRootIdB\r\n" +
-	"\v_activityId\"\xeb\x06\n" +
+	"\v_activityId\"\x94\r\n" +
 	"\x18RecordScheduleDependency\x12S\n" +
 	"\vpredecessor\x18\x01 \x01(\v2).aster.insights.v1.RecordScheduleEndpointB\x06\xd2\xf3\x18\x02\b\x01R\vpredecessor\x12I\n" +
-	"\x06target\x18\x02 \x01(\v2).aster.insights.v1.RecordScheduleEndpointB\x06\xd2\xf3\x18\x02\b\x02R\x06target\x12U\n" +
-	"\x04kind\x18\x03 \x01(\x0e24.aster.insights.v1.RecordScheduleDependency.KindKindB\x06\xd2\xf3\x18\x02\b\x03H\x00R\x04kind\x88\x01\x01\x12[\n" +
-	"\x06source\x18\x04 \x01(\x0e26.aster.insights.v1.RecordScheduleDependency.SourceKindB\x06\xd2\xf3\x18\x02\b\x04H\x01R\x06source\x88\x01\x01\x12H\n" +
-	"\x0eoffsetWorkdays\x18\x05 \x01(\x03B\x1b\xd2\xf3\x18\x17b\x15PlanRuleWorkdayOffsetH\x02R\x0eoffsetWorkdays\x88\x01\x01\x12+\n" +
-	"\x0escheduleLinked\x18\x06 \x01(\bH\x03R\x0escheduleLinked\x88\x01\x01\"\xaf\x01\n" +
+	"\x06target\x18\x02 \x01(\v2).aster.insights.v1.RecordScheduleEndpointB\x06\xd2\xf3\x18\x02\b\x02R\x06target\x12\xde\x01\n" +
+	"\x04kind\x18\x03 \x01(\x0e24.aster.insights.v1.RecordScheduleDependency.KindKindB\x8e\x01\xd2\xf3\x18\x89\x01\b\x03\x1a\x84\x01A dependency is finish_to_start or finish_to_finish, the two kinds that can be written. start_to_finish occurs only for a date rule.H\x00R\x04kind\x88\x01\x01\x12\xf3\x01\n" +
+	"\x06source\x18\x04 \x01(\x0e26.aster.insights.v1.RecordScheduleDependency.SourceKindB\x9d\x01\xd2\xf3\x18\x98\x01\b\x04\x1a\x93\x01dependency is a task or activity dependency. date_rule is a date rule between projects from a start to a finish; other date rules are not returned.H\x01R\x06source\x88\x01\x01\x12\x89\x01\n" +
+	"\x0eoffsetWorkdays\x18\x05 \x01(\x03B\\\xd2\xf3\x18X\x1a?Distance that a date rule requires. A dependency has no offset.b\x15PlanRuleWorkdayOffsetH\x02R\x0eoffsetWorkdays\x88\x01\x01\x12+\n" +
+	"\x0escheduleLinked\x18\x06 \x01(\bH\x03R\x0escheduleLinked\x88\x01\x01\x12~\n" +
+	"\bviolated\x18\a \x01(\bB]\xd2\xf3\x18Y\b\x05\x1aUThe dates of the two bars break the link, counted in workdays of the tenant calendar.H\x04R\bviolated\x88\x01\x01\x12\xc5\x01\n" +
+	"\bcritical\x18\b \x01(\bB\xa3\x01\xd2\xf3\x18\x9e\x01\b\x06\x1a\x99\x01Both bars are on the critical path and the link leaves no slack between them. Always false for a date rule and for a dependency that does not move dates.H\x05R\bcritical\x88\x01\x01\"\xaf\x01\n" +
 	"\bKindKind\x12\x14\n" +
 	"\x10KIND_UNSPECIFIED\x10\x00\x12-\n" +
 	"\x14KIND_FINISH_TO_START\x10\x01\x1a\x13\xda\xf3\x18\x0ffinish_to_start\x12/\n" +
@@ -6510,11 +6528,13 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\x12SOURCE_UNSPECIFIED\x10\x00\x12%\n" +
 	"\x11SOURCE_DEPENDENCY\x10\x01\x1a\x0e\xda\xf3\x18\n" +
 	"dependency\x12#\n" +
-	"\x10SOURCE_DATE_RULE\x10\x02\x1a\r\xda\xf3\x18\tdate_rule:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\a\n" +
+	"\x10SOURCE_DATE_RULE\x10\x02\x1a\r\xda\xf3\x18\tdate_rule:\x87\x01\xca\xf3\x18\x82\x01\b\x01\"^One link between two returned bars. Predecessor, target, kind and source together identify it.*\x1e{\"additionalProperties\":false}B\a\n" +
 	"\x05_kindB\t\n" +
 	"\a_sourceB\x11\n" +
 	"\x0f_offsetWorkdaysB\x11\n" +
-	"\x0f_scheduleLinked\"\xd8\x02\n" +
+	"\x0f_scheduleLinkedB\v\n" +
+	"\t_violatedB\v\n" +
+	"\t_critical\"\xd8\x02\n" +
 	"\x1aRecordScheduleCriticalPath\x12-\n" +
 	"\tprojectId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x127\n" +

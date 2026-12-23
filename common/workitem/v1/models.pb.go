@@ -12128,10 +12128,10 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\b_message:]\xca\xf3\x18Y\b\x01*U{\"if\":{\"properties\":{\"canApply\":{\"const\":true}}},\"then\":{\"required\":[\"previewHash\"]}}B\x11\n" +
 	"\x0f_configRevisionB\v\n" +
 	"\t_canApplyB\x0e\n" +
-	"\f_previewHash\"\xc1\r\n" +
+	"\f_previewHash\"\xc2\r\n" +
 	"\x11RecordExportInput\x12E\n" +
-	"\x05query\x18\x01 \x01(\v2/.aster.workitem.v1.RecordExportInput.QueryValueR\x05query\x12q\n" +
-	"\trecordIds\x18\x02 \x03(\v2\x1b.aster.common.v1.WorkItemIdB6\xd2\xf3\x182\"0{\"minItems\":1,\"maxItems\":500,\"uniqueItems\":true}R\trecordIds\x12\xa7\x01\n" +
+	"\x05query\x18\x01 \x01(\v2/.aster.workitem.v1.RecordExportInput.QueryValueR\x05query\x12r\n" +
+	"\trecordIds\x18\x02 \x03(\v2\x1b.aster.common.v1.WorkItemIdB7\xd2\xf3\x183\"1{\"minItems\":1,\"maxItems\":5000,\"uniqueItems\":true}R\trecordIds\x12\xa7\x01\n" +
 	"\x0fomitUnavailable\x18\x03 \x01(\bBx\xd2\xf3\x18t\x1arWith recordIds, omit unavailable or unauthorized items. The default fails if any selected item cannot be exported.H\x00R\x0fomitUnavailable\x88\x01\x01\x12\xf5\x02\n" +
 	"\acolumns\x18\x04 \x03(\v2\x13.aster.common.v1.IdB\xc5\x02\xd2\xf3\x18\xc0\x02\x1a\x8c\x02Columns in export order. Built-in columns include __id, __title, __type, __status, __parent, __assignees and __schedule. Relation columns use __relation.<relationId> or __relation_reverse.<relationId>. Other columns are custom field IDs. Omit columns for __title only.\"/{\"minItems\":1,\"maxItems\":84,\"uniqueItems\":true}R\acolumns\x12z\n" +
 	"\x06format\x18\x05 \x01(\x0e2/.aster.workitem.v1.RecordExportInput.FormatKindB,\xd2\xf3\x18(\x1a\x13Export file format.\"\x11{\"default\":\"csv\"}H\x01R\x06format\x88\x01\x01\x12\xf6\x01\n" +

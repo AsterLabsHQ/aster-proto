@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/workitem/v1/models.proto sha256: ba6c4a515effce611ef1f9233260c9090e1f0a621ed99eb4485dbca3a301567f
+// common/workitem/v1/models.proto sha256: 8023328d6d3709595537a76d90959564aa23926fe3f931af66df27a0e52bc30c
 // source: api-biz-go-sdk/workitem/v1/common_models.proto
 
 package workitemv1

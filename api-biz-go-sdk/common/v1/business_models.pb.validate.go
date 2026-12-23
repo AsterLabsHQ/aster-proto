@@ -210,6 +210,10 @@ func ValidateProjectViewScheduleSettings(x *ProjectViewScheduleSettings) error {
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateProjectViewCalendarSettings(x *ProjectViewCalendarSettings) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateProjectViewScheduleLevel(x *ProjectViewScheduleLevel) error {
 	return sdk.Validate(x, false, true)
 }

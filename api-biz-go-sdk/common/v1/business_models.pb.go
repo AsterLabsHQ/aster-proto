@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/common/v1/models.proto sha256: f8ba915b32a7678438d48a8492408e8aa3ec5070b1d76b10b62fd1fbc5ff29c9
+// business/common/v1/models.proto sha256: 12b5314551e4f3b0fc4462b3bb48ea9142ade6a9982e4c6e58c6a5e58f8636fe
 // source: api-biz-go-sdk/common/v1/business_models.proto
 
 package commonv1
@@ -343,6 +343,16 @@ const ProjectDetailMetricSource_DIRECTION_REVERSE = v1.ProjectDetailMetricSource
 var ProjectDetailMetricSource_DirectionKind_name = v1.ProjectDetailMetricSource_DirectionKind_name
 var ProjectDetailMetricSource_DirectionKind_value = v1.ProjectDetailMetricSource_DirectionKind_value
 
+type ProjectViewScheduleSettings_LayoutKind = v1.ProjectViewScheduleSettings_LayoutKind
+
+const ProjectViewScheduleSettings_LAYOUT_UNSPECIFIED = v1.ProjectViewScheduleSettings_LAYOUT_UNSPECIFIED
+const ProjectViewScheduleSettings_LAYOUT_TABLE = v1.ProjectViewScheduleSettings_LAYOUT_TABLE
+const ProjectViewScheduleSettings_LAYOUT_GANTT = v1.ProjectViewScheduleSettings_LAYOUT_GANTT
+const ProjectViewScheduleSettings_LAYOUT_CALENDAR = v1.ProjectViewScheduleSettings_LAYOUT_CALENDAR
+
+var ProjectViewScheduleSettings_LayoutKind_name = v1.ProjectViewScheduleSettings_LayoutKind_name
+var ProjectViewScheduleSettings_LayoutKind_value = v1.ProjectViewScheduleSettings_LayoutKind_value
+
 type ProjectViewScheduleNodeFilter_StatusesItemValue_ValueKind = v1.ProjectViewScheduleNodeFilter_StatusesItemValue_ValueKind
 
 const ProjectViewScheduleNodeFilter_StatusesItemValue_VALUE_UNSPECIFIED = v1.ProjectViewScheduleNodeFilter_StatusesItemValue_VALUE_UNSPECIFIED
@@ -511,6 +521,7 @@ type ProjectDetailMetricSource = v1.ProjectDetailMetricSource
 type ProjectTreeViewSettings = v1.ProjectTreeViewSettings
 type ProjectTreeViewLevel = v1.ProjectTreeViewLevel
 type ProjectViewScheduleSettings = v1.ProjectViewScheduleSettings
+type ProjectViewCalendarSettings = v1.ProjectViewCalendarSettings
 type ProjectViewScheduleLevel = v1.ProjectViewScheduleLevel
 type ProjectViewScheduleNodeFilter = v1.ProjectViewScheduleNodeFilter
 type RecordTreeSort = v1.RecordTreeSort
