@@ -5195,7 +5195,7 @@ const file_business_planning_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"_directionB\x10\n" +
 	"\x0e_containNodeIdB\x12\n" +
-	"\x10_milestoneNodeId\"\xe7\r\n" +
+	"\x10_milestoneNodeId\"\xfd\x0e\n" +
 	"\x18RecordPlanScheduleChange\x121\n" +
 	"\x05rowId\x18\x01 \x01(\tB\x16\xd2\xf3\x18\x12\b\x01b\x0ePlanActivityIdH\x00R\x05rowId\x88\x01\x01\x12\xf9\x01\n" +
 	"\x04date\x18\x02 \x01(\tB\xdf\x01\xd2\xf3\x18\xda\x01\x1a\xc4\x01Exact requested start for forward or finish for backward. Use a workday. Without an anchor or an existing date in the selected direction, a planned-duration change updates only the saved duration.\"\x11{\"format\":\"date\"}H\x01R\x04date\x88\x01\x01\x12\xf3\x01\n" +
@@ -5205,7 +5205,7 @@ const file_business_planning_v1_models_proto_rawDesc = "" +
 	"keepRowIds\x18\x05 \x03(\v2\x1f.aster.common.v1.PlanActivityIdB\x8e\x02\xd2\xf3\x18\x89\x02\x1a\xe1\x01Other activities in the affected set, including activities reached through configured node and child-task date constraints. Preserve their current start and finish workdays when those dates satisfy the scheduling constraints.\"#{\"maxItems\":550,\"uniqueItems\":true}R\n" +
 	"keepRowIds\x12N\n" +
 	"\bschedule\x18\x06 \x01(\v22.aster.planning.v1.RecordPlanScheduleExactScheduleR\bschedule\x12W\n" +
-	"\x18expectedScheduleRevision\x18\a \x01(\tB\x16\xd2\xf3\x18\x12b\x10ScheduleRevisionH\x03R\x18expectedScheduleRevision\x88\x01\x01:\x8e\x04\xca\xf3\x18\x89\x04\b\x01*\x84\x04{\"additionalProperties\":false,\"oneOf\":[{\"anyOf\":[{\"required\":[\"date\"]},{\"required\":[\"workdays\"]}],\"not\":{\"anyOf\":[{\"required\":[\"plannedDuration\"]},{\"required\":[\"schedule\"]},{\"required\":[\"expectedScheduleRevision\"]}]}},{\"required\":[\"plannedDuration\"],\"not\":{\"anyOf\":[{\"required\":[\"workdays\"]},{\"required\":[\"schedule\"]},{\"required\":[\"expectedScheduleRevision\"]}]}},{\"required\":[\"schedule\",\"expectedScheduleRevision\"],\"not\":{\"anyOf\":[{\"required\":[\"date\"]},{\"required\":[\"workdays\"]},{\"required\":[\"plannedDuration\"]}]}}]}B\b\n" +
+	"\x18expectedScheduleRevision\x18\a \x01(\tB\x16\xd2\xf3\x18\x12b\x10ScheduleRevisionH\x03R\x18expectedScheduleRevision\x88\x01\x01:\xa4\x05\xca\xf3\x18\x9f\x05\b\x01\"\x93\x01Moves or resizes one activity. The estimates of all moved activities stay as they are, except that schedule replaces the estimate of this activity.*\x84\x04{\"additionalProperties\":false,\"oneOf\":[{\"anyOf\":[{\"required\":[\"date\"]},{\"required\":[\"workdays\"]}],\"not\":{\"anyOf\":[{\"required\":[\"plannedDuration\"]},{\"required\":[\"schedule\"]},{\"required\":[\"expectedScheduleRevision\"]}]}},{\"required\":[\"plannedDuration\"],\"not\":{\"anyOf\":[{\"required\":[\"workdays\"]},{\"required\":[\"schedule\"]},{\"required\":[\"expectedScheduleRevision\"]}]}},{\"required\":[\"schedule\",\"expectedScheduleRevision\"],\"not\":{\"anyOf\":[{\"required\":[\"date\"]},{\"required\":[\"workdays\"]},{\"required\":[\"plannedDuration\"]}]}}]}B\b\n" +
 	"\x06_rowIdB\a\n" +
 	"\x05_dateB\v\n" +
 	"\t_workdaysB\x1b\n" +

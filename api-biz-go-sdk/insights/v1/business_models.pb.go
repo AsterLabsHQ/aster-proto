@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/insights/v1/models.proto sha256: 132101946eb45f22b86d178ebd3b5b43d4de76b91f11bb5a436baa0bccfa40bd
+// business/insights/v1/models.proto sha256: d16be1fb83640fdd0cea47ffadf06f9a2e8019ce38ce38671ee34aadab60d834
 // source: api-biz-go-sdk/insights/v1/business_models.proto
 
 package insightsv1
@@ -258,6 +258,16 @@ const PanoramaWorkloadTimelineItem_SCHEDULE_STATUS_UNSCHEDULED = v1.PanoramaWork
 
 var PanoramaWorkloadTimelineItem_ScheduleStatusKind_name = v1.PanoramaWorkloadTimelineItem_ScheduleStatusKind_name
 var PanoramaWorkloadTimelineItem_ScheduleStatusKind_value = v1.PanoramaWorkloadTimelineItem_ScheduleStatusKind_value
+
+type PanoramaWorkloadTimelineItem_StatusCategoryKind = v1.PanoramaWorkloadTimelineItem_StatusCategoryKind
+
+const PanoramaWorkloadTimelineItem_STATUS_CATEGORY_UNSPECIFIED = v1.PanoramaWorkloadTimelineItem_STATUS_CATEGORY_UNSPECIFIED
+const PanoramaWorkloadTimelineItem_STATUS_CATEGORY_TODO = v1.PanoramaWorkloadTimelineItem_STATUS_CATEGORY_TODO
+const PanoramaWorkloadTimelineItem_STATUS_CATEGORY_IN_PROGRESS = v1.PanoramaWorkloadTimelineItem_STATUS_CATEGORY_IN_PROGRESS
+const PanoramaWorkloadTimelineItem_STATUS_CATEGORY_DONE = v1.PanoramaWorkloadTimelineItem_STATUS_CATEGORY_DONE
+
+var PanoramaWorkloadTimelineItem_StatusCategoryKind_name = v1.PanoramaWorkloadTimelineItem_StatusCategoryKind_name
+var PanoramaWorkloadTimelineItem_StatusCategoryKind_value = v1.PanoramaWorkloadTimelineItem_StatusCategoryKind_value
 
 type PanoramaWorkloadTimelineNodeTask_ScheduleStatusKind = v1.PanoramaWorkloadTimelineNodeTask_ScheduleStatusKind
 

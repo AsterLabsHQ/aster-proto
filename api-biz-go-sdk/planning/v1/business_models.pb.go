@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/planning/v1/models.proto sha256: e9c5ed5e5a7f0c97715a205b0f9fdedab9ed35eb1e644f70785fcb5443129f6e
+// business/planning/v1/models.proto sha256: 8315f6e5166c6394deb81d85adfcb217523e06253d7eec171763711b5d990513
 // source: api-biz-go-sdk/planning/v1/business_models.proto
 
 package planningv1
