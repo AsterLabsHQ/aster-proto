@@ -1073,11 +1073,27 @@ message ProjectTreeViewLevel {
 message ProjectViewScheduleSettings {
   option (aster.common.v1.model) = { component: true description: "Enables the schedule projection for a saved list or tree view. Omission on a replaceCriteria update removes it." rules: "{\"additionalProperties\":false}" };
 
+  enum LayoutKind {
+    LAYOUT_UNSPECIFIED = 0;
+    LAYOUT_TABLE = 1 [(aster.common.v1.spelling) = "table"];
+    LAYOUT_GANTT = 2 [(aster.common.v1.spelling) = "gantt"];
+    LAYOUT_CALENDAR = 3 [(aster.common.v1.spelling) = "calendar"];
+  }
+
   repeated Id columns = 1 [(aster.common.v1.member) = { description: "Schedule-specific display columns. Omission uses the default eligible columns and an empty array displays title only." rules: "{\"maxItems\":84,\"uniqueItems\":true}" }];
   repeated ProjectViewScheduleLevel levels = 2 [(aster.common.v1.member) = { description: "Schedule display columns for unique levels within the configured tree. List views have no level overrides." rules: "{\"maxItems\":9}" }];
   ProjectViewScheduleNodeFilter nodeFilter = 3;
   optional bool showTasks = 4 [(aster.common.v1.member) = { rules: "{\"default\":false}" }];
   optional bool showDependencies = 5 [(aster.common.v1.member) = { rules: "{\"default\":false}" }];
+  optional LayoutKind layout = 6 [(aster.common.v1.member) = { description: "Layout that opens first. table shows the list or tree. An update without replaceCriteria keeps the saved layout if this is omitted." rules: "{\"default\":\"table\"}" }];
+  ProjectViewCalendarSettings calendar = 7 [(aster.common.v1.member) = { description: "Omit to place work items by their schedule dates. An update without replaceCriteria keeps the saved calendar if this is omitted. A response omits it if the caller cannot read one of the fields." }];
+}
+
+message ProjectViewCalendarSettings {
+  option (aster.common.v1.model) = { component: true description: "Date fields of the view's work item type that place an item on the calendar: one date range field, or one or two date fields. To load a period, filter the start field with within, or combine lte and gte on two date fields." rules: "{\"additionalProperties\":false}" };
+
+  optional string startFieldId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string endFieldId = 2 [(aster.common.v1.member) = { alias: "Id" description: "Last day of the item. Omit it for a date range field or a single day." }];
 }
 
 message ProjectViewScheduleLevel {

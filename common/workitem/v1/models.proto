@@ -1020,7 +1020,7 @@ message RecordExportInput {
   }
 
   QueryValue query = 1;
-  repeated aster.common.v1.WorkItemId recordIds = 2 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":500,\"uniqueItems\":true}" }];
+  repeated aster.common.v1.WorkItemId recordIds = 2 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":5000,\"uniqueItems\":true}" }];
   optional bool omitUnavailable = 3 [(aster.common.v1.member) = { description: "With recordIds, omit unavailable or unauthorized items. The default fails if any selected item cannot be exported." }];
   repeated aster.common.v1.Id columns = 4 [(aster.common.v1.member) = { description: "Columns in export order. Built-in columns include __id, __title, __type, __status, __parent, __assignees and __schedule. Relation columns use __relation.<relationId> or __relation_reverse.<relationId>. Other columns are custom field IDs. Omit columns for __title only." rules: "{\"minItems\":1,\"maxItems\":84,\"uniqueItems\":true}" }];
   optional FormatKind format = 5 [(aster.common.v1.member) = { description: "Export file format." rules: "{\"default\":\"csv\"}" }];

@@ -694,7 +694,7 @@ message RecordSchedulePage {
 
   aster.common.v1.RecordTreePageFields recordTreePageFields = 1 [(aster.common.v1.member) = { all_of: 1 }];
   repeated RecordScheduleBar bars = 2 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":2000}" }];
-  repeated RecordScheduleBar peerBars = 3 [(aster.common.v1.member) = { required: 2 description: "Readable in-window bars directly connected to this page. Each peer activity counts toward the overall limit of 2000 displayed rows and activities." rules: "{\"maxItems\":2000}" }];
+  repeated RecordScheduleBar peerBars = 3 [(aster.common.v1.member) = { required: 2 description: "Readable bars at the other end of a dependency of this page: in-window activities of other projects, and activities of the page's own plans that lie outside the window or belong to a row that is not on this page. Each peer activity counts toward the overall limit of 2000 displayed rows and activities." rules: "{\"maxItems\":2000}" }];
   repeated RecordScheduleDependency dependencies = 4 [(aster.common.v1.member) = { required: 3 }];
   repeated RecordScheduleCriticalPath criticalPaths = 5 [(aster.common.v1.member) = { required: 4 rules: "{\"maxItems\":2000}" }];
 }
@@ -739,7 +739,7 @@ message RecordScheduleEndpoint {
 }
 
 message RecordScheduleDependency {
-  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+  option (aster.common.v1.model) = { component: true description: "One link between two returned bars. Predecessor, target, kind and source together identify it." rules: "{\"additionalProperties\":false}" };
 
   enum KindKind {
     KIND_UNSPECIFIED = 0;
@@ -756,10 +756,12 @@ message RecordScheduleDependency {
 
   RecordScheduleEndpoint predecessor = 1 [(aster.common.v1.member) = { required: 1 }];
   RecordScheduleEndpoint target = 2 [(aster.common.v1.member) = { required: 2 }];
-  optional KindKind kind = 3 [(aster.common.v1.member) = { required: 3 }];
-  optional SourceKind source = 4 [(aster.common.v1.member) = { required: 4 }];
-  optional int64 offsetWorkdays = 5 [(aster.common.v1.member) = { alias: "PlanRuleWorkdayOffset" }];
+  optional KindKind kind = 3 [(aster.common.v1.member) = { required: 3 description: "A dependency is finish_to_start or finish_to_finish, the two kinds that can be written. start_to_finish occurs only for a date rule." }];
+  optional SourceKind source = 4 [(aster.common.v1.member) = { required: 4 description: "dependency is a task or activity dependency. date_rule is a date rule between projects from a start to a finish; other date rules are not returned." }];
+  optional int64 offsetWorkdays = 5 [(aster.common.v1.member) = { alias: "PlanRuleWorkdayOffset" description: "Distance that a date rule requires. A dependency has no offset." }];
   optional bool scheduleLinked = 6;
+  optional bool violated = 7 [(aster.common.v1.member) = { required: 5 description: "The dates of the two bars break the link, counted in workdays of the tenant calendar." }];
+  optional bool critical = 8 [(aster.common.v1.member) = { required: 6 description: "Both bars are on the critical path and the link leaves no slack between them. Always false for a date rule and for a dependency that does not move dates." }];
 }
 
 message RecordScheduleCriticalPath {

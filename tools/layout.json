@@ -152,6 +152,7 @@
       "ProjectTreeViewSettings",
       "ProjectTreeViewLevel",
       "ProjectViewScheduleSettings",
+      "ProjectViewCalendarSettings",
       "ProjectViewScheduleLevel",
       "ProjectViewScheduleNodeFilter",
       "RecordTreeSort",
