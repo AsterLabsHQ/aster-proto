@@ -667,7 +667,7 @@ message WorkloadTimelineInput {
 }
 
 message SpaceWorkloadTimelineInput {
-  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"allOf\":[{\"required\":[\"scope\"],\"anyOf\":[{\"required\":[\"teamIds\"]},{\"required\":[\"memberIds\"]}],\"properties\":{\"scope\":{\"const\":\"team\"},\"useViewDefaults\":{\"const\":false,\"description\":\"Space workload queries have no saved view defaults.\"},\"includeDirectSubtasks\":{\"const\":false,\"description\":\"Eligible native tasks are selected directly for a space workload query.\"}}}]}" };
+  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"allOf\":[{\"required\":[\"scope\"],\"properties\":{\"scope\":{\"const\":\"team\"},\"useViewDefaults\":{\"const\":false,\"description\":\"Space workload queries have no saved view defaults.\"},\"includeDirectSubtasks\":{\"const\":false,\"description\":\"Eligible native tasks are selected directly for a space workload query.\"}}}]}" };
 
   WorkloadTimelineInput workloadTimelineInput = 1 [(aster.common.v1.member) = { all_of: 1 }];
 }
@@ -734,6 +734,7 @@ message WorkloadTimelinePage {
 
     optional string date = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"date\"}" }];
     optional bool working = 2 [(aster.common.v1.member) = { required: 2 }];
+    optional int64 availableMinutes = 3 [(aster.common.v1.member) = { required: 3 description: "Minutes that one person can work on this date: the standard daily minutes of the tenant calendar on a workday, otherwise 0. It is the same for everyone, because personal leave is not recorded." rules: "{\"minimum\":0,\"maximum\":1440}" }];
   }
 
   optional int64 calendarRevision = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
@@ -754,6 +755,7 @@ message PanoramaWorkloadTimelineMember {
   optional int64 incompleteCount = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"minimum\":0}" }];
   optional int64 unscheduledCount = 6 [(aster.common.v1.member) = { required: 6 description: "Count of actionable items with blank plans in the filtered result for this member." rules: "{\"minimum\":0}" }];
   optional string allocatedMinutes = 7 [(aster.common.v1.member) = { description: "Decimal total of known planned minutes in the filtered window. Omitted when no item has a known allocation." }];
+  repeated int64 dailyMinutes = 8 [(aster.common.v1.member) = { description: "The same planned minutes for each date of days, in the same order, rounded to whole minutes. Compare them with availableMinutes to find an overload. Omitted when no item has a known allocation." item_rules: "{\"minimum\":0}" rules: "{\"minItems\":1,\"maxItems\":366}" }];
 }
 
 message PanoramaWorkloadTimelineItem {
@@ -771,6 +773,13 @@ message PanoramaWorkloadTimelineItem {
     SCHEDULE_STATUS_SCHEDULED = 1 [(aster.common.v1.spelling) = "scheduled"];
     SCHEDULE_STATUS_INCOMPLETE = 2 [(aster.common.v1.spelling) = "incomplete"];
     SCHEDULE_STATUS_UNSCHEDULED = 3 [(aster.common.v1.spelling) = "unscheduled"];
+  }
+
+  enum StatusCategoryKind {
+    STATUS_CATEGORY_UNSPECIFIED = 0;
+    STATUS_CATEGORY_TODO = 1 [(aster.common.v1.spelling) = "todo"];
+    STATUS_CATEGORY_IN_PROGRESS = 2 [(aster.common.v1.spelling) = "in_progress"];
+    STATUS_CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
   }
 
   optional string memberId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
@@ -791,6 +800,9 @@ message PanoramaWorkloadTimelineItem {
   optional string allocatedMinutes = 16 [(aster.common.v1.member) = { description: "Decimal planned minutes allocated to the requested window. Omitted when the allocation is undefined." }];
   repeated PanoramaWorkloadTimelineSegment segments = 17 [(aster.common.v1.member) = { required: 12 description: "Authorized components of the workload. A node may have multiple schedule components with different dates." }];
   repeated PanoramaWorkloadTimelineNodeTask nodeTasks = 18 [(aster.common.v1.member) = { description: "Optional authorized task details for a node and its assigned result member. Ordered by task recordId. Omitted when expansion is disabled or no tasks qualify." rules: "{\"minItems\":1,\"maxItems\":5000}" }];
+  optional string recordTypeName = 19 [(aster.common.v1.member) = { required: 13 }];
+  optional string statusName = 20 [(aster.common.v1.member) = { description: "Name of the status in the workflow of the work item. Omitted for a node, whose status is inactive, waiting, active, completed or skipped." }];
+  optional StatusCategoryKind statusCategory = 21 [(aster.common.v1.member) = { required: 14 description: "Category of the status. For a node, completed and skipped are done, active is in_progress, and the others are todo." }];
 }
 
 message PanoramaWorkloadTimelineNodeTask {
