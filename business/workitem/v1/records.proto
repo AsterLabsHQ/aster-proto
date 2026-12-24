@@ -41,6 +41,26 @@ service BusinessRecordsAPI {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records:changes" body: "body" };
     option (aster.common.v1.operation) = { id: "listRecordChanges" status: 200 };
   }
+  rpc CreateRecordExport(CreateRecordExportRequest) returns (RecordExport) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/record-exports" body: "body" };
+    option (aster.common.v1.operation) = { id: "createRecordExport" status: 202 };
+  }
+  rpc ListRecordExports(ListRecordExportsRequest) returns (RecordExportList) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/record-exports" };
+    option (aster.common.v1.operation) = { id: "listRecordExports" status: 200 };
+  }
+  rpc GetRecordExport(GetRecordExportRequest) returns (RecordExport) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/record-exports/{exportId}" };
+    option (aster.common.v1.operation) = { id: "getRecordExport" status: 200 };
+  }
+  rpc CancelRecordExport(CancelRecordExportRequest) returns (RecordExport) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/record-exports/{exportId}:cancel" };
+    option (aster.common.v1.operation) = { id: "cancelRecordExport" status: 200 };
+  }
+  rpc DownloadRecordExport(DownloadRecordExportRequest) returns (RecordExportDownload) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/record-exports/{exportId}:download" };
+    option (aster.common.v1.operation) = { id: "downloadRecordExport" status: 200 };
+  }
   rpc PreviewRecordWorkflowMigration(PreviewRecordWorkflowMigrationRequest) returns (RecordWorkflowMigrationPreview) {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/workflow-migrations:preview" body: "body" };
     option (aster.common.v1.operation) = { id: "previewRecordWorkflowMigration" status: 200 };
@@ -126,6 +146,30 @@ message SelectRecordsRequest {
 message ListRecordChangesRequest {
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
   RecordChangeInput body = 2;
+}
+
+message CreateRecordExportRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  RecordExportInput body = 2;
+}
+
+message ListRecordExportsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+}
+
+message GetRecordExportRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string exportId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+}
+
+message CancelRecordExportRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string exportId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+}
+
+message DownloadRecordExportRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string exportId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
 }
 
 message PreviewRecordWorkflowMigrationRequest {

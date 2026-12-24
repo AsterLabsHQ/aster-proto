@@ -389,6 +389,121 @@
       "description": "The changed items and the next cursor."
     }
   },
+  "createRecordExport": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Export work items to a file in the background",
+    "description": "Takes the same body as the direct export and answers at once with a queued export. The file is written later from one read snapshot of the project, with the member's permissions at that moment: work item visibility, export grants and field read permissions apply. Up to 50000 work items and 50 MiB; a larger result ends the export as failed with record_export_limit. The number of work items that a formula filter can read stays the same as in a query. A member can have up to 3 exports of a project that are queued or running; one more returns 409 record_export_busy. An export and its file are deleted after 24 hours. The service must have file storage, else 503 file_storage_unavailable. Members only: applications use the direct export. When using a member session cookie, send its CSRF header.",
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The queued export."
+    }
+  },
+  "listRecordExports": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "List the current member's exports of a project",
+    "description": "The latest 20 exports that have not expired, newest first. Exports of other members are never listed.",
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The member's exports."
+    }
+  },
+  "getRecordExport": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Read one export",
+    "description": "Ask every few seconds while the status is queued or running. An export of another member, or an expired one, returns 404.",
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The current state of the export."
+    }
+  },
+  "cancelRecordExport": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Cancel an export",
+    "description": "Stops a queued or running export. A finished export becomes canceled as well and its file is deleted. A repeated call returns the same result. When using a member session cookie, send its CSRF header.",
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The canceled export."
+    }
+  },
+  "downloadRecordExport": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Get a download address for a finished export",
+    "description": "Returns a short-lived signed address of the file. The permissions are checked again before: if the member lost access to the project, to one of the exported work items or to one of the exported fields after the file was written, the call returns 409 record_export_outdated and a new export is needed. An archived or deleted work item does not make the file outdated. An export that is not ready returns 409 record_export_not_ready. Each call is written to the audit log. When using a member session cookie, send its CSRF header.",
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The signed address."
+    }
+  },
   "queryRecords": {
     "tags": [
       "Records"

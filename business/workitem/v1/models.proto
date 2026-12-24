@@ -560,6 +560,52 @@ message RecordChangePage {
   repeated aster.common.v1.WorkItemId unavailableIds = 5 [(aster.common.v1.member) = { required: 5 description: "Those of the submitted recordIds that are archived, deleted or not readable. The answer does not tell which." rules: "{\"maxItems\":500}" }];
 }
 
+message RecordExport {
+  option (aster.common.v1.model) = { component: true description: "A work item export that runs in the background. It belongs to the member who created it; nobody else can see it." rules: "{\"additionalProperties\":false}" };
+
+  enum StatusKind {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_QUEUED = 1 [(aster.common.v1.spelling) = "queued"];
+    STATUS_RUNNING = 2 [(aster.common.v1.spelling) = "running"];
+    STATUS_READY = 3 [(aster.common.v1.spelling) = "ready"];
+    STATUS_FAILED = 4 [(aster.common.v1.spelling) = "failed"];
+    STATUS_CANCELED = 5 [(aster.common.v1.spelling) = "canceled"];
+  }
+
+  enum FormatKind {
+    FORMAT_UNSPECIFIED = 0;
+    FORMAT_CSV = 1 [(aster.common.v1.spelling) = "csv"];
+    FORMAT_XLSX = 2 [(aster.common.v1.spelling) = "xlsx"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional StatusKind status = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional FormatKind format = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional int64 exportedRows = 4 [(aster.common.v1.member) = { required: 4 description: "Rows written so far. It is updated every few seconds and can start again when an attempt is repeated." rules: "{\"minimum\":0}" }];
+  optional int64 totalRows = 5 [(aster.common.v1.member) = { description: "Rows of the file. Absent until the export has counted them." rules: "{\"minimum\":0}" }];
+  optional int64 sizeBytes = 6 [(aster.common.v1.member) = { description: "Size of the file. Present when the export is ready." rules: "{\"format\":\"int64\",\"minimum\":1}" }];
+  optional string errorCode = 7 [(aster.common.v1.member) = { description: "Reason of a failure, with the codes of the direct export. record_export_failed stands for an unexpected failure." }];
+  optional string errorMessage = 8;
+  optional string createdAt = 9 [(aster.common.v1.member) = { required: 9 rules: "{\"format\":\"date-time\"}" }];
+  optional string finishedAt = 10 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+  optional string expiresAt = 11 [(aster.common.v1.member) = { required: 11 description: "The export and its file are deleted after this time, 24 hours after it was created." rules: "{\"format\":\"date-time\"}" }];
+}
+
+message RecordExportList {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated RecordExport items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":20}" }];
+}
+
+message RecordExportDownload {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string fileName = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional int64 sizeBytes = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"format\":\"int64\",\"minimum\":1}" }];
+  optional string sha256 = 3 [(aster.common.v1.member) = { required: 3 alias: "FileSHA256" }];
+  FileSignedRequest download = 4 [(aster.common.v1.member) = { required: 4 }];
+}
+
 message RecordGroupInput {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
 
