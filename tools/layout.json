@@ -1428,6 +1428,8 @@
       "SpaceAuditResource",
       "SpaceAuditEntry",
       "SpaceAuditPage",
+      "SpaceAuditDetails",
+      "SpaceAuditSnapshot",
       "SpaceAuditDetail",
       "ProjectConfigurationAuditActor",
       "ProjectConfigurationAuditEntry",

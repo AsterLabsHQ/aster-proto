@@ -1058,6 +1058,7 @@ message SpaceAuditResource {
   optional string type = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
   optional string id = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
   optional int64 revision = 3 [(aster.common.v1.member) = { alias: "Revision" }];
+  optional string name = 4 [(aster.common.v1.member) = { description: "The name when the event happened. For space_member and space_access_request the name of the member or applicant. Missing for older events and for settings that have no name." }];
 }
 
 message SpaceAuditEntry {
@@ -1077,11 +1078,82 @@ message SpaceAuditPage {
   optional string nextCursor = 2 [(aster.common.v1.member) = { rules: "{\"minLength\":1,\"maxLength\":512}" }];
 }
 
+message SpaceAuditDetails {
+  option (aster.common.v1.model) = { component: true description: "What the event of this type recorded. Older and unknown events can have no properties. Later versions can add some." };
+
+  enum ActionKind {
+    ACTION_UNSPECIFIED = 0;
+    ACTION_ADDED = 1 [(aster.common.v1.spelling) = "added"];
+    ACTION_REMOVED = 2 [(aster.common.v1.spelling) = "removed"];
+    ACTION_ROLE_CHANGED = 3 [(aster.common.v1.spelling) = "role_changed"];
+  }
+
+  enum RoleKind {
+    ROLE_UNSPECIFIED = 0;
+    ROLE_ADMIN = 1 [(aster.common.v1.spelling) = "admin"];
+    ROLE_MEMBER = 2 [(aster.common.v1.spelling) = "member"];
+  }
+
+  enum StatusKind {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_PENDING = 1 [(aster.common.v1.spelling) = "pending"];
+    STATUS_SUPERSEDED = 2 [(aster.common.v1.spelling) = "superseded"];
+    STATUS_APPROVED = 3 [(aster.common.v1.spelling) = "approved"];
+    STATUS_REJECTED = 4 [(aster.common.v1.spelling) = "rejected"];
+  }
+
+  enum OwnerKindKind {
+    OWNER_KIND_UNSPECIFIED = 0;
+    OWNER_KIND_PANORAMA_VIEW = 1 [(aster.common.v1.spelling) = "panorama_view"];
+    OWNER_KIND_METRIC_BOARD = 2 [(aster.common.v1.spelling) = "metric_board"];
+  }
+
+  SpaceAuditSnapshot before = 1 [(aster.common.v1.member) = { description: "space.settings_updated, space.user_group_updated, space.system_department_grants_updated and space.access_policy_updated." }];
+  SpaceAuditSnapshot after = 2 [(aster.common.v1.member) = { description: "Like before, and also space.user_group_created." }];
+  repeated string changedFields = 3 [(aster.common.v1.member) = { description: "space.settings_updated: name, iconKey, baseTimeZone or showLateNodes." }];
+  optional string memberId = 4 [(aster.common.v1.member) = { description: "space.membership_updated." alias: "Id" }];
+  optional ActionKind action = 5 [(aster.common.v1.member) = { description: "space.membership_updated." }];
+  optional RoleKind role = 6 [(aster.common.v1.member) = { description: "space.membership_updated. Missing when the member was removed." }];
+  optional RoleKind previousRole = 7 [(aster.common.v1.member) = { description: "space.membership_updated. Missing when the member was added." }];
+  optional StatusKind status = 8 [(aster.common.v1.member) = { description: "space.access_request_submitted, space.access_request_superseded and space.access_request_decided." }];
+  optional string spaceId = 9 [(aster.common.v1.member) = { description: "space.deleted and space.restored." alias: "Id" }];
+  optional string projectId = 10 [(aster.common.v1.member) = { description: "space.project_deleted and space.project_restored." alias: "Id" }];
+  optional string templateId = 11 [(aster.common.v1.member) = { description: "Events of project templates." alias: "Id" }];
+  optional int64 templateRevision = 12 [(aster.common.v1.member) = { description: "space.project_template_published." }];
+  optional int64 draftRevision = 13 [(aster.common.v1.member) = { description: "space.project_template_draft_derived, space.project_template_published and space.project_template_components_imported." }];
+  optional int64 lifecycleRevision = 14 [(aster.common.v1.member) = { description: "Events that delete or restore something with a recycle bin of its own." }];
+  optional string viewId = 15 [(aster.common.v1.member) = { description: "Events of panorama views." alias: "Id" }];
+  optional string boardId = 16 [(aster.common.v1.member) = { description: "Events of metric boards." alias: "Id" }];
+  optional string chartId = 17 [(aster.common.v1.member) = { description: "Events of metric charts." alias: "Id" }];
+  optional OwnerKindKind ownerKind = 18 [(aster.common.v1.member) = { description: "Events of metric charts: where the chart is." }];
+  optional string ownerId = 19 [(aster.common.v1.member) = { description: "The view or board of ownerKind." alias: "Id" }];
+  optional int64 revision = 20 [(aster.common.v1.member) = { description: "The revision after the event." }];
+  optional bool enabled = 21 [(aster.common.v1.member) = { description: "Events of notification channels." }];
+}
+
+message SpaceAuditSnapshot {
+  option (aster.common.v1.model) = { component: true description: "The settings, user group, department grants or access policy, with the properties of that resource." };
+
+  optional string id = 1 [(aster.common.v1.member) = { description: "User group." alias: "Id" }];
+  optional string spaceId = 2 [(aster.common.v1.member) = { description: "Settings and user group." alias: "Id" }];
+  optional string name = 3 [(aster.common.v1.member) = { description: "Settings and user group." }];
+  optional string iconKey = 4 [(aster.common.v1.member) = { description: "Settings. Empty for the default icon." }];
+  optional string baseTimeZone = 5 [(aster.common.v1.member) = { description: "Settings." }];
+  optional bool showLateNodes = 6 [(aster.common.v1.member) = { description: "Settings." }];
+  optional bool active = 7 [(aster.common.v1.member) = { description: "User group." }];
+  optional int64 revision = 8;
+  repeated string memberIds = 9 [(aster.common.v1.member) = { description: "User group." }];
+  repeated string departmentIds = 10 [(aster.common.v1.member) = { description: "User group." }];
+  repeated string adminDepartmentIds = 11 [(aster.common.v1.member) = { description: "Department grants." }];
+  repeated string memberDepartmentIds = 12 [(aster.common.v1.member) = { description: "Department grants." }];
+  repeated string approverMemberIds = 13 [(aster.common.v1.member) = { description: "Access policy." }];
+}
+
 message SpaceAuditDetail {
   option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"unevaluatedProperties\":false}" };
 
   message Fields2Value {
-    map<string, google.protobuf.Value> details = 1 [(aster.common.v1.member) = { required: 1 description: "Approved event-specific metadata. Older and unrecognized events may return an empty object." open_object: true rules: "{\"additionalProperties\":true}" }];
+    SpaceAuditDetails details = 1 [(aster.common.v1.member) = { required: 1 }];
   }
 
   SpaceAuditEntry spaceAuditEntry = 1 [(aster.common.v1.member) = { all_of: 1 }];
