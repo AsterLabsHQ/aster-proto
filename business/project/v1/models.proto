@@ -926,6 +926,20 @@ message UpdateSpaceSettings {
   optional int64 expectedRevision = 5 [(aster.common.v1.member) = { required: 5 alias: "Revision" }];
 }
 
+message ProjectSettings {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string projectId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minLength\":1,\"maxLength\":120}" }];
+}
+
+message UpdateProjectSettings {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string name = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":1,\"maxLength\":120}" }];
+  optional string expectedName = 2 [(aster.common.v1.member) = { required: 2 description: "The name that the caller has read." rules: "{\"minLength\":1,\"maxLength\":120}" }];
+}
+
 message ReplaceBusinessLineDirectory {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
 

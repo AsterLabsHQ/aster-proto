@@ -1334,6 +1334,30 @@ message RecordNodeRevision {
   optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
 }
 
+message RecordNodeSubmission {
+  option (aster.common.v1.model) = { component: true };
+
+  enum ActionKind {
+    ACTION_UNSPECIFIED = 0;
+    ACTION_CONFIRM = 1 [(aster.common.v1.spelling) = "confirm"];
+    ACTION_RETURN = 2 [(aster.common.v1.spelling) = "return"];
+    ACTION_OVERRIDE_CONFIRM = 3 [(aster.common.v1.spelling) = "override_confirm"];
+  }
+
+  enum StateKind {
+    STATE_UNSPECIFIED = 0;
+    STATE_PENDING = 1 [(aster.common.v1.spelling) = "pending"];
+    STATE_APPLIED = 2 [(aster.common.v1.spelling) = "applied"];
+    STATE_REJECTED = 3 [(aster.common.v1.spelling) = "rejected"];
+  }
+
+  optional string receiptId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional ActionKind action = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional StateKind state = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional string code = 4 [(aster.common.v1.member) = { description: "Why a rejected submission was not applied, as an error code." }];
+  optional string submittedAt = 5 [(aster.common.v1.member) = { required: 4 rules: "{\"format\":\"date-time\"}" }];
+}
+
 message RecordNodeFlowSnapshot {
   option (aster.common.v1.model) = { component: true };
 
@@ -1386,6 +1410,7 @@ message RecordNodeFlowSnapshot {
     optional string blockingReason = 24 [(aster.common.v1.member) = { description: "Advisory text when the node is waiting to start." }];
     RecordNodeConclusion conclusion = 25 [(aster.common.v1.member) = { description: "Overall conclusion of the current attempt, from a committed workflow transition." }];
     optional bool conclusionRequired = 26 [(aster.common.v1.member) = { description: "Whether the caller's confirmation must include conclusionId." }];
+    RecordNodeSubmission submission = 27 [(aster.common.v1.member) = { description: "The caller's latest submission in the current attempt." }];
   }
 
   optional string recordId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];

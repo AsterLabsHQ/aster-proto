@@ -25,6 +25,14 @@ service BusinessProjectsAPI {
     option (google.api.http) = { get: "/open/v1/projects/{projectId}/lifecycle" };
     option (aster.common.v1.operation) = { id: "getProjectLifecycle" status: 200 };
   }
+  rpc GetProjectSettings(GetProjectSettingsRequest) returns (ProjectSettings) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/settings" };
+    option (aster.common.v1.operation) = { id: "getProjectSettings" status: 200 };
+  }
+  rpc UpdateProjectSettings(UpdateProjectSettingsRequest) returns (ProjectSettings) {
+    option (google.api.http) = { put: "/open/v1/projects/{projectId}/settings" body: "body" };
+    option (aster.common.v1.operation) = { id: "updateProjectSettings" status: 200 };
+  }
   rpc ListProjectRecycleBin(ListProjectRecycleBinRequest) returns (ProjectRecycleBinPage) {
     option (google.api.http) = { get: "/open/v1/projects/recycle-bin" };
     option (aster.common.v1.operation) = { id: "listProjectRecycleBin" status: 200 };
@@ -85,6 +93,15 @@ message DeleteProjectRequest {
 
 message GetProjectLifecycleRequest {
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+}
+
+message GetProjectSettingsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+}
+
+message UpdateProjectSettingsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  UpdateProjectSettings body = 2;
 }
 
 message ListProjectRecycleBinRequest {

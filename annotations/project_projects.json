@@ -139,6 +139,60 @@
       "description": "The lifecycle revision and deletion metadata when deleted."
     }
   },
+  "getProjectSettings": {
+    "tags": [
+      "Projects"
+    ],
+    "summary": "Get project settings",
+    "description": "Any member of the project may read them.",
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The project settings."
+    }
+  },
+  "updateProjectSettings": {
+    "tags": [
+      "Projects"
+    ],
+    "summary": "Rename a project",
+    "description": "Requires an administrator of the project or of its space. A name that changed meanwhile gives a conflict.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The saved settings."
+    }
+  },
   "listProjectRecycleBin": {
     "tags": [
       "Projects"

@@ -170,6 +170,8 @@ GET	/open/v1/projects	listProjects	project	true	true	14	[["projects:read"]]	1dd3
 POST	/open/v1/projects	createProject	project	true	false	6	[]	1b5501224fbd781323ce133388ce1ca4bd9e9504d863c311ebefc78ccb90ba50
 GET	/open/v1/projects/recycle-bin	listProjectRecycleBin	project	true	false	6	[]	f5ad7520a8d328b1ca73c071b8711bce2198882f364cd735ca8a64ed50f354cb
 GET	/open/v1/projects/{projectId}/lifecycle	getProjectLifecycle	project	true	false	6	[]	95109c54b7af732b93d4859214eb43fda8e347887e4106a5e317833fe8b88c40
+GET	/open/v1/projects/{projectId}/settings	getProjectSettings	project	true	false	6	[]	0254b3a44c4b375a87b171936754dfc878f78cde34c6ca185433edce08741505
+PUT	/open/v1/projects/{projectId}/settings	updateProjectSettings	project	true	false	6	[]	f7d09bcb7e02ccbd04f0164e1f43fec2eb8175df6fd56e909517d2d713c810f4
 DELETE	/open/v1/projects/{projectId}	deleteProject	project	true	false	6	[]	717accc5acb879158a6533c4399a74998904a1f244a9873290477c88a373653b
 POST	/open/v1/projects/recycle-bin/{projectId}:restore	restoreProjectFromRecycleBin	project	true	false	6	[]	f6e437cb3405d31efc6ed5ced7a5a228d482f9b531d985d669fb91f71dd910dc
 POST	/open/v1/projects:preview	previewProjectCreation	project	true	false	6	[]	d068c0942496501cf2eacf6d1c64a5c9b762c9461cb9a5ca52f119ebd8c0fb8a

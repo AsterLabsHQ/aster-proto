@@ -322,6 +322,8 @@ message RecordForm {
   repeated RoleAppearanceOptionsItemValue roleAppearanceOptions = 22 [(aster.common.v1.member) = { description: "Roles whose appearance the requesting member may change on this active work item. Included in detail forms for permitted editors." rules: "{\"maxItems\":80}" }];
   RecordDetailLayout detailLayout = 23 [(aster.common.v1.member) = { description: "Projected detail layout containing only IDs in the caller's readable fields. Empty groups and tabs are omitted. The property is omitted when the form has no configured layout or no tabs remain. Read field definitions and editability from the flat fields array." rules: "{\"readOnly\":true}" }];
   repeated FieldsItemValue fields = 24 [(aster.common.v1.member) = { required: 4 }];
+  optional bool followed = 25 [(aster.common.v1.member) = { description: "Whether the requesting member follows this item. Present for members in detail forms." }];
+  optional int64 followerCount = 26 [(aster.common.v1.member) = { description: "Members listed by the followers operation. Present for members in detail forms." rules: "{\"minimum\":0}" }];
 }
 
 message RecordDetailLayout {
