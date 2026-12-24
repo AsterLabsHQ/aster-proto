@@ -41,6 +41,10 @@ service BusinessChartsAPI {
     option (google.api.http) = { post: "/open/v1/panorama-views/{viewId}/charts/{chartId}:restore" body: "body" };
     option (aster.common.v1.operation) = { id: "restorePanoramaMetricChartFromRecycleBin" status: 200 };
   }
+  rpc QueryFlowMetrics(QueryFlowMetricsRequest) returns (FlowMetrics) {
+    option (google.api.http) = { post: "/open/v1/spaces/{spaceId}/flow-metrics:query" body: "body" };
+    option (aster.common.v1.operation) = { id: "queryFlowMetrics" status: 200 };
+  }
   rpc CreateProjectViewMetricChart(CreateProjectViewMetricChartRequest) returns (MetricChart) {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/views/{viewId}/charts" body: "body" };
     option (aster.common.v1.operation) = { id: "createProjectViewMetricChart" status: 201 };
@@ -128,6 +132,11 @@ message RestorePanoramaMetricChartFromRecycleBinRequest {
   optional string viewId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "PanoramaViewId" path_item: true required: true } alias: "Id" }];
   optional string chartId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "MetricChartId" path_item: true required: true } alias: "MetricChartIdentifier" }];
   ViewRecycleBinRestoreInput body = 3;
+}
+
+message QueryFlowMetricsRequest {
+  optional string spaceId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "SpaceId" path_item: true required: true } alias: "Id" }];
+  FlowMetricsQueryInput body = 2;
 }
 
 message CreateProjectViewMetricChartRequest {

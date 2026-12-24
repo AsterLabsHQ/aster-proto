@@ -786,7 +786,12 @@
       "RecordScheduleBar",
       "RecordScheduleEndpoint",
       "RecordScheduleDependency",
-      "RecordScheduleCriticalPath"
+      "RecordScheduleCriticalPath",
+      "FlowMetricsQueryInput",
+      "FlowMetrics",
+      "FlowMetricsBucket",
+      "FlowMetricsCycle",
+      "FlowMetricsDuration"
     ]
   },
   "api/insights/v1/boards.proto": {
@@ -866,6 +871,7 @@
       "RestorePanoramaMetricChartFromRecycleBin",
       "QueryPanoramaMetricChart",
       "DrilldownPanoramaMetricChart",
+      "QueryFlowMetrics",
       "ListProjectViewMetricCharts",
       "CreateProjectViewMetricChart",
       "ListProjectViewMetricChartRecycleBin",
@@ -899,6 +905,7 @@
       "QueryPanoramaMetricChartReply",
       "DrilldownPanoramaMetricChartRequest",
       "DrilldownPanoramaMetricChartReply",
+      "QueryFlowMetricsRequest",
       "ListProjectViewMetricChartsRequest",
       "ListProjectViewMetricChartsReply",
       "CreateProjectViewMetricChartRequest",

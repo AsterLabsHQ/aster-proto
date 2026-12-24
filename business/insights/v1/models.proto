@@ -986,3 +986,50 @@ message MetricChartRecycleBinEntry {
   optional string deletedAt = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"format\":\"date-time\"}" }];
   optional string deletedByMemberId = 6 [(aster.common.v1.member) = { alias: "Id" }];
 }
+
+message FlowMetricsQueryInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated aster.common.v1.Id projectIds = 1 [(aster.common.v1.member) = { required: 1 description: "Projects of the space that the caller can read." rules: "{\"minItems\":1,\"maxItems\":20,\"uniqueItems\":true}" }];
+  repeated aster.common.v1.Id typeIds = 2 [(aster.common.v1.member) = { description: "Only work items of these types. Omit it for all types." rules: "{\"minItems\":1,\"maxItems\":20,\"uniqueItems\":true}" }];
+  optional string from = 3 [(aster.common.v1.member) = { required: 2 description: "First day in the time zone of the space." rules: "{\"format\":\"date\"}" }];
+  optional string to = 4 [(aster.common.v1.member) = { required: 3 description: "Last day, at most 366 days in total." rules: "{\"format\":\"date\"}" }];
+  optional string granularity = 5 [(aster.common.v1.member) = { required: 4 rules: "{\"enum\":[\"day\",\"week\",\"month\"]}" }];
+}
+
+message FlowMetrics {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string timeZone = 1 [(aster.common.v1.member) = { required: 1 description: "Time zone of the space, which the days follow." }];
+  repeated FlowMetricsBucket buckets = 2 [(aster.common.v1.member) = { required: 2 description: "Without gaps. Periods in the future are left out." rules: "{\"maxItems\":366}" }];
+  FlowMetricsCycle cycle = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional int64 syntheticItems = 4 [(aster.common.v1.member) = { required: 4 description: "Work items whose start in a status is only assumed, because their history is incomplete." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  optional string currentThrough = 5 [(aster.common.v1.member) = { required: 5 description: "Status changes up to this time are included. Null while a project is evaluated for the first time." nullable: true rules: "{\"format\":\"date-time\"}" }];
+}
+
+message FlowMetricsBucket {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string start = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"date\"}" }];
+  optional string end = 2 [(aster.common.v1.member) = { required: 2 description: "Last day of the period." rules: "{\"format\":\"date\"}" }];
+  optional int64 todo = 3 [(aster.common.v1.member) = { required: 3 description: "Work items in this status category at the end of the period, or now in the present one." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  optional int64 inProgress = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  optional int64 done = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  optional int64 completed = 6 [(aster.common.v1.member) = { required: 6 description: "Work items that are done now and were completed in the period." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+}
+
+message FlowMetricsCycle {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional int64 count = 1 [(aster.common.v1.member) = { required: 1 description: "Work items completed between from and to." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  FlowMetricsDuration leadHours = 2 [(aster.common.v1.member) = { required: 2 description: "From the creation to the completion." }];
+  FlowMetricsDuration cycleHours = 3 [(aster.common.v1.member) = { required: 3 description: "From the first work in progress to the completion. Work items that were never in progress are left out." }];
+}
+
+message FlowMetricsDuration {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional double average = 1 [(aster.common.v1.member) = { required: 1 description: "Null without work items." nullable: true }];
+  optional double p50 = 2 [(aster.common.v1.member) = { required: 2 nullable: true }];
+  optional double p85 = 3 [(aster.common.v1.member) = { required: 3 nullable: true }];
+}
