@@ -91,3 +91,19 @@ func (x *UpdatePlanningTeamRequest) Validate() error {
 func (x *UpdatePlanningTeamRequest) ValidateAll() error {
 	return sdk.Validate(x, true, true)
 }
+
+func (x *GetMemberWorkTimeRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *GetMemberWorkTimeRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *ReplaceMemberWorkTimeRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *ReplaceMemberWorkTimeRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}

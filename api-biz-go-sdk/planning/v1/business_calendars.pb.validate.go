@@ -49,3 +49,9 @@ func ValidateCreatePlanningTeamRequest(x *CreatePlanningTeamRequest) error { ret
 func ValidateGetPlanningTeamRequest(x *GetPlanningTeamRequest) error { return x.ValidateAll() }
 
 func ValidateUpdatePlanningTeamRequest(x *UpdatePlanningTeamRequest) error { return x.ValidateAll() }
+
+func ValidateGetMemberWorkTimeRequest(x *GetMemberWorkTimeRequest) error { return x.ValidateAll() }
+
+func ValidateReplaceMemberWorkTimeRequest(x *ReplaceMemberWorkTimeRequest) error {
+	return x.ValidateAll()
+}

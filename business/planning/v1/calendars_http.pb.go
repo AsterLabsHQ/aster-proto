@@ -21,12 +21,14 @@ const _ = http.SupportPackageIsVersion3
 const OperationCalendarsAPICreatePlanningTeam = "/aster.planning.v1.CalendarsAPI/CreatePlanningTeam"
 const OperationCalendarsAPIDeleteHolidayCalendar = "/aster.planning.v1.CalendarsAPI/DeleteHolidayCalendar"
 const OperationCalendarsAPIGetHolidayCalendar = "/aster.planning.v1.CalendarsAPI/GetHolidayCalendar"
+const OperationCalendarsAPIGetMemberWorkTime = "/aster.planning.v1.CalendarsAPI/GetMemberWorkTime"
 const OperationCalendarsAPIGetPlanningTeam = "/aster.planning.v1.CalendarsAPI/GetPlanningTeam"
 const OperationCalendarsAPIGetTenantWorkCalendar = "/aster.planning.v1.CalendarsAPI/GetTenantWorkCalendar"
 const OperationCalendarsAPIListHolidayCalendars = "/aster.planning.v1.CalendarsAPI/ListHolidayCalendars"
 const OperationCalendarsAPIListPlanningTeams = "/aster.planning.v1.CalendarsAPI/ListPlanningTeams"
 const OperationCalendarsAPIPreviewTenantWorkCalendar = "/aster.planning.v1.CalendarsAPI/PreviewTenantWorkCalendar"
 const OperationCalendarsAPIReplaceHolidayCalendar = "/aster.planning.v1.CalendarsAPI/ReplaceHolidayCalendar"
+const OperationCalendarsAPIReplaceMemberWorkTime = "/aster.planning.v1.CalendarsAPI/ReplaceMemberWorkTime"
 const OperationCalendarsAPIUpdatePlanningTeam = "/aster.planning.v1.CalendarsAPI/UpdatePlanningTeam"
 const OperationCalendarsAPIUpdateTenantWorkCalendar = "/aster.planning.v1.CalendarsAPI/UpdateTenantWorkCalendar"
 
@@ -34,12 +36,14 @@ type CalendarsAPIHTTPServer interface {
 	CreatePlanningTeam(context.Context, *CreatePlanningTeamRequest) (*PlanningTeam, error)
 	DeleteHolidayCalendar(context.Context, *DeleteHolidayCalendarRequest) (*emptypb.Empty, error)
 	GetHolidayCalendar(context.Context, *GetHolidayCalendarRequest) (*HolidayCalendar, error)
+	GetMemberWorkTime(context.Context, *GetMemberWorkTimeRequest) (*MemberWorkTime, error)
 	GetPlanningTeam(context.Context, *GetPlanningTeamRequest) (*PlanningTeam, error)
 	GetTenantWorkCalendar(context.Context, *GetTenantWorkCalendarRequest) (*TenantWorkCalendar, error)
 	ListHolidayCalendars(context.Context, *ListHolidayCalendarsRequest) (*ListHolidayCalendarsReply, error)
 	ListPlanningTeams(context.Context, *ListPlanningTeamsRequest) (*ListPlanningTeamsReply, error)
 	PreviewTenantWorkCalendar(context.Context, *PreviewTenantWorkCalendarRequest) (*PreviewTenantWorkCalendarReply, error)
 	ReplaceHolidayCalendar(context.Context, *ReplaceHolidayCalendarRequest) (*HolidayCalendar, error)
+	ReplaceMemberWorkTime(context.Context, *ReplaceMemberWorkTimeRequest) (*MemberWorkTime, error)
 	UpdatePlanningTeam(context.Context, *UpdatePlanningTeamRequest) (*PlanningTeam, error)
 	UpdateTenantWorkCalendar(context.Context, *UpdateTenantWorkCalendarRequest) (*TenantWorkCalendar, error)
 }
@@ -49,6 +53,8 @@ func RegisterCalendarsAPIHTTPServer(s *http.Server, srv CalendarsAPIHTTPServer) 
 	r.Handle("GET", "/open/v1/tenant/work-calendar", _CalendarsAPI_GetTenantWorkCalendar0_HTTP_Handler(srv))
 	r.Handle("PUT", "/open/v1/tenant/work-calendar", _CalendarsAPI_UpdateTenantWorkCalendar0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/tenant/work-calendar:preview", _CalendarsAPI_PreviewTenantWorkCalendar0_HTTP_Handler(srv))
+	r.Handle("GET", "/open/v1/tenant/members/{memberId}/work-time", _CalendarsAPI_GetMemberWorkTime0_HTTP_Handler(srv))
+	r.Handle("PUT", "/open/v1/tenant/members/{memberId}/work-time", _CalendarsAPI_ReplaceMemberWorkTime0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/holiday-calendars", _CalendarsAPI_ListHolidayCalendars0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/holiday-calendars/{region}/{year}", _CalendarsAPI_GetHolidayCalendar0_HTTP_Handler(srv))
 	r.Handle("PUT", "/open/v1/holiday-calendars/{region}/{year}", _CalendarsAPI_ReplaceHolidayCalendar0_HTTP_Handler(srv))
@@ -118,6 +124,53 @@ func _CalendarsAPI_PreviewTenantWorkCalendar0_HTTP_Handler(srv CalendarsAPIHTTPS
 			return err
 		}
 		reply := out.(*PreviewTenantWorkCalendarReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _CalendarsAPI_GetMemberWorkTime0_HTTP_Handler(srv CalendarsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetMemberWorkTimeRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationCalendarsAPIGetMemberWorkTime)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMemberWorkTime(ctx, req.(*GetMemberWorkTimeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MemberWorkTime)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _CalendarsAPI_ReplaceMemberWorkTime0_HTTP_Handler(srv CalendarsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ReplaceMemberWorkTimeRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationCalendarsAPIReplaceMemberWorkTime)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReplaceMemberWorkTime(ctx, req.(*ReplaceMemberWorkTimeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MemberWorkTime)
 		return ctx.Result(200, reply)
 	}
 }
@@ -302,12 +355,14 @@ type CalendarsAPIHTTPClient interface {
 	CreatePlanningTeam(ctx context.Context, req *CreatePlanningTeamRequest, opts ...http.CallOption) (rsp *PlanningTeam, err error)
 	DeleteHolidayCalendar(ctx context.Context, req *DeleteHolidayCalendarRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	GetHolidayCalendar(ctx context.Context, req *GetHolidayCalendarRequest, opts ...http.CallOption) (rsp *HolidayCalendar, err error)
+	GetMemberWorkTime(ctx context.Context, req *GetMemberWorkTimeRequest, opts ...http.CallOption) (rsp *MemberWorkTime, err error)
 	GetPlanningTeam(ctx context.Context, req *GetPlanningTeamRequest, opts ...http.CallOption) (rsp *PlanningTeam, err error)
 	GetTenantWorkCalendar(ctx context.Context, req *GetTenantWorkCalendarRequest, opts ...http.CallOption) (rsp *TenantWorkCalendar, err error)
 	ListHolidayCalendars(ctx context.Context, req *ListHolidayCalendarsRequest, opts ...http.CallOption) (rsp *ListHolidayCalendarsReply, err error)
 	ListPlanningTeams(ctx context.Context, req *ListPlanningTeamsRequest, opts ...http.CallOption) (rsp *ListPlanningTeamsReply, err error)
 	PreviewTenantWorkCalendar(ctx context.Context, req *PreviewTenantWorkCalendarRequest, opts ...http.CallOption) (rsp *PreviewTenantWorkCalendarReply, err error)
 	ReplaceHolidayCalendar(ctx context.Context, req *ReplaceHolidayCalendarRequest, opts ...http.CallOption) (rsp *HolidayCalendar, err error)
+	ReplaceMemberWorkTime(ctx context.Context, req *ReplaceMemberWorkTimeRequest, opts ...http.CallOption) (rsp *MemberWorkTime, err error)
 	UpdatePlanningTeam(ctx context.Context, req *UpdatePlanningTeamRequest, opts ...http.CallOption) (rsp *PlanningTeam, err error)
 	UpdateTenantWorkCalendar(ctx context.Context, req *UpdateTenantWorkCalendarRequest, opts ...http.CallOption) (rsp *TenantWorkCalendar, err error)
 }
@@ -360,6 +415,22 @@ func (c *CalendarsAPIHTTPClientImpl) GetHolidayCalendar(ctx context.Context, in 
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationCalendarsAPIGetHolidayCalendar),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *CalendarsAPIHTTPClientImpl) GetMemberWorkTime(ctx context.Context, in *GetMemberWorkTimeRequest, opts ...http.CallOption) (*MemberWorkTime, error) {
+	var out MemberWorkTime
+	pattern := "/open/v1/tenant/members/{memberId}/work-time"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationCalendarsAPIGetMemberWorkTime),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -458,6 +529,23 @@ func (c *CalendarsAPIHTTPClientImpl) ReplaceHolidayCalendar(ctx context.Context,
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationCalendarsAPIReplaceHolidayCalendar),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "PUT", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *CalendarsAPIHTTPClientImpl) ReplaceMemberWorkTime(ctx context.Context, in *ReplaceMemberWorkTimeRequest, opts ...http.CallOption) (*MemberWorkTime, error) {
+	var out MemberWorkTime
+	pattern := "/open/v1/tenant/members/{memberId}/work-time"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationCalendarsAPIReplaceMemberWorkTime),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "PUT", path, in.Body, &out, opts...)

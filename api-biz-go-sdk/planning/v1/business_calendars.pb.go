@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/planning/v1/calendars.proto sha256: b97442fbd79e0eca01afcaa59c7c2014ee3d208723b1e9de60cc221c26fea3a1
+// business/planning/v1/calendars.proto sha256: 80b2eb6cbbb271b16a85cbb0b63e30c089572e354bfa6c1a0284affc5c847202
 // source: api-biz-go-sdk/planning/v1/business_calendars.proto
 
 package planningv1
@@ -48,8 +48,11 @@ type ListPlanningTeamsReply = v1.ListPlanningTeamsReply
 type CreatePlanningTeamRequest = v1.CreatePlanningTeamRequest
 type GetPlanningTeamRequest = v1.GetPlanningTeamRequest
 type UpdatePlanningTeamRequest = v1.UpdatePlanningTeamRequest
+type GetMemberWorkTimeRequest = v1.GetMemberWorkTimeRequest
+type ReplaceMemberWorkTimeRequest = v1.ReplaceMemberWorkTimeRequest
 type PreviewTenantWorkCalendarRequest_BodyValue = v1.PreviewTenantWorkCalendarRequest_BodyValue
 type PreviewTenantWorkCalendarReply_DaysItemValue = v1.PreviewTenantWorkCalendarReply_DaysItemValue
+type ReplaceMemberWorkTimeRequest_BodyValue = v1.ReplaceMemberWorkTimeRequest_BodyValue
 
 var File_api_biz_go_sdk_planning_v1_business_calendars_proto protoreflect.FileDescriptor
 

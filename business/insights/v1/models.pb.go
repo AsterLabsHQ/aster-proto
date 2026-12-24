@@ -5591,6 +5591,7 @@ type PanoramaWorkloadTimelineMember struct {
 	UnscheduledCount       *int64                 `protobuf:"varint,6,opt,name=unscheduledCount,proto3,oneof" json:"unscheduledCount,omitempty"`
 	AllocatedMinutes       *string                `protobuf:"bytes,7,opt,name=allocatedMinutes,proto3,oneof" json:"allocatedMinutes,omitempty"`
 	DailyMinutes           []int64                `protobuf:"varint,8,rep,packed,name=dailyMinutes,proto3" json:"dailyMinutes,omitempty"`
+	AvailableMinutes       []int64                `protobuf:"varint,9,rep,packed,name=availableMinutes,proto3" json:"availableMinutes,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -5677,6 +5678,13 @@ func (x *PanoramaWorkloadTimelineMember) GetAllocatedMinutes() string {
 func (x *PanoramaWorkloadTimelineMember) GetDailyMinutes() []int64 {
 	if x != nil {
 		return x.DailyMinutes
+	}
+	return nil
+}
+
+func (x *PanoramaWorkloadTimelineMember) GetAvailableMinutes() []int64 {
+	if x != nil {
+		return x.AvailableMinutes
 	}
 	return nil
 }
@@ -8382,8 +8390,7 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\b_workingB\x13\n" +
 	"\x11_availableMinutes:\x06\xca\xf3\x18\x02\b\x01B\x13\n" +
 	"\x11_calendarRevisionB\r\n" +
-	"\v_nextCursor\"\xd2\n" +
-	"\n" +
+	"\v_nextCursor\"\xb9\f\n" +
 	"\x1ePanoramaWorkloadTimelineMember\x12+\n" +
 	"\bmemberId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\bmemberId\x88\x01\x01\x12^\n" +
@@ -8393,7 +8400,8 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\x0fincompleteCount\x18\x05 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x05\"\r{\"minimum\":0}H\x04R\x0fincompleteCount\x88\x01\x01\x12\x9a\x01\n" +
 	"\x10unscheduledCount\x18\x06 \x01(\x03Bi\xd2\xf3\x18e\b\x06\x1aRCount of actionable items with blank plans in the filtered result for this member.\"\r{\"minimum\":0}H\x05R\x10unscheduledCount\x88\x01\x01\x12\xa2\x01\n" +
 	"\x10allocatedMinutes\x18\a \x01(\tBq\xd2\xf3\x18m\x1akDecimal total of known planned minutes in the filtered window. Omitted when no item has a known allocation.H\x06R\x10allocatedMinutes\x88\x01\x01\x12\x9c\x02\n" +
-	"\fdailyMinutes\x18\b \x03(\x03B\xf7\x01\xd2\xf3\x18\xf2\x01\x1a\xc1\x01The same planned minutes for each date of days, in the same order, rounded to whole minutes. Compare them with availableMinutes to find an overload. Omitted when no item has a known allocation.\"\x1d{\"minItems\":1,\"maxItems\":366}Z\r{\"minimum\":0}R\fdailyMinutes:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
+	"\fdailyMinutes\x18\b \x03(\x03B\xf7\x01\xd2\xf3\x18\xf2\x01\x1a\xc1\x01The same planned minutes for each date of days, in the same order, rounded to whole minutes. Compare them with availableMinutes to find an overload. Omitted when no item has a known allocation.\"\x1d{\"minItems\":1,\"maxItems\":366}Z\r{\"minimum\":0}R\fdailyMinutes\x12\xe4\x01\n" +
+	"\x10availableMinutes\x18\t \x03(\x03B\xb7\x01\xd2\xf3\x18\xb2\x01\x1a\x81\x01The minutes that this member can work on each date of days, in the same order. Omitted when they equal those of the organization.\"\x1d{\"minItems\":1,\"maxItems\":366}Z\r{\"minimum\":0}R\x10availableMinutes:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
 	"\t_memberIdB\a\n" +
 	"\x05_nameB\x11\n" +
 	"\x0f_scheduledCountB\x19\n" +

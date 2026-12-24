@@ -183,3 +183,9 @@ func ValidateMyWorkTimeEntry(x *MyWorkTimeEntry) error { return sdk.Validate(x, 
 func ValidateWorkTimeSummary(x *WorkTimeSummary) error { return sdk.Validate(x, false, true) }
 
 func ValidateWorkTimeSummaryGroup(x *WorkTimeSummaryGroup) error { return sdk.Validate(x, false, true) }
+
+func ValidateMemberWorkTime(x *MemberWorkTime) error { return sdk.Validate(x, false, true) }
+
+func ValidateMemberWorkTimeAbsence(x *MemberWorkTimeAbsence) error {
+	return sdk.Validate(x, false, true)
+}

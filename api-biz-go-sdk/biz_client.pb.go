@@ -3188,6 +3188,38 @@ func (c *Client) PreviewTenantWorkCalendar(ctx context.Context, in *planning.Pre
 	return out, nil
 }
 
+// GetMemberWorkTime invokes GET /open/v1/tenant/members/{memberId}/work-time.
+func (c *Client) GetMemberWorkTime(ctx context.Context, in *planning.GetMemberWorkTimeRequest, opts ...CallOption) (*planning.MemberWorkTime, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(planning.MemberWorkTime)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: planning.OperationCalendarsAPIGetMemberWorkTime, Method: "GET", Path: "/open/v1/tenant/members/{memberId}/work-time", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ReplaceMemberWorkTime invokes PUT /open/v1/tenant/members/{memberId}/work-time.
+func (c *Client) ReplaceMemberWorkTime(ctx context.Context, in *planning.ReplaceMemberWorkTimeRequest, opts ...CallOption) (*planning.MemberWorkTime, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(planning.MemberWorkTime)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: planning.OperationCalendarsAPIReplaceMemberWorkTime, Method: "PUT", Path: "/open/v1/tenant/members/{memberId}/work-time", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ListHolidayCalendars invokes GET /open/v1/holiday-calendars.
 func (c *Client) ListHolidayCalendars(ctx context.Context, in *planning.ListHolidayCalendarsRequest, opts ...CallOption) (*planning.ListHolidayCalendarsReply, error) {
 	if err := in.Validate(); err != nil {
