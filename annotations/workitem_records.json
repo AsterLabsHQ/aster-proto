@@ -486,7 +486,7 @@
       "Records"
     ],
     "summary": "Get a download address for a finished export",
-    "description": "Returns a short-lived signed address of the file. The permissions are checked again before: if the member lost access to the project, to one of the exported work items or to one of the exported fields after the file was written, the call returns 409 record_export_outdated and a new export is needed. An archived or deleted work item does not make the file outdated. An export that is not ready returns 409 record_export_not_ready. Each call is written to the audit log. When using a member session cookie, send its CSRF header.",
+    "description": "Returns a short-lived signed address of the file. The permissions are checked again before: if the member lost access to one of the exported work items or fields after the file was written, the call returns 409 record_export_outdated and a new export is needed. Without access to the project it returns 404. An archived or deleted work item does not make the file outdated. An export that is not ready returns 409 record_export_not_ready. Each call is written to the audit log. When using a member session cookie, send its CSRF header.",
     "security": [
       {
         "bearerAuth": []
@@ -674,7 +674,7 @@
           "schema": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 500
+            "maximum": 5000
           }
         }
       }
