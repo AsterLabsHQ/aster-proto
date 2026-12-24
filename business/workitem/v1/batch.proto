@@ -28,6 +28,10 @@ service BusinessBatchAPI {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records:capabilities" body: "body" };
     option (aster.common.v1.operation) = { id: "listRecordCapabilities" status: 200 };
   }
+  rpc ListRecordAttachments(ListRecordAttachmentsRequest) returns (ListRecordAttachmentsReply) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records:attachments" body: "body" };
+    option (aster.common.v1.operation) = { id: "listRecordAttachments" status: 200 };
+  }
   rpc RankRecords(RankRecordsRequest) returns (google.protobuf.Empty) {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records:rank" body: "body" };
     option (aster.common.v1.operation) = { id: "rankRecords" status: 204 };
@@ -81,6 +85,15 @@ message ListRecordTransitionTargetsRequest {
 message ListRecordCapabilitiesRequest {
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
   RecordCapabilitiesInput body = 2;
+}
+
+message ListRecordAttachmentsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  RecordAttachmentsInput body = 2;
+}
+
+message ListRecordAttachmentsReply {
+  repeated RecordAttachments items = 1 [(aster.common.v1.member) = { required: 1 description: "Items in request order. An item without readable files, or that the caller cannot see, is left out." }];
 }
 
 message RankRecordsRequest {

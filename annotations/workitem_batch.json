@@ -221,6 +221,29 @@
       "description": "The capabilities of the caller for each requested item."
     }
   },
+  "listRecordAttachments": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Describe the files of work items",
+    "description": "Names the files in the attachment fields that the caller may read, for up to 100 items, without a download address. Request the address of one file with getWorkItemAttachmentDownload when somebody opens it. Browser session requests require the current CSRF token.\n",
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The files of the requested items."
+    }
+  },
   "rankRecords": {
     "tags": [
       "Records"

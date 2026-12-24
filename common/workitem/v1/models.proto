@@ -815,7 +815,7 @@ message FileUploadInput {
 
   optional string fileName = 1 [(aster.common.v1.member) = { required: 1 description: "Single file name of up to 255 UTF-8 bytes." rules: "{\"minLength\":1,\"maxLength\":255}" }];
   optional int64 sizeBytes = 2 [(aster.common.v1.member) = { required: 2 description: "Subject to deployment limits and remaining project quota." rules: "{\"format\":\"int64\",\"minimum\":1}" }];
-  optional string sha256 = 3 [(aster.common.v1.member) = { required: 3 alias: "FileSHA256" }];
+  optional string sha256 = 3 [(aster.common.v1.member) = { description: "The digest of the whole file. Optional: the digests of the parts protect the transfer, and the server computes this one during verification." alias: "FileSHA256" }];
 }
 
 message FileUpload {
@@ -844,9 +844,9 @@ message FileUpload {
   optional StateKind state = 2 [(aster.common.v1.member) = { required: 2 }];
   optional string fileName = 3 [(aster.common.v1.member) = { required: 3 }];
   optional int64 sizeBytes = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"format\":\"int64\",\"minimum\":1}" }];
-  optional string sha256 = 5 [(aster.common.v1.member) = { required: 5 alias: "FileSHA256" }];
-  optional int64 partBytes = 6 [(aster.common.v1.member) = { required: 6 rules: "{\"format\":\"int64\",\"minimum\":1}" }];
-  optional string expiresAt = 7 [(aster.common.v1.member) = { required: 7 rules: "{\"format\":\"date-time\"}" }];
+  optional string sha256 = 5 [(aster.common.v1.member) = { description: "Missing until verification when the request left it out." alias: "FileSHA256" }];
+  optional int64 partBytes = 6 [(aster.common.v1.member) = { required: 5 rules: "{\"format\":\"int64\",\"minimum\":1}" }];
+  optional string expiresAt = 7 [(aster.common.v1.member) = { required: 6 rules: "{\"format\":\"date-time\"}" }];
   optional string failureCode = 8;
   repeated int64 missingParts = 9 [(aster.common.v1.member) = { description: "Unsent part numbers during upload. May be omitted when all parts are present." item_rules: "{\"minimum\":1,\"maximum\":10000}" }];
   repeated PartsItemValue parts = 10;
@@ -862,7 +862,7 @@ message FileUploadBatchInput {
     optional string idempotencyKey = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
     optional string fileName = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minLength\":1,\"maxLength\":255}" }];
     optional int64 sizeBytes = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"format\":\"int64\",\"minimum\":1}" }];
-    optional string sha256 = 5 [(aster.common.v1.member) = { required: 5 alias: "FileSHA256" }];
+    optional string sha256 = 5 [(aster.common.v1.member) = { description: "The digest of the whole file. Optional: the digests of the parts protect the transfer, and the server computes this one during verification." alias: "FileSHA256" }];
   }
 
   repeated ItemsItemValue items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minItems\":1,\"maxItems\":100}" }];
