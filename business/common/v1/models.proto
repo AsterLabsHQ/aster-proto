@@ -1354,7 +1354,7 @@ message RecordNodeSubmission {
   optional string receiptId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
   optional ActionKind action = 2 [(aster.common.v1.member) = { required: 2 }];
   optional StateKind state = 3 [(aster.common.v1.member) = { required: 3 }];
-  optional string code = 4 [(aster.common.v1.member) = { description: "Why a rejected submission was not applied, as an error code." }];
+  optional string code = 4 [(aster.common.v1.member) = { description: "What a pending submission waits for, or why it was rejected, as an error code." }];
   optional string submittedAt = 5 [(aster.common.v1.member) = { required: 4 rules: "{\"format\":\"date-time\"}" }];
 }
 
