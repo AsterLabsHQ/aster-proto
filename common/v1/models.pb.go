@@ -11784,8 +11784,8 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"\x14MetricChartPivotAxis\x12v\n" +
 	"\x05value\x18\x01 \x03(\v2*.aster.common.v1.MetricChartDimensionIndexB4\xd2\xf3\x180\".{\"minItems\":1,\"maxItems\":3,\"uniqueItems\":true}R\x05value:\b\xca\xf3\x18\x04\b\x01\x10\x01\"\xdd\x0e\n" +
 	"\x13PanoramaQueryFilter\x12Z\n" +
-	"\x03all\x18\x01 \x03(\v2$.aster.common.v1.PanoramaQueryFilterB\"\xd2\xf3\x18\x1e\"\x1c{\"minItems\":1,\"maxItems\":32}R\x03all\x12Z\n" +
-	"\x03any\x18\x02 \x03(\v2$.aster.common.v1.PanoramaQueryFilterB\"\xd2\xf3\x18\x1e\"\x1c{\"minItems\":1,\"maxItems\":32}R\x03any\x12S\n" +
+	"\x03all\x18\x01 \x03(\v2$.aster.common.v1.PanoramaQueryFilterB\"\xd2\xf3\x18\x1e\"\x1c{\"minItems\":1,\"maxItems\":64}R\x03all\x12Z\n" +
+	"\x03any\x18\x02 \x03(\v2$.aster.common.v1.PanoramaQueryFilterB\"\xd2\xf3\x18\x1e\"\x1c{\"minItems\":1,\"maxItems\":64}R\x03any\x12S\n" +
 	"\afieldId\x18\x03 \x01(\tB4\xd2\xf3\x180\x1a*Panorama column ID with an operationsKind.b\x02IdH\x00R\afieldId\x88\x01\x01\x12\xfc\x01\n" +
 	"\boperator\x18\x04 \x01(\x0e21.aster.common.v1.PanoramaQueryFilter.OperatorKindB\xa7\x01\xd2\xf3\x18\xa2\x01\x1a\x9f\x01Numeric and date columns support ordering comparisons. Text supports case-insensitive literal substring matching. Ordinary comparisons require a present value.H\x01R\boperator\x88\x01\x01\x12\xbc\x01\n" +
 	"\x05value\x18\x05 \x01(\v2/.aster.common.v1.PanoramaQueryFilter.ValueValueBu\xd2\xf3\x18q\x1aoOmit for presence predicates. Dates use YYYY-MM-DD. Choice comparisons use the source option's displayed label.R\x05value\x1ao\n" +
@@ -11806,7 +11806,7 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"\x11OPERATOR_CONTAINS\x10\a\x1a\f\xda\xf3\x18\bcontains\x12#\n" +
 	"\x11OPERATOR_IS_EMPTY\x10\b\x1a\f\xda\xf3\x18\bis_empty\x12\x1f\n" +
 	"\x0fOPERATOR_IS_SET\x10\t\x1a\n" +
-	"\xda\xf3\x18\x06is_set:\xc0\x05\xca\xf3\x18\xbb\x05\b\x01\"\x9b\x01One mapped-column predicate or one nonempty logical group. Maximum four levels and 32 nodes. Mapped column filters combine with each source's saved filter.*\x98\x04{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"all\"],\"not\":{\"anyOf\":[{\"required\":[\"any\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]}]}},{\"required\":[\"any\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]}]}},{\"required\":[\"fieldId\",\"operator\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"any\"]}]},\"if\":{\"properties\":{\"operator\":{\"enum\":[\"is_empty\",\"is_set\"]}}},\"then\":{\"not\":{\"required\":[\"value\"]}},\"else\":{\"required\":[\"value\"]}}]}B\n" +
+	"\xda\xf3\x18\x06is_set:\xc0\x05\xca\xf3\x18\xbb\x05\b\x01\"\x9b\x01One mapped-column predicate or one nonempty logical group. Maximum four levels and 64 nodes. Mapped column filters combine with each source's saved filter.*\x98\x04{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"all\"],\"not\":{\"anyOf\":[{\"required\":[\"any\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]}]}},{\"required\":[\"any\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]}]}},{\"required\":[\"fieldId\",\"operator\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"any\"]}]},\"if\":{\"properties\":{\"operator\":{\"enum\":[\"is_empty\",\"is_set\"]}}},\"then\":{\"not\":{\"required\":[\"value\"]}},\"else\":{\"required\":[\"value\"]}}]}B\n" +
 	"\n" +
 	"\b_fieldIdB\v\n" +
 	"\t_operator\"\xad\x02\n" +
@@ -11869,8 +11869,8 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"_direction\"\xfd*\n" +
 	"\x11RecordQueryFilter\x12X\n" +
-	"\x03all\x18\x01 \x03(\v2\".aster.common.v1.RecordQueryFilterB\"\xd2\xf3\x18\x1e\"\x1c{\"minItems\":1,\"maxItems\":32}R\x03all\x12X\n" +
-	"\x03any\x18\x02 \x03(\v2\".aster.common.v1.RecordQueryFilterB\"\xd2\xf3\x18\x1e\"\x1c{\"minItems\":1,\"maxItems\":32}R\x03any\x12'\n" +
+	"\x03all\x18\x01 \x03(\v2\".aster.common.v1.RecordQueryFilterB\"\xd2\xf3\x18\x1e\"\x1c{\"minItems\":1,\"maxItems\":64}R\x03all\x12X\n" +
+	"\x03any\x18\x02 \x03(\v2\".aster.common.v1.RecordQueryFilterB\"\xd2\xf3\x18\x1e\"\x1c{\"minItems\":1,\"maxItems\":64}R\x03any\x12'\n" +
 	"\afieldId\x18\x03 \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x00R\afieldId\x88\x01\x01\x12\xcd\x05\n" +
 	"\boperator\x18\x04 \x01(\x0e2/.aster.common.v1.RecordQueryFilter.OperatorKindB\xfa\x04\xd2\xf3\x18\xf5\x04\x1a\xf2\x04Ordering comparisons apply to numbers, percentages and calendar dates. Contains checks a case-insensitive literal substring in text or Markdown, or an exact ID or case-sensitive label in a multi-value field. Missing values do not match eq or ne. any_of and none_of take a list of option IDs, member IDs or tag labels for select, member and multi-value fields. all_of takes the same list for multi-value fields. not_contains is the opposite of contains. none_of and not_contains also match missing values. within matches a calendar date in a range that includes both ends, and a date range that shares at least one day with it.H\x01R\boperator\x88\x01\x01\x12\x8f\x03\n" +
 	"\x05value\x18\x05 \x01(\v2\x1b.aster.common.v1.FieldValueB\xdb\x02\xd2\xf3\x18\xd6\x02\x1a\xd3\x02Omit for is_empty and is_set. Attachments and compound fields support only these two operators. Multi-value contains takes one option ID, member ID or tag label. Equality of array values includes their order. Use an exact JSON number when comparing numeric formula results. Projected numeric formula values are returned as decimal strings.R\x05value\x12\x9c\x02\n" +
@@ -11921,7 +11921,7 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"\x10PART_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\n" +
 	"PART_START\x10\x01\x1a\t\xda\xf3\x18\x05start\x12\x15\n" +
-	"\bPART_END\x10\x02\x1a\a\xda\xf3\x18\x03end:\xb1\x0e\xca\xf3\x18\xac\x0e\b\x01\"\x89\x06One leaf or one nonempty logical group. At most four levels and 32 nodes.\n" +
+	"\bPART_END\x10\x02\x1a\a\xda\xf3\x18\x03end:\xb1\x0e\xca\xf3\x18\xac\x0e\b\x01\"\x89\x06One leaf or one nonempty logical group. At most four levels and 64 nodes.\n" +
 	"Field predicates require exactly one effective type. Record queries and\n" +
 	"query exports accept formula leaves with numeric, boolean, text, or date\n" +
 	"results and use the operators for the corresponding scalar kind. Formula\n" +
