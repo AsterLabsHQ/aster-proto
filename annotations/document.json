@@ -71,7 +71,7 @@
       "agentRunAuth": {
         "type": "http",
         "scheme": "bearer",
-        "description": "HTTPS only. A short-lived R credential is valid only for POST on its own run's questions path. Do not send cookies or other credentials."
+        "description": "HTTPS only. A short-lived R credential is valid only for POST on its own run's questions path and on the tool endpoint of runs. Do not send cookies or other credentials."
       },
       "agentRuntimeAuth": {
         "type": "http",

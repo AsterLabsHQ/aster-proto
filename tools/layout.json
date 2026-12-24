@@ -1975,7 +1975,27 @@
       "RecordImportRowError",
       "RecordImportSession",
       "RecordImportPreviewResult",
-      "ApplyRecordImportInput"
+      "ApplyRecordImportInput",
+      "AgentToolRequest",
+      "AgentToolResponse",
+      "AgentToolCallId",
+      "AgentToolProtocolError"
+    ]
+  },
+  "api/workitem/v1/agent_tools.proto": {
+    "imports": [
+      "api/common/v1/options.proto",
+      "api/workitem/v1/models.proto",
+      "google/api/annotations.proto"
+    ],
+    "service": "AgentToolsAPI",
+    "methods": [
+      "CallMemberTools",
+      "CallAgentRunTools"
+    ],
+    "messages": [
+      "CallMemberToolsRequest",
+      "CallAgentRunToolsRequest"
     ]
   },
   "api/workitem/v1/batch.proto": {

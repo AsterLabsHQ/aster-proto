@@ -110,7 +110,7 @@ def ownership(spec):
             "shared": "common/" + domain,
             "business": "business/" + domain,
             "openapi": "openapi/oauth",
-            "agent": "business/support/agent/identity",
+            "agent": "business/support/agent/" + domain,
         }[group]
         if (
             opt.id in seen

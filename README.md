@@ -5,11 +5,11 @@
 | 目录 | 唯一定义 | 客户端可见操作 |
 | --- | --- | ---: |
 | [common/v1](common/v1) 和 [common 下各领域](common) | 基础类型、扩展注解、跨域值、共享方法和依赖 | 108 |
-| [business](business) | 339 项业务专用操作 | 447 |
+| [business](business) | 340 项业务专用操作 | 448 |
 | [openapi](openapi) | [POST /oauth/token](openapi/oauth/v1/applications.proto) 及专用请求和成功响应 | 109 |
-| [business/support](business/support) | 12 项 Agent 专用操作及内部 mTLS 身份 RPC | 两个网关均不可见 |
+| [business/support](business/support) | 13 项 Agent 专用操作及内部 mTLS 身份 RPC | 两个网关均不可见 |
 
-[归属表](ownership.tsv)逐项记录 460 个 HTTP 操作的源文件、领域、受众、凭据位集、scope 组、线上 RPC 全名和输入输出。两个网关合计 448 个不同操作。受众取自[原始授权顺序表](tools/baseline.tsv)，不能按路径前缀推断。内部 Identity.Authenticate 单独使用 gRPC，不计入 HTTP 操作。
+[归属表](ownership.tsv)逐项记录 462 个 HTTP 操作的源文件、领域、受众、凭据位集、scope 组、线上 RPC 全名和输入输出。两个网关合计 449 个不同操作。受众取自[原始授权顺序表](tools/baseline.tsv)，不能按路径前缀推断。内部 Identity.Authenticate 单独使用 gRPC，不计入 HTTP 操作。
 
 ## 使用 Go SDK
 
@@ -54,9 +54,9 @@ reply, err := client.SuggestSearch(ctx,
 | `*_grpc.pb.go` | 41 | 17 | protoc-gen-go-grpc 的客户端绑定，可配合 grpc.ClientConnInterface 使用 |
 | `*_http.pb.go` | 41 | 17 | protoc-gen-go-http 的 Kratos 客户端接口、实现和 operation 常量 |
 
-[生成器](tools/sdk.py) 使用已通过入口、描述符和 OpenAPI 门禁的源文件。两个 SDK 分别含本侧专用和 common。业务管理 Agent 的操作仍归业务侧，12 个 Agent 专用操作和内部 Authenticate RPC 不在任何 SDK 内。相同消息只由原始 Go 包注册一次，别名保留同一类型、反射身份及方法集。合并服务只用于[服务端导出](tools/export.py)，不要将它也链接进客户端进程。
+[生成器](tools/sdk.py) 使用已通过入口、描述符和 OpenAPI 门禁的源文件。两个 SDK 分别含本侧专用和 common。业务管理 Agent 的操作仍归业务侧，13 个 Agent 专用操作和内部 Authenticate RPC 不在任何 SDK 内。相同消息只由原始 Go 包注册一次，别名保留同一类型、反射身份及方法集。合并服务只用于[服务端导出](tools/export.py)，不要将它也链接进客户端进程。
 
-每个入口按领域导入，例如 `api-open-go-sdk/identity/v1` 同时提供共享的 ApplicationsAPI 与专用 OAuthApplicationsAPI。拆分后的 41 和 17 个服务视图分别对应 27 和 16 个原始服务。两个标准插件的输出仅保留客户端段，gRPC 完整方法和 HTTP operation 依 [wireRPC](ownership.tsv) 恢复。生成 gRPC 绑定不表示线上开放了这些 RPC。两个低层客户端保留原插件调用方式，不自动做业务 HTTP 适配与校验。
+每个入口按领域导入，例如 `api-open-go-sdk/identity/v1` 同时提供共享的 ApplicationsAPI 与专用 OAuthApplicationsAPI。拆分后的 42 和 17 个服务视图分别对应 28 和 16 个原始服务。两个标准插件的输出仅保留客户端段，gRPC 完整方法和 HTTP operation 依 [wireRPC](ownership.tsv) 恢复。生成 gRPC 绑定不表示线上开放了这些 RPC。两个低层客户端保留原插件调用方式，不自动做业务 HTTP 适配与校验。
 
 ### 聚合客户端的 HTTP 行为
 

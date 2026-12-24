@@ -1534,3 +1534,38 @@ message Workspace {
   repeated aster.common.v1.ProjectModule modules = 6 [(aster.common.v1.member) = { required: 4 }];
   repeated aster.common.v1.Relation relations = 7 [(aster.common.v1.member) = { required: 5 }];
 }
+
+message AgentToolRequest {
+  option (aster.common.v1.model) = { component: true description: "One JSON-RPC 2.0 message of the Model Context Protocol. tools/list returns the names and the JSON Schemas of the tools." };
+
+  optional string jsonrpc = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"const\":\"2.0\"}" }];
+  AgentToolCallId id = 2 [(aster.common.v1.member) = { description: "Chosen by the client and returned with the result. A notification has none." }];
+  optional string method = 3 [(aster.common.v1.member) = { required: 2 description: "Such as tools/list or tools/call." rules: "{\"minLength\":1,\"maxLength\":128}" }];
+  map<string, google.protobuf.Value> params = 4 [(aster.common.v1.member) = { description: "The parameters of the method, as the protocol defines them." open_object: true rules: "{\"additionalProperties\":true}" }];
+}
+
+message AgentToolResponse {
+  option (aster.common.v1.model) = { component: true description: "The JSON-RPC 2.0 answer to one message. It has either a result or an error." };
+
+  optional string jsonrpc = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"const\":\"2.0\"}" }];
+  AgentToolCallId id = 2;
+  map<string, google.protobuf.Value> result = 3 [(aster.common.v1.member) = { description: "The result of the method. A refused tool call is a result with isError true and a text that starts with the error code." open_object: true rules: "{\"additionalProperties\":true}" }];
+  AgentToolProtocolError error = 4;
+}
+
+message AgentToolCallId {
+  option (aster.common.v1.model) = { component: true layout: TYPE_SET };
+
+  oneof value {
+    string text = 1;
+    int64 number = 2;
+  }
+}
+
+message AgentToolProtocolError {
+  option (aster.common.v1.model) = { component: true description: "A message that the server could not process." };
+
+  optional int64 code = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional string message = 2 [(aster.common.v1.member) = { required: 2 }];
+  map<string, google.protobuf.Value> data = 3 [(aster.common.v1.member) = { open_object: true rules: "{\"additionalProperties\":true}" }];
+}

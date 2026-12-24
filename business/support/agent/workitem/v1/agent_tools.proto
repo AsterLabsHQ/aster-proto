@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package aster.workitem.v1;
+
+import "business/workitem/v1/models.proto";
+import "google/api/annotations.proto";
+import "common/v1/options.proto";
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/business/support/agent/workitem/v1;workitemv1";
+
+service ControlAgentToolsAPI {
+  rpc CallAgentRunTools(CallAgentRunToolsRequest) returns (AgentToolResponse) {
+    option (google.api.http) = { post: "/open/v1/agent-runtime/v1/mcp" body: "body" };
+    option (aster.common.v1.operation) = { id: "callAgentRunTools" status: 200 };
+  }
+}
+
+message CallAgentRunToolsRequest {
+  AgentToolRequest body = 1;
+}
