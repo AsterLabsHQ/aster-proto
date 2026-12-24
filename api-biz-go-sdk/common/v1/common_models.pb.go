@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/v1/models.proto sha256: ed7668e5a45dcc2c35b6e36ae6808947a03504ebd7a6094c313944aeb9ea2db9
+// common/v1/models.proto sha256: 13c298b335bdf764369492720b2c138d7c0fd2f578525e1c94abc84b7dead4e6
 // source: api-biz-go-sdk/common/v1/common_models.proto
 
 package commonv1
@@ -165,6 +165,23 @@ const WorkflowStatus_CATEGORY_DONE = v1.WorkflowStatus_CATEGORY_DONE
 
 var WorkflowStatus_CategoryKind_name = v1.WorkflowStatus_CategoryKind_name
 var WorkflowStatus_CategoryKind_value = v1.WorkflowStatus_CategoryKind_value
+
+type WorkflowStatus_ColorKind = v1.WorkflowStatus_ColorKind
+
+const WorkflowStatus_COLOR_UNSPECIFIED = v1.WorkflowStatus_COLOR_UNSPECIFIED
+const WorkflowStatus_COLOR_GRAY = v1.WorkflowStatus_COLOR_GRAY
+const WorkflowStatus_COLOR_RED = v1.WorkflowStatus_COLOR_RED
+const WorkflowStatus_COLOR_ORANGE = v1.WorkflowStatus_COLOR_ORANGE
+const WorkflowStatus_COLOR_YELLOW = v1.WorkflowStatus_COLOR_YELLOW
+const WorkflowStatus_COLOR_GREEN = v1.WorkflowStatus_COLOR_GREEN
+const WorkflowStatus_COLOR_TEAL = v1.WorkflowStatus_COLOR_TEAL
+const WorkflowStatus_COLOR_BLUE = v1.WorkflowStatus_COLOR_BLUE
+const WorkflowStatus_COLOR_PURPLE = v1.WorkflowStatus_COLOR_PURPLE
+const WorkflowStatus_COLOR_PINK = v1.WorkflowStatus_COLOR_PINK
+const WorkflowStatus_COLOR_BROWN = v1.WorkflowStatus_COLOR_BROWN
+
+var WorkflowStatus_ColorKind_name = v1.WorkflowStatus_ColorKind_name
+var WorkflowStatus_ColorKind_value = v1.WorkflowStatus_ColorKind_value
 
 type RecordRelatedViewColumnFilter_OperatorKind = v1.RecordRelatedViewColumnFilter_OperatorKind
 
@@ -495,6 +512,23 @@ const RecordQueryItemFields_STATUS_CATEGORY_DONE = v1.RecordQueryItemFields_STAT
 
 var RecordQueryItemFields_StatusCategoryKind_name = v1.RecordQueryItemFields_StatusCategoryKind_name
 var RecordQueryItemFields_StatusCategoryKind_value = v1.RecordQueryItemFields_StatusCategoryKind_value
+
+type RecordQueryItemFields_StatusColorKind = v1.RecordQueryItemFields_StatusColorKind
+
+const RecordQueryItemFields_STATUS_COLOR_UNSPECIFIED = v1.RecordQueryItemFields_STATUS_COLOR_UNSPECIFIED
+const RecordQueryItemFields_STATUS_COLOR_GRAY = v1.RecordQueryItemFields_STATUS_COLOR_GRAY
+const RecordQueryItemFields_STATUS_COLOR_RED = v1.RecordQueryItemFields_STATUS_COLOR_RED
+const RecordQueryItemFields_STATUS_COLOR_ORANGE = v1.RecordQueryItemFields_STATUS_COLOR_ORANGE
+const RecordQueryItemFields_STATUS_COLOR_YELLOW = v1.RecordQueryItemFields_STATUS_COLOR_YELLOW
+const RecordQueryItemFields_STATUS_COLOR_GREEN = v1.RecordQueryItemFields_STATUS_COLOR_GREEN
+const RecordQueryItemFields_STATUS_COLOR_TEAL = v1.RecordQueryItemFields_STATUS_COLOR_TEAL
+const RecordQueryItemFields_STATUS_COLOR_BLUE = v1.RecordQueryItemFields_STATUS_COLOR_BLUE
+const RecordQueryItemFields_STATUS_COLOR_PURPLE = v1.RecordQueryItemFields_STATUS_COLOR_PURPLE
+const RecordQueryItemFields_STATUS_COLOR_PINK = v1.RecordQueryItemFields_STATUS_COLOR_PINK
+const RecordQueryItemFields_STATUS_COLOR_BROWN = v1.RecordQueryItemFields_STATUS_COLOR_BROWN
+
+var RecordQueryItemFields_StatusColorKind_name = v1.RecordQueryItemFields_StatusColorKind_name
+var RecordQueryItemFields_StatusColorKind_value = v1.RecordQueryItemFields_StatusColorKind_value
 
 type NodeScheduleMode_ValueKind = v1.NodeScheduleMode_ValueKind
 

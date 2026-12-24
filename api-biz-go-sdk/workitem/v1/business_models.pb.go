@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: 263c40bff95cc9e08e1fa5c7cdec65ab18688b80f54de361fb5a84e762b006e9
+// business/workitem/v1/models.proto sha256: d319803fb27f93974feea9a2d30dab7b7eda352af2f6bbcf5e2931259d0500ea
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -195,6 +195,23 @@ const RecordGroup_STATUS_CATEGORY_DONE = v1.RecordGroup_STATUS_CATEGORY_DONE
 
 var RecordGroup_StatusCategoryKind_name = v1.RecordGroup_StatusCategoryKind_name
 var RecordGroup_StatusCategoryKind_value = v1.RecordGroup_StatusCategoryKind_value
+
+type RecordGroup_StatusColorKind = v1.RecordGroup_StatusColorKind
+
+const RecordGroup_STATUS_COLOR_UNSPECIFIED = v1.RecordGroup_STATUS_COLOR_UNSPECIFIED
+const RecordGroup_STATUS_COLOR_GRAY = v1.RecordGroup_STATUS_COLOR_GRAY
+const RecordGroup_STATUS_COLOR_RED = v1.RecordGroup_STATUS_COLOR_RED
+const RecordGroup_STATUS_COLOR_ORANGE = v1.RecordGroup_STATUS_COLOR_ORANGE
+const RecordGroup_STATUS_COLOR_YELLOW = v1.RecordGroup_STATUS_COLOR_YELLOW
+const RecordGroup_STATUS_COLOR_GREEN = v1.RecordGroup_STATUS_COLOR_GREEN
+const RecordGroup_STATUS_COLOR_TEAL = v1.RecordGroup_STATUS_COLOR_TEAL
+const RecordGroup_STATUS_COLOR_BLUE = v1.RecordGroup_STATUS_COLOR_BLUE
+const RecordGroup_STATUS_COLOR_PURPLE = v1.RecordGroup_STATUS_COLOR_PURPLE
+const RecordGroup_STATUS_COLOR_PINK = v1.RecordGroup_STATUS_COLOR_PINK
+const RecordGroup_STATUS_COLOR_BROWN = v1.RecordGroup_STATUS_COLOR_BROWN
+
+var RecordGroup_StatusColorKind_name = v1.RecordGroup_StatusColorKind_name
+var RecordGroup_StatusColorKind_value = v1.RecordGroup_StatusColorKind_value
 
 type RecordCapabilityItem_ActionKind = v1.RecordCapabilityItem_ActionKind
 

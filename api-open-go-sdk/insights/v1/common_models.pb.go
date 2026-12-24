@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/insights/v1/models.proto sha256: 5a4b5256c6cf55afd29c987fe825d226a8a79f30083f0f6108d34d23dff2fac4
+// common/insights/v1/models.proto sha256: 44a57aba8168c643137c0d57aa9882fd66efabfb787e14a56e65b2c8d8a2b439
 // source: api-open-go-sdk/insights/v1/common_models.proto
 
 package insightsv1
@@ -89,6 +89,23 @@ const MetricSourceRecord_STATUS_CATEGORY_DONE = v1.MetricSourceRecord_STATUS_CAT
 
 var MetricSourceRecord_StatusCategoryKind_name = v1.MetricSourceRecord_StatusCategoryKind_name
 var MetricSourceRecord_StatusCategoryKind_value = v1.MetricSourceRecord_StatusCategoryKind_value
+
+type MetricSourceRecord_StatusColorKind = v1.MetricSourceRecord_StatusColorKind
+
+const MetricSourceRecord_STATUS_COLOR_UNSPECIFIED = v1.MetricSourceRecord_STATUS_COLOR_UNSPECIFIED
+const MetricSourceRecord_STATUS_COLOR_GRAY = v1.MetricSourceRecord_STATUS_COLOR_GRAY
+const MetricSourceRecord_STATUS_COLOR_RED = v1.MetricSourceRecord_STATUS_COLOR_RED
+const MetricSourceRecord_STATUS_COLOR_ORANGE = v1.MetricSourceRecord_STATUS_COLOR_ORANGE
+const MetricSourceRecord_STATUS_COLOR_YELLOW = v1.MetricSourceRecord_STATUS_COLOR_YELLOW
+const MetricSourceRecord_STATUS_COLOR_GREEN = v1.MetricSourceRecord_STATUS_COLOR_GREEN
+const MetricSourceRecord_STATUS_COLOR_TEAL = v1.MetricSourceRecord_STATUS_COLOR_TEAL
+const MetricSourceRecord_STATUS_COLOR_BLUE = v1.MetricSourceRecord_STATUS_COLOR_BLUE
+const MetricSourceRecord_STATUS_COLOR_PURPLE = v1.MetricSourceRecord_STATUS_COLOR_PURPLE
+const MetricSourceRecord_STATUS_COLOR_PINK = v1.MetricSourceRecord_STATUS_COLOR_PINK
+const MetricSourceRecord_STATUS_COLOR_BROWN = v1.MetricSourceRecord_STATUS_COLOR_BROWN
+
+var MetricSourceRecord_StatusColorKind_name = v1.MetricSourceRecord_StatusColorKind_name
+var MetricSourceRecord_StatusColorKind_value = v1.MetricSourceRecord_StatusColorKind_value
 
 type PanoramaMetricDrilldownObject_KindKind = v1.PanoramaMetricDrilldownObject_KindKind
 
