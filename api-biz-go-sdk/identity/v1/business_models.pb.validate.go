@@ -149,3 +149,9 @@ func ValidateIdentityConnection(x *IdentityConnection) error { return sdk.Valida
 func ValidateSignInPolicy(x *SignInPolicy) error { return sdk.Validate(x, false, true) }
 
 func ValidateConnectionStart(x *ConnectionStart) error { return sdk.Validate(x, false, true) }
+
+func ValidateVerificationChallenge(x *VerificationChallenge) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateAccountContact(x *AccountContact) error { return sdk.Validate(x, false, true) }

@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/identity/v1/sessions.proto sha256: 823fde413d72a575c9a734203ec078320abfcdbe84d062d7b6ce8afbbb05ef24
+// business/identity/v1/sessions.proto sha256: 68689614ceb7c8376327859737fc624a01fc97591f5028f9c73740afdcd2f02b
 // source: api-biz-go-sdk/identity/v1/business_sessions.proto
 
 package identityv1
@@ -72,6 +72,13 @@ type ActivateIdentityConnectionRequest = v1.ActivateIdentityConnectionRequest
 type DisableIdentityConnectionRequest = v1.DisableIdentityConnectionRequest
 type GetSignInPolicyRequest = v1.GetSignInPolicyRequest
 type UpdateSignInPolicyRequest = v1.UpdateSignInPolicyRequest
+type RequestVerificationCodeRequest = v1.RequestVerificationCodeRequest
+type CreateAccountSessionByCodeRequest = v1.CreateAccountSessionByCodeRequest
+type ResetAccountPasswordRequest = v1.ResetAccountPasswordRequest
+type ListAccountContactsRequest = v1.ListAccountContactsRequest
+type ListAccountContactsReply = v1.ListAccountContactsReply
+type AddAccountContactRequest = v1.AddAccountContactRequest
+type DeleteAccountContactRequest = v1.DeleteAccountContactRequest
 type CreateAccountSessionRequest_BodyValue = v1.CreateAccountSessionRequest_BodyValue
 type ListAccountOrganizationsReply_ItemsItemValue = v1.ListAccountOrganizationsReply_ItemsItemValue
 type IssueOrganizationSignInTicketRequest_BodyValue = v1.IssueOrganizationSignInTicketRequest_BodyValue
@@ -89,6 +96,10 @@ type StartOwnIdentityLinkRequest_BodyValue = v1.StartOwnIdentityLinkRequest_Body
 type CreateIdentityConnectionRequest_BodyValue = v1.CreateIdentityConnectionRequest_BodyValue
 type UpdateIdentityConnectionRequest_BodyValue = v1.UpdateIdentityConnectionRequest_BodyValue
 type UpdateSignInPolicyRequest_BodyValue = v1.UpdateSignInPolicyRequest_BodyValue
+type RequestVerificationCodeRequest_BodyValue = v1.RequestVerificationCodeRequest_BodyValue
+type CreateAccountSessionByCodeRequest_BodyValue = v1.CreateAccountSessionByCodeRequest_BodyValue
+type ResetAccountPasswordRequest_BodyValue = v1.ResetAccountPasswordRequest_BodyValue
+type AddAccountContactRequest_BodyValue = v1.AddAccountContactRequest_BodyValue
 
 var File_api_biz_go_sdk_identity_v1_business_sessions_proto protoreflect.FileDescriptor
 

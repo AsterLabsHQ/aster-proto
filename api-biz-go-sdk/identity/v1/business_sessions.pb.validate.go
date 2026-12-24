@@ -163,3 +163,27 @@ func ValidateDisableIdentityConnectionRequest(x *DisableIdentityConnectionReques
 func ValidateGetSignInPolicyRequest(x *GetSignInPolicyRequest) error { return x.ValidateAll() }
 
 func ValidateUpdateSignInPolicyRequest(x *UpdateSignInPolicyRequest) error { return x.ValidateAll() }
+
+func ValidateRequestVerificationCodeRequest(x *RequestVerificationCodeRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateCreateAccountSessionByCodeRequest(x *CreateAccountSessionByCodeRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateResetAccountPasswordRequest(x *ResetAccountPasswordRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateListAccountContactsRequest(x *ListAccountContactsRequest) error { return x.ValidateAll() }
+
+func ValidateListAccountContactsReply(x *ListAccountContactsReply) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateAddAccountContactRequest(x *AddAccountContactRequest) error { return x.ValidateAll() }
+
+func ValidateDeleteAccountContactRequest(x *DeleteAccountContactRequest) error {
+	return x.ValidateAll()
+}

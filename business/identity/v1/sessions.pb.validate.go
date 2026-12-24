@@ -323,3 +323,51 @@ func (x *UpdateSignInPolicyRequest) Validate() error {
 func (x *UpdateSignInPolicyRequest) ValidateAll() error {
 	return sdk.Validate(x, true, true)
 }
+
+func (x *RequestVerificationCodeRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *RequestVerificationCodeRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *CreateAccountSessionByCodeRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *CreateAccountSessionByCodeRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *ResetAccountPasswordRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *ResetAccountPasswordRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *ListAccountContactsRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *ListAccountContactsRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *AddAccountContactRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *AddAccountContactRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *DeleteAccountContactRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *DeleteAccountContactRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}

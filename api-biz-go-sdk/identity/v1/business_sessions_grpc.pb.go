@@ -31,6 +31,12 @@ const (
 	SessionsAPI_ChangeAccountPassword_FullMethodName         = "/aster.identity.v1.SessionsAPI/ChangeAccountPassword"
 	SessionsAPI_InspectAccountPasswordSetup_FullMethodName   = "/aster.identity.v1.SessionsAPI/InspectAccountPasswordSetup"
 	SessionsAPI_CompleteAccountPasswordSetup_FullMethodName  = "/aster.identity.v1.SessionsAPI/CompleteAccountPasswordSetup"
+	SessionsAPI_RequestVerificationCode_FullMethodName       = "/aster.identity.v1.SessionsAPI/RequestVerificationCode"
+	SessionsAPI_CreateAccountSessionByCode_FullMethodName    = "/aster.identity.v1.SessionsAPI/CreateAccountSessionByCode"
+	SessionsAPI_ResetAccountPassword_FullMethodName          = "/aster.identity.v1.SessionsAPI/ResetAccountPassword"
+	SessionsAPI_ListAccountContacts_FullMethodName           = "/aster.identity.v1.SessionsAPI/ListAccountContacts"
+	SessionsAPI_AddAccountContact_FullMethodName             = "/aster.identity.v1.SessionsAPI/AddAccountContact"
+	SessionsAPI_DeleteAccountContact_FullMethodName          = "/aster.identity.v1.SessionsAPI/DeleteAccountContact"
 	SessionsAPI_StartOrganizationSignIn_FullMethodName       = "/aster.identity.v1.SessionsAPI/StartOrganizationSignIn"
 	SessionsAPI_CompleteOrganizationSignIn_FullMethodName    = "/aster.identity.v1.SessionsAPI/CompleteOrganizationSignIn"
 	SessionsAPI_GetSignInMethods_FullMethodName              = "/aster.identity.v1.SessionsAPI/GetSignInMethods"
@@ -77,6 +83,12 @@ type SessionsAPIClient interface {
 	ChangeAccountPassword(ctx context.Context, in *ChangeAccountPasswordRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	InspectAccountPasswordSetup(ctx context.Context, in *InspectAccountPasswordSetupRequest, opts ...grpc.CallOption) (*InspectAccountPasswordSetupReply, error)
 	CompleteAccountPasswordSetup(ctx context.Context, in *CompleteAccountPasswordSetupRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	RequestVerificationCode(ctx context.Context, in *RequestVerificationCodeRequest, opts ...grpc.CallOption) (*VerificationChallenge, error)
+	CreateAccountSessionByCode(ctx context.Context, in *CreateAccountSessionByCodeRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	ResetAccountPassword(ctx context.Context, in *ResetAccountPasswordRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	ListAccountContacts(ctx context.Context, in *ListAccountContactsRequest, opts ...grpc.CallOption) (*ListAccountContactsReply, error)
+	AddAccountContact(ctx context.Context, in *AddAccountContactRequest, opts ...grpc.CallOption) (*AccountContact, error)
+	DeleteAccountContact(ctx context.Context, in *DeleteAccountContactRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	StartOrganizationSignIn(ctx context.Context, in *StartOrganizationSignInRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	CompleteOrganizationSignIn(ctx context.Context, in *CompleteOrganizationSignInRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	GetSignInMethods(ctx context.Context, in *GetSignInMethodsRequest, opts ...grpc.CallOption) (*GetSignInMethodsReply, error)
@@ -220,6 +232,66 @@ func (c *sessionsAPIClient) CompleteAccountPasswordSetup(ctx context.Context, in
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(emptypb.Empty)
 	err := c.cc.Invoke(ctx, SessionsAPI_CompleteAccountPasswordSetup_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) RequestVerificationCode(ctx context.Context, in *RequestVerificationCodeRequest, opts ...grpc.CallOption) (*VerificationChallenge, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VerificationChallenge)
+	err := c.cc.Invoke(ctx, SessionsAPI_RequestVerificationCode_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) CreateAccountSessionByCode(ctx context.Context, in *CreateAccountSessionByCodeRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SessionsAPI_CreateAccountSessionByCode_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) ResetAccountPassword(ctx context.Context, in *ResetAccountPasswordRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SessionsAPI_ResetAccountPassword_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) ListAccountContacts(ctx context.Context, in *ListAccountContactsRequest, opts ...grpc.CallOption) (*ListAccountContactsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListAccountContactsReply)
+	err := c.cc.Invoke(ctx, SessionsAPI_ListAccountContacts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) AddAccountContact(ctx context.Context, in *AddAccountContactRequest, opts ...grpc.CallOption) (*AccountContact, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AccountContact)
+	err := c.cc.Invoke(ctx, SessionsAPI_AddAccountContact_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) DeleteAccountContact(ctx context.Context, in *DeleteAccountContactRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SessionsAPI_DeleteAccountContact_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

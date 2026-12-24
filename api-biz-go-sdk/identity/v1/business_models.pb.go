@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/identity/v1/models.proto sha256: 644c8a111f1220425d60901324fe41bfb23d2841c307fb02279592e3005046ee
+// business/identity/v1/models.proto sha256: 9732c631e667a98b3e21eba950ea6a652a44bcd27c4b5eb198becee88afdd3bb
 // source: api-biz-go-sdk/identity/v1/business_models.proto
 
 package identityv1
@@ -236,6 +236,8 @@ type SignInConnection = v1.SignInConnection
 type IdentityConnection = v1.IdentityConnection
 type SignInPolicy = v1.SignInPolicy
 type ConnectionStart = v1.ConnectionStart
+type VerificationChallenge = v1.VerificationChallenge
+type AccountContact = v1.AccountContact
 type AgentRun_PendingQuestionValue = v1.AgentRun_PendingQuestionValue
 type AgentRuntimeResult_Fields2Value = v1.AgentRuntimeResult_Fields2Value
 type AgentIssuedRuntime_Fields2Value = v1.AgentIssuedRuntime_Fields2Value

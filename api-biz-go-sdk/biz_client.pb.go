@@ -1124,6 +1124,102 @@ func (c *Client) CompleteAccountPasswordSetup(ctx context.Context, in *identity.
 	return out, nil
 }
 
+// RequestVerificationCode invokes POST /open/v1/account/verification-codes.
+func (c *Client) RequestVerificationCode(ctx context.Context, in *identity.RequestVerificationCodeRequest, opts ...CallOption) (*identity.VerificationChallenge, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.VerificationChallenge)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIRequestVerificationCode, Method: "POST", Path: "/open/v1/account/verification-codes", Status: 202,
+		Credentials: 65, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CreateAccountSessionByCode invokes POST /open/v1/account/session:by-code.
+func (c *Client) CreateAccountSessionByCode(ctx context.Context, in *identity.CreateAccountSessionByCodeRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPICreateAccountSessionByCode, Method: "POST", Path: "/open/v1/account/session:by-code", Status: 204,
+		Credentials: 2048, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ResetAccountPassword invokes POST /open/v1/account/password:reset.
+func (c *Client) ResetAccountPassword(ctx context.Context, in *identity.ResetAccountPasswordRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIResetAccountPassword, Method: "POST", Path: "/open/v1/account/password:reset", Status: 204,
+		Credentials: 2048, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListAccountContacts invokes GET /open/v1/account/contacts.
+func (c *Client) ListAccountContacts(ctx context.Context, in *identity.ListAccountContactsRequest, opts ...CallOption) (*identity.ListAccountContactsReply, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.ListAccountContactsReply)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIListAccountContacts, Method: "GET", Path: "/open/v1/account/contacts", Status: 200,
+		Credentials: 64, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// AddAccountContact invokes POST /open/v1/account/contacts.
+func (c *Client) AddAccountContact(ctx context.Context, in *identity.AddAccountContactRequest, opts ...CallOption) (*identity.AccountContact, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.AccountContact)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIAddAccountContact, Method: "POST", Path: "/open/v1/account/contacts", Status: 201,
+		Credentials: 64, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// DeleteAccountContact invokes DELETE /open/v1/account/contacts/{kind}/{value}.
+func (c *Client) DeleteAccountContact(ctx context.Context, in *identity.DeleteAccountContactRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIDeleteAccountContact, Method: "DELETE", Path: "/open/v1/account/contacts/{kind}/{value}", Status: 204,
+		Credentials: 64, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // StartOrganizationSignIn invokes GET /open/v1/auth/enter.
 func (c *Client) StartOrganizationSignIn(ctx context.Context, in *identity.StartOrganizationSignInRequest, opts ...CallOption) (*emptypb.Empty, error) {
 	if err := in.Validate(); err != nil {
