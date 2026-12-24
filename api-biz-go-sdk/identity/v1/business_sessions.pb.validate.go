@@ -187,3 +187,23 @@ func ValidateAddAccountContactRequest(x *AddAccountContactRequest) error { retur
 func ValidateDeleteAccountContactRequest(x *DeleteAccountContactRequest) error {
 	return x.ValidateAll()
 }
+
+func ValidateInspectAccountInvitationRequest(x *InspectAccountInvitationRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateListAccountInvitationsRequest(x *ListAccountInvitationsRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateListAccountInvitationsReply(x *ListAccountInvitationsReply) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateAcceptAccountInvitationRequest(x *AcceptAccountInvitationRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateDeclineAccountInvitationRequest(x *DeclineAccountInvitationRequest) error {
+	return x.ValidateAll()
+}

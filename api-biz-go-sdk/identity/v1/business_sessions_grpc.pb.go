@@ -37,6 +37,10 @@ const (
 	SessionsAPI_ListAccountContacts_FullMethodName           = "/aster.identity.v1.SessionsAPI/ListAccountContacts"
 	SessionsAPI_AddAccountContact_FullMethodName             = "/aster.identity.v1.SessionsAPI/AddAccountContact"
 	SessionsAPI_DeleteAccountContact_FullMethodName          = "/aster.identity.v1.SessionsAPI/DeleteAccountContact"
+	SessionsAPI_InspectAccountInvitation_FullMethodName      = "/aster.identity.v1.SessionsAPI/InspectAccountInvitation"
+	SessionsAPI_ListAccountInvitations_FullMethodName        = "/aster.identity.v1.SessionsAPI/ListAccountInvitations"
+	SessionsAPI_AcceptAccountInvitation_FullMethodName       = "/aster.identity.v1.SessionsAPI/AcceptAccountInvitation"
+	SessionsAPI_DeclineAccountInvitation_FullMethodName      = "/aster.identity.v1.SessionsAPI/DeclineAccountInvitation"
 	SessionsAPI_StartOrganizationSignIn_FullMethodName       = "/aster.identity.v1.SessionsAPI/StartOrganizationSignIn"
 	SessionsAPI_CompleteOrganizationSignIn_FullMethodName    = "/aster.identity.v1.SessionsAPI/CompleteOrganizationSignIn"
 	SessionsAPI_GetSignInMethods_FullMethodName              = "/aster.identity.v1.SessionsAPI/GetSignInMethods"
@@ -89,6 +93,10 @@ type SessionsAPIClient interface {
 	ListAccountContacts(ctx context.Context, in *ListAccountContactsRequest, opts ...grpc.CallOption) (*ListAccountContactsReply, error)
 	AddAccountContact(ctx context.Context, in *AddAccountContactRequest, opts ...grpc.CallOption) (*AccountContact, error)
 	DeleteAccountContact(ctx context.Context, in *DeleteAccountContactRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	InspectAccountInvitation(ctx context.Context, in *InspectAccountInvitationRequest, opts ...grpc.CallOption) (*InvitationInspection, error)
+	ListAccountInvitations(ctx context.Context, in *ListAccountInvitationsRequest, opts ...grpc.CallOption) (*ListAccountInvitationsReply, error)
+	AcceptAccountInvitation(ctx context.Context, in *AcceptAccountInvitationRequest, opts ...grpc.CallOption) (*AcceptedInvitation, error)
+	DeclineAccountInvitation(ctx context.Context, in *DeclineAccountInvitationRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	StartOrganizationSignIn(ctx context.Context, in *StartOrganizationSignInRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	CompleteOrganizationSignIn(ctx context.Context, in *CompleteOrganizationSignInRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	GetSignInMethods(ctx context.Context, in *GetSignInMethodsRequest, opts ...grpc.CallOption) (*GetSignInMethodsReply, error)
@@ -292,6 +300,46 @@ func (c *sessionsAPIClient) DeleteAccountContact(ctx context.Context, in *Delete
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(emptypb.Empty)
 	err := c.cc.Invoke(ctx, SessionsAPI_DeleteAccountContact_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) InspectAccountInvitation(ctx context.Context, in *InspectAccountInvitationRequest, opts ...grpc.CallOption) (*InvitationInspection, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(InvitationInspection)
+	err := c.cc.Invoke(ctx, SessionsAPI_InspectAccountInvitation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) ListAccountInvitations(ctx context.Context, in *ListAccountInvitationsRequest, opts ...grpc.CallOption) (*ListAccountInvitationsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListAccountInvitationsReply)
+	err := c.cc.Invoke(ctx, SessionsAPI_ListAccountInvitations_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) AcceptAccountInvitation(ctx context.Context, in *AcceptAccountInvitationRequest, opts ...grpc.CallOption) (*AcceptedInvitation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AcceptedInvitation)
+	err := c.cc.Invoke(ctx, SessionsAPI_AcceptAccountInvitation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) DeclineAccountInvitation(ctx context.Context, in *DeclineAccountInvitationRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SessionsAPI_DeclineAccountInvitation_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

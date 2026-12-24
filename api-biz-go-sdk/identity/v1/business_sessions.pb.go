@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/identity/v1/sessions.proto sha256: 68689614ceb7c8376327859737fc624a01fc97591f5028f9c73740afdcd2f02b
+// business/identity/v1/sessions.proto sha256: 04bc9df29b38c65d4d31766c75b732c6f7777e9f04522ddcb59056a5e44d6079
 // source: api-biz-go-sdk/identity/v1/business_sessions.proto
 
 package identityv1
@@ -79,6 +79,11 @@ type ListAccountContactsRequest = v1.ListAccountContactsRequest
 type ListAccountContactsReply = v1.ListAccountContactsReply
 type AddAccountContactRequest = v1.AddAccountContactRequest
 type DeleteAccountContactRequest = v1.DeleteAccountContactRequest
+type InspectAccountInvitationRequest = v1.InspectAccountInvitationRequest
+type ListAccountInvitationsRequest = v1.ListAccountInvitationsRequest
+type ListAccountInvitationsReply = v1.ListAccountInvitationsReply
+type AcceptAccountInvitationRequest = v1.AcceptAccountInvitationRequest
+type DeclineAccountInvitationRequest = v1.DeclineAccountInvitationRequest
 type CreateAccountSessionRequest_BodyValue = v1.CreateAccountSessionRequest_BodyValue
 type ListAccountOrganizationsReply_ItemsItemValue = v1.ListAccountOrganizationsReply_ItemsItemValue
 type IssueOrganizationSignInTicketRequest_BodyValue = v1.IssueOrganizationSignInTicketRequest_BodyValue
@@ -100,6 +105,7 @@ type RequestVerificationCodeRequest_BodyValue = v1.RequestVerificationCodeReques
 type CreateAccountSessionByCodeRequest_BodyValue = v1.CreateAccountSessionByCodeRequest_BodyValue
 type ResetAccountPasswordRequest_BodyValue = v1.ResetAccountPasswordRequest_BodyValue
 type AddAccountContactRequest_BodyValue = v1.AddAccountContactRequest_BodyValue
+type InspectAccountInvitationRequest_BodyValue = v1.InspectAccountInvitationRequest_BodyValue
 
 var File_api_biz_go_sdk_identity_v1_business_sessions_proto protoreflect.FileDescriptor
 

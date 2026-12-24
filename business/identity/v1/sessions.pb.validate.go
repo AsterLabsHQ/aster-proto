@@ -371,3 +371,35 @@ func (x *DeleteAccountContactRequest) Validate() error {
 func (x *DeleteAccountContactRequest) ValidateAll() error {
 	return sdk.Validate(x, false, true)
 }
+
+func (x *InspectAccountInvitationRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *InspectAccountInvitationRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *ListAccountInvitationsRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *ListAccountInvitationsRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *AcceptAccountInvitationRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *AcceptAccountInvitationRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *DeclineAccountInvitationRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *DeclineAccountInvitationRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}

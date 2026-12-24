@@ -155,3 +155,13 @@ func ValidateVerificationChallenge(x *VerificationChallenge) error {
 }
 
 func ValidateAccountContact(x *AccountContact) error { return sdk.Validate(x, false, true) }
+
+func ValidateInvitationRoleGrant(x *InvitationRoleGrant) error { return sdk.Validate(x, false, true) }
+
+func ValidateTenantInvitation(x *TenantInvitation) error { return sdk.Validate(x, false, true) }
+
+func ValidateInvitationInspection(x *InvitationInspection) error { return sdk.Validate(x, false, true) }
+
+func ValidateAccountInvitation(x *AccountInvitation) error { return sdk.Validate(x, false, true) }
+
+func ValidateAcceptedInvitation(x *AcceptedInvitation) error { return sdk.Validate(x, false, true) }

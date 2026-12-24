@@ -788,6 +788,70 @@ func (c *Client) SetTenantMemberLogin(ctx context.Context, in *identity.SetTenan
 	return out, nil
 }
 
+// ListTenantInvitations invokes GET /open/v1/tenant/invitations.
+func (c *Client) ListTenantInvitations(ctx context.Context, in *identity.ListTenantInvitationsRequest, opts ...CallOption) (*identity.ListTenantInvitationsReply, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.ListTenantInvitationsReply)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationBusinessDirectoryAPIListTenantInvitations, Method: "GET", Path: "/open/v1/tenant/invitations", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CreateTenantInvitations invokes POST /open/v1/tenant/invitations.
+func (c *Client) CreateTenantInvitations(ctx context.Context, in *identity.CreateTenantInvitationsRequest, opts ...CallOption) (*identity.CreateTenantInvitationsReply, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.CreateTenantInvitationsReply)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationBusinessDirectoryAPICreateTenantInvitations, Method: "POST", Path: "/open/v1/tenant/invitations", Status: 201,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ResendTenantInvitation invokes POST /open/v1/tenant/invitations/{invitationId}:resend.
+func (c *Client) ResendTenantInvitation(ctx context.Context, in *identity.ResendTenantInvitationRequest, opts ...CallOption) (*identity.TenantInvitation, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.TenantInvitation)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationBusinessDirectoryAPIResendTenantInvitation, Method: "POST", Path: "/open/v1/tenant/invitations/{invitationId}:resend", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// RevokeTenantInvitation invokes DELETE /open/v1/tenant/invitations/{invitationId}.
+func (c *Client) RevokeTenantInvitation(ctx context.Context, in *identity.RevokeTenantInvitationRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationBusinessDirectoryAPIRevokeTenantInvitation, Method: "DELETE", Path: "/open/v1/tenant/invitations/{invitationId}", Status: 204,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ListMemberAccessTokens invokes GET /open/v1/tenant/members/{memberId}/access-tokens.
 func (c *Client) ListMemberAccessTokens(ctx context.Context, in *identity.ListMemberAccessTokensRequest, opts ...CallOption) (*identity.ListMemberAccessTokensReply, error) {
 	if err := in.Validate(); err != nil {
@@ -1212,6 +1276,70 @@ func (c *Client) DeleteAccountContact(ctx context.Context, in *identity.DeleteAc
 	out := new(emptypb.Empty)
 	err := c.http.Invoke(ctx, sdk.Operation{
 		RPC: identity.OperationSessionsAPIDeleteAccountContact, Method: "DELETE", Path: "/open/v1/account/contacts/{kind}/{value}", Status: 204,
+		Credentials: 64, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// InspectAccountInvitation invokes POST /open/v1/account/invitations:inspect.
+func (c *Client) InspectAccountInvitation(ctx context.Context, in *identity.InspectAccountInvitationRequest, opts ...CallOption) (*identity.InvitationInspection, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.InvitationInspection)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIInspectAccountInvitation, Method: "POST", Path: "/open/v1/account/invitations:inspect", Status: 200,
+		Credentials: 1, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListAccountInvitations invokes GET /open/v1/account/invitations.
+func (c *Client) ListAccountInvitations(ctx context.Context, in *identity.ListAccountInvitationsRequest, opts ...CallOption) (*identity.ListAccountInvitationsReply, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.ListAccountInvitationsReply)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIListAccountInvitations, Method: "GET", Path: "/open/v1/account/invitations", Status: 200,
+		Credentials: 64, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// AcceptAccountInvitation invokes POST /open/v1/account/invitations/{invitationId}:accept.
+func (c *Client) AcceptAccountInvitation(ctx context.Context, in *identity.AcceptAccountInvitationRequest, opts ...CallOption) (*identity.AcceptedInvitation, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.AcceptedInvitation)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIAcceptAccountInvitation, Method: "POST", Path: "/open/v1/account/invitations/{invitationId}:accept", Status: 200,
+		Credentials: 64, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// DeclineAccountInvitation invokes POST /open/v1/account/invitations/{invitationId}:decline.
+func (c *Client) DeclineAccountInvitation(ctx context.Context, in *identity.DeclineAccountInvitationRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIDeclineAccountInvitation, Method: "POST", Path: "/open/v1/account/invitations/{invitationId}:decline", Status: 204,
 		Credentials: 64, ContentType: "application/json", Accept: "application/json",
 	}, in, out, opts...)
 	if err != nil {

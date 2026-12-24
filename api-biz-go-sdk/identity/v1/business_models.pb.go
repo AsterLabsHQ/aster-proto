@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/identity/v1/models.proto sha256: 9732c631e667a98b3e21eba950ea6a652a44bcd27c4b5eb198becee88afdd3bb
+// business/identity/v1/models.proto sha256: 4958c9a8fdbb03e59e8075e03a9127ec7791a7248fbe42fd160e900e54cd8e62
 // source: api-biz-go-sdk/identity/v1/business_models.proto
 
 package identityv1
@@ -238,6 +238,11 @@ type SignInPolicy = v1.SignInPolicy
 type ConnectionStart = v1.ConnectionStart
 type VerificationChallenge = v1.VerificationChallenge
 type AccountContact = v1.AccountContact
+type InvitationRoleGrant = v1.InvitationRoleGrant
+type TenantInvitation = v1.TenantInvitation
+type InvitationInspection = v1.InvitationInspection
+type AccountInvitation = v1.AccountInvitation
+type AcceptedInvitation = v1.AcceptedInvitation
 type AgentRun_PendingQuestionValue = v1.AgentRun_PendingQuestionValue
 type AgentRuntimeResult_Fields2Value = v1.AgentRuntimeResult_Fields2Value
 type AgentIssuedRuntime_Fields2Value = v1.AgentIssuedRuntime_Fields2Value
@@ -253,6 +258,9 @@ type OrganizationDirectory_DepartmentsItemValue = v1.OrganizationDirectory_Depar
 type OrganizationDirectory_DepartmentsItemValue_Fields2Value = v1.OrganizationDirectory_DepartmentsItemValue_Fields2Value
 type IssuedMemberAccessToken_Fields2Value = v1.IssuedMemberAccessToken_Fields2Value
 type TenantMember_ProfileValue = v1.TenantMember_ProfileValue
+type TenantInvitation_InvitedByValue = v1.TenantInvitation_InvitedByValue
+type InvitationInspection_OrganizationValue = v1.InvitationInspection_OrganizationValue
+type AccountInvitation_OrganizationValue = v1.AccountInvitation_OrganizationValue
 
 var File_api_biz_go_sdk_identity_v1_business_models_proto protoreflect.FileDescriptor
 
