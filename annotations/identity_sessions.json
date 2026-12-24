@@ -961,5 +961,159 @@
     "success": {
       "description": "The changed policy."
     }
+  },
+  "requestVerificationCode": {
+    "summary": "Send a verification code",
+    "description": "A code has 6 digits and is valid for 10 minutes. The answer is the same whether or not an account has this address. It sets a short-lived cookie, and only the same browser can use the code. add_contact needs an account session and its CSRF token.\n429 verification_code_rate_limited means that the last code is less than 60 seconds old or that the address received 10 codes in a day. 409 identity_key_not_configured means that the deployment does not send codes.",
+    "security": [
+      {},
+      {
+        "accountSessionCookie": []
+      }
+    ],
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "429": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The code was sent if the address can receive one."
+    }
+  },
+  "createAccountSessionByCode": {
+    "summary": "Sign in to the account center with a verification code",
+    "description": "Single-address deployments may also establish a member session. 401 invalid_verification_code covers a wrong, used and expired code, five wrong attempts, and another browser.",
+    "security": [],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "429": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "Account session established"
+    }
+  },
+  "resetAccountPassword": {
+    "summary": "Set a new account password with a verification code",
+    "description": "Ends the older account and member sessions, and opens a new account session. It also sets the first password of an account. 401 invalid_verification_code covers a wrong, used and expired code, five wrong attempts, and another browser. 400 invalid_password means that the password does not have 10 to 256 characters.",
+    "security": [],
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "429": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "Password set and new account session issued"
+    }
+  },
+  "listAccountContacts": {
+    "summary": "List the verified addresses of the account",
+    "security": [
+      {
+        "accountSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The addresses."
+    }
+  },
+  "addAccountContact": {
+    "summary": "Add an address to the account",
+    "description": "The code comes from a request with the purpose add_contact. 403 recent_authentication_required means that the last sign-in is more than 15 minutes ago. 403 invalid_verification_code covers a wrong, used and expired code. 409 contact_taken means that an account already has the address.",
+    "security": [
+      {
+        "accountSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "429": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The new address."
+    }
+  },
+  "deleteAccountContact": {
+    "summary": "Remove an address from the account",
+    "description": "403 recent_authentication_required means that the last sign-in is more than 15 minutes ago. 409 last_account_contact means that the account has no other address.",
+    "security": [
+      {
+        "accountSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The address was removed."
+    }
   }
 }

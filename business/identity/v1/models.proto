@@ -722,3 +722,19 @@ message ConnectionStart {
   optional string url = 1 [(aster.common.v1.member) = { required: 1 description: "Open this address in the same browser." rules: "{\"format\":\"uri\"}" }];
   optional string expiresAt = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"format\":\"date-time\"}" }];
 }
+
+message VerificationChallenge {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string challengeId = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
+  optional string expiresAt = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"format\":\"date-time\"}" }];
+  optional string resendAfter = 3 [(aster.common.v1.member) = { required: 3 description: "The time from which another code can be requested." rules: "{\"format\":\"date-time\"}" }];
+}
+
+message AccountContact {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string kind = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"enum\":[\"email\",\"phone\"]}" }];
+  optional string value = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string verifiedAt = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"date-time\"}" }];
+}

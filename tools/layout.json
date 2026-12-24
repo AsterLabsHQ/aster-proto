@@ -311,7 +311,9 @@
       "SignInConnection",
       "IdentityConnection",
       "SignInPolicy",
-      "ConnectionStart"
+      "ConnectionStart",
+      "VerificationChallenge",
+      "AccountContact"
     ]
   },
   "api/identity/v1/agents.proto": {
@@ -525,6 +527,12 @@
       "ChangeAccountPassword",
       "InspectAccountPasswordSetup",
       "CompleteAccountPasswordSetup",
+      "RequestVerificationCode",
+      "CreateAccountSessionByCode",
+      "ResetAccountPassword",
+      "ListAccountContacts",
+      "AddAccountContact",
+      "DeleteAccountContact",
       "StartOrganizationSignIn",
       "CompleteOrganizationSignIn",
       "GetSignInMethods",
@@ -603,7 +611,14 @@
       "ActivateIdentityConnectionRequest",
       "DisableIdentityConnectionRequest",
       "GetSignInPolicyRequest",
-      "UpdateSignInPolicyRequest"
+      "UpdateSignInPolicyRequest",
+      "RequestVerificationCodeRequest",
+      "CreateAccountSessionByCodeRequest",
+      "ResetAccountPasswordRequest",
+      "ListAccountContactsRequest",
+      "ListAccountContactsReply",
+      "AddAccountContactRequest",
+      "DeleteAccountContactRequest"
     ]
   },
   "api/insights/v1/models.proto": {
