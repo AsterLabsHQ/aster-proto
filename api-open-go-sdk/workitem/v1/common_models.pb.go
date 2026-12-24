@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/workitem/v1/models.proto sha256: 8c14594b94cfdbe042cf87130f27880f72bbdd7786b649e73ebd3237aa356e1f
+// common/workitem/v1/models.proto sha256: 3095b350bfa783caf8dc70272263a3c0e390edaf91bd07fb683dac967cca2bf3
 // source: api-open-go-sdk/workitem/v1/common_models.proto
 
 package workitemv1
@@ -63,6 +63,16 @@ const RecordRollups_ItemsItemValue_OPERATION_STATUS_COUNTS = v1.RecordRollups_It
 
 var RecordRollups_ItemsItemValue_OperationKind_name = v1.RecordRollups_ItemsItemValue_OperationKind_name
 var RecordRollups_ItemsItemValue_OperationKind_value = v1.RecordRollups_ItemsItemValue_OperationKind_value
+
+type RecordForm_LifecycleActionKind = v1.RecordForm_LifecycleActionKind
+
+const RecordForm_LIFECYCLE_ACTION_UNSPECIFIED = v1.RecordForm_LIFECYCLE_ACTION_UNSPECIFIED
+const RecordForm_LIFECYCLE_ACTION_ARCHIVE = v1.RecordForm_LIFECYCLE_ACTION_ARCHIVE
+const RecordForm_LIFECYCLE_ACTION_UNARCHIVE = v1.RecordForm_LIFECYCLE_ACTION_UNARCHIVE
+const RecordForm_LIFECYCLE_ACTION_DELETE = v1.RecordForm_LIFECYCLE_ACTION_DELETE
+
+var RecordForm_LifecycleActionKind_name = v1.RecordForm_LifecycleActionKind_name
+var RecordForm_LifecycleActionKind_value = v1.RecordForm_LifecycleActionKind_value
 
 type RecordForm_ContextKind = v1.RecordForm_ContextKind
 

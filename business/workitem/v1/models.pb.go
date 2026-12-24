@@ -67,6 +67,16 @@ const RecordRollups_ItemsItemValue_OPERATION_STATUS_COUNTS = v1.RecordRollups_It
 var RecordRollups_ItemsItemValue_OperationKind_name = v1.RecordRollups_ItemsItemValue_OperationKind_name
 var RecordRollups_ItemsItemValue_OperationKind_value = v1.RecordRollups_ItemsItemValue_OperationKind_value
 
+type RecordForm_LifecycleActionKind = v1.RecordForm_LifecycleActionKind
+
+const RecordForm_LIFECYCLE_ACTION_UNSPECIFIED = v1.RecordForm_LIFECYCLE_ACTION_UNSPECIFIED
+const RecordForm_LIFECYCLE_ACTION_ARCHIVE = v1.RecordForm_LIFECYCLE_ACTION_ARCHIVE
+const RecordForm_LIFECYCLE_ACTION_UNARCHIVE = v1.RecordForm_LIFECYCLE_ACTION_UNARCHIVE
+const RecordForm_LIFECYCLE_ACTION_DELETE = v1.RecordForm_LIFECYCLE_ACTION_DELETE
+
+var RecordForm_LifecycleActionKind_name = v1.RecordForm_LifecycleActionKind_name
+var RecordForm_LifecycleActionKind_value = v1.RecordForm_LifecycleActionKind_value
+
 type RecordForm_ContextKind = v1.RecordForm_ContextKind
 
 const RecordForm_CONTEXT_UNSPECIFIED = v1.RecordForm_CONTEXT_UNSPECIFIED
@@ -1583,6 +1593,7 @@ const (
 	RecordCapabilityItem_ACTION_ARCHIVE      RecordCapabilityItem_ActionKind = 4
 	RecordCapabilityItem_ACTION_DELETE       RecordCapabilityItem_ActionKind = 5
 	RecordCapabilityItem_ACTION_EXPORT       RecordCapabilityItem_ActionKind = 6
+	RecordCapabilityItem_ACTION_UNARCHIVE    RecordCapabilityItem_ActionKind = 7
 )
 
 // Enum value maps for RecordCapabilityItem_ActionKind.
@@ -1595,6 +1606,7 @@ var (
 		4: "ACTION_ARCHIVE",
 		5: "ACTION_DELETE",
 		6: "ACTION_EXPORT",
+		7: "ACTION_UNARCHIVE",
 	}
 	RecordCapabilityItem_ActionKind_value = map[string]int32{
 		"ACTION_UNSPECIFIED":  0,
@@ -1604,6 +1616,7 @@ var (
 		"ACTION_ARCHIVE":      4,
 		"ACTION_DELETE":       5,
 		"ACTION_EXPORT":       6,
+		"ACTION_UNARCHIVE":    7,
 	}
 )
 
@@ -13266,14 +13279,14 @@ const file_business_workitem_v1_models_proto_rawDesc = "" +
 	"\x12RecordCapabilities\x12=\n" +
 	"\x0econfigRevision\x18\x01 \x01(\x03B\x10\xd2\xf3\x18\f\b\x01b\bRevisionH\x00R\x0econfigRevision\x88\x01\x01\x12y\n" +
 	"\x05items\x18\x02 \x03(\v2'.aster.workitem.v1.RecordCapabilityItemB:\xd2\xf3\x186\b\x02\x1a2One entry for each requested ID, in request order.R\x05items:\x06\xca\xf3\x18\x02\b\x01B\x11\n" +
-	"\x0f_configRevision\"\xf6\x06\n" +
+	"\x0f_configRevision\"\x9b\a\n" +
 	"\x14RecordCapabilityItem\x12'\n" +
 	"\x02id\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
 	"WorkItemIdH\x00R\x02id\x88\x01\x01\x12j\n" +
 	"\x04code\x18\x02 \x01(\tBQ\xd2\xf3\x18M\x1aKPresent as record_not_found when the item does not exist or is not visible.H\x01R\x04code\x88\x01\x01\x12\x1d\n" +
 	"\amessage\x18\x03 \x01(\tH\x02R\amessage\x88\x01\x01\x12\xe7\x01\n" +
 	"\aactions\x18\x04 \x03(\x0e22.aster.workitem.v1.RecordCapabilityItem.ActionKindB\x98\x01\xd2\xf3\x18\x93\x01\b\x02\x1ayWhat the caller may do with the item. An item with a node workflow never lists transition, because node commands move it.\"\x14{\"uniqueItems\":true}R\aactions\x12\xa5\x01\n" +
-	"\x10writableFieldIds\x18\x05 \x03(\tBy\xd2\xf3\x18u\b\x03\x1aqCustom fields that the caller may change on this item, in the order of its type. Empty when update is not listed.R\x10writableFieldIds\"\xf3\x01\n" +
+	"\x10writableFieldIds\x18\x05 \x03(\tBy\xd2\xf3\x18u\b\x03\x1aqCustom fields that the caller may change on this item, in the order of its type. Empty when update is not listed.R\x10writableFieldIds\"\x98\x02\n" +
 	"\n" +
 	"ActionKind\x12\x16\n" +
 	"\x12ACTION_UNSPECIFIED\x10\x00\x12\x1d\n" +
@@ -13286,7 +13299,8 @@ const file_business_workitem_v1_models_proto_rawDesc = "" +
 	"\rACTION_DELETE\x10\x05\x1a\n" +
 	"\xda\xf3\x18\x06delete\x12\x1d\n" +
 	"\rACTION_EXPORT\x10\x06\x1a\n" +
-	"\xda\xf3\x18\x06export:\x06\xca\xf3\x18\x02\b\x01B\x05\n" +
+	"\xda\xf3\x18\x06export\x12#\n" +
+	"\x10ACTION_UNARCHIVE\x10\a\x1a\r\xda\xf3\x18\tunarchive:\x06\xca\xf3\x18\x02\b\x01B\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\n" +
 	"\n" +

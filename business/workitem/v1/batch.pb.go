@@ -846,10 +846,10 @@ const file_business_workitem_v1_batch_proto_rawDesc = "" +
 	"\tBodyValue\x12r\n" +
 	"\x19recordBatchLifecycleInput\x18\x01 \x01(\v2,.aster.workitem.v1.RecordBatchLifecycleInputB\x06\xd2\xf3\x18\x02(\x01R\x19recordBatchLifecycleInput:8\xca\xf3\x184\x18\x01*0{\"allOf\":[{\"not\":{\"required\":[\"previewHash\"]}}]}B\f\n" +
 	"\n" +
-	"_projectId\"\x83\x05\n" +
+	"_projectId\"\xdc\x04\n" +
 	" ApplyRecordBatchLifecycleRequest\x12<\n" +
-	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12\xf8\x01\n" +
-	"\x0eidempotencyKey\x18\x02 \x01(\tB\xc9\x01\xd2\xf3\x18\xc4\x01:\xbd\x01\b\x02*\xb8\x01Retry the same confirmed batch and receive its original result if current project, item visibility, action policies and any complete lifecycle topology grant still authorize all items.b\x02IdH\x01R\x0fIdempotency-Key\x88\x01\x01\x12Q\n" +
+	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12\xd1\x01\n" +
+	"\x0eidempotencyKey\x18\x02 \x01(\tB\xa2\x01\xd2\xf3\x18\x9d\x01:\x96\x01\b\x02*\x91\x01Retry the same confirmed batch and receive its original result if current project, item visibility and action policies still authorize all items.b\x02IdH\x01R\x0fIdempotency-Key\x88\x01\x01\x12Q\n" +
 	"\x04body\x18\x03 \x01(\v2=.aster.workitem.v1.ApplyRecordBatchLifecycleRequest.BodyValueR\x04body\x1a\xb1\x01\n" +
 	"\tBodyValue\x12r\n" +
 	"\x19recordBatchLifecycleInput\x18\x01 \x01(\v2,.aster.workitem.v1.RecordBatchLifecycleInputB\x06\xd2\xf3\x18\x02(\x01R\x19recordBatchLifecycleInput:0\xca\xf3\x18,\x18\x01*({\"allOf\":[{\"required\":[\"previewHash\"]}]}B\f\n" +

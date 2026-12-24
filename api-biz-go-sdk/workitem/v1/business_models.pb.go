@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: 4fdc5227c1498c56e1d040c13ab5b24cc33b3bd94aa3bbff36dd7b7ec12fa92f
+// business/workitem/v1/models.proto sha256: 86c34ce7031ae9bd0951bdbf194747270df8155774e028bdfae9b3a938098d41
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -258,6 +258,7 @@ const RecordCapabilityItem_ACTION_TRANSITION = v1.RecordCapabilityItem_ACTION_TR
 const RecordCapabilityItem_ACTION_ARCHIVE = v1.RecordCapabilityItem_ACTION_ARCHIVE
 const RecordCapabilityItem_ACTION_DELETE = v1.RecordCapabilityItem_ACTION_DELETE
 const RecordCapabilityItem_ACTION_EXPORT = v1.RecordCapabilityItem_ACTION_EXPORT
+const RecordCapabilityItem_ACTION_UNARCHIVE = v1.RecordCapabilityItem_ACTION_UNARCHIVE
 
 var RecordCapabilityItem_ActionKind_name = v1.RecordCapabilityItem_ActionKind_name
 var RecordCapabilityItem_ActionKind_value = v1.RecordCapabilityItem_ActionKind_value

@@ -63,6 +63,16 @@ const RecordRollups_ItemsItemValue_OPERATION_STATUS_COUNTS = v1.RecordRollups_It
 var RecordRollups_ItemsItemValue_OperationKind_name = v1.RecordRollups_ItemsItemValue_OperationKind_name
 var RecordRollups_ItemsItemValue_OperationKind_value = v1.RecordRollups_ItemsItemValue_OperationKind_value
 
+type RecordForm_LifecycleActionKind = v1.RecordForm_LifecycleActionKind
+
+const RecordForm_LIFECYCLE_ACTION_UNSPECIFIED = v1.RecordForm_LIFECYCLE_ACTION_UNSPECIFIED
+const RecordForm_LIFECYCLE_ACTION_ARCHIVE = v1.RecordForm_LIFECYCLE_ACTION_ARCHIVE
+const RecordForm_LIFECYCLE_ACTION_UNARCHIVE = v1.RecordForm_LIFECYCLE_ACTION_UNARCHIVE
+const RecordForm_LIFECYCLE_ACTION_DELETE = v1.RecordForm_LIFECYCLE_ACTION_DELETE
+
+var RecordForm_LifecycleActionKind_name = v1.RecordForm_LifecycleActionKind_name
+var RecordForm_LifecycleActionKind_value = v1.RecordForm_LifecycleActionKind_value
+
 type RecordForm_ContextKind = v1.RecordForm_ContextKind
 
 const RecordForm_CONTEXT_UNSPECIFIED = v1.RecordForm_CONTEXT_UNSPECIFIED
