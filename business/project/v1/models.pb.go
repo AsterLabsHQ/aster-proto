@@ -20655,7 +20655,7 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\brevision\x18\x03 \x01(\x03B\x10\xd2\xf3\x18\f\b\x03b\bRevisionH\x02R\brevision\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\v\n" +
-	"\t_revision\"\xf4\r\n" +
+	"\t_revision\"\xc2\x0e\n" +
 	"\x13NotificationContent\x12!\n" +
 	"\x05title\x18\x01 \x01(\tB\x06\xd2\xf3\x18\x02\b\x01H\x00R\x05title\x88\x01\x01\x12\x1e\n" +
 	"\n" +
@@ -20666,8 +20666,8 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\tdigestUrl\x18\x05 \x01(\tBW\xd2\xf3\x18S\x1a5API URL for reading a metric digest's chart sections.\"\x1a{\"format\":\"uri-reference\"}H\x01R\tdigestUrl\x88\x01\x01\x12\xb9\x01\n" +
 	"\x0eerrorReportUrl\x18\x06 \x01(\tB\x8b\x01\xd2\xf3\x18\x86\x01\x1ahAPI URL for downloading the error report of a finished bulk import when any rows failed or were skipped.\"\x1a{\"format\":\"uri-reference\"}H\x02R\x0eerrorReportUrl\x88\x01\x01\x12N\n" +
 	"\fmetricDigest\x18\a \x01(\v2*.aster.project.v1.NotificationMetricDigestR\fmetricDigest\x12\xb9\x01\n" +
-	"\aactions\x18\b \x03(\v2$.aster.project.v1.NotificationActionBy\xd2\xf3\x18u\x1acAvailable actions for the referenced active node attempt under the recipient's current permissions.\"\x0e{\"minItems\":1}R\aactions\x12\xbd\x02\n" +
-	"\bworkItem\x18\t \x01(\v2&.aster.project.v1.NotificationWorkItemB\xf8\x01\xd2\xf3\x18\xf3\x01\x1a\xf0\x01The work item of the notification, only in the inbox. With kind, eventType, statusChange and importResult, a client can write the notice in its own language. Omitted for a deleted work item that the recipient cannot view in the recycle bin.R\bworkItem\x12\x88\x01\n" +
+	"\aactions\x18\b \x03(\v2$.aster.project.v1.NotificationActionBy\xd2\xf3\x18u\x1acAvailable actions for the referenced active node attempt under the recipient's current permissions.\"\x0e{\"minItems\":1}R\aactions\x12\x8b\x03\n" +
+	"\bworkItem\x18\t \x01(\v2&.aster.project.v1.NotificationWorkItemB\xc6\x02\xd2\xf3\x18\xc1\x02\x1a\xbe\x02The work item of the notification, only in the inbox. With kind, eventType, statusChange and importResult, a client can write the notice in its own language. Omitted for a deleted work item that the recipient cannot view in the recycle bin, and for automation_work_item, because the rule defines what its notice shows.R\bworkItem\x12\x88\x01\n" +
 	"\fstatusChange\x18\n" +
 	" \x01(\v2*.aster.project.v1.NotificationStatusChangeB8\xd2\xf3\x184\x1a2Present for work_item.status_changed in the inbox.R\fstatusChange\x12z\n" +
 	"\fimportResult\x18\v \x01(\v2*.aster.project.v1.NotificationImportResultB*\xd2\xf3\x18&\x1a$Present for record_import_completed.R\fimportResult\x1a\x91\x01\n" +
