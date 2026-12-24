@@ -12018,26 +12018,26 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\t_sourceIdB\v\n" +
 	"\t_targetIdB\f\n" +
 	"\n" +
-	"_direction\"\x8d\x03\n" +
+	"_direction\"\x9d\x04\n" +
 	"\x0fFileUploadInput\x12t\n" +
 	"\bfileName\x18\x01 \x01(\tBS\xd2\xf3\x18O\b\x01\x1a*Single file name of up to 255 UTF-8 bytes.\"\x1f{\"minLength\":1,\"maxLength\":255}H\x00R\bfileName\x88\x01\x01\x12\x84\x01\n" +
-	"\tsizeBytes\x18\x02 \x01(\x03Ba\xd2\xf3\x18]\b\x02\x1a9Subject to deployment limits and remaining project quota.\"\x1e{\"format\":\"int64\",\"minimum\":1}H\x01R\tsizeBytes\x88\x01\x01\x12/\n" +
-	"\x06sha256\x18\x03 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x03b\n" +
+	"\tsizeBytes\x18\x02 \x01(\x03Ba\xd2\xf3\x18]\b\x02\x1a9Subject to deployment limits and remaining project quota.\"\x1e{\"format\":\"int64\",\"minimum\":1}H\x01R\tsizeBytes\x88\x01\x01\x12\xbe\x01\n" +
+	"\x06sha256\x18\x03 \x01(\tB\xa0\x01\xd2\xf3\x18\x9b\x01\x1a\x8c\x01The digest of the whole file. Optional: the digests of the parts protect the transfer, and the server computes this one during verification.b\n" +
 	"FileSHA256H\x02R\x06sha256\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
 	"\t_fileNameB\f\n" +
 	"\n" +
 	"_sizeBytesB\t\n" +
-	"\a_sha256\"\x93\v\n" +
+	"\a_sha256\"\xcb\v\n" +
 	"\n" +
 	"FileUpload\x12)\n" +
 	"\x02id\x18\x01 \x01(\tB\x14\xd2\xf3\x18\x10\b\x01b\fFileUploadIdH\x00R\x02id\x88\x01\x01\x12J\n" +
 	"\x05state\x18\x02 \x01(\x0e2'.aster.workitem.v1.FileUpload.StateKindB\x06\xd2\xf3\x18\x02\b\x02H\x01R\x05state\x88\x01\x01\x12'\n" +
 	"\bfileName\x18\x03 \x01(\tB\x06\xd2\xf3\x18\x02\b\x03H\x02R\bfileName\x88\x01\x01\x12I\n" +
-	"\tsizeBytes\x18\x04 \x01(\x03B&\xd2\xf3\x18\"\b\x04\"\x1e{\"format\":\"int64\",\"minimum\":1}H\x03R\tsizeBytes\x88\x01\x01\x12/\n" +
-	"\x06sha256\x18\x05 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x05b\n" +
+	"\tsizeBytes\x18\x04 \x01(\x03B&\xd2\xf3\x18\"\b\x04\"\x1e{\"format\":\"int64\",\"minimum\":1}H\x03R\tsizeBytes\x88\x01\x01\x12g\n" +
+	"\x06sha256\x18\x05 \x01(\tBJ\xd2\xf3\x18F\x1a8Missing until verification when the request left it out.b\n" +
 	"FileSHA256H\x04R\x06sha256\x88\x01\x01\x12I\n" +
-	"\tpartBytes\x18\x06 \x01(\x03B&\xd2\xf3\x18\"\b\x06\"\x1e{\"format\":\"int64\",\"minimum\":1}H\x05R\tpartBytes\x88\x01\x01\x12A\n" +
-	"\texpiresAt\x18\a \x01(\tB\x1e\xd2\xf3\x18\x1a\b\a\"\x16{\"format\":\"date-time\"}H\x06R\texpiresAt\x88\x01\x01\x12%\n" +
+	"\tpartBytes\x18\x06 \x01(\x03B&\xd2\xf3\x18\"\b\x05\"\x1e{\"format\":\"int64\",\"minimum\":1}H\x05R\tpartBytes\x88\x01\x01\x12A\n" +
+	"\texpiresAt\x18\a \x01(\tB\x1e\xd2\xf3\x18\x1a\b\x06\"\x16{\"format\":\"date-time\"}H\x06R\texpiresAt\x88\x01\x01\x12%\n" +
 	"\vfailureCode\x18\b \x01(\tH\aR\vfailureCode\x88\x01\x01\x12\x96\x01\n" +
 	"\fmissingParts\x18\t \x03(\x03Br\xd2\xf3\x18n\x1aMUnsent part numbers during upload. May be omitted when all parts are present.Z\x1d{\"minimum\":1,\"maximum\":10000}R\fmissingParts\x12B\n" +
 	"\x05parts\x18\n" +
@@ -12074,16 +12074,16 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"_partBytesB\f\n" +
 	"\n" +
 	"_expiresAtB\x0e\n" +
-	"\f_failureCode\"\xfb\x04\n" +
+	"\f_failureCode\"\x8b\x06\n" +
 	"\x14FileUploadBatchInput\x12s\n" +
-	"\x05items\x18\x01 \x03(\v26.aster.workitem.v1.FileUploadBatchInput.ItemsItemValueB%\xd2\xf3\x18!\b\x01\"\x1d{\"minItems\":1,\"maxItems\":100}R\x05items\x1a\xc5\x03\n" +
+	"\x05items\x18\x01 \x03(\v26.aster.workitem.v1.FileUploadBatchInput.ItemsItemValueB%\xd2\xf3\x18!\b\x01\"\x1d{\"minItems\":1,\"maxItems\":100}R\x05items\x1a\xd5\x04\n" +
 	"\x0eItemsItemValue\x12H\n" +
 	"\bclientId\x18\x01 \x01(\tB'\xd2\xf3\x18#\b\x01\x1a\x1bUnique within this request.b\x02IdH\x00R\bclientId\x88\x01\x01\x127\n" +
 	"\x0eidempotencyKey\x18\x02 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x02b\x02IdH\x01R\x0eidempotencyKey\x88\x01\x01\x12H\n" +
 	"\bfileName\x18\x03 \x01(\tB'\xd2\xf3\x18#\b\x03\"\x1f{\"minLength\":1,\"maxLength\":255}H\x02R\bfileName\x88\x01\x01\x12I\n" +
-	"\tsizeBytes\x18\x04 \x01(\x03B&\xd2\xf3\x18\"\b\x04\"\x1e{\"format\":\"int64\",\"minimum\":1}H\x03R\tsizeBytes\x88\x01\x01\x12/\n" +
-	"\x06sha256\x18\x05 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x05b\n" +
+	"\tsizeBytes\x18\x04 \x01(\x03B&\xd2\xf3\x18\"\b\x04\"\x1e{\"format\":\"int64\",\"minimum\":1}H\x03R\tsizeBytes\x88\x01\x01\x12\xbe\x01\n" +
+	"\x06sha256\x18\x05 \x01(\tB\xa0\x01\xd2\xf3\x18\x9b\x01\x1a\x8c\x01The digest of the whole file. Optional: the digests of the parts protect the transfer, and the server computes this one during verification.b\n" +
 	"FileSHA256H\x04R\x06sha256\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\v\n" +
 	"\t_clientIdB\x11\n" +
 	"\x0f_idempotencyKeyB\v\n" +

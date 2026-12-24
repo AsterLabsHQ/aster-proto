@@ -2,6 +2,8 @@
 
 package workitemv1
 
+import sdk "github.com/AsterLabsHQ/aster-proto/internal/sdk"
+
 func ValidatePreviewRecordBatchTransitionRequest(x *PreviewRecordBatchTransitionRequest) error {
 	return x.ValidateAll()
 }
@@ -16,6 +18,14 @@ func ValidateListRecordTransitionTargetsRequest(x *ListRecordTransitionTargetsRe
 
 func ValidateListRecordCapabilitiesRequest(x *ListRecordCapabilitiesRequest) error {
 	return x.ValidateAll()
+}
+
+func ValidateListRecordAttachmentsRequest(x *ListRecordAttachmentsRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateListRecordAttachmentsReply(x *ListRecordAttachmentsReply) error {
+	return sdk.Validate(x, false, true)
 }
 
 func ValidateRankRecordsRequest(x *RankRecordsRequest) error { return x.ValidateAll() }

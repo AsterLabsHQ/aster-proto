@@ -164,6 +164,14 @@ func ValidateRecordCapabilitiesInput(x *RecordCapabilitiesInput) error {
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateRecordAttachmentsInput(x *RecordAttachmentsInput) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordAttachments(x *RecordAttachments) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordAttachment(x *RecordAttachment) error { return sdk.Validate(x, false, true) }
+
 func ValidateRecordCapabilities(x *RecordCapabilities) error { return sdk.Validate(x, false, true) }
 
 func ValidateRecordCapabilityItem(x *RecordCapabilityItem) error { return sdk.Validate(x, false, true) }

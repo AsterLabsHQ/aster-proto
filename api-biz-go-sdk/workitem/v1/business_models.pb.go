@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: f9ce7071f59a803fa8fa4c64bf01326381693d79495120faeb8c466cf6b44060
+// business/workitem/v1/models.proto sha256: 36868948708675a973c6eefc772606f330f943186cbff972c154fcf04925327d
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -499,6 +499,9 @@ type RecordGroup = v1.RecordGroup
 type CopyRecordInput = v1.CopyRecordInput
 type CopyRecordResult = v1.CopyRecordResult
 type RecordCapabilitiesInput = v1.RecordCapabilitiesInput
+type RecordAttachmentsInput = v1.RecordAttachmentsInput
+type RecordAttachments = v1.RecordAttachments
+type RecordAttachment = v1.RecordAttachment
 type RecordCapabilities = v1.RecordCapabilities
 type RecordCapabilityItem = v1.RecordCapabilityItem
 type RecordTransitionTargetsInput = v1.RecordTransitionTargetsInput

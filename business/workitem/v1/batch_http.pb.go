@@ -22,6 +22,7 @@ const _ = http.SupportPackageIsVersion3
 const OperationBusinessBatchAPIApplyRecordBatchLifecycle = "/aster.workitem.v1.BatchAPI/ApplyRecordBatchLifecycle"
 const OperationBusinessBatchAPIApplyRecordBatchNodeAction = "/aster.workitem.v1.BatchAPI/ApplyRecordBatchNodeAction"
 const OperationBusinessBatchAPIApplyRecordBatchTransition = "/aster.workitem.v1.BatchAPI/ApplyRecordBatchTransition"
+const OperationBusinessBatchAPIListRecordAttachments = "/aster.workitem.v1.BatchAPI/ListRecordAttachments"
 const OperationBusinessBatchAPIListRecordCapabilities = "/aster.workitem.v1.BatchAPI/ListRecordCapabilities"
 const OperationBusinessBatchAPIListRecordTransitionTargets = "/aster.workitem.v1.BatchAPI/ListRecordTransitionTargets"
 const OperationBusinessBatchAPIPreviewRecordBatchLifecycle = "/aster.workitem.v1.BatchAPI/PreviewRecordBatchLifecycle"
@@ -33,6 +34,7 @@ type BusinessBatchAPIHTTPServer interface {
 	ApplyRecordBatchLifecycle(context.Context, *ApplyRecordBatchLifecycleRequest) (*RecordBatchLifecycleResult, error)
 	ApplyRecordBatchNodeAction(context.Context, *ApplyRecordBatchNodeActionRequest) (*RecordNodeIntentReceipt, error)
 	ApplyRecordBatchTransition(context.Context, *ApplyRecordBatchTransitionRequest) (*v1.WorkItemBatchResult, error)
+	ListRecordAttachments(context.Context, *ListRecordAttachmentsRequest) (*ListRecordAttachmentsReply, error)
 	ListRecordCapabilities(context.Context, *ListRecordCapabilitiesRequest) (*RecordCapabilities, error)
 	ListRecordTransitionTargets(context.Context, *ListRecordTransitionTargetsRequest) (*RecordTransitionTargets, error)
 	PreviewRecordBatchLifecycle(context.Context, *PreviewRecordBatchLifecycleRequest) (*RecordBatchLifecyclePreview, error)
@@ -47,6 +49,7 @@ func RegisterBusinessBatchAPIHTTPServer(s *http.Server, srv BusinessBatchAPIHTTP
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/batch-transition:apply", _BusinessBatchAPI_ApplyRecordBatchTransition0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/batch-transition:targets", _BusinessBatchAPI_ListRecordTransitionTargets0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records:capabilities", _BusinessBatchAPI_ListRecordCapabilities0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/projects/{projectId}/records:attachments", _BusinessBatchAPI_ListRecordAttachments0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records:rank", _BusinessBatchAPI_RankRecords0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/batch-node-action:preview", _BusinessBatchAPI_PreviewRecordBatchNodeAction0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/batch-node-action:apply", _BusinessBatchAPI_ApplyRecordBatchNodeAction0_HTTP_Handler(srv))
@@ -150,6 +153,31 @@ func _BusinessBatchAPI_ListRecordCapabilities0_HTTP_Handler(srv BusinessBatchAPI
 			return err
 		}
 		reply := out.(*RecordCapabilities)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BusinessBatchAPI_ListRecordAttachments0_HTTP_Handler(srv BusinessBatchAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListRecordAttachmentsRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessBatchAPIListRecordAttachments)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListRecordAttachments(ctx, req.(*ListRecordAttachmentsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListRecordAttachmentsReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -283,6 +311,7 @@ type BusinessBatchAPIHTTPClient interface {
 	ApplyRecordBatchLifecycle(ctx context.Context, req *ApplyRecordBatchLifecycleRequest, opts ...http.CallOption) (rsp *RecordBatchLifecycleResult, err error)
 	ApplyRecordBatchNodeAction(ctx context.Context, req *ApplyRecordBatchNodeActionRequest, opts ...http.CallOption) (rsp *RecordNodeIntentReceipt, err error)
 	ApplyRecordBatchTransition(ctx context.Context, req *ApplyRecordBatchTransitionRequest, opts ...http.CallOption) (rsp *v1.WorkItemBatchResult, err error)
+	ListRecordAttachments(ctx context.Context, req *ListRecordAttachmentsRequest, opts ...http.CallOption) (rsp *ListRecordAttachmentsReply, err error)
 	ListRecordCapabilities(ctx context.Context, req *ListRecordCapabilitiesRequest, opts ...http.CallOption) (rsp *RecordCapabilities, err error)
 	ListRecordTransitionTargets(ctx context.Context, req *ListRecordTransitionTargetsRequest, opts ...http.CallOption) (rsp *RecordTransitionTargets, err error)
 	PreviewRecordBatchLifecycle(ctx context.Context, req *PreviewRecordBatchLifecycleRequest, opts ...http.CallOption) (rsp *RecordBatchLifecyclePreview, err error)
@@ -341,6 +370,23 @@ func (c *BusinessBatchAPIHTTPClientImpl) ApplyRecordBatchTransition(ctx context.
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBusinessBatchAPIApplyRecordBatchTransition),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessBatchAPIHTTPClientImpl) ListRecordAttachments(ctx context.Context, in *ListRecordAttachmentsRequest, opts ...http.CallOption) (*ListRecordAttachmentsReply, error) {
+	var out ListRecordAttachmentsReply
+	pattern := "/open/v1/projects/{projectId}/records:attachments"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessBatchAPIListRecordAttachments),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
