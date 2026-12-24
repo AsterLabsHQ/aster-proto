@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/records.proto sha256: 3c06ea199e60c19ee3102aac15c2d392fc8633f1406892feb3cecdeade36516b
+// business/workitem/v1/records.proto sha256: d190ea7b7f431351373e859e10330a5d96657b5736471a4e6b8ab0d0c3ad94ce
 // source: api-biz-go-sdk/workitem/v1/business_records.proto
 
 package workitemv1
@@ -23,6 +23,15 @@ const (
 )
 
 // Symbols defined in public import of business/workitem/v1/records.proto.
+
+type ListMyWorkRequest_SortKind = v1.ListMyWorkRequest_SortKind
+
+const ListMyWorkRequest_SORT_UNSPECIFIED = v1.ListMyWorkRequest_SORT_UNSPECIFIED
+const ListMyWorkRequest_SORT_PROJECT = v1.ListMyWorkRequest_SORT_PROJECT
+const ListMyWorkRequest_SORT_DUE_DATE = v1.ListMyWorkRequest_SORT_DUE_DATE
+
+var ListMyWorkRequest_SortKind_name = v1.ListMyWorkRequest_SortKind_name
+var ListMyWorkRequest_SortKind_value = v1.ListMyWorkRequest_SortKind_value
 
 type ListMyWorkRequest = v1.ListMyWorkRequest
 type GetProjectRoleDefaultBindingsRequest = v1.GetProjectRoleDefaultBindingsRequest
