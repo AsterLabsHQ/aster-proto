@@ -272,6 +272,10 @@ func ValidateSpaceAuditEntry(x *SpaceAuditEntry) error { return sdk.Validate(x, 
 
 func ValidateSpaceAuditPage(x *SpaceAuditPage) error { return sdk.Validate(x, false, true) }
 
+func ValidateSpaceAuditDetails(x *SpaceAuditDetails) error { return sdk.Validate(x, false, true) }
+
+func ValidateSpaceAuditSnapshot(x *SpaceAuditSnapshot) error { return sdk.Validate(x, false, true) }
+
 func ValidateSpaceAuditDetail(x *SpaceAuditDetail) error { return sdk.Validate(x, false, true) }
 
 func ValidateProjectConfigurationAuditActor(x *ProjectConfigurationAuditActor) error {

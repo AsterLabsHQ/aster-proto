@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/project/v1/models.proto sha256: 1ed5e4560b174609cd28c64871568ecda99047543d1b13161b9ebaeca7ce3d73
+// business/project/v1/models.proto sha256: 8dabbe18f9f6a19125f44d08c0a9c4350cd2e8a88e3ca9f7067029c2109ec452
 // source: api-biz-go-sdk/project/v1/business_models.proto
 
 package projectv1
@@ -302,6 +302,45 @@ const SpaceAuditActor_KIND_CROSS_SPACE = v1.SpaceAuditActor_KIND_CROSS_SPACE
 
 var SpaceAuditActor_KindKind_name = v1.SpaceAuditActor_KindKind_name
 var SpaceAuditActor_KindKind_value = v1.SpaceAuditActor_KindKind_value
+
+type SpaceAuditDetails_ActionKind = v1.SpaceAuditDetails_ActionKind
+
+const SpaceAuditDetails_ACTION_UNSPECIFIED = v1.SpaceAuditDetails_ACTION_UNSPECIFIED
+const SpaceAuditDetails_ACTION_ADDED = v1.SpaceAuditDetails_ACTION_ADDED
+const SpaceAuditDetails_ACTION_REMOVED = v1.SpaceAuditDetails_ACTION_REMOVED
+const SpaceAuditDetails_ACTION_ROLE_CHANGED = v1.SpaceAuditDetails_ACTION_ROLE_CHANGED
+
+var SpaceAuditDetails_ActionKind_name = v1.SpaceAuditDetails_ActionKind_name
+var SpaceAuditDetails_ActionKind_value = v1.SpaceAuditDetails_ActionKind_value
+
+type SpaceAuditDetails_RoleKind = v1.SpaceAuditDetails_RoleKind
+
+const SpaceAuditDetails_ROLE_UNSPECIFIED = v1.SpaceAuditDetails_ROLE_UNSPECIFIED
+const SpaceAuditDetails_ROLE_ADMIN = v1.SpaceAuditDetails_ROLE_ADMIN
+const SpaceAuditDetails_ROLE_MEMBER = v1.SpaceAuditDetails_ROLE_MEMBER
+
+var SpaceAuditDetails_RoleKind_name = v1.SpaceAuditDetails_RoleKind_name
+var SpaceAuditDetails_RoleKind_value = v1.SpaceAuditDetails_RoleKind_value
+
+type SpaceAuditDetails_StatusKind = v1.SpaceAuditDetails_StatusKind
+
+const SpaceAuditDetails_STATUS_UNSPECIFIED = v1.SpaceAuditDetails_STATUS_UNSPECIFIED
+const SpaceAuditDetails_STATUS_PENDING = v1.SpaceAuditDetails_STATUS_PENDING
+const SpaceAuditDetails_STATUS_SUPERSEDED = v1.SpaceAuditDetails_STATUS_SUPERSEDED
+const SpaceAuditDetails_STATUS_APPROVED = v1.SpaceAuditDetails_STATUS_APPROVED
+const SpaceAuditDetails_STATUS_REJECTED = v1.SpaceAuditDetails_STATUS_REJECTED
+
+var SpaceAuditDetails_StatusKind_name = v1.SpaceAuditDetails_StatusKind_name
+var SpaceAuditDetails_StatusKind_value = v1.SpaceAuditDetails_StatusKind_value
+
+type SpaceAuditDetails_OwnerKindKind = v1.SpaceAuditDetails_OwnerKindKind
+
+const SpaceAuditDetails_OWNER_KIND_UNSPECIFIED = v1.SpaceAuditDetails_OWNER_KIND_UNSPECIFIED
+const SpaceAuditDetails_OWNER_KIND_PANORAMA_VIEW = v1.SpaceAuditDetails_OWNER_KIND_PANORAMA_VIEW
+const SpaceAuditDetails_OWNER_KIND_METRIC_BOARD = v1.SpaceAuditDetails_OWNER_KIND_METRIC_BOARD
+
+var SpaceAuditDetails_OwnerKindKind_name = v1.SpaceAuditDetails_OwnerKindKind_name
+var SpaceAuditDetails_OwnerKindKind_value = v1.SpaceAuditDetails_OwnerKindKind_value
 
 type ProjectConfigurationAuditActor_KindKind = v1.ProjectConfigurationAuditActor_KindKind
 
@@ -894,6 +933,8 @@ type SpaceAuditActor = v1.SpaceAuditActor
 type SpaceAuditResource = v1.SpaceAuditResource
 type SpaceAuditEntry = v1.SpaceAuditEntry
 type SpaceAuditPage = v1.SpaceAuditPage
+type SpaceAuditDetails = v1.SpaceAuditDetails
+type SpaceAuditSnapshot = v1.SpaceAuditSnapshot
 type SpaceAuditDetail = v1.SpaceAuditDetail
 type ProjectConfigurationAuditActor = v1.ProjectConfigurationAuditActor
 type ProjectConfigurationAuditEntry = v1.ProjectConfigurationAuditEntry
