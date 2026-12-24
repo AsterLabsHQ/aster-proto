@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/identity/v1/sessions.proto sha256: 6d19c38b1f748c022e4f7307be8e9368cfab48eca169786b611fca21b68acd5a
+// business/identity/v1/sessions.proto sha256: 0f6155347c93dcc3d7f4be48e654d1f1d3f031eef81cf0b6a584f8176b7a4c48
 // source: api-biz-go-sdk/identity/v1/business_sessions.proto
 
 package identityv1
@@ -51,6 +51,10 @@ type InspectPasswordSetupRequest = v1.InspectPasswordSetupRequest
 type CompletePasswordSetupRequest = v1.CompletePasswordSetupRequest
 type IssuePasswordSetupRequest = v1.IssuePasswordSetupRequest
 type ChangeOwnPasswordRequest = v1.ChangeOwnPasswordRequest
+type ListOwnSessionsRequest = v1.ListOwnSessionsRequest
+type ListOwnSessionsReply = v1.ListOwnSessionsReply
+type EndOwnSessionRequest = v1.EndOwnSessionRequest
+type EndOtherOwnSessionsRequest = v1.EndOtherOwnSessionsRequest
 type CreateAccountSessionRequest_BodyValue = v1.CreateAccountSessionRequest_BodyValue
 type ListAccountOrganizationsReply_ItemsItemValue = v1.ListAccountOrganizationsReply_ItemsItemValue
 type IssueOrganizationSignInTicketRequest_BodyValue = v1.IssueOrganizationSignInTicketRequest_BodyValue
@@ -62,6 +66,7 @@ type CreatePasswordSessionRequest_BodyValue = v1.CreatePasswordSessionRequest_Bo
 type InspectPasswordSetupRequest_BodyValue = v1.InspectPasswordSetupRequest_BodyValue
 type CompletePasswordSetupRequest_BodyValue = v1.CompletePasswordSetupRequest_BodyValue
 type ChangeOwnPasswordRequest_BodyValue = v1.ChangeOwnPasswordRequest_BodyValue
+type ListOwnSessionsReply_ItemsItemValue = v1.ListOwnSessionsReply_ItemsItemValue
 
 var File_api_biz_go_sdk_identity_v1_business_sessions_proto protoreflect.FileDescriptor
 

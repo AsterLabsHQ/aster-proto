@@ -179,3 +179,27 @@ func (x *ChangeOwnPasswordRequest) Validate() error {
 func (x *ChangeOwnPasswordRequest) ValidateAll() error {
 	return sdk.Validate(x, true, true)
 }
+
+func (x *ListOwnSessionsRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *ListOwnSessionsRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *EndOwnSessionRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *EndOwnSessionRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *EndOtherOwnSessionsRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *EndOtherOwnSessionsRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}

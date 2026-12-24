@@ -1300,6 +1300,54 @@ func (c *Client) ChangeOwnPassword(ctx context.Context, in *identity.ChangeOwnPa
 	return out, nil
 }
 
+// ListOwnSessions invokes GET /open/v1/me/sessions.
+func (c *Client) ListOwnSessions(ctx context.Context, in *identity.ListOwnSessionsRequest, opts ...CallOption) (*identity.ListOwnSessionsReply, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.ListOwnSessionsReply)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIListOwnSessions, Method: "GET", Path: "/open/v1/me/sessions", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// EndOwnSession invokes DELETE /open/v1/me/sessions/{sessionId}.
+func (c *Client) EndOwnSession(ctx context.Context, in *identity.EndOwnSessionRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIEndOwnSession, Method: "DELETE", Path: "/open/v1/me/sessions/{sessionId}", Status: 204,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// EndOtherOwnSessions invokes POST /open/v1/me/sessions:end-others.
+func (c *Client) EndOtherOwnSessions(ctx context.Context, in *identity.EndOtherOwnSessionsRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIEndOtherOwnSessions, Method: "POST", Path: "/open/v1/me/sessions:end-others", Status: 204,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ListProjectMetricBoards invokes GET /open/v1/projects/{projectId}/metric-boards.
 func (c *Client) ListProjectMetricBoards(ctx context.Context, in *insights.ListProjectMetricBoardsRequest, opts ...CallOption) (*insights.MetricBoardList, error) {
 	if err := in.Validate(); err != nil {

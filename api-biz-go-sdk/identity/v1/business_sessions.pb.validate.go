@@ -91,3 +91,11 @@ func ValidateCompletePasswordSetupRequest(x *CompletePasswordSetupRequest) error
 func ValidateIssuePasswordSetupRequest(x *IssuePasswordSetupRequest) error { return x.ValidateAll() }
 
 func ValidateChangeOwnPasswordRequest(x *ChangeOwnPasswordRequest) error { return x.ValidateAll() }
+
+func ValidateListOwnSessionsRequest(x *ListOwnSessionsRequest) error { return x.ValidateAll() }
+
+func ValidateListOwnSessionsReply(x *ListOwnSessionsReply) error { return sdk.Validate(x, false, true) }
+
+func ValidateEndOwnSessionRequest(x *EndOwnSessionRequest) error { return x.ValidateAll() }
+
+func ValidateEndOtherOwnSessionsRequest(x *EndOtherOwnSessionsRequest) error { return x.ValidateAll() }

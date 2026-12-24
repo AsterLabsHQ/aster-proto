@@ -42,6 +42,9 @@ const (
 	SessionsAPI_CompletePasswordSetup_FullMethodName         = "/aster.identity.v1.SessionsAPI/CompletePasswordSetup"
 	SessionsAPI_IssuePasswordSetup_FullMethodName            = "/aster.identity.v1.SessionsAPI/IssuePasswordSetup"
 	SessionsAPI_ChangeOwnPassword_FullMethodName             = "/aster.identity.v1.SessionsAPI/ChangeOwnPassword"
+	SessionsAPI_ListOwnSessions_FullMethodName               = "/aster.identity.v1.SessionsAPI/ListOwnSessions"
+	SessionsAPI_EndOwnSession_FullMethodName                 = "/aster.identity.v1.SessionsAPI/EndOwnSession"
+	SessionsAPI_EndOtherOwnSessions_FullMethodName           = "/aster.identity.v1.SessionsAPI/EndOtherOwnSessions"
 )
 
 // SessionsAPIClient is the client API for SessionsAPI service.
@@ -70,6 +73,9 @@ type SessionsAPIClient interface {
 	CompletePasswordSetup(ctx context.Context, in *CompletePasswordSetupRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	IssuePasswordSetup(ctx context.Context, in *IssuePasswordSetupRequest, opts ...grpc.CallOption) (*PasswordSetup, error)
 	ChangeOwnPassword(ctx context.Context, in *ChangeOwnPasswordRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	ListOwnSessions(ctx context.Context, in *ListOwnSessionsRequest, opts ...grpc.CallOption) (*ListOwnSessionsReply, error)
+	EndOwnSession(ctx context.Context, in *EndOwnSessionRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	EndOtherOwnSessions(ctx context.Context, in *EndOtherOwnSessionsRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 }
 
 type sessionsAPIClient struct {
@@ -294,6 +300,36 @@ func (c *sessionsAPIClient) ChangeOwnPassword(ctx context.Context, in *ChangeOwn
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(emptypb.Empty)
 	err := c.cc.Invoke(ctx, SessionsAPI_ChangeOwnPassword_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) ListOwnSessions(ctx context.Context, in *ListOwnSessionsRequest, opts ...grpc.CallOption) (*ListOwnSessionsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListOwnSessionsReply)
+	err := c.cc.Invoke(ctx, SessionsAPI_ListOwnSessions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) EndOwnSession(ctx context.Context, in *EndOwnSessionRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SessionsAPI_EndOwnSession_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) EndOtherOwnSessions(ctx context.Context, in *EndOtherOwnSessionsRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SessionsAPI_EndOtherOwnSessions_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
