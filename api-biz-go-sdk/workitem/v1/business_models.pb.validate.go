@@ -130,6 +130,18 @@ func ValidateRecordChangeInput(x *RecordChangeInput) error { return sdk.Validate
 
 func ValidateRecordChangePage(x *RecordChangePage) error { return sdk.Validate(x, false, true) }
 
+func ValidateRecordBatchInput(x *RecordBatchInput) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordBatch(x *RecordBatch) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordBatchList(x *RecordBatchList) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordBatchRejection(x *RecordBatchRejection) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordBatchRejectionList(x *RecordBatchRejectionList) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateRecordExport(x *RecordExport) error { return sdk.Validate(x, false, true) }
 
 func ValidateRecordExportList(x *RecordExportList) error { return sdk.Validate(x, false, true) }

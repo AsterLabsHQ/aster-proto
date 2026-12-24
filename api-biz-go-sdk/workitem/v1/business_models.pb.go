@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: 405c6f17775e64d2a6d37f17ba3e7c9cb42c1bd385aa7b29721ed2bbcf673e27
+// business/workitem/v1/models.proto sha256: 4fda4f636a4a4d1b8641845cb2c3c2d5b608aba6cc978fec514e14c19cf216ff
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -120,6 +120,40 @@ const CrossSpaceCandidateField_KIND_MULTI_SELECT = v1.CrossSpaceCandidateField_K
 
 var CrossSpaceCandidateField_KindKind_name = v1.CrossSpaceCandidateField_KindKind_name
 var CrossSpaceCandidateField_KindKind_value = v1.CrossSpaceCandidateField_KindKind_value
+
+type RecordBatchInput_ActionKind = v1.RecordBatchInput_ActionKind
+
+const RecordBatchInput_ACTION_UNSPECIFIED = v1.RecordBatchInput_ACTION_UNSPECIFIED
+const RecordBatchInput_ACTION_UPDATE = v1.RecordBatchInput_ACTION_UPDATE
+const RecordBatchInput_ACTION_TRANSITION = v1.RecordBatchInput_ACTION_TRANSITION
+const RecordBatchInput_ACTION_ARCHIVE = v1.RecordBatchInput_ACTION_ARCHIVE
+const RecordBatchInput_ACTION_DELETE = v1.RecordBatchInput_ACTION_DELETE
+
+var RecordBatchInput_ActionKind_name = v1.RecordBatchInput_ActionKind_name
+var RecordBatchInput_ActionKind_value = v1.RecordBatchInput_ActionKind_value
+
+type RecordBatch_ActionKind = v1.RecordBatch_ActionKind
+
+const RecordBatch_ACTION_UNSPECIFIED = v1.RecordBatch_ACTION_UNSPECIFIED
+const RecordBatch_ACTION_UPDATE = v1.RecordBatch_ACTION_UPDATE
+const RecordBatch_ACTION_TRANSITION = v1.RecordBatch_ACTION_TRANSITION
+const RecordBatch_ACTION_ARCHIVE = v1.RecordBatch_ACTION_ARCHIVE
+const RecordBatch_ACTION_DELETE = v1.RecordBatch_ACTION_DELETE
+
+var RecordBatch_ActionKind_name = v1.RecordBatch_ActionKind_name
+var RecordBatch_ActionKind_value = v1.RecordBatch_ActionKind_value
+
+type RecordBatch_StatusKind = v1.RecordBatch_StatusKind
+
+const RecordBatch_STATUS_UNSPECIFIED = v1.RecordBatch_STATUS_UNSPECIFIED
+const RecordBatch_STATUS_QUEUED = v1.RecordBatch_STATUS_QUEUED
+const RecordBatch_STATUS_RUNNING = v1.RecordBatch_STATUS_RUNNING
+const RecordBatch_STATUS_COMPLETED = v1.RecordBatch_STATUS_COMPLETED
+const RecordBatch_STATUS_FAILED = v1.RecordBatch_STATUS_FAILED
+const RecordBatch_STATUS_CANCELED = v1.RecordBatch_STATUS_CANCELED
+
+var RecordBatch_StatusKind_name = v1.RecordBatch_StatusKind_name
+var RecordBatch_StatusKind_value = v1.RecordBatch_StatusKind_value
 
 type RecordExport_StatusKind = v1.RecordExport_StatusKind
 
@@ -369,6 +403,11 @@ type RecordSelection = v1.RecordSelection
 type RecordSelectionItem = v1.RecordSelectionItem
 type RecordChangeInput = v1.RecordChangeInput
 type RecordChangePage = v1.RecordChangePage
+type RecordBatchInput = v1.RecordBatchInput
+type RecordBatch = v1.RecordBatch
+type RecordBatchList = v1.RecordBatchList
+type RecordBatchRejection = v1.RecordBatchRejection
+type RecordBatchRejectionList = v1.RecordBatchRejectionList
 type RecordExport = v1.RecordExport
 type RecordExportList = v1.RecordExportList
 type RecordExportDownload = v1.RecordExportDownload

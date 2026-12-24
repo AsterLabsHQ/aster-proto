@@ -6612,6 +6612,86 @@ func (c *Client) DownloadRecordExport(ctx context.Context, in *workitem.Download
 	return out, nil
 }
 
+// CreateRecordBatch invokes POST /open/v1/projects/{projectId}/record-batches.
+func (c *Client) CreateRecordBatch(ctx context.Context, in *workitem.CreateRecordBatchRequest, opts ...CallOption) (*workitem.RecordBatch, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordBatch)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPICreateRecordBatch, Method: "POST", Path: "/open/v1/projects/{projectId}/record-batches", Status: 202,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListRecordBatches invokes GET /open/v1/projects/{projectId}/record-batches.
+func (c *Client) ListRecordBatches(ctx context.Context, in *workitem.ListRecordBatchesRequest, opts ...CallOption) (*workitem.RecordBatchList, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordBatchList)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIListRecordBatches, Method: "GET", Path: "/open/v1/projects/{projectId}/record-batches", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// GetRecordBatch invokes GET /open/v1/projects/{projectId}/record-batches/{batchId}.
+func (c *Client) GetRecordBatch(ctx context.Context, in *workitem.GetRecordBatchRequest, opts ...CallOption) (*workitem.RecordBatch, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordBatch)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIGetRecordBatch, Method: "GET", Path: "/open/v1/projects/{projectId}/record-batches/{batchId}", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListRecordBatchRejections invokes GET /open/v1/projects/{projectId}/record-batches/{batchId}/rejections.
+func (c *Client) ListRecordBatchRejections(ctx context.Context, in *workitem.ListRecordBatchRejectionsRequest, opts ...CallOption) (*workitem.RecordBatchRejectionList, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordBatchRejectionList)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIListRecordBatchRejections, Method: "GET", Path: "/open/v1/projects/{projectId}/record-batches/{batchId}/rejections", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CancelRecordBatch invokes POST /open/v1/projects/{projectId}/record-batches/{batchId}:cancel.
+func (c *Client) CancelRecordBatch(ctx context.Context, in *workitem.CancelRecordBatchRequest, opts ...CallOption) (*workitem.RecordBatch, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordBatch)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPICancelRecordBatch, Method: "POST", Path: "/open/v1/projects/{projectId}/record-batches/{batchId}:cancel", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PreviewRecordWorkflowMigration invokes POST /open/v1/projects/{projectId}/records/workflow-migrations:preview.
 func (c *Client) PreviewRecordWorkflowMigration(ctx context.Context, in *workitem.PreviewRecordWorkflowMigrationRequest, opts ...CallOption) (*workitem.RecordWorkflowMigrationPreview, error) {
 	if err := in.Validate(); err != nil {

@@ -32,6 +32,18 @@ func ValidateDownloadRecordExportRequest(x *DownloadRecordExportRequest) error {
 	return x.ValidateAll()
 }
 
+func ValidateCreateRecordBatchRequest(x *CreateRecordBatchRequest) error { return x.ValidateAll() }
+
+func ValidateListRecordBatchesRequest(x *ListRecordBatchesRequest) error { return x.ValidateAll() }
+
+func ValidateGetRecordBatchRequest(x *GetRecordBatchRequest) error { return x.ValidateAll() }
+
+func ValidateListRecordBatchRejectionsRequest(x *ListRecordBatchRejectionsRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateCancelRecordBatchRequest(x *CancelRecordBatchRequest) error { return x.ValidateAll() }
+
 func ValidatePreviewRecordWorkflowMigrationRequest(x *PreviewRecordWorkflowMigrationRequest) error {
 	return x.ValidateAll()
 }
