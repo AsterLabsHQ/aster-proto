@@ -245,6 +245,8 @@
       "AgentRunStatus",
       "StartAgentRunInput",
       "AgentRun",
+      "AgentPlanStep",
+      "AgentRunPlan",
       "AgentRunPage",
       "AgentRunActivityPage",
       "AgentRunActivity",

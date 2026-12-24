@@ -90,7 +90,7 @@ message AgentActivitiesInput {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
 
   message ItemsItemValue {
-    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false,\"anyOf\":[{\"required\":[\"summary\"]},{\"required\":[\"steps\"]}]}" };
 
     enum KindKind {
       KIND_UNSPECIFIED = 0;
@@ -101,7 +101,8 @@ message AgentActivitiesInput {
     }
 
     optional KindKind kind = 1 [(aster.common.v1.member) = { required: 1 }];
-    optional string summary = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minLength\":1,\"maxLength\":8192}" }];
+    optional string summary = 2 [(aster.common.v1.member) = { description: "Required unless the item has steps." rules: "{\"minLength\":1,\"maxLength\":8192}" }];
+    repeated AgentPlanStep steps = 3 [(aster.common.v1.member) = { description: "The whole plan, only for the kind plan. It replaces the plan that the run reported before." rules: "{\"minItems\":1,\"maxItems\":50}" }];
   }
 
   repeated ItemsItemValue items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minItems\":1,\"maxItems\":50}" }];

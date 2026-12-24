@@ -103,6 +103,21 @@ message AgentRun {
     MODE_EXECUTE = 2 [(aster.common.v1.spelling) = "execute"];
   }
 
+  enum ActionKind {
+    ACTION_UNSPECIFIED = 0;
+    ACTION_ANSWER = 1 [(aster.common.v1.spelling) = "answer"];
+    ACTION_SUSPEND = 2 [(aster.common.v1.spelling) = "suspend"];
+    ACTION_RESUME = 3 [(aster.common.v1.spelling) = "resume"];
+    ACTION_CANCEL = 4 [(aster.common.v1.spelling) = "cancel"];
+  }
+
+  message PendingQuestionValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional int64 seq = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" description: "The questionSeq for the answer." }];
+    optional string question = 2 [(aster.common.v1.member) = { description: "The text, only for the triggering member." }];
+  }
+
   optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "AgentRunId" }];
   optional string projectId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
   optional string recordId = 3 [(aster.common.v1.member) = { required: 3 alias: "WorkItemId" }];
@@ -122,6 +137,38 @@ message AgentRun {
   optional int64 attempt = 17 [(aster.common.v1.member) = { required: 12 rules: "{\"minimum\":0}" }];
   optional string createdAt = 18 [(aster.common.v1.member) = { required: 13 rules: "{\"format\":\"date-time\"}" }];
   optional string endedAt = 19 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+  optional string startedAt = 20 [(aster.common.v1.member) = { description: "When a runtime started the run for the first time." rules: "{\"format\":\"date-time\"}" }];
+  AgentRunPlan plan = 21 [(aster.common.v1.member) = { description: "The last plan that the run reported." }];
+  PendingQuestionValue pendingQuestion = 22 [(aster.common.v1.member) = { description: "The question that the run waits for." }];
+  repeated ActionKind allowedActions = 23 [(aster.common.v1.member) = { description: "What the caller may do with the run in its current state. Each action checks again. The answer to the start of a run does not have it." rules: "{\"uniqueItems\":true}" }];
+}
+
+message AgentPlanStep {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum StatusKind {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_PENDING = 1 [(aster.common.v1.spelling) = "pending"];
+    STATUS_ACTIVE = 2 [(aster.common.v1.spelling) = "active"];
+    STATUS_COMPLETED = 3 [(aster.common.v1.spelling) = "completed"];
+    STATUS_FAILED = 4 [(aster.common.v1.spelling) = "failed"];
+    STATUS_SKIPPED = 5 [(aster.common.v1.spelling) = "skipped"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" description: "Stays the same in later versions of the plan and is unique in one version." }];
+  optional string title = 2 [(aster.common.v1.member) = { required: 2 description: "One line of text." rules: "{\"minLength\":1,\"maxLength\":200}" }];
+  optional StatusKind status = 3 [(aster.common.v1.member) = { required: 3 }];
+}
+
+message AgentRunPlan {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional int64 attempt = 1 [(aster.common.v1.member) = { required: 1 description: "The attempt that reported the plan." rules: "{\"minimum\":1}" }];
+  optional string updatedAt = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"format\":\"date-time\"}" }];
+  optional int64 totalSteps = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minimum\":1,\"maximum\":50}" }];
+  optional int64 completedSteps = 4 [(aster.common.v1.member) = { required: 4 description: "Steps that are completed or skipped." rules: "{\"minimum\":0,\"maximum\":50}" }];
+  optional int64 currentStep = 5 [(aster.common.v1.member) = { description: "The position of the first active step, from 1." rules: "{\"minimum\":1,\"maximum\":50}" }];
+  repeated AgentPlanStep steps = 6 [(aster.common.v1.member) = { description: "The steps, only for the triggering member." rules: "{\"minItems\":1,\"maxItems\":50}" }];
 }
 
 message AgentRunPage {
@@ -172,6 +219,7 @@ message AgentRunActivity {
   AgentRunStatus status = 9;
   optional string reason = 10;
   optional string createdAt = 11 [(aster.common.v1.member) = { required: 5 rules: "{\"format\":\"date-time\"}" }];
+  repeated AgentPlanStep steps = 12 [(aster.common.v1.member) = { description: "The plan that this activity reported, only for the triggering member." rules: "{\"minItems\":1,\"maxItems\":50}" }];
 }
 
 message AgentRuntimeRevision {
