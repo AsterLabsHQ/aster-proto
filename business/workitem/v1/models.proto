@@ -471,14 +471,63 @@ message CrossSpaceCandidateField {
 message MyWorkPage {
   option (aster.common.v1.model) = { component: true };
 
+  message ReasonsItemValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    enum KindKind {
+      KIND_UNSPECIFIED = 0;
+      KIND_ASSIGNEE = 1 [(aster.common.v1.spelling) = "assignee"];
+      KIND_NODE = 2 [(aster.common.v1.spelling) = "node"];
+    }
+
+    optional KindKind kind = 1 [(aster.common.v1.member) = { required: 1 description: "assignee when the caller is assigned to the work item, node when the caller handles one of its active workflow nodes." }];
+    optional string nodeId = 2 [(aster.common.v1.member) = { description: "Present for a node." alias: "Id" }];
+    optional string nodeName = 3 [(aster.common.v1.member) = { description: "Present for a node." }];
+    optional string dueDate = 4 [(aster.common.v1.member) = { description: "Planned due date of the node or of the work item. A node without its own date has the date of the work item. Absent when neither has one." rules: "{\"format\":\"date\"}" }];
+  }
+
+  message DueDatesItemValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string dueDate = 1 [(aster.common.v1.member) = { description: "Absent for the work items without a due date." rules: "{\"format\":\"date\"}" }];
+    optional int64 count = 2 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":1}" }];
+  }
+
   message ItemsItemValue {
+    enum StatusCategoryKind {
+      STATUS_CATEGORY_UNSPECIFIED = 0;
+      STATUS_CATEGORY_TODO = 1 [(aster.common.v1.spelling) = "todo"];
+      STATUS_CATEGORY_IN_PROGRESS = 2 [(aster.common.v1.spelling) = "in_progress"];
+      STATUS_CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
+    }
+
+    enum StatusColorKind {
+      STATUS_COLOR_UNSPECIFIED = 0;
+      STATUS_COLOR_GRAY = 1 [(aster.common.v1.spelling) = "gray"];
+      STATUS_COLOR_RED = 2 [(aster.common.v1.spelling) = "red"];
+      STATUS_COLOR_ORANGE = 3 [(aster.common.v1.spelling) = "orange"];
+      STATUS_COLOR_YELLOW = 4 [(aster.common.v1.spelling) = "yellow"];
+      STATUS_COLOR_GREEN = 5 [(aster.common.v1.spelling) = "green"];
+      STATUS_COLOR_TEAL = 6 [(aster.common.v1.spelling) = "teal"];
+      STATUS_COLOR_BLUE = 7 [(aster.common.v1.spelling) = "blue"];
+      STATUS_COLOR_PURPLE = 8 [(aster.common.v1.spelling) = "purple"];
+      STATUS_COLOR_PINK = 9 [(aster.common.v1.spelling) = "pink"];
+      STATUS_COLOR_BROWN = 10 [(aster.common.v1.spelling) = "brown"];
+    }
+
     aster.common.v1.Project project = 1 [(aster.common.v1.member) = { required: 1 }];
     WorkItemSnapshot record = 2 [(aster.common.v1.member) = { required: 2 }];
     optional string typeName = 3 [(aster.common.v1.member) = { required: 3 }];
+    optional string statusName = 4 [(aster.common.v1.member) = { description: "Name of the status in the workflow that the work item uses." }];
+    optional StatusCategoryKind statusCategory = 5 [(aster.common.v1.member) = { description: "Category of the status in that workflow." }];
+    optional StatusColorKind statusColor = 6 [(aster.common.v1.member) = { description: "Named color of the status in the published workflow. Absent when no color was chosen." }];
+    optional string dueDate = 7 [(aster.common.v1.member) = { description: "The earliest due date of the reasons. Absent when none has one." rules: "{\"format\":\"date\"}" }];
+    repeated ReasonsItemValue reasons = 8 [(aster.common.v1.member) = { required: 4 description: "Why the work item waits for the caller." rules: "{\"minItems\":1}" }];
   }
 
   repeated ItemsItemValue items = 1 [(aster.common.v1.member) = { required: 1 }];
   optional string nextCursor = 2;
+  repeated DueDatesItemValue dueDates = 3 [(aster.common.v1.member) = { description: "Number of work items for each due date on all pages, the earliest date first and items without a date last. Present on the first page when sort is dueDate, unless there are no items." }];
 }
 
 message RecordBatchTransitionInput {
@@ -1322,6 +1371,27 @@ message RecordFollowerPage {
 message FollowedRecord {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
 
+  enum StatusCategoryKind {
+    STATUS_CATEGORY_UNSPECIFIED = 0;
+    STATUS_CATEGORY_TODO = 1 [(aster.common.v1.spelling) = "todo"];
+    STATUS_CATEGORY_IN_PROGRESS = 2 [(aster.common.v1.spelling) = "in_progress"];
+    STATUS_CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
+  }
+
+  enum StatusColorKind {
+    STATUS_COLOR_UNSPECIFIED = 0;
+    STATUS_COLOR_GRAY = 1 [(aster.common.v1.spelling) = "gray"];
+    STATUS_COLOR_RED = 2 [(aster.common.v1.spelling) = "red"];
+    STATUS_COLOR_ORANGE = 3 [(aster.common.v1.spelling) = "orange"];
+    STATUS_COLOR_YELLOW = 4 [(aster.common.v1.spelling) = "yellow"];
+    STATUS_COLOR_GREEN = 5 [(aster.common.v1.spelling) = "green"];
+    STATUS_COLOR_TEAL = 6 [(aster.common.v1.spelling) = "teal"];
+    STATUS_COLOR_BLUE = 7 [(aster.common.v1.spelling) = "blue"];
+    STATUS_COLOR_PURPLE = 8 [(aster.common.v1.spelling) = "purple"];
+    STATUS_COLOR_PINK = 9 [(aster.common.v1.spelling) = "pink"];
+    STATUS_COLOR_BROWN = 10 [(aster.common.v1.spelling) = "brown"];
+  }
+
   optional string projectId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
   optional string projectName = 2 [(aster.common.v1.member) = { required: 2 }];
   optional string recordId = 3 [(aster.common.v1.member) = { required: 3 alias: "WorkItemId" }];
@@ -1332,6 +1402,10 @@ message FollowedRecord {
   optional string displayCode = 8;
   optional string followedAt = 9 [(aster.common.v1.member) = { required: 8 rules: "{\"format\":\"date-time\"}" }];
   optional string archivedAt = 10 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+  optional string spaceId = 11 [(aster.common.v1.member) = { required: 9 alias: "Id" }];
+  optional string statusName = 12 [(aster.common.v1.member) = { description: "Name of the status in the workflow that the work item uses." }];
+  optional StatusCategoryKind statusCategory = 13 [(aster.common.v1.member) = { description: "Category of the status in that workflow." }];
+  optional StatusColorKind statusColor = 14 [(aster.common.v1.member) = { description: "Named color of the status in the published workflow. Absent when no color was chosen." }];
 }
 
 message FollowedRecordPage {

@@ -128,8 +128,16 @@ service BusinessRecordsAPI {
 }
 
 message ListMyWorkRequest {
+  enum SortKind {
+    SORT_UNSPECIFIED = 0;
+    SORT_PROJECT = 1 [(aster.common.v1.spelling) = "project"];
+    SORT_DUE_DATE = 2 [(aster.common.v1.spelling) = "dueDate"];
+  }
+
   optional int64 limit = 1 [(aster.common.v1.member) = { parameter: { location: QUERY } rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
-  optional string cursor = 2 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Opaque continuation value from the previous page." } rules: "{\"maxLength\":512}" }];
+  optional string cursor = 2 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Opaque continuation value from the previous page, for the same sort and includeCompleted." } rules: "{\"maxLength\":512}" }];
+  optional SortKind sort = 3 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Orders the work items by project, or by due date with items without a date last." } rules: "{\"default\":\"project\"}" }];
+  optional bool includeCompleted = 4 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Include work items whose status has the category done." } rules: "{\"default\":false}" }];
 }
 
 message GetProjectRoleDefaultBindingsRequest {
