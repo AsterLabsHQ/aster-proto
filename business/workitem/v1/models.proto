@@ -818,6 +818,7 @@ message RecordCapabilityItem {
     ACTION_ARCHIVE = 4 [(aster.common.v1.spelling) = "archive"];
     ACTION_DELETE = 5 [(aster.common.v1.spelling) = "delete"];
     ACTION_EXPORT = 6 [(aster.common.v1.spelling) = "export"];
+    ACTION_UNARCHIVE = 7 [(aster.common.v1.spelling) = "unarchive"];
   }
 
   optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];

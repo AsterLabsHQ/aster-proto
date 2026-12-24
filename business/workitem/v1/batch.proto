@@ -130,6 +130,6 @@ message ApplyRecordBatchLifecycleRequest {
   }
 
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
-  optional string idempotencyKey = 2 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER description: "Retry the same confirmed batch and receive its original result if current project, item visibility, action policies and any complete lifecycle topology grant still authorize all items." } alias: "Id" }];
+  optional string idempotencyKey = 2 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER description: "Retry the same confirmed batch and receive its original result if current project, item visibility and action policies still authorize all items." } alias: "Id" }];
   BodyValue body = 3;
 }

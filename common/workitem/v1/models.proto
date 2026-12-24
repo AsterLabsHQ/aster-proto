@@ -257,6 +257,13 @@ message RecordCrossSpaceField {
 message RecordForm {
   option (aster.common.v1.model) = { component: true rules: "{\"if\":{\"required\":[\"detailLayout\"]},\"then\":{\"properties\":{\"context\":{\"const\":\"detail\"}}}}" };
 
+  enum LifecycleActionKind {
+    LIFECYCLE_ACTION_UNSPECIFIED = 0;
+    LIFECYCLE_ACTION_ARCHIVE = 1 [(aster.common.v1.spelling) = "archive"];
+    LIFECYCLE_ACTION_UNARCHIVE = 2 [(aster.common.v1.spelling) = "unarchive"];
+    LIFECYCLE_ACTION_DELETE = 3 [(aster.common.v1.spelling) = "delete"];
+  }
+
   enum ContextKind {
     CONTEXT_UNSPECIFIED = 0;
     CONTEXT_CREATE = 1 [(aster.common.v1.spelling) = "create"];
@@ -324,6 +331,7 @@ message RecordForm {
   repeated FieldsItemValue fields = 24 [(aster.common.v1.member) = { required: 4 }];
   optional bool followed = 25 [(aster.common.v1.member) = { description: "Whether the requesting member follows this item. Present for members in detail forms." }];
   optional int64 followerCount = 26 [(aster.common.v1.member) = { description: "Members listed by the followers operation. Present for members in detail forms." rules: "{\"minimum\":0}" }];
+  repeated LifecycleActionKind lifecycleActions = 27 [(aster.common.v1.member) = { description: "What the requesting member may do with the item in its current state. A dependency can still prevent it. Present for members in detail forms." rules: "{\"uniqueItems\":true}" }];
 }
 
 message RecordDetailLayout {
