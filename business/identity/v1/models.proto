@@ -796,3 +796,12 @@ message AcceptedInvitation {
   optional string tenantId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
   optional string memberId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
 }
+
+message PlatformSettings {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional bool registrationOpen = 1 [(aster.common.v1.member) = { required: 1 description: "Whether anyone can register. People with an open invitation always can." }];
+  optional string organizationCreation = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"enum\":[\"any_account\",\"platform_admin\"]}" }];
+  repeated string allowedMethods = 3 [(aster.common.v1.member) = { required: 3 description: "password, code or both must stay, so that the account center can be reached." rules: "{\"minItems\":1,\"maxItems\":3,\"uniqueItems\":true}" item_rules: "{\"enum\":[\"password\",\"code\",\"sso\"]}" }];
+  optional int64 revision = 4 [(aster.common.v1.member) = { required: 4 description: "0 stands for the defaults of the deployment. An update names the revision that it replaces." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+}

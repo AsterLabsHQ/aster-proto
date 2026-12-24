@@ -964,7 +964,7 @@
   },
   "requestVerificationCode": {
     "summary": "Send a verification code",
-    "description": "A code has 6 digits and is valid for 10 minutes. The answer is the same whether or not an account has this address. It sets a short-lived cookie, and only the same browser can use the code. add_contact needs an account session and its CSRF token.\n429 verification_code_rate_limited means that the last code is less than 60 seconds old or that the address received 10 codes in a day. 409 identity_key_not_configured means that the deployment does not send codes.",
+    "description": "A code has 6 digits and is valid for 10 minutes. The answer is the same whether or not an account has this address. It sets a short-lived cookie, and only the same browser can use the code. add_contact needs an account session and its CSRF token. register sends no code while registration is closed, unless an open invitation exists for the address.\n429 verification_code_rate_limited means that the last code is less than 60 seconds old or that the address received 10 codes in a day. 409 identity_key_not_configured means that the deployment does not send codes.",
     "security": [
       {},
       {
@@ -1207,6 +1207,130 @@
     },
     "success": {
       "description": "The invitation is closed."
+    }
+  },
+  "getAccountSignInOptions": {
+    "summary": "See how people can sign in at the account center",
+    "security": [],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The usable ways."
+    }
+  },
+  "createAccountOrganization": {
+    "summary": "Create an organization",
+    "description": "The account becomes the owner. 403 organization_creation_disabled means that only platform administrators may do this. 409 organization_limit_reached means that the account created 3 organizations already. 409 tenant_slug_taken and 400 invalid_tenant_slug concern the slug. 409 single_tenant_limit means that the deployment has one organization only.",
+    "security": [
+      {
+        "accountSessionCookie": []
+      }
+    ],
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The new organization."
+    }
+  },
+  "registerAccount": {
+    "summary": "Create a personal account",
+    "description": "The code comes from a request with the purpose register. 401 invalid_verification_code covers a wrong, used and expired code, five wrong attempts, and another browser. 409 contact_taken means that an account already has the address. 403 registration_closed means that registration is closed and no open invitation exists for the address.",
+    "security": [],
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "429": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "Account created and account session established."
+    }
+  },
+  "getPlatformSettings": {
+    "summary": "Read the platform settings",
+    "description": "Needs the account session of a platform administrator, otherwise 403 platform_admin_required.",
+    "security": [
+      {
+        "accountSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The settings."
+    }
+  },
+  "updatePlatformSettings": {
+    "summary": "Change the platform settings",
+    "description": "Needs the account session of a platform administrator, otherwise 403 platform_admin_required. 403 recent_authentication_required means that the last sign-in is more than 15 minutes ago. 409 stale_platform_settings means that the revision is old. A method that is not allowed any more answers 403 sign_in_method_disabled in every organization. Open sessions continue.",
+    "security": [
+      {
+        "accountSessionCookie": []
+      }
+    ],
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The new settings."
     }
   }
 }

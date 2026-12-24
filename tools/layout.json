@@ -319,7 +319,8 @@
       "TenantInvitation",
       "InvitationInspection",
       "AccountInvitation",
-      "AcceptedInvitation"
+      "AcceptedInvitation",
+      "PlatformSettings"
     ]
   },
   "api/identity/v1/agents.proto": {
@@ -534,17 +535,20 @@
     "methods": [
       "GetAccountCenter",
       "GetAccountEnter",
+      "GetAccountSignInOptions",
       "CreateAccountSession",
       "GetAccountSession",
       "RenewAccountSession",
       "DeleteAccountSession",
       "ListAccountOrganizations",
+      "CreateAccountOrganization",
       "IssueOrganizationSignInTicket",
       "ChangeAccountPassword",
       "InspectAccountPasswordSetup",
       "CompleteAccountPasswordSetup",
       "RequestVerificationCode",
       "CreateAccountSessionByCode",
+      "RegisterAccount",
       "ResetAccountPassword",
       "ListAccountContacts",
       "AddAccountContact",
@@ -553,6 +557,8 @@
       "ListAccountInvitations",
       "AcceptAccountInvitation",
       "DeclineAccountInvitation",
+      "GetPlatformSettings",
+      "UpdatePlatformSettings",
       "StartOrganizationSignIn",
       "CompleteOrganizationSignIn",
       "GetSignInMethods",
@@ -643,7 +649,14 @@
       "ListAccountInvitationsRequest",
       "ListAccountInvitationsReply",
       "AcceptAccountInvitationRequest",
-      "DeclineAccountInvitationRequest"
+      "DeclineAccountInvitationRequest",
+      "GetAccountSignInOptionsRequest",
+      "GetAccountSignInOptionsReply",
+      "CreateAccountOrganizationRequest",
+      "CreateAccountOrganizationReply",
+      "RegisterAccountRequest",
+      "GetPlatformSettingsRequest",
+      "UpdatePlatformSettingsRequest"
     ]
   },
   "api/insights/v1/models.proto": {
