@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/project/v1/models.proto sha256: a8aa87e09387fdba09fd3cabf6e040753aa30d1ae21bf5a32949e66327bce471
+// business/project/v1/models.proto sha256: 4bd788b1d297005ebdf998fa5226b245ba008e3ff35ad4f0800990652b74417b
 // source: api-biz-go-sdk/project/v1/business_models.proto
 
 package projectv1
@@ -761,10 +761,12 @@ type MemberNotification_MemberMetricDigestNotification = v1.MemberNotification_M
 type MemberNotification_MemberRecordImportNotification = v1.MemberNotification_MemberRecordImportNotification
 type MemberNotification_MemberNodeConsentRevokedNotification = v1.MemberNotification_MemberNodeConsentRevokedNotification
 type MemberNotification_MemberAgentNotification = v1.MemberNotification_MemberAgentNotification
+type MemberNotification_MemberReviewIssueNotification = v1.MemberNotification_MemberReviewIssueNotification
 type MemberSpaceAccessNotification = v1.MemberSpaceAccessNotification
 type MemberAutomationWorkItemNotification = v1.MemberAutomationWorkItemNotification
 type MemberFollowedWorkItemNotification = v1.MemberFollowedWorkItemNotification
 type MemberCommentMentionNotification = v1.MemberCommentMentionNotification
+type MemberReviewIssueNotification = v1.MemberReviewIssueNotification
 type MemberMetricDigestNotification = v1.MemberMetricDigestNotification
 type MemberRecordImportNotification = v1.MemberRecordImportNotification
 type MemberAgentNotification = v1.MemberAgentNotification
@@ -772,6 +774,9 @@ type MemberNodeConsentRevokedNotification = v1.MemberNodeConsentRevokedNotificat
 type MemberNotificationActor = v1.MemberNotificationActor
 type MemberNotificationRule = v1.MemberNotificationRule
 type NotificationContent = v1.NotificationContent
+type NotificationWorkItem = v1.NotificationWorkItem
+type NotificationStatusChange = v1.NotificationStatusChange
+type NotificationImportResult = v1.NotificationImportResult
 type NotificationMetricDigest = v1.NotificationMetricDigest
 type NotificationMetricDigestChart = v1.NotificationMetricDigestChart
 type NotificationAction = v1.NotificationAction

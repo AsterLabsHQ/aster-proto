@@ -50,6 +50,10 @@ func ValidateMemberCommentMentionNotification(x *MemberCommentMentionNotificatio
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateMemberReviewIssueNotification(x *MemberReviewIssueNotification) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateMemberMetricDigestNotification(x *MemberMetricDigestNotification) error {
 	return sdk.Validate(x, false, true)
 }
@@ -75,6 +79,16 @@ func ValidateMemberNotificationRule(x *MemberNotificationRule) error {
 }
 
 func ValidateNotificationContent(x *NotificationContent) error { return sdk.Validate(x, false, true) }
+
+func ValidateNotificationWorkItem(x *NotificationWorkItem) error { return sdk.Validate(x, false, true) }
+
+func ValidateNotificationStatusChange(x *NotificationStatusChange) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateNotificationImportResult(x *NotificationImportResult) error {
+	return sdk.Validate(x, false, true)
+}
 
 func ValidateNotificationMetricDigest(x *NotificationMetricDigest) error {
 	return sdk.Validate(x, false, true)
