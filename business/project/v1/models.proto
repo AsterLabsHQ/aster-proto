@@ -150,7 +150,7 @@ message OrganizationDepartmentOption {
 }
 
 message MemberNotification {
-  option (aster.common.v1.model) = { component: true layout: ONE_OF rules: "{\"discriminator\":{\"propertyName\":\"kind\",\"mapping\":{\"space_access_review\":\"#/components/schemas/MemberSpaceAccessNotification\",\"space_access_result\":\"#/components/schemas/MemberSpaceAccessNotification\",\"automation_work_item\":\"#/components/schemas/MemberAutomationWorkItemNotification\",\"followed_work_item\":\"#/components/schemas/MemberFollowedWorkItemNotification\",\"comment_mention\":\"#/components/schemas/MemberCommentMentionNotification\",\"review_issue\":\"#/components/schemas/MemberReviewIssueNotification\",\"metric_digest\":\"#/components/schemas/MemberMetricDigestNotification\",\"record_import_completed\":\"#/components/schemas/MemberRecordImportNotification\",\"node_consent_revoked\":\"#/components/schemas/MemberNodeConsentRevokedNotification\",\"agent_question\":\"#/components/schemas/MemberAgentNotification\",\"agent_completed\":\"#/components/schemas/MemberAgentNotification\",\"agent_failed\":\"#/components/schemas/MemberAgentNotification\"}}}" };
+  option (aster.common.v1.model) = { component: true layout: ONE_OF rules: "{\"discriminator\":{\"propertyName\":\"kind\",\"mapping\":{\"space_access_review\":\"#/components/schemas/MemberSpaceAccessNotification\",\"space_access_result\":\"#/components/schemas/MemberSpaceAccessNotification\",\"automation_work_item\":\"#/components/schemas/MemberAutomationWorkItemNotification\",\"followed_work_item\":\"#/components/schemas/MemberFollowedWorkItemNotification\",\"comment_mention\":\"#/components/schemas/MemberCommentMentionNotification\",\"review_issue\":\"#/components/schemas/MemberReviewIssueNotification\",\"metric_digest\":\"#/components/schemas/MemberMetricDigestNotification\",\"record_import_completed\":\"#/components/schemas/MemberRecordImportNotification\",\"node_consent_revoked\":\"#/components/schemas/MemberNodeConsentRevokedNotification\",\"agent_question\":\"#/components/schemas/MemberAgentNotification\",\"agent_completed\":\"#/components/schemas/MemberAgentNotification\",\"agent_failed\":\"#/components/schemas/MemberAgentNotification\",\"work_item_assigned\":\"#/components/schemas/MemberWorkItemAssignedNotification\",\"work_item_node_assigned\":\"#/components/schemas/MemberWorkItemNodeAssignedNotification\",\"work_item_due\":\"#/components/schemas/MemberWorkItemDueNotification\"}}}" };
 
   oneof variant {
     MemberSpaceAccessNotification memberSpaceAccessNotification = 1;
@@ -162,6 +162,9 @@ message MemberNotification {
     MemberNodeConsentRevokedNotification memberNodeConsentRevokedNotification = 7;
     MemberAgentNotification memberAgentNotification = 8;
     MemberReviewIssueNotification memberReviewIssueNotification = 9;
+    MemberWorkItemAssignedNotification memberWorkItemAssignedNotification = 10;
+    MemberWorkItemNodeAssignedNotification memberWorkItemNodeAssignedNotification = 11;
+    MemberWorkItemDueNotification memberWorkItemDueNotification = 12;
   }
 }
 
@@ -269,6 +272,69 @@ message MemberReviewIssueNotification {
   optional int64 mergeCount = 10 [(aster.common.v1.member) = { required: 10 rules: "{\"minimum\":1}" }];
   MemberNotificationActor triggerActor = 11;
   optional string readAt = 12 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+}
+
+message MemberWorkItemAssignedNotification {
+  option (aster.common.v1.model) = { component: true description: "Someone else made the recipient an assignee." rules: "{\"additionalProperties\":false}" };
+
+  enum EventTypeKind {
+    EVENT_TYPE_UNSPECIFIED = 0;
+    EVENT_TYPE_WORK_ITEM_CREATED = 1 [(aster.common.v1.spelling) = "work_item.created"];
+    EVENT_TYPE_WORK_ITEM_ASSIGNEES_CHANGED = 2 [(aster.common.v1.spelling) = "work_item.assignees_changed"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string kind = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"const\":\"work_item_assigned\"}" }];
+  optional string projectId = 3 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
+  optional string recordId = 4 [(aster.common.v1.member) = { required: 4 alias: "WorkItemId" }];
+  optional EventTypeKind eventType = 5 [(aster.common.v1.member) = { required: 5 }];
+  NotificationContent content = 6 [(aster.common.v1.member) = { required: 6 rules: "{\"required\":[\"link\"],\"not\":{\"required\":[\"actions\"]}}" }];
+  optional bool actionable = 7 [(aster.common.v1.member) = { required: 7 rules: "{\"const\":false}" }];
+  optional string createdAt = 8 [(aster.common.v1.member) = { required: 8 rules: "{\"format\":\"date-time\"}" }];
+  optional string latestAt = 9 [(aster.common.v1.member) = { required: 9 rules: "{\"format\":\"date-time\"}" }];
+  optional int64 mergeCount = 10 [(aster.common.v1.member) = { required: 10 rules: "{\"minimum\":1}" }];
+  MemberNotificationActor triggerActor = 11;
+  optional string readAt = 12 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+}
+
+message MemberWorkItemNodeAssignedNotification {
+  option (aster.common.v1.model) = { component: true description: "An active workflow node waits for the recipient. content.node names it while the recipient can see it." rules: "{\"additionalProperties\":false,\"allOf\":[{\"$ref\":\"#/components/schemas/MemberWorkItemNotificationActions\"}]}" };
+
+  enum EventTypeKind {
+    EVENT_TYPE_UNSPECIFIED = 0;
+    EVENT_TYPE_WORK_ITEM_NODE_ACTIVATED = 1 [(aster.common.v1.spelling) = "work_item.node_activated"];
+    EVENT_TYPE_WORK_ITEM_NODE_ASSIGNEES_CHANGED = 2 [(aster.common.v1.spelling) = "work_item.node_assignees_changed"];
+    EVENT_TYPE_WORK_ITEM_ROLES_CHANGED = 3 [(aster.common.v1.spelling) = "work_item.roles_changed"];
+    EVENT_TYPE_WORK_ITEM_WORKFLOW_MIGRATED = 4 [(aster.common.v1.spelling) = "work_item.workflow_migrated"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string kind = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"const\":\"work_item_node_assigned\"}" }];
+  optional string projectId = 3 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
+  optional string recordId = 4 [(aster.common.v1.member) = { required: 4 alias: "WorkItemId" }];
+  optional EventTypeKind eventType = 5 [(aster.common.v1.member) = { required: 5 }];
+  NotificationContent content = 6 [(aster.common.v1.member) = { required: 6 }];
+  optional bool actionable = 7 [(aster.common.v1.member) = { required: 7 }];
+  optional string createdAt = 8 [(aster.common.v1.member) = { required: 8 rules: "{\"format\":\"date-time\"}" }];
+  optional string latestAt = 9 [(aster.common.v1.member) = { required: 9 rules: "{\"format\":\"date-time\"}" }];
+  optional int64 mergeCount = 10 [(aster.common.v1.member) = { required: 10 rules: "{\"minimum\":1}" }];
+  MemberNotificationActor triggerActor = 11;
+  optional string readAt = 12 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+}
+
+message MemberWorkItemDueNotification {
+  option (aster.common.v1.model) = { component: true description: "Sent once on the day before and once on the day after the due date of a work item or of an active node, by the calendar of the space. content.node is present for a node." rules: "{\"additionalProperties\":false,\"allOf\":[{\"$ref\":\"#/components/schemas/MemberWorkItemNotificationActions\"}]}" };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string kind = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"const\":\"work_item_due\"}" }];
+  optional string projectId = 3 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
+  optional string recordId = 4 [(aster.common.v1.member) = { required: 4 alias: "WorkItemId" }];
+  NotificationContent content = 5 [(aster.common.v1.member) = { required: 5 }];
+  optional bool actionable = 6 [(aster.common.v1.member) = { required: 6 }];
+  optional string createdAt = 7 [(aster.common.v1.member) = { required: 7 rules: "{\"format\":\"date-time\"}" }];
+  optional string latestAt = 8 [(aster.common.v1.member) = { required: 8 rules: "{\"format\":\"date-time\"}" }];
+  optional int64 mergeCount = 9 [(aster.common.v1.member) = { required: 9 rules: "{\"minimum\":1}" }];
+  optional string readAt = 10 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
 }
 
 message MemberMetricDigestNotification {
@@ -404,6 +470,29 @@ message NotificationContent {
   NotificationWorkItem workItem = 9 [(aster.common.v1.member) = { description: "The work item of the notification, only in the inbox. With kind, eventType, statusChange and importResult, a client can write the notice in its own language. Omitted for a deleted work item that the recipient cannot view in the recycle bin, and for automation_work_item, because the rule defines what its notice shows." }];
   NotificationStatusChange statusChange = 10 [(aster.common.v1.member) = { description: "Present for work_item.status_changed in the inbox." }];
   NotificationImportResult importResult = 11 [(aster.common.v1.member) = { description: "Present for record_import_completed." }];
+  NotificationNode node = 12 [(aster.common.v1.member) = { description: "The node of a work_item_node_assigned or work_item_due notification." }];
+  NotificationDue due = 13 [(aster.common.v1.member) = { description: "Present for work_item_due." }];
+}
+
+message NotificationNode {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string nodeId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string nodeName = 2 [(aster.common.v1.member) = { description: "Omitted when the current workflow no longer has the node." }];
+  optional int64 nodeAttempt = 3 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":1}" }];
+}
+
+message NotificationDue {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum PhaseKind {
+    PHASE_UNSPECIFIED = 0;
+    PHASE_DUE_SOON = 1 [(aster.common.v1.spelling) = "due_soon"];
+    PHASE_OVERDUE = 2 [(aster.common.v1.spelling) = "overdue"];
+  }
+
+  optional PhaseKind phase = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional string dueDate = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"format\":\"date\"}" }];
 }
 
 // A work item as the recipient can see it now.
@@ -496,6 +585,46 @@ message NotificationLink {
   optional string commentId = 5 [(aster.common.v1.member) = { alias: "RecordCommentId" }];
   optional bool archived = 6 [(aster.common.v1.member) = { description: "The work item link targets the archived list." rules: "{\"const\":true}" }];
   optional bool recycleBin = 7 [(aster.common.v1.member) = { description: "The work item link targets the recycle bin." rules: "{\"const\":true}" }];
+}
+
+// Kinds that wait for the member cannot be muted: comment_mention,
+// space_access_review and agent_question. A muted project does not stop them.
+message MutableNotificationKind {
+  option (aster.common.v1.model) = { component: true layout: VALUE };
+
+  enum ValueKind {
+    VALUE_UNSPECIFIED = 0;
+    VALUE_SPACE_ACCESS_RESULT = 1 [(aster.common.v1.spelling) = "space_access_result"];
+    VALUE_AUTOMATION_WORK_ITEM = 2 [(aster.common.v1.spelling) = "automation_work_item"];
+    VALUE_FOLLOWED_WORK_ITEM = 3 [(aster.common.v1.spelling) = "followed_work_item"];
+    VALUE_METRIC_DIGEST = 4 [(aster.common.v1.spelling) = "metric_digest"];
+    VALUE_REVIEW_ISSUE = 5 [(aster.common.v1.spelling) = "review_issue"];
+    VALUE_RECORD_IMPORT_COMPLETED = 6 [(aster.common.v1.spelling) = "record_import_completed"];
+    VALUE_NODE_CONSENT_REVOKED = 7 [(aster.common.v1.spelling) = "node_consent_revoked"];
+    VALUE_AGENT_COMPLETED = 8 [(aster.common.v1.spelling) = "agent_completed"];
+    VALUE_AGENT_FAILED = 9 [(aster.common.v1.spelling) = "agent_failed"];
+    VALUE_WORK_ITEM_ASSIGNED = 10 [(aster.common.v1.spelling) = "work_item_assigned"];
+    VALUE_WORK_ITEM_NODE_ASSIGNED = 11 [(aster.common.v1.spelling) = "work_item_node_assigned"];
+    VALUE_WORK_ITEM_DUE = 12 [(aster.common.v1.spelling) = "work_item_due"];
+  }
+
+  optional ValueKind value = 1;
+}
+
+message MemberNotificationPreferences {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional int64 revision = 1 [(aster.common.v1.member) = { required: 1 description: "0 before the first change." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  repeated MutableNotificationKind mutedKinds = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"uniqueItems\":true}" }];
+  repeated string mutedProjectIds = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"maxItems\":200,\"uniqueItems\":true}" alias: "Id" }];
+}
+
+message UpdateMemberNotificationPreferences {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional int64 expectedRevision = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  repeated MutableNotificationKind mutedKinds = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"uniqueItems\":true}" }];
+  repeated string mutedProjectIds = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"maxItems\":200,\"uniqueItems\":true}" alias: "Id" }];
 }
 
 message MemberNotificationPage {

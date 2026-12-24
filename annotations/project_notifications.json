@@ -47,6 +47,57 @@
       "description": "The current unread count."
     }
   },
+  "getMemberNotificationPreferences": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Read the current member's notification preferences",
+    "description": "Nothing is muted before the first change.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The muted kinds and projects."
+    }
+  },
+  "updateMemberNotificationPreferences": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Replace the current member's notification preferences",
+    "description": "Mutes later inbox notifications. Earlier ones stay in the inbox. Mentions, space access reviews and questions of agents are always delivered.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The saved preferences with their new revision."
+    }
+  },
   "markMemberNotificationRead": {
     "tags": [
       "Member Identity"
