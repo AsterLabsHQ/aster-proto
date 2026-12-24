@@ -738,3 +738,61 @@ message AccountContact {
   optional string value = 2 [(aster.common.v1.member) = { required: 2 }];
   optional string verifiedAt = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"date-time\"}" }];
 }
+
+message InvitationRoleGrant {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"spaceId\"]},{\"required\":[\"projectId\"]}]}" };
+
+  optional string spaceId = 1 [(aster.common.v1.member) = { alias: "Id" }];
+  optional string projectId = 2 [(aster.common.v1.member) = { alias: "Id" }];
+  optional string role = 3 [(aster.common.v1.member) = { required: 1 description: "admin or member in a space; admin, editor or viewer in a project." rules: "{\"enum\":[\"admin\",\"member\",\"editor\",\"viewer\"]}" }];
+}
+
+message TenantInvitation {
+  option (aster.common.v1.model) = { component: true };
+
+  message InvitedByValue {
+    optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+    optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
+  optional string target = 2 [(aster.common.v1.member) = { required: 2 }];
+  repeated InvitationRoleGrant roleGrants = 3 [(aster.common.v1.member) = { required: 3 }];
+  InvitedByValue invitedBy = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional string status = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"enum\":[\"pending\",\"expired\",\"accepted\",\"declined\",\"revoked\"]}" }];
+  optional string createdAt = 6 [(aster.common.v1.member) = { required: 6 rules: "{\"format\":\"date-time\"}" }];
+  optional string expiresAt = 7 [(aster.common.v1.member) = { required: 7 rules: "{\"format\":\"date-time\"}" }];
+}
+
+message InvitationInspection {
+  option (aster.common.v1.model) = { component: true };
+
+  message OrganizationValue {
+    optional string name = 1 [(aster.common.v1.member) = { required: 1 }];
+  }
+
+  OrganizationValue organization = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional string target = 2 [(aster.common.v1.member) = { required: 2 description: "The invited address, partly hidden." }];
+  optional string expiresAt = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"date-time\"}" }];
+}
+
+message AccountInvitation {
+  option (aster.common.v1.model) = { component: true };
+
+  message OrganizationValue {
+    optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+    optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
+  OrganizationValue organization = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string inviterName = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional string expiresAt = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"format\":\"date-time\"}" }];
+}
+
+message AcceptedInvitation {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string tenantId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string memberId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+}

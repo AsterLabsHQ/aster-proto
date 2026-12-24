@@ -1115,5 +1115,98 @@
     "success": {
       "description": "The address was removed."
     }
+  },
+  "inspectAccountInvitation": {
+    "summary": "Read an invitation link before sign-in",
+    "description": "The link alone does not let anybody join. 404 invalid_invitation covers an unknown, used, expired and revoked invitation, and an inviter who no longer administers the organization.",
+    "security": [],
+    "responses": {
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "429": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The organization and the hidden address."
+    }
+  },
+  "listAccountInvitations": {
+    "summary": "List open invitations for the verified addresses of the account",
+    "security": [
+      {
+        "accountSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The open invitations."
+    }
+  },
+  "acceptAccountInvitation": {
+    "summary": "Join an organization",
+    "description": "Creates the member. Roles of the invitation follow within seconds. The account must have the invited address as a verified contact, otherwise 403 invitation_contact_required. 404 invalid_invitation covers an unknown, used, expired and revoked invitation, and an inviter who no longer administers the organization. 403 member_identity_not_bound means that the organization disabled this member. 409 already_tenant_member means that the account already is a member.",
+    "security": [
+      {
+        "accountSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The new member."
+    }
+  },
+  "declineAccountInvitation": {
+    "summary": "Decline an invitation",
+    "description": "The account must have the invited address as a verified contact, otherwise 403 invitation_contact_required. 404 invalid_invitation covers an unknown, used, expired and revoked invitation, and an inviter who no longer administers the organization.",
+    "security": [
+      {
+        "accountSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The invitation is closed."
+    }
   }
 }

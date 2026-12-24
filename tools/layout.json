@@ -314,7 +314,12 @@
       "SignInPolicy",
       "ConnectionStart",
       "VerificationChallenge",
-      "AccountContact"
+      "AccountContact",
+      "InvitationRoleGrant",
+      "TenantInvitation",
+      "InvitationInspection",
+      "AccountInvitation",
+      "AcceptedInvitation"
     ]
   },
   "api/identity/v1/agents.proto": {
@@ -469,6 +474,10 @@
       "SetTenantMemberActive",
       "SetTenantMemberRole",
       "SetTenantMemberLogin",
+      "ListTenantInvitations",
+      "CreateTenantInvitations",
+      "ResendTenantInvitation",
+      "RevokeTenantInvitation",
       "ListMemberAccessTokens",
       "IssueMemberAccessToken",
       "RevokeMemberAccessToken",
@@ -504,7 +513,13 @@
       "GetTenantPermissionGroupRequest",
       "UpdateTenantPermissionGroupRequest",
       "GetCurrentMemberRequest",
-      "GetCurrentMemberReply"
+      "GetCurrentMemberReply",
+      "ListTenantInvitationsRequest",
+      "ListTenantInvitationsReply",
+      "CreateTenantInvitationsRequest",
+      "CreateTenantInvitationsReply",
+      "ResendTenantInvitationRequest",
+      "RevokeTenantInvitationRequest"
     ]
   },
   "api/identity/v1/sessions.proto": {
@@ -534,6 +549,10 @@
       "ListAccountContacts",
       "AddAccountContact",
       "DeleteAccountContact",
+      "InspectAccountInvitation",
+      "ListAccountInvitations",
+      "AcceptAccountInvitation",
+      "DeclineAccountInvitation",
       "StartOrganizationSignIn",
       "CompleteOrganizationSignIn",
       "GetSignInMethods",
@@ -619,7 +638,12 @@
       "ListAccountContactsRequest",
       "ListAccountContactsReply",
       "AddAccountContactRequest",
-      "DeleteAccountContactRequest"
+      "DeleteAccountContactRequest",
+      "InspectAccountInvitationRequest",
+      "ListAccountInvitationsRequest",
+      "ListAccountInvitationsReply",
+      "AcceptAccountInvitationRequest",
+      "DeclineAccountInvitationRequest"
     ]
   },
   "api/insights/v1/models.proto": {

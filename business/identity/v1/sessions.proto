@@ -79,6 +79,22 @@ service SessionsAPI {
     option (google.api.http) = { delete: "/open/v1/account/contacts/{kind}/{value}" };
     option (aster.common.v1.operation) = { id: "deleteAccountContact" status: 204 };
   }
+  rpc InspectAccountInvitation(InspectAccountInvitationRequest) returns (InvitationInspection) {
+    option (google.api.http) = { post: "/open/v1/account/invitations:inspect" body: "body" };
+    option (aster.common.v1.operation) = { id: "inspectAccountInvitation" status: 200 };
+  }
+  rpc ListAccountInvitations(ListAccountInvitationsRequest) returns (ListAccountInvitationsReply) {
+    option (google.api.http) = { get: "/open/v1/account/invitations" };
+    option (aster.common.v1.operation) = { id: "listAccountInvitations" status: 200 };
+  }
+  rpc AcceptAccountInvitation(AcceptAccountInvitationRequest) returns (AcceptedInvitation) {
+    option (google.api.http) = { post: "/open/v1/account/invitations/{invitationId}:accept" };
+    option (aster.common.v1.operation) = { id: "acceptAccountInvitation" status: 200 };
+  }
+  rpc DeclineAccountInvitation(DeclineAccountInvitationRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { post: "/open/v1/account/invitations/{invitationId}:decline" };
+    option (aster.common.v1.operation) = { id: "declineAccountInvitation" status: 204 };
+  }
   rpc StartOrganizationSignIn(StartOrganizationSignInRequest) returns (google.protobuf.Empty) {
     option (google.api.http) = { get: "/open/v1/auth/enter" };
     option (aster.common.v1.operation) = { id: "startOrganizationSignIn" status: 303 adapter: REDIRECT };
@@ -580,4 +596,30 @@ message DeleteAccountContactRequest {
   optional string kind = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"enum\":[\"email\",\"phone\"]}" }];
   optional string value = 2 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"minLength\":1,\"maxLength\":254}" }];
   optional string xCSRFToken = 3 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "AccountSessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/account/session." } rules: "{\"minLength\":1}" }];
+}
+
+message InspectAccountInvitationRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string token = 1 [(aster.common.v1.member) = { required: 1 description: "The fragment of the link in the mail." rules: "{\"minLength\":1,\"maxLength\":256}" }];
+  }
+
+  BodyValue body = 1;
+}
+
+message ListAccountInvitationsRequest {}
+
+message ListAccountInvitationsReply {
+  repeated AccountInvitation items = 1 [(aster.common.v1.member) = { required: 1 }];
+}
+
+message AcceptAccountInvitationRequest {
+  optional string invitationId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"format\":\"uuid\"}" }];
+  optional string xCSRFToken = 2 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "AccountSessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/account/session." } rules: "{\"minLength\":1}" }];
+}
+
+message DeclineAccountInvitationRequest {
+  optional string invitationId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"format\":\"uuid\"}" }];
+  optional string xCSRFToken = 2 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "AccountSessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/account/session." } rules: "{\"minLength\":1}" }];
 }
