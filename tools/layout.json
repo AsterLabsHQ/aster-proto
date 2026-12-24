@@ -307,7 +307,11 @@
       "CrossSpaceLinkEventData",
       "EventFeedPage",
       "WebhookDelivery",
-      "WebhookDeliveryPage"
+      "WebhookDeliveryPage",
+      "SignInConnection",
+      "IdentityConnection",
+      "SignInPolicy",
+      "ConnectionStart"
     ]
   },
   "api/identity/v1/agents.proto": {
@@ -534,7 +538,22 @@
       "ChangeOwnPassword",
       "ListOwnSessions",
       "EndOwnSession",
-      "EndOtherOwnSessions"
+      "EndOtherOwnSessions",
+      "StartConnectionSignIn",
+      "CompleteConnectionSignIn",
+      "ListOwnIdentityLinks",
+      "StartOwnIdentityLink",
+      "RemoveOwnIdentityLink",
+      "ListIdentityConnections",
+      "CreateIdentityConnection",
+      "GetIdentityConnection",
+      "UpdateIdentityConnection",
+      "DeleteIdentityConnection",
+      "TestIdentityConnection",
+      "ActivateIdentityConnection",
+      "DisableIdentityConnection",
+      "GetSignInPolicy",
+      "UpdateSignInPolicy"
     ],
     "messages": [
       "GetAccountCenterRequest",
@@ -567,7 +586,24 @@
       "ListOwnSessionsRequest",
       "ListOwnSessionsReply",
       "EndOwnSessionRequest",
-      "EndOtherOwnSessionsRequest"
+      "EndOtherOwnSessionsRequest",
+      "StartConnectionSignInRequest",
+      "CompleteConnectionSignInRequest",
+      "ListOwnIdentityLinksRequest",
+      "ListOwnIdentityLinksReply",
+      "StartOwnIdentityLinkRequest",
+      "RemoveOwnIdentityLinkRequest",
+      "ListIdentityConnectionsRequest",
+      "ListIdentityConnectionsReply",
+      "CreateIdentityConnectionRequest",
+      "GetIdentityConnectionRequest",
+      "UpdateIdentityConnectionRequest",
+      "DeleteIdentityConnectionRequest",
+      "TestIdentityConnectionRequest",
+      "ActivateIdentityConnectionRequest",
+      "DisableIdentityConnectionRequest",
+      "GetSignInPolicyRequest",
+      "UpdateSignInPolicyRequest"
     ]
   },
   "api/insights/v1/models.proto": {

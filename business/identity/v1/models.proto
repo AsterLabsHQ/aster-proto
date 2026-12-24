@@ -683,3 +683,42 @@ message ApplicationProjectGrant {
   optional string projectId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
   ApplicationProjectRole role = 3 [(aster.common.v1.member) = { required: 3 }];
 }
+
+message SignInConnection {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+}
+
+message IdentityConnection {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string issuer = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"uri\"}" }];
+  optional string clientId = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional bool hasSecret = 5 [(aster.common.v1.member) = { required: 5 }];
+  optional string status = 6 [(aster.common.v1.member) = { required: 6 rules: "{\"enum\":[\"draft\",\"active\",\"disabled\"]}" }];
+  optional bool tested = 7 [(aster.common.v1.member) = { required: 7 description: "Whether an owner signed in with the present configuration." }];
+  optional int64 revision = 8 [(aster.common.v1.member) = { required: 8 rules: "{\"minimum\":1}" }];
+  optional string createdAt = 9 [(aster.common.v1.member) = { required: 9 rules: "{\"format\":\"date-time\"}" }];
+  optional string updatedAt = 10 [(aster.common.v1.member) = { required: 10 rules: "{\"format\":\"date-time\"}" }];
+  optional string lastFailure = 11 [(aster.common.v1.member) = { description: "Why the latest sign-in failed. A successful test removes it." }];
+}
+
+message SignInPolicy {
+  option (aster.common.v1.model) = { component: true };
+
+  optional bool passwordEnabled = 1 [(aster.common.v1.member) = { required: 1 description: "Whether members can sign in with a password. Owners always can." }];
+  optional string joinMode = 2 [(aster.common.v1.member) = { required: 2 description: "sso creates a member for a person who is new to the organization. invite_only refuses them." rules: "{\"enum\":[\"invite_only\",\"sso\"]}" }];
+  optional int64 sessionHours = 3 [(aster.common.v1.member) = { required: 3 description: "The hours after which a member has to sign in again. A change applies to open sessions at their next renewal." rules: "{\"minimum\":1,\"maximum\":720}" }];
+  optional int64 revision = 4 [(aster.common.v1.member) = { required: 4 description: "0 until the policy was saved for the first time." rules: "{\"minimum\":0}" }];
+}
+
+message ConnectionStart {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string url = 1 [(aster.common.v1.member) = { required: 1 description: "Open this address in the same browser." rules: "{\"format\":\"uri\"}" }];
+  optional string expiresAt = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"format\":\"date-time\"}" }];
+}

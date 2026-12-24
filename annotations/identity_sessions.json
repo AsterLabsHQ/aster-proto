@@ -529,5 +529,437 @@
     "success": {
       "description": "The other sessions ended."
     }
+  },
+  "startConnectionSignIn": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Send the browser to the sign-in service of the organization",
+    "description": "Sets a short-lived cookie that binds the sign-in to this browser. It is opened by a browser navigation. A failure also answers 303, to /?signInError=<code> of the organization: identity_connection_not_found, identity_provider_unavailable or identity_key_not_configured.",
+    "security": [],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "Redirect to the sign-in service."
+    }
+  },
+  "completeConnectionSignIn": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Complete a sign-in, a link or a test",
+    "description": "The sign-in service returns the browser to this address, which has to be registered there. A sign-in sets the member session cookie and answers 303 to /. A link answers 303 to /?connection=link and a test to /?connection=test. It is opened by a browser navigation. A failure also answers 303, to /?signInError=<code> of the organization: invalid_connection_sign_in, identity_provider_failed, identity_not_linked, identity_link_required, identity_already_linked, stale_identity_connection or member_identity_not_bound.",
+    "security": [],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "Redirect to the organization."
+    }
+  },
+  "listOwnIdentityLinks": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "List the sign-in services linked to the caller",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The linked services."
+    }
+  },
+  "startOwnIdentityLink": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Link a sign-in service to the caller",
+    "description": "The caller then signs in to the service at the returned address. 409 identity_provider_unavailable means that the service did not answer.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The address to open."
+    }
+  },
+  "removeOwnIdentityLink": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Remove a sign-in service from the caller",
+    "description": "Ends the sessions that the service opened. 409 last_sign_in_method means that the caller has no password.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The link was removed."
+    }
+  },
+  "listIdentityConnections": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "List the sign-in services of the organization",
+    "description": "Owners only.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The sign-in services."
+    }
+  },
+  "createIdentityConnection": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Add a sign-in service",
+    "description": "Starts as a draft. Owners only, with a sign-in in the last 15 minutes. 409 identity_key_not_configured means that the deployment has no key to protect secrets, and 409 identity_connection_limit that the organization has 10 services.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The new service."
+    }
+  },
+  "getIdentityConnection": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Get a sign-in service",
+    "description": "Owners only.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The sign-in service."
+    }
+  },
+  "updateIdentityConnection": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Replace the configuration of a sign-in service",
+    "description": "A new issuer, client or secret needs a new test before the next activation. An active service stays active with a new secret. Owners only, with a sign-in in the last 15 minutes. 409 stale_identity_connection means that expectedRevision is not current, and 409 identity_connection_in_use that the issuer and client can no longer change.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The changed service."
+    }
+  },
+  "deleteIdentityConnection": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Delete a sign-in service",
+    "description": "Only a service that is not active and has no linked members. Owners only, with a sign-in in the last 15 minutes. Otherwise 409 identity_connection_in_use.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The service was deleted."
+    }
+  },
+  "testIdentityConnection": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Test the present configuration of a sign-in service",
+    "description": "The owner then signs in to the service at the returned address. This links nothing and opens no session. Owners only, with a sign-in in the last 15 minutes.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The address to open."
+    }
+  },
+  "activateIdentityConnection": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Offer a sign-in service to members",
+    "description": "Owners only, with a sign-in in the last 15 minutes. 409 identity_connection_not_tested means that the present configuration has no successful test.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The active service."
+    }
+  },
+  "disableIdentityConnection": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Stop offering a sign-in service",
+    "description": "Ends the sessions that it opened. Owners only, with a sign-in in the last 15 minutes. 409 sign_in_method_required means that members would have no way to sign in.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The disabled service."
+    }
+  },
+  "getSignInPolicy": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Get how members sign in",
+    "description": "Owners only.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The policy."
+    }
+  },
+  "updateSignInPolicy": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Change how members sign in",
+    "description": "Owners only, with a sign-in in the last 15 minutes. 409 stale_sign_in_policy means that expectedRevision is not current, and 409 sign_in_method_required that no service is active while passwords are off.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The changed policy."
+    }
   }
 }
