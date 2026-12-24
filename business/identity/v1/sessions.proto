@@ -99,6 +99,18 @@ service SessionsAPI {
     option (google.api.http) = { put: "/open/v1/me/password" body: "body" };
     option (aster.common.v1.operation) = { id: "changeOwnPassword" status: 204 };
   }
+  rpc ListOwnSessions(ListOwnSessionsRequest) returns (ListOwnSessionsReply) {
+    option (google.api.http) = { get: "/open/v1/me/sessions" };
+    option (aster.common.v1.operation) = { id: "listOwnSessions" status: 200 };
+  }
+  rpc EndOwnSession(EndOwnSessionRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { delete: "/open/v1/me/sessions/{sessionId}" };
+    option (aster.common.v1.operation) = { id: "endOwnSession" status: 204 };
+  }
+  rpc EndOtherOwnSessions(EndOtherOwnSessionsRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { post: "/open/v1/me/sessions:end-others" };
+    option (aster.common.v1.operation) = { id: "endOtherOwnSessions" status: 204 };
+  }
 }
 
 message GetAccountCenterRequest {}
@@ -285,4 +297,27 @@ message ChangeOwnPasswordRequest {
 
   optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
   BodyValue body = 2;
+}
+
+message ListOwnSessionsRequest {}
+
+message ListOwnSessionsReply {
+  message ItemsItemValue {
+    optional string id = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
+    optional string method = 2 [(aster.common.v1.member) = { required: 2 description: "How the person signed in: password or password_setup. More values can follow." }];
+    optional string signedInAt = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"date-time\"}" }];
+    optional string expiresAt = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"format\":\"date-time\"}" }];
+    optional bool current = 5 [(aster.common.v1.member) = { required: 5 description: "Whether this request came from the session." }];
+  }
+
+  repeated ItemsItemValue items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":100}" }];
+}
+
+message EndOwnSessionRequest {
+  optional string sessionId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"format\":\"uuid\"}" }];
+  optional string xCSRFToken = 2 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
+}
+
+message EndOtherOwnSessionsRequest {
+  optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
 }

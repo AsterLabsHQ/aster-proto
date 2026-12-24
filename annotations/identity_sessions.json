@@ -445,5 +445,89 @@
     "success": {
       "description": "The password was changed."
     }
+  },
+  "listOwnSessions": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "List where the caller is signed in",
+    "description": "The active browser sessions of the caller in this organization, the current one first, then the newest.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The active sessions."
+    }
+  },
+  "endOwnSession": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Sign the caller out in one other place",
+    "description": "Also ends the account session that opened it, together with everything that this account session opened. 404 member_session_not_found means that the session does not exist or already ended. 409 current_member_session means that the caller has to use logoutMemberSession for the current session.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The session ended."
+    }
+  },
+  "endOtherOwnSessions": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Sign the caller out everywhere except here",
+    "description": "Also ends the account sessions that opened the other sessions. The current session stays.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The other sessions ended."
+    }
   }
 }

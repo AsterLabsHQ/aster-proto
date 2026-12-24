@@ -531,7 +531,10 @@
       "InspectPasswordSetup",
       "CompletePasswordSetup",
       "IssuePasswordSetup",
-      "ChangeOwnPassword"
+      "ChangeOwnPassword",
+      "ListOwnSessions",
+      "EndOwnSession",
+      "EndOtherOwnSessions"
     ],
     "messages": [
       "GetAccountCenterRequest",
@@ -560,7 +563,11 @@
       "InspectPasswordSetupRequest",
       "CompletePasswordSetupRequest",
       "IssuePasswordSetupRequest",
-      "ChangeOwnPasswordRequest"
+      "ChangeOwnPasswordRequest",
+      "ListOwnSessionsRequest",
+      "ListOwnSessionsReply",
+      "EndOwnSessionRequest",
+      "EndOtherOwnSessionsRequest"
     ]
   },
   "api/insights/v1/models.proto": {
