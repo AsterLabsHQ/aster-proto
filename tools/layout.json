@@ -1879,6 +1879,8 @@
       "RecordTransitionTargetsInput",
       "RecordTransitionTargets",
       "RecordTransitionTargetItem",
+      "RecordNodeReference",
+      "RecordNodeTarget",
       "RecordTransitionTarget",
       "RecordBatchNodeActionInput",
       "RecordBatchNodeActionItem",

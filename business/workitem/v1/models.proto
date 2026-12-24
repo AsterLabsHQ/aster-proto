@@ -703,8 +703,9 @@ message RecordTransitionTargets {
 }
 
 // The statuses that one work item can move to directly. The code explains why an
-// item cannot move at all, for example because it is not visible, uses a node
-// workflow, or the caller may not transition it.
+// item cannot move at all, for example because it is not visible or the caller
+// may not transition it. An item with a node workflow has no targets. Its status
+// follows its nodes, so nodeTargets lists the actions on them.
 message RecordTransitionTargetItem {
   option (aster.common.v1.model) = { component: true };
 
@@ -714,6 +715,41 @@ message RecordTransitionTargetItem {
   optional string message = 4;
   optional bool batchAllowed = 6 [(aster.common.v1.member) = { required: 3 description: "The caller may include this item in a batch command. Without it, the item can still move on its own." }];
   repeated RecordTransitionTarget targets = 5 [(aster.common.v1.member) = { required: 2 description: "Statuses that a transition connects to the current one. No other status can be reached directly." }];
+  repeated RecordNodeTarget nodeTargets = 7 [(aster.common.v1.member) = { description: "For an item with a node workflow: the confirmation and the possible returns of each active node." }];
+}
+
+// A node of the workflow version that the work item uses.
+message RecordNodeReference {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+}
+
+// What one action on an active node would do.
+message RecordNodeTarget {
+  option (aster.common.v1.model) = { component: true };
+
+  enum ActionKind {
+    ACTION_UNSPECIFIED = 0;
+    ACTION_CONFIRM = 1 [(aster.common.v1.spelling) = "confirm"];
+    ACTION_RETURN = 2 [(aster.common.v1.spelling) = "return"];
+  }
+
+  RecordNodeReference node = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional int64 attempt = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":1}" }];
+  optional string revision = 3 [(aster.common.v1.member) = { description: "Send it with the action. Absent when the action is not allowed." alias: "RecordNodeRevision" }];
+  optional ActionKind action = 4 [(aster.common.v1.member) = { required: 3 }];
+  RecordNodeReference returnTo = 5 [(aster.common.v1.member) = { description: "The node that a return opens again." }];
+  optional bool allowed = 6 [(aster.common.v1.member) = { required: 4 }];
+  optional bool waits = 7 [(aster.common.v1.member) = { description: "The service accepts the action, but it takes effect only when the condition in code is met, for example when the other assignees have confirmed." }];
+  aster.common.v1.RecordStatus status = 8 [(aster.common.v1.member) = { description: "The status of the work item after the action. Absent when the action is not allowed or the result depends on the conclusion." }];
+  repeated RecordNodeReference opens = 9 [(aster.common.v1.member) = { description: "The nodes that become active. The values of the form can still change the branch." }];
+  optional bool hasForm = 10 [(aster.common.v1.member) = { description: "The node has a completion form." }];
+  optional bool requiresForm = 11 [(aster.common.v1.member) = { description: "The node completes only with form values that the item does not hold yet." }];
+  optional bool requiresConclusion = 12 [(aster.common.v1.member) = { description: "The confirmation needs a conclusion, so it cannot be part of a batch." }];
+  optional string code = 13 [(aster.common.v1.member) = { description: "Why the action is not allowed, or what it waits for." }];
+  optional string message = 14;
 }
 
 message RecordTransitionTarget {
