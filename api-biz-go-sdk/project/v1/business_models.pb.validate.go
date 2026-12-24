@@ -192,6 +192,10 @@ func ValidateSpaceAccessRequestStatus(x *SpaceAccessRequestStatus) error {
 
 func ValidateSpaceAccessRequest(x *SpaceAccessRequest) error { return sdk.Validate(x, false, true) }
 
+func ValidateSpaceAccessAvailability(x *SpaceAccessAvailability) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateSpaceAccessRequestPage(x *SpaceAccessRequestPage) error {
 	return sdk.Validate(x, false, true)
 }

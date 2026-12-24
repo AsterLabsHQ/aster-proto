@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/common/v1/models.proto sha256: a600d88e07546756e30385b3f598493b453e150fc8b153fcdcba4280ef6d6de7
+// business/common/v1/models.proto sha256: 9f3195b66f594bd451108d58c8d56ba7d109e7f4fafa1ec1967d4de072e215b1
 // source: api-biz-go-sdk/common/v1/business_models.proto
 
 package commonv1
@@ -470,6 +470,7 @@ type PermissionGroupMemberIds = v1.PermissionGroupMemberIds
 type OrganizationDepartmentId = v1.OrganizationDepartmentId
 type PermissionGroupDepartmentIds = v1.PermissionGroupDepartmentIds
 type TenantPermissionGroupSummary = v1.TenantPermissionGroupSummary
+type PermissionGroupDepartment = v1.PermissionGroupDepartment
 type TenantPermissionGroup = v1.TenantPermissionGroup
 type ProjectDefinition = v1.ProjectDefinition
 type BusinessDefinitionConfiguration = v1.BusinessDefinitionConfiguration

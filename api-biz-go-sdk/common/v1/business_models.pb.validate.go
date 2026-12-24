@@ -22,6 +22,10 @@ func ValidateTenantPermissionGroupSummary(x *TenantPermissionGroupSummary) error
 	return sdk.Validate(x, false, true)
 }
 
+func ValidatePermissionGroupDepartment(x *PermissionGroupDepartment) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateTenantPermissionGroup(x *TenantPermissionGroup) error {
 	return sdk.Validate(x, false, true)
 }

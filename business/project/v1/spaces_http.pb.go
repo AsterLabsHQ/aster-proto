@@ -23,6 +23,7 @@ const _ = http.SupportPackageIsVersion3
 const OperationSpacesAPICreateSpace = "/aster.project.v1.SpacesAPI/CreateSpace"
 const OperationSpacesAPICreateSpaceUserGroup = "/aster.project.v1.SpacesAPI/CreateSpaceUserGroup"
 const OperationSpacesAPIDecideSpaceAccessRequest = "/aster.project.v1.SpacesAPI/DecideSpaceAccessRequest"
+const OperationSpacesAPIGetSpaceAccessAvailability = "/aster.project.v1.SpacesAPI/GetSpaceAccessAvailability"
 const OperationSpacesAPIGetSpaceAccessPolicy = "/aster.project.v1.SpacesAPI/GetSpaceAccessPolicy"
 const OperationSpacesAPIGetSpaceAccessRequestDetail = "/aster.project.v1.SpacesAPI/GetSpaceAccessRequestDetail"
 const OperationSpacesAPIGetSpaceAuditEvent = "/aster.project.v1.SpacesAPI/GetSpaceAuditEvent"
@@ -59,6 +60,7 @@ type SpacesAPIHTTPServer interface {
 	CreateSpace(context.Context, *CreateSpaceRequest) (*Space, error)
 	CreateSpaceUserGroup(context.Context, *CreateSpaceUserGroupRequest) (*v1.TenantPermissionGroup, error)
 	DecideSpaceAccessRequest(context.Context, *DecideSpaceAccessRequestRequest) (*SpaceAccessRequest, error)
+	GetSpaceAccessAvailability(context.Context, *GetSpaceAccessAvailabilityRequest) (*SpaceAccessAvailability, error)
 	GetSpaceAccessPolicy(context.Context, *GetSpaceAccessPolicyRequest) (*SpaceAccessPolicy, error)
 	GetSpaceAccessRequestDetail(context.Context, *GetSpaceAccessRequestDetailRequest) (*SpaceAccessRequest, error)
 	GetSpaceAuditEvent(context.Context, *GetSpaceAuditEventRequest) (*SpaceAuditDetail, error)
@@ -110,6 +112,7 @@ func RegisterSpacesAPIHTTPServer(s *http.Server, srv SpacesAPIHTTPServer) {
 	r.Handle("PUT", "/open/v1/spaces/{spaceId}/access-policy", _SpacesAPI_ReplaceSpaceAccessPolicy0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/spaces/{spaceId}/access-requests", _SpacesAPI_ListSpaceAccessRequests0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/spaces/{spaceId}/access-requests", _SpacesAPI_SubmitSpaceAccessRequest0_HTTP_Handler(srv))
+	r.Handle("GET", "/open/v1/spaces/{spaceId}/access-availability", _SpacesAPI_GetSpaceAccessAvailability0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/spaces/{spaceId}/access-requests/{requestId}", _SpacesAPI_GetSpaceAccessRequestDetail0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/spaces/{spaceId}/access-requests/{requestId}:decide", _SpacesAPI_DecideSpaceAccessRequest0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/spaces/{spaceId}/system-user-group-departments", _SpacesAPI_GetSpaceDepartmentGrants0_HTTP_Handler(srv))
@@ -487,6 +490,28 @@ func _SpacesAPI_SubmitSpaceAccessRequest0_HTTP_Handler(srv SpacesAPIHTTPServer) 
 			return err
 		}
 		reply := out.(*SpaceAccessRequest)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SpacesAPI_GetSpaceAccessAvailability0_HTTP_Handler(srv SpacesAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetSpaceAccessAvailabilityRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSpacesAPIGetSpaceAccessAvailability)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetSpaceAccessAvailability(ctx, req.(*GetSpaceAccessAvailabilityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SpaceAccessAvailability)
 		return ctx.Result(200, reply)
 	}
 }
@@ -912,6 +937,7 @@ type SpacesAPIHTTPClient interface {
 	CreateSpace(ctx context.Context, req *CreateSpaceRequest, opts ...http.CallOption) (rsp *Space, err error)
 	CreateSpaceUserGroup(ctx context.Context, req *CreateSpaceUserGroupRequest, opts ...http.CallOption) (rsp *v1.TenantPermissionGroup, err error)
 	DecideSpaceAccessRequest(ctx context.Context, req *DecideSpaceAccessRequestRequest, opts ...http.CallOption) (rsp *SpaceAccessRequest, err error)
+	GetSpaceAccessAvailability(ctx context.Context, req *GetSpaceAccessAvailabilityRequest, opts ...http.CallOption) (rsp *SpaceAccessAvailability, err error)
 	GetSpaceAccessPolicy(ctx context.Context, req *GetSpaceAccessPolicyRequest, opts ...http.CallOption) (rsp *SpaceAccessPolicy, err error)
 	GetSpaceAccessRequestDetail(ctx context.Context, req *GetSpaceAccessRequestDetailRequest, opts ...http.CallOption) (rsp *SpaceAccessRequest, err error)
 	GetSpaceAuditEvent(ctx context.Context, req *GetSpaceAuditEventRequest, opts ...http.CallOption) (rsp *SpaceAuditDetail, err error)
@@ -998,6 +1024,22 @@ func (c *SpacesAPIHTTPClientImpl) DecideSpaceAccessRequest(ctx context.Context, 
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SpacesAPIHTTPClientImpl) GetSpaceAccessAvailability(ctx context.Context, in *GetSpaceAccessAvailabilityRequest, opts ...http.CallOption) (*SpaceAccessAvailability, error) {
+	var out SpaceAccessAvailability
+	pattern := "/open/v1/spaces/{spaceId}/access-availability"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSpacesAPIGetSpaceAccessAvailability),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

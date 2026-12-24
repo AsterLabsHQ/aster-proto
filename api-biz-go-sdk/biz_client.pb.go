@@ -5236,6 +5236,22 @@ func (c *Client) SubmitSpaceAccessRequest(ctx context.Context, in *project.Submi
 	return out, nil
 }
 
+// GetSpaceAccessAvailability invokes GET /open/v1/spaces/{spaceId}/access-availability.
+func (c *Client) GetSpaceAccessAvailability(ctx context.Context, in *project.GetSpaceAccessAvailabilityRequest, opts ...CallOption) (*project.SpaceAccessAvailability, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(project.SpaceAccessAvailability)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: project.OperationSpacesAPIGetSpaceAccessAvailability, Method: "GET", Path: "/open/v1/spaces/{spaceId}/access-availability", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // GetSpaceAccessRequestDetail invokes GET /open/v1/spaces/{spaceId}/access-requests/{requestId}.
 func (c *Client) GetSpaceAccessRequestDetail(ctx context.Context, in *project.GetSpaceAccessRequestDetailRequest, opts ...CallOption) (*project.SpaceAccessRequest, error) {
 	if err := in.Validate(); err != nil {

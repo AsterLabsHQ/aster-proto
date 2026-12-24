@@ -132,6 +132,14 @@ func (x *SubmitSpaceAccessRequestRequest) ValidateAll() error {
 	return sdk.Validate(x, true, true)
 }
 
+func (x *GetSpaceAccessAvailabilityRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *GetSpaceAccessAvailabilityRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
 func (x *GetSpaceAccessRequestDetailRequest) Validate() error {
 	return sdk.Validate(x, false, false)
 }
