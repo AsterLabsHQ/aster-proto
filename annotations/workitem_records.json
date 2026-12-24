@@ -777,7 +777,7 @@
       "Records"
     ],
     "summary": "Cancel a batch",
-    "description": "Stops a queued or running batch after the group of items that is being changed. The changes made before stay. A finished batch is returned as it is. When using a member session cookie, send its CSRF header.",
+    "description": "Stops a queued or running batch. A group of items that is being changed at that moment is rolled back; the changes made before stay. A finished batch is returned as it is. When using a member session cookie, send its CSRF header.",
     "security": [
       {
         "bearerAuth": []

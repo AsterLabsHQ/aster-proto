@@ -631,7 +631,7 @@ message RecordBatchRejection {
 message RecordBatchRejectionList {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
 
-  repeated RecordBatchRejection items = 1 [(aster.common.v1.member) = { required: 1 description: "In the order in which the items were tried." rules: "{\"maxItems\":5000}" }];
+  repeated RecordBatchRejection items = 1 [(aster.common.v1.member) = { required: 1 description: "In the order in which the groups of items were tried." rules: "{\"maxItems\":5000}" }];
 }
 
 message RecordExport {
