@@ -230,6 +230,12 @@ func ValidateSpaceSettings(x *SpaceSettings) error { return sdk.Validate(x, fals
 
 func ValidateUpdateSpaceSettings(x *UpdateSpaceSettings) error { return sdk.Validate(x, false, true) }
 
+func ValidateProjectSettings(x *ProjectSettings) error { return sdk.Validate(x, false, true) }
+
+func ValidateUpdateProjectSettings(x *UpdateProjectSettings) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateReplaceBusinessLineDirectory(x *ReplaceBusinessLineDirectory) error {
 	return sdk.Validate(x, false, true)
 }

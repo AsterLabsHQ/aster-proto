@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/project/v1/models.proto sha256: f1053240a3a1ae7034ae310b4ac1cbd223ad4d4b2caae12c518667e9f9ce5c73
+// business/project/v1/models.proto sha256: 8c5926a6ce8fede0148e4684a084afde04d18e6a64acd55d435f7683e2365555
 // source: api-biz-go-sdk/project/v1/business_models.proto
 
 package projectv1
@@ -880,6 +880,8 @@ type SpaceRecycleBinEntry = v1.SpaceRecycleBinEntry
 type SpaceRecycleBinPage = v1.SpaceRecycleBinPage
 type SpaceSettings = v1.SpaceSettings
 type UpdateSpaceSettings = v1.UpdateSpaceSettings
+type ProjectSettings = v1.ProjectSettings
+type UpdateProjectSettings = v1.UpdateProjectSettings
 type ReplaceBusinessLineDirectory = v1.ReplaceBusinessLineDirectory
 type BusinessLineNodeGrants = v1.BusinessLineNodeGrants
 type ReplaceBusinessLineNodeGrants = v1.ReplaceBusinessLineNodeGrants

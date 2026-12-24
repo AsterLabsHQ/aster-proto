@@ -4372,6 +4372,38 @@ func (c *Client) GetProjectLifecycle(ctx context.Context, in *project.GetProject
 	return out, nil
 }
 
+// GetProjectSettings invokes GET /open/v1/projects/{projectId}/settings.
+func (c *Client) GetProjectSettings(ctx context.Context, in *project.GetProjectSettingsRequest, opts ...CallOption) (*project.ProjectSettings, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(project.ProjectSettings)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: project.OperationBusinessProjectsAPIGetProjectSettings, Method: "GET", Path: "/open/v1/projects/{projectId}/settings", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// UpdateProjectSettings invokes PUT /open/v1/projects/{projectId}/settings.
+func (c *Client) UpdateProjectSettings(ctx context.Context, in *project.UpdateProjectSettingsRequest, opts ...CallOption) (*project.ProjectSettings, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(project.ProjectSettings)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: project.OperationBusinessProjectsAPIUpdateProjectSettings, Method: "PUT", Path: "/open/v1/projects/{projectId}/settings", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ListProjectRecycleBin invokes GET /open/v1/projects/recycle-bin.
 func (c *Client) ListProjectRecycleBin(ctx context.Context, in *project.ListProjectRecycleBinRequest, opts ...CallOption) (*project.ProjectRecycleBinPage, error) {
 	if err := in.Validate(); err != nil {

@@ -288,6 +288,8 @@ func ValidateProjectNodeReviewIssues(x *ProjectNodeReviewIssues) error {
 
 func ValidateRecordNodeRevision(x *RecordNodeRevision) error { return sdk.Validate(x, false, true) }
 
+func ValidateRecordNodeSubmission(x *RecordNodeSubmission) error { return sdk.Validate(x, false, true) }
+
 func ValidateRecordNodeFlowSnapshot(x *RecordNodeFlowSnapshot) error {
 	return sdk.Validate(x, false, true)
 }

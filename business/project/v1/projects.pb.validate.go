@@ -28,6 +28,22 @@ func (x *GetProjectLifecycleRequest) ValidateAll() error {
 	return sdk.Validate(x, false, true)
 }
 
+func (x *GetProjectSettingsRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *GetProjectSettingsRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *UpdateProjectSettingsRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *UpdateProjectSettingsRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
 func (x *ListProjectRecycleBinRequest) Validate() error {
 	return sdk.Validate(x, false, false)
 }

@@ -2871,6 +2871,8 @@ type RecordForm struct {
 	RoleAppearanceOptions           []*RecordForm_RoleAppearanceOptionsItemValue          `protobuf:"bytes,22,rep,name=roleAppearanceOptions,proto3" json:"roleAppearanceOptions,omitempty"`
 	DetailLayout                    *RecordDetailLayout                                   `protobuf:"bytes,23,opt,name=detailLayout,proto3" json:"detailLayout,omitempty"`
 	Fields                          []*RecordForm_FieldsItemValue                         `protobuf:"bytes,24,rep,name=fields,proto3" json:"fields,omitempty"`
+	Followed                        *bool                                                 `protobuf:"varint,25,opt,name=followed,proto3,oneof" json:"followed,omitempty"`
+	FollowerCount                   *int64                                                `protobuf:"varint,26,opt,name=followerCount,proto3,oneof" json:"followerCount,omitempty"`
 	unknownFields                   protoimpl.UnknownFields
 	sizeCache                       protoimpl.SizeCache
 }
@@ -3071,6 +3073,20 @@ func (x *RecordForm) GetFields() []*RecordForm_FieldsItemValue {
 		return x.Fields
 	}
 	return nil
+}
+
+func (x *RecordForm) GetFollowed() bool {
+	if x != nil && x.Followed != nil {
+		return *x.Followed
+	}
+	return false
+}
+
+func (x *RecordForm) GetFollowerCount() int64 {
+	if x != nil && x.FollowerCount != nil {
+		return *x.FollowerCount
+	}
+	return 0
 }
 
 type RecordDetailLayout struct {
@@ -11312,7 +11328,7 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\t_readOnlyB\r\n" +
 	"\v_relationIdB\x06\n" +
 	"\x04_maxB\x14\n" +
-	"\x12_pathSourceFieldId\"\xe2%\n" +
+	"\x12_pathSourceFieldId\"\x91(\n" +
 	"\n" +
 	"RecordForm\x12\x1d\n" +
 	"\x02id\x18\x01 \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x00R\x02id\x88\x01\x01\x12'\n" +
@@ -11341,7 +11357,10 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\x0froleDefinitions\x18\x15 \x03(\v2&.aster.common.v1.ProjectRoleDefinitionR\x0froleDefinitions\x12\x8f\x02\n" +
 	"\x15roleAppearanceOptions\x18\x16 \x03(\v2<.aster.workitem.v1.RecordForm.RoleAppearanceOptionsItemValueB\x9a\x01\xd2\xf3\x18\x95\x01\x1a\x81\x01Roles whose appearance the requesting member may change on this active work item. Included in detail forms for permitted editors.\"\x0f{\"maxItems\":80}R\x15roleAppearanceOptions\x12\xeb\x02\n" +
 	"\fdetailLayout\x18\x17 \x01(\v2%.aster.workitem.v1.RecordDetailLayoutB\x9f\x02\xd2\xf3\x18\x9a\x02\x1a\x84\x02Projected detail layout containing only IDs in the caller's readable fields. Empty groups and tabs are omitted. The property is omitted when the form has no configured layout or no tabs remain. Read field definitions and editability from the flat fields array.\"\x11{\"readOnly\":true}R\fdetailLayout\x12M\n" +
-	"\x06fields\x18\x18 \x03(\v2-.aster.workitem.v1.RecordForm.FieldsItemValueB\x06\xd2\xf3\x18\x02\b\x04R\x06fields\x1af\n" +
+	"\x06fields\x18\x18 \x03(\v2-.aster.workitem.v1.RecordForm.FieldsItemValueB\x06\xd2\xf3\x18\x02\b\x04R\x06fields\x12|\n" +
+	"\bfollowed\x18\x19 \x01(\bB[\xd2\xf3\x18W\x1aUWhether the requesting member follows this item. Present for members in detail forms.H\n" +
+	"R\bfollowed\x88\x01\x01\x12\x8f\x01\n" +
+	"\rfollowerCount\x18\x1a \x01(\x03Bd\xd2\xf3\x18`\x1aOMembers listed by the followers operation. Present for members in detail forms.\"\r{\"minimum\":0}H\vR\rfollowerCount\x88\x01\x01\x1af\n" +
 	"\x12WorkflowsItemValue\x12\x1f\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
@@ -11387,7 +11406,9 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\x0f_canAssignRolesB\x14\n" +
 	"\x12_defaultWorkflowIdB\x17\n" +
 	"\x15_roleDefaultsRevisionB\"\n" +
-	" _crossSpaceFieldBindingsRevision\"\xd5\x04\n" +
+	" _crossSpaceFieldBindingsRevisionB\v\n" +
+	"\t_followedB\x10\n" +
+	"\x0e_followerCount\"\xd5\x04\n" +
 	"\x12RecordDetailLayout\x12m\n" +
 	"\x04tabs\x18\x01 \x03(\v23.aster.workitem.v1.RecordDetailLayout.TabsItemValueB$\xd2\xf3\x18 \b\x01\"\x1c{\"minItems\":1,\"maxItems\":12}R\x04tabs\x1a\xa7\x03\n" +
 	"\rTabsItemValue\x12\x1f\n" +

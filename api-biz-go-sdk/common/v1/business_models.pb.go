@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/common/v1/models.proto sha256: 12b5314551e4f3b0fc4462b3bb48ea9142ade6a9982e4c6e58c6a5e58f8636fe
+// business/common/v1/models.proto sha256: 8a5fed245a81bdfbbb6fa06e4b66e711d8ab081e52fb770a2f8584cf4dde86c1
 // source: api-biz-go-sdk/common/v1/business_models.proto
 
 package commonv1
@@ -394,6 +394,26 @@ const ProjectNodeReviewIssues_BLOCK_COMPLETION_OPEN_ISSUES = v1.ProjectNodeRevie
 var ProjectNodeReviewIssues_BlockCompletionKind_name = v1.ProjectNodeReviewIssues_BlockCompletionKind_name
 var ProjectNodeReviewIssues_BlockCompletionKind_value = v1.ProjectNodeReviewIssues_BlockCompletionKind_value
 
+type RecordNodeSubmission_ActionKind = v1.RecordNodeSubmission_ActionKind
+
+const RecordNodeSubmission_ACTION_UNSPECIFIED = v1.RecordNodeSubmission_ACTION_UNSPECIFIED
+const RecordNodeSubmission_ACTION_CONFIRM = v1.RecordNodeSubmission_ACTION_CONFIRM
+const RecordNodeSubmission_ACTION_RETURN = v1.RecordNodeSubmission_ACTION_RETURN
+const RecordNodeSubmission_ACTION_OVERRIDE_CONFIRM = v1.RecordNodeSubmission_ACTION_OVERRIDE_CONFIRM
+
+var RecordNodeSubmission_ActionKind_name = v1.RecordNodeSubmission_ActionKind_name
+var RecordNodeSubmission_ActionKind_value = v1.RecordNodeSubmission_ActionKind_value
+
+type RecordNodeSubmission_StateKind = v1.RecordNodeSubmission_StateKind
+
+const RecordNodeSubmission_STATE_UNSPECIFIED = v1.RecordNodeSubmission_STATE_UNSPECIFIED
+const RecordNodeSubmission_STATE_PENDING = v1.RecordNodeSubmission_STATE_PENDING
+const RecordNodeSubmission_STATE_APPLIED = v1.RecordNodeSubmission_STATE_APPLIED
+const RecordNodeSubmission_STATE_REJECTED = v1.RecordNodeSubmission_STATE_REJECTED
+
+var RecordNodeSubmission_StateKind_name = v1.RecordNodeSubmission_StateKind_name
+var RecordNodeSubmission_StateKind_value = v1.RecordNodeSubmission_StateKind_value
+
 type RecordNodeFlowSnapshot_StateKind = v1.RecordNodeFlowSnapshot_StateKind
 
 const RecordNodeFlowSnapshot_STATE_UNSPECIFIED = v1.RecordNodeFlowSnapshot_STATE_UNSPECIFIED
@@ -542,6 +562,7 @@ type ProjectCrossProjectDateRuleBinding = v1.ProjectCrossProjectDateRuleBinding
 type ProjectCrossProjectDateRuleBindingList = v1.ProjectCrossProjectDateRuleBindingList
 type ProjectNodeReviewIssues = v1.ProjectNodeReviewIssues
 type RecordNodeRevision = v1.RecordNodeRevision
+type RecordNodeSubmission = v1.RecordNodeSubmission
 type RecordNodeFlowSnapshot = v1.RecordNodeFlowSnapshot
 type RecordWorkflowMigrationNodeDisposition = v1.RecordWorkflowMigrationNodeDisposition
 type ConfigurationIssue = v1.ConfigurationIssue

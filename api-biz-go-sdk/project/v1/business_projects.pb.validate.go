@@ -10,6 +10,12 @@ func ValidateDeleteProjectRequest(x *DeleteProjectRequest) error { return x.Vali
 
 func ValidateGetProjectLifecycleRequest(x *GetProjectLifecycleRequest) error { return x.ValidateAll() }
 
+func ValidateGetProjectSettingsRequest(x *GetProjectSettingsRequest) error { return x.ValidateAll() }
+
+func ValidateUpdateProjectSettingsRequest(x *UpdateProjectSettingsRequest) error {
+	return x.ValidateAll()
+}
+
 func ValidateListProjectRecycleBinRequest(x *ListProjectRecycleBinRequest) error {
 	return x.ValidateAll()
 }

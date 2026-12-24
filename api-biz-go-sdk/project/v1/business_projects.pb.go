@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/project/v1/projects.proto sha256: b5d1975639994326c9f4a1564c462d603e02d14f8bbf910baf081dbe0d0fc6d4
+// business/project/v1/projects.proto sha256: 54a6cd5d3080c8efad3998d3d2da4e50882b97aa33842b996987699faaebb621
 // source: api-biz-go-sdk/project/v1/business_projects.proto
 
 package projectv1
@@ -27,6 +27,8 @@ const (
 type CreateProjectRequest = v1.CreateProjectRequest
 type DeleteProjectRequest = v1.DeleteProjectRequest
 type GetProjectLifecycleRequest = v1.GetProjectLifecycleRequest
+type GetProjectSettingsRequest = v1.GetProjectSettingsRequest
+type UpdateProjectSettingsRequest = v1.UpdateProjectSettingsRequest
 type ListProjectRecycleBinRequest = v1.ListProjectRecycleBinRequest
 type RestoreProjectFromRecycleBinRequest = v1.RestoreProjectFromRecycleBinRequest
 type PreviewProjectCreationRequest = v1.PreviewProjectCreationRequest

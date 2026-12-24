@@ -23,6 +23,8 @@ const (
 	BusinessProjectsAPI_CreateProject_FullMethodName                = "/aster.project.v1.ProjectsAPI/CreateProject"
 	BusinessProjectsAPI_DeleteProject_FullMethodName                = "/aster.project.v1.ProjectsAPI/DeleteProject"
 	BusinessProjectsAPI_GetProjectLifecycle_FullMethodName          = "/aster.project.v1.ProjectsAPI/GetProjectLifecycle"
+	BusinessProjectsAPI_GetProjectSettings_FullMethodName           = "/aster.project.v1.ProjectsAPI/GetProjectSettings"
+	BusinessProjectsAPI_UpdateProjectSettings_FullMethodName        = "/aster.project.v1.ProjectsAPI/UpdateProjectSettings"
 	BusinessProjectsAPI_ListProjectRecycleBin_FullMethodName        = "/aster.project.v1.ProjectsAPI/ListProjectRecycleBin"
 	BusinessProjectsAPI_RestoreProjectFromRecycleBin_FullMethodName = "/aster.project.v1.ProjectsAPI/RestoreProjectFromRecycleBin"
 	BusinessProjectsAPI_PreviewProjectCreation_FullMethodName       = "/aster.project.v1.ProjectsAPI/PreviewProjectCreation"
@@ -42,6 +44,8 @@ type BusinessProjectsAPIClient interface {
 	CreateProject(ctx context.Context, in *CreateProjectRequest, opts ...grpc.CallOption) (*v1.Project, error)
 	DeleteProject(ctx context.Context, in *DeleteProjectRequest, opts ...grpc.CallOption) (*ProjectRecycleBinEntry, error)
 	GetProjectLifecycle(ctx context.Context, in *GetProjectLifecycleRequest, opts ...grpc.CallOption) (*ProjectRecycleBinEntry, error)
+	GetProjectSettings(ctx context.Context, in *GetProjectSettingsRequest, opts ...grpc.CallOption) (*ProjectSettings, error)
+	UpdateProjectSettings(ctx context.Context, in *UpdateProjectSettingsRequest, opts ...grpc.CallOption) (*ProjectSettings, error)
 	ListProjectRecycleBin(ctx context.Context, in *ListProjectRecycleBinRequest, opts ...grpc.CallOption) (*ProjectRecycleBinPage, error)
 	RestoreProjectFromRecycleBin(ctx context.Context, in *RestoreProjectFromRecycleBinRequest, opts ...grpc.CallOption) (*ProjectRecycleBinEntry, error)
 	PreviewProjectCreation(ctx context.Context, in *PreviewProjectCreationRequest, opts ...grpc.CallOption) (*ProjectCreationPreview, error)
@@ -86,6 +90,26 @@ func (c *businessProjectsAPIClient) GetProjectLifecycle(ctx context.Context, in 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ProjectRecycleBinEntry)
 	err := c.cc.Invoke(ctx, BusinessProjectsAPI_GetProjectLifecycle_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessProjectsAPIClient) GetProjectSettings(ctx context.Context, in *GetProjectSettingsRequest, opts ...grpc.CallOption) (*ProjectSettings, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProjectSettings)
+	err := c.cc.Invoke(ctx, BusinessProjectsAPI_GetProjectSettings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessProjectsAPIClient) UpdateProjectSettings(ctx context.Context, in *UpdateProjectSettingsRequest, opts ...grpc.CallOption) (*ProjectSettings, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProjectSettings)
+	err := c.cc.Invoke(ctx, BusinessProjectsAPI_UpdateProjectSettings_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
