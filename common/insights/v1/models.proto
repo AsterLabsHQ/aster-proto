@@ -67,7 +67,7 @@ message GlobalSearchInput {
   optional string createdTo = 9 [(aster.common.v1.member) = { description: "Inclusive creation time upper bound." rules: "{\"format\":\"date-time\"}" }];
   optional string updatedFrom = 10 [(aster.common.v1.member) = { description: "Inclusive update time lower bound." rules: "{\"format\":\"date-time\"}" }];
   optional string updatedTo = 11 [(aster.common.v1.member) = { description: "Inclusive update time upper bound." rules: "{\"format\":\"date-time\"}" }];
-  repeated SearchMatchScope matchScopes = 12 [(aster.common.v1.member) = { description: "An omitted or empty selection uses title, description and comment where applicable." rules: "{\"maxItems\":3,\"uniqueItems\":true}" }];
+  repeated SearchMatchScope matchScopes = 12 [(aster.common.v1.member) = { description: "An omitted or empty selection uses title, description and comment where applicable. The title scope includes work item codes: a keyword such as STORY-42 finds the item with this code first, then items whose codes start with it." rules: "{\"maxItems\":3,\"uniqueItems\":true}" }];
   optional bool includeCompleted = 13 [(aster.common.v1.member) = { description: "Include work items whose pinned status has category done." rules: "{\"default\":false}" }];
   optional bool includeArchived = 14 [(aster.common.v1.member) = { description: "Include readable archived work items for a member caller. Application searches use active work items." rules: "{\"default\":false}" }];
   optional int64 limit = 15 [(aster.common.v1.member) = { rules: "{\"minimum\":1,\"maximum\":100,\"default\":20}" }];
@@ -119,7 +119,7 @@ message SearchItemFields {
       optional int64 end = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":1}" }];
     }
 
-    optional string text = 1 [(aster.common.v1.member) = { required: 1 description: "A normalized plain-text excerpt of a readable matching fragment." }];
+    optional string text = 1 [(aster.common.v1.member) = { required: 1 description: "A plain-text excerpt of a readable matching fragment, in its original letters and with single spaces. Contains the title when a work item is found by its code." }];
     repeated HighlightsItemValue highlights = 2 [(aster.common.v1.member) = { required: 2 description: "Zero-based Unicode code point ranges in text, with an exclusive end." }];
   }
 
@@ -139,6 +139,7 @@ message SearchItemFields {
   optional string updatedAt = 14 [(aster.common.v1.member) = { required: 7 description: "For work items, the latest change visible to the caller.\nFor catalog results, the latest change to the name, direct ownership or lifecycle,\nor the creation time if those details have stayed the same.\n" rules: "{\"format\":\"date-time\"}" }];
   repeated SearchMatchScope matchedScopes = 15 [(aster.common.v1.member) = { required: 8 }];
   SnippetValue snippet = 16 [(aster.common.v1.member) = { required: 9 }];
+  optional string displayCode = 17 [(aster.common.v1.member) = { description: "Code of a work item, such as STORY-42. Omitted for a work item without a number and for other kinds." }];
 }
 
 message RecentSearchItem {
