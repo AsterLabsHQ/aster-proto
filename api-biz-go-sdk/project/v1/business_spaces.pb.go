@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/project/v1/spaces.proto sha256: ce6e07e5921d26cdf4950299983ebe5c28cb4cf00c67c17d52ab6b3a8b28f0c2
+// business/project/v1/spaces.proto sha256: 763bdb199f042d2f270898b0cfb24edaa3e99f2922f10c5740e5e830e842bd00
 // source: api-biz-go-sdk/project/v1/business_spaces.proto
 
 package projectv1

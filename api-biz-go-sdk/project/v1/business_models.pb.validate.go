@@ -218,6 +218,10 @@ func ValidateBusinessLineNodeGrantEntries(x *BusinessLineNodeGrantEntries) error
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateSpaceMemberDepartment(x *SpaceMemberDepartment) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateSpaceMember(x *SpaceMember) error { return sdk.Validate(x, false, true) }
 
 func ValidateSpaceAuditTimestamp(x *SpaceAuditTimestamp) error { return sdk.Validate(x, false, true) }
