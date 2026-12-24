@@ -54,6 +54,18 @@ func ValidateMemberReviewIssueNotification(x *MemberReviewIssueNotification) err
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateMemberWorkItemAssignedNotification(x *MemberWorkItemAssignedNotification) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateMemberWorkItemNodeAssignedNotification(x *MemberWorkItemNodeAssignedNotification) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateMemberWorkItemDueNotification(x *MemberWorkItemDueNotification) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateMemberMetricDigestNotification(x *MemberMetricDigestNotification) error {
 	return sdk.Validate(x, false, true)
 }
@@ -80,6 +92,10 @@ func ValidateMemberNotificationRule(x *MemberNotificationRule) error {
 
 func ValidateNotificationContent(x *NotificationContent) error { return sdk.Validate(x, false, true) }
 
+func ValidateNotificationNode(x *NotificationNode) error { return sdk.Validate(x, false, true) }
+
+func ValidateNotificationDue(x *NotificationDue) error { return sdk.Validate(x, false, true) }
+
 func ValidateNotificationWorkItem(x *NotificationWorkItem) error { return sdk.Validate(x, false, true) }
 
 func ValidateNotificationStatusChange(x *NotificationStatusChange) error {
@@ -101,6 +117,18 @@ func ValidateNotificationMetricDigestChart(x *NotificationMetricDigestChart) err
 func ValidateNotificationAction(x *NotificationAction) error { return sdk.Validate(x, false, true) }
 
 func ValidateNotificationLink(x *NotificationLink) error { return sdk.Validate(x, false, true) }
+
+func ValidateMutableNotificationKind(x *MutableNotificationKind) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateMemberNotificationPreferences(x *MemberNotificationPreferences) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateUpdateMemberNotificationPreferences(x *UpdateMemberNotificationPreferences) error {
+	return sdk.Validate(x, false, true)
+}
 
 func ValidateMemberNotificationPage(x *MemberNotificationPage) error {
 	return sdk.Validate(x, false, true)

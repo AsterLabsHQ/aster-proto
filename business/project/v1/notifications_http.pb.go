@@ -22,12 +22,14 @@ const OperationNotificationsAPICountUnreadMemberNotifications = "/aster.project.
 const OperationNotificationsAPICreateSpaceNotificationChannel = "/aster.project.v1.NotificationsAPI/CreateSpaceNotificationChannel"
 const OperationNotificationsAPIDeleteSpaceNotificationChannel = "/aster.project.v1.NotificationsAPI/DeleteSpaceNotificationChannel"
 const OperationNotificationsAPIGetMemberMetricDigest = "/aster.project.v1.NotificationsAPI/GetMemberMetricDigest"
+const OperationNotificationsAPIGetMemberNotificationPreferences = "/aster.project.v1.NotificationsAPI/GetMemberNotificationPreferences"
 const OperationNotificationsAPIGetSpaceNotificationChannel = "/aster.project.v1.NotificationsAPI/GetSpaceNotificationChannel"
 const OperationNotificationsAPIListMemberNotifications = "/aster.project.v1.NotificationsAPI/ListMemberNotifications"
 const OperationNotificationsAPIListProjectNotificationChannels = "/aster.project.v1.NotificationsAPI/ListProjectNotificationChannels"
 const OperationNotificationsAPIListSpaceNotificationChannels = "/aster.project.v1.NotificationsAPI/ListSpaceNotificationChannels"
 const OperationNotificationsAPIMarkMemberNotificationRead = "/aster.project.v1.NotificationsAPI/MarkMemberNotificationRead"
 const OperationNotificationsAPIMarkMemberNotificationsRead = "/aster.project.v1.NotificationsAPI/MarkMemberNotificationsRead"
+const OperationNotificationsAPIUpdateMemberNotificationPreferences = "/aster.project.v1.NotificationsAPI/UpdateMemberNotificationPreferences"
 const OperationNotificationsAPIUpdateSpaceNotificationChannel = "/aster.project.v1.NotificationsAPI/UpdateSpaceNotificationChannel"
 
 type NotificationsAPIHTTPServer interface {
@@ -35,12 +37,14 @@ type NotificationsAPIHTTPServer interface {
 	CreateSpaceNotificationChannel(context.Context, *CreateSpaceNotificationChannelRequest) (*NotificationChannelResult, error)
 	DeleteSpaceNotificationChannel(context.Context, *DeleteSpaceNotificationChannelRequest) (*emptypb.Empty, error)
 	GetMemberMetricDigest(context.Context, *GetMemberMetricDigestRequest) (*GetMemberMetricDigestReply, error)
+	GetMemberNotificationPreferences(context.Context, *GetMemberNotificationPreferencesRequest) (*MemberNotificationPreferences, error)
 	GetSpaceNotificationChannel(context.Context, *GetSpaceNotificationChannelRequest) (*NotificationChannel, error)
 	ListMemberNotifications(context.Context, *ListMemberNotificationsRequest) (*MemberNotificationPage, error)
 	ListProjectNotificationChannels(context.Context, *ListProjectNotificationChannelsRequest) (*NotificationChannelChoiceList, error)
 	ListSpaceNotificationChannels(context.Context, *ListSpaceNotificationChannelsRequest) (*NotificationChannelList, error)
 	MarkMemberNotificationRead(context.Context, *MarkMemberNotificationReadRequest) (*MemberNotification, error)
 	MarkMemberNotificationsRead(context.Context, *MarkMemberNotificationsReadRequest) (*MarkMemberNotificationsReadReply, error)
+	UpdateMemberNotificationPreferences(context.Context, *UpdateMemberNotificationPreferencesRequest) (*MemberNotificationPreferences, error)
 	UpdateSpaceNotificationChannel(context.Context, *UpdateSpaceNotificationChannelRequest) (*NotificationChannelResult, error)
 }
 
@@ -48,6 +52,8 @@ func RegisterNotificationsAPIHTTPServer(s *http.Server, srv NotificationsAPIHTTP
 	r := s.Route("/")
 	r.Handle("GET", "/open/v1/me/notifications", _NotificationsAPI_ListMemberNotifications0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/me/notifications/unread-count", _NotificationsAPI_CountUnreadMemberNotifications0_HTTP_Handler(srv))
+	r.Handle("GET", "/open/v1/me/notification-preferences", _NotificationsAPI_GetMemberNotificationPreferences0_HTTP_Handler(srv))
+	r.Handle("PUT", "/open/v1/me/notification-preferences", _NotificationsAPI_UpdateMemberNotificationPreferences0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/me/notifications/{notificationId}:read", _NotificationsAPI_MarkMemberNotificationRead0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/me/notifications/{notificationId}/metric-digest", _NotificationsAPI_GetMemberMetricDigest0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/me/notifications:mark-all-read", _NotificationsAPI_MarkMemberNotificationsRead0_HTTP_Handler(srv))
@@ -93,6 +99,47 @@ func _NotificationsAPI_CountUnreadMemberNotifications0_HTTP_Handler(srv Notifica
 			return err
 		}
 		reply := out.(*CountUnreadMemberNotificationsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _NotificationsAPI_GetMemberNotificationPreferences0_HTTP_Handler(srv NotificationsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetMemberNotificationPreferencesRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationNotificationsAPIGetMemberNotificationPreferences)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMemberNotificationPreferences(ctx, req.(*GetMemberNotificationPreferencesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MemberNotificationPreferences)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _NotificationsAPI_UpdateMemberNotificationPreferences0_HTTP_Handler(srv NotificationsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in UpdateMemberNotificationPreferencesRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationNotificationsAPIUpdateMemberNotificationPreferences)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UpdateMemberNotificationPreferences(ctx, req.(*UpdateMemberNotificationPreferencesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MemberNotificationPreferences)
 		return ctx.Result(200, reply)
 	}
 }
@@ -309,12 +356,14 @@ type NotificationsAPIHTTPClient interface {
 	CreateSpaceNotificationChannel(ctx context.Context, req *CreateSpaceNotificationChannelRequest, opts ...http.CallOption) (rsp *NotificationChannelResult, err error)
 	DeleteSpaceNotificationChannel(ctx context.Context, req *DeleteSpaceNotificationChannelRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	GetMemberMetricDigest(ctx context.Context, req *GetMemberMetricDigestRequest, opts ...http.CallOption) (rsp *GetMemberMetricDigestReply, err error)
+	GetMemberNotificationPreferences(ctx context.Context, req *GetMemberNotificationPreferencesRequest, opts ...http.CallOption) (rsp *MemberNotificationPreferences, err error)
 	GetSpaceNotificationChannel(ctx context.Context, req *GetSpaceNotificationChannelRequest, opts ...http.CallOption) (rsp *NotificationChannel, err error)
 	ListMemberNotifications(ctx context.Context, req *ListMemberNotificationsRequest, opts ...http.CallOption) (rsp *MemberNotificationPage, err error)
 	ListProjectNotificationChannels(ctx context.Context, req *ListProjectNotificationChannelsRequest, opts ...http.CallOption) (rsp *NotificationChannelChoiceList, err error)
 	ListSpaceNotificationChannels(ctx context.Context, req *ListSpaceNotificationChannelsRequest, opts ...http.CallOption) (rsp *NotificationChannelList, err error)
 	MarkMemberNotificationRead(ctx context.Context, req *MarkMemberNotificationReadRequest, opts ...http.CallOption) (rsp *MemberNotification, err error)
 	MarkMemberNotificationsRead(ctx context.Context, req *MarkMemberNotificationsReadRequest, opts ...http.CallOption) (rsp *MarkMemberNotificationsReadReply, err error)
+	UpdateMemberNotificationPreferences(ctx context.Context, req *UpdateMemberNotificationPreferencesRequest, opts ...http.CallOption) (rsp *MemberNotificationPreferences, err error)
 	UpdateSpaceNotificationChannel(ctx context.Context, req *UpdateSpaceNotificationChannelRequest, opts ...http.CallOption) (rsp *NotificationChannelResult, err error)
 }
 
@@ -382,6 +431,22 @@ func (c *NotificationsAPIHTTPClientImpl) GetMemberMetricDigest(ctx context.Conte
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationNotificationsAPIGetMemberMetricDigest),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *NotificationsAPIHTTPClientImpl) GetMemberNotificationPreferences(ctx context.Context, in *GetMemberNotificationPreferencesRequest, opts ...http.CallOption) (*MemberNotificationPreferences, error) {
+	var out MemberNotificationPreferences
+	pattern := "/open/v1/me/notification-preferences"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationNotificationsAPIGetMemberNotificationPreferences),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -483,6 +548,23 @@ func (c *NotificationsAPIHTTPClientImpl) MarkMemberNotificationsRead(ctx context
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *NotificationsAPIHTTPClientImpl) UpdateMemberNotificationPreferences(ctx context.Context, in *UpdateMemberNotificationPreferencesRequest, opts ...http.CallOption) (*MemberNotificationPreferences, error) {
+	var out MemberNotificationPreferences
+	pattern := "/open/v1/me/notification-preferences"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationNotificationsAPIUpdateMemberNotificationPreferences),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "PUT", path, in.Body, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

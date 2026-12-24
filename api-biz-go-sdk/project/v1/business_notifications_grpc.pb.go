@@ -19,17 +19,19 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	NotificationsAPI_ListMemberNotifications_FullMethodName         = "/aster.project.v1.NotificationsAPI/ListMemberNotifications"
-	NotificationsAPI_CountUnreadMemberNotifications_FullMethodName  = "/aster.project.v1.NotificationsAPI/CountUnreadMemberNotifications"
-	NotificationsAPI_MarkMemberNotificationRead_FullMethodName      = "/aster.project.v1.NotificationsAPI/MarkMemberNotificationRead"
-	NotificationsAPI_GetMemberMetricDigest_FullMethodName           = "/aster.project.v1.NotificationsAPI/GetMemberMetricDigest"
-	NotificationsAPI_MarkMemberNotificationsRead_FullMethodName     = "/aster.project.v1.NotificationsAPI/MarkMemberNotificationsRead"
-	NotificationsAPI_ListSpaceNotificationChannels_FullMethodName   = "/aster.project.v1.NotificationsAPI/ListSpaceNotificationChannels"
-	NotificationsAPI_CreateSpaceNotificationChannel_FullMethodName  = "/aster.project.v1.NotificationsAPI/CreateSpaceNotificationChannel"
-	NotificationsAPI_GetSpaceNotificationChannel_FullMethodName     = "/aster.project.v1.NotificationsAPI/GetSpaceNotificationChannel"
-	NotificationsAPI_UpdateSpaceNotificationChannel_FullMethodName  = "/aster.project.v1.NotificationsAPI/UpdateSpaceNotificationChannel"
-	NotificationsAPI_DeleteSpaceNotificationChannel_FullMethodName  = "/aster.project.v1.NotificationsAPI/DeleteSpaceNotificationChannel"
-	NotificationsAPI_ListProjectNotificationChannels_FullMethodName = "/aster.project.v1.NotificationsAPI/ListProjectNotificationChannels"
+	NotificationsAPI_ListMemberNotifications_FullMethodName             = "/aster.project.v1.NotificationsAPI/ListMemberNotifications"
+	NotificationsAPI_CountUnreadMemberNotifications_FullMethodName      = "/aster.project.v1.NotificationsAPI/CountUnreadMemberNotifications"
+	NotificationsAPI_GetMemberNotificationPreferences_FullMethodName    = "/aster.project.v1.NotificationsAPI/GetMemberNotificationPreferences"
+	NotificationsAPI_UpdateMemberNotificationPreferences_FullMethodName = "/aster.project.v1.NotificationsAPI/UpdateMemberNotificationPreferences"
+	NotificationsAPI_MarkMemberNotificationRead_FullMethodName          = "/aster.project.v1.NotificationsAPI/MarkMemberNotificationRead"
+	NotificationsAPI_GetMemberMetricDigest_FullMethodName               = "/aster.project.v1.NotificationsAPI/GetMemberMetricDigest"
+	NotificationsAPI_MarkMemberNotificationsRead_FullMethodName         = "/aster.project.v1.NotificationsAPI/MarkMemberNotificationsRead"
+	NotificationsAPI_ListSpaceNotificationChannels_FullMethodName       = "/aster.project.v1.NotificationsAPI/ListSpaceNotificationChannels"
+	NotificationsAPI_CreateSpaceNotificationChannel_FullMethodName      = "/aster.project.v1.NotificationsAPI/CreateSpaceNotificationChannel"
+	NotificationsAPI_GetSpaceNotificationChannel_FullMethodName         = "/aster.project.v1.NotificationsAPI/GetSpaceNotificationChannel"
+	NotificationsAPI_UpdateSpaceNotificationChannel_FullMethodName      = "/aster.project.v1.NotificationsAPI/UpdateSpaceNotificationChannel"
+	NotificationsAPI_DeleteSpaceNotificationChannel_FullMethodName      = "/aster.project.v1.NotificationsAPI/DeleteSpaceNotificationChannel"
+	NotificationsAPI_ListProjectNotificationChannels_FullMethodName     = "/aster.project.v1.NotificationsAPI/ListProjectNotificationChannels"
 )
 
 // NotificationsAPIClient is the client API for NotificationsAPI service.
@@ -38,6 +40,8 @@ const (
 type NotificationsAPIClient interface {
 	ListMemberNotifications(ctx context.Context, in *ListMemberNotificationsRequest, opts ...grpc.CallOption) (*MemberNotificationPage, error)
 	CountUnreadMemberNotifications(ctx context.Context, in *CountUnreadMemberNotificationsRequest, opts ...grpc.CallOption) (*CountUnreadMemberNotificationsReply, error)
+	GetMemberNotificationPreferences(ctx context.Context, in *GetMemberNotificationPreferencesRequest, opts ...grpc.CallOption) (*MemberNotificationPreferences, error)
+	UpdateMemberNotificationPreferences(ctx context.Context, in *UpdateMemberNotificationPreferencesRequest, opts ...grpc.CallOption) (*MemberNotificationPreferences, error)
 	MarkMemberNotificationRead(ctx context.Context, in *MarkMemberNotificationReadRequest, opts ...grpc.CallOption) (*MemberNotification, error)
 	GetMemberMetricDigest(ctx context.Context, in *GetMemberMetricDigestRequest, opts ...grpc.CallOption) (*GetMemberMetricDigestReply, error)
 	MarkMemberNotificationsRead(ctx context.Context, in *MarkMemberNotificationsReadRequest, opts ...grpc.CallOption) (*MarkMemberNotificationsReadReply, error)
@@ -71,6 +75,26 @@ func (c *notificationsAPIClient) CountUnreadMemberNotifications(ctx context.Cont
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CountUnreadMemberNotificationsReply)
 	err := c.cc.Invoke(ctx, NotificationsAPI_CountUnreadMemberNotifications_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *notificationsAPIClient) GetMemberNotificationPreferences(ctx context.Context, in *GetMemberNotificationPreferencesRequest, opts ...grpc.CallOption) (*MemberNotificationPreferences, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MemberNotificationPreferences)
+	err := c.cc.Invoke(ctx, NotificationsAPI_GetMemberNotificationPreferences_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *notificationsAPIClient) UpdateMemberNotificationPreferences(ctx context.Context, in *UpdateMemberNotificationPreferencesRequest, opts ...grpc.CallOption) (*MemberNotificationPreferences, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MemberNotificationPreferences)
+	err := c.cc.Invoke(ctx, NotificationsAPI_UpdateMemberNotificationPreferences_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

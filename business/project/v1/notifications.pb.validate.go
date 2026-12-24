@@ -20,6 +20,22 @@ func (x *CountUnreadMemberNotificationsRequest) ValidateAll() error {
 	return sdk.Validate(x, false, true)
 }
 
+func (x *GetMemberNotificationPreferencesRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *GetMemberNotificationPreferencesRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *UpdateMemberNotificationPreferencesRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *UpdateMemberNotificationPreferencesRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
 func (x *MarkMemberNotificationReadRequest) Validate() error {
 	return sdk.Validate(x, true, false)
 }

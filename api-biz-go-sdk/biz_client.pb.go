@@ -4116,6 +4116,38 @@ func (c *Client) CountUnreadMemberNotifications(ctx context.Context, in *project
 	return out, nil
 }
 
+// GetMemberNotificationPreferences invokes GET /open/v1/me/notification-preferences.
+func (c *Client) GetMemberNotificationPreferences(ctx context.Context, in *project.GetMemberNotificationPreferencesRequest, opts ...CallOption) (*project.MemberNotificationPreferences, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(project.MemberNotificationPreferences)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: project.OperationNotificationsAPIGetMemberNotificationPreferences, Method: "GET", Path: "/open/v1/me/notification-preferences", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// UpdateMemberNotificationPreferences invokes PUT /open/v1/me/notification-preferences.
+func (c *Client) UpdateMemberNotificationPreferences(ctx context.Context, in *project.UpdateMemberNotificationPreferencesRequest, opts ...CallOption) (*project.MemberNotificationPreferences, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(project.MemberNotificationPreferences)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: project.OperationNotificationsAPIUpdateMemberNotificationPreferences, Method: "PUT", Path: "/open/v1/me/notification-preferences", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // MarkMemberNotificationRead invokes POST /open/v1/me/notifications/{notificationId}:read.
 func (c *Client) MarkMemberNotificationRead(ctx context.Context, in *project.MarkMemberNotificationReadRequest, opts ...CallOption) (*project.MemberNotification, error) {
 	if err := in.Validate(); err != nil {
