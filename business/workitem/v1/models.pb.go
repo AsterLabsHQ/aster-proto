@@ -12217,9 +12217,9 @@ const file_business_workitem_v1_models_proto_rawDesc = "" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\n" +
 	"\n" +
-	"\b_message\"\xca\x01\n" +
-	"\x18RecordBatchRejectionList\x12\x85\x01\n" +
-	"\x05items\x18\x01 \x03(\v2'.aster.workitem.v1.RecordBatchRejectionBF\xd2\xf3\x18B\b\x01\x1a+In the order in which the items were tried.\"\x11{\"maxItems\":5000}R\x05items:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xa8\r\n" +
+	"\b_message\"\xd4\x01\n" +
+	"\x18RecordBatchRejectionList\x12\x8f\x01\n" +
+	"\x05items\x18\x01 \x03(\v2'.aster.workitem.v1.RecordBatchRejectionBP\xd2\xf3\x18L\b\x01\x1a5In the order in which the groups of items were tried.\"\x11{\"maxItems\":5000}R\x05items:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xa8\r\n" +
 	"\fRecordExport\x12'\n" +
 	"\x02id\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
 	"WorkItemIdH\x00R\x02id\x88\x01\x01\x12O\n" +
