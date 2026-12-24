@@ -1442,6 +1442,7 @@ type AgentActivitiesInput_ItemsItemValue struct {
 	state         protoimpl.MessageState                        `protogen:"open.v1"`
 	Kind          *AgentActivitiesInput_ItemsItemValue_KindKind `protobuf:"varint,1,opt,name=kind,proto3,enum=aster.identity.v1.AgentActivitiesInput_ItemsItemValue_KindKind,oneof" json:"kind,omitempty"`
 	Summary       *string                                       `protobuf:"bytes,2,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
+	Steps         []*v1.AgentPlanStep                           `protobuf:"bytes,3,rep,name=steps,proto3" json:"steps,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1488,6 +1489,13 @@ func (x *AgentActivitiesInput_ItemsItemValue) GetSummary() string {
 		return *x.Summary
 	}
 	return ""
+}
+
+func (x *AgentActivitiesInput_ItemsItemValue) GetSteps() []*v1.AgentPlanStep {
+	if x != nil {
+		return x.Steps
+	}
+	return nil
 }
 
 type RuntimeClaim_Fields3Value struct {
@@ -2070,19 +2078,20 @@ const file_business_support_agent_identity_v1_models_proto_rawDesc = "" +
 	"\rAgentAskInput\x128\n" +
 	"\bquestion\x18\x01 \x01(\tB\x17\xd2\xf3\x18\x13\b\x01\"\x0f{\"minLength\":1}H\x00R\bquestion\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
 	"\t_question\";\n" +
-	"\x11AgentStoppedInput:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xbc\x04\n" +
+	"\x11AgentStoppedInput:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xd2\x06\n" +
 	"\x14AgentActivitiesInput\x12r\n" +
-	"\x05items\x18\x01 \x03(\v26.aster.identity.v1.AgentActivitiesInput.ItemsItemValueB$\xd2\xf3\x18 \b\x01\"\x1c{\"minItems\":1,\"maxItems\":50}R\x05items\x1a\x87\x03\n" +
+	"\x05items\x18\x01 \x03(\v26.aster.identity.v1.AgentActivitiesInput.ItemsItemValueB$\xd2\xf3\x18 \b\x01\"\x1c{\"minItems\":1,\"maxItems\":50}R\x05items\x1a\x9d\x05\n" +
 	"\x0eItemsItemValue\x12`\n" +
-	"\x04kind\x18\x01 \x01(\x0e2?.aster.identity.v1.AgentActivitiesInput.ItemsItemValue.KindKindB\x06\xd2\xf3\x18\x02\b\x01H\x00R\x04kind\x88\x01\x01\x12G\n" +
-	"\asummary\x18\x02 \x01(\tB(\xd2\xf3\x18$\b\x02\" {\"minLength\":1,\"maxLength\":8192}H\x01R\asummary\x88\x01\x01\"\x8e\x01\n" +
+	"\x04kind\x18\x01 \x01(\x0e2?.aster.identity.v1.AgentActivitiesInput.ItemsItemValue.KindKindB\x06\xd2\xf3\x18\x02\b\x01H\x00R\x04kind\x88\x01\x01\x12j\n" +
+	"\asummary\x18\x02 \x01(\tBK\xd2\xf3\x18G\x1a#Required unless the item has steps.\" {\"minLength\":1,\"maxLength\":8192}H\x01R\asummary\x88\x01\x01\x12\xb6\x01\n" +
+	"\x05steps\x18\x03 \x03(\v2 .aster.identity.v1.AgentPlanStepB~\xd2\xf3\x18z\x1aZThe whole plan, only for the kind plan. It replaces the plan that the run reported before.\"\x1c{\"minItems\":1,\"maxItems\":50}R\x05steps\"\x8e\x01\n" +
 	"\bKindKind\x12\x14\n" +
 	"\x10KIND_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\tKIND_PLAN\x10\x01\x1a\b\xda\xf3\x18\x04plan\x12\x17\n" +
 	"\tKIND_TOOL\x10\x02\x1a\b\xda\xf3\x18\x04tool\x12\x1f\n" +
 	"\rKIND_PROGRESS\x10\x03\x1a\f\xda\xf3\x18\bprogress\x12\x19\n" +
 	"\n" +
-	"KIND_ERROR\x10\x04\x1a\t\xda\xf3\x18\x05error:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\a\n" +
+	"KIND_ERROR\x10\x04\x1a\t\xda\xf3\x18\x05error:^\xca\xf3\x18Z*X{\"additionalProperties\":false,\"anyOf\":[{\"required\":[\"summary\"]},{\"required\":[\"steps\"]}]}B\a\n" +
 	"\x05_kindB\n" +
 	"\n" +
 	"\b_summary:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xac\x04\n" +
@@ -2305,8 +2314,9 @@ var file_business_support_agent_identity_v1_models_proto_goTypes = []any{
 	(*RuntimeExecution_Fields2Value_ConfigValue)(nil),              // 32: aster.identity.v1.RuntimeExecution.Fields2Value.ConfigValue
 	(*RuntimeExecution_Fields2Value_ResumeValue_Fields2Value)(nil), // 33: aster.identity.v1.RuntimeExecution.Fields2Value.ResumeValue.Fields2Value
 	(*v1.AgentActionReceipt)(nil),                                  // 34: aster.identity.v1.AgentActionReceipt
-	(*v1.AgentSkill)(nil),                                          // 35: aster.identity.v1.AgentSkill
-	(*v1.AgentTools)(nil),                                          // 36: aster.identity.v1.AgentTools
+	(*v1.AgentPlanStep)(nil),                                       // 35: aster.identity.v1.AgentPlanStep
+	(*v1.AgentSkill)(nil),                                          // 36: aster.identity.v1.AgentSkill
+	(*v1.AgentTools)(nil),                                          // 37: aster.identity.v1.AgentTools
 }
 var file_business_support_agent_identity_v1_models_proto_depIdxs = []int32{
 	24, // 0: aster.identity.v1.RuntimeRegistrationInput.profiles:type_name -> aster.identity.v1.AgentConfigName
@@ -2332,21 +2342,22 @@ var file_business_support_agent_identity_v1_models_proto_depIdxs = []int32{
 	30, // 20: aster.identity.v1.RuntimeExecution.fields2:type_name -> aster.identity.v1.RuntimeExecution.Fields2Value
 	7,  // 21: aster.identity.v1.RuntimeHeartbeat.Fields2Value.stop:type_name -> aster.identity.v1.RuntimeAttemptRef
 	0,  // 22: aster.identity.v1.AgentActivitiesInput.ItemsItemValue.kind:type_name -> aster.identity.v1.AgentActivitiesInput.ItemsItemValue.KindKind
-	35, // 23: aster.identity.v1.RuntimeClaim.Fields3Value.skills:type_name -> aster.identity.v1.AgentSkill
-	17, // 24: aster.identity.v1.RuntimeClaim.Fields3Value.resume:type_name -> aster.identity.v1.AgentResumeInfo
-	2,  // 25: aster.identity.v1.RuntimeAttemptStatus.Fields3Value.status:type_name -> aster.identity.v1.RuntimeAttemptStatus.Fields3Value.StatusKind
-	31, // 26: aster.identity.v1.RuntimeExecution.Fields2Value.resume:type_name -> aster.identity.v1.RuntimeExecution.Fields2Value.ResumeValue
-	3,  // 27: aster.identity.v1.RuntimeExecution.Fields2Value.mode:type_name -> aster.identity.v1.RuntimeExecution.Fields2Value.ModeKind
-	32, // 28: aster.identity.v1.RuntimeExecution.Fields2Value.config:type_name -> aster.identity.v1.RuntimeExecution.Fields2Value.ConfigValue
-	17, // 29: aster.identity.v1.RuntimeExecution.Fields2Value.ResumeValue.agentResumeInfo:type_name -> aster.identity.v1.AgentResumeInfo
-	33, // 30: aster.identity.v1.RuntimeExecution.Fields2Value.ResumeValue.fields2:type_name -> aster.identity.v1.RuntimeExecution.Fields2Value.ResumeValue.Fields2Value
-	35, // 31: aster.identity.v1.RuntimeExecution.Fields2Value.ConfigValue.skills:type_name -> aster.identity.v1.AgentSkill
-	36, // 32: aster.identity.v1.RuntimeExecution.Fields2Value.ConfigValue.mcp:type_name -> aster.identity.v1.AgentTools
-	33, // [33:33] is the sub-list for method output_type
-	33, // [33:33] is the sub-list for method input_type
-	33, // [33:33] is the sub-list for extension type_name
-	33, // [33:33] is the sub-list for extension extendee
-	0,  // [0:33] is the sub-list for field type_name
+	35, // 23: aster.identity.v1.AgentActivitiesInput.ItemsItemValue.steps:type_name -> aster.identity.v1.AgentPlanStep
+	36, // 24: aster.identity.v1.RuntimeClaim.Fields3Value.skills:type_name -> aster.identity.v1.AgentSkill
+	17, // 25: aster.identity.v1.RuntimeClaim.Fields3Value.resume:type_name -> aster.identity.v1.AgentResumeInfo
+	2,  // 26: aster.identity.v1.RuntimeAttemptStatus.Fields3Value.status:type_name -> aster.identity.v1.RuntimeAttemptStatus.Fields3Value.StatusKind
+	31, // 27: aster.identity.v1.RuntimeExecution.Fields2Value.resume:type_name -> aster.identity.v1.RuntimeExecution.Fields2Value.ResumeValue
+	3,  // 28: aster.identity.v1.RuntimeExecution.Fields2Value.mode:type_name -> aster.identity.v1.RuntimeExecution.Fields2Value.ModeKind
+	32, // 29: aster.identity.v1.RuntimeExecution.Fields2Value.config:type_name -> aster.identity.v1.RuntimeExecution.Fields2Value.ConfigValue
+	17, // 30: aster.identity.v1.RuntimeExecution.Fields2Value.ResumeValue.agentResumeInfo:type_name -> aster.identity.v1.AgentResumeInfo
+	33, // 31: aster.identity.v1.RuntimeExecution.Fields2Value.ResumeValue.fields2:type_name -> aster.identity.v1.RuntimeExecution.Fields2Value.ResumeValue.Fields2Value
+	36, // 32: aster.identity.v1.RuntimeExecution.Fields2Value.ConfigValue.skills:type_name -> aster.identity.v1.AgentSkill
+	37, // 33: aster.identity.v1.RuntimeExecution.Fields2Value.ConfigValue.mcp:type_name -> aster.identity.v1.AgentTools
+	34, // [34:34] is the sub-list for method output_type
+	34, // [34:34] is the sub-list for method input_type
+	34, // [34:34] is the sub-list for extension type_name
+	34, // [34:34] is the sub-list for extension extendee
+	0,  // [0:34] is the sub-list for field type_name
 }
 
 func init() { file_business_support_agent_identity_v1_models_proto_init() }

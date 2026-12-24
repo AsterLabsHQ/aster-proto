@@ -24,6 +24,10 @@ func ValidateStartAgentRunInput(x *StartAgentRunInput) error { return sdk.Valida
 
 func ValidateAgentRun(x *AgentRun) error { return sdk.Validate(x, false, true) }
 
+func ValidateAgentPlanStep(x *AgentPlanStep) error { return sdk.Validate(x, false, true) }
+
+func ValidateAgentRunPlan(x *AgentRunPlan) error { return sdk.Validate(x, false, true) }
+
 func ValidateAgentRunPage(x *AgentRunPage) error { return sdk.Validate(x, false, true) }
 
 func ValidateAgentRunActivityPage(x *AgentRunActivityPage) error { return sdk.Validate(x, false, true) }

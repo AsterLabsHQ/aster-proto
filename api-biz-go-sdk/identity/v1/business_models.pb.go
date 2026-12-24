@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/identity/v1/models.proto sha256: 243d53650e24737320066b5a209ff0b61305b0cdd4d3e2727857e01f3cf592be
+// business/identity/v1/models.proto sha256: c71ceb57e7b65631ca2d5466e015bbd599ba65352f07794f0d12000895818a83
 // source: api-biz-go-sdk/identity/v1/business_models.proto
 
 package identityv1
@@ -66,6 +66,29 @@ const AgentRun_MODE_EXECUTE = v1.AgentRun_MODE_EXECUTE
 
 var AgentRun_ModeKind_name = v1.AgentRun_ModeKind_name
 var AgentRun_ModeKind_value = v1.AgentRun_ModeKind_value
+
+type AgentRun_ActionKind = v1.AgentRun_ActionKind
+
+const AgentRun_ACTION_UNSPECIFIED = v1.AgentRun_ACTION_UNSPECIFIED
+const AgentRun_ACTION_ANSWER = v1.AgentRun_ACTION_ANSWER
+const AgentRun_ACTION_SUSPEND = v1.AgentRun_ACTION_SUSPEND
+const AgentRun_ACTION_RESUME = v1.AgentRun_ACTION_RESUME
+const AgentRun_ACTION_CANCEL = v1.AgentRun_ACTION_CANCEL
+
+var AgentRun_ActionKind_name = v1.AgentRun_ActionKind_name
+var AgentRun_ActionKind_value = v1.AgentRun_ActionKind_value
+
+type AgentPlanStep_StatusKind = v1.AgentPlanStep_StatusKind
+
+const AgentPlanStep_STATUS_UNSPECIFIED = v1.AgentPlanStep_STATUS_UNSPECIFIED
+const AgentPlanStep_STATUS_PENDING = v1.AgentPlanStep_STATUS_PENDING
+const AgentPlanStep_STATUS_ACTIVE = v1.AgentPlanStep_STATUS_ACTIVE
+const AgentPlanStep_STATUS_COMPLETED = v1.AgentPlanStep_STATUS_COMPLETED
+const AgentPlanStep_STATUS_FAILED = v1.AgentPlanStep_STATUS_FAILED
+const AgentPlanStep_STATUS_SKIPPED = v1.AgentPlanStep_STATUS_SKIPPED
+
+var AgentPlanStep_StatusKind_name = v1.AgentPlanStep_StatusKind_name
+var AgentPlanStep_StatusKind_value = v1.AgentPlanStep_StatusKind_value
 
 type AgentRunActivity_KindKind = v1.AgentRunActivity_KindKind
 
@@ -162,6 +185,8 @@ type AgentIssueInput = v1.AgentIssueInput
 type AgentRunStatus = v1.AgentRunStatus
 type StartAgentRunInput = v1.StartAgentRunInput
 type AgentRun = v1.AgentRun
+type AgentPlanStep = v1.AgentPlanStep
+type AgentRunPlan = v1.AgentRunPlan
 type AgentRunPage = v1.AgentRunPage
 type AgentRunActivityPage = v1.AgentRunActivityPage
 type AgentRunActivity = v1.AgentRunActivity
@@ -207,6 +232,7 @@ type ApplicationInstallation = v1.ApplicationInstallation
 type ApplicationInstallationCredential = v1.ApplicationInstallationCredential
 type ApplicationProjectRole = v1.ApplicationProjectRole
 type ApplicationProjectGrant = v1.ApplicationProjectGrant
+type AgentRun_PendingQuestionValue = v1.AgentRun_PendingQuestionValue
 type AgentRuntimeResult_Fields2Value = v1.AgentRuntimeResult_Fields2Value
 type AgentIssuedRuntime_Fields2Value = v1.AgentIssuedRuntime_Fields2Value
 type AgentRuntime_Fields2Value = v1.AgentRuntime_Fields2Value

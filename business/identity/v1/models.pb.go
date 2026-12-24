@@ -330,6 +330,119 @@ func (AgentRun_ModeKind) EnumDescriptor() ([]byte, []int) {
 	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{8, 1}
 }
 
+type AgentRun_ActionKind int32
+
+const (
+	AgentRun_ACTION_UNSPECIFIED AgentRun_ActionKind = 0
+	AgentRun_ACTION_ANSWER      AgentRun_ActionKind = 1
+	AgentRun_ACTION_SUSPEND     AgentRun_ActionKind = 2
+	AgentRun_ACTION_RESUME      AgentRun_ActionKind = 3
+	AgentRun_ACTION_CANCEL      AgentRun_ActionKind = 4
+)
+
+// Enum value maps for AgentRun_ActionKind.
+var (
+	AgentRun_ActionKind_name = map[int32]string{
+		0: "ACTION_UNSPECIFIED",
+		1: "ACTION_ANSWER",
+		2: "ACTION_SUSPEND",
+		3: "ACTION_RESUME",
+		4: "ACTION_CANCEL",
+	}
+	AgentRun_ActionKind_value = map[string]int32{
+		"ACTION_UNSPECIFIED": 0,
+		"ACTION_ANSWER":      1,
+		"ACTION_SUSPEND":     2,
+		"ACTION_RESUME":      3,
+		"ACTION_CANCEL":      4,
+	}
+)
+
+func (x AgentRun_ActionKind) Enum() *AgentRun_ActionKind {
+	p := new(AgentRun_ActionKind)
+	*p = x
+	return p
+}
+
+func (x AgentRun_ActionKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (AgentRun_ActionKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_identity_v1_models_proto_enumTypes[4].Descriptor()
+}
+
+func (AgentRun_ActionKind) Type() protoreflect.EnumType {
+	return &file_business_identity_v1_models_proto_enumTypes[4]
+}
+
+func (x AgentRun_ActionKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use AgentRun_ActionKind.Descriptor instead.
+func (AgentRun_ActionKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{8, 2}
+}
+
+type AgentPlanStep_StatusKind int32
+
+const (
+	AgentPlanStep_STATUS_UNSPECIFIED AgentPlanStep_StatusKind = 0
+	AgentPlanStep_STATUS_PENDING     AgentPlanStep_StatusKind = 1
+	AgentPlanStep_STATUS_ACTIVE      AgentPlanStep_StatusKind = 2
+	AgentPlanStep_STATUS_COMPLETED   AgentPlanStep_StatusKind = 3
+	AgentPlanStep_STATUS_FAILED      AgentPlanStep_StatusKind = 4
+	AgentPlanStep_STATUS_SKIPPED     AgentPlanStep_StatusKind = 5
+)
+
+// Enum value maps for AgentPlanStep_StatusKind.
+var (
+	AgentPlanStep_StatusKind_name = map[int32]string{
+		0: "STATUS_UNSPECIFIED",
+		1: "STATUS_PENDING",
+		2: "STATUS_ACTIVE",
+		3: "STATUS_COMPLETED",
+		4: "STATUS_FAILED",
+		5: "STATUS_SKIPPED",
+	}
+	AgentPlanStep_StatusKind_value = map[string]int32{
+		"STATUS_UNSPECIFIED": 0,
+		"STATUS_PENDING":     1,
+		"STATUS_ACTIVE":      2,
+		"STATUS_COMPLETED":   3,
+		"STATUS_FAILED":      4,
+		"STATUS_SKIPPED":     5,
+	}
+)
+
+func (x AgentPlanStep_StatusKind) Enum() *AgentPlanStep_StatusKind {
+	p := new(AgentPlanStep_StatusKind)
+	*p = x
+	return p
+}
+
+func (x AgentPlanStep_StatusKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (AgentPlanStep_StatusKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_identity_v1_models_proto_enumTypes[5].Descriptor()
+}
+
+func (AgentPlanStep_StatusKind) Type() protoreflect.EnumType {
+	return &file_business_identity_v1_models_proto_enumTypes[5]
+}
+
+func (x AgentPlanStep_StatusKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use AgentPlanStep_StatusKind.Descriptor instead.
+func (AgentPlanStep_StatusKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{9, 0}
+}
+
 type AgentRunActivity_KindKind int32
 
 const (
@@ -384,11 +497,11 @@ func (x AgentRunActivity_KindKind) String() string {
 }
 
 func (AgentRunActivity_KindKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_identity_v1_models_proto_enumTypes[4].Descriptor()
+	return file_business_identity_v1_models_proto_enumTypes[6].Descriptor()
 }
 
 func (AgentRunActivity_KindKind) Type() protoreflect.EnumType {
-	return &file_business_identity_v1_models_proto_enumTypes[4]
+	return &file_business_identity_v1_models_proto_enumTypes[6]
 }
 
 func (x AgentRunActivity_KindKind) Number() protoreflect.EnumNumber {
@@ -397,7 +510,7 @@ func (x AgentRunActivity_KindKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use AgentRunActivity_KindKind.Descriptor instead.
 func (AgentRunActivity_KindKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{11, 0}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{13, 0}
 }
 
 type AgentRunActivity_OriginKind int32
@@ -436,11 +549,11 @@ func (x AgentRunActivity_OriginKind) String() string {
 }
 
 func (AgentRunActivity_OriginKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_identity_v1_models_proto_enumTypes[5].Descriptor()
+	return file_business_identity_v1_models_proto_enumTypes[7].Descriptor()
 }
 
 func (AgentRunActivity_OriginKind) Type() protoreflect.EnumType {
-	return &file_business_identity_v1_models_proto_enumTypes[5]
+	return &file_business_identity_v1_models_proto_enumTypes[7]
 }
 
 func (x AgentRunActivity_OriginKind) Number() protoreflect.EnumNumber {
@@ -449,7 +562,7 @@ func (x AgentRunActivity_OriginKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use AgentRunActivity_OriginKind.Descriptor instead.
 func (AgentRunActivity_OriginKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{11, 1}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{13, 1}
 }
 
 type AgentTools_ToolsItemValue_ValueKind int32
@@ -497,11 +610,11 @@ func (x AgentTools_ToolsItemValue_ValueKind) String() string {
 }
 
 func (AgentTools_ToolsItemValue_ValueKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_identity_v1_models_proto_enumTypes[6].Descriptor()
+	return file_business_identity_v1_models_proto_enumTypes[8].Descriptor()
 }
 
 func (AgentTools_ToolsItemValue_ValueKind) Type() protoreflect.EnumType {
-	return &file_business_identity_v1_models_proto_enumTypes[6]
+	return &file_business_identity_v1_models_proto_enumTypes[8]
 }
 
 func (x AgentTools_ToolsItemValue_ValueKind) Number() protoreflect.EnumNumber {
@@ -510,7 +623,7 @@ func (x AgentTools_ToolsItemValue_ValueKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use AgentTools_ToolsItemValue_ValueKind.Descriptor instead.
 func (AgentTools_ToolsItemValue_ValueKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{23, 0, 0}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{25, 0, 0}
 }
 
 type TenantMemberKind_ValueKind int32
@@ -546,11 +659,11 @@ func (x TenantMemberKind_ValueKind) String() string {
 }
 
 func (TenantMemberKind_ValueKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_identity_v1_models_proto_enumTypes[7].Descriptor()
+	return file_business_identity_v1_models_proto_enumTypes[9].Descriptor()
 }
 
 func (TenantMemberKind_ValueKind) Type() protoreflect.EnumType {
-	return &file_business_identity_v1_models_proto_enumTypes[7]
+	return &file_business_identity_v1_models_proto_enumTypes[9]
 }
 
 func (x TenantMemberKind_ValueKind) Number() protoreflect.EnumNumber {
@@ -559,7 +672,7 @@ func (x TenantMemberKind_ValueKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TenantMemberKind_ValueKind.Descriptor instead.
 func (TenantMemberKind_ValueKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{42, 0}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{44, 0}
 }
 
 type TenantMember_StatusKind int32
@@ -598,11 +711,11 @@ func (x TenantMember_StatusKind) String() string {
 }
 
 func (TenantMember_StatusKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_identity_v1_models_proto_enumTypes[8].Descriptor()
+	return file_business_identity_v1_models_proto_enumTypes[10].Descriptor()
 }
 
 func (TenantMember_StatusKind) Type() protoreflect.EnumType {
-	return &file_business_identity_v1_models_proto_enumTypes[8]
+	return &file_business_identity_v1_models_proto_enumTypes[10]
 }
 
 func (x TenantMember_StatusKind) Number() protoreflect.EnumNumber {
@@ -611,7 +724,7 @@ func (x TenantMember_StatusKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TenantMember_StatusKind.Descriptor instead.
 func (TenantMember_StatusKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{44, 0}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{46, 0}
 }
 
 type TenantMember_TenantRoleKind int32
@@ -650,11 +763,11 @@ func (x TenantMember_TenantRoleKind) String() string {
 }
 
 func (TenantMember_TenantRoleKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_identity_v1_models_proto_enumTypes[9].Descriptor()
+	return file_business_identity_v1_models_proto_enumTypes[11].Descriptor()
 }
 
 func (TenantMember_TenantRoleKind) Type() protoreflect.EnumType {
-	return &file_business_identity_v1_models_proto_enumTypes[9]
+	return &file_business_identity_v1_models_proto_enumTypes[11]
 }
 
 func (x TenantMember_TenantRoleKind) Number() protoreflect.EnumNumber {
@@ -663,7 +776,7 @@ func (x TenantMember_TenantRoleKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TenantMember_TenantRoleKind.Descriptor instead.
 func (TenantMember_TenantRoleKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{44, 1}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{46, 1}
 }
 
 type ApplicationVisibility_ValueKind int32
@@ -699,11 +812,11 @@ func (x ApplicationVisibility_ValueKind) String() string {
 }
 
 func (ApplicationVisibility_ValueKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_identity_v1_models_proto_enumTypes[10].Descriptor()
+	return file_business_identity_v1_models_proto_enumTypes[12].Descriptor()
 }
 
 func (ApplicationVisibility_ValueKind) Type() protoreflect.EnumType {
-	return &file_business_identity_v1_models_proto_enumTypes[10]
+	return &file_business_identity_v1_models_proto_enumTypes[12]
 }
 
 func (x ApplicationVisibility_ValueKind) Number() protoreflect.EnumNumber {
@@ -712,7 +825,7 @@ func (x ApplicationVisibility_ValueKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ApplicationVisibility_ValueKind.Descriptor instead.
 func (ApplicationVisibility_ValueKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{46, 0}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{48, 0}
 }
 
 type ApplicationProjectRole_ValueKind int32
@@ -748,11 +861,11 @@ func (x ApplicationProjectRole_ValueKind) String() string {
 }
 
 func (ApplicationProjectRole_ValueKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_identity_v1_models_proto_enumTypes[11].Descriptor()
+	return file_business_identity_v1_models_proto_enumTypes[13].Descriptor()
 }
 
 func (ApplicationProjectRole_ValueKind) Type() protoreflect.EnumType {
-	return &file_business_identity_v1_models_proto_enumTypes[11]
+	return &file_business_identity_v1_models_proto_enumTypes[13]
 }
 
 func (x ApplicationProjectRole_ValueKind) Number() protoreflect.EnumNumber {
@@ -761,7 +874,7 @@ func (x ApplicationProjectRole_ValueKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ApplicationProjectRole_ValueKind.Descriptor instead.
 func (ApplicationProjectRole_ValueKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{52, 0}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{54, 0}
 }
 
 type RuntimeUUID struct {
@@ -1221,26 +1334,30 @@ func (x *StartAgentRunInput) GetInstruction() string {
 }
 
 type AgentRun struct {
-	state           protoimpl.MessageState    `protogen:"open.v1"`
-	Id              *string                   `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	ProjectId       *string                   `protobuf:"bytes,2,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
-	RecordId        *string                   `protobuf:"bytes,3,opt,name=recordId,proto3,oneof" json:"recordId,omitempty"`
-	AgentId         *string                   `protobuf:"bytes,4,opt,name=agentId,proto3,oneof" json:"agentId,omitempty"`
-	TriggeredBy     *string                   `protobuf:"bytes,5,opt,name=triggeredBy,proto3,oneof" json:"triggeredBy,omitempty"`
-	TriggerKind     *AgentRun_TriggerKindKind `protobuf:"varint,6,opt,name=triggerKind,proto3,enum=aster.identity.v1.AgentRun_TriggerKindKind,oneof" json:"triggerKind,omitempty"`
-	SourceEventId   *string                   `protobuf:"bytes,7,opt,name=sourceEventId,proto3,oneof" json:"sourceEventId,omitempty"`
-	SourceCommentId *string                   `protobuf:"bytes,8,opt,name=sourceCommentId,proto3,oneof" json:"sourceCommentId,omitempty"`
-	CommentRevision *int64                    `protobuf:"varint,9,opt,name=commentRevision,proto3,oneof" json:"commentRevision,omitempty"`
-	Mode            *AgentRun_ModeKind        `protobuf:"varint,10,opt,name=mode,proto3,enum=aster.identity.v1.AgentRun_ModeKind,oneof" json:"mode,omitempty"`
-	Status          *AgentRunStatus           `protobuf:"bytes,11,opt,name=status,proto3" json:"status,omitempty"`
-	Reason          *string                   `protobuf:"bytes,12,opt,name=reason,proto3,oneof" json:"reason,omitempty"`
-	Instruction     *string                   `protobuf:"bytes,13,opt,name=instruction,proto3,oneof" json:"instruction,omitempty"`
-	ConfigVersion   *int64                    `protobuf:"varint,14,opt,name=configVersion,proto3,oneof" json:"configVersion,omitempty"`
-	Revision        *int64                    `protobuf:"varint,15,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
-	LastSeq         *int64                    `protobuf:"varint,16,opt,name=lastSeq,proto3,oneof" json:"lastSeq,omitempty"`
-	Attempt         *int64                    `protobuf:"varint,17,opt,name=attempt,proto3,oneof" json:"attempt,omitempty"`
-	CreatedAt       *string                   `protobuf:"bytes,18,opt,name=createdAt,proto3,oneof" json:"createdAt,omitempty"`
-	EndedAt         *string                   `protobuf:"bytes,19,opt,name=endedAt,proto3,oneof" json:"endedAt,omitempty"`
+	state           protoimpl.MessageState         `protogen:"open.v1"`
+	Id              *string                        `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	ProjectId       *string                        `protobuf:"bytes,2,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
+	RecordId        *string                        `protobuf:"bytes,3,opt,name=recordId,proto3,oneof" json:"recordId,omitempty"`
+	AgentId         *string                        `protobuf:"bytes,4,opt,name=agentId,proto3,oneof" json:"agentId,omitempty"`
+	TriggeredBy     *string                        `protobuf:"bytes,5,opt,name=triggeredBy,proto3,oneof" json:"triggeredBy,omitempty"`
+	TriggerKind     *AgentRun_TriggerKindKind      `protobuf:"varint,6,opt,name=triggerKind,proto3,enum=aster.identity.v1.AgentRun_TriggerKindKind,oneof" json:"triggerKind,omitempty"`
+	SourceEventId   *string                        `protobuf:"bytes,7,opt,name=sourceEventId,proto3,oneof" json:"sourceEventId,omitempty"`
+	SourceCommentId *string                        `protobuf:"bytes,8,opt,name=sourceCommentId,proto3,oneof" json:"sourceCommentId,omitempty"`
+	CommentRevision *int64                         `protobuf:"varint,9,opt,name=commentRevision,proto3,oneof" json:"commentRevision,omitempty"`
+	Mode            *AgentRun_ModeKind             `protobuf:"varint,10,opt,name=mode,proto3,enum=aster.identity.v1.AgentRun_ModeKind,oneof" json:"mode,omitempty"`
+	Status          *AgentRunStatus                `protobuf:"bytes,11,opt,name=status,proto3" json:"status,omitempty"`
+	Reason          *string                        `protobuf:"bytes,12,opt,name=reason,proto3,oneof" json:"reason,omitempty"`
+	Instruction     *string                        `protobuf:"bytes,13,opt,name=instruction,proto3,oneof" json:"instruction,omitempty"`
+	ConfigVersion   *int64                         `protobuf:"varint,14,opt,name=configVersion,proto3,oneof" json:"configVersion,omitempty"`
+	Revision        *int64                         `protobuf:"varint,15,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
+	LastSeq         *int64                         `protobuf:"varint,16,opt,name=lastSeq,proto3,oneof" json:"lastSeq,omitempty"`
+	Attempt         *int64                         `protobuf:"varint,17,opt,name=attempt,proto3,oneof" json:"attempt,omitempty"`
+	CreatedAt       *string                        `protobuf:"bytes,18,opt,name=createdAt,proto3,oneof" json:"createdAt,omitempty"`
+	EndedAt         *string                        `protobuf:"bytes,19,opt,name=endedAt,proto3,oneof" json:"endedAt,omitempty"`
+	StartedAt       *string                        `protobuf:"bytes,20,opt,name=startedAt,proto3,oneof" json:"startedAt,omitempty"`
+	Plan            *AgentRunPlan                  `protobuf:"bytes,21,opt,name=plan,proto3" json:"plan,omitempty"`
+	PendingQuestion *AgentRun_PendingQuestionValue `protobuf:"bytes,22,opt,name=pendingQuestion,proto3" json:"pendingQuestion,omitempty"`
+	AllowedActions  []AgentRun_ActionKind          `protobuf:"varint,23,rep,packed,name=allowedActions,proto3,enum=aster.identity.v1.AgentRun_ActionKind" json:"allowedActions,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -1408,6 +1525,178 @@ func (x *AgentRun) GetEndedAt() string {
 	return ""
 }
 
+func (x *AgentRun) GetStartedAt() string {
+	if x != nil && x.StartedAt != nil {
+		return *x.StartedAt
+	}
+	return ""
+}
+
+func (x *AgentRun) GetPlan() *AgentRunPlan {
+	if x != nil {
+		return x.Plan
+	}
+	return nil
+}
+
+func (x *AgentRun) GetPendingQuestion() *AgentRun_PendingQuestionValue {
+	if x != nil {
+		return x.PendingQuestion
+	}
+	return nil
+}
+
+func (x *AgentRun) GetAllowedActions() []AgentRun_ActionKind {
+	if x != nil {
+		return x.AllowedActions
+	}
+	return nil
+}
+
+type AgentPlanStep struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	Id            *string                   `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	Title         *string                   `protobuf:"bytes,2,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	Status        *AgentPlanStep_StatusKind `protobuf:"varint,3,opt,name=status,proto3,enum=aster.identity.v1.AgentPlanStep_StatusKind,oneof" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AgentPlanStep) Reset() {
+	*x = AgentPlanStep{}
+	mi := &file_business_identity_v1_models_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentPlanStep) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentPlanStep) ProtoMessage() {}
+
+func (x *AgentPlanStep) ProtoReflect() protoreflect.Message {
+	mi := &file_business_identity_v1_models_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentPlanStep.ProtoReflect.Descriptor instead.
+func (*AgentPlanStep) Descriptor() ([]byte, []int) {
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *AgentPlanStep) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *AgentPlanStep) GetTitle() string {
+	if x != nil && x.Title != nil {
+		return *x.Title
+	}
+	return ""
+}
+
+func (x *AgentPlanStep) GetStatus() AgentPlanStep_StatusKind {
+	if x != nil && x.Status != nil {
+		return *x.Status
+	}
+	return AgentPlanStep_STATUS_UNSPECIFIED
+}
+
+type AgentRunPlan struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Attempt        *int64                 `protobuf:"varint,1,opt,name=attempt,proto3,oneof" json:"attempt,omitempty"`
+	UpdatedAt      *string                `protobuf:"bytes,2,opt,name=updatedAt,proto3,oneof" json:"updatedAt,omitempty"`
+	TotalSteps     *int64                 `protobuf:"varint,3,opt,name=totalSteps,proto3,oneof" json:"totalSteps,omitempty"`
+	CompletedSteps *int64                 `protobuf:"varint,4,opt,name=completedSteps,proto3,oneof" json:"completedSteps,omitempty"`
+	CurrentStep    *int64                 `protobuf:"varint,5,opt,name=currentStep,proto3,oneof" json:"currentStep,omitempty"`
+	Steps          []*AgentPlanStep       `protobuf:"bytes,6,rep,name=steps,proto3" json:"steps,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *AgentRunPlan) Reset() {
+	*x = AgentRunPlan{}
+	mi := &file_business_identity_v1_models_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentRunPlan) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentRunPlan) ProtoMessage() {}
+
+func (x *AgentRunPlan) ProtoReflect() protoreflect.Message {
+	mi := &file_business_identity_v1_models_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentRunPlan.ProtoReflect.Descriptor instead.
+func (*AgentRunPlan) Descriptor() ([]byte, []int) {
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *AgentRunPlan) GetAttempt() int64 {
+	if x != nil && x.Attempt != nil {
+		return *x.Attempt
+	}
+	return 0
+}
+
+func (x *AgentRunPlan) GetUpdatedAt() string {
+	if x != nil && x.UpdatedAt != nil {
+		return *x.UpdatedAt
+	}
+	return ""
+}
+
+func (x *AgentRunPlan) GetTotalSteps() int64 {
+	if x != nil && x.TotalSteps != nil {
+		return *x.TotalSteps
+	}
+	return 0
+}
+
+func (x *AgentRunPlan) GetCompletedSteps() int64 {
+	if x != nil && x.CompletedSteps != nil {
+		return *x.CompletedSteps
+	}
+	return 0
+}
+
+func (x *AgentRunPlan) GetCurrentStep() int64 {
+	if x != nil && x.CurrentStep != nil {
+		return *x.CurrentStep
+	}
+	return 0
+}
+
+func (x *AgentRunPlan) GetSteps() []*AgentPlanStep {
+	if x != nil {
+		return x.Steps
+	}
+	return nil
+}
+
 type AgentRunPage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*AgentRun            `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
@@ -1418,7 +1707,7 @@ type AgentRunPage struct {
 
 func (x *AgentRunPage) Reset() {
 	*x = AgentRunPage{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[9]
+	mi := &file_business_identity_v1_models_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1430,7 +1719,7 @@ func (x *AgentRunPage) String() string {
 func (*AgentRunPage) ProtoMessage() {}
 
 func (x *AgentRunPage) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[9]
+	mi := &file_business_identity_v1_models_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1443,7 +1732,7 @@ func (x *AgentRunPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentRunPage.ProtoReflect.Descriptor instead.
 func (*AgentRunPage) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{9}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *AgentRunPage) GetItems() []*AgentRun {
@@ -1470,7 +1759,7 @@ type AgentRunActivityPage struct {
 
 func (x *AgentRunActivityPage) Reset() {
 	*x = AgentRunActivityPage{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[10]
+	mi := &file_business_identity_v1_models_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1482,7 +1771,7 @@ func (x *AgentRunActivityPage) String() string {
 func (*AgentRunActivityPage) ProtoMessage() {}
 
 func (x *AgentRunActivityPage) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[10]
+	mi := &file_business_identity_v1_models_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1495,7 +1784,7 @@ func (x *AgentRunActivityPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentRunActivityPage.ProtoReflect.Descriptor instead.
 func (*AgentRunActivityPage) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{10}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *AgentRunActivityPage) GetItems() []*AgentRunActivity {
@@ -1525,13 +1814,14 @@ type AgentRunActivity struct {
 	Status        *AgentRunStatus              `protobuf:"bytes,9,opt,name=status,proto3" json:"status,omitempty"`
 	Reason        *string                      `protobuf:"bytes,10,opt,name=reason,proto3,oneof" json:"reason,omitempty"`
 	CreatedAt     *string                      `protobuf:"bytes,11,opt,name=createdAt,proto3,oneof" json:"createdAt,omitempty"`
+	Steps         []*AgentPlanStep             `protobuf:"bytes,12,rep,name=steps,proto3" json:"steps,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AgentRunActivity) Reset() {
 	*x = AgentRunActivity{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[11]
+	mi := &file_business_identity_v1_models_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1543,7 +1833,7 @@ func (x *AgentRunActivity) String() string {
 func (*AgentRunActivity) ProtoMessage() {}
 
 func (x *AgentRunActivity) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[11]
+	mi := &file_business_identity_v1_models_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1556,7 +1846,7 @@ func (x *AgentRunActivity) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentRunActivity.ProtoReflect.Descriptor instead.
 func (*AgentRunActivity) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{11}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *AgentRunActivity) GetSeq() int64 {
@@ -1636,6 +1926,13 @@ func (x *AgentRunActivity) GetCreatedAt() string {
 	return ""
 }
 
+func (x *AgentRunActivity) GetSteps() []*AgentPlanStep {
+	if x != nil {
+		return x.Steps
+	}
+	return nil
+}
+
 type AgentRuntimeRevision struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	ExpectedRevision *int64                 `protobuf:"varint,1,opt,name=expectedRevision,proto3,oneof" json:"expectedRevision,omitempty"`
@@ -1645,7 +1942,7 @@ type AgentRuntimeRevision struct {
 
 func (x *AgentRuntimeRevision) Reset() {
 	*x = AgentRuntimeRevision{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[12]
+	mi := &file_business_identity_v1_models_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1657,7 +1954,7 @@ func (x *AgentRuntimeRevision) String() string {
 func (*AgentRuntimeRevision) ProtoMessage() {}
 
 func (x *AgentRuntimeRevision) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[12]
+	mi := &file_business_identity_v1_models_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1670,7 +1967,7 @@ func (x *AgentRuntimeRevision) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentRuntimeRevision.ProtoReflect.Descriptor instead.
 func (*AgentRuntimeRevision) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{12}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *AgentRuntimeRevision) GetExpectedRevision() int64 {
@@ -1690,7 +1987,7 @@ type AgentRuntimeResult struct {
 
 func (x *AgentRuntimeResult) Reset() {
 	*x = AgentRuntimeResult{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[13]
+	mi := &file_business_identity_v1_models_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1702,7 +1999,7 @@ func (x *AgentRuntimeResult) String() string {
 func (*AgentRuntimeResult) ProtoMessage() {}
 
 func (x *AgentRuntimeResult) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[13]
+	mi := &file_business_identity_v1_models_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1715,7 +2012,7 @@ func (x *AgentRuntimeResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentRuntimeResult.ProtoReflect.Descriptor instead.
 func (*AgentRuntimeResult) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{13}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *AgentRuntimeResult) GetAgentMutation() *AgentMutation {
@@ -1741,7 +2038,7 @@ type AgentRevocation struct {
 
 func (x *AgentRevocation) Reset() {
 	*x = AgentRevocation{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[14]
+	mi := &file_business_identity_v1_models_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1753,7 +2050,7 @@ func (x *AgentRevocation) String() string {
 func (*AgentRevocation) ProtoMessage() {}
 
 func (x *AgentRevocation) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[14]
+	mi := &file_business_identity_v1_models_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1766,7 +2063,7 @@ func (x *AgentRevocation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentRevocation.ProtoReflect.Descriptor instead.
 func (*AgentRevocation) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{14}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *AgentRevocation) GetAgentRuntimeResult() *AgentRuntimeResult {
@@ -1786,7 +2083,7 @@ type AgentIssuedRuntime struct {
 
 func (x *AgentIssuedRuntime) Reset() {
 	*x = AgentIssuedRuntime{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[15]
+	mi := &file_business_identity_v1_models_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1798,7 +2095,7 @@ func (x *AgentIssuedRuntime) String() string {
 func (*AgentIssuedRuntime) ProtoMessage() {}
 
 func (x *AgentIssuedRuntime) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[15]
+	mi := &file_business_identity_v1_models_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1811,7 +2108,7 @@ func (x *AgentIssuedRuntime) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentIssuedRuntime.ProtoReflect.Descriptor instead.
 func (*AgentIssuedRuntime) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{15}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *AgentIssuedRuntime) GetAgentRuntimeResult() *AgentRuntimeResult {
@@ -1838,7 +2135,7 @@ type AgentRuntime struct {
 
 func (x *AgentRuntime) Reset() {
 	*x = AgentRuntime{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[16]
+	mi := &file_business_identity_v1_models_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1850,7 +2147,7 @@ func (x *AgentRuntime) String() string {
 func (*AgentRuntime) ProtoMessage() {}
 
 func (x *AgentRuntime) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[16]
+	mi := &file_business_identity_v1_models_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1863,7 +2160,7 @@ func (x *AgentRuntime) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentRuntime.ProtoReflect.Descriptor instead.
 func (*AgentRuntime) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{16}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *AgentRuntime) GetAgentRuntimeResult() *AgentRuntimeResult {
@@ -1889,7 +2186,7 @@ type AgentRuntimes struct {
 
 func (x *AgentRuntimes) Reset() {
 	*x = AgentRuntimes{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[17]
+	mi := &file_business_identity_v1_models_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1901,7 +2198,7 @@ func (x *AgentRuntimes) String() string {
 func (*AgentRuntimes) ProtoMessage() {}
 
 func (x *AgentRuntimes) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[17]
+	mi := &file_business_identity_v1_models_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1914,7 +2211,7 @@ func (x *AgentRuntimes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentRuntimes.ProtoReflect.Descriptor instead.
 func (*AgentRuntimes) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{17}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *AgentRuntimes) GetItems() []*AgentRuntime {
@@ -1933,7 +2230,7 @@ type AgentLimit struct {
 
 func (x *AgentLimit) Reset() {
 	*x = AgentLimit{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[18]
+	mi := &file_business_identity_v1_models_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1945,7 +2242,7 @@ func (x *AgentLimit) String() string {
 func (*AgentLimit) ProtoMessage() {}
 
 func (x *AgentLimit) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[18]
+	mi := &file_business_identity_v1_models_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1958,7 +2255,7 @@ func (x *AgentLimit) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentLimit.ProtoReflect.Descriptor instead.
 func (*AgentLimit) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{18}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *AgentLimit) GetValue() int64 {
@@ -1979,7 +2276,7 @@ type AgentLimits struct {
 
 func (x *AgentLimits) Reset() {
 	*x = AgentLimits{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[19]
+	mi := &file_business_identity_v1_models_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1991,7 +2288,7 @@ func (x *AgentLimits) String() string {
 func (*AgentLimits) ProtoMessage() {}
 
 func (x *AgentLimits) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[19]
+	mi := &file_business_identity_v1_models_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2004,7 +2301,7 @@ func (x *AgentLimits) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentLimits.ProtoReflect.Descriptor instead.
 func (*AgentLimits) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{19}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *AgentLimits) GetRevision() int64 {
@@ -2039,7 +2336,7 @@ type AgentLimitsInput struct {
 
 func (x *AgentLimitsInput) Reset() {
 	*x = AgentLimitsInput{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[20]
+	mi := &file_business_identity_v1_models_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2051,7 +2348,7 @@ func (x *AgentLimitsInput) String() string {
 func (*AgentLimitsInput) ProtoMessage() {}
 
 func (x *AgentLimitsInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[20]
+	mi := &file_business_identity_v1_models_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2064,7 +2361,7 @@ func (x *AgentLimitsInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentLimitsInput.ProtoReflect.Descriptor instead.
 func (*AgentLimitsInput) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{20}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *AgentLimitsInput) GetExpectedRevision() int64 {
@@ -2097,7 +2394,7 @@ type AgentDigest struct {
 
 func (x *AgentDigest) Reset() {
 	*x = AgentDigest{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[21]
+	mi := &file_business_identity_v1_models_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2109,7 +2406,7 @@ func (x *AgentDigest) String() string {
 func (*AgentDigest) ProtoMessage() {}
 
 func (x *AgentDigest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[21]
+	mi := &file_business_identity_v1_models_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2122,7 +2419,7 @@ func (x *AgentDigest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentDigest.ProtoReflect.Descriptor instead.
 func (*AgentDigest) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{21}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *AgentDigest) GetValue() string {
@@ -2144,7 +2441,7 @@ type AgentSkill struct {
 
 func (x *AgentSkill) Reset() {
 	*x = AgentSkill{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[22]
+	mi := &file_business_identity_v1_models_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2156,7 +2453,7 @@ func (x *AgentSkill) String() string {
 func (*AgentSkill) ProtoMessage() {}
 
 func (x *AgentSkill) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[22]
+	mi := &file_business_identity_v1_models_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2169,7 +2466,7 @@ func (x *AgentSkill) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentSkill.ProtoReflect.Descriptor instead.
 func (*AgentSkill) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{22}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *AgentSkill) GetId() string {
@@ -2209,7 +2506,7 @@ type AgentTools struct {
 
 func (x *AgentTools) Reset() {
 	*x = AgentTools{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[23]
+	mi := &file_business_identity_v1_models_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2221,7 +2518,7 @@ func (x *AgentTools) String() string {
 func (*AgentTools) ProtoMessage() {}
 
 func (x *AgentTools) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[23]
+	mi := &file_business_identity_v1_models_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2234,7 +2531,7 @@ func (x *AgentTools) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentTools.ProtoReflect.Descriptor instead.
 func (*AgentTools) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{23}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *AgentTools) GetTools() []*AgentTools_ToolsItemValue {
@@ -2262,7 +2559,7 @@ type AgentConfigInput struct {
 
 func (x *AgentConfigInput) Reset() {
 	*x = AgentConfigInput{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[24]
+	mi := &file_business_identity_v1_models_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2274,7 +2571,7 @@ func (x *AgentConfigInput) String() string {
 func (*AgentConfigInput) ProtoMessage() {}
 
 func (x *AgentConfigInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[24]
+	mi := &file_business_identity_v1_models_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2287,7 +2584,7 @@ func (x *AgentConfigInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentConfigInput.ProtoReflect.Descriptor instead.
 func (*AgentConfigInput) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{24}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *AgentConfigInput) GetExpectedRevision() int64 {
@@ -2370,7 +2667,7 @@ type AgentPublication struct {
 
 func (x *AgentPublication) Reset() {
 	*x = AgentPublication{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[25]
+	mi := &file_business_identity_v1_models_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2382,7 +2679,7 @@ func (x *AgentPublication) String() string {
 func (*AgentPublication) ProtoMessage() {}
 
 func (x *AgentPublication) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[25]
+	mi := &file_business_identity_v1_models_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2395,7 +2692,7 @@ func (x *AgentPublication) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentPublication.ProtoReflect.Descriptor instead.
 func (*AgentPublication) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{25}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *AgentPublication) GetAgentMutation() *AgentMutation {
@@ -2422,7 +2719,7 @@ type AgentSummary struct {
 
 func (x *AgentSummary) Reset() {
 	*x = AgentSummary{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[26]
+	mi := &file_business_identity_v1_models_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2434,7 +2731,7 @@ func (x *AgentSummary) String() string {
 func (*AgentSummary) ProtoMessage() {}
 
 func (x *AgentSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[26]
+	mi := &file_business_identity_v1_models_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2447,7 +2744,7 @@ func (x *AgentSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentSummary.ProtoReflect.Descriptor instead.
 func (*AgentSummary) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{26}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *AgentSummary) GetAgentPublication() *AgentPublication {
@@ -2474,7 +2771,7 @@ type AgentDetail struct {
 
 func (x *AgentDetail) Reset() {
 	*x = AgentDetail{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[27]
+	mi := &file_business_identity_v1_models_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2486,7 +2783,7 @@ func (x *AgentDetail) String() string {
 func (*AgentDetail) ProtoMessage() {}
 
 func (x *AgentDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[27]
+	mi := &file_business_identity_v1_models_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2499,7 +2796,7 @@ func (x *AgentDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentDetail.ProtoReflect.Descriptor instead.
 func (*AgentDetail) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{27}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *AgentDetail) GetAgentSummary() *AgentSummary {
@@ -2525,7 +2822,7 @@ type AgentList struct {
 
 func (x *AgentList) Reset() {
 	*x = AgentList{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[28]
+	mi := &file_business_identity_v1_models_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2537,7 +2834,7 @@ func (x *AgentList) String() string {
 func (*AgentList) ProtoMessage() {}
 
 func (x *AgentList) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[28]
+	mi := &file_business_identity_v1_models_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2550,7 +2847,7 @@ func (x *AgentList) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentList.ProtoReflect.Descriptor instead.
 func (*AgentList) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{28}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *AgentList) GetItems() []*AgentSummary {
@@ -2573,7 +2870,7 @@ type OrganizationDepartmentDefinition struct {
 
 func (x *OrganizationDepartmentDefinition) Reset() {
 	*x = OrganizationDepartmentDefinition{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[29]
+	mi := &file_business_identity_v1_models_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2585,7 +2882,7 @@ func (x *OrganizationDepartmentDefinition) String() string {
 func (*OrganizationDepartmentDefinition) ProtoMessage() {}
 
 func (x *OrganizationDepartmentDefinition) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[29]
+	mi := &file_business_identity_v1_models_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2598,7 +2895,7 @@ func (x *OrganizationDepartmentDefinition) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrganizationDepartmentDefinition.ProtoReflect.Descriptor instead.
 func (*OrganizationDepartmentDefinition) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{29}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *OrganizationDepartmentDefinition) GetKey() string {
@@ -2647,7 +2944,7 @@ type OrganizationDirectoryInput struct {
 
 func (x *OrganizationDirectoryInput) Reset() {
 	*x = OrganizationDirectoryInput{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[30]
+	mi := &file_business_identity_v1_models_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2659,7 +2956,7 @@ func (x *OrganizationDirectoryInput) String() string {
 func (*OrganizationDirectoryInput) ProtoMessage() {}
 
 func (x *OrganizationDirectoryInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[30]
+	mi := &file_business_identity_v1_models_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2672,7 +2969,7 @@ func (x *OrganizationDirectoryInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrganizationDirectoryInput.ProtoReflect.Descriptor instead.
 func (*OrganizationDirectoryInput) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{30}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *OrganizationDirectoryInput) GetRevision() int64 {
@@ -2707,7 +3004,7 @@ type OrganizationDirectory struct {
 
 func (x *OrganizationDirectory) Reset() {
 	*x = OrganizationDirectory{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[31]
+	mi := &file_business_identity_v1_models_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2719,7 +3016,7 @@ func (x *OrganizationDirectory) String() string {
 func (*OrganizationDirectory) ProtoMessage() {}
 
 func (x *OrganizationDirectory) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[31]
+	mi := &file_business_identity_v1_models_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2732,7 +3029,7 @@ func (x *OrganizationDirectory) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrganizationDirectory.ProtoReflect.Descriptor instead.
 func (*OrganizationDirectory) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{31}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *OrganizationDirectory) GetRevision() int64 {
@@ -2765,7 +3062,7 @@ type OrganizationReportingLines struct {
 
 func (x *OrganizationReportingLines) Reset() {
 	*x = OrganizationReportingLines{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[32]
+	mi := &file_business_identity_v1_models_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2777,7 +3074,7 @@ func (x *OrganizationReportingLines) String() string {
 func (*OrganizationReportingLines) ProtoMessage() {}
 
 func (x *OrganizationReportingLines) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[32]
+	mi := &file_business_identity_v1_models_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2790,7 +3087,7 @@ func (x *OrganizationReportingLines) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrganizationReportingLines.ProtoReflect.Descriptor instead.
 func (*OrganizationReportingLines) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{32}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *OrganizationReportingLines) GetValue() []*OrganizationReportingLine {
@@ -2810,7 +3107,7 @@ type OrganizationReportingLine struct {
 
 func (x *OrganizationReportingLine) Reset() {
 	*x = OrganizationReportingLine{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[33]
+	mi := &file_business_identity_v1_models_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2822,7 +3119,7 @@ func (x *OrganizationReportingLine) String() string {
 func (*OrganizationReportingLine) ProtoMessage() {}
 
 func (x *OrganizationReportingLine) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[33]
+	mi := &file_business_identity_v1_models_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2835,7 +3132,7 @@ func (x *OrganizationReportingLine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrganizationReportingLine.ProtoReflect.Descriptor instead.
 func (*OrganizationReportingLine) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{33}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *OrganizationReportingLine) GetMemberId() string {
@@ -2867,7 +3164,7 @@ type MemberSession struct {
 
 func (x *MemberSession) Reset() {
 	*x = MemberSession{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[34]
+	mi := &file_business_identity_v1_models_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2879,7 +3176,7 @@ func (x *MemberSession) String() string {
 func (*MemberSession) ProtoMessage() {}
 
 func (x *MemberSession) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[34]
+	mi := &file_business_identity_v1_models_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2892,7 +3189,7 @@ func (x *MemberSession) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MemberSession.ProtoReflect.Descriptor instead.
 func (*MemberSession) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{34}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *MemberSession) GetTenantId() string {
@@ -2953,7 +3250,7 @@ type MemberLoginName struct {
 
 func (x *MemberLoginName) Reset() {
 	*x = MemberLoginName{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[35]
+	mi := &file_business_identity_v1_models_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2965,7 +3262,7 @@ func (x *MemberLoginName) String() string {
 func (*MemberLoginName) ProtoMessage() {}
 
 func (x *MemberLoginName) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[35]
+	mi := &file_business_identity_v1_models_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2978,7 +3275,7 @@ func (x *MemberLoginName) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MemberLoginName.ProtoReflect.Descriptor instead.
 func (*MemberLoginName) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{35}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *MemberLoginName) GetValue() string {
@@ -2997,7 +3294,7 @@ type NewMemberPassword struct {
 
 func (x *NewMemberPassword) Reset() {
 	*x = NewMemberPassword{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[36]
+	mi := &file_business_identity_v1_models_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3009,7 +3306,7 @@ func (x *NewMemberPassword) String() string {
 func (*NewMemberPassword) ProtoMessage() {}
 
 func (x *NewMemberPassword) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[36]
+	mi := &file_business_identity_v1_models_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3022,7 +3319,7 @@ func (x *NewMemberPassword) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewMemberPassword.ProtoReflect.Descriptor instead.
 func (*NewMemberPassword) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{36}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *NewMemberPassword) GetValue() string {
@@ -3041,7 +3338,7 @@ type PasswordSetupToken struct {
 
 func (x *PasswordSetupToken) Reset() {
 	*x = PasswordSetupToken{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[37]
+	mi := &file_business_identity_v1_models_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3053,7 +3350,7 @@ func (x *PasswordSetupToken) String() string {
 func (*PasswordSetupToken) ProtoMessage() {}
 
 func (x *PasswordSetupToken) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[37]
+	mi := &file_business_identity_v1_models_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3066,7 +3363,7 @@ func (x *PasswordSetupToken) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PasswordSetupToken.ProtoReflect.Descriptor instead.
 func (*PasswordSetupToken) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{37}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *PasswordSetupToken) GetValue() string {
@@ -3088,7 +3385,7 @@ type PasswordSetupInvitation struct {
 
 func (x *PasswordSetupInvitation) Reset() {
 	*x = PasswordSetupInvitation{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[38]
+	mi := &file_business_identity_v1_models_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3100,7 +3397,7 @@ func (x *PasswordSetupInvitation) String() string {
 func (*PasswordSetupInvitation) ProtoMessage() {}
 
 func (x *PasswordSetupInvitation) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[38]
+	mi := &file_business_identity_v1_models_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3113,7 +3410,7 @@ func (x *PasswordSetupInvitation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PasswordSetupInvitation.ProtoReflect.Descriptor instead.
 func (*PasswordSetupInvitation) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{38}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *PasswordSetupInvitation) GetTenantName() string {
@@ -3157,7 +3454,7 @@ type PasswordSetup struct {
 
 func (x *PasswordSetup) Reset() {
 	*x = PasswordSetup{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[39]
+	mi := &file_business_identity_v1_models_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3169,7 +3466,7 @@ func (x *PasswordSetup) String() string {
 func (*PasswordSetup) ProtoMessage() {}
 
 func (x *PasswordSetup) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[39]
+	mi := &file_business_identity_v1_models_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3182,7 +3479,7 @@ func (x *PasswordSetup) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PasswordSetup.ProtoReflect.Descriptor instead.
 func (*PasswordSetup) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{39}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *PasswordSetup) GetMemberId() string {
@@ -3236,7 +3533,7 @@ type MemberAccessToken struct {
 
 func (x *MemberAccessToken) Reset() {
 	*x = MemberAccessToken{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[40]
+	mi := &file_business_identity_v1_models_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3248,7 +3545,7 @@ func (x *MemberAccessToken) String() string {
 func (*MemberAccessToken) ProtoMessage() {}
 
 func (x *MemberAccessToken) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[40]
+	mi := &file_business_identity_v1_models_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3261,7 +3558,7 @@ func (x *MemberAccessToken) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MemberAccessToken.ProtoReflect.Descriptor instead.
 func (*MemberAccessToken) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{40}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *MemberAccessToken) GetId() string {
@@ -3330,7 +3627,7 @@ type IssuedMemberAccessToken struct {
 
 func (x *IssuedMemberAccessToken) Reset() {
 	*x = IssuedMemberAccessToken{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[41]
+	mi := &file_business_identity_v1_models_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3342,7 +3639,7 @@ func (x *IssuedMemberAccessToken) String() string {
 func (*IssuedMemberAccessToken) ProtoMessage() {}
 
 func (x *IssuedMemberAccessToken) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[41]
+	mi := &file_business_identity_v1_models_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3355,7 +3652,7 @@ func (x *IssuedMemberAccessToken) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IssuedMemberAccessToken.ProtoReflect.Descriptor instead.
 func (*IssuedMemberAccessToken) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{41}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *IssuedMemberAccessToken) GetMemberAccessToken() *MemberAccessToken {
@@ -3381,7 +3678,7 @@ type TenantMemberKind struct {
 
 func (x *TenantMemberKind) Reset() {
 	*x = TenantMemberKind{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[42]
+	mi := &file_business_identity_v1_models_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3393,7 +3690,7 @@ func (x *TenantMemberKind) String() string {
 func (*TenantMemberKind) ProtoMessage() {}
 
 func (x *TenantMemberKind) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[42]
+	mi := &file_business_identity_v1_models_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3406,7 +3703,7 @@ func (x *TenantMemberKind) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantMemberKind.ProtoReflect.Descriptor instead.
 func (*TenantMemberKind) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{42}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *TenantMemberKind) GetValue() TenantMemberKind_ValueKind {
@@ -3429,7 +3726,7 @@ type TenantProfile struct {
 
 func (x *TenantProfile) Reset() {
 	*x = TenantProfile{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[43]
+	mi := &file_business_identity_v1_models_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3441,7 +3738,7 @@ func (x *TenantProfile) String() string {
 func (*TenantProfile) ProtoMessage() {}
 
 func (x *TenantProfile) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[43]
+	mi := &file_business_identity_v1_models_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3454,7 +3751,7 @@ func (x *TenantProfile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantProfile.ProtoReflect.Descriptor instead.
 func (*TenantProfile) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{43}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *TenantProfile) GetId() string {
@@ -3518,7 +3815,7 @@ type TenantMember struct {
 
 func (x *TenantMember) Reset() {
 	*x = TenantMember{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[44]
+	mi := &file_business_identity_v1_models_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3530,7 +3827,7 @@ func (x *TenantMember) String() string {
 func (*TenantMember) ProtoMessage() {}
 
 func (x *TenantMember) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[44]
+	mi := &file_business_identity_v1_models_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3543,7 +3840,7 @@ func (x *TenantMember) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantMember.ProtoReflect.Descriptor instead.
 func (*TenantMember) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{44}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *TenantMember) GetId() string {
@@ -3686,7 +3983,7 @@ type TenantMemberProfile struct {
 
 func (x *TenantMemberProfile) Reset() {
 	*x = TenantMemberProfile{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[45]
+	mi := &file_business_identity_v1_models_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3698,7 +3995,7 @@ func (x *TenantMemberProfile) String() string {
 func (*TenantMemberProfile) ProtoMessage() {}
 
 func (x *TenantMemberProfile) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[45]
+	mi := &file_business_identity_v1_models_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3711,7 +4008,7 @@ func (x *TenantMemberProfile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantMemberProfile.ProtoReflect.Descriptor instead.
 func (*TenantMemberProfile) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{45}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *TenantMemberProfile) GetName() string {
@@ -3765,7 +4062,7 @@ type ApplicationVisibility struct {
 
 func (x *ApplicationVisibility) Reset() {
 	*x = ApplicationVisibility{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[46]
+	mi := &file_business_identity_v1_models_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3777,7 +4074,7 @@ func (x *ApplicationVisibility) String() string {
 func (*ApplicationVisibility) ProtoMessage() {}
 
 func (x *ApplicationVisibility) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[46]
+	mi := &file_business_identity_v1_models_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3790,7 +4087,7 @@ func (x *ApplicationVisibility) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplicationVisibility.ProtoReflect.Descriptor instead.
 func (*ApplicationVisibility) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{46}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *ApplicationVisibility) GetValue() ApplicationVisibility_ValueKind {
@@ -3811,7 +4108,7 @@ type CreateApplication struct {
 
 func (x *CreateApplication) Reset() {
 	*x = CreateApplication{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[47]
+	mi := &file_business_identity_v1_models_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3823,7 +4120,7 @@ func (x *CreateApplication) String() string {
 func (*CreateApplication) ProtoMessage() {}
 
 func (x *CreateApplication) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[47]
+	mi := &file_business_identity_v1_models_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3836,7 +4133,7 @@ func (x *CreateApplication) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateApplication.ProtoReflect.Descriptor instead.
 func (*CreateApplication) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{47}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *CreateApplication) GetName() string {
@@ -3874,7 +4171,7 @@ type Application struct {
 
 func (x *Application) Reset() {
 	*x = Application{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[48]
+	mi := &file_business_identity_v1_models_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3886,7 +4183,7 @@ func (x *Application) String() string {
 func (*Application) ProtoMessage() {}
 
 func (x *Application) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[48]
+	mi := &file_business_identity_v1_models_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3899,7 +4196,7 @@ func (x *Application) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Application.ProtoReflect.Descriptor instead.
 func (*Application) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{48}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *Application) GetId() string {
@@ -3954,7 +4251,7 @@ type InstallApplication struct {
 
 func (x *InstallApplication) Reset() {
 	*x = InstallApplication{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[49]
+	mi := &file_business_identity_v1_models_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3966,7 +4263,7 @@ func (x *InstallApplication) String() string {
 func (*InstallApplication) ProtoMessage() {}
 
 func (x *InstallApplication) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[49]
+	mi := &file_business_identity_v1_models_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3979,7 +4276,7 @@ func (x *InstallApplication) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstallApplication.ProtoReflect.Descriptor instead.
 func (*InstallApplication) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{49}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *InstallApplication) GetApplicationId() string {
@@ -4012,7 +4309,7 @@ type ApplicationInstallation struct {
 
 func (x *ApplicationInstallation) Reset() {
 	*x = ApplicationInstallation{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[50]
+	mi := &file_business_identity_v1_models_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4024,7 +4321,7 @@ func (x *ApplicationInstallation) String() string {
 func (*ApplicationInstallation) ProtoMessage() {}
 
 func (x *ApplicationInstallation) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[50]
+	mi := &file_business_identity_v1_models_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4037,7 +4334,7 @@ func (x *ApplicationInstallation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplicationInstallation.ProtoReflect.Descriptor instead.
 func (*ApplicationInstallation) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{50}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *ApplicationInstallation) GetId() string {
@@ -4107,7 +4404,7 @@ type ApplicationInstallationCredential struct {
 
 func (x *ApplicationInstallationCredential) Reset() {
 	*x = ApplicationInstallationCredential{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[51]
+	mi := &file_business_identity_v1_models_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4119,7 +4416,7 @@ func (x *ApplicationInstallationCredential) String() string {
 func (*ApplicationInstallationCredential) ProtoMessage() {}
 
 func (x *ApplicationInstallationCredential) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[51]
+	mi := &file_business_identity_v1_models_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4132,7 +4429,7 @@ func (x *ApplicationInstallationCredential) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ApplicationInstallationCredential.ProtoReflect.Descriptor instead.
 func (*ApplicationInstallationCredential) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{51}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *ApplicationInstallationCredential) GetInstallation() *ApplicationInstallation {
@@ -4165,7 +4462,7 @@ type ApplicationProjectRole struct {
 
 func (x *ApplicationProjectRole) Reset() {
 	*x = ApplicationProjectRole{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[52]
+	mi := &file_business_identity_v1_models_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4177,7 +4474,7 @@ func (x *ApplicationProjectRole) String() string {
 func (*ApplicationProjectRole) ProtoMessage() {}
 
 func (x *ApplicationProjectRole) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[52]
+	mi := &file_business_identity_v1_models_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4190,7 +4487,7 @@ func (x *ApplicationProjectRole) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplicationProjectRole.ProtoReflect.Descriptor instead.
 func (*ApplicationProjectRole) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{52}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *ApplicationProjectRole) GetValue() ApplicationProjectRole_ValueKind {
@@ -4211,7 +4508,7 @@ type ApplicationProjectGrant struct {
 
 func (x *ApplicationProjectGrant) Reset() {
 	*x = ApplicationProjectGrant{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[53]
+	mi := &file_business_identity_v1_models_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4223,7 +4520,7 @@ func (x *ApplicationProjectGrant) String() string {
 func (*ApplicationProjectGrant) ProtoMessage() {}
 
 func (x *ApplicationProjectGrant) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[53]
+	mi := &file_business_identity_v1_models_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4236,7 +4533,7 @@ func (x *ApplicationProjectGrant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplicationProjectGrant.ProtoReflect.Descriptor instead.
 func (*ApplicationProjectGrant) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{53}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ApplicationProjectGrant) GetInstallationId() string {
@@ -4260,6 +4557,58 @@ func (x *ApplicationProjectGrant) GetRole() *ApplicationProjectRole {
 	return nil
 }
 
+type AgentRun_PendingQuestionValue struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Seq           *int64                 `protobuf:"varint,1,opt,name=seq,proto3,oneof" json:"seq,omitempty"`
+	Question      *string                `protobuf:"bytes,2,opt,name=question,proto3,oneof" json:"question,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AgentRun_PendingQuestionValue) Reset() {
+	*x = AgentRun_PendingQuestionValue{}
+	mi := &file_business_identity_v1_models_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentRun_PendingQuestionValue) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentRun_PendingQuestionValue) ProtoMessage() {}
+
+func (x *AgentRun_PendingQuestionValue) ProtoReflect() protoreflect.Message {
+	mi := &file_business_identity_v1_models_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentRun_PendingQuestionValue.ProtoReflect.Descriptor instead.
+func (*AgentRun_PendingQuestionValue) Descriptor() ([]byte, []int) {
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{8, 0}
+}
+
+func (x *AgentRun_PendingQuestionValue) GetSeq() int64 {
+	if x != nil && x.Seq != nil {
+		return *x.Seq
+	}
+	return 0
+}
+
+func (x *AgentRun_PendingQuestionValue) GetQuestion() string {
+	if x != nil && x.Question != nil {
+		return *x.Question
+	}
+	return ""
+}
+
 type AgentRuntimeResult_Fields2Value struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	KeyEpoch      *int64                 `protobuf:"varint,1,opt,name=keyEpoch,proto3,oneof" json:"keyEpoch,omitempty"`
@@ -4271,7 +4620,7 @@ type AgentRuntimeResult_Fields2Value struct {
 
 func (x *AgentRuntimeResult_Fields2Value) Reset() {
 	*x = AgentRuntimeResult_Fields2Value{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[54]
+	mi := &file_business_identity_v1_models_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4283,7 +4632,7 @@ func (x *AgentRuntimeResult_Fields2Value) String() string {
 func (*AgentRuntimeResult_Fields2Value) ProtoMessage() {}
 
 func (x *AgentRuntimeResult_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[54]
+	mi := &file_business_identity_v1_models_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4296,7 +4645,7 @@ func (x *AgentRuntimeResult_Fields2Value) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentRuntimeResult_Fields2Value.ProtoReflect.Descriptor instead.
 func (*AgentRuntimeResult_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{13, 0}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{15, 0}
 }
 
 func (x *AgentRuntimeResult_Fields2Value) GetKeyEpoch() int64 {
@@ -4329,7 +4678,7 @@ type AgentIssuedRuntime_Fields2Value struct {
 
 func (x *AgentIssuedRuntime_Fields2Value) Reset() {
 	*x = AgentIssuedRuntime_Fields2Value{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[55]
+	mi := &file_business_identity_v1_models_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4341,7 +4690,7 @@ func (x *AgentIssuedRuntime_Fields2Value) String() string {
 func (*AgentIssuedRuntime_Fields2Value) ProtoMessage() {}
 
 func (x *AgentIssuedRuntime_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[55]
+	mi := &file_business_identity_v1_models_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4354,7 +4703,7 @@ func (x *AgentIssuedRuntime_Fields2Value) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentIssuedRuntime_Fields2Value.ProtoReflect.Descriptor instead.
 func (*AgentIssuedRuntime_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{15, 0}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{17, 0}
 }
 
 func (x *AgentIssuedRuntime_Fields2Value) GetToken() string {
@@ -4373,7 +4722,7 @@ type AgentRuntime_Fields2Value struct {
 
 func (x *AgentRuntime_Fields2Value) Reset() {
 	*x = AgentRuntime_Fields2Value{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[56]
+	mi := &file_business_identity_v1_models_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4385,7 +4734,7 @@ func (x *AgentRuntime_Fields2Value) String() string {
 func (*AgentRuntime_Fields2Value) ProtoMessage() {}
 
 func (x *AgentRuntime_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[56]
+	mi := &file_business_identity_v1_models_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4398,7 +4747,7 @@ func (x *AgentRuntime_Fields2Value) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentRuntime_Fields2Value.ProtoReflect.Descriptor instead.
 func (*AgentRuntime_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{16, 0}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{18, 0}
 }
 
 func (x *AgentRuntime_Fields2Value) GetName() string {
@@ -4417,7 +4766,7 @@ type AgentTools_ToolsItemValue struct {
 
 func (x *AgentTools_ToolsItemValue) Reset() {
 	*x = AgentTools_ToolsItemValue{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[57]
+	mi := &file_business_identity_v1_models_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4429,7 +4778,7 @@ func (x *AgentTools_ToolsItemValue) String() string {
 func (*AgentTools_ToolsItemValue) ProtoMessage() {}
 
 func (x *AgentTools_ToolsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[57]
+	mi := &file_business_identity_v1_models_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4442,7 +4791,7 @@ func (x *AgentTools_ToolsItemValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentTools_ToolsItemValue.ProtoReflect.Descriptor instead.
 func (*AgentTools_ToolsItemValue) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{23, 0}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{25, 0}
 }
 
 func (x *AgentTools_ToolsItemValue) GetValue() AgentTools_ToolsItemValue_ValueKind {
@@ -4462,7 +4811,7 @@ type AgentPublication_Fields2Value struct {
 
 func (x *AgentPublication_Fields2Value) Reset() {
 	*x = AgentPublication_Fields2Value{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[58]
+	mi := &file_business_identity_v1_models_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4474,7 +4823,7 @@ func (x *AgentPublication_Fields2Value) String() string {
 func (*AgentPublication_Fields2Value) ProtoMessage() {}
 
 func (x *AgentPublication_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[58]
+	mi := &file_business_identity_v1_models_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4487,7 +4836,7 @@ func (x *AgentPublication_Fields2Value) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentPublication_Fields2Value.ProtoReflect.Descriptor instead.
 func (*AgentPublication_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{25, 0}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{27, 0}
 }
 
 func (x *AgentPublication_Fields2Value) GetVersion() int64 {
@@ -4518,7 +4867,7 @@ type AgentSummary_Fields2Value struct {
 
 func (x *AgentSummary_Fields2Value) Reset() {
 	*x = AgentSummary_Fields2Value{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[59]
+	mi := &file_business_identity_v1_models_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4530,7 +4879,7 @@ func (x *AgentSummary_Fields2Value) String() string {
 func (*AgentSummary_Fields2Value) ProtoMessage() {}
 
 func (x *AgentSummary_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[59]
+	mi := &file_business_identity_v1_models_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4543,7 +4892,7 @@ func (x *AgentSummary_Fields2Value) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentSummary_Fields2Value.ProtoReflect.Descriptor instead.
 func (*AgentSummary_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{26, 0}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{28, 0}
 }
 
 func (x *AgentSummary_Fields2Value) GetEnabled() bool {
@@ -4599,7 +4948,7 @@ type AgentDetail_Fields2Value struct {
 
 func (x *AgentDetail_Fields2Value) Reset() {
 	*x = AgentDetail_Fields2Value{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[60]
+	mi := &file_business_identity_v1_models_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4611,7 +4960,7 @@ func (x *AgentDetail_Fields2Value) String() string {
 func (*AgentDetail_Fields2Value) ProtoMessage() {}
 
 func (x *AgentDetail_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[60]
+	mi := &file_business_identity_v1_models_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4624,7 +4973,7 @@ func (x *AgentDetail_Fields2Value) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentDetail_Fields2Value.ProtoReflect.Descriptor instead.
 func (*AgentDetail_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{27, 0}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{29, 0}
 }
 
 func (x *AgentDetail_Fields2Value) GetInstructions() string {
@@ -4661,7 +5010,7 @@ type OrganizationDepartmentDefinition_ParentKeyValue struct {
 
 func (x *OrganizationDepartmentDefinition_ParentKeyValue) Reset() {
 	*x = OrganizationDepartmentDefinition_ParentKeyValue{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[61]
+	mi := &file_business_identity_v1_models_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4673,7 +5022,7 @@ func (x *OrganizationDepartmentDefinition_ParentKeyValue) String() string {
 func (*OrganizationDepartmentDefinition_ParentKeyValue) ProtoMessage() {}
 
 func (x *OrganizationDepartmentDefinition_ParentKeyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[61]
+	mi := &file_business_identity_v1_models_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4686,7 +5035,7 @@ func (x *OrganizationDepartmentDefinition_ParentKeyValue) ProtoReflect() protore
 
 // Deprecated: Use OrganizationDepartmentDefinition_ParentKeyValue.ProtoReflect.Descriptor instead.
 func (*OrganizationDepartmentDefinition_ParentKeyValue) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{29, 0}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{31, 0}
 }
 
 func (x *OrganizationDepartmentDefinition_ParentKeyValue) GetVariant() isOrganizationDepartmentDefinition_ParentKeyValue_Variant {
@@ -4742,7 +5091,7 @@ type OrganizationDirectory_DepartmentsItemValue struct {
 
 func (x *OrganizationDirectory_DepartmentsItemValue) Reset() {
 	*x = OrganizationDirectory_DepartmentsItemValue{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[62]
+	mi := &file_business_identity_v1_models_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4754,7 +5103,7 @@ func (x *OrganizationDirectory_DepartmentsItemValue) String() string {
 func (*OrganizationDirectory_DepartmentsItemValue) ProtoMessage() {}
 
 func (x *OrganizationDirectory_DepartmentsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[62]
+	mi := &file_business_identity_v1_models_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4767,7 +5116,7 @@ func (x *OrganizationDirectory_DepartmentsItemValue) ProtoReflect() protoreflect
 
 // Deprecated: Use OrganizationDirectory_DepartmentsItemValue.ProtoReflect.Descriptor instead.
 func (*OrganizationDirectory_DepartmentsItemValue) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{31, 0}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{33, 0}
 }
 
 func (x *OrganizationDirectory_DepartmentsItemValue) GetOrganizationDepartmentDefinition() *OrganizationDepartmentDefinition {
@@ -4793,7 +5142,7 @@ type OrganizationDirectory_DepartmentsItemValue_Fields2Value struct {
 
 func (x *OrganizationDirectory_DepartmentsItemValue_Fields2Value) Reset() {
 	*x = OrganizationDirectory_DepartmentsItemValue_Fields2Value{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[63]
+	mi := &file_business_identity_v1_models_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4805,7 +5154,7 @@ func (x *OrganizationDirectory_DepartmentsItemValue_Fields2Value) String() strin
 func (*OrganizationDirectory_DepartmentsItemValue_Fields2Value) ProtoMessage() {}
 
 func (x *OrganizationDirectory_DepartmentsItemValue_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[63]
+	mi := &file_business_identity_v1_models_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4818,7 +5167,7 @@ func (x *OrganizationDirectory_DepartmentsItemValue_Fields2Value) ProtoReflect()
 
 // Deprecated: Use OrganizationDirectory_DepartmentsItemValue_Fields2Value.ProtoReflect.Descriptor instead.
 func (*OrganizationDirectory_DepartmentsItemValue_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{31, 0, 0}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{33, 0, 0}
 }
 
 func (x *OrganizationDirectory_DepartmentsItemValue_Fields2Value) GetId() string {
@@ -4837,7 +5186,7 @@ type IssuedMemberAccessToken_Fields2Value struct {
 
 func (x *IssuedMemberAccessToken_Fields2Value) Reset() {
 	*x = IssuedMemberAccessToken_Fields2Value{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[64]
+	mi := &file_business_identity_v1_models_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4849,7 +5198,7 @@ func (x *IssuedMemberAccessToken_Fields2Value) String() string {
 func (*IssuedMemberAccessToken_Fields2Value) ProtoMessage() {}
 
 func (x *IssuedMemberAccessToken_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[64]
+	mi := &file_business_identity_v1_models_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4862,7 +5211,7 @@ func (x *IssuedMemberAccessToken_Fields2Value) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use IssuedMemberAccessToken_Fields2Value.ProtoReflect.Descriptor instead.
 func (*IssuedMemberAccessToken_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{41, 0}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{43, 0}
 }
 
 func (x *IssuedMemberAccessToken_Fields2Value) GetToken() string {
@@ -4881,7 +5230,7 @@ type TenantMember_ProfileValue struct {
 
 func (x *TenantMember_ProfileValue) Reset() {
 	*x = TenantMember_ProfileValue{}
-	mi := &file_business_identity_v1_models_proto_msgTypes[65]
+	mi := &file_business_identity_v1_models_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4893,7 +5242,7 @@ func (x *TenantMember_ProfileValue) String() string {
 func (*TenantMember_ProfileValue) ProtoMessage() {}
 
 func (x *TenantMember_ProfileValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_models_proto_msgTypes[65]
+	mi := &file_business_identity_v1_models_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4906,7 +5255,7 @@ func (x *TenantMember_ProfileValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantMember_ProfileValue.ProtoReflect.Descriptor instead.
 func (*TenantMember_ProfileValue) Descriptor() ([]byte, []int) {
-	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{44, 0}
+	return file_business_identity_v1_models_proto_rawDescGZIP(), []int{46, 0}
 }
 
 func (x *TenantMember_ProfileValue) GetTenantMemberProfile() *TenantMemberProfile {
@@ -4999,7 +5348,7 @@ const file_business_identity_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"\b_agentIdB\a\n" +
 	"\x05_modeB\x0e\n" +
-	"\f_instruction\"\xe0\r\n" +
+	"\f_instruction\"\xda\x15\n" +
 	"\bAgentRun\x12'\n" +
 	"\x02id\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
 	"AgentRunIdH\x00R\x02id\x88\x01\x01\x12-\n" +
@@ -5028,7 +5377,16 @@ const file_business_identity_v1_models_proto_rawDesc = "" +
 	"\alastSeq\x18\x10 \x01(\x03B\x10\xd2\xf3\x18\f\b\vb\bRevisionH\x0eR\alastSeq\x88\x01\x01\x124\n" +
 	"\aattempt\x18\x11 \x01(\x03B\x15\xd2\xf3\x18\x11\b\f\"\r{\"minimum\":0}H\x0fR\aattempt\x88\x01\x01\x12A\n" +
 	"\tcreatedAt\x18\x12 \x01(\tB\x1e\xd2\xf3\x18\x1a\b\r\"\x16{\"format\":\"date-time\"}H\x10R\tcreatedAt\x88\x01\x01\x12;\n" +
-	"\aendedAt\x18\x13 \x01(\tB\x1c\xd2\xf3\x18\x18\"\x16{\"format\":\"date-time\"}H\x11R\aendedAt\x88\x01\x01\"\xa8\x01\n" +
+	"\aendedAt\x18\x13 \x01(\tB\x1c\xd2\xf3\x18\x18\"\x16{\"format\":\"date-time\"}H\x11R\aendedAt\x88\x01\x01\x12s\n" +
+	"\tstartedAt\x18\x14 \x01(\tBP\xd2\xf3\x18L\x1a2When a runtime started the run for the first time.\"\x16{\"format\":\"date-time\"}H\x12R\tstartedAt\x88\x01\x01\x12_\n" +
+	"\x04plan\x18\x15 \x01(\v2\x1f.aster.identity.v1.AgentRunPlanB*\xd2\xf3\x18&\x1a$The last plan that the run reported.R\x04plan\x12\x86\x01\n" +
+	"\x0fpendingQuestion\x18\x16 \x01(\v20.aster.identity.v1.AgentRun.PendingQuestionValueB*\xd2\xf3\x18&\x1a$The question that the run waits for.R\x0fpendingQuestion\x12\xf5\x01\n" +
+	"\x0eallowedActions\x18\x17 \x03(\x0e2&.aster.identity.v1.AgentRun.ActionKindB\xa4\x01\xd2\xf3\x18\x9f\x01\x1a\x86\x01What the caller may do with the run in its current state. Each action checks again. The answer to the start of a run does not have it.\"\x14{\"uniqueItems\":true}R\x0eallowedActions\x1a\xed\x01\n" +
+	"\x14PendingQuestionValue\x12H\n" +
+	"\x03seq\x18\x01 \x01(\x03B1\xd2\xf3\x18-\b\x01\x1a\x1fThe questionSeq for the answer.b\bRevisionH\x00R\x03seq\x88\x01\x01\x12P\n" +
+	"\bquestion\x18\x02 \x01(\tB/\xd2\xf3\x18+\x1a)The text, only for the triggering member.H\x01R\bquestion\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\x06\n" +
+	"\x04_seqB\v\n" +
+	"\t_question\"\xa8\x01\n" +
 	"\x0fTriggerKindKind\x12\x1c\n" +
 	"\x18TRIGGER_KIND_UNSPECIFIED\x10\x00\x12#\n" +
 	"\x13TRIGGER_KIND_MANUAL\x10\x01\x1a\n" +
@@ -5039,7 +5397,17 @@ const file_business_identity_v1_models_proto_rawDesc = "" +
 	"\bModeKind\x12\x14\n" +
 	"\x10MODE_UNSPECIFIED\x10\x00\x12\x1d\n" +
 	"\fMODE_CONSULT\x10\x01\x1a\v\xda\xf3\x18\aconsult\x12\x1d\n" +
-	"\fMODE_EXECUTE\x10\x02\x1a\v\xda\xf3\x18\aexecute:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x05\n" +
+	"\fMODE_EXECUTE\x10\x02\x1a\v\xda\xf3\x18\aexecute\"\xa2\x01\n" +
+	"\n" +
+	"ActionKind\x12\x16\n" +
+	"\x12ACTION_UNSPECIFIED\x10\x00\x12\x1d\n" +
+	"\rACTION_ANSWER\x10\x01\x1a\n" +
+	"\xda\xf3\x18\x06answer\x12\x1f\n" +
+	"\x0eACTION_SUSPEND\x10\x02\x1a\v\xda\xf3\x18\asuspend\x12\x1d\n" +
+	"\rACTION_RESUME\x10\x03\x1a\n" +
+	"\xda\xf3\x18\x06resume\x12\x1d\n" +
+	"\rACTION_CANCEL\x10\x04\x1a\n" +
+	"\xda\xf3\x18\x06cancel:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x05\n" +
 	"\x03_idB\f\n" +
 	"\n" +
 	"_projectIdB\v\n" +
@@ -5063,7 +5431,42 @@ const file_business_identity_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"_createdAtB\n" +
 	"\n" +
-	"\b_endedAt\"\xb7\x01\n" +
+	"\b_endedAtB\f\n" +
+	"\n" +
+	"_startedAt\"\xb5\x04\n" +
+	"\rAgentPlanStep\x12k\n" +
+	"\x02id\x18\x01 \x01(\tBV\xd2\xf3\x18R\b\x01\x1aJStays the same in later versions of the plan and is unique in one version.b\x02IdH\x00R\x02id\x88\x01\x01\x12U\n" +
+	"\x05title\x18\x02 \x01(\tB:\xd2\xf3\x186\b\x02\x1a\x11One line of text.\"\x1f{\"minLength\":1,\"maxLength\":200}H\x01R\x05title\x88\x01\x01\x12P\n" +
+	"\x06status\x18\x03 \x01(\x0e2+.aster.identity.v1.AgentPlanStep.StatusKindB\x06\xd2\xf3\x18\x02\b\x03H\x02R\x06status\x88\x01\x01\"\xc9\x01\n" +
+	"\n" +
+	"StatusKind\x12\x16\n" +
+	"\x12STATUS_UNSPECIFIED\x10\x00\x12\x1f\n" +
+	"\x0eSTATUS_PENDING\x10\x01\x1a\v\xda\xf3\x18\apending\x12\x1d\n" +
+	"\rSTATUS_ACTIVE\x10\x02\x1a\n" +
+	"\xda\xf3\x18\x06active\x12#\n" +
+	"\x10STATUS_COMPLETED\x10\x03\x1a\r\xda\xf3\x18\tcompleted\x12\x1d\n" +
+	"\rSTATUS_FAILED\x10\x04\x1a\n" +
+	"\xda\xf3\x18\x06failed\x12\x1f\n" +
+	"\x0eSTATUS_SKIPPED\x10\x05\x1a\v\xda\xf3\x18\askipped:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x05\n" +
+	"\x03_idB\b\n" +
+	"\x06_titleB\t\n" +
+	"\a_status\"\xe2\x05\n" +
+	"\fAgentRunPlan\x12Y\n" +
+	"\aattempt\x18\x01 \x01(\x03B:\xd2\xf3\x186\b\x01\x1a#The attempt that reported the plan.\"\r{\"minimum\":1}H\x00R\aattempt\x88\x01\x01\x12A\n" +
+	"\tupdatedAt\x18\x02 \x01(\tB\x1e\xd2\xf3\x18\x1a\b\x02\"\x16{\"format\":\"date-time\"}H\x01R\tupdatedAt\x88\x01\x01\x12G\n" +
+	"\n" +
+	"totalSteps\x18\x03 \x01(\x03B\"\xd2\xf3\x18\x1e\b\x03\"\x1a{\"minimum\":1,\"maximum\":50}H\x02R\n" +
+	"totalSteps\x88\x01\x01\x12u\n" +
+	"\x0ecompletedSteps\x18\x04 \x01(\x03BH\xd2\xf3\x18D\b\x04\x1a$Steps that are completed or skipped.\"\x1a{\"minimum\":0,\"maximum\":50}H\x03R\x0ecompletedSteps\x88\x01\x01\x12w\n" +
+	"\vcurrentStep\x18\x05 \x01(\x03BP\xd2\xf3\x18L\x1a.The position of the first active step, from 1.\"\x1a{\"minimum\":1,\"maximum\":50}H\x04R\vcurrentStep\x88\x01\x01\x12\x86\x01\n" +
+	"\x05steps\x18\x06 \x03(\v2 .aster.identity.v1.AgentPlanStepBN\xd2\xf3\x18J\x1a*The steps, only for the triggering member.\"\x1c{\"minItems\":1,\"maxItems\":50}R\x05steps:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\n" +
+	"\n" +
+	"\b_attemptB\f\n" +
+	"\n" +
+	"_updatedAtB\r\n" +
+	"\v_totalStepsB\x11\n" +
+	"\x0f_completedStepsB\x0e\n" +
+	"\f_currentStep\"\xb7\x01\n" +
 	"\fAgentRunPage\x129\n" +
 	"\x05items\x18\x01 \x03(\v2\x1b.aster.identity.v1.AgentRunB\x06\xd2\xf3\x18\x02\b\x01R\x05items\x125\n" +
 	"\n" +
@@ -5076,7 +5479,8 @@ const file_business_identity_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"nextCursor\x18\x02 \x01(\x03BF\xd2\xf3\x18B\x1a Pass as after for the next page.\"\x1e{\"format\":\"int64\",\"minimum\":1}H\x00R\n" +
 	"nextCursor\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\r\n" +
-	"\v_nextCursor\"\xac\t\n" +
+	"\v_nextCursor\"\xd0\n" +
+	"\n" +
 	"\x10AgentRunActivity\x12=\n" +
 	"\x03seq\x18\x01 \x01(\x03B&\xd2\xf3\x18\"\b\x01\"\x1e{\"format\":\"int64\",\"minimum\":1}H\x00R\x03seq\x88\x01\x01\x124\n" +
 	"\aattempt\x18\x02 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x02\"\r{\"minimum\":0}H\x01R\aattempt\x88\x01\x01\x12M\n" +
@@ -5090,7 +5494,8 @@ const file_business_identity_v1_models_proto_rawDesc = "" +
 	"\x06status\x18\t \x01(\v2!.aster.identity.v1.AgentRunStatusR\x06status\x12\x1b\n" +
 	"\x06reason\x18\n" +
 	" \x01(\tH\bR\x06reason\x88\x01\x01\x12A\n" +
-	"\tcreatedAt\x18\v \x01(\tB\x1e\xd2\xf3\x18\x1a\b\x05\"\x16{\"format\":\"date-time\"}H\tR\tcreatedAt\x88\x01\x01\"\xb1\x02\n" +
+	"\tcreatedAt\x18\v \x01(\tB\x1e\xd2\xf3\x18\x1a\b\x05\"\x16{\"format\":\"date-time\"}H\tR\tcreatedAt\x88\x01\x01\x12\xa1\x01\n" +
+	"\x05steps\x18\f \x03(\v2 .aster.identity.v1.AgentPlanStepBi\xd2\xf3\x18e\x1aEThe plan that this activity reported, only for the triggering member.\"\x1c{\"minItems\":1,\"maxItems\":50}R\x05steps\"\xb1\x02\n" +
 	"\bKindKind\x12\x14\n" +
 	"\x10KIND_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\n" +
@@ -5600,154 +6005,165 @@ func file_business_identity_v1_models_proto_rawDescGZIP() []byte {
 	return file_business_identity_v1_models_proto_rawDescData
 }
 
-var file_business_identity_v1_models_proto_enumTypes = make([]protoimpl.EnumInfo, 12)
-var file_business_identity_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 66)
+var file_business_identity_v1_models_proto_enumTypes = make([]protoimpl.EnumInfo, 14)
+var file_business_identity_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 69)
 var file_business_identity_v1_models_proto_goTypes = []any{
 	(AgentRunStatus_ValueKind)(0),                                   // 0: aster.identity.v1.AgentRunStatus.ValueKind
 	(StartAgentRunInput_ModeKind)(0),                                // 1: aster.identity.v1.StartAgentRunInput.ModeKind
 	(AgentRun_TriggerKindKind)(0),                                   // 2: aster.identity.v1.AgentRun.TriggerKindKind
 	(AgentRun_ModeKind)(0),                                          // 3: aster.identity.v1.AgentRun.ModeKind
-	(AgentRunActivity_KindKind)(0),                                  // 4: aster.identity.v1.AgentRunActivity.KindKind
-	(AgentRunActivity_OriginKind)(0),                                // 5: aster.identity.v1.AgentRunActivity.OriginKind
-	(AgentTools_ToolsItemValue_ValueKind)(0),                        // 6: aster.identity.v1.AgentTools.ToolsItemValue.ValueKind
-	(TenantMemberKind_ValueKind)(0),                                 // 7: aster.identity.v1.TenantMemberKind.ValueKind
-	(TenantMember_StatusKind)(0),                                    // 8: aster.identity.v1.TenantMember.StatusKind
-	(TenantMember_TenantRoleKind)(0),                                // 9: aster.identity.v1.TenantMember.TenantRoleKind
-	(ApplicationVisibility_ValueKind)(0),                            // 10: aster.identity.v1.ApplicationVisibility.ValueKind
-	(ApplicationProjectRole_ValueKind)(0),                           // 11: aster.identity.v1.ApplicationProjectRole.ValueKind
-	(*RuntimeUUID)(nil),                                             // 12: aster.identity.v1.RuntimeUUID
-	(*AgentActionReceipt)(nil),                                      // 13: aster.identity.v1.AgentActionReceipt
-	(*AgentAnswerInput)(nil),                                        // 14: aster.identity.v1.AgentAnswerInput
-	(*AgentConfirmStoppedInput)(nil),                                // 15: aster.identity.v1.AgentConfirmStoppedInput
-	(*AgentMutation)(nil),                                           // 16: aster.identity.v1.AgentMutation
-	(*AgentIssueInput)(nil),                                         // 17: aster.identity.v1.AgentIssueInput
-	(*AgentRunStatus)(nil),                                          // 18: aster.identity.v1.AgentRunStatus
-	(*StartAgentRunInput)(nil),                                      // 19: aster.identity.v1.StartAgentRunInput
-	(*AgentRun)(nil),                                                // 20: aster.identity.v1.AgentRun
-	(*AgentRunPage)(nil),                                            // 21: aster.identity.v1.AgentRunPage
-	(*AgentRunActivityPage)(nil),                                    // 22: aster.identity.v1.AgentRunActivityPage
-	(*AgentRunActivity)(nil),                                        // 23: aster.identity.v1.AgentRunActivity
-	(*AgentRuntimeRevision)(nil),                                    // 24: aster.identity.v1.AgentRuntimeRevision
-	(*AgentRuntimeResult)(nil),                                      // 25: aster.identity.v1.AgentRuntimeResult
-	(*AgentRevocation)(nil),                                         // 26: aster.identity.v1.AgentRevocation
-	(*AgentIssuedRuntime)(nil),                                      // 27: aster.identity.v1.AgentIssuedRuntime
-	(*AgentRuntime)(nil),                                            // 28: aster.identity.v1.AgentRuntime
-	(*AgentRuntimes)(nil),                                           // 29: aster.identity.v1.AgentRuntimes
-	(*AgentLimit)(nil),                                              // 30: aster.identity.v1.AgentLimit
-	(*AgentLimits)(nil),                                             // 31: aster.identity.v1.AgentLimits
-	(*AgentLimitsInput)(nil),                                        // 32: aster.identity.v1.AgentLimitsInput
-	(*AgentDigest)(nil),                                             // 33: aster.identity.v1.AgentDigest
-	(*AgentSkill)(nil),                                              // 34: aster.identity.v1.AgentSkill
-	(*AgentTools)(nil),                                              // 35: aster.identity.v1.AgentTools
-	(*AgentConfigInput)(nil),                                        // 36: aster.identity.v1.AgentConfigInput
-	(*AgentPublication)(nil),                                        // 37: aster.identity.v1.AgentPublication
-	(*AgentSummary)(nil),                                            // 38: aster.identity.v1.AgentSummary
-	(*AgentDetail)(nil),                                             // 39: aster.identity.v1.AgentDetail
-	(*AgentList)(nil),                                               // 40: aster.identity.v1.AgentList
-	(*OrganizationDepartmentDefinition)(nil),                        // 41: aster.identity.v1.OrganizationDepartmentDefinition
-	(*OrganizationDirectoryInput)(nil),                              // 42: aster.identity.v1.OrganizationDirectoryInput
-	(*OrganizationDirectory)(nil),                                   // 43: aster.identity.v1.OrganizationDirectory
-	(*OrganizationReportingLines)(nil),                              // 44: aster.identity.v1.OrganizationReportingLines
-	(*OrganizationReportingLine)(nil),                               // 45: aster.identity.v1.OrganizationReportingLine
-	(*MemberSession)(nil),                                           // 46: aster.identity.v1.MemberSession
-	(*MemberLoginName)(nil),                                         // 47: aster.identity.v1.MemberLoginName
-	(*NewMemberPassword)(nil),                                       // 48: aster.identity.v1.NewMemberPassword
-	(*PasswordSetupToken)(nil),                                      // 49: aster.identity.v1.PasswordSetupToken
-	(*PasswordSetupInvitation)(nil),                                 // 50: aster.identity.v1.PasswordSetupInvitation
-	(*PasswordSetup)(nil),                                           // 51: aster.identity.v1.PasswordSetup
-	(*MemberAccessToken)(nil),                                       // 52: aster.identity.v1.MemberAccessToken
-	(*IssuedMemberAccessToken)(nil),                                 // 53: aster.identity.v1.IssuedMemberAccessToken
-	(*TenantMemberKind)(nil),                                        // 54: aster.identity.v1.TenantMemberKind
-	(*TenantProfile)(nil),                                           // 55: aster.identity.v1.TenantProfile
-	(*TenantMember)(nil),                                            // 56: aster.identity.v1.TenantMember
-	(*TenantMemberProfile)(nil),                                     // 57: aster.identity.v1.TenantMemberProfile
-	(*ApplicationVisibility)(nil),                                   // 58: aster.identity.v1.ApplicationVisibility
-	(*CreateApplication)(nil),                                       // 59: aster.identity.v1.CreateApplication
-	(*Application)(nil),                                             // 60: aster.identity.v1.Application
-	(*InstallApplication)(nil),                                      // 61: aster.identity.v1.InstallApplication
-	(*ApplicationInstallation)(nil),                                 // 62: aster.identity.v1.ApplicationInstallation
-	(*ApplicationInstallationCredential)(nil),                       // 63: aster.identity.v1.ApplicationInstallationCredential
-	(*ApplicationProjectRole)(nil),                                  // 64: aster.identity.v1.ApplicationProjectRole
-	(*ApplicationProjectGrant)(nil),                                 // 65: aster.identity.v1.ApplicationProjectGrant
-	(*AgentRuntimeResult_Fields2Value)(nil),                         // 66: aster.identity.v1.AgentRuntimeResult.Fields2Value
-	(*AgentIssuedRuntime_Fields2Value)(nil),                         // 67: aster.identity.v1.AgentIssuedRuntime.Fields2Value
-	(*AgentRuntime_Fields2Value)(nil),                               // 68: aster.identity.v1.AgentRuntime.Fields2Value
-	(*AgentTools_ToolsItemValue)(nil),                               // 69: aster.identity.v1.AgentTools.ToolsItemValue
-	(*AgentPublication_Fields2Value)(nil),                           // 70: aster.identity.v1.AgentPublication.Fields2Value
-	(*AgentSummary_Fields2Value)(nil),                               // 71: aster.identity.v1.AgentSummary.Fields2Value
-	(*AgentDetail_Fields2Value)(nil),                                // 72: aster.identity.v1.AgentDetail.Fields2Value
-	(*OrganizationDepartmentDefinition_ParentKeyValue)(nil),         // 73: aster.identity.v1.OrganizationDepartmentDefinition.ParentKeyValue
-	(*OrganizationDirectory_DepartmentsItemValue)(nil),              // 74: aster.identity.v1.OrganizationDirectory.DepartmentsItemValue
-	(*OrganizationDirectory_DepartmentsItemValue_Fields2Value)(nil), // 75: aster.identity.v1.OrganizationDirectory.DepartmentsItemValue.Fields2Value
-	(*IssuedMemberAccessToken_Fields2Value)(nil),                    // 76: aster.identity.v1.IssuedMemberAccessToken.Fields2Value
-	(*TenantMember_ProfileValue)(nil),                               // 77: aster.identity.v1.TenantMember.ProfileValue
-	(*v11.Id)(nil),                                                  // 78: aster.common.v1.Id
-	(*v1.ApplicationScopes)(nil),                                    // 79: aster.identity.v1.ApplicationScopes
+	(AgentRun_ActionKind)(0),                                        // 4: aster.identity.v1.AgentRun.ActionKind
+	(AgentPlanStep_StatusKind)(0),                                   // 5: aster.identity.v1.AgentPlanStep.StatusKind
+	(AgentRunActivity_KindKind)(0),                                  // 6: aster.identity.v1.AgentRunActivity.KindKind
+	(AgentRunActivity_OriginKind)(0),                                // 7: aster.identity.v1.AgentRunActivity.OriginKind
+	(AgentTools_ToolsItemValue_ValueKind)(0),                        // 8: aster.identity.v1.AgentTools.ToolsItemValue.ValueKind
+	(TenantMemberKind_ValueKind)(0),                                 // 9: aster.identity.v1.TenantMemberKind.ValueKind
+	(TenantMember_StatusKind)(0),                                    // 10: aster.identity.v1.TenantMember.StatusKind
+	(TenantMember_TenantRoleKind)(0),                                // 11: aster.identity.v1.TenantMember.TenantRoleKind
+	(ApplicationVisibility_ValueKind)(0),                            // 12: aster.identity.v1.ApplicationVisibility.ValueKind
+	(ApplicationProjectRole_ValueKind)(0),                           // 13: aster.identity.v1.ApplicationProjectRole.ValueKind
+	(*RuntimeUUID)(nil),                                             // 14: aster.identity.v1.RuntimeUUID
+	(*AgentActionReceipt)(nil),                                      // 15: aster.identity.v1.AgentActionReceipt
+	(*AgentAnswerInput)(nil),                                        // 16: aster.identity.v1.AgentAnswerInput
+	(*AgentConfirmStoppedInput)(nil),                                // 17: aster.identity.v1.AgentConfirmStoppedInput
+	(*AgentMutation)(nil),                                           // 18: aster.identity.v1.AgentMutation
+	(*AgentIssueInput)(nil),                                         // 19: aster.identity.v1.AgentIssueInput
+	(*AgentRunStatus)(nil),                                          // 20: aster.identity.v1.AgentRunStatus
+	(*StartAgentRunInput)(nil),                                      // 21: aster.identity.v1.StartAgentRunInput
+	(*AgentRun)(nil),                                                // 22: aster.identity.v1.AgentRun
+	(*AgentPlanStep)(nil),                                           // 23: aster.identity.v1.AgentPlanStep
+	(*AgentRunPlan)(nil),                                            // 24: aster.identity.v1.AgentRunPlan
+	(*AgentRunPage)(nil),                                            // 25: aster.identity.v1.AgentRunPage
+	(*AgentRunActivityPage)(nil),                                    // 26: aster.identity.v1.AgentRunActivityPage
+	(*AgentRunActivity)(nil),                                        // 27: aster.identity.v1.AgentRunActivity
+	(*AgentRuntimeRevision)(nil),                                    // 28: aster.identity.v1.AgentRuntimeRevision
+	(*AgentRuntimeResult)(nil),                                      // 29: aster.identity.v1.AgentRuntimeResult
+	(*AgentRevocation)(nil),                                         // 30: aster.identity.v1.AgentRevocation
+	(*AgentIssuedRuntime)(nil),                                      // 31: aster.identity.v1.AgentIssuedRuntime
+	(*AgentRuntime)(nil),                                            // 32: aster.identity.v1.AgentRuntime
+	(*AgentRuntimes)(nil),                                           // 33: aster.identity.v1.AgentRuntimes
+	(*AgentLimit)(nil),                                              // 34: aster.identity.v1.AgentLimit
+	(*AgentLimits)(nil),                                             // 35: aster.identity.v1.AgentLimits
+	(*AgentLimitsInput)(nil),                                        // 36: aster.identity.v1.AgentLimitsInput
+	(*AgentDigest)(nil),                                             // 37: aster.identity.v1.AgentDigest
+	(*AgentSkill)(nil),                                              // 38: aster.identity.v1.AgentSkill
+	(*AgentTools)(nil),                                              // 39: aster.identity.v1.AgentTools
+	(*AgentConfigInput)(nil),                                        // 40: aster.identity.v1.AgentConfigInput
+	(*AgentPublication)(nil),                                        // 41: aster.identity.v1.AgentPublication
+	(*AgentSummary)(nil),                                            // 42: aster.identity.v1.AgentSummary
+	(*AgentDetail)(nil),                                             // 43: aster.identity.v1.AgentDetail
+	(*AgentList)(nil),                                               // 44: aster.identity.v1.AgentList
+	(*OrganizationDepartmentDefinition)(nil),                        // 45: aster.identity.v1.OrganizationDepartmentDefinition
+	(*OrganizationDirectoryInput)(nil),                              // 46: aster.identity.v1.OrganizationDirectoryInput
+	(*OrganizationDirectory)(nil),                                   // 47: aster.identity.v1.OrganizationDirectory
+	(*OrganizationReportingLines)(nil),                              // 48: aster.identity.v1.OrganizationReportingLines
+	(*OrganizationReportingLine)(nil),                               // 49: aster.identity.v1.OrganizationReportingLine
+	(*MemberSession)(nil),                                           // 50: aster.identity.v1.MemberSession
+	(*MemberLoginName)(nil),                                         // 51: aster.identity.v1.MemberLoginName
+	(*NewMemberPassword)(nil),                                       // 52: aster.identity.v1.NewMemberPassword
+	(*PasswordSetupToken)(nil),                                      // 53: aster.identity.v1.PasswordSetupToken
+	(*PasswordSetupInvitation)(nil),                                 // 54: aster.identity.v1.PasswordSetupInvitation
+	(*PasswordSetup)(nil),                                           // 55: aster.identity.v1.PasswordSetup
+	(*MemberAccessToken)(nil),                                       // 56: aster.identity.v1.MemberAccessToken
+	(*IssuedMemberAccessToken)(nil),                                 // 57: aster.identity.v1.IssuedMemberAccessToken
+	(*TenantMemberKind)(nil),                                        // 58: aster.identity.v1.TenantMemberKind
+	(*TenantProfile)(nil),                                           // 59: aster.identity.v1.TenantProfile
+	(*TenantMember)(nil),                                            // 60: aster.identity.v1.TenantMember
+	(*TenantMemberProfile)(nil),                                     // 61: aster.identity.v1.TenantMemberProfile
+	(*ApplicationVisibility)(nil),                                   // 62: aster.identity.v1.ApplicationVisibility
+	(*CreateApplication)(nil),                                       // 63: aster.identity.v1.CreateApplication
+	(*Application)(nil),                                             // 64: aster.identity.v1.Application
+	(*InstallApplication)(nil),                                      // 65: aster.identity.v1.InstallApplication
+	(*ApplicationInstallation)(nil),                                 // 66: aster.identity.v1.ApplicationInstallation
+	(*ApplicationInstallationCredential)(nil),                       // 67: aster.identity.v1.ApplicationInstallationCredential
+	(*ApplicationProjectRole)(nil),                                  // 68: aster.identity.v1.ApplicationProjectRole
+	(*ApplicationProjectGrant)(nil),                                 // 69: aster.identity.v1.ApplicationProjectGrant
+	(*AgentRun_PendingQuestionValue)(nil),                           // 70: aster.identity.v1.AgentRun.PendingQuestionValue
+	(*AgentRuntimeResult_Fields2Value)(nil),                         // 71: aster.identity.v1.AgentRuntimeResult.Fields2Value
+	(*AgentIssuedRuntime_Fields2Value)(nil),                         // 72: aster.identity.v1.AgentIssuedRuntime.Fields2Value
+	(*AgentRuntime_Fields2Value)(nil),                               // 73: aster.identity.v1.AgentRuntime.Fields2Value
+	(*AgentTools_ToolsItemValue)(nil),                               // 74: aster.identity.v1.AgentTools.ToolsItemValue
+	(*AgentPublication_Fields2Value)(nil),                           // 75: aster.identity.v1.AgentPublication.Fields2Value
+	(*AgentSummary_Fields2Value)(nil),                               // 76: aster.identity.v1.AgentSummary.Fields2Value
+	(*AgentDetail_Fields2Value)(nil),                                // 77: aster.identity.v1.AgentDetail.Fields2Value
+	(*OrganizationDepartmentDefinition_ParentKeyValue)(nil),         // 78: aster.identity.v1.OrganizationDepartmentDefinition.ParentKeyValue
+	(*OrganizationDirectory_DepartmentsItemValue)(nil),              // 79: aster.identity.v1.OrganizationDirectory.DepartmentsItemValue
+	(*OrganizationDirectory_DepartmentsItemValue_Fields2Value)(nil), // 80: aster.identity.v1.OrganizationDirectory.DepartmentsItemValue.Fields2Value
+	(*IssuedMemberAccessToken_Fields2Value)(nil),                    // 81: aster.identity.v1.IssuedMemberAccessToken.Fields2Value
+	(*TenantMember_ProfileValue)(nil),                               // 82: aster.identity.v1.TenantMember.ProfileValue
+	(*v11.Id)(nil),                                                  // 83: aster.common.v1.Id
+	(*v1.ApplicationScopes)(nil),                                    // 84: aster.identity.v1.ApplicationScopes
 }
 var file_business_identity_v1_models_proto_depIdxs = []int32{
 	0,  // 0: aster.identity.v1.AgentRunStatus.value:type_name -> aster.identity.v1.AgentRunStatus.ValueKind
 	1,  // 1: aster.identity.v1.StartAgentRunInput.mode:type_name -> aster.identity.v1.StartAgentRunInput.ModeKind
 	2,  // 2: aster.identity.v1.AgentRun.triggerKind:type_name -> aster.identity.v1.AgentRun.TriggerKindKind
 	3,  // 3: aster.identity.v1.AgentRun.mode:type_name -> aster.identity.v1.AgentRun.ModeKind
-	18, // 4: aster.identity.v1.AgentRun.status:type_name -> aster.identity.v1.AgentRunStatus
-	20, // 5: aster.identity.v1.AgentRunPage.items:type_name -> aster.identity.v1.AgentRun
-	23, // 6: aster.identity.v1.AgentRunActivityPage.items:type_name -> aster.identity.v1.AgentRunActivity
-	4,  // 7: aster.identity.v1.AgentRunActivity.kind:type_name -> aster.identity.v1.AgentRunActivity.KindKind
-	5,  // 8: aster.identity.v1.AgentRunActivity.origin:type_name -> aster.identity.v1.AgentRunActivity.OriginKind
-	18, // 9: aster.identity.v1.AgentRunActivity.status:type_name -> aster.identity.v1.AgentRunStatus
-	16, // 10: aster.identity.v1.AgentRuntimeResult.agentMutation:type_name -> aster.identity.v1.AgentMutation
-	66, // 11: aster.identity.v1.AgentRuntimeResult.fields2:type_name -> aster.identity.v1.AgentRuntimeResult.Fields2Value
-	25, // 12: aster.identity.v1.AgentRevocation.agentRuntimeResult:type_name -> aster.identity.v1.AgentRuntimeResult
-	25, // 13: aster.identity.v1.AgentIssuedRuntime.agentRuntimeResult:type_name -> aster.identity.v1.AgentRuntimeResult
-	67, // 14: aster.identity.v1.AgentIssuedRuntime.fields2:type_name -> aster.identity.v1.AgentIssuedRuntime.Fields2Value
-	25, // 15: aster.identity.v1.AgentRuntime.agentRuntimeResult:type_name -> aster.identity.v1.AgentRuntimeResult
-	68, // 16: aster.identity.v1.AgentRuntime.fields2:type_name -> aster.identity.v1.AgentRuntime.Fields2Value
-	28, // 17: aster.identity.v1.AgentRuntimes.items:type_name -> aster.identity.v1.AgentRuntime
-	69, // 18: aster.identity.v1.AgentTools.tools:type_name -> aster.identity.v1.AgentTools.ToolsItemValue
-	34, // 19: aster.identity.v1.AgentConfigInput.skills:type_name -> aster.identity.v1.AgentSkill
-	35, // 20: aster.identity.v1.AgentConfigInput.mcp:type_name -> aster.identity.v1.AgentTools
-	16, // 21: aster.identity.v1.AgentPublication.agentMutation:type_name -> aster.identity.v1.AgentMutation
-	70, // 22: aster.identity.v1.AgentPublication.fields2:type_name -> aster.identity.v1.AgentPublication.Fields2Value
-	37, // 23: aster.identity.v1.AgentSummary.agentPublication:type_name -> aster.identity.v1.AgentPublication
-	71, // 24: aster.identity.v1.AgentSummary.fields2:type_name -> aster.identity.v1.AgentSummary.Fields2Value
-	38, // 25: aster.identity.v1.AgentDetail.agentSummary:type_name -> aster.identity.v1.AgentSummary
-	72, // 26: aster.identity.v1.AgentDetail.fields2:type_name -> aster.identity.v1.AgentDetail.Fields2Value
-	38, // 27: aster.identity.v1.AgentList.items:type_name -> aster.identity.v1.AgentSummary
-	73, // 28: aster.identity.v1.OrganizationDepartmentDefinition.parentKey:type_name -> aster.identity.v1.OrganizationDepartmentDefinition.ParentKeyValue
-	78, // 29: aster.identity.v1.OrganizationDepartmentDefinition.memberIds:type_name -> aster.common.v1.Id
-	41, // 30: aster.identity.v1.OrganizationDirectoryInput.departments:type_name -> aster.identity.v1.OrganizationDepartmentDefinition
-	44, // 31: aster.identity.v1.OrganizationDirectoryInput.reportingLines:type_name -> aster.identity.v1.OrganizationReportingLines
-	74, // 32: aster.identity.v1.OrganizationDirectory.departments:type_name -> aster.identity.v1.OrganizationDirectory.DepartmentsItemValue
-	44, // 33: aster.identity.v1.OrganizationDirectory.reportingLines:type_name -> aster.identity.v1.OrganizationReportingLines
-	45, // 34: aster.identity.v1.OrganizationReportingLines.value:type_name -> aster.identity.v1.OrganizationReportingLine
-	52, // 35: aster.identity.v1.IssuedMemberAccessToken.memberAccessToken:type_name -> aster.identity.v1.MemberAccessToken
-	76, // 36: aster.identity.v1.IssuedMemberAccessToken.fields2:type_name -> aster.identity.v1.IssuedMemberAccessToken.Fields2Value
-	7,  // 37: aster.identity.v1.TenantMemberKind.value:type_name -> aster.identity.v1.TenantMemberKind.ValueKind
-	54, // 38: aster.identity.v1.TenantMember.kind:type_name -> aster.identity.v1.TenantMemberKind
-	8,  // 39: aster.identity.v1.TenantMember.status:type_name -> aster.identity.v1.TenantMember.StatusKind
-	9,  // 40: aster.identity.v1.TenantMember.tenantRole:type_name -> aster.identity.v1.TenantMember.TenantRoleKind
-	77, // 41: aster.identity.v1.TenantMember.profile:type_name -> aster.identity.v1.TenantMember.ProfileValue
-	10, // 42: aster.identity.v1.ApplicationVisibility.value:type_name -> aster.identity.v1.ApplicationVisibility.ValueKind
-	58, // 43: aster.identity.v1.CreateApplication.visibility:type_name -> aster.identity.v1.ApplicationVisibility
-	79, // 44: aster.identity.v1.CreateApplication.scopes:type_name -> aster.identity.v1.ApplicationScopes
-	58, // 45: aster.identity.v1.Application.visibility:type_name -> aster.identity.v1.ApplicationVisibility
-	79, // 46: aster.identity.v1.Application.scopes:type_name -> aster.identity.v1.ApplicationScopes
-	79, // 47: aster.identity.v1.InstallApplication.scopes:type_name -> aster.identity.v1.ApplicationScopes
-	79, // 48: aster.identity.v1.ApplicationInstallation.authorizedScopes:type_name -> aster.identity.v1.ApplicationScopes
-	62, // 49: aster.identity.v1.ApplicationInstallationCredential.installation:type_name -> aster.identity.v1.ApplicationInstallation
-	11, // 50: aster.identity.v1.ApplicationProjectRole.value:type_name -> aster.identity.v1.ApplicationProjectRole.ValueKind
-	64, // 51: aster.identity.v1.ApplicationProjectGrant.role:type_name -> aster.identity.v1.ApplicationProjectRole
-	6,  // 52: aster.identity.v1.AgentTools.ToolsItemValue.value:type_name -> aster.identity.v1.AgentTools.ToolsItemValue.ValueKind
-	34, // 53: aster.identity.v1.AgentDetail.Fields2Value.skills:type_name -> aster.identity.v1.AgentSkill
-	35, // 54: aster.identity.v1.AgentDetail.Fields2Value.mcp:type_name -> aster.identity.v1.AgentTools
-	41, // 55: aster.identity.v1.OrganizationDirectory.DepartmentsItemValue.organizationDepartmentDefinition:type_name -> aster.identity.v1.OrganizationDepartmentDefinition
-	75, // 56: aster.identity.v1.OrganizationDirectory.DepartmentsItemValue.fields2:type_name -> aster.identity.v1.OrganizationDirectory.DepartmentsItemValue.Fields2Value
-	57, // 57: aster.identity.v1.TenantMember.ProfileValue.tenantMemberProfile:type_name -> aster.identity.v1.TenantMemberProfile
-	58, // [58:58] is the sub-list for method output_type
-	58, // [58:58] is the sub-list for method input_type
-	58, // [58:58] is the sub-list for extension type_name
-	58, // [58:58] is the sub-list for extension extendee
-	0,  // [0:58] is the sub-list for field type_name
+	20, // 4: aster.identity.v1.AgentRun.status:type_name -> aster.identity.v1.AgentRunStatus
+	24, // 5: aster.identity.v1.AgentRun.plan:type_name -> aster.identity.v1.AgentRunPlan
+	70, // 6: aster.identity.v1.AgentRun.pendingQuestion:type_name -> aster.identity.v1.AgentRun.PendingQuestionValue
+	4,  // 7: aster.identity.v1.AgentRun.allowedActions:type_name -> aster.identity.v1.AgentRun.ActionKind
+	5,  // 8: aster.identity.v1.AgentPlanStep.status:type_name -> aster.identity.v1.AgentPlanStep.StatusKind
+	23, // 9: aster.identity.v1.AgentRunPlan.steps:type_name -> aster.identity.v1.AgentPlanStep
+	22, // 10: aster.identity.v1.AgentRunPage.items:type_name -> aster.identity.v1.AgentRun
+	27, // 11: aster.identity.v1.AgentRunActivityPage.items:type_name -> aster.identity.v1.AgentRunActivity
+	6,  // 12: aster.identity.v1.AgentRunActivity.kind:type_name -> aster.identity.v1.AgentRunActivity.KindKind
+	7,  // 13: aster.identity.v1.AgentRunActivity.origin:type_name -> aster.identity.v1.AgentRunActivity.OriginKind
+	20, // 14: aster.identity.v1.AgentRunActivity.status:type_name -> aster.identity.v1.AgentRunStatus
+	23, // 15: aster.identity.v1.AgentRunActivity.steps:type_name -> aster.identity.v1.AgentPlanStep
+	18, // 16: aster.identity.v1.AgentRuntimeResult.agentMutation:type_name -> aster.identity.v1.AgentMutation
+	71, // 17: aster.identity.v1.AgentRuntimeResult.fields2:type_name -> aster.identity.v1.AgentRuntimeResult.Fields2Value
+	29, // 18: aster.identity.v1.AgentRevocation.agentRuntimeResult:type_name -> aster.identity.v1.AgentRuntimeResult
+	29, // 19: aster.identity.v1.AgentIssuedRuntime.agentRuntimeResult:type_name -> aster.identity.v1.AgentRuntimeResult
+	72, // 20: aster.identity.v1.AgentIssuedRuntime.fields2:type_name -> aster.identity.v1.AgentIssuedRuntime.Fields2Value
+	29, // 21: aster.identity.v1.AgentRuntime.agentRuntimeResult:type_name -> aster.identity.v1.AgentRuntimeResult
+	73, // 22: aster.identity.v1.AgentRuntime.fields2:type_name -> aster.identity.v1.AgentRuntime.Fields2Value
+	32, // 23: aster.identity.v1.AgentRuntimes.items:type_name -> aster.identity.v1.AgentRuntime
+	74, // 24: aster.identity.v1.AgentTools.tools:type_name -> aster.identity.v1.AgentTools.ToolsItemValue
+	38, // 25: aster.identity.v1.AgentConfigInput.skills:type_name -> aster.identity.v1.AgentSkill
+	39, // 26: aster.identity.v1.AgentConfigInput.mcp:type_name -> aster.identity.v1.AgentTools
+	18, // 27: aster.identity.v1.AgentPublication.agentMutation:type_name -> aster.identity.v1.AgentMutation
+	75, // 28: aster.identity.v1.AgentPublication.fields2:type_name -> aster.identity.v1.AgentPublication.Fields2Value
+	41, // 29: aster.identity.v1.AgentSummary.agentPublication:type_name -> aster.identity.v1.AgentPublication
+	76, // 30: aster.identity.v1.AgentSummary.fields2:type_name -> aster.identity.v1.AgentSummary.Fields2Value
+	42, // 31: aster.identity.v1.AgentDetail.agentSummary:type_name -> aster.identity.v1.AgentSummary
+	77, // 32: aster.identity.v1.AgentDetail.fields2:type_name -> aster.identity.v1.AgentDetail.Fields2Value
+	42, // 33: aster.identity.v1.AgentList.items:type_name -> aster.identity.v1.AgentSummary
+	78, // 34: aster.identity.v1.OrganizationDepartmentDefinition.parentKey:type_name -> aster.identity.v1.OrganizationDepartmentDefinition.ParentKeyValue
+	83, // 35: aster.identity.v1.OrganizationDepartmentDefinition.memberIds:type_name -> aster.common.v1.Id
+	45, // 36: aster.identity.v1.OrganizationDirectoryInput.departments:type_name -> aster.identity.v1.OrganizationDepartmentDefinition
+	48, // 37: aster.identity.v1.OrganizationDirectoryInput.reportingLines:type_name -> aster.identity.v1.OrganizationReportingLines
+	79, // 38: aster.identity.v1.OrganizationDirectory.departments:type_name -> aster.identity.v1.OrganizationDirectory.DepartmentsItemValue
+	48, // 39: aster.identity.v1.OrganizationDirectory.reportingLines:type_name -> aster.identity.v1.OrganizationReportingLines
+	49, // 40: aster.identity.v1.OrganizationReportingLines.value:type_name -> aster.identity.v1.OrganizationReportingLine
+	56, // 41: aster.identity.v1.IssuedMemberAccessToken.memberAccessToken:type_name -> aster.identity.v1.MemberAccessToken
+	81, // 42: aster.identity.v1.IssuedMemberAccessToken.fields2:type_name -> aster.identity.v1.IssuedMemberAccessToken.Fields2Value
+	9,  // 43: aster.identity.v1.TenantMemberKind.value:type_name -> aster.identity.v1.TenantMemberKind.ValueKind
+	58, // 44: aster.identity.v1.TenantMember.kind:type_name -> aster.identity.v1.TenantMemberKind
+	10, // 45: aster.identity.v1.TenantMember.status:type_name -> aster.identity.v1.TenantMember.StatusKind
+	11, // 46: aster.identity.v1.TenantMember.tenantRole:type_name -> aster.identity.v1.TenantMember.TenantRoleKind
+	82, // 47: aster.identity.v1.TenantMember.profile:type_name -> aster.identity.v1.TenantMember.ProfileValue
+	12, // 48: aster.identity.v1.ApplicationVisibility.value:type_name -> aster.identity.v1.ApplicationVisibility.ValueKind
+	62, // 49: aster.identity.v1.CreateApplication.visibility:type_name -> aster.identity.v1.ApplicationVisibility
+	84, // 50: aster.identity.v1.CreateApplication.scopes:type_name -> aster.identity.v1.ApplicationScopes
+	62, // 51: aster.identity.v1.Application.visibility:type_name -> aster.identity.v1.ApplicationVisibility
+	84, // 52: aster.identity.v1.Application.scopes:type_name -> aster.identity.v1.ApplicationScopes
+	84, // 53: aster.identity.v1.InstallApplication.scopes:type_name -> aster.identity.v1.ApplicationScopes
+	84, // 54: aster.identity.v1.ApplicationInstallation.authorizedScopes:type_name -> aster.identity.v1.ApplicationScopes
+	66, // 55: aster.identity.v1.ApplicationInstallationCredential.installation:type_name -> aster.identity.v1.ApplicationInstallation
+	13, // 56: aster.identity.v1.ApplicationProjectRole.value:type_name -> aster.identity.v1.ApplicationProjectRole.ValueKind
+	68, // 57: aster.identity.v1.ApplicationProjectGrant.role:type_name -> aster.identity.v1.ApplicationProjectRole
+	8,  // 58: aster.identity.v1.AgentTools.ToolsItemValue.value:type_name -> aster.identity.v1.AgentTools.ToolsItemValue.ValueKind
+	38, // 59: aster.identity.v1.AgentDetail.Fields2Value.skills:type_name -> aster.identity.v1.AgentSkill
+	39, // 60: aster.identity.v1.AgentDetail.Fields2Value.mcp:type_name -> aster.identity.v1.AgentTools
+	45, // 61: aster.identity.v1.OrganizationDirectory.DepartmentsItemValue.organizationDepartmentDefinition:type_name -> aster.identity.v1.OrganizationDepartmentDefinition
+	80, // 62: aster.identity.v1.OrganizationDirectory.DepartmentsItemValue.fields2:type_name -> aster.identity.v1.OrganizationDirectory.DepartmentsItemValue.Fields2Value
+	61, // 63: aster.identity.v1.TenantMember.ProfileValue.tenantMemberProfile:type_name -> aster.identity.v1.TenantMemberProfile
+	64, // [64:64] is the sub-list for method output_type
+	64, // [64:64] is the sub-list for method input_type
+	64, // [64:64] is the sub-list for extension type_name
+	64, // [64:64] is the sub-list for extension extendee
+	0,  // [0:64] is the sub-list for field type_name
 }
 
 func init() { file_business_identity_v1_models_proto_init() }
@@ -5768,25 +6184,25 @@ func file_business_identity_v1_models_proto_init() {
 	file_business_identity_v1_models_proto_msgTypes[10].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[11].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[12].OneofWrappers = []any{}
-	file_business_identity_v1_models_proto_msgTypes[18].OneofWrappers = []any{}
-	file_business_identity_v1_models_proto_msgTypes[19].OneofWrappers = []any{}
+	file_business_identity_v1_models_proto_msgTypes[13].OneofWrappers = []any{}
+	file_business_identity_v1_models_proto_msgTypes[14].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[20].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[21].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[22].OneofWrappers = []any{}
+	file_business_identity_v1_models_proto_msgTypes[23].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[24].OneofWrappers = []any{}
-	file_business_identity_v1_models_proto_msgTypes[29].OneofWrappers = []any{}
-	file_business_identity_v1_models_proto_msgTypes[30].OneofWrappers = []any{}
+	file_business_identity_v1_models_proto_msgTypes[26].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[31].OneofWrappers = []any{}
+	file_business_identity_v1_models_proto_msgTypes[32].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[33].OneofWrappers = []any{}
-	file_business_identity_v1_models_proto_msgTypes[34].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[35].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[36].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[37].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[38].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[39].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[40].OneofWrappers = []any{}
+	file_business_identity_v1_models_proto_msgTypes[41].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[42].OneofWrappers = []any{}
-	file_business_identity_v1_models_proto_msgTypes[43].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[44].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[45].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[46].OneofWrappers = []any{}
@@ -5804,19 +6220,22 @@ func file_business_identity_v1_models_proto_init() {
 	file_business_identity_v1_models_proto_msgTypes[58].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[59].OneofWrappers = []any{}
 	file_business_identity_v1_models_proto_msgTypes[60].OneofWrappers = []any{}
-	file_business_identity_v1_models_proto_msgTypes[61].OneofWrappers = []any{
+	file_business_identity_v1_models_proto_msgTypes[61].OneofWrappers = []any{}
+	file_business_identity_v1_models_proto_msgTypes[62].OneofWrappers = []any{}
+	file_business_identity_v1_models_proto_msgTypes[63].OneofWrappers = []any{}
+	file_business_identity_v1_models_proto_msgTypes[64].OneofWrappers = []any{
 		(*OrganizationDepartmentDefinition_ParentKeyValue_Id)(nil),
 		(*OrganizationDepartmentDefinition_ParentKeyValue_Case2)(nil),
 	}
-	file_business_identity_v1_models_proto_msgTypes[63].OneofWrappers = []any{}
-	file_business_identity_v1_models_proto_msgTypes[64].OneofWrappers = []any{}
+	file_business_identity_v1_models_proto_msgTypes[66].OneofWrappers = []any{}
+	file_business_identity_v1_models_proto_msgTypes[67].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_business_identity_v1_models_proto_rawDesc), len(file_business_identity_v1_models_proto_rawDesc)),
-			NumEnums:      12,
-			NumMessages:   66,
+			NumEnums:      14,
+			NumMessages:   69,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
