@@ -105,6 +105,10 @@ service BusinessRecordsAPI {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/record-recycle-bin/{recordId}:restore" body: "body" };
     option (aster.common.v1.operation) = { id: "restoreRecordFromRecycleBin" status: 200 };
   }
+  rpc CopyRecord(CopyRecordRequest) returns (CopyRecordResult) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:copy" body: "body" };
+    option (aster.common.v1.operation) = { id: "copyRecord" status: 201 };
+  }
   rpc ArchiveRecord(ArchiveRecordRequest) returns (WorkItemSnapshot) {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:archive" body: "body" };
     option (aster.common.v1.operation) = { id: "archiveRecord" status: 200 request_component: "ScopedWorkItemRevision" response_component: "WorkItemResult" };
@@ -256,6 +260,13 @@ message RestoreRecordFromRecycleBinRequest {
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
   optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
   RecordRecycleBinRestoreInput body = 3;
+}
+
+message CopyRecordRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  optional string idempotencyKey = 3 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER description: "Retry identifier scoped to the acting member and the project. Reuse the same payload for retries." } alias: "Id" }];
+  CopyRecordInput body = 4;
 }
 
 message ArchiveRecordRequest {

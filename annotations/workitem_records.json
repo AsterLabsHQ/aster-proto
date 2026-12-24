@@ -1198,6 +1198,47 @@
       }
     }
   },
+  "copyRecord": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Copy a work item",
+    "description": "Creates a new item of the same type from the readable values of the source, with the rules, defaults and events of createRecord. Fields that the caller cannot read are left out without a hint. The copy starts at the beginning of the current workflow. It has no comments, history, relations, dependencies, work time or files. Role assignments are copied for administrators of the project; other callers get the role defaults. An archived item can be copied. The copy of a subtask stays under the parent when that is active and readable.\nWith includeSubtasks, all copies are created together or not at all. More than 100 readable subtasks return copy_subtask_limit_exceeded (400).",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
+      "415": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The copy, or the original result projected through current permissions for a repeated idempotent request.",
+      "headers": {
+        "X-Request-ID": {
+          "$ref": "#/components/headers/RequestId"
+        }
+      }
+    }
+  },
   "archiveRecord": {
     "tags": [
       "Records"

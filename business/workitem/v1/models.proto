@@ -794,6 +794,20 @@ message RecordGroup {
   optional StatusColorKind statusColor = 5 [(aster.common.v1.member) = { description: "Named color of the status in the published version of that workflow. Absent when no color was chosen." }];
 }
 
+message CopyRecordInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string title = 1 [(aster.common.v1.member) = { description: "The title of the source when omitted." }];
+  optional bool includeSubtasks = 2 [(aster.common.v1.member) = { description: "Also copy the readable subtasks at every level, at most 100." }];
+}
+
+message CopyRecordResult {
+  option (aster.common.v1.model) = { component: true };
+
+  WorkItemSnapshot item = 1 [(aster.common.v1.member) = { required: 1 }];
+  repeated aster.common.v1.Id droppedFieldIds = 2 [(aster.common.v1.member) = { required: 2 description: "Readable fields of the source or its subtasks with a value that was not copied completely, because the field, an option or a member is gone, or because the value is a file." rules: "{\"uniqueItems\":true}" }];
+}
+
 message RecordCapabilitiesInput {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
 
