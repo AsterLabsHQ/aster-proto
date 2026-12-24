@@ -164,6 +164,10 @@ func ValidateRecordTransitionTargetItem(x *RecordTransitionTargetItem) error {
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateRecordNodeReference(x *RecordNodeReference) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordNodeTarget(x *RecordNodeTarget) error { return sdk.Validate(x, false, true) }
+
 func ValidateRecordTransitionTarget(x *RecordTransitionTarget) error {
 	return sdk.Validate(x, false, true)
 }

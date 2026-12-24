@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: 376e8866e81a4efb9d79ffabadb78b0dc96eccdbef101605e63aa140c4e3e5d6
+// business/workitem/v1/models.proto sha256: 405c6f17775e64d2a6d37f17ba3e7c9cb42c1bd385aa7b29721ed2bbcf673e27
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -174,6 +174,15 @@ const RecordCapabilityItem_ACTION_EXPORT = v1.RecordCapabilityItem_ACTION_EXPORT
 
 var RecordCapabilityItem_ActionKind_name = v1.RecordCapabilityItem_ActionKind_name
 var RecordCapabilityItem_ActionKind_value = v1.RecordCapabilityItem_ActionKind_value
+
+type RecordNodeTarget_ActionKind = v1.RecordNodeTarget_ActionKind
+
+const RecordNodeTarget_ACTION_UNSPECIFIED = v1.RecordNodeTarget_ACTION_UNSPECIFIED
+const RecordNodeTarget_ACTION_CONFIRM = v1.RecordNodeTarget_ACTION_CONFIRM
+const RecordNodeTarget_ACTION_RETURN = v1.RecordNodeTarget_ACTION_RETURN
+
+var RecordNodeTarget_ActionKind_name = v1.RecordNodeTarget_ActionKind_name
+var RecordNodeTarget_ActionKind_value = v1.RecordNodeTarget_ActionKind_value
 
 type RecordBatchNodeActionItem_ActionKind = v1.RecordBatchNodeActionItem_ActionKind
 
@@ -373,6 +382,8 @@ type RecordCapabilityItem = v1.RecordCapabilityItem
 type RecordTransitionTargetsInput = v1.RecordTransitionTargetsInput
 type RecordTransitionTargets = v1.RecordTransitionTargets
 type RecordTransitionTargetItem = v1.RecordTransitionTargetItem
+type RecordNodeReference = v1.RecordNodeReference
+type RecordNodeTarget = v1.RecordNodeTarget
 type RecordTransitionTarget = v1.RecordTransitionTarget
 type RecordBatchNodeActionInput = v1.RecordBatchNodeActionInput
 type RecordBatchNodeActionItem = v1.RecordBatchNodeActionItem
