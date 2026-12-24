@@ -401,7 +401,7 @@ message NotificationContent {
   optional string errorReportUrl = 6 [(aster.common.v1.member) = { description: "API URL for downloading the error report of a finished bulk import when any rows failed or were skipped." rules: "{\"format\":\"uri-reference\"}" }];
   NotificationMetricDigest metricDigest = 7;
   repeated NotificationAction actions = 8 [(aster.common.v1.member) = { description: "Available actions for the referenced active node attempt under the recipient's current permissions." rules: "{\"minItems\":1}" }];
-  NotificationWorkItem workItem = 9 [(aster.common.v1.member) = { description: "The work item of the notification, only in the inbox. With kind, eventType, statusChange and importResult, a client can write the notice in its own language. Omitted for a deleted work item that the recipient cannot view in the recycle bin." }];
+  NotificationWorkItem workItem = 9 [(aster.common.v1.member) = { description: "The work item of the notification, only in the inbox. With kind, eventType, statusChange and importResult, a client can write the notice in its own language. Omitted for a deleted work item that the recipient cannot view in the recycle bin, and for automation_work_item, because the rule defines what its notice shows." }];
   NotificationStatusChange statusChange = 10 [(aster.common.v1.member) = { description: "Present for work_item.status_changed in the inbox." }];
   NotificationImportResult importResult = 11 [(aster.common.v1.member) = { description: "Present for record_import_completed." }];
 }
