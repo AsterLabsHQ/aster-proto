@@ -64,6 +64,8 @@ func ValidateRestoreRecordFromRecycleBinRequest(x *RestoreRecordFromRecycleBinRe
 	return x.ValidateAll()
 }
 
+func ValidateCopyRecordRequest(x *CopyRecordRequest) error { return x.ValidateAll() }
+
 func ValidateArchiveRecordRequest(x *ArchiveRecordRequest) error { return x.ValidateAll() }
 
 func ValidateRestoreRecordRequest(x *RestoreRecordRequest) error { return x.ValidateAll() }

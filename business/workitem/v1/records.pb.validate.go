@@ -188,6 +188,14 @@ func (x *RestoreRecordFromRecycleBinRequest) ValidateAll() error {
 	return sdk.Validate(x, true, true)
 }
 
+func (x *CopyRecordRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *CopyRecordRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
 func (x *ArchiveRecordRequest) Validate() error {
 	return sdk.Validate(x, true, false)
 }

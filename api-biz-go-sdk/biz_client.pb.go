@@ -6868,6 +6868,22 @@ func (c *Client) RestoreRecordFromRecycleBin(ctx context.Context, in *workitem.R
 	return out, nil
 }
 
+// CopyRecord invokes POST /open/v1/projects/{projectId}/records/{recordId}:copy.
+func (c *Client) CopyRecord(ctx context.Context, in *workitem.CopyRecordRequest, opts ...CallOption) (*workitem.CopyRecordResult, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.CopyRecordResult)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPICopyRecord, Method: "POST", Path: "/open/v1/projects/{projectId}/records/{recordId}:copy", Status: 201,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ArchiveRecord invokes POST /open/v1/projects/{projectId}/records/{recordId}:archive.
 func (c *Client) ArchiveRecord(ctx context.Context, in *workitem.ArchiveRecordRequest, opts ...CallOption) (*workitem.WorkItemSnapshot, error) {
 	if err := in.Validate(); err != nil {

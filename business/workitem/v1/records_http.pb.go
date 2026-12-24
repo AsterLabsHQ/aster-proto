@@ -23,6 +23,7 @@ const OperationBusinessRecordsAPIApplyRecordWorkflowMigration = "/aster.workitem
 const OperationBusinessRecordsAPIArchiveRecord = "/aster.workitem.v1.RecordsAPI/ArchiveRecord"
 const OperationBusinessRecordsAPICancelRecordBatch = "/aster.workitem.v1.RecordsAPI/CancelRecordBatch"
 const OperationBusinessRecordsAPICancelRecordExport = "/aster.workitem.v1.RecordsAPI/CancelRecordExport"
+const OperationBusinessRecordsAPICopyRecord = "/aster.workitem.v1.RecordsAPI/CopyRecord"
 const OperationBusinessRecordsAPICreateRecordBatch = "/aster.workitem.v1.RecordsAPI/CreateRecordBatch"
 const OperationBusinessRecordsAPICreateRecordExport = "/aster.workitem.v1.RecordsAPI/CreateRecordExport"
 const OperationBusinessRecordsAPIDeleteRecord = "/aster.workitem.v1.RecordsAPI/DeleteRecord"
@@ -53,6 +54,7 @@ type BusinessRecordsAPIHTTPServer interface {
 	ArchiveRecord(context.Context, *ArchiveRecordRequest) (*v1.WorkItemSnapshot, error)
 	CancelRecordBatch(context.Context, *CancelRecordBatchRequest) (*RecordBatch, error)
 	CancelRecordExport(context.Context, *CancelRecordExportRequest) (*RecordExport, error)
+	CopyRecord(context.Context, *CopyRecordRequest) (*CopyRecordResult, error)
 	CreateRecordBatch(context.Context, *CreateRecordBatchRequest) (*RecordBatch, error)
 	CreateRecordExport(context.Context, *CreateRecordExportRequest) (*RecordExport, error)
 	DeleteRecord(context.Context, *DeleteRecordRequest) (*emptypb.Empty, error)
@@ -104,6 +106,7 @@ func RegisterBusinessRecordsAPIHTTPServer(s *http.Server, srv BusinessRecordsAPI
 	r.Handle("GET", "/open/v1/projects/{projectId}/records/archived", _BusinessRecordsAPI_ListArchivedRecords0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/projects/{projectId}/record-recycle-bin", _BusinessRecordsAPI_ListRecordRecycleBin0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/record-recycle-bin/{recordId}:restore", _BusinessRecordsAPI_RestoreRecordFromRecycleBin0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:copy", _BusinessRecordsAPI_CopyRecord0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:archive", _BusinessRecordsAPI_ArchiveRecord0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:restore", _BusinessRecordsAPI_RestoreRecord0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/projects/{projectId}/records/{recordId}/history", _BusinessRecordsAPI_ListRecordHistory0_HTTP_Handler(srv))
@@ -641,6 +644,31 @@ func _BusinessRecordsAPI_RestoreRecordFromRecycleBin0_HTTP_Handler(srv BusinessR
 	}
 }
 
+func _BusinessRecordsAPI_CopyRecord0_HTTP_Handler(srv BusinessRecordsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in CopyRecordRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessRecordsAPICopyRecord)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CopyRecord(ctx, req.(*CopyRecordRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CopyRecordResult)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BusinessRecordsAPI_ArchiveRecord0_HTTP_Handler(srv BusinessRecordsAPIHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ArchiveRecordRequest
@@ -762,6 +790,7 @@ type BusinessRecordsAPIHTTPClient interface {
 	ArchiveRecord(ctx context.Context, req *ArchiveRecordRequest, opts ...http.CallOption) (rsp *v1.WorkItemSnapshot, err error)
 	CancelRecordBatch(ctx context.Context, req *CancelRecordBatchRequest, opts ...http.CallOption) (rsp *RecordBatch, err error)
 	CancelRecordExport(ctx context.Context, req *CancelRecordExportRequest, opts ...http.CallOption) (rsp *RecordExport, err error)
+	CopyRecord(ctx context.Context, req *CopyRecordRequest, opts ...http.CallOption) (rsp *CopyRecordResult, err error)
 	CreateRecordBatch(ctx context.Context, req *CreateRecordBatchRequest, opts ...http.CallOption) (rsp *RecordBatch, err error)
 	CreateRecordExport(ctx context.Context, req *CreateRecordExportRequest, opts ...http.CallOption) (rsp *RecordExport, err error)
 	DeleteRecord(ctx context.Context, req *DeleteRecordRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
@@ -856,6 +885,23 @@ func (c *BusinessRecordsAPIHTTPClientImpl) CancelRecordExport(ctx context.Contex
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessRecordsAPIHTTPClientImpl) CopyRecord(ctx context.Context, in *CopyRecordRequest, opts ...http.CallOption) (*CopyRecordResult, error) {
+	var out CopyRecordResult
+	pattern := "/open/v1/projects/{projectId}/records/{recordId}:copy"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPICopyRecord),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

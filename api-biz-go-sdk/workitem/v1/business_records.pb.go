@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/records.proto sha256: d190ea7b7f431351373e859e10330a5d96657b5736471a4e6b8ab0d0c3ad94ce
+// business/workitem/v1/records.proto sha256: dbbb17eed1d1784f1a8736e67e01c55b1c08bd51a38ccfc4e2c70489c0e97907
 // source: api-biz-go-sdk/workitem/v1/business_records.proto
 
 package workitemv1
@@ -56,6 +56,7 @@ type DeleteRecordRequest = v1.DeleteRecordRequest
 type ListArchivedRecordsRequest = v1.ListArchivedRecordsRequest
 type ListRecordRecycleBinRequest = v1.ListRecordRecycleBinRequest
 type RestoreRecordFromRecycleBinRequest = v1.RestoreRecordFromRecycleBinRequest
+type CopyRecordRequest = v1.CopyRecordRequest
 type ArchiveRecordRequest = v1.ArchiveRecordRequest
 type RestoreRecordRequest = v1.RestoreRecordRequest
 type ListRecordHistoryRequest = v1.ListRecordHistoryRequest
