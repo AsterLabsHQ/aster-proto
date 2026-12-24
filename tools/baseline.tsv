@@ -6,8 +6,8 @@ POST	/oauth/token	issueApplicationAccessToken	identity	false	true	16	[]	1612670d
 GET	/open/v1/account	getAccountCenter	identity	true	false	1	[]	e85bea946c6edf9706f925823a061962085dae1220cb1dfaaf17f3462d0926be
 GET	/open/v1/account/enter	getAccountEnter	identity	true	false	1	[]	83352875e3d672f77b1f126a83b946d980b2ea31a66064c33fe6a021fae2f17c
 POST	/open/v1/account/session	createAccountSession	identity	true	false	128	[]	cdca33f38ca5fd49c09c9f92bf9c92fba11f4119dadbf4cfcda70640deb03224
-GET	/open/v1/account/session	getAccountSession	identity	true	false	64	[]	1391aba9b44a00f5f143a54e1b6333e59e8203641122b19673c2a8432b00d0c1
-POST	/open/v1/account/session:renew	renewAccountSession	identity	true	false	64	[]	3913844fb500e1bc46e7972f671de067e8be8d131535abceb907536ffc499803
+GET	/open/v1/account/session	getAccountSession	identity	true	false	64	[]	49f8215d14cc574a7ef6f5fab579d0ea9ffaa9719d1b4a4ed4166b8af382d2fa
+POST	/open/v1/account/session:renew	renewAccountSession	identity	true	false	64	[]	0243cef34b903c6fd30f45df9bb72fbaa727b5580ec6f688fc3b6a06c1643bdc
 DELETE	/open/v1/account/session	deleteAccountSession	identity	true	false	64	[]	225f9f7d8880d6beb118624d8ababec89faeee18eabadbdad2286159afe5dee4
 GET	/open/v1/account/organizations	listAccountOrganizations	identity	true	false	64	[]	104b8c1d9fad470e3c30a63b08472e5a3ff0f4c9c51bcaf742727b8bfbcfac61
 PUT	/open/v1/account/password	changeAccountPassword	identity	true	false	64	[]	2c31bd0ca6c23530d30b1032e4f2087acb7c9a138e47867d146fe4adec2022ea

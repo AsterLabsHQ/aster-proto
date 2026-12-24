@@ -465,7 +465,7 @@ message MemberSession {
   optional string expiresAt = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"format\":\"date-time\"}" }];
   optional string csrfToken = 6 [(aster.common.v1.member) = { required: 6 }];
   optional string renewableUntil = 7 [(aster.common.v1.member) = { required: 7 description: "A renewal cannot move expiresAt past this time. The member then has to sign in again." rules: "{\"format\":\"date-time\"}" }];
-  optional string login = 8 [(aster.common.v1.member) = { description: "The login name of the account. It is absent when the account cannot sign in with a password." }];
+  optional string login = 8 [(aster.common.v1.member) = { description: "The name that the account signs in with. It is absent when the account has none." }];
 }
 
 message MemberLoginName {

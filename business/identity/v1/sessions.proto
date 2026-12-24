@@ -126,7 +126,7 @@ message GetAccountSessionReply {
   optional string expiresAt = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"date-time\"}" }];
   optional string csrfToken = 4 [(aster.common.v1.member) = { required: 4 }];
   optional string renewableUntil = 5 [(aster.common.v1.member) = { required: 5 description: "A renewal cannot move expiresAt past this time. The person then has to sign in again." rules: "{\"format\":\"date-time\"}" }];
-  optional string login = 6 [(aster.common.v1.member) = { description: "The login name of the account. It is absent when the account cannot sign in with a password." }];
+  optional string login = 6 [(aster.common.v1.member) = { description: "The name that the account signs in with. It is absent when the account has none." }];
 }
 
 message RenewAccountSessionRequest {
@@ -139,7 +139,7 @@ message RenewAccountSessionReply {
   optional string expiresAt = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"date-time\"}" }];
   optional string csrfToken = 4 [(aster.common.v1.member) = { required: 4 }];
   optional string renewableUntil = 5 [(aster.common.v1.member) = { required: 5 description: "A renewal cannot move expiresAt past this time. The person then has to sign in again." rules: "{\"format\":\"date-time\"}" }];
-  optional string login = 6 [(aster.common.v1.member) = { description: "The login name of the account. It is absent when the account cannot sign in with a password." }];
+  optional string login = 6 [(aster.common.v1.member) = { description: "The name that the account signs in with. It is absent when the account has none." }];
 }
 
 message DeleteAccountSessionRequest {
