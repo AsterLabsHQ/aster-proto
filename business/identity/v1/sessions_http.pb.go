@@ -28,6 +28,7 @@ const OperationSessionsAPICompleteAccountPasswordSetup = "/aster.identity.v1.Ses
 const OperationSessionsAPICompleteConnectionSignIn = "/aster.identity.v1.SessionsAPI/CompleteConnectionSignIn"
 const OperationSessionsAPICompleteOrganizationSignIn = "/aster.identity.v1.SessionsAPI/CompleteOrganizationSignIn"
 const OperationSessionsAPICompletePasswordSetup = "/aster.identity.v1.SessionsAPI/CompletePasswordSetup"
+const OperationSessionsAPICreateAccountOrganization = "/aster.identity.v1.SessionsAPI/CreateAccountOrganization"
 const OperationSessionsAPICreateAccountSession = "/aster.identity.v1.SessionsAPI/CreateAccountSession"
 const OperationSessionsAPICreateAccountSessionByCode = "/aster.identity.v1.SessionsAPI/CreateAccountSessionByCode"
 const OperationSessionsAPICreateIdentityConnection = "/aster.identity.v1.SessionsAPI/CreateIdentityConnection"
@@ -42,8 +43,10 @@ const OperationSessionsAPIEndOwnSession = "/aster.identity.v1.SessionsAPI/EndOwn
 const OperationSessionsAPIGetAccountCenter = "/aster.identity.v1.SessionsAPI/GetAccountCenter"
 const OperationSessionsAPIGetAccountEnter = "/aster.identity.v1.SessionsAPI/GetAccountEnter"
 const OperationSessionsAPIGetAccountSession = "/aster.identity.v1.SessionsAPI/GetAccountSession"
+const OperationSessionsAPIGetAccountSignInOptions = "/aster.identity.v1.SessionsAPI/GetAccountSignInOptions"
 const OperationSessionsAPIGetIdentityConnection = "/aster.identity.v1.SessionsAPI/GetIdentityConnection"
 const OperationSessionsAPIGetMemberSession = "/aster.identity.v1.SessionsAPI/GetMemberSession"
+const OperationSessionsAPIGetPlatformSettings = "/aster.identity.v1.SessionsAPI/GetPlatformSettings"
 const OperationSessionsAPIGetSignInMethods = "/aster.identity.v1.SessionsAPI/GetSignInMethods"
 const OperationSessionsAPIGetSignInPolicy = "/aster.identity.v1.SessionsAPI/GetSignInPolicy"
 const OperationSessionsAPIInspectAccountInvitation = "/aster.identity.v1.SessionsAPI/InspectAccountInvitation"
@@ -58,6 +61,7 @@ const OperationSessionsAPIListIdentityConnections = "/aster.identity.v1.Sessions
 const OperationSessionsAPIListOwnIdentityLinks = "/aster.identity.v1.SessionsAPI/ListOwnIdentityLinks"
 const OperationSessionsAPIListOwnSessions = "/aster.identity.v1.SessionsAPI/ListOwnSessions"
 const OperationSessionsAPILogoutMemberSession = "/aster.identity.v1.SessionsAPI/LogoutMemberSession"
+const OperationSessionsAPIRegisterAccount = "/aster.identity.v1.SessionsAPI/RegisterAccount"
 const OperationSessionsAPIRemoveOwnIdentityLink = "/aster.identity.v1.SessionsAPI/RemoveOwnIdentityLink"
 const OperationSessionsAPIRenewAccountSession = "/aster.identity.v1.SessionsAPI/RenewAccountSession"
 const OperationSessionsAPIRenewMemberSession = "/aster.identity.v1.SessionsAPI/RenewMemberSession"
@@ -68,6 +72,7 @@ const OperationSessionsAPIStartOrganizationSignIn = "/aster.identity.v1.Sessions
 const OperationSessionsAPIStartOwnIdentityLink = "/aster.identity.v1.SessionsAPI/StartOwnIdentityLink"
 const OperationSessionsAPITestIdentityConnection = "/aster.identity.v1.SessionsAPI/TestIdentityConnection"
 const OperationSessionsAPIUpdateIdentityConnection = "/aster.identity.v1.SessionsAPI/UpdateIdentityConnection"
+const OperationSessionsAPIUpdatePlatformSettings = "/aster.identity.v1.SessionsAPI/UpdatePlatformSettings"
 const OperationSessionsAPIUpdateSignInPolicy = "/aster.identity.v1.SessionsAPI/UpdateSignInPolicy"
 
 type SessionsAPIHTTPServer interface {
@@ -80,6 +85,7 @@ type SessionsAPIHTTPServer interface {
 	CompleteConnectionSignIn(context.Context, *CompleteConnectionSignInRequest) (*emptypb.Empty, error)
 	CompleteOrganizationSignIn(context.Context, *CompleteOrganizationSignInRequest) (*emptypb.Empty, error)
 	CompletePasswordSetup(context.Context, *CompletePasswordSetupRequest) (*emptypb.Empty, error)
+	CreateAccountOrganization(context.Context, *CreateAccountOrganizationRequest) (*CreateAccountOrganizationReply, error)
 	CreateAccountSession(context.Context, *CreateAccountSessionRequest) (*emptypb.Empty, error)
 	CreateAccountSessionByCode(context.Context, *CreateAccountSessionByCodeRequest) (*emptypb.Empty, error)
 	CreateIdentityConnection(context.Context, *CreateIdentityConnectionRequest) (*IdentityConnection, error)
@@ -94,8 +100,10 @@ type SessionsAPIHTTPServer interface {
 	GetAccountCenter(context.Context, *GetAccountCenterRequest) (*httpbody.HttpBody, error)
 	GetAccountEnter(context.Context, *GetAccountEnterRequest) (*httpbody.HttpBody, error)
 	GetAccountSession(context.Context, *GetAccountSessionRequest) (*GetAccountSessionReply, error)
+	GetAccountSignInOptions(context.Context, *GetAccountSignInOptionsRequest) (*GetAccountSignInOptionsReply, error)
 	GetIdentityConnection(context.Context, *GetIdentityConnectionRequest) (*IdentityConnection, error)
 	GetMemberSession(context.Context, *GetMemberSessionRequest) (*MemberSession, error)
+	GetPlatformSettings(context.Context, *GetPlatformSettingsRequest) (*PlatformSettings, error)
 	GetSignInMethods(context.Context, *GetSignInMethodsRequest) (*GetSignInMethodsReply, error)
 	GetSignInPolicy(context.Context, *GetSignInPolicyRequest) (*SignInPolicy, error)
 	InspectAccountInvitation(context.Context, *InspectAccountInvitationRequest) (*InvitationInspection, error)
@@ -110,6 +118,7 @@ type SessionsAPIHTTPServer interface {
 	ListOwnIdentityLinks(context.Context, *ListOwnIdentityLinksRequest) (*ListOwnIdentityLinksReply, error)
 	ListOwnSessions(context.Context, *ListOwnSessionsRequest) (*ListOwnSessionsReply, error)
 	LogoutMemberSession(context.Context, *LogoutMemberSessionRequest) (*emptypb.Empty, error)
+	RegisterAccount(context.Context, *RegisterAccountRequest) (*emptypb.Empty, error)
 	RemoveOwnIdentityLink(context.Context, *RemoveOwnIdentityLinkRequest) (*emptypb.Empty, error)
 	RenewAccountSession(context.Context, *RenewAccountSessionRequest) (*RenewAccountSessionReply, error)
 	RenewMemberSession(context.Context, *RenewMemberSessionRequest) (*MemberSession, error)
@@ -120,6 +129,7 @@ type SessionsAPIHTTPServer interface {
 	StartOwnIdentityLink(context.Context, *StartOwnIdentityLinkRequest) (*ConnectionStart, error)
 	TestIdentityConnection(context.Context, *TestIdentityConnectionRequest) (*ConnectionStart, error)
 	UpdateIdentityConnection(context.Context, *UpdateIdentityConnectionRequest) (*IdentityConnection, error)
+	UpdatePlatformSettings(context.Context, *UpdatePlatformSettingsRequest) (*PlatformSettings, error)
 	UpdateSignInPolicy(context.Context, *UpdateSignInPolicyRequest) (*SignInPolicy, error)
 }
 
@@ -127,17 +137,20 @@ func RegisterSessionsAPIHTTPServer(s *http.Server, srv SessionsAPIHTTPServer) {
 	r := s.Route("/")
 	r.Handle("GET", "/open/v1/account", _SessionsAPI_GetAccountCenter0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/account/enter", _SessionsAPI_GetAccountEnter0_HTTP_Handler(srv))
+	r.Handle("GET", "/open/v1/account/sign-in-options", _SessionsAPI_GetAccountSignInOptions0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/account/session", _SessionsAPI_CreateAccountSession0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/account/session", _SessionsAPI_GetAccountSession0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/account/session:renew", _SessionsAPI_RenewAccountSession0_HTTP_Handler(srv))
 	r.Handle("DELETE", "/open/v1/account/session", _SessionsAPI_DeleteAccountSession0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/account/organizations", _SessionsAPI_ListAccountOrganizations0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/account/organizations", _SessionsAPI_CreateAccountOrganization0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/account/enter:issue", _SessionsAPI_IssueOrganizationSignInTicket0_HTTP_Handler(srv))
 	r.Handle("PUT", "/open/v1/account/password", _SessionsAPI_ChangeAccountPassword0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/account/password-setup:inspect", _SessionsAPI_InspectAccountPasswordSetup0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/account/password-setup:complete", _SessionsAPI_CompleteAccountPasswordSetup0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/account/verification-codes", _SessionsAPI_RequestVerificationCode0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/account/session:by-code", _SessionsAPI_CreateAccountSessionByCode0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/account:register", _SessionsAPI_RegisterAccount0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/account/password:reset", _SessionsAPI_ResetAccountPassword0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/account/contacts", _SessionsAPI_ListAccountContacts0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/account/contacts", _SessionsAPI_AddAccountContact0_HTTP_Handler(srv))
@@ -146,6 +159,8 @@ func RegisterSessionsAPIHTTPServer(s *http.Server, srv SessionsAPIHTTPServer) {
 	r.Handle("GET", "/open/v1/account/invitations", _SessionsAPI_ListAccountInvitations0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/account/invitations/{invitationId}:accept", _SessionsAPI_AcceptAccountInvitation0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/account/invitations/{invitationId}:decline", _SessionsAPI_DeclineAccountInvitation0_HTTP_Handler(srv))
+	r.Handle("GET", "/open/v1/platform/settings", _SessionsAPI_GetPlatformSettings0_HTTP_Handler(srv))
+	r.Handle("PUT", "/open/v1/platform/settings", _SessionsAPI_UpdatePlatformSettings0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/auth/enter", _SessionsAPI_StartOrganizationSignIn0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/auth/enter:complete", _SessionsAPI_CompleteOrganizationSignIn0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/auth/methods", _SessionsAPI_GetSignInMethods0_HTTP_Handler(srv))
@@ -212,6 +227,25 @@ func _SessionsAPI_GetAccountEnter0_HTTP_Handler(srv SessionsAPIHTTPServer) func(
 		}
 		reply := out.(*httpbody.HttpBody)
 		return ctx.Blob(200, http.BodyContentType(reply), reply.GetData())
+	}
+}
+
+func _SessionsAPI_GetAccountSignInOptions0_HTTP_Handler(srv SessionsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetAccountSignInOptionsRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSessionsAPIGetAccountSignInOptions)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetAccountSignInOptions(ctx, req.(*GetAccountSignInOptionsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GetAccountSignInOptionsReply)
+		return ctx.Result(200, reply)
 	}
 }
 
@@ -309,6 +343,28 @@ func _SessionsAPI_ListAccountOrganizations0_HTTP_Handler(srv SessionsAPIHTTPServ
 			return err
 		}
 		reply := out.(*ListAccountOrganizationsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SessionsAPI_CreateAccountOrganization0_HTTP_Handler(srv SessionsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in CreateAccountOrganizationRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSessionsAPICreateAccountOrganization)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CreateAccountOrganization(ctx, req.(*CreateAccountOrganizationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CreateAccountOrganizationReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -435,6 +491,28 @@ func _SessionsAPI_CreateAccountSessionByCode0_HTTP_Handler(srv SessionsAPIHTTPSe
 		http.SetOperation(ctx, OperationSessionsAPICreateAccountSessionByCode)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.CreateAccountSessionByCode(ctx, req.(*CreateAccountSessionByCodeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*emptypb.Empty)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SessionsAPI_RegisterAccount0_HTTP_Handler(srv SessionsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RegisterAccountRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSessionsAPIRegisterAccount)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RegisterAccount(ctx, req.(*RegisterAccountRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -611,6 +689,47 @@ func _SessionsAPI_DeclineAccountInvitation0_HTTP_Handler(srv SessionsAPIHTTPServ
 			return err
 		}
 		reply := out.(*emptypb.Empty)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SessionsAPI_GetPlatformSettings0_HTTP_Handler(srv SessionsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetPlatformSettingsRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSessionsAPIGetPlatformSettings)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetPlatformSettings(ctx, req.(*GetPlatformSettingsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PlatformSettings)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SessionsAPI_UpdatePlatformSettings0_HTTP_Handler(srv SessionsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in UpdatePlatformSettingsRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSessionsAPIUpdatePlatformSettings)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UpdatePlatformSettings(ctx, req.(*UpdatePlatformSettingsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PlatformSettings)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1236,6 +1355,7 @@ type SessionsAPIHTTPClient interface {
 	CompleteConnectionSignIn(ctx context.Context, req *CompleteConnectionSignInRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	CompleteOrganizationSignIn(ctx context.Context, req *CompleteOrganizationSignInRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	CompletePasswordSetup(ctx context.Context, req *CompletePasswordSetupRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	CreateAccountOrganization(ctx context.Context, req *CreateAccountOrganizationRequest, opts ...http.CallOption) (rsp *CreateAccountOrganizationReply, err error)
 	CreateAccountSession(ctx context.Context, req *CreateAccountSessionRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	CreateAccountSessionByCode(ctx context.Context, req *CreateAccountSessionByCodeRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	CreateIdentityConnection(ctx context.Context, req *CreateIdentityConnectionRequest, opts ...http.CallOption) (rsp *IdentityConnection, err error)
@@ -1250,8 +1370,10 @@ type SessionsAPIHTTPClient interface {
 	GetAccountCenter(ctx context.Context, req *GetAccountCenterRequest, opts ...http.CallOption) (rsp *httpbody.HttpBody, err error)
 	GetAccountEnter(ctx context.Context, req *GetAccountEnterRequest, opts ...http.CallOption) (rsp *httpbody.HttpBody, err error)
 	GetAccountSession(ctx context.Context, req *GetAccountSessionRequest, opts ...http.CallOption) (rsp *GetAccountSessionReply, err error)
+	GetAccountSignInOptions(ctx context.Context, req *GetAccountSignInOptionsRequest, opts ...http.CallOption) (rsp *GetAccountSignInOptionsReply, err error)
 	GetIdentityConnection(ctx context.Context, req *GetIdentityConnectionRequest, opts ...http.CallOption) (rsp *IdentityConnection, err error)
 	GetMemberSession(ctx context.Context, req *GetMemberSessionRequest, opts ...http.CallOption) (rsp *MemberSession, err error)
+	GetPlatformSettings(ctx context.Context, req *GetPlatformSettingsRequest, opts ...http.CallOption) (rsp *PlatformSettings, err error)
 	GetSignInMethods(ctx context.Context, req *GetSignInMethodsRequest, opts ...http.CallOption) (rsp *GetSignInMethodsReply, err error)
 	GetSignInPolicy(ctx context.Context, req *GetSignInPolicyRequest, opts ...http.CallOption) (rsp *SignInPolicy, err error)
 	InspectAccountInvitation(ctx context.Context, req *InspectAccountInvitationRequest, opts ...http.CallOption) (rsp *InvitationInspection, err error)
@@ -1266,6 +1388,7 @@ type SessionsAPIHTTPClient interface {
 	ListOwnIdentityLinks(ctx context.Context, req *ListOwnIdentityLinksRequest, opts ...http.CallOption) (rsp *ListOwnIdentityLinksReply, err error)
 	ListOwnSessions(ctx context.Context, req *ListOwnSessionsRequest, opts ...http.CallOption) (rsp *ListOwnSessionsReply, err error)
 	LogoutMemberSession(ctx context.Context, req *LogoutMemberSessionRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	RegisterAccount(ctx context.Context, req *RegisterAccountRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	RemoveOwnIdentityLink(ctx context.Context, req *RemoveOwnIdentityLinkRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	RenewAccountSession(ctx context.Context, req *RenewAccountSessionRequest, opts ...http.CallOption) (rsp *RenewAccountSessionReply, err error)
 	RenewMemberSession(ctx context.Context, req *RenewMemberSessionRequest, opts ...http.CallOption) (rsp *MemberSession, err error)
@@ -1276,6 +1399,7 @@ type SessionsAPIHTTPClient interface {
 	StartOwnIdentityLink(ctx context.Context, req *StartOwnIdentityLinkRequest, opts ...http.CallOption) (rsp *ConnectionStart, err error)
 	TestIdentityConnection(ctx context.Context, req *TestIdentityConnectionRequest, opts ...http.CallOption) (rsp *ConnectionStart, err error)
 	UpdateIdentityConnection(ctx context.Context, req *UpdateIdentityConnectionRequest, opts ...http.CallOption) (rsp *IdentityConnection, err error)
+	UpdatePlatformSettings(ctx context.Context, req *UpdatePlatformSettingsRequest, opts ...http.CallOption) (rsp *PlatformSettings, err error)
 	UpdateSignInPolicy(ctx context.Context, req *UpdateSignInPolicyRequest, opts ...http.CallOption) (rsp *SignInPolicy, err error)
 }
 
@@ -1428,6 +1552,23 @@ func (c *SessionsAPIHTTPClientImpl) CompletePasswordSetup(ctx context.Context, i
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSessionsAPICompletePasswordSetup),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SessionsAPIHTTPClientImpl) CreateAccountOrganization(ctx context.Context, in *CreateAccountOrganizationRequest, opts ...http.CallOption) (*CreateAccountOrganizationReply, error) {
+	var out CreateAccountOrganizationReply
+	pattern := "/open/v1/account/organizations"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSessionsAPICreateAccountOrganization),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
@@ -1665,6 +1806,22 @@ func (c *SessionsAPIHTTPClientImpl) GetAccountSession(ctx context.Context, in *G
 	return &out, nil
 }
 
+func (c *SessionsAPIHTTPClientImpl) GetAccountSignInOptions(ctx context.Context, in *GetAccountSignInOptionsRequest, opts ...http.CallOption) (*GetAccountSignInOptionsReply, error) {
+	var out GetAccountSignInOptionsReply
+	pattern := "/open/v1/account/sign-in-options"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSessionsAPIGetAccountSignInOptions),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *SessionsAPIHTTPClientImpl) GetIdentityConnection(ctx context.Context, in *GetIdentityConnectionRequest, opts ...http.CallOption) (*IdentityConnection, error) {
 	var out IdentityConnection
 	pattern := "/open/v1/tenant/identity-connections/{connectionId}"
@@ -1688,6 +1845,22 @@ func (c *SessionsAPIHTTPClientImpl) GetMemberSession(ctx context.Context, in *Ge
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationSessionsAPIGetMemberSession),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SessionsAPIHTTPClientImpl) GetPlatformSettings(ctx context.Context, in *GetPlatformSettingsRequest, opts ...http.CallOption) (*PlatformSettings, error) {
+	var out PlatformSettings
+	pattern := "/open/v1/platform/settings"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSessionsAPIGetPlatformSettings),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -1925,6 +2098,23 @@ func (c *SessionsAPIHTTPClientImpl) LogoutMemberSession(ctx context.Context, in 
 	return &out, nil
 }
 
+func (c *SessionsAPIHTTPClientImpl) RegisterAccount(ctx context.Context, in *RegisterAccountRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+	var out emptypb.Empty
+	pattern := "/open/v1/account:register"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSessionsAPIRegisterAccount),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *SessionsAPIHTTPClientImpl) RemoveOwnIdentityLink(ctx context.Context, in *RemoveOwnIdentityLinkRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
 	pattern := "/open/v1/me/identity-links/{connectionId}"
@@ -2080,6 +2270,23 @@ func (c *SessionsAPIHTTPClientImpl) UpdateIdentityConnection(ctx context.Context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSessionsAPIUpdateIdentityConnection),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "PUT", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SessionsAPIHTTPClientImpl) UpdatePlatformSettings(ctx context.Context, in *UpdatePlatformSettingsRequest, opts ...http.CallOption) (*PlatformSettings, error) {
+	var out PlatformSettings
+	pattern := "/open/v1/platform/settings"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSessionsAPIUpdatePlatformSettings),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "PUT", path, in.Body, &out, opts...)

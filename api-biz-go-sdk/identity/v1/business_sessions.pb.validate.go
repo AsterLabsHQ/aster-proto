@@ -207,3 +207,27 @@ func ValidateAcceptAccountInvitationRequest(x *AcceptAccountInvitationRequest) e
 func ValidateDeclineAccountInvitationRequest(x *DeclineAccountInvitationRequest) error {
 	return x.ValidateAll()
 }
+
+func ValidateGetAccountSignInOptionsRequest(x *GetAccountSignInOptionsRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateGetAccountSignInOptionsReply(x *GetAccountSignInOptionsReply) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateCreateAccountOrganizationRequest(x *CreateAccountOrganizationRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateCreateAccountOrganizationReply(x *CreateAccountOrganizationReply) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRegisterAccountRequest(x *RegisterAccountRequest) error { return x.ValidateAll() }
+
+func ValidateGetPlatformSettingsRequest(x *GetPlatformSettingsRequest) error { return x.ValidateAll() }
+
+func ValidateUpdatePlatformSettingsRequest(x *UpdatePlatformSettingsRequest) error {
+	return x.ValidateAll()
+}

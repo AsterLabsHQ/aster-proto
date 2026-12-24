@@ -165,3 +165,5 @@ func ValidateInvitationInspection(x *InvitationInspection) error { return sdk.Va
 func ValidateAccountInvitation(x *AccountInvitation) error { return sdk.Validate(x, false, true) }
 
 func ValidateAcceptedInvitation(x *AcceptedInvitation) error { return sdk.Validate(x, false, true) }
+
+func ValidatePlatformSettings(x *PlatformSettings) error { return sdk.Validate(x, false, true) }

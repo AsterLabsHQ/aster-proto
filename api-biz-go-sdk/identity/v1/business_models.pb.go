@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/identity/v1/models.proto sha256: 4958c9a8fdbb03e59e8075e03a9127ec7791a7248fbe42fd160e900e54cd8e62
+// business/identity/v1/models.proto sha256: 59df5e06d95105c9907774c8dc3c1bb9817c48bc345c602d0dae49069f60bc7d
 // source: api-biz-go-sdk/identity/v1/business_models.proto
 
 package identityv1
@@ -243,6 +243,7 @@ type TenantInvitation = v1.TenantInvitation
 type InvitationInspection = v1.InvitationInspection
 type AccountInvitation = v1.AccountInvitation
 type AcceptedInvitation = v1.AcceptedInvitation
+type PlatformSettings = v1.PlatformSettings
 type AgentRun_PendingQuestionValue = v1.AgentRun_PendingQuestionValue
 type AgentRuntimeResult_Fields2Value = v1.AgentRuntimeResult_Fields2Value
 type AgentIssuedRuntime_Fields2Value = v1.AgentIssuedRuntime_Fields2Value

@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/identity/v1/sessions.proto sha256: 04bc9df29b38c65d4d31766c75b732c6f7777e9f04522ddcb59056a5e44d6079
+// business/identity/v1/sessions.proto sha256: dccfeffbe2aa26a3393eb3e9147dcc4a4ac9c685dd2d9b63aba0584262956f22
 // source: api-biz-go-sdk/identity/v1/business_sessions.proto
 
 package identityv1
@@ -84,6 +84,13 @@ type ListAccountInvitationsRequest = v1.ListAccountInvitationsRequest
 type ListAccountInvitationsReply = v1.ListAccountInvitationsReply
 type AcceptAccountInvitationRequest = v1.AcceptAccountInvitationRequest
 type DeclineAccountInvitationRequest = v1.DeclineAccountInvitationRequest
+type GetAccountSignInOptionsRequest = v1.GetAccountSignInOptionsRequest
+type GetAccountSignInOptionsReply = v1.GetAccountSignInOptionsReply
+type CreateAccountOrganizationRequest = v1.CreateAccountOrganizationRequest
+type CreateAccountOrganizationReply = v1.CreateAccountOrganizationReply
+type RegisterAccountRequest = v1.RegisterAccountRequest
+type GetPlatformSettingsRequest = v1.GetPlatformSettingsRequest
+type UpdatePlatformSettingsRequest = v1.UpdatePlatformSettingsRequest
 type CreateAccountSessionRequest_BodyValue = v1.CreateAccountSessionRequest_BodyValue
 type ListAccountOrganizationsReply_ItemsItemValue = v1.ListAccountOrganizationsReply_ItemsItemValue
 type IssueOrganizationSignInTicketRequest_BodyValue = v1.IssueOrganizationSignInTicketRequest_BodyValue
@@ -106,6 +113,8 @@ type CreateAccountSessionByCodeRequest_BodyValue = v1.CreateAccountSessionByCode
 type ResetAccountPasswordRequest_BodyValue = v1.ResetAccountPasswordRequest_BodyValue
 type AddAccountContactRequest_BodyValue = v1.AddAccountContactRequest_BodyValue
 type InspectAccountInvitationRequest_BodyValue = v1.InspectAccountInvitationRequest_BodyValue
+type CreateAccountOrganizationRequest_BodyValue = v1.CreateAccountOrganizationRequest_BodyValue
+type RegisterAccountRequest_BodyValue = v1.RegisterAccountRequest_BodyValue
 
 var File_api_biz_go_sdk_identity_v1_business_sessions_proto protoreflect.FileDescriptor
 

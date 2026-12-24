@@ -1044,6 +1044,22 @@ func (c *Client) GetAccountEnter(ctx context.Context, in *identity.GetAccountEnt
 	return out, nil
 }
 
+// GetAccountSignInOptions invokes GET /open/v1/account/sign-in-options.
+func (c *Client) GetAccountSignInOptions(ctx context.Context, in *identity.GetAccountSignInOptionsRequest, opts ...CallOption) (*identity.GetAccountSignInOptionsReply, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.GetAccountSignInOptionsReply)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIGetAccountSignInOptions, Method: "GET", Path: "/open/v1/account/sign-in-options", Status: 200,
+		Credentials: 1, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CreateAccountSession invokes POST /open/v1/account/session.
 func (c *Client) CreateAccountSession(ctx context.Context, in *identity.CreateAccountSessionRequest, opts ...CallOption) (*emptypb.Empty, error) {
 	if err := in.Validate(); err != nil {
@@ -1116,6 +1132,22 @@ func (c *Client) ListAccountOrganizations(ctx context.Context, in *identity.List
 	out := new(identity.ListAccountOrganizationsReply)
 	err := c.http.Invoke(ctx, sdk.Operation{
 		RPC: identity.OperationSessionsAPIListAccountOrganizations, Method: "GET", Path: "/open/v1/account/organizations", Status: 200,
+		Credentials: 64, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CreateAccountOrganization invokes POST /open/v1/account/organizations.
+func (c *Client) CreateAccountOrganization(ctx context.Context, in *identity.CreateAccountOrganizationRequest, opts ...CallOption) (*identity.CreateAccountOrganizationReply, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.CreateAccountOrganizationReply)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPICreateAccountOrganization, Method: "POST", Path: "/open/v1/account/organizations", Status: 201,
 		Credentials: 64, ContentType: "application/json", Accept: "application/json",
 	}, in, out, opts...)
 	if err != nil {
@@ -1212,6 +1244,22 @@ func (c *Client) CreateAccountSessionByCode(ctx context.Context, in *identity.Cr
 	out := new(emptypb.Empty)
 	err := c.http.Invoke(ctx, sdk.Operation{
 		RPC: identity.OperationSessionsAPICreateAccountSessionByCode, Method: "POST", Path: "/open/v1/account/session:by-code", Status: 204,
+		Credentials: 2048, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// RegisterAccount invokes POST /open/v1/account:register.
+func (c *Client) RegisterAccount(ctx context.Context, in *identity.RegisterAccountRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIRegisterAccount, Method: "POST", Path: "/open/v1/account:register", Status: 204,
 		Credentials: 2048, ContentType: "application/json", Accept: "application/json",
 	}, in, out, opts...)
 	if err != nil {
@@ -1340,6 +1388,38 @@ func (c *Client) DeclineAccountInvitation(ctx context.Context, in *identity.Decl
 	out := new(emptypb.Empty)
 	err := c.http.Invoke(ctx, sdk.Operation{
 		RPC: identity.OperationSessionsAPIDeclineAccountInvitation, Method: "POST", Path: "/open/v1/account/invitations/{invitationId}:decline", Status: 204,
+		Credentials: 64, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// GetPlatformSettings invokes GET /open/v1/platform/settings.
+func (c *Client) GetPlatformSettings(ctx context.Context, in *identity.GetPlatformSettingsRequest, opts ...CallOption) (*identity.PlatformSettings, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.PlatformSettings)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIGetPlatformSettings, Method: "GET", Path: "/open/v1/platform/settings", Status: 200,
+		Credentials: 64, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// UpdatePlatformSettings invokes PUT /open/v1/platform/settings.
+func (c *Client) UpdatePlatformSettings(ctx context.Context, in *identity.UpdatePlatformSettingsRequest, opts ...CallOption) (*identity.PlatformSettings, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.PlatformSettings)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIUpdatePlatformSettings, Method: "PUT", Path: "/open/v1/platform/settings", Status: 200,
 		Credentials: 64, ContentType: "application/json", Accept: "application/json",
 	}, in, out, opts...)
 	if err != nil {

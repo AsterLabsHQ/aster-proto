@@ -403,3 +403,43 @@ func (x *DeclineAccountInvitationRequest) Validate() error {
 func (x *DeclineAccountInvitationRequest) ValidateAll() error {
 	return sdk.Validate(x, false, true)
 }
+
+func (x *GetAccountSignInOptionsRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *GetAccountSignInOptionsRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *CreateAccountOrganizationRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *CreateAccountOrganizationRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *RegisterAccountRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *RegisterAccountRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *GetPlatformSettingsRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *GetPlatformSettingsRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *UpdatePlatformSettingsRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *UpdatePlatformSettingsRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
