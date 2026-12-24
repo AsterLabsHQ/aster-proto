@@ -472,8 +472,15 @@ message TaskScheduleDirection {
 message Member {
   option (aster.common.v1.model) = { component: true };
 
+  enum KindKind {
+    KIND_UNSPECIFIED = 0;
+    KIND_HUMAN = 1 [(aster.common.v1.spelling) = "human"];
+    KIND_AGENT = 2 [(aster.common.v1.spelling) = "agent"];
+  }
+
   optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
   optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional KindKind kind = 3 [(aster.common.v1.member) = { description: "Present in the candidate lists of a space and of a project." }];
 }
 
 message FieldOption {

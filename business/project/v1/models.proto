@@ -850,12 +850,30 @@ message BusinessLineNodeGrantEntries {
   repeated ValueItemValue value = 1 [(aster.common.v1.member) = { rules: "{\"maxItems\":200}" }];
 }
 
-message SpaceMember {
-  option (aster.common.v1.model) = { component: true };
+message SpaceMemberDepartment {
+  option (aster.common.v1.model) = { component: true description: "A department grant of the space that covers a member, also through a department below it." };
 
   optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
   optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
   SpaceRole role = 3 [(aster.common.v1.member) = { required: 3 }];
+}
+
+message SpaceMember {
+  option (aster.common.v1.model) = { component: true };
+
+  enum KindKind {
+    KIND_UNSPECIFIED = 0;
+    KIND_HUMAN = 1 [(aster.common.v1.spelling) = "human"];
+    KIND_AGENT = 2 [(aster.common.v1.spelling) = "agent"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+  SpaceRole role = 3 [(aster.common.v1.member) = { required: 3 description: "The effective role: the higher one of the member's own role and the roles of their departments." }];
+  optional KindKind kind = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional bool disabled = 5 [(aster.common.v1.member) = { required: 5 description: "The member keeps this role, but cannot use the space." }];
+  SpaceRole directRole = 6 [(aster.common.v1.member) = { description: "The member's own role. It is absent for a member who is in the space only through departments, and for readers who do not manage the space." }];
+  repeated SpaceMemberDepartment departments = 7 [(aster.common.v1.member) = { description: "The departments that give the member a role. Only for readers who manage the space." }];
 }
 
 message SpaceAuditTimestamp {
@@ -2635,6 +2653,7 @@ message ProjectMember {
   optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
   aster.common.v1.ProjectRole role = 3 [(aster.common.v1.member) = { required: 3 }];
   optional KindKind kind = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional bool disabled = 5 [(aster.common.v1.member) = { required: 5 description: "The member keeps this role, but cannot use the project." }];
 }
 
 message MetricDigestChartRef {

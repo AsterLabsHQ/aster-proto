@@ -165,6 +165,7 @@ message CreateSpaceRequest {
   }
 
   BodyValue body = 1;
+  optional string idempotencyKey = 2 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER description: "Reuse the same request and key after a timeout. Scoped to the tenant and member. Different request parameters for the same successful key return idempotency_conflict." } alias: "Id" }];
 }
 
 message GetSpaceLifecycleRequest {

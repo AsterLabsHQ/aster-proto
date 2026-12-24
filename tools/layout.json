@@ -1344,6 +1344,7 @@
       "BusinessLineNodeGrants",
       "ReplaceBusinessLineNodeGrants",
       "BusinessLineNodeGrantEntries",
+      "SpaceMemberDepartment",
       "SpaceMember",
       "SpaceAuditTimestamp",
       "SpaceAuditActor",
