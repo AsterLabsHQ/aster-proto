@@ -192,6 +192,7 @@ type GetAccountSessionReply struct {
 	ExpiresAt      *string                `protobuf:"bytes,3,opt,name=expiresAt,proto3,oneof" json:"expiresAt,omitempty"`
 	CsrfToken      *string                `protobuf:"bytes,4,opt,name=csrfToken,proto3,oneof" json:"csrfToken,omitempty"`
 	RenewableUntil *string                `protobuf:"bytes,5,opt,name=renewableUntil,proto3,oneof" json:"renewableUntil,omitempty"`
+	Login          *string                `protobuf:"bytes,6,opt,name=login,proto3,oneof" json:"login,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -261,6 +262,13 @@ func (x *GetAccountSessionReply) GetRenewableUntil() string {
 	return ""
 }
 
+func (x *GetAccountSessionReply) GetLogin() string {
+	if x != nil && x.Login != nil {
+		return *x.Login
+	}
+	return ""
+}
+
 type RenewAccountSessionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	XCSRFToken    *string                `protobuf:"bytes,1,opt,name=xCSRFToken,json=X-CSRF-Token,proto3,oneof" json:"xCSRFToken,omitempty"`
@@ -312,6 +320,7 @@ type RenewAccountSessionReply struct {
 	ExpiresAt      *string                `protobuf:"bytes,3,opt,name=expiresAt,proto3,oneof" json:"expiresAt,omitempty"`
 	CsrfToken      *string                `protobuf:"bytes,4,opt,name=csrfToken,proto3,oneof" json:"csrfToken,omitempty"`
 	RenewableUntil *string                `protobuf:"bytes,5,opt,name=renewableUntil,proto3,oneof" json:"renewableUntil,omitempty"`
+	Login          *string                `protobuf:"bytes,6,opt,name=login,proto3,oneof" json:"login,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -377,6 +386,13 @@ func (x *RenewAccountSessionReply) GetCsrfToken() string {
 func (x *RenewAccountSessionReply) GetRenewableUntil() string {
 	if x != nil && x.RenewableUntil != nil {
 		return *x.RenewableUntil
+	}
+	return ""
+}
+
+func (x *RenewAccountSessionReply) GetLogin() string {
+	if x != nil && x.Login != nil {
+		return *x.Login
 	}
 	return ""
 }
@@ -1858,37 +1874,41 @@ const file_business_identity_v1_sessions_proto_rawDesc = "" +
 	"\bpassword\x18\x02 \x01(\tB>\xd2\xf3\x18:\b\x02\"6{\"format\":\"password\",\"writeOnly\":true,\"maxLength\":256}H\x01R\bpassword\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\b\n" +
 	"\x06_loginB\v\n" +
 	"\t_password\"\x1a\n" +
-	"\x18GetAccountSessionRequest\"\xc7\x03\n" +
+	"\x18GetAccountSessionRequest\"\xc4\x04\n" +
 	"\x16GetAccountSessionReply\x126\n" +
 	"\x06userId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15\b\x01\"\x11{\"format\":\"uuid\"}H\x00R\x06userId\x88\x01\x01\x12\x1f\n" +
 	"\x04name\x18\x02 \x01(\tB\x06\xd2\xf3\x18\x02\b\x02H\x01R\x04name\x88\x01\x01\x12A\n" +
 	"\texpiresAt\x18\x03 \x01(\tB\x1e\xd2\xf3\x18\x1a\b\x03\"\x16{\"format\":\"date-time\"}H\x02R\texpiresAt\x88\x01\x01\x12)\n" +
 	"\tcsrfToken\x18\x04 \x01(\tB\x06\xd2\xf3\x18\x02\b\x04H\x03R\tcsrfToken\x88\x01\x01\x12\xa2\x01\n" +
-	"\x0erenewableUntil\x18\x05 \x01(\tBu\xd2\xf3\x18q\b\x05\x1aUA renewal cannot move expiresAt past this time. The person then has to sign in again.\"\x16{\"format\":\"date-time\"}H\x04R\x0erenewableUntil\x88\x01\x01B\t\n" +
+	"\x0erenewableUntil\x18\x05 \x01(\tBu\xd2\xf3\x18q\b\x05\x1aUA renewal cannot move expiresAt past this time. The person then has to sign in again.\"\x16{\"format\":\"date-time\"}H\x04R\x0erenewableUntil\x88\x01\x01\x12q\n" +
+	"\x05login\x18\x06 \x01(\tBV\xd2\xf3\x18R\x1aPThe name that the account signs in with. It is absent when the account has none.H\x05R\x05login\x88\x01\x01B\t\n" +
 	"\a_userIdB\a\n" +
 	"\x05_nameB\f\n" +
 	"\n" +
 	"_expiresAtB\f\n" +
 	"\n" +
 	"_csrfTokenB\x11\n" +
-	"\x0f_renewableUntil\"\xc2\x01\n" +
+	"\x0f_renewableUntilB\b\n" +
+	"\x06_login\"\xc2\x01\n" +
 	"\x1aRenewAccountSessionRequest\x12\x94\x01\n" +
 	"\n" +
 	"xCSRFToken\x18\x01 \x01(\tBm\xd2\xf3\x18i\"\x0f{\"minLength\":1}:V\b\x02\x12\x12AccountSessionCSRF \x01*<Current CSRF token returned by GET /open/v1/account/session.H\x00R\fX-CSRF-Token\x88\x01\x01B\r\n" +
-	"\v_xCSRFToken\"\xc9\x03\n" +
+	"\v_xCSRFToken\"\xc6\x04\n" +
 	"\x18RenewAccountSessionReply\x126\n" +
 	"\x06userId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15\b\x01\"\x11{\"format\":\"uuid\"}H\x00R\x06userId\x88\x01\x01\x12\x1f\n" +
 	"\x04name\x18\x02 \x01(\tB\x06\xd2\xf3\x18\x02\b\x02H\x01R\x04name\x88\x01\x01\x12A\n" +
 	"\texpiresAt\x18\x03 \x01(\tB\x1e\xd2\xf3\x18\x1a\b\x03\"\x16{\"format\":\"date-time\"}H\x02R\texpiresAt\x88\x01\x01\x12)\n" +
 	"\tcsrfToken\x18\x04 \x01(\tB\x06\xd2\xf3\x18\x02\b\x04H\x03R\tcsrfToken\x88\x01\x01\x12\xa2\x01\n" +
-	"\x0erenewableUntil\x18\x05 \x01(\tBu\xd2\xf3\x18q\b\x05\x1aUA renewal cannot move expiresAt past this time. The person then has to sign in again.\"\x16{\"format\":\"date-time\"}H\x04R\x0erenewableUntil\x88\x01\x01B\t\n" +
+	"\x0erenewableUntil\x18\x05 \x01(\tBu\xd2\xf3\x18q\b\x05\x1aUA renewal cannot move expiresAt past this time. The person then has to sign in again.\"\x16{\"format\":\"date-time\"}H\x04R\x0erenewableUntil\x88\x01\x01\x12q\n" +
+	"\x05login\x18\x06 \x01(\tBV\xd2\xf3\x18R\x1aPThe name that the account signs in with. It is absent when the account has none.H\x05R\x05login\x88\x01\x01B\t\n" +
 	"\a_userIdB\a\n" +
 	"\x05_nameB\f\n" +
 	"\n" +
 	"_expiresAtB\f\n" +
 	"\n" +
 	"_csrfTokenB\x11\n" +
-	"\x0f_renewableUntil\"\xc3\x01\n" +
+	"\x0f_renewableUntilB\b\n" +
+	"\x06_login\"\xc3\x01\n" +
 	"\x1bDeleteAccountSessionRequest\x12\x94\x01\n" +
 	"\n" +
 	"xCSRFToken\x18\x01 \x01(\tBm\xd2\xf3\x18i\"\x0f{\"minLength\":1}:V\b\x02\x12\x12AccountSessionCSRF \x01*<Current CSRF token returned by GET /open/v1/account/session.H\x00R\fX-CSRF-Token\x88\x01\x01B\r\n" +
@@ -1990,13 +2010,13 @@ const file_business_identity_v1_sessions_proto_rawDesc = "" +
 	"\n" +
 	"xCSRFToken\x18\x02 \x01(\tB\x80\x01\xd2\xf3\x18|\"\x0f{\"minLength\":1}:i\b\x02\x12\vSessionCSRF \x01*VCurrent CSRF token returned by GET /open/v1/auth/session for the same browser session.H\x01R\fX-CSRF-Token\x88\x01\x01B\v\n" +
 	"\t_memberIdB\r\n" +
-	"\v_xCSRFToken\"\xf6\x04\n" +
+	"\v_xCSRFToken\"\xb1\x05\n" +
 	"\x18ChangeOwnPasswordRequest\x12\xa8\x01\n" +
 	"\n" +
 	"xCSRFToken\x18\x01 \x01(\tB\x80\x01\xd2\xf3\x18|\"\x0f{\"minLength\":1}:i\b\x02\x12\vSessionCSRF \x01*VCurrent CSRF token returned by GET /open/v1/auth/session for the same browser session.H\x00R\fX-CSRF-Token\x88\x01\x01\x12I\n" +
-	"\x04body\x18\x02 \x01(\v25.aster.identity.v1.ChangeOwnPasswordRequest.BodyValueR\x04body\x1a\xd4\x02\n" +
-	"\tBodyValue\x12\xba\x01\n" +
-	"\x0fcurrentPassword\x18\x01 \x01(\tB\x8a\x01\xd2\xf3\x18\x85\x01\b\x01\x1a;The account's current password, at most 256 bytes in UTF-8.\"D{\"format\":\"password\",\"writeOnly\":true,\"minLength\":1,\"maxLength\":256}H\x00R\x0fcurrentPassword\x88\x01\x01\x12@\n" +
+	"\x04body\x18\x02 \x01(\v25.aster.identity.v1.ChangeOwnPasswordRequest.BodyValueR\x04body\x1a\x8f\x03\n" +
+	"\tBodyValue\x12\xf5\x01\n" +
+	"\x0fcurrentPassword\x18\x01 \x01(\tB\xc5\x01\xd2\xf3\x18\xc0\x01\b\x01\x1avThe account's current password, at most 256 bytes in UTF-8. It is the proof for the change, so the session may be old.\"D{\"format\":\"password\",\"writeOnly\":true,\"minLength\":1,\"maxLength\":256}H\x00R\x0fcurrentPassword\x88\x01\x01\x12@\n" +
 	"\vnewPassword\x18\x02 \x01(\tB\x19\xd2\xf3\x18\x15\b\x02b\x11NewMemberPasswordH\x01R\vnewPassword\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\x12\n" +
 	"\x10_currentPasswordB\x0e\n" +
 	"\f_newPasswordB\r\n" +

@@ -156,10 +156,11 @@ func (x *ListSpacesReply) GetItems() []*Space {
 }
 
 type CreateSpaceRequest struct {
-	state         protoimpl.MessageState        `protogen:"open.v1"`
-	Body          *CreateSpaceRequest_BodyValue `protobuf:"bytes,1,opt,name=body,proto3" json:"body,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState        `protogen:"open.v1"`
+	Body           *CreateSpaceRequest_BodyValue `protobuf:"bytes,1,opt,name=body,proto3" json:"body,omitempty"`
+	IdempotencyKey *string                       `protobuf:"bytes,2,opt,name=idempotencyKey,json=Idempotency-Key,proto3,oneof" json:"idempotencyKey,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *CreateSpaceRequest) Reset() {
@@ -197,6 +198,13 @@ func (x *CreateSpaceRequest) GetBody() *CreateSpaceRequest_BodyValue {
 		return x.Body
 	}
 	return nil
+}
+
+func (x *CreateSpaceRequest) GetIdempotencyKey() string {
+	if x != nil && x.IdempotencyKey != nil {
+		return *x.IdempotencyKey
+	}
+	return ""
 }
 
 type GetSpaceLifecycleRequest struct {
@@ -2402,12 +2410,14 @@ const file_business_project_v1_spaces_proto_rawDesc = "" +
 	" business/project/v1/spaces.proto\x12\x10aster.project.v1\x1a\x1fbusiness/common/v1/models.proto\x1a business/project/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x16common/v1/models.proto\x1a\x1ecommon/project/v1/models.proto\x1a\x17common/v1/options.proto\"\x13\n" +
 	"\x11ListSpacesRequest\"H\n" +
 	"\x0fListSpacesReply\x125\n" +
-	"\x05items\x18\x01 \x03(\v2\x17.aster.project.v1.SpaceB\x06\xd2\xf3\x18\x02\b\x01R\x05items\"\xd6\x01\n" +
+	"\x05items\x18\x01 \x03(\v2\x17.aster.project.v1.SpaceB\x06\xd2\xf3\x18\x02\b\x01R\x05items\"\xd2\x03\n" +
 	"\x12CreateSpaceRequest\x12B\n" +
-	"\x04body\x18\x01 \x01(\v2..aster.project.v1.CreateSpaceRequest.BodyValueR\x04body\x1a|\n" +
+	"\x04body\x18\x01 \x01(\v2..aster.project.v1.CreateSpaceRequest.BodyValueR\x04body\x12\xe6\x01\n" +
+	"\x0eidempotencyKey\x18\x02 \x01(\tB\xb7\x01\xd2\xf3\x18\xb2\x01:\xab\x01\b\x02*\xa6\x01Reuse the same request and key after a timeout. Scoped to the tenant and member. Different request parameters for the same successful key return idempotency_conflict.b\x02IdH\x00R\x0fIdempotency-Key\x88\x01\x01\x1a|\n" +
 	"\tBodyValue\x12@\n" +
 	"\x04name\x18\x01 \x01(\tB'\xd2\xf3\x18#\b\x01\"\x1f{\"minLength\":1,\"maxLength\":120}H\x00R\x04name\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\a\n" +
-	"\x05_name\"^\n" +
+	"\x05_nameB\x11\n" +
+	"\x0f_idempotencyKey\"^\n" +
 	"\x18GetSpaceLifecycleRequest\x126\n" +
 	"\aspaceId\x18\x01 \x01(\tB\x17\xd2\xf3\x18\x13:\r\x12\aSpaceId\x18\x01 \x01b\x02IdH\x00R\aspaceId\x88\x01\x01B\n" +
 	"\n" +
@@ -2938,6 +2948,7 @@ func file_business_project_v1_spaces_proto_init() {
 		return
 	}
 	file_business_project_v1_models_proto_init()
+	file_business_project_v1_spaces_proto_msgTypes[2].OneofWrappers = []any{}
 	file_business_project_v1_spaces_proto_msgTypes[3].OneofWrappers = []any{}
 	file_business_project_v1_spaces_proto_msgTypes[4].OneofWrappers = []any{}
 	file_business_project_v1_spaces_proto_msgTypes[5].OneofWrappers = []any{}

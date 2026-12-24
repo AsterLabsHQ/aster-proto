@@ -139,6 +139,15 @@ const TaskScheduleDirection_VALUE_BACKWARD = v1.TaskScheduleDirection_VALUE_BACK
 var TaskScheduleDirection_ValueKind_name = v1.TaskScheduleDirection_ValueKind_name
 var TaskScheduleDirection_ValueKind_value = v1.TaskScheduleDirection_ValueKind_value
 
+type Member_KindKind = v1.Member_KindKind
+
+const Member_KIND_UNSPECIFIED = v1.Member_KIND_UNSPECIFIED
+const Member_KIND_HUMAN = v1.Member_KIND_HUMAN
+const Member_KIND_AGENT = v1.Member_KIND_AGENT
+
+var Member_KindKind_name = v1.Member_KindKind_name
+var Member_KindKind_value = v1.Member_KindKind_value
+
 type FieldOption_ColorKind = v1.FieldOption_ColorKind
 
 const FieldOption_COLOR_UNSPECIFIED = v1.FieldOption_COLOR_UNSPECIFIED

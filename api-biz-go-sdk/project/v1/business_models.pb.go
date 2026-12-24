@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/project/v1/models.proto sha256: 9a833e6d1340d9464d4a85d6566f9baacc80ef0dc5fb53568739daae8a6ed874
+// business/project/v1/models.proto sha256: 91872af3c7944a52e84b7b3674d06e24a9652af44db333323c7e8c3424dd10d9
 // source: api-biz-go-sdk/project/v1/business_models.proto
 
 package projectv1
@@ -235,6 +235,15 @@ const BusinessLineNodeGrantEntries_ValueItemValue_ROLE_SUPER_ADMIN = v1.Business
 
 var BusinessLineNodeGrantEntries_ValueItemValue_RoleKind_name = v1.BusinessLineNodeGrantEntries_ValueItemValue_RoleKind_name
 var BusinessLineNodeGrantEntries_ValueItemValue_RoleKind_value = v1.BusinessLineNodeGrantEntries_ValueItemValue_RoleKind_value
+
+type SpaceMember_KindKind = v1.SpaceMember_KindKind
+
+const SpaceMember_KIND_UNSPECIFIED = v1.SpaceMember_KIND_UNSPECIFIED
+const SpaceMember_KIND_HUMAN = v1.SpaceMember_KIND_HUMAN
+const SpaceMember_KIND_AGENT = v1.SpaceMember_KIND_AGENT
+
+var SpaceMember_KindKind_name = v1.SpaceMember_KindKind_name
+var SpaceMember_KindKind_value = v1.SpaceMember_KindKind_value
 
 type SpaceAuditActor_KindKind = v1.SpaceAuditActor_KindKind
 
@@ -816,6 +825,7 @@ type ReplaceBusinessLineDirectory = v1.ReplaceBusinessLineDirectory
 type BusinessLineNodeGrants = v1.BusinessLineNodeGrants
 type ReplaceBusinessLineNodeGrants = v1.ReplaceBusinessLineNodeGrants
 type BusinessLineNodeGrantEntries = v1.BusinessLineNodeGrantEntries
+type SpaceMemberDepartment = v1.SpaceMemberDepartment
 type SpaceMember = v1.SpaceMember
 type SpaceAuditTimestamp = v1.SpaceAuditTimestamp
 type SpaceAuditActor = v1.SpaceAuditActor

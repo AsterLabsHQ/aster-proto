@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/v1/models.proto sha256: 13c298b335bdf764369492720b2c138d7c0fd2f578525e1c94abc84b7dead4e6
+// common/v1/models.proto sha256: 64f93a58d3461f60024577f2ce7ba5a8fdc405b364c449e3cd726509279531ec
 // source: api-open-go-sdk/common/v1/common_models.proto
 
 package commonv1
@@ -138,6 +138,15 @@ const TaskScheduleDirection_VALUE_BACKWARD = v1.TaskScheduleDirection_VALUE_BACK
 
 var TaskScheduleDirection_ValueKind_name = v1.TaskScheduleDirection_ValueKind_name
 var TaskScheduleDirection_ValueKind_value = v1.TaskScheduleDirection_ValueKind_value
+
+type Member_KindKind = v1.Member_KindKind
+
+const Member_KIND_UNSPECIFIED = v1.Member_KIND_UNSPECIFIED
+const Member_KIND_HUMAN = v1.Member_KIND_HUMAN
+const Member_KIND_AGENT = v1.Member_KIND_AGENT
+
+var Member_KindKind_name = v1.Member_KindKind_name
+var Member_KindKind_value = v1.Member_KindKind_value
 
 type FieldOption_ColorKind = v1.FieldOption_ColorKind
 
