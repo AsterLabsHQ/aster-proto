@@ -4010,6 +4010,8 @@ type WorkTimeSummary struct {
 	TotalMinutes           *int64                  `protobuf:"varint,7,opt,name=totalMinutes,proto3,oneof" json:"totalMinutes,omitempty"`
 	EntryCount             *int64                  `protobuf:"varint,8,opt,name=entryCount,proto3,oneof" json:"entryCount,omitempty"`
 	Groups                 []*WorkTimeSummaryGroup `protobuf:"bytes,9,rep,name=groups,proto3" json:"groups,omitempty"`
+	NodeMinutes            *int64                  `protobuf:"varint,10,opt,name=nodeMinutes,proto3,oneof" json:"nodeMinutes,omitempty"`
+	NodeEntryCount         *int64                  `protobuf:"varint,11,opt,name=nodeEntryCount,proto3,oneof" json:"nodeEntryCount,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -4105,6 +4107,20 @@ func (x *WorkTimeSummary) GetGroups() []*WorkTimeSummaryGroup {
 		return x.Groups
 	}
 	return nil
+}
+
+func (x *WorkTimeSummary) GetNodeMinutes() int64 {
+	if x != nil && x.NodeMinutes != nil {
+		return *x.NodeMinutes
+	}
+	return 0
+}
+
+func (x *WorkTimeSummary) GetNodeEntryCount() int64 {
+	if x != nil && x.NodeEntryCount != nil {
+		return *x.NodeEntryCount
+	}
+	return 0
 }
 
 type WorkTimeSummaryGroup struct {
@@ -5698,7 +5714,8 @@ const file_business_planning_v1_models_proto_rawDesc = "" +
 	"\vprojectName\x18\x02 \x01(\tB\x06\xd2\xf3\x18\x02\b\x01H\x00R\vprojectName\x88\x01\x01\x12-\n" +
 	"\vrecordTitle\x18\x03 \x01(\tB\x06\xd2\xf3\x18\x02\b\x02H\x01R\vrecordTitle\x88\x01\x01:I\xca\xf3\x18E\b\x01\x18\x01*?{\"unevaluatedProperties\":false,\"not\":{\"required\":[\"voidedAt\"]}}B\x0e\n" +
 	"\f_projectNameB\x0e\n" +
-	"\f_recordTitle\"\xe1\a\n" +
+	"\f_recordTitle\"\xe4\n" +
+	"\n" +
 	"\x0fWorkTimeSummary\x12-\n" +
 	"\tprojectId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x123\n" +
@@ -5715,7 +5732,10 @@ const file_business_planning_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"entryCount\x18\b \x01(\x03B&\xd2\xf3\x18\"\b\x04\"\x1e{\"format\":\"int64\",\"minimum\":0}H\aR\n" +
 	"entryCount\x88\x01\x01\x12Y\n" +
-	"\x06groups\x18\t \x03(\v2'.aster.planning.v1.WorkTimeSummaryGroupB\x18\xd2\xf3\x18\x14\b\x05\"\x10{\"maxItems\":500}R\x06groups:\xc6\x01\xca\xf3\x18\xc1\x01\b\x01*\xbc\x01{\"additionalProperties\":false,\"dependentRequired\":{\"nodeId\":[\"workflowId\",\"workflowConfigRevision\"],\"workflowId\":[\"nodeId\"],\"workflowConfigRevision\":[\"nodeId\"],\"workflowEpoch\":[\"nodeId\"]}}B\f\n" +
+	"\x06groups\x18\t \x03(\v2'.aster.planning.v1.WorkTimeSummaryGroupB\x18\xd2\xf3\x18\x14\b\x05\"\x10{\"maxItems\":500}R\x06groups\x12\xe7\x01\n" +
+	"\vnodeMinutes\x18\n" +
+	" \x01(\x03B\xbf\x01\xd2\xf3\x18\xba\x01\x1a\x97\x01Minutes on workflow nodes, which totalMinutes does not include. Nodes that the caller cannot read are left out. Present when the request names no node.\"\x1e{\"format\":\"int64\",\"minimum\":0}H\bR\vnodeMinutes\x88\x01\x01\x12t\n" +
+	"\x0enodeEntryCount\x18\v \x01(\x03BG\xd2\xf3\x18C\x1a!Number of entries in nodeMinutes.\"\x1e{\"format\":\"int64\",\"minimum\":0}H\tR\x0enodeEntryCount\x88\x01\x01:\xc6\x01\xca\xf3\x18\xc1\x01\b\x01*\xbc\x01{\"additionalProperties\":false,\"dependentRequired\":{\"nodeId\":[\"workflowId\",\"workflowConfigRevision\"],\"workflowId\":[\"nodeId\"],\"workflowConfigRevision\":[\"nodeId\"],\"workflowEpoch\":[\"nodeId\"]}}B\f\n" +
 	"\n" +
 	"_projectIdB\v\n" +
 	"\t_recordIdB\t\n" +
@@ -5724,7 +5744,9 @@ const file_business_planning_v1_models_proto_rawDesc = "" +
 	"\x17_workflowConfigRevisionB\x10\n" +
 	"\x0e_workflowEpochB\x0f\n" +
 	"\r_totalMinutesB\r\n" +
-	"\v_entryCount\"\xf6\x02\n" +
+	"\v_entryCountB\x0e\n" +
+	"\f_nodeMinutesB\x11\n" +
+	"\x0f_nodeEntryCount\"\xf6\x02\n" +
 	"\x14WorkTimeSummaryGroup\x12)\n" +
 	"\bmemberId\x18\x01 \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x00R\bmemberId\x88\x01\x01\x123\n" +
 	"\bworkDate\x18\x02 \x01(\tB\x12\xd2\xf3\x18\x0eb\fWorkTimeDateH\x01R\bworkDate\x88\x01\x01\x12O\n" +
