@@ -203,3 +203,123 @@ func (x *EndOtherOwnSessionsRequest) Validate() error {
 func (x *EndOtherOwnSessionsRequest) ValidateAll() error {
 	return sdk.Validate(x, false, true)
 }
+
+func (x *StartConnectionSignInRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *StartConnectionSignInRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *CompleteConnectionSignInRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *CompleteConnectionSignInRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *ListOwnIdentityLinksRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *ListOwnIdentityLinksRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *StartOwnIdentityLinkRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *StartOwnIdentityLinkRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *RemoveOwnIdentityLinkRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *RemoveOwnIdentityLinkRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *ListIdentityConnectionsRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *ListIdentityConnectionsRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *CreateIdentityConnectionRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *CreateIdentityConnectionRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *GetIdentityConnectionRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *GetIdentityConnectionRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *UpdateIdentityConnectionRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *UpdateIdentityConnectionRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *DeleteIdentityConnectionRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *DeleteIdentityConnectionRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *TestIdentityConnectionRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *TestIdentityConnectionRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *ActivateIdentityConnectionRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *ActivateIdentityConnectionRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *DisableIdentityConnectionRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *DisableIdentityConnectionRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *GetSignInPolicyRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *GetSignInPolicyRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *UpdateSignInPolicyRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *UpdateSignInPolicyRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}

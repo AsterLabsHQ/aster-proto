@@ -45,6 +45,21 @@ const (
 	SessionsAPI_ListOwnSessions_FullMethodName               = "/aster.identity.v1.SessionsAPI/ListOwnSessions"
 	SessionsAPI_EndOwnSession_FullMethodName                 = "/aster.identity.v1.SessionsAPI/EndOwnSession"
 	SessionsAPI_EndOtherOwnSessions_FullMethodName           = "/aster.identity.v1.SessionsAPI/EndOtherOwnSessions"
+	SessionsAPI_StartConnectionSignIn_FullMethodName         = "/aster.identity.v1.SessionsAPI/StartConnectionSignIn"
+	SessionsAPI_CompleteConnectionSignIn_FullMethodName      = "/aster.identity.v1.SessionsAPI/CompleteConnectionSignIn"
+	SessionsAPI_ListOwnIdentityLinks_FullMethodName          = "/aster.identity.v1.SessionsAPI/ListOwnIdentityLinks"
+	SessionsAPI_StartOwnIdentityLink_FullMethodName          = "/aster.identity.v1.SessionsAPI/StartOwnIdentityLink"
+	SessionsAPI_RemoveOwnIdentityLink_FullMethodName         = "/aster.identity.v1.SessionsAPI/RemoveOwnIdentityLink"
+	SessionsAPI_ListIdentityConnections_FullMethodName       = "/aster.identity.v1.SessionsAPI/ListIdentityConnections"
+	SessionsAPI_CreateIdentityConnection_FullMethodName      = "/aster.identity.v1.SessionsAPI/CreateIdentityConnection"
+	SessionsAPI_GetIdentityConnection_FullMethodName         = "/aster.identity.v1.SessionsAPI/GetIdentityConnection"
+	SessionsAPI_UpdateIdentityConnection_FullMethodName      = "/aster.identity.v1.SessionsAPI/UpdateIdentityConnection"
+	SessionsAPI_DeleteIdentityConnection_FullMethodName      = "/aster.identity.v1.SessionsAPI/DeleteIdentityConnection"
+	SessionsAPI_TestIdentityConnection_FullMethodName        = "/aster.identity.v1.SessionsAPI/TestIdentityConnection"
+	SessionsAPI_ActivateIdentityConnection_FullMethodName    = "/aster.identity.v1.SessionsAPI/ActivateIdentityConnection"
+	SessionsAPI_DisableIdentityConnection_FullMethodName     = "/aster.identity.v1.SessionsAPI/DisableIdentityConnection"
+	SessionsAPI_GetSignInPolicy_FullMethodName               = "/aster.identity.v1.SessionsAPI/GetSignInPolicy"
+	SessionsAPI_UpdateSignInPolicy_FullMethodName            = "/aster.identity.v1.SessionsAPI/UpdateSignInPolicy"
 )
 
 // SessionsAPIClient is the client API for SessionsAPI service.
@@ -76,6 +91,21 @@ type SessionsAPIClient interface {
 	ListOwnSessions(ctx context.Context, in *ListOwnSessionsRequest, opts ...grpc.CallOption) (*ListOwnSessionsReply, error)
 	EndOwnSession(ctx context.Context, in *EndOwnSessionRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	EndOtherOwnSessions(ctx context.Context, in *EndOtherOwnSessionsRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	StartConnectionSignIn(ctx context.Context, in *StartConnectionSignInRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	CompleteConnectionSignIn(ctx context.Context, in *CompleteConnectionSignInRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	ListOwnIdentityLinks(ctx context.Context, in *ListOwnIdentityLinksRequest, opts ...grpc.CallOption) (*ListOwnIdentityLinksReply, error)
+	StartOwnIdentityLink(ctx context.Context, in *StartOwnIdentityLinkRequest, opts ...grpc.CallOption) (*ConnectionStart, error)
+	RemoveOwnIdentityLink(ctx context.Context, in *RemoveOwnIdentityLinkRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	ListIdentityConnections(ctx context.Context, in *ListIdentityConnectionsRequest, opts ...grpc.CallOption) (*ListIdentityConnectionsReply, error)
+	CreateIdentityConnection(ctx context.Context, in *CreateIdentityConnectionRequest, opts ...grpc.CallOption) (*IdentityConnection, error)
+	GetIdentityConnection(ctx context.Context, in *GetIdentityConnectionRequest, opts ...grpc.CallOption) (*IdentityConnection, error)
+	UpdateIdentityConnection(ctx context.Context, in *UpdateIdentityConnectionRequest, opts ...grpc.CallOption) (*IdentityConnection, error)
+	DeleteIdentityConnection(ctx context.Context, in *DeleteIdentityConnectionRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	TestIdentityConnection(ctx context.Context, in *TestIdentityConnectionRequest, opts ...grpc.CallOption) (*ConnectionStart, error)
+	ActivateIdentityConnection(ctx context.Context, in *ActivateIdentityConnectionRequest, opts ...grpc.CallOption) (*IdentityConnection, error)
+	DisableIdentityConnection(ctx context.Context, in *DisableIdentityConnectionRequest, opts ...grpc.CallOption) (*IdentityConnection, error)
+	GetSignInPolicy(ctx context.Context, in *GetSignInPolicyRequest, opts ...grpc.CallOption) (*SignInPolicy, error)
+	UpdateSignInPolicy(ctx context.Context, in *UpdateSignInPolicyRequest, opts ...grpc.CallOption) (*SignInPolicy, error)
 }
 
 type sessionsAPIClient struct {
@@ -330,6 +360,156 @@ func (c *sessionsAPIClient) EndOtherOwnSessions(ctx context.Context, in *EndOthe
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(emptypb.Empty)
 	err := c.cc.Invoke(ctx, SessionsAPI_EndOtherOwnSessions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) StartConnectionSignIn(ctx context.Context, in *StartConnectionSignInRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SessionsAPI_StartConnectionSignIn_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) CompleteConnectionSignIn(ctx context.Context, in *CompleteConnectionSignInRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SessionsAPI_CompleteConnectionSignIn_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) ListOwnIdentityLinks(ctx context.Context, in *ListOwnIdentityLinksRequest, opts ...grpc.CallOption) (*ListOwnIdentityLinksReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListOwnIdentityLinksReply)
+	err := c.cc.Invoke(ctx, SessionsAPI_ListOwnIdentityLinks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) StartOwnIdentityLink(ctx context.Context, in *StartOwnIdentityLinkRequest, opts ...grpc.CallOption) (*ConnectionStart, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ConnectionStart)
+	err := c.cc.Invoke(ctx, SessionsAPI_StartOwnIdentityLink_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) RemoveOwnIdentityLink(ctx context.Context, in *RemoveOwnIdentityLinkRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SessionsAPI_RemoveOwnIdentityLink_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) ListIdentityConnections(ctx context.Context, in *ListIdentityConnectionsRequest, opts ...grpc.CallOption) (*ListIdentityConnectionsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListIdentityConnectionsReply)
+	err := c.cc.Invoke(ctx, SessionsAPI_ListIdentityConnections_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) CreateIdentityConnection(ctx context.Context, in *CreateIdentityConnectionRequest, opts ...grpc.CallOption) (*IdentityConnection, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IdentityConnection)
+	err := c.cc.Invoke(ctx, SessionsAPI_CreateIdentityConnection_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) GetIdentityConnection(ctx context.Context, in *GetIdentityConnectionRequest, opts ...grpc.CallOption) (*IdentityConnection, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IdentityConnection)
+	err := c.cc.Invoke(ctx, SessionsAPI_GetIdentityConnection_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) UpdateIdentityConnection(ctx context.Context, in *UpdateIdentityConnectionRequest, opts ...grpc.CallOption) (*IdentityConnection, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IdentityConnection)
+	err := c.cc.Invoke(ctx, SessionsAPI_UpdateIdentityConnection_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) DeleteIdentityConnection(ctx context.Context, in *DeleteIdentityConnectionRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SessionsAPI_DeleteIdentityConnection_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) TestIdentityConnection(ctx context.Context, in *TestIdentityConnectionRequest, opts ...grpc.CallOption) (*ConnectionStart, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ConnectionStart)
+	err := c.cc.Invoke(ctx, SessionsAPI_TestIdentityConnection_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) ActivateIdentityConnection(ctx context.Context, in *ActivateIdentityConnectionRequest, opts ...grpc.CallOption) (*IdentityConnection, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IdentityConnection)
+	err := c.cc.Invoke(ctx, SessionsAPI_ActivateIdentityConnection_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) DisableIdentityConnection(ctx context.Context, in *DisableIdentityConnectionRequest, opts ...grpc.CallOption) (*IdentityConnection, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IdentityConnection)
+	err := c.cc.Invoke(ctx, SessionsAPI_DisableIdentityConnection_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) GetSignInPolicy(ctx context.Context, in *GetSignInPolicyRequest, opts ...grpc.CallOption) (*SignInPolicy, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SignInPolicy)
+	err := c.cc.Invoke(ctx, SessionsAPI_GetSignInPolicy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) UpdateSignInPolicy(ctx context.Context, in *UpdateSignInPolicyRequest, opts ...grpc.CallOption) (*SignInPolicy, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SignInPolicy)
+	err := c.cc.Invoke(ctx, SessionsAPI_UpdateSignInPolicy_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

@@ -1348,6 +1348,246 @@ func (c *Client) EndOtherOwnSessions(ctx context.Context, in *identity.EndOtherO
 	return out, nil
 }
 
+// StartConnectionSignIn invokes GET /open/v1/auth/connections/{connectionId}:start.
+func (c *Client) StartConnectionSignIn(ctx context.Context, in *identity.StartConnectionSignInRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIStartConnectionSignIn, Method: "GET", Path: "/open/v1/auth/connections/{connectionId}:start", Status: 303,
+		Credentials: 1, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CompleteConnectionSignIn invokes GET /open/v1/auth/connections/{connectionId}/callback.
+func (c *Client) CompleteConnectionSignIn(ctx context.Context, in *identity.CompleteConnectionSignInRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPICompleteConnectionSignIn, Method: "GET", Path: "/open/v1/auth/connections/{connectionId}/callback", Status: 303,
+		Credentials: 1, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListOwnIdentityLinks invokes GET /open/v1/me/identity-links.
+func (c *Client) ListOwnIdentityLinks(ctx context.Context, in *identity.ListOwnIdentityLinksRequest, opts ...CallOption) (*identity.ListOwnIdentityLinksReply, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.ListOwnIdentityLinksReply)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIListOwnIdentityLinks, Method: "GET", Path: "/open/v1/me/identity-links", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// StartOwnIdentityLink invokes POST /open/v1/me/identity-links.
+func (c *Client) StartOwnIdentityLink(ctx context.Context, in *identity.StartOwnIdentityLinkRequest, opts ...CallOption) (*identity.ConnectionStart, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.ConnectionStart)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIStartOwnIdentityLink, Method: "POST", Path: "/open/v1/me/identity-links", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// RemoveOwnIdentityLink invokes DELETE /open/v1/me/identity-links/{connectionId}.
+func (c *Client) RemoveOwnIdentityLink(ctx context.Context, in *identity.RemoveOwnIdentityLinkRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIRemoveOwnIdentityLink, Method: "DELETE", Path: "/open/v1/me/identity-links/{connectionId}", Status: 204,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListIdentityConnections invokes GET /open/v1/tenant/identity-connections.
+func (c *Client) ListIdentityConnections(ctx context.Context, in *identity.ListIdentityConnectionsRequest, opts ...CallOption) (*identity.ListIdentityConnectionsReply, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.ListIdentityConnectionsReply)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIListIdentityConnections, Method: "GET", Path: "/open/v1/tenant/identity-connections", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CreateIdentityConnection invokes POST /open/v1/tenant/identity-connections.
+func (c *Client) CreateIdentityConnection(ctx context.Context, in *identity.CreateIdentityConnectionRequest, opts ...CallOption) (*identity.IdentityConnection, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.IdentityConnection)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPICreateIdentityConnection, Method: "POST", Path: "/open/v1/tenant/identity-connections", Status: 201,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// GetIdentityConnection invokes GET /open/v1/tenant/identity-connections/{connectionId}.
+func (c *Client) GetIdentityConnection(ctx context.Context, in *identity.GetIdentityConnectionRequest, opts ...CallOption) (*identity.IdentityConnection, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.IdentityConnection)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIGetIdentityConnection, Method: "GET", Path: "/open/v1/tenant/identity-connections/{connectionId}", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// UpdateIdentityConnection invokes PUT /open/v1/tenant/identity-connections/{connectionId}.
+func (c *Client) UpdateIdentityConnection(ctx context.Context, in *identity.UpdateIdentityConnectionRequest, opts ...CallOption) (*identity.IdentityConnection, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.IdentityConnection)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIUpdateIdentityConnection, Method: "PUT", Path: "/open/v1/tenant/identity-connections/{connectionId}", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// DeleteIdentityConnection invokes DELETE /open/v1/tenant/identity-connections/{connectionId}.
+func (c *Client) DeleteIdentityConnection(ctx context.Context, in *identity.DeleteIdentityConnectionRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIDeleteIdentityConnection, Method: "DELETE", Path: "/open/v1/tenant/identity-connections/{connectionId}", Status: 204,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// TestIdentityConnection invokes POST /open/v1/tenant/identity-connections/{connectionId}:test.
+func (c *Client) TestIdentityConnection(ctx context.Context, in *identity.TestIdentityConnectionRequest, opts ...CallOption) (*identity.ConnectionStart, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.ConnectionStart)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPITestIdentityConnection, Method: "POST", Path: "/open/v1/tenant/identity-connections/{connectionId}:test", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ActivateIdentityConnection invokes POST /open/v1/tenant/identity-connections/{connectionId}:activate.
+func (c *Client) ActivateIdentityConnection(ctx context.Context, in *identity.ActivateIdentityConnectionRequest, opts ...CallOption) (*identity.IdentityConnection, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.IdentityConnection)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIActivateIdentityConnection, Method: "POST", Path: "/open/v1/tenant/identity-connections/{connectionId}:activate", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// DisableIdentityConnection invokes POST /open/v1/tenant/identity-connections/{connectionId}:disable.
+func (c *Client) DisableIdentityConnection(ctx context.Context, in *identity.DisableIdentityConnectionRequest, opts ...CallOption) (*identity.IdentityConnection, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.IdentityConnection)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIDisableIdentityConnection, Method: "POST", Path: "/open/v1/tenant/identity-connections/{connectionId}:disable", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// GetSignInPolicy invokes GET /open/v1/tenant/sign-in-policy.
+func (c *Client) GetSignInPolicy(ctx context.Context, in *identity.GetSignInPolicyRequest, opts ...CallOption) (*identity.SignInPolicy, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.SignInPolicy)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIGetSignInPolicy, Method: "GET", Path: "/open/v1/tenant/sign-in-policy", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// UpdateSignInPolicy invokes PUT /open/v1/tenant/sign-in-policy.
+func (c *Client) UpdateSignInPolicy(ctx context.Context, in *identity.UpdateSignInPolicyRequest, opts ...CallOption) (*identity.SignInPolicy, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.SignInPolicy)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIUpdateSignInPolicy, Method: "PUT", Path: "/open/v1/tenant/sign-in-policy", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ListProjectMetricBoards invokes GET /open/v1/projects/{projectId}/metric-boards.
 func (c *Client) ListProjectMetricBoards(ctx context.Context, in *insights.ListProjectMetricBoardsRequest, opts ...CallOption) (*insights.MetricBoardList, error) {
 	if err := in.Validate(); err != nil {

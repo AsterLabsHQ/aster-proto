@@ -141,3 +141,11 @@ func ValidateApplicationProjectRole(x *ApplicationProjectRole) error {
 func ValidateApplicationProjectGrant(x *ApplicationProjectGrant) error {
 	return sdk.Validate(x, false, true)
 }
+
+func ValidateSignInConnection(x *SignInConnection) error { return sdk.Validate(x, false, true) }
+
+func ValidateIdentityConnection(x *IdentityConnection) error { return sdk.Validate(x, false, true) }
+
+func ValidateSignInPolicy(x *SignInPolicy) error { return sdk.Validate(x, false, true) }
+
+func ValidateConnectionStart(x *ConnectionStart) error { return sdk.Validate(x, false, true) }

@@ -99,3 +99,67 @@ func ValidateListOwnSessionsReply(x *ListOwnSessionsReply) error { return sdk.Va
 func ValidateEndOwnSessionRequest(x *EndOwnSessionRequest) error { return x.ValidateAll() }
 
 func ValidateEndOtherOwnSessionsRequest(x *EndOtherOwnSessionsRequest) error { return x.ValidateAll() }
+
+func ValidateStartConnectionSignInRequest(x *StartConnectionSignInRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateCompleteConnectionSignInRequest(x *CompleteConnectionSignInRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateListOwnIdentityLinksRequest(x *ListOwnIdentityLinksRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateListOwnIdentityLinksReply(x *ListOwnIdentityLinksReply) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateStartOwnIdentityLinkRequest(x *StartOwnIdentityLinkRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateRemoveOwnIdentityLinkRequest(x *RemoveOwnIdentityLinkRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateListIdentityConnectionsRequest(x *ListIdentityConnectionsRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateListIdentityConnectionsReply(x *ListIdentityConnectionsReply) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateCreateIdentityConnectionRequest(x *CreateIdentityConnectionRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateGetIdentityConnectionRequest(x *GetIdentityConnectionRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateUpdateIdentityConnectionRequest(x *UpdateIdentityConnectionRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateDeleteIdentityConnectionRequest(x *DeleteIdentityConnectionRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateTestIdentityConnectionRequest(x *TestIdentityConnectionRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateActivateIdentityConnectionRequest(x *ActivateIdentityConnectionRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateDisableIdentityConnectionRequest(x *DisableIdentityConnectionRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateGetSignInPolicyRequest(x *GetSignInPolicyRequest) error { return x.ValidateAll() }
+
+func ValidateUpdateSignInPolicyRequest(x *UpdateSignInPolicyRequest) error { return x.ValidateAll() }

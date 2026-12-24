@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/identity/v1/sessions.proto sha256: 0f6155347c93dcc3d7f4be48e654d1f1d3f031eef81cf0b6a584f8176b7a4c48
+// business/identity/v1/sessions.proto sha256: 823fde413d72a575c9a734203ec078320abfcdbe84d062d7b6ce8afbbb05ef24
 // source: api-biz-go-sdk/identity/v1/business_sessions.proto
 
 package identityv1
@@ -55,6 +55,23 @@ type ListOwnSessionsRequest = v1.ListOwnSessionsRequest
 type ListOwnSessionsReply = v1.ListOwnSessionsReply
 type EndOwnSessionRequest = v1.EndOwnSessionRequest
 type EndOtherOwnSessionsRequest = v1.EndOtherOwnSessionsRequest
+type StartConnectionSignInRequest = v1.StartConnectionSignInRequest
+type CompleteConnectionSignInRequest = v1.CompleteConnectionSignInRequest
+type ListOwnIdentityLinksRequest = v1.ListOwnIdentityLinksRequest
+type ListOwnIdentityLinksReply = v1.ListOwnIdentityLinksReply
+type StartOwnIdentityLinkRequest = v1.StartOwnIdentityLinkRequest
+type RemoveOwnIdentityLinkRequest = v1.RemoveOwnIdentityLinkRequest
+type ListIdentityConnectionsRequest = v1.ListIdentityConnectionsRequest
+type ListIdentityConnectionsReply = v1.ListIdentityConnectionsReply
+type CreateIdentityConnectionRequest = v1.CreateIdentityConnectionRequest
+type GetIdentityConnectionRequest = v1.GetIdentityConnectionRequest
+type UpdateIdentityConnectionRequest = v1.UpdateIdentityConnectionRequest
+type DeleteIdentityConnectionRequest = v1.DeleteIdentityConnectionRequest
+type TestIdentityConnectionRequest = v1.TestIdentityConnectionRequest
+type ActivateIdentityConnectionRequest = v1.ActivateIdentityConnectionRequest
+type DisableIdentityConnectionRequest = v1.DisableIdentityConnectionRequest
+type GetSignInPolicyRequest = v1.GetSignInPolicyRequest
+type UpdateSignInPolicyRequest = v1.UpdateSignInPolicyRequest
 type CreateAccountSessionRequest_BodyValue = v1.CreateAccountSessionRequest_BodyValue
 type ListAccountOrganizationsReply_ItemsItemValue = v1.ListAccountOrganizationsReply_ItemsItemValue
 type IssueOrganizationSignInTicketRequest_BodyValue = v1.IssueOrganizationSignInTicketRequest_BodyValue
@@ -67,6 +84,11 @@ type InspectPasswordSetupRequest_BodyValue = v1.InspectPasswordSetupRequest_Body
 type CompletePasswordSetupRequest_BodyValue = v1.CompletePasswordSetupRequest_BodyValue
 type ChangeOwnPasswordRequest_BodyValue = v1.ChangeOwnPasswordRequest_BodyValue
 type ListOwnSessionsReply_ItemsItemValue = v1.ListOwnSessionsReply_ItemsItemValue
+type ListOwnIdentityLinksReply_ItemsItemValue = v1.ListOwnIdentityLinksReply_ItemsItemValue
+type StartOwnIdentityLinkRequest_BodyValue = v1.StartOwnIdentityLinkRequest_BodyValue
+type CreateIdentityConnectionRequest_BodyValue = v1.CreateIdentityConnectionRequest_BodyValue
+type UpdateIdentityConnectionRequest_BodyValue = v1.UpdateIdentityConnectionRequest_BodyValue
+type UpdateSignInPolicyRequest_BodyValue = v1.UpdateSignInPolicyRequest_BodyValue
 
 var File_api_biz_go_sdk_identity_v1_business_sessions_proto protoreflect.FileDescriptor
 

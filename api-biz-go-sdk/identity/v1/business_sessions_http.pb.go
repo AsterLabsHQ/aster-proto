@@ -19,58 +19,88 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationSessionsAPIActivateIdentityConnection = "/aster.identity.v1.SessionsAPI/ActivateIdentityConnection"
 const OperationSessionsAPIChangeAccountPassword = "/aster.identity.v1.SessionsAPI/ChangeAccountPassword"
 const OperationSessionsAPIChangeOwnPassword = "/aster.identity.v1.SessionsAPI/ChangeOwnPassword"
 const OperationSessionsAPICompleteAccountPasswordSetup = "/aster.identity.v1.SessionsAPI/CompleteAccountPasswordSetup"
+const OperationSessionsAPICompleteConnectionSignIn = "/aster.identity.v1.SessionsAPI/CompleteConnectionSignIn"
 const OperationSessionsAPICompleteOrganizationSignIn = "/aster.identity.v1.SessionsAPI/CompleteOrganizationSignIn"
 const OperationSessionsAPICompletePasswordSetup = "/aster.identity.v1.SessionsAPI/CompletePasswordSetup"
 const OperationSessionsAPICreateAccountSession = "/aster.identity.v1.SessionsAPI/CreateAccountSession"
+const OperationSessionsAPICreateIdentityConnection = "/aster.identity.v1.SessionsAPI/CreateIdentityConnection"
 const OperationSessionsAPICreatePasswordSession = "/aster.identity.v1.SessionsAPI/CreatePasswordSession"
 const OperationSessionsAPIDeleteAccountSession = "/aster.identity.v1.SessionsAPI/DeleteAccountSession"
+const OperationSessionsAPIDeleteIdentityConnection = "/aster.identity.v1.SessionsAPI/DeleteIdentityConnection"
+const OperationSessionsAPIDisableIdentityConnection = "/aster.identity.v1.SessionsAPI/DisableIdentityConnection"
 const OperationSessionsAPIEndOtherOwnSessions = "/aster.identity.v1.SessionsAPI/EndOtherOwnSessions"
 const OperationSessionsAPIEndOwnSession = "/aster.identity.v1.SessionsAPI/EndOwnSession"
 const OperationSessionsAPIGetAccountCenter = "/aster.identity.v1.SessionsAPI/GetAccountCenter"
 const OperationSessionsAPIGetAccountEnter = "/aster.identity.v1.SessionsAPI/GetAccountEnter"
 const OperationSessionsAPIGetAccountSession = "/aster.identity.v1.SessionsAPI/GetAccountSession"
+const OperationSessionsAPIGetIdentityConnection = "/aster.identity.v1.SessionsAPI/GetIdentityConnection"
 const OperationSessionsAPIGetMemberSession = "/aster.identity.v1.SessionsAPI/GetMemberSession"
 const OperationSessionsAPIGetSignInMethods = "/aster.identity.v1.SessionsAPI/GetSignInMethods"
+const OperationSessionsAPIGetSignInPolicy = "/aster.identity.v1.SessionsAPI/GetSignInPolicy"
 const OperationSessionsAPIInspectAccountPasswordSetup = "/aster.identity.v1.SessionsAPI/InspectAccountPasswordSetup"
 const OperationSessionsAPIInspectPasswordSetup = "/aster.identity.v1.SessionsAPI/InspectPasswordSetup"
 const OperationSessionsAPIIssueOrganizationSignInTicket = "/aster.identity.v1.SessionsAPI/IssueOrganizationSignInTicket"
 const OperationSessionsAPIIssuePasswordSetup = "/aster.identity.v1.SessionsAPI/IssuePasswordSetup"
 const OperationSessionsAPIListAccountOrganizations = "/aster.identity.v1.SessionsAPI/ListAccountOrganizations"
+const OperationSessionsAPIListIdentityConnections = "/aster.identity.v1.SessionsAPI/ListIdentityConnections"
+const OperationSessionsAPIListOwnIdentityLinks = "/aster.identity.v1.SessionsAPI/ListOwnIdentityLinks"
 const OperationSessionsAPIListOwnSessions = "/aster.identity.v1.SessionsAPI/ListOwnSessions"
 const OperationSessionsAPILogoutMemberSession = "/aster.identity.v1.SessionsAPI/LogoutMemberSession"
+const OperationSessionsAPIRemoveOwnIdentityLink = "/aster.identity.v1.SessionsAPI/RemoveOwnIdentityLink"
 const OperationSessionsAPIRenewAccountSession = "/aster.identity.v1.SessionsAPI/RenewAccountSession"
 const OperationSessionsAPIRenewMemberSession = "/aster.identity.v1.SessionsAPI/RenewMemberSession"
+const OperationSessionsAPIStartConnectionSignIn = "/aster.identity.v1.SessionsAPI/StartConnectionSignIn"
 const OperationSessionsAPIStartOrganizationSignIn = "/aster.identity.v1.SessionsAPI/StartOrganizationSignIn"
+const OperationSessionsAPIStartOwnIdentityLink = "/aster.identity.v1.SessionsAPI/StartOwnIdentityLink"
+const OperationSessionsAPITestIdentityConnection = "/aster.identity.v1.SessionsAPI/TestIdentityConnection"
+const OperationSessionsAPIUpdateIdentityConnection = "/aster.identity.v1.SessionsAPI/UpdateIdentityConnection"
+const OperationSessionsAPIUpdateSignInPolicy = "/aster.identity.v1.SessionsAPI/UpdateSignInPolicy"
 
 type SessionsAPIHTTPClient interface {
+	ActivateIdentityConnection(ctx context.Context, req *ActivateIdentityConnectionRequest, opts ...http.CallOption) (rsp *IdentityConnection, err error)
 	ChangeAccountPassword(ctx context.Context, req *ChangeAccountPasswordRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	ChangeOwnPassword(ctx context.Context, req *ChangeOwnPasswordRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	CompleteAccountPasswordSetup(ctx context.Context, req *CompleteAccountPasswordSetupRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	CompleteConnectionSignIn(ctx context.Context, req *CompleteConnectionSignInRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	CompleteOrganizationSignIn(ctx context.Context, req *CompleteOrganizationSignInRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	CompletePasswordSetup(ctx context.Context, req *CompletePasswordSetupRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	CreateAccountSession(ctx context.Context, req *CreateAccountSessionRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	CreateIdentityConnection(ctx context.Context, req *CreateIdentityConnectionRequest, opts ...http.CallOption) (rsp *IdentityConnection, err error)
 	CreatePasswordSession(ctx context.Context, req *CreatePasswordSessionRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	DeleteAccountSession(ctx context.Context, req *DeleteAccountSessionRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	DeleteIdentityConnection(ctx context.Context, req *DeleteIdentityConnectionRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	DisableIdentityConnection(ctx context.Context, req *DisableIdentityConnectionRequest, opts ...http.CallOption) (rsp *IdentityConnection, err error)
 	EndOtherOwnSessions(ctx context.Context, req *EndOtherOwnSessionsRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	EndOwnSession(ctx context.Context, req *EndOwnSessionRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	GetAccountCenter(ctx context.Context, req *GetAccountCenterRequest, opts ...http.CallOption) (rsp *httpbody.HttpBody, err error)
 	GetAccountEnter(ctx context.Context, req *GetAccountEnterRequest, opts ...http.CallOption) (rsp *httpbody.HttpBody, err error)
 	GetAccountSession(ctx context.Context, req *GetAccountSessionRequest, opts ...http.CallOption) (rsp *GetAccountSessionReply, err error)
+	GetIdentityConnection(ctx context.Context, req *GetIdentityConnectionRequest, opts ...http.CallOption) (rsp *IdentityConnection, err error)
 	GetMemberSession(ctx context.Context, req *GetMemberSessionRequest, opts ...http.CallOption) (rsp *MemberSession, err error)
 	GetSignInMethods(ctx context.Context, req *GetSignInMethodsRequest, opts ...http.CallOption) (rsp *GetSignInMethodsReply, err error)
+	GetSignInPolicy(ctx context.Context, req *GetSignInPolicyRequest, opts ...http.CallOption) (rsp *SignInPolicy, err error)
 	InspectAccountPasswordSetup(ctx context.Context, req *InspectAccountPasswordSetupRequest, opts ...http.CallOption) (rsp *InspectAccountPasswordSetupReply, err error)
 	InspectPasswordSetup(ctx context.Context, req *InspectPasswordSetupRequest, opts ...http.CallOption) (rsp *PasswordSetupInvitation, err error)
 	IssueOrganizationSignInTicket(ctx context.Context, req *IssueOrganizationSignInTicketRequest, opts ...http.CallOption) (rsp *httpbody.HttpBody, err error)
 	IssuePasswordSetup(ctx context.Context, req *IssuePasswordSetupRequest, opts ...http.CallOption) (rsp *PasswordSetup, err error)
 	ListAccountOrganizations(ctx context.Context, req *ListAccountOrganizationsRequest, opts ...http.CallOption) (rsp *ListAccountOrganizationsReply, err error)
+	ListIdentityConnections(ctx context.Context, req *ListIdentityConnectionsRequest, opts ...http.CallOption) (rsp *ListIdentityConnectionsReply, err error)
+	ListOwnIdentityLinks(ctx context.Context, req *ListOwnIdentityLinksRequest, opts ...http.CallOption) (rsp *ListOwnIdentityLinksReply, err error)
 	ListOwnSessions(ctx context.Context, req *ListOwnSessionsRequest, opts ...http.CallOption) (rsp *ListOwnSessionsReply, err error)
 	LogoutMemberSession(ctx context.Context, req *LogoutMemberSessionRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	RemoveOwnIdentityLink(ctx context.Context, req *RemoveOwnIdentityLinkRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	RenewAccountSession(ctx context.Context, req *RenewAccountSessionRequest, opts ...http.CallOption) (rsp *RenewAccountSessionReply, err error)
 	RenewMemberSession(ctx context.Context, req *RenewMemberSessionRequest, opts ...http.CallOption) (rsp *MemberSession, err error)
+	StartConnectionSignIn(ctx context.Context, req *StartConnectionSignInRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	StartOrganizationSignIn(ctx context.Context, req *StartOrganizationSignInRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	StartOwnIdentityLink(ctx context.Context, req *StartOwnIdentityLinkRequest, opts ...http.CallOption) (rsp *ConnectionStart, err error)
+	TestIdentityConnection(ctx context.Context, req *TestIdentityConnectionRequest, opts ...http.CallOption) (rsp *ConnectionStart, err error)
+	UpdateIdentityConnection(ctx context.Context, req *UpdateIdentityConnectionRequest, opts ...http.CallOption) (rsp *IdentityConnection, err error)
+	UpdateSignInPolicy(ctx context.Context, req *UpdateSignInPolicyRequest, opts ...http.CallOption) (rsp *SignInPolicy, err error)
 }
 
 type SessionsAPIHTTPClientImpl struct {
@@ -79,6 +109,22 @@ type SessionsAPIHTTPClientImpl struct {
 
 func NewSessionsAPIHTTPClient(client *http.Client) SessionsAPIHTTPClient {
 	return &SessionsAPIHTTPClientImpl{client}
+}
+
+func (c *SessionsAPIHTTPClientImpl) ActivateIdentityConnection(ctx context.Context, in *ActivateIdentityConnectionRequest, opts ...http.CallOption) (*IdentityConnection, error) {
+	var out IdentityConnection
+	pattern := "/open/v1/tenant/identity-connections/{connectionId}:activate"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSessionsAPIActivateIdentityConnection),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 func (c *SessionsAPIHTTPClientImpl) ChangeAccountPassword(ctx context.Context, in *ChangeAccountPasswordRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
@@ -126,6 +172,22 @@ func (c *SessionsAPIHTTPClientImpl) CompleteAccountPasswordSetup(ctx context.Con
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SessionsAPIHTTPClientImpl) CompleteConnectionSignIn(ctx context.Context, in *CompleteConnectionSignInRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+	var out emptypb.Empty
+	pattern := "/open/v1/auth/connections/{connectionId}/callback"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSessionsAPICompleteConnectionSignIn),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -183,6 +245,23 @@ func (c *SessionsAPIHTTPClientImpl) CreateAccountSession(ctx context.Context, in
 	return &out, nil
 }
 
+func (c *SessionsAPIHTTPClientImpl) CreateIdentityConnection(ctx context.Context, in *CreateIdentityConnectionRequest, opts ...http.CallOption) (*IdentityConnection, error) {
+	var out IdentityConnection
+	pattern := "/open/v1/tenant/identity-connections"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSessionsAPICreateIdentityConnection),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *SessionsAPIHTTPClientImpl) CreatePasswordSession(ctx context.Context, in *CreatePasswordSessionRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
 	pattern := "/open/v1/auth/session"
@@ -210,6 +289,38 @@ func (c *SessionsAPIHTTPClientImpl) DeleteAccountSession(ctx context.Context, in
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "DELETE", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SessionsAPIHTTPClientImpl) DeleteIdentityConnection(ctx context.Context, in *DeleteIdentityConnectionRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+	var out emptypb.Empty
+	pattern := "/open/v1/tenant/identity-connections/{connectionId}"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSessionsAPIDeleteIdentityConnection),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "DELETE", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SessionsAPIHTTPClientImpl) DisableIdentityConnection(ctx context.Context, in *DisableIdentityConnectionRequest, opts ...http.CallOption) (*IdentityConnection, error) {
+	var out IdentityConnection
+	pattern := "/open/v1/tenant/identity-connections/{connectionId}:disable"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSessionsAPIDisableIdentityConnection),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -296,6 +407,22 @@ func (c *SessionsAPIHTTPClientImpl) GetAccountSession(ctx context.Context, in *G
 	return &out, nil
 }
 
+func (c *SessionsAPIHTTPClientImpl) GetIdentityConnection(ctx context.Context, in *GetIdentityConnectionRequest, opts ...http.CallOption) (*IdentityConnection, error) {
+	var out IdentityConnection
+	pattern := "/open/v1/tenant/identity-connections/{connectionId}"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSessionsAPIGetIdentityConnection),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *SessionsAPIHTTPClientImpl) GetMemberSession(ctx context.Context, in *GetMemberSessionRequest, opts ...http.CallOption) (*MemberSession, error) {
 	var out MemberSession
 	pattern := "/open/v1/auth/session"
@@ -319,6 +446,22 @@ func (c *SessionsAPIHTTPClientImpl) GetSignInMethods(ctx context.Context, in *Ge
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationSessionsAPIGetSignInMethods),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SessionsAPIHTTPClientImpl) GetSignInPolicy(ctx context.Context, in *GetSignInPolicyRequest, opts ...http.CallOption) (*SignInPolicy, error) {
+	var out SignInPolicy
+	pattern := "/open/v1/tenant/sign-in-policy"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSessionsAPIGetSignInPolicy),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -411,6 +554,38 @@ func (c *SessionsAPIHTTPClientImpl) ListAccountOrganizations(ctx context.Context
 	return &out, nil
 }
 
+func (c *SessionsAPIHTTPClientImpl) ListIdentityConnections(ctx context.Context, in *ListIdentityConnectionsRequest, opts ...http.CallOption) (*ListIdentityConnectionsReply, error) {
+	var out ListIdentityConnectionsReply
+	pattern := "/open/v1/tenant/identity-connections"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSessionsAPIListIdentityConnections),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SessionsAPIHTTPClientImpl) ListOwnIdentityLinks(ctx context.Context, in *ListOwnIdentityLinksRequest, opts ...http.CallOption) (*ListOwnIdentityLinksReply, error) {
+	var out ListOwnIdentityLinksReply
+	pattern := "/open/v1/me/identity-links"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSessionsAPIListOwnIdentityLinks),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *SessionsAPIHTTPClientImpl) ListOwnSessions(ctx context.Context, in *ListOwnSessionsRequest, opts ...http.CallOption) (*ListOwnSessionsReply, error) {
 	var out ListOwnSessionsReply
 	pattern := "/open/v1/me/sessions"
@@ -434,6 +609,22 @@ func (c *SessionsAPIHTTPClientImpl) LogoutMemberSession(ctx context.Context, in 
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationSessionsAPILogoutMemberSession),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "DELETE", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SessionsAPIHTTPClientImpl) RemoveOwnIdentityLink(ctx context.Context, in *RemoveOwnIdentityLinkRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+	var out emptypb.Empty
+	pattern := "/open/v1/me/identity-links/{connectionId}"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSessionsAPIRemoveOwnIdentityLink),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "DELETE", path, nil, &out, opts...)
@@ -475,6 +666,22 @@ func (c *SessionsAPIHTTPClientImpl) RenewMemberSession(ctx context.Context, in *
 	return &out, nil
 }
 
+func (c *SessionsAPIHTTPClientImpl) StartConnectionSignIn(ctx context.Context, in *StartConnectionSignInRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+	var out emptypb.Empty
+	pattern := "/open/v1/auth/connections/{connectionId}:start"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSessionsAPIStartConnectionSignIn),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *SessionsAPIHTTPClientImpl) StartOrganizationSignIn(ctx context.Context, in *StartOrganizationSignInRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
 	pattern := "/open/v1/auth/enter"
@@ -485,6 +692,73 @@ func (c *SessionsAPIHTTPClientImpl) StartOrganizationSignIn(ctx context.Context,
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SessionsAPIHTTPClientImpl) StartOwnIdentityLink(ctx context.Context, in *StartOwnIdentityLinkRequest, opts ...http.CallOption) (*ConnectionStart, error) {
+	var out ConnectionStart
+	pattern := "/open/v1/me/identity-links"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSessionsAPIStartOwnIdentityLink),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SessionsAPIHTTPClientImpl) TestIdentityConnection(ctx context.Context, in *TestIdentityConnectionRequest, opts ...http.CallOption) (*ConnectionStart, error) {
+	var out ConnectionStart
+	pattern := "/open/v1/tenant/identity-connections/{connectionId}:test"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSessionsAPITestIdentityConnection),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SessionsAPIHTTPClientImpl) UpdateIdentityConnection(ctx context.Context, in *UpdateIdentityConnectionRequest, opts ...http.CallOption) (*IdentityConnection, error) {
+	var out IdentityConnection
+	pattern := "/open/v1/tenant/identity-connections/{connectionId}"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSessionsAPIUpdateIdentityConnection),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "PUT", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SessionsAPIHTTPClientImpl) UpdateSignInPolicy(ctx context.Context, in *UpdateSignInPolicyRequest, opts ...http.CallOption) (*SignInPolicy, error) {
+	var out SignInPolicy
+	pattern := "/open/v1/tenant/sign-in-policy"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSessionsAPIUpdateSignInPolicy),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "PUT", path, in.Body, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
