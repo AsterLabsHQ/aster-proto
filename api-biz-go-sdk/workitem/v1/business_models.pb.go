@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: 5a988e27e246a4079c082df851d836b0c7219d3596505e9e2b528a8cc9a29f6b
+// business/workitem/v1/models.proto sha256: 4fdc5227c1498c56e1d040c13ab5b24cc33b3bd94aa3bbff36dd7b7ec12fa92f
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -545,6 +545,12 @@ type RecordHistoryActor = v1.RecordHistoryActor
 type RecordHistoryChange = v1.RecordHistoryChange
 type RecordHistoryReviewOpinion = v1.RecordHistoryReviewOpinion
 type Workspace = v1.Workspace
+type AgentToolRequest = v1.AgentToolRequest
+type AgentToolResponse = v1.AgentToolResponse
+type AgentToolCallId = v1.AgentToolCallId
+type AgentToolCallId_Text = v1.AgentToolCallId_Text
+type AgentToolCallId_Number = v1.AgentToolCallId_Number
+type AgentToolProtocolError = v1.AgentToolProtocolError
 type CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue = v1.CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue
 type CrossSpaceNodeSyncDirection_GrantValue = v1.CrossSpaceNodeSyncDirection_GrantValue
 type CrossSpaceNodeSyncDirection_RuleValue = v1.CrossSpaceNodeSyncDirection_RuleValue

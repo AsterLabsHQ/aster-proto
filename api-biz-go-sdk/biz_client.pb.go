@@ -5348,6 +5348,22 @@ func (c *Client) ApplyProjectTemplateUpgrade(ctx context.Context, in *project.Ap
 	return out, nil
 }
 
+// CallMemberTools invokes POST /open/v1/mcp.
+func (c *Client) CallMemberTools(ctx context.Context, in *workitem.CallMemberToolsRequest, opts ...CallOption) (*workitem.AgentToolResponse, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.AgentToolResponse)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationAgentToolsAPICallMemberTools, Method: "POST", Path: "/open/v1/mcp", Status: 200,
+		Credentials: 4, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PreviewRecordBatchUpdate invokes POST /open/v1/projects/{projectId}/records/batch-update:preview.
 func (c *Client) PreviewRecordBatchUpdate(ctx context.Context, in *workitem.PreviewRecordBatchUpdateRequest, opts ...CallOption) (*workitem.RecordBatchUpdatePreview, error) {
 	if err := in.Validate(); err != nil {

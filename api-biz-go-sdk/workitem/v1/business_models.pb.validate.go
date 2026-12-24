@@ -315,3 +315,13 @@ func ValidateRecordHistoryReviewOpinion(x *RecordHistoryReviewOpinion) error {
 }
 
 func ValidateWorkspace(x *Workspace) error { return sdk.Validate(x, false, true) }
+
+func ValidateAgentToolRequest(x *AgentToolRequest) error { return sdk.Validate(x, false, true) }
+
+func ValidateAgentToolResponse(x *AgentToolResponse) error { return sdk.Validate(x, false, true) }
+
+func ValidateAgentToolCallId(x *AgentToolCallId) error { return sdk.Validate(x, false, true) }
+
+func ValidateAgentToolProtocolError(x *AgentToolProtocolError) error {
+	return sdk.Validate(x, false, true)
+}
