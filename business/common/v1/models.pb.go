@@ -13728,13 +13728,13 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\x10_blockCompletion\"\xd0\x01\n" +
 	"\x12RecordNodeRevision\x12=\n" +
 	"\x05value\x18\x01 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[0-9a-f]{64}$\"}H\x00R\x05value\x88\x01\x01:q\xca\xf3\x18m\b\x01\x10\x01\"gOpaque revision scoped to the caller, the pinned work item and one operation on the current node round.B\b\n" +
-	"\x06_value\"\xf9\x05\n" +
+	"\x06_value\"\x8b\x06\n" +
 	"\x14RecordNodeSubmission\x12-\n" +
 	"\treceiptId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\treceiptId\x88\x01\x01\x12U\n" +
 	"\x06action\x18\x02 \x01(\x0e20.aster.common.v1.RecordNodeSubmission.ActionKindB\x06\xd2\xf3\x18\x02\b\x02H\x01R\x06action\x88\x01\x01\x12R\n" +
-	"\x05state\x18\x03 \x01(\x0e2/.aster.common.v1.RecordNodeSubmission.StateKindB\x06\xd2\xf3\x18\x02\b\x03H\x02R\x05state\x88\x01\x01\x12[\n" +
-	"\x04code\x18\x04 \x01(\tBB\xd2\xf3\x18>\x1a<Why a rejected submission was not applied, as an error code.H\x03R\x04code\x88\x01\x01\x12E\n" +
+	"\x05state\x18\x03 \x01(\x0e2/.aster.common.v1.RecordNodeSubmission.StateKindB\x06\xd2\xf3\x18\x02\b\x03H\x02R\x05state\x88\x01\x01\x12m\n" +
+	"\x04code\x18\x04 \x01(\tBT\xd2\xf3\x18P\x1aNWhat a pending submission waits for, or why it was rejected, as an error code.H\x03R\x04code\x88\x01\x01\x12E\n" +
 	"\vsubmittedAt\x18\x05 \x01(\tB\x1e\xd2\xf3\x18\x1a\b\x04\"\x16{\"format\":\"date-time\"}H\x04R\vsubmittedAt\x88\x01\x01\"\x97\x01\n" +
 	"\n" +
 	"ActionKind\x12\x16\n" +
