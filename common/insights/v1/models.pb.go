@@ -1385,6 +1385,7 @@ type SearchItemFields struct {
 	UpdatedAt      *string                        `protobuf:"bytes,14,opt,name=updatedAt,proto3,oneof" json:"updatedAt,omitempty"`
 	MatchedScopes  []*SearchMatchScope            `protobuf:"bytes,15,rep,name=matchedScopes,proto3" json:"matchedScopes,omitempty"`
 	Snippet        *SearchItemFields_SnippetValue `protobuf:"bytes,16,opt,name=snippet,proto3" json:"snippet,omitempty"`
+	DisplayCode    *string                        `protobuf:"bytes,17,opt,name=displayCode,proto3,oneof" json:"displayCode,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -1529,6 +1530,13 @@ func (x *SearchItemFields) GetSnippet() *SearchItemFields_SnippetValue {
 		return x.Snippet
 	}
 	return nil
+}
+
+func (x *SearchItemFields) GetDisplayCode() string {
+	if x != nil && x.DisplayCode != nil {
+		return *x.DisplayCode
+	}
+	return ""
 }
 
 type RecentSearchItem struct {
@@ -5878,7 +5886,7 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\rVALUE_COMMENT\x10\x03\x1a\v\xda\xf3\x18\acomment:\b\xca\xf3\x18\x04\b\x01\x10\x01B\b\n" +
 	"\x06_value\"q\n" +
 	"\x0fSearchFilterIds\x12T\n" +
-	"\x05value\x18\x01 \x03(\v2\x13.aster.common.v1.IdB)\xd2\xf3\x18%\"#{\"maxItems\":200,\"uniqueItems\":true}R\x05value:\b\xca\xf3\x18\x04\b\x01\x10\x01\"\xa9\x11\n" +
+	"\x05value\x18\x01 \x03(\v2\x13.aster.common.v1.IdB)\xd2\xf3\x18%\"#{\"maxItems\":200,\"uniqueItems\":true}R\x05value:\b\xca\xf3\x18\x04\b\x01\x10\x01\"\xbc\x12\n" +
 	"\x11GlobalSearchInput\x12B\n" +
 	"\x05query\x18\x01 \x01(\tB'\xd2\xf3\x18#\b\x01\"\x1f{\"minLength\":1,\"maxLength\":200}H\x00R\x05query\x88\x01\x01\x12\xa8\x01\n" +
 	"\n" +
@@ -5897,8 +5905,8 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\tcreatedTo\x18\t \x01(\tBB\xd2\xf3\x18>\x1a$Inclusive creation time upper bound.\"\x16{\"format\":\"date-time\"}H\x02R\tcreatedTo\x88\x01\x01\x12g\n" +
 	"\vupdatedFrom\x18\n" +
 	" \x01(\tB@\xd2\xf3\x18<\x1a\"Inclusive update time lower bound.\"\x16{\"format\":\"date-time\"}H\x03R\vupdatedFrom\x88\x01\x01\x12c\n" +
-	"\tupdatedTo\x18\v \x01(\tB@\xd2\xf3\x18<\x1a\"Inclusive update time upper bound.\"\x16{\"format\":\"date-time\"}H\x04R\tupdatedTo\x88\x01\x01\x12\xc3\x01\n" +
-	"\vmatchScopes\x18\f \x03(\v2#.aster.insights.v1.SearchMatchScopeB|\xd2\xf3\x18x\x1aSAn omitted or empty selection uses title, description and comment where applicable.\"!{\"maxItems\":3,\"uniqueItems\":true}R\vmatchScopes\x12\x83\x01\n" +
+	"\tupdatedTo\x18\v \x01(\tB@\xd2\xf3\x18<\x1a\"Inclusive update time upper bound.\"\x16{\"format\":\"date-time\"}H\x04R\tupdatedTo\x88\x01\x01\x12\xd6\x02\n" +
+	"\vmatchScopes\x18\f \x03(\v2#.aster.insights.v1.SearchMatchScopeB\x8e\x02\xd2\xf3\x18\x89\x02\x1a\xe3\x01An omitted or empty selection uses title, description and comment where applicable. The title scope includes work item codes: a keyword such as STORY-42 finds the item with this code first, then items whose codes start with it.\"!{\"maxItems\":3,\"uniqueItems\":true}R\vmatchScopes\x12\x83\x01\n" +
 	"\x10includeCompleted\x18\r \x01(\bBR\xd2\xf3\x18N\x1a9Include work items whose pinned status has category done.\"\x11{\"default\":false}H\x05R\x10includeCompleted\x88\x01\x01\x12\xad\x01\n" +
 	"\x0fincludeArchived\x18\x0e \x01(\bB~\xd2\xf3\x18z\x1aeInclude readable archived work items for a member caller. Application searches use active work items.\"\x11{\"default\":false}H\x06R\x0fincludeArchived\x88\x01\x01\x12I\n" +
 	"\x05limit\x18\x0f \x01(\x03B.\xd2\xf3\x18*\"({\"minimum\":1,\"maximum\":100,\"default\":20}H\aR\x05limit\x88\x01\x01\x12\x89\x02\n" +
@@ -5932,7 +5940,7 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\v_nextCursor\"\x90\x01\n" +
 	"\n" +
 	"SearchItem\x12W\n" +
-	"\x10searchItemFields\x18\x01 \x01(\v2#.aster.insights.v1.SearchItemFieldsB\x06\xd2\xf3\x18\x02(\x01R\x10searchItemFields:)\xca\xf3\x18%\b\x01\x18\x01*\x1f{\"unevaluatedProperties\":false}\"\xd9\x12\n" +
+	"\x10searchItemFields\x18\x01 \x01(\v2#.aster.insights.v1.SearchItemFieldsB\x06\xd2\xf3\x18\x02(\x01R\x10searchItemFields:)\xca\xf3\x18%\b\x01\x18\x01*\x1f{\"unevaluatedProperties\":false}\"\xe0\x14\n" +
 	"\x10SearchItemFields\x12\x1f\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x02id\x88\x01\x01\x12M\n" +
@@ -5959,9 +5967,10 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"or the creation time if those details have stayed the same.\n" +
 	"\"\x16{\"format\":\"date-time\"}H\rR\tupdatedAt\x88\x01\x01\x12Q\n" +
 	"\rmatchedScopes\x18\x0f \x03(\v2#.aster.insights.v1.SearchMatchScopeB\x06\xd2\xf3\x18\x02\b\bR\rmatchedScopes\x12R\n" +
-	"\asnippet\x18\x10 \x01(\v20.aster.insights.v1.SearchItemFields.SnippetValueB\x06\xd2\xf3\x18\x02\b\tR\asnippet\x1a\x85\x04\n" +
-	"\fSnippetValue\x12a\n" +
-	"\x04text\x18\x01 \x01(\tBH\xd2\xf3\x18D\b\x01\x1a@A normalized plain-text excerpt of a readable matching fragment.H\x00R\x04text\x88\x01\x01\x12\xb2\x01\n" +
+	"\asnippet\x18\x10 \x01(\v20.aster.insights.v1.SearchItemFields.SnippetValueB\x06\xd2\xf3\x18\x02\b\tR\asnippet\x12\x91\x01\n" +
+	"\vdisplayCode\x18\x11 \x01(\tBj\xd2\xf3\x18f\x1adCode of a work item, such as STORY-42. Omitted for a work item without a number and for other kinds.H\x0eR\vdisplayCode\x88\x01\x01\x1a\xe8\x04\n" +
+	"\fSnippetValue\x12\xc3\x01\n" +
+	"\x04text\x18\x01 \x01(\tB\xa9\x01\xd2\xf3\x18\xa4\x01\b\x01\x1a\x9f\x01A plain-text excerpt of a readable matching fragment, in its original letters and with single spaces. Contains the title when a work item is found by its code.H\x00R\x04text\x88\x01\x01\x12\xb2\x01\n" +
 	"\n" +
 	"highlights\x18\x02 \x03(\v2D.aster.insights.v1.SearchItemFields.SnippetValue.HighlightsItemValueBL\xd2\xf3\x18H\b\x02\x1aDZero-based Unicode code point ranges in text, with an exclusive end.R\n" +
 	"highlights\x1a\xad\x01\n" +
@@ -5999,7 +6008,8 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"_createdAtB\f\n" +
 	"\n" +
-	"_updatedAt\"\xad\x04\n" +
+	"_updatedAtB\x0e\n" +
+	"\f_displayCode\"\xad\x04\n" +
 	"\x10RecentSearchItem\x12W\n" +
 	"\x10searchItemFields\x18\x01 \x01(\v2#.aster.insights.v1.SearchItemFieldsB\x06\xd2\xf3\x18\x02(\x01R\x10searchItemFields\x12R\n" +
 	"\afields2\x18\x02 \x01(\v20.aster.insights.v1.RecentSearchItem.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1a\xc0\x02\n" +
