@@ -549,10 +549,25 @@ message WorkflowStatus {
     CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
   }
 
+  enum ColorKind {
+    COLOR_UNSPECIFIED = 0;
+    COLOR_GRAY = 1 [(aster.common.v1.spelling) = "gray"];
+    COLOR_RED = 2 [(aster.common.v1.spelling) = "red"];
+    COLOR_ORANGE = 3 [(aster.common.v1.spelling) = "orange"];
+    COLOR_YELLOW = 4 [(aster.common.v1.spelling) = "yellow"];
+    COLOR_GREEN = 5 [(aster.common.v1.spelling) = "green"];
+    COLOR_TEAL = 6 [(aster.common.v1.spelling) = "teal"];
+    COLOR_BLUE = 7 [(aster.common.v1.spelling) = "blue"];
+    COLOR_PURPLE = 8 [(aster.common.v1.spelling) = "purple"];
+    COLOR_PINK = 9 [(aster.common.v1.spelling) = "pink"];
+    COLOR_BROWN = 10 [(aster.common.v1.spelling) = "brown"];
+  }
+
   optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
   optional string name = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minLength\":1,\"maxLength\":120}" }];
   optional CategoryKind category = 3 [(aster.common.v1.member) = { required: 3 }];
   optional bool archiveOnEnter = 4 [(aster.common.v1.member) = { description: "Archives the work item when it enters this state through an authorized transition. Only available on noninitial completed states in a status workflow." rules: "{\"default\":false}" }];
+  optional ColorKind color = 5 [(aster.common.v1.member) = { description: "A named color, so that every client can pick shades that fit its theme. Absent when no color was chosen. A new color is not a new workflow version: the workflow that a work item uses omits it, and rows return the current color as statusColor." }];
 }
 
 message WorkflowTransition {
@@ -1294,6 +1309,20 @@ message RecordQueryItemFields {
     STATUS_CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
   }
 
+  enum StatusColorKind {
+    STATUS_COLOR_UNSPECIFIED = 0;
+    STATUS_COLOR_GRAY = 1 [(aster.common.v1.spelling) = "gray"];
+    STATUS_COLOR_RED = 2 [(aster.common.v1.spelling) = "red"];
+    STATUS_COLOR_ORANGE = 3 [(aster.common.v1.spelling) = "orange"];
+    STATUS_COLOR_YELLOW = 4 [(aster.common.v1.spelling) = "yellow"];
+    STATUS_COLOR_GREEN = 5 [(aster.common.v1.spelling) = "green"];
+    STATUS_COLOR_TEAL = 6 [(aster.common.v1.spelling) = "teal"];
+    STATUS_COLOR_BLUE = 7 [(aster.common.v1.spelling) = "blue"];
+    STATUS_COLOR_PURPLE = 8 [(aster.common.v1.spelling) = "purple"];
+    STATUS_COLOR_PINK = 9 [(aster.common.v1.spelling) = "pink"];
+    STATUS_COLOR_BROWN = 10 [(aster.common.v1.spelling) = "brown"];
+  }
+
   optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
   optional string displayCode = 2 [(aster.common.v1.member) = { description: "Assigned project-local work item code, when available in this projection." alias: "RecordDisplayCode" rules: "{\"readOnly\":true}" }];
   optional string typeId = 3 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
@@ -1310,6 +1339,7 @@ message RecordQueryItemFields {
   Schedule schedule = 14 [(aster.common.v1.member) = { description: "The planned dates and effort of the work item itself, independent of fieldIds. Present in project and cross-project work item queries and in view rows when at least one of them is set." }];
   optional string statusName = 15 [(aster.common.v1.member) = { description: "Name of the status in the workflow that the work item uses, which can be an earlier version than the published one. Present in project and cross-project work item queries and in view rows." rules: "{\"readOnly\":true}" }];
   optional StatusCategoryKind statusCategory = 16 [(aster.common.v1.member) = { description: "Category of the status in that workflow. Present together with statusName." rules: "{\"readOnly\":true}" }];
+  optional StatusColorKind statusColor = 17 [(aster.common.v1.member) = { description: "Named color of the status in the published workflow, so that a new color appears on all work items at once. The version that the work item uses decides for a status that is no longer published. Absent when no color was chosen." rules: "{\"readOnly\":true}" }];
 }
 
 message RecordHierarchyParent {

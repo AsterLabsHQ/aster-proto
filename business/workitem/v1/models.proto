@@ -724,10 +724,25 @@ message RecordGroup {
     STATUS_CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
   }
 
+  enum StatusColorKind {
+    STATUS_COLOR_UNSPECIFIED = 0;
+    STATUS_COLOR_GRAY = 1 [(aster.common.v1.spelling) = "gray"];
+    STATUS_COLOR_RED = 2 [(aster.common.v1.spelling) = "red"];
+    STATUS_COLOR_ORANGE = 3 [(aster.common.v1.spelling) = "orange"];
+    STATUS_COLOR_YELLOW = 4 [(aster.common.v1.spelling) = "yellow"];
+    STATUS_COLOR_GREEN = 5 [(aster.common.v1.spelling) = "green"];
+    STATUS_COLOR_TEAL = 6 [(aster.common.v1.spelling) = "teal"];
+    STATUS_COLOR_BLUE = 7 [(aster.common.v1.spelling) = "blue"];
+    STATUS_COLOR_PURPLE = 8 [(aster.common.v1.spelling) = "purple"];
+    STATUS_COLOR_PINK = 9 [(aster.common.v1.spelling) = "pink"];
+    STATUS_COLOR_BROWN = 10 [(aster.common.v1.spelling) = "brown"];
+  }
+
   optional string key = 1 [(aster.common.v1.member) = { description: "The status, type, option or member ID, the tag, or true or false. Absent for items without a value." }];
   optional int64 count = 2 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":1}" }];
   optional string statusName = 3 [(aster.common.v1.member) = { description: "Name of the status when grouping by status. Different types and workflow versions can give one ID several names; the latest version that has an item with this status decides." }];
   optional StatusCategoryKind statusCategory = 4 [(aster.common.v1.member) = { description: "Category of the status, from the same workflow as statusName." }];
+  optional StatusColorKind statusColor = 5 [(aster.common.v1.member) = { description: "Named color of the status in the published version of that workflow. Absent when no color was chosen." }];
 }
 
 message RecordCapabilitiesInput {

@@ -782,6 +782,20 @@ message PanoramaWorkloadTimelineItem {
     STATUS_CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
   }
 
+  enum StatusColorKind {
+    STATUS_COLOR_UNSPECIFIED = 0;
+    STATUS_COLOR_GRAY = 1 [(aster.common.v1.spelling) = "gray"];
+    STATUS_COLOR_RED = 2 [(aster.common.v1.spelling) = "red"];
+    STATUS_COLOR_ORANGE = 3 [(aster.common.v1.spelling) = "orange"];
+    STATUS_COLOR_YELLOW = 4 [(aster.common.v1.spelling) = "yellow"];
+    STATUS_COLOR_GREEN = 5 [(aster.common.v1.spelling) = "green"];
+    STATUS_COLOR_TEAL = 6 [(aster.common.v1.spelling) = "teal"];
+    STATUS_COLOR_BLUE = 7 [(aster.common.v1.spelling) = "blue"];
+    STATUS_COLOR_PURPLE = 8 [(aster.common.v1.spelling) = "purple"];
+    STATUS_COLOR_PINK = 9 [(aster.common.v1.spelling) = "pink"];
+    STATUS_COLOR_BROWN = 10 [(aster.common.v1.spelling) = "brown"];
+  }
+
   optional string memberId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
   optional string projectId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
   optional string projectName = 3 [(aster.common.v1.member) = { required: 3 }];
@@ -803,6 +817,7 @@ message PanoramaWorkloadTimelineItem {
   optional string recordTypeName = 19 [(aster.common.v1.member) = { required: 13 }];
   optional string statusName = 20 [(aster.common.v1.member) = { description: "Name of the status in the workflow of the work item. Omitted for a node, whose status is inactive, waiting, active, completed or skipped." }];
   optional StatusCategoryKind statusCategory = 21 [(aster.common.v1.member) = { required: 14 description: "Category of the status. For a node, completed and skipped are done, active is in_progress, and the others are todo." }];
+  optional StatusColorKind statusColor = 22 [(aster.common.v1.member) = { description: "Named color of the status in the published workflow, so that a new color appears on all work items at once. The version that the work item uses decides for a status that is no longer published. Absent when no color was chosen. Omitted for a node." }];
 }
 
 message PanoramaWorkloadTimelineNodeTask {

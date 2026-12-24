@@ -779,6 +779,20 @@ message RecordPlan {
       STATUS_CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
     }
 
+    enum StatusColorKind {
+      STATUS_COLOR_UNSPECIFIED = 0;
+      STATUS_COLOR_GRAY = 1 [(aster.common.v1.spelling) = "gray"];
+      STATUS_COLOR_RED = 2 [(aster.common.v1.spelling) = "red"];
+      STATUS_COLOR_ORANGE = 3 [(aster.common.v1.spelling) = "orange"];
+      STATUS_COLOR_YELLOW = 4 [(aster.common.v1.spelling) = "yellow"];
+      STATUS_COLOR_GREEN = 5 [(aster.common.v1.spelling) = "green"];
+      STATUS_COLOR_TEAL = 6 [(aster.common.v1.spelling) = "teal"];
+      STATUS_COLOR_BLUE = 7 [(aster.common.v1.spelling) = "blue"];
+      STATUS_COLOR_PURPLE = 8 [(aster.common.v1.spelling) = "purple"];
+      STATUS_COLOR_PINK = 9 [(aster.common.v1.spelling) = "pink"];
+      STATUS_COLOR_BROWN = 10 [(aster.common.v1.spelling) = "brown"];
+    }
+
     optional string id = 1 [(aster.common.v1.member) = { required: 1 description: "Plan row key. Distinct from the underlying work item or node ID." }];
     optional string parentId = 2 [(aster.common.v1.member) = { description: "Parent plan row key." }];
     optional string recordId = 3 [(aster.common.v1.member) = { required: 2 alias: "WorkItemId" }];
@@ -793,6 +807,7 @@ message RecordPlan {
     optional string status = 12;
     optional string statusName = 13;
     optional StatusCategoryKind statusCategory = 14;
+    optional StatusColorKind statusColor = 36 [(aster.common.v1.member) = { description: "Named color of the status in the published workflow, so that a new color appears on all work items at once. The version that the work item uses decides for a status that is no longer published. Absent when no color was chosen. Omitted for a node." }];
     aster.common.v1.Schedule schedule = 15;
     optional int64 baseDurationWorkdays = 16 [(aster.common.v1.member) = { description: "Optional baseline from the pinned workflow node or the task template that generated this task." rules: "{\"minimum\":1,\"maximum\":366}" }];
     optional int64 plannedDurationWorkdays = 17 [(aster.common.v1.member) = { description: "Optional explicit workday duration saved for this instance activity." rules: "{\"minimum\":1,\"maximum\":366}" }];
