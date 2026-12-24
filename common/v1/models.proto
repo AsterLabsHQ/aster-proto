@@ -895,7 +895,7 @@ message PanoramaMetricActualDateRange {
 }
 
 message PanoramaMetricDimension {
-  option (aster.common.v1.model) = { component: true description: "Optional grouping by source project or by one readable column of the selected object kind." layout: ONE_OF };
+  option (aster.common.v1.model) = { component: true description: "Optional grouping by source project, by one readable column of the selected object kind, or by a built-in date of work items. Periods without items have no bucket." layout: ONE_OF };
 
   message ProjectValue {
     option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
@@ -908,11 +908,21 @@ message PanoramaMetricDimension {
 
     optional string kind = 1 [(aster.common.v1.member) = { required: 1 implicit_type: true rules: "{\"const\":\"column\"}" }];
     optional string columnId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+    optional string granularity = 3 [(aster.common.v1.member) = { description: "Groups dates by period. The key of a bucket is its first day, and weeks start on Monday. Only for dates." rules: "{\"enum\":[\"day\",\"week\",\"month\",\"quarter\"]}" }];
+  }
+
+  message PropertyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string kind = 1 [(aster.common.v1.member) = { required: 1 implicit_type: true rules: "{\"const\":\"property\"}" }];
+    optional string property = 2 [(aster.common.v1.member) = { required: 2 description: "A built-in date of work items. Points in time use the time zone of the space that holds the view or board." rules: "{\"enum\":[\"created_at\",\"updated_at\",\"start_date\",\"due_date\"]}" }];
+    optional string granularity = 3 [(aster.common.v1.member) = { description: "Groups dates by period. The key of a bucket is its first day, and weeks start on Monday. The default is day." rules: "{\"enum\":[\"day\",\"week\",\"month\",\"quarter\"]}" }];
   }
 
   oneof variant {
     ProjectValue project = 1;
     ColumnValue column = 2;
+    PropertyValue property = 3;
   }
 }
 
