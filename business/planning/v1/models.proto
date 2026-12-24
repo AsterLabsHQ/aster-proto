@@ -601,6 +601,8 @@ message WorkTimeSummary {
   optional int64 totalMinutes = 7 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
   optional int64 entryCount = 8 [(aster.common.v1.member) = { required: 4 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
   repeated WorkTimeSummaryGroup groups = 9 [(aster.common.v1.member) = { required: 5 rules: "{\"maxItems\":500}" }];
+  optional int64 nodeMinutes = 10 [(aster.common.v1.member) = { description: "Minutes on workflow nodes, which totalMinutes does not include. Nodes that the caller cannot read are left out. Present when the request names no node." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  optional int64 nodeEntryCount = 11 [(aster.common.v1.member) = { description: "Number of entries in nodeMinutes." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
 }
 
 message WorkTimeSummaryGroup {
