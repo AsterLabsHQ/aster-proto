@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/insights/v1/charts.proto sha256: bd07d81818c93c83bc4d5c936faffd05df331b8bb3f8f4c6faf3f4797b738f9d
+// business/insights/v1/charts.proto sha256: 5afd7cb95a72970b7f346d72a95f44e68fecd23820192ffb6816aa61393423c5
 // source: api-biz-go-sdk/insights/v1/business_charts.proto
 
 package insightsv1
@@ -32,6 +32,7 @@ type ListPanoramaMetricChartRecycleBinRequest = v1.ListPanoramaMetricChartRecycl
 type UpdatePanoramaMetricChartRequest = v1.UpdatePanoramaMetricChartRequest
 type DeletePanoramaMetricChartRequest = v1.DeletePanoramaMetricChartRequest
 type RestorePanoramaMetricChartFromRecycleBinRequest = v1.RestorePanoramaMetricChartFromRecycleBinRequest
+type QueryFlowMetricsRequest = v1.QueryFlowMetricsRequest
 type CreateProjectViewMetricChartRequest = v1.CreateProjectViewMetricChartRequest
 type ListProjectViewMetricChartRecycleBinRequest = v1.ListProjectViewMetricChartRecycleBinRequest
 type UpdateProjectViewMetricChartRequest = v1.UpdateProjectViewMetricChartRequest

@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/insights/v1/models.proto sha256: 9715b972d5638a0abc6fb54cd929057e0399ca2f68ff23085f715c204bc8766e
+// business/insights/v1/models.proto sha256: b18fceb6c04abba5bacee6872ce97137983eed5fc244686ea1f09395aa565cc3
 // source: api-biz-go-sdk/insights/v1/business_models.proto
 
 package insightsv1
@@ -382,6 +382,11 @@ type MetricChartInput = v1.MetricChartInput
 type MetricChartSnapshotRefreshInput = v1.MetricChartSnapshotRefreshInput
 type MetricChartRecycleBinPage = v1.MetricChartRecycleBinPage
 type MetricChartRecycleBinEntry = v1.MetricChartRecycleBinEntry
+type FlowMetricsQueryInput = v1.FlowMetricsQueryInput
+type FlowMetrics = v1.FlowMetrics
+type FlowMetricsBucket = v1.FlowMetricsBucket
+type FlowMetricsCycle = v1.FlowMetricsCycle
+type FlowMetricsDuration = v1.FlowMetricsDuration
 type SavedViewInput_Fields2Value = v1.SavedViewInput_Fields2Value
 type ProjectViewEditInput_Fields2Value = v1.ProjectViewEditInput_Fields2Value
 type PanoramaViewRecycleBinPage_ItemsItemValue = v1.PanoramaViewRecycleBinPage_ItemsItemValue

@@ -7057,6 +7057,362 @@ func (x *MetricChartRecycleBinEntry) GetDeletedByMemberId() string {
 	return ""
 }
 
+type FlowMetricsQueryInput struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProjectIds    []*v12.Id              `protobuf:"bytes,1,rep,name=projectIds,proto3" json:"projectIds,omitempty"`
+	TypeIds       []*v12.Id              `protobuf:"bytes,2,rep,name=typeIds,proto3" json:"typeIds,omitempty"`
+	From          *string                `protobuf:"bytes,3,opt,name=from,proto3,oneof" json:"from,omitempty"`
+	To            *string                `protobuf:"bytes,4,opt,name=to,proto3,oneof" json:"to,omitempty"`
+	Granularity   *string                `protobuf:"bytes,5,opt,name=granularity,proto3,oneof" json:"granularity,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FlowMetricsQueryInput) Reset() {
+	*x = FlowMetricsQueryInput{}
+	mi := &file_business_insights_v1_models_proto_msgTypes[77]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FlowMetricsQueryInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FlowMetricsQueryInput) ProtoMessage() {}
+
+func (x *FlowMetricsQueryInput) ProtoReflect() protoreflect.Message {
+	mi := &file_business_insights_v1_models_proto_msgTypes[77]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FlowMetricsQueryInput.ProtoReflect.Descriptor instead.
+func (*FlowMetricsQueryInput) Descriptor() ([]byte, []int) {
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{77}
+}
+
+func (x *FlowMetricsQueryInput) GetProjectIds() []*v12.Id {
+	if x != nil {
+		return x.ProjectIds
+	}
+	return nil
+}
+
+func (x *FlowMetricsQueryInput) GetTypeIds() []*v12.Id {
+	if x != nil {
+		return x.TypeIds
+	}
+	return nil
+}
+
+func (x *FlowMetricsQueryInput) GetFrom() string {
+	if x != nil && x.From != nil {
+		return *x.From
+	}
+	return ""
+}
+
+func (x *FlowMetricsQueryInput) GetTo() string {
+	if x != nil && x.To != nil {
+		return *x.To
+	}
+	return ""
+}
+
+func (x *FlowMetricsQueryInput) GetGranularity() string {
+	if x != nil && x.Granularity != nil {
+		return *x.Granularity
+	}
+	return ""
+}
+
+type FlowMetrics struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	TimeZone       *string                `protobuf:"bytes,1,opt,name=timeZone,proto3,oneof" json:"timeZone,omitempty"`
+	Buckets        []*FlowMetricsBucket   `protobuf:"bytes,2,rep,name=buckets,proto3" json:"buckets,omitempty"`
+	Cycle          *FlowMetricsCycle      `protobuf:"bytes,3,opt,name=cycle,proto3" json:"cycle,omitempty"`
+	SyntheticItems *int64                 `protobuf:"varint,4,opt,name=syntheticItems,proto3,oneof" json:"syntheticItems,omitempty"`
+	CurrentThrough *string                `protobuf:"bytes,5,opt,name=currentThrough,proto3,oneof" json:"currentThrough,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *FlowMetrics) Reset() {
+	*x = FlowMetrics{}
+	mi := &file_business_insights_v1_models_proto_msgTypes[78]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FlowMetrics) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FlowMetrics) ProtoMessage() {}
+
+func (x *FlowMetrics) ProtoReflect() protoreflect.Message {
+	mi := &file_business_insights_v1_models_proto_msgTypes[78]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FlowMetrics.ProtoReflect.Descriptor instead.
+func (*FlowMetrics) Descriptor() ([]byte, []int) {
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{78}
+}
+
+func (x *FlowMetrics) GetTimeZone() string {
+	if x != nil && x.TimeZone != nil {
+		return *x.TimeZone
+	}
+	return ""
+}
+
+func (x *FlowMetrics) GetBuckets() []*FlowMetricsBucket {
+	if x != nil {
+		return x.Buckets
+	}
+	return nil
+}
+
+func (x *FlowMetrics) GetCycle() *FlowMetricsCycle {
+	if x != nil {
+		return x.Cycle
+	}
+	return nil
+}
+
+func (x *FlowMetrics) GetSyntheticItems() int64 {
+	if x != nil && x.SyntheticItems != nil {
+		return *x.SyntheticItems
+	}
+	return 0
+}
+
+func (x *FlowMetrics) GetCurrentThrough() string {
+	if x != nil && x.CurrentThrough != nil {
+		return *x.CurrentThrough
+	}
+	return ""
+}
+
+type FlowMetricsBucket struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Start         *string                `protobuf:"bytes,1,opt,name=start,proto3,oneof" json:"start,omitempty"`
+	End           *string                `protobuf:"bytes,2,opt,name=end,proto3,oneof" json:"end,omitempty"`
+	Todo          *int64                 `protobuf:"varint,3,opt,name=todo,proto3,oneof" json:"todo,omitempty"`
+	InProgress    *int64                 `protobuf:"varint,4,opt,name=inProgress,proto3,oneof" json:"inProgress,omitempty"`
+	Done          *int64                 `protobuf:"varint,5,opt,name=done,proto3,oneof" json:"done,omitempty"`
+	Completed     *int64                 `protobuf:"varint,6,opt,name=completed,proto3,oneof" json:"completed,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FlowMetricsBucket) Reset() {
+	*x = FlowMetricsBucket{}
+	mi := &file_business_insights_v1_models_proto_msgTypes[79]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FlowMetricsBucket) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FlowMetricsBucket) ProtoMessage() {}
+
+func (x *FlowMetricsBucket) ProtoReflect() protoreflect.Message {
+	mi := &file_business_insights_v1_models_proto_msgTypes[79]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FlowMetricsBucket.ProtoReflect.Descriptor instead.
+func (*FlowMetricsBucket) Descriptor() ([]byte, []int) {
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{79}
+}
+
+func (x *FlowMetricsBucket) GetStart() string {
+	if x != nil && x.Start != nil {
+		return *x.Start
+	}
+	return ""
+}
+
+func (x *FlowMetricsBucket) GetEnd() string {
+	if x != nil && x.End != nil {
+		return *x.End
+	}
+	return ""
+}
+
+func (x *FlowMetricsBucket) GetTodo() int64 {
+	if x != nil && x.Todo != nil {
+		return *x.Todo
+	}
+	return 0
+}
+
+func (x *FlowMetricsBucket) GetInProgress() int64 {
+	if x != nil && x.InProgress != nil {
+		return *x.InProgress
+	}
+	return 0
+}
+
+func (x *FlowMetricsBucket) GetDone() int64 {
+	if x != nil && x.Done != nil {
+		return *x.Done
+	}
+	return 0
+}
+
+func (x *FlowMetricsBucket) GetCompleted() int64 {
+	if x != nil && x.Completed != nil {
+		return *x.Completed
+	}
+	return 0
+}
+
+type FlowMetricsCycle struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Count         *int64                 `protobuf:"varint,1,opt,name=count,proto3,oneof" json:"count,omitempty"`
+	LeadHours     *FlowMetricsDuration   `protobuf:"bytes,2,opt,name=leadHours,proto3" json:"leadHours,omitempty"`
+	CycleHours    *FlowMetricsDuration   `protobuf:"bytes,3,opt,name=cycleHours,proto3" json:"cycleHours,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FlowMetricsCycle) Reset() {
+	*x = FlowMetricsCycle{}
+	mi := &file_business_insights_v1_models_proto_msgTypes[80]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FlowMetricsCycle) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FlowMetricsCycle) ProtoMessage() {}
+
+func (x *FlowMetricsCycle) ProtoReflect() protoreflect.Message {
+	mi := &file_business_insights_v1_models_proto_msgTypes[80]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FlowMetricsCycle.ProtoReflect.Descriptor instead.
+func (*FlowMetricsCycle) Descriptor() ([]byte, []int) {
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{80}
+}
+
+func (x *FlowMetricsCycle) GetCount() int64 {
+	if x != nil && x.Count != nil {
+		return *x.Count
+	}
+	return 0
+}
+
+func (x *FlowMetricsCycle) GetLeadHours() *FlowMetricsDuration {
+	if x != nil {
+		return x.LeadHours
+	}
+	return nil
+}
+
+func (x *FlowMetricsCycle) GetCycleHours() *FlowMetricsDuration {
+	if x != nil {
+		return x.CycleHours
+	}
+	return nil
+}
+
+type FlowMetricsDuration struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Average       *float64               `protobuf:"fixed64,1,opt,name=average,proto3,oneof" json:"average,omitempty"`
+	P50           *float64               `protobuf:"fixed64,2,opt,name=p50,proto3,oneof" json:"p50,omitempty"`
+	P85           *float64               `protobuf:"fixed64,3,opt,name=p85,proto3,oneof" json:"p85,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FlowMetricsDuration) Reset() {
+	*x = FlowMetricsDuration{}
+	mi := &file_business_insights_v1_models_proto_msgTypes[81]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FlowMetricsDuration) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FlowMetricsDuration) ProtoMessage() {}
+
+func (x *FlowMetricsDuration) ProtoReflect() protoreflect.Message {
+	mi := &file_business_insights_v1_models_proto_msgTypes[81]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FlowMetricsDuration.ProtoReflect.Descriptor instead.
+func (*FlowMetricsDuration) Descriptor() ([]byte, []int) {
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{81}
+}
+
+func (x *FlowMetricsDuration) GetAverage() float64 {
+	if x != nil && x.Average != nil {
+		return *x.Average
+	}
+	return 0
+}
+
+func (x *FlowMetricsDuration) GetP50() float64 {
+	if x != nil && x.P50 != nil {
+		return *x.P50
+	}
+	return 0
+}
+
+func (x *FlowMetricsDuration) GetP85() float64 {
+	if x != nil && x.P85 != nil {
+		return *x.P85
+	}
+	return 0
+}
+
 type SavedViewInput_Fields2Value struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Access        *ViewAccessSettings    `protobuf:"bytes,1,opt,name=access,proto3" json:"access,omitempty"`
@@ -7067,7 +7423,7 @@ type SavedViewInput_Fields2Value struct {
 
 func (x *SavedViewInput_Fields2Value) Reset() {
 	*x = SavedViewInput_Fields2Value{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[77]
+	mi := &file_business_insights_v1_models_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7079,7 +7435,7 @@ func (x *SavedViewInput_Fields2Value) String() string {
 func (*SavedViewInput_Fields2Value) ProtoMessage() {}
 
 func (x *SavedViewInput_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[77]
+	mi := &file_business_insights_v1_models_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7119,7 +7475,7 @@ type ProjectViewEditInput_Fields2Value struct {
 
 func (x *ProjectViewEditInput_Fields2Value) Reset() {
 	*x = ProjectViewEditInput_Fields2Value{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[78]
+	mi := &file_business_insights_v1_models_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7131,7 +7487,7 @@ func (x *ProjectViewEditInput_Fields2Value) String() string {
 func (*ProjectViewEditInput_Fields2Value) ProtoMessage() {}
 
 func (x *ProjectViewEditInput_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[78]
+	mi := &file_business_insights_v1_models_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7175,7 +7531,7 @@ type PanoramaViewRecycleBinPage_ItemsItemValue struct {
 
 func (x *PanoramaViewRecycleBinPage_ItemsItemValue) Reset() {
 	*x = PanoramaViewRecycleBinPage_ItemsItemValue{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[79]
+	mi := &file_business_insights_v1_models_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7187,7 +7543,7 @@ func (x *PanoramaViewRecycleBinPage_ItemsItemValue) String() string {
 func (*PanoramaViewRecycleBinPage_ItemsItemValue) ProtoMessage() {}
 
 func (x *PanoramaViewRecycleBinPage_ItemsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[79]
+	mi := &file_business_insights_v1_models_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7258,7 +7614,7 @@ type ProjectViewSettings_Fields2Value struct {
 
 func (x *ProjectViewSettings_Fields2Value) Reset() {
 	*x = ProjectViewSettings_Fields2Value{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[80]
+	mi := &file_business_insights_v1_models_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7270,7 +7626,7 @@ func (x *ProjectViewSettings_Fields2Value) String() string {
 func (*ProjectViewSettings_Fields2Value) ProtoMessage() {}
 
 func (x *ProjectViewSettings_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[80]
+	mi := &file_business_insights_v1_models_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7330,7 +7686,7 @@ type PanoramaViewInput_ColumnsItemValue struct {
 
 func (x *PanoramaViewInput_ColumnsItemValue) Reset() {
 	*x = PanoramaViewInput_ColumnsItemValue{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[81]
+	mi := &file_business_insights_v1_models_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7342,7 +7698,7 @@ func (x *PanoramaViewInput_ColumnsItemValue) String() string {
 func (*PanoramaViewInput_ColumnsItemValue) ProtoMessage() {}
 
 func (x *PanoramaViewInput_ColumnsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[81]
+	mi := &file_business_insights_v1_models_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7376,7 +7732,7 @@ type PanoramaViewEditInput_ColumnsItemValue struct {
 
 func (x *PanoramaViewEditInput_ColumnsItemValue) Reset() {
 	*x = PanoramaViewEditInput_ColumnsItemValue{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[82]
+	mi := &file_business_insights_v1_models_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7388,7 +7744,7 @@ func (x *PanoramaViewEditInput_ColumnsItemValue) String() string {
 func (*PanoramaViewEditInput_ColumnsItemValue) ProtoMessage() {}
 
 func (x *PanoramaViewEditInput_ColumnsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[82]
+	mi := &file_business_insights_v1_models_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7436,7 +7792,7 @@ type PanoramaViewEditInput_ColumnsItemValue_MappingsItemValue struct {
 
 func (x *PanoramaViewEditInput_ColumnsItemValue_MappingsItemValue) Reset() {
 	*x = PanoramaViewEditInput_ColumnsItemValue_MappingsItemValue{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[83]
+	mi := &file_business_insights_v1_models_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7448,7 +7804,7 @@ func (x *PanoramaViewEditInput_ColumnsItemValue_MappingsItemValue) String() stri
 func (*PanoramaViewEditInput_ColumnsItemValue_MappingsItemValue) ProtoMessage() {}
 
 func (x *PanoramaViewEditInput_ColumnsItemValue_MappingsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[83]
+	mi := &file_business_insights_v1_models_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7494,7 +7850,7 @@ type PanoramaWorkloadSourceOption_ScheduleKindsItemValue struct {
 
 func (x *PanoramaWorkloadSourceOption_ScheduleKindsItemValue) Reset() {
 	*x = PanoramaWorkloadSourceOption_ScheduleKindsItemValue{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[84]
+	mi := &file_business_insights_v1_models_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7506,7 +7862,7 @@ func (x *PanoramaWorkloadSourceOption_ScheduleKindsItemValue) String() string {
 func (*PanoramaWorkloadSourceOption_ScheduleKindsItemValue) ProtoMessage() {}
 
 func (x *PanoramaWorkloadSourceOption_ScheduleKindsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[84]
+	mi := &file_business_insights_v1_models_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7540,7 +7896,7 @@ type PanoramaWorkloadTimelineNodeFilters_ValueItemValue struct {
 
 func (x *PanoramaWorkloadTimelineNodeFilters_ValueItemValue) Reset() {
 	*x = PanoramaWorkloadTimelineNodeFilters_ValueItemValue{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[85]
+	mi := &file_business_insights_v1_models_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7552,7 +7908,7 @@ func (x *PanoramaWorkloadTimelineNodeFilters_ValueItemValue) String() string {
 func (*PanoramaWorkloadTimelineNodeFilters_ValueItemValue) ProtoMessage() {}
 
 func (x *PanoramaWorkloadTimelineNodeFilters_ValueItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[85]
+	mi := &file_business_insights_v1_models_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7598,7 +7954,7 @@ type PanoramaWorkloadTimelinePage_Fields2Value struct {
 
 func (x *PanoramaWorkloadTimelinePage_Fields2Value) Reset() {
 	*x = PanoramaWorkloadTimelinePage_Fields2Value{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[86]
+	mi := &file_business_insights_v1_models_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7610,7 +7966,7 @@ func (x *PanoramaWorkloadTimelinePage_Fields2Value) String() string {
 func (*PanoramaWorkloadTimelinePage_Fields2Value) ProtoMessage() {}
 
 func (x *PanoramaWorkloadTimelinePage_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[86]
+	mi := &file_business_insights_v1_models_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7644,7 +8000,7 @@ type WorkloadTimelinePage_DaysItemValue struct {
 
 func (x *WorkloadTimelinePage_DaysItemValue) Reset() {
 	*x = WorkloadTimelinePage_DaysItemValue{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[87]
+	mi := &file_business_insights_v1_models_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7656,7 +8012,7 @@ func (x *WorkloadTimelinePage_DaysItemValue) String() string {
 func (*WorkloadTimelinePage_DaysItemValue) ProtoMessage() {}
 
 func (x *WorkloadTimelinePage_DaysItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[87]
+	mi := &file_business_insights_v1_models_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8661,7 +9017,58 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\t_revisionB\f\n" +
 	"\n" +
 	"_deletedAtB\x14\n" +
-	"\x12_deletedByMemberIdBDZBgithub.com/AsterLabsHQ/aster-proto/business/insights/v1;insightsv1P\x02b\x06proto3"
+	"\x12_deletedByMemberId\"\xa2\x05\n" +
+	"\x15FlowMetricsQueryInput\x12\x9d\x01\n" +
+	"\n" +
+	"projectIds\x18\x01 \x03(\v2\x13.aster.common.v1.IdBh\xd2\xf3\x18d\b\x01\x1a/Projects of the space that the caller can read.\"/{\"minItems\":1,\"maxItems\":20,\"uniqueItems\":true}R\n" +
+	"projectIds\x12\x9c\x01\n" +
+	"\atypeIds\x18\x02 \x03(\v2\x13.aster.common.v1.IdBm\xd2\xf3\x18i\x1a6Only work items of these types. Omit it for all types.\"/{\"minItems\":1,\"maxItems\":20,\"uniqueItems\":true}R\atypeIds\x12\\\n" +
+	"\x04from\x18\x03 \x01(\tBC\xd2\xf3\x18?\b\x02\x1a(First day in the time zone of the space.\"\x11{\"format\":\"date\"}H\x00R\x04from\x88\x01\x01\x12T\n" +
+	"\x02to\x18\x04 \x01(\tB?\xd2\xf3\x18;\b\x03\x1a$Last day, at most 366 days in total.\"\x11{\"format\":\"date\"}H\x01R\x02to\x88\x01\x01\x12N\n" +
+	"\vgranularity\x18\x05 \x01(\tB'\xd2\xf3\x18#\b\x04\"\x1f{\"enum\":[\"day\",\"week\",\"month\"]}H\x02R\vgranularity\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\a\n" +
+	"\x05_fromB\x05\n" +
+	"\x03_toB\x0e\n" +
+	"\f_granularity\"\xf9\x05\n" +
+	"\vFlowMetrics\x12W\n" +
+	"\btimeZone\x18\x01 \x01(\tB6\xd2\xf3\x182\b\x01\x1a.Time zone of the space, which the days follow.H\x00R\btimeZone\x88\x01\x01\x12\x8b\x01\n" +
+	"\abuckets\x18\x02 \x03(\v2$.aster.insights.v1.FlowMetricsBucketBK\xd2\xf3\x18G\b\x02\x1a1Without gaps. Periods in the future are left out.\"\x10{\"maxItems\":366}R\abuckets\x12A\n" +
+	"\x05cycle\x18\x03 \x01(\v2#.aster.insights.v1.FlowMetricsCycleB\x06\xd2\xf3\x18\x02\b\x03R\x05cycle\x12\xae\x01\n" +
+	"\x0esyntheticItems\x18\x04 \x01(\x03B\x80\x01\xd2\xf3\x18|\b\x04\x1aXWork items whose start in a status is only assumed, because their history is incomplete.\"\x1e{\"format\":\"int64\",\"minimum\":0}H\x01R\x0esyntheticItems\x88\x01\x01\x12\xb3\x01\n" +
+	"\x0ecurrentThrough\x18\x05 \x01(\tB\x85\x01\xd2\xf3\x18\x80\x01\b\x05\x10\x01\x1abStatus changes up to this time are included. Null while a project is evaluated for the first time.\"\x16{\"format\":\"date-time\"}H\x02R\x0ecurrentThrough\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
+	"\t_timeZoneB\x11\n" +
+	"\x0f_syntheticItemsB\x11\n" +
+	"\x0f_currentThrough\"\xb2\x05\n" +
+	"\x11FlowMetricsBucket\x124\n" +
+	"\x05start\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15\b\x01\"\x11{\"format\":\"date\"}H\x00R\x05start\x88\x01\x01\x12I\n" +
+	"\x03end\x18\x02 \x01(\tB2\xd2\xf3\x18.\b\x02\x1a\x17Last day of the period.\"\x11{\"format\":\"date\"}H\x01R\x03end\x88\x01\x01\x12\x98\x01\n" +
+	"\x04todo\x18\x03 \x01(\x03B\x7f\xd2\xf3\x18{\b\x03\x1aWWork items in this status category at the end of the period, or now in the present one.\"\x1e{\"format\":\"int64\",\"minimum\":0}H\x02R\x04todo\x88\x01\x01\x12K\n" +
+	"\n" +
+	"inProgress\x18\x04 \x01(\x03B&\xd2\xf3\x18\"\b\x04\"\x1e{\"format\":\"int64\",\"minimum\":0}H\x03R\n" +
+	"inProgress\x88\x01\x01\x12?\n" +
+	"\x04done\x18\x05 \x01(\x03B&\xd2\xf3\x18\"\b\x05\"\x1e{\"format\":\"int64\",\"minimum\":0}H\x04R\x04done\x88\x01\x01\x12\x89\x01\n" +
+	"\tcompleted\x18\x06 \x01(\x03Bf\xd2\xf3\x18b\b\x06\x1a>Work items that are done now and were completed in the period.\"\x1e{\"format\":\"int64\",\"minimum\":0}H\x05R\tcompleted\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\b\n" +
+	"\x06_startB\x06\n" +
+	"\x04_endB\a\n" +
+	"\x05_todoB\r\n" +
+	"\v_inProgressB\a\n" +
+	"\x05_doneB\f\n" +
+	"\n" +
+	"_completed\"\xe0\x03\n" +
+	"\x10FlowMetricsCycle\x12l\n" +
+	"\x05count\x18\x01 \x01(\x03BQ\xd2\xf3\x18M\b\x01\x1a)Work items completed between from and to.\"\x1e{\"format\":\"int64\",\"minimum\":0}H\x00R\x05count\x88\x01\x01\x12r\n" +
+	"\tleadHours\x18\x02 \x01(\v2&.aster.insights.v1.FlowMetricsDurationB,\xd2\xf3\x18(\b\x02\x1a$From the creation to the completion.R\tleadHours\x12\xb7\x01\n" +
+	"\n" +
+	"cycleHours\x18\x03 \x01(\v2&.aster.insights.v1.FlowMetricsDurationBo\xd2\xf3\x18k\b\x03\x1agFrom the first work in progress to the completion. Work items that were never in progress are left out.R\n" +
+	"cycleHours:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\b\n" +
+	"\x06_count\"\xde\x01\n" +
+	"\x13FlowMetricsDuration\x12A\n" +
+	"\aaverage\x18\x01 \x01(\x01B\"\xd2\xf3\x18\x1e\b\x01\x10\x01\x1a\x18Null without work items.H\x00R\aaverage\x88\x01\x01\x12\x1f\n" +
+	"\x03p50\x18\x02 \x01(\x01B\b\xd2\xf3\x18\x04\b\x02\x10\x01H\x01R\x03p50\x88\x01\x01\x12\x1f\n" +
+	"\x03p85\x18\x03 \x01(\x01B\b\xd2\xf3\x18\x04\b\x03\x10\x01H\x02R\x03p85\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\n" +
+	"\n" +
+	"\b_averageB\x06\n" +
+	"\x04_p50B\x06\n" +
+	"\x04_p85BDZBgithub.com/AsterLabsHQ/aster-proto/business/insights/v1;insightsv1P\x02b\x06proto3"
 
 var (
 	file_business_insights_v1_models_proto_rawDescOnce sync.Once
@@ -8676,7 +9083,7 @@ func file_business_insights_v1_models_proto_rawDescGZIP() []byte {
 }
 
 var file_business_insights_v1_models_proto_enumTypes = make([]protoimpl.EnumInfo, 29)
-var file_business_insights_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 88)
+var file_business_insights_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 93)
 var file_business_insights_v1_models_proto_goTypes = []any{
 	(RecentSearchItemRef_KindKind)(0),                                  // 0: aster.insights.v1.RecentSearchItemRef.KindKind
 	(SavedViewWritableFields_VisibilityKind)(0),                        // 1: aster.insights.v1.SavedViewWritableFields.VisibilityKind
@@ -8784,78 +9191,83 @@ var file_business_insights_v1_models_proto_goTypes = []any{
 	(*MetricChartSnapshotRefreshInput)(nil),                            // 103: aster.insights.v1.MetricChartSnapshotRefreshInput
 	(*MetricChartRecycleBinPage)(nil),                                  // 104: aster.insights.v1.MetricChartRecycleBinPage
 	(*MetricChartRecycleBinEntry)(nil),                                 // 105: aster.insights.v1.MetricChartRecycleBinEntry
-	(*SavedViewInput_Fields2Value)(nil),                                // 106: aster.insights.v1.SavedViewInput.Fields2Value
-	(*ProjectViewEditInput_Fields2Value)(nil),                          // 107: aster.insights.v1.ProjectViewEditInput.Fields2Value
-	(*PanoramaViewRecycleBinPage_ItemsItemValue)(nil),                  // 108: aster.insights.v1.PanoramaViewRecycleBinPage.ItemsItemValue
-	(*ProjectViewSettings_Fields2Value)(nil),                           // 109: aster.insights.v1.ProjectViewSettings.Fields2Value
-	(*PanoramaViewInput_ColumnsItemValue)(nil),                         // 110: aster.insights.v1.PanoramaViewInput.ColumnsItemValue
-	(*PanoramaViewEditInput_ColumnsItemValue)(nil),                     // 111: aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue
-	(*PanoramaViewEditInput_ColumnsItemValue_MappingsItemValue)(nil),   // 112: aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue.MappingsItemValue
-	(*PanoramaWorkloadSourceOption_ScheduleKindsItemValue)(nil),        // 113: aster.insights.v1.PanoramaWorkloadSourceOption.ScheduleKindsItemValue
-	(*PanoramaWorkloadTimelineNodeFilters_ValueItemValue)(nil),         // 114: aster.insights.v1.PanoramaWorkloadTimelineNodeFilters.ValueItemValue
-	(*PanoramaWorkloadTimelinePage_Fields2Value)(nil),                  // 115: aster.insights.v1.PanoramaWorkloadTimelinePage.Fields2Value
-	(*WorkloadTimelinePage_DaysItemValue)(nil),                         // 116: aster.insights.v1.WorkloadTimelinePage.DaysItemValue
-	(*v1.RecentSearchItem)(nil),                                        // 117: aster.insights.v1.RecentSearchItem
-	(*v11.ProjectTreeViewSettings)(nil),                                // 118: aster.common.v1.ProjectTreeViewSettings
-	(*v11.ProjectViewScheduleSettings)(nil),                            // 119: aster.common.v1.ProjectViewScheduleSettings
-	(*v12.Id)(nil),                                                     // 120: aster.common.v1.Id
-	(*v12.RecordQueryFilter)(nil),                                      // 121: aster.common.v1.RecordQueryFilter
-	(*v12.RecordQueryFormulaSort)(nil),                                 // 122: aster.common.v1.RecordQueryFormulaSort
-	(*v12.BusinessLineFilter)(nil),                                     // 123: aster.common.v1.BusinessLineFilter
-	(*v12.RecordQueryFieldSort)(nil),                                   // 124: aster.common.v1.RecordQueryFieldSort
-	(*v12.WorkItemId)(nil),                                             // 125: aster.common.v1.WorkItemId
-	(*v11.RecordRelatedViewOperations)(nil),                            // 126: aster.common.v1.RecordRelatedViewOperations
-	(*v12.RecordQuerySort)(nil),                                        // 127: aster.common.v1.RecordQuerySort
-	(*v1.PanoramaViewSource)(nil),                                      // 128: aster.insights.v1.PanoramaViewSource
-	(*v1.PanoramaViewColumn)(nil),                                      // 129: aster.insights.v1.PanoramaViewColumn
-	(*v1.MetricSourceRecord)(nil),                                      // 130: aster.insights.v1.MetricSourceRecord
-	(*v12.PanoramaQueryFilter)(nil),                                    // 131: aster.common.v1.PanoramaQueryFilter
-	(*v12.PlanningTeamUUID)(nil),                                       // 132: aster.common.v1.PlanningTeamUUID
-	(*v1.PanoramaMetricDrilldownPage)(nil),                             // 133: aster.insights.v1.PanoramaMetricDrilldownPage
-	(*v1.MetricBoardFilters)(nil),                                      // 134: aster.insights.v1.MetricBoardFilters
-	(*v1.MetricBoardChartSource)(nil),                                  // 135: aster.insights.v1.MetricBoardChartSource
-	(*v12.PanoramaMetricQueryInput)(nil),                               // 136: aster.common.v1.PanoramaMetricQueryInput
-	(*v12.MetricChartDisplay)(nil),                                     // 137: aster.common.v1.MetricChartDisplay
-	(*v1.MetricBoardChartLayout)(nil),                                  // 138: aster.insights.v1.MetricBoardChartLayout
-	(*v12.MetricChartUpdateMode)(nil),                                  // 139: aster.common.v1.MetricChartUpdateMode
-	(*v12.MetricChartRef)(nil),                                         // 140: aster.common.v1.MetricChartRef
-	(*v1.MetricChartOwner)(nil),                                        // 141: aster.insights.v1.MetricChartOwner
+	(*FlowMetricsQueryInput)(nil),                                      // 106: aster.insights.v1.FlowMetricsQueryInput
+	(*FlowMetrics)(nil),                                                // 107: aster.insights.v1.FlowMetrics
+	(*FlowMetricsBucket)(nil),                                          // 108: aster.insights.v1.FlowMetricsBucket
+	(*FlowMetricsCycle)(nil),                                           // 109: aster.insights.v1.FlowMetricsCycle
+	(*FlowMetricsDuration)(nil),                                        // 110: aster.insights.v1.FlowMetricsDuration
+	(*SavedViewInput_Fields2Value)(nil),                                // 111: aster.insights.v1.SavedViewInput.Fields2Value
+	(*ProjectViewEditInput_Fields2Value)(nil),                          // 112: aster.insights.v1.ProjectViewEditInput.Fields2Value
+	(*PanoramaViewRecycleBinPage_ItemsItemValue)(nil),                  // 113: aster.insights.v1.PanoramaViewRecycleBinPage.ItemsItemValue
+	(*ProjectViewSettings_Fields2Value)(nil),                           // 114: aster.insights.v1.ProjectViewSettings.Fields2Value
+	(*PanoramaViewInput_ColumnsItemValue)(nil),                         // 115: aster.insights.v1.PanoramaViewInput.ColumnsItemValue
+	(*PanoramaViewEditInput_ColumnsItemValue)(nil),                     // 116: aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue
+	(*PanoramaViewEditInput_ColumnsItemValue_MappingsItemValue)(nil),   // 117: aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue.MappingsItemValue
+	(*PanoramaWorkloadSourceOption_ScheduleKindsItemValue)(nil),        // 118: aster.insights.v1.PanoramaWorkloadSourceOption.ScheduleKindsItemValue
+	(*PanoramaWorkloadTimelineNodeFilters_ValueItemValue)(nil),         // 119: aster.insights.v1.PanoramaWorkloadTimelineNodeFilters.ValueItemValue
+	(*PanoramaWorkloadTimelinePage_Fields2Value)(nil),                  // 120: aster.insights.v1.PanoramaWorkloadTimelinePage.Fields2Value
+	(*WorkloadTimelinePage_DaysItemValue)(nil),                         // 121: aster.insights.v1.WorkloadTimelinePage.DaysItemValue
+	(*v1.RecentSearchItem)(nil),                                        // 122: aster.insights.v1.RecentSearchItem
+	(*v11.ProjectTreeViewSettings)(nil),                                // 123: aster.common.v1.ProjectTreeViewSettings
+	(*v11.ProjectViewScheduleSettings)(nil),                            // 124: aster.common.v1.ProjectViewScheduleSettings
+	(*v12.Id)(nil),                                                     // 125: aster.common.v1.Id
+	(*v12.RecordQueryFilter)(nil),                                      // 126: aster.common.v1.RecordQueryFilter
+	(*v12.RecordQueryFormulaSort)(nil),                                 // 127: aster.common.v1.RecordQueryFormulaSort
+	(*v12.BusinessLineFilter)(nil),                                     // 128: aster.common.v1.BusinessLineFilter
+	(*v12.RecordQueryFieldSort)(nil),                                   // 129: aster.common.v1.RecordQueryFieldSort
+	(*v12.WorkItemId)(nil),                                             // 130: aster.common.v1.WorkItemId
+	(*v11.RecordRelatedViewOperations)(nil),                            // 131: aster.common.v1.RecordRelatedViewOperations
+	(*v12.RecordQuerySort)(nil),                                        // 132: aster.common.v1.RecordQuerySort
+	(*v1.PanoramaViewSource)(nil),                                      // 133: aster.insights.v1.PanoramaViewSource
+	(*v1.PanoramaViewColumn)(nil),                                      // 134: aster.insights.v1.PanoramaViewColumn
+	(*v1.MetricSourceRecord)(nil),                                      // 135: aster.insights.v1.MetricSourceRecord
+	(*v12.PanoramaQueryFilter)(nil),                                    // 136: aster.common.v1.PanoramaQueryFilter
+	(*v12.PlanningTeamUUID)(nil),                                       // 137: aster.common.v1.PlanningTeamUUID
+	(*v1.PanoramaMetricDrilldownPage)(nil),                             // 138: aster.insights.v1.PanoramaMetricDrilldownPage
+	(*v1.MetricBoardFilters)(nil),                                      // 139: aster.insights.v1.MetricBoardFilters
+	(*v1.MetricBoardChartSource)(nil),                                  // 140: aster.insights.v1.MetricBoardChartSource
+	(*v12.PanoramaMetricQueryInput)(nil),                               // 141: aster.common.v1.PanoramaMetricQueryInput
+	(*v12.MetricChartDisplay)(nil),                                     // 142: aster.common.v1.MetricChartDisplay
+	(*v1.MetricBoardChartLayout)(nil),                                  // 143: aster.insights.v1.MetricBoardChartLayout
+	(*v12.MetricChartUpdateMode)(nil),                                  // 144: aster.common.v1.MetricChartUpdateMode
+	(*v12.MetricChartRef)(nil),                                         // 145: aster.common.v1.MetricChartRef
+	(*v1.MetricChartOwner)(nil),                                        // 146: aster.insights.v1.MetricChartOwner
 }
 var file_business_insights_v1_models_proto_depIdxs = []int32{
 	0,   // 0: aster.insights.v1.RecentSearchItemRef.kind:type_name -> aster.insights.v1.RecentSearchItemRef.KindKind
-	117, // 1: aster.insights.v1.RecentSearchItemsResult.items:type_name -> aster.insights.v1.RecentSearchItem
+	122, // 1: aster.insights.v1.RecentSearchItemsResult.items:type_name -> aster.insights.v1.RecentSearchItem
 	36,  // 2: aster.insights.v1.SavedViewInput.savedViewWritableFields:type_name -> aster.insights.v1.SavedViewWritableFields
-	106, // 3: aster.insights.v1.SavedViewInput.fields2:type_name -> aster.insights.v1.SavedViewInput.Fields2Value
+	111, // 3: aster.insights.v1.SavedViewInput.fields2:type_name -> aster.insights.v1.SavedViewInput.Fields2Value
 	36,  // 4: aster.insights.v1.ProjectViewEditInput.savedViewWritableFields:type_name -> aster.insights.v1.SavedViewWritableFields
-	107, // 5: aster.insights.v1.ProjectViewEditInput.fields2:type_name -> aster.insights.v1.ProjectViewEditInput.Fields2Value
+	112, // 5: aster.insights.v1.ProjectViewEditInput.fields2:type_name -> aster.insights.v1.ProjectViewEditInput.Fields2Value
 	1,   // 6: aster.insights.v1.SavedViewWritableFields.visibility:type_name -> aster.insights.v1.SavedViewWritableFields.VisibilityKind
 	2,   // 7: aster.insights.v1.SavedViewWritableFields.criteriaAudience:type_name -> aster.insights.v1.SavedViewWritableFields.CriteriaAudienceKind
 	3,   // 8: aster.insights.v1.SavedViewWritableFields.scope:type_name -> aster.insights.v1.SavedViewWritableFields.ScopeKind
 	4,   // 9: aster.insights.v1.SavedViewWritableFields.mode:type_name -> aster.insights.v1.SavedViewWritableFields.ModeKind
-	118, // 10: aster.insights.v1.SavedViewWritableFields.tree:type_name -> aster.common.v1.ProjectTreeViewSettings
-	119, // 11: aster.insights.v1.SavedViewWritableFields.schedule:type_name -> aster.common.v1.ProjectViewScheduleSettings
-	120, // 12: aster.insights.v1.SavedViewWritableFields.columns:type_name -> aster.common.v1.Id
-	121, // 13: aster.insights.v1.SavedViewWritableFields.filter:type_name -> aster.common.v1.RecordQueryFilter
-	122, // 14: aster.insights.v1.SavedViewWritableFields.formulaSort:type_name -> aster.common.v1.RecordQueryFormulaSort
-	123, // 15: aster.insights.v1.SavedViewWritableFields.businessLineFilter:type_name -> aster.common.v1.BusinessLineFilter
-	124, // 16: aster.insights.v1.SavedViewWritableFields.fieldSorts:type_name -> aster.common.v1.RecordQueryFieldSort
+	123, // 10: aster.insights.v1.SavedViewWritableFields.tree:type_name -> aster.common.v1.ProjectTreeViewSettings
+	124, // 11: aster.insights.v1.SavedViewWritableFields.schedule:type_name -> aster.common.v1.ProjectViewScheduleSettings
+	125, // 12: aster.insights.v1.SavedViewWritableFields.columns:type_name -> aster.common.v1.Id
+	126, // 13: aster.insights.v1.SavedViewWritableFields.filter:type_name -> aster.common.v1.RecordQueryFilter
+	127, // 14: aster.insights.v1.SavedViewWritableFields.formulaSort:type_name -> aster.common.v1.RecordQueryFormulaSort
+	128, // 15: aster.insights.v1.SavedViewWritableFields.businessLineFilter:type_name -> aster.common.v1.BusinessLineFilter
+	129, // 16: aster.insights.v1.SavedViewWritableFields.fieldSorts:type_name -> aster.common.v1.RecordQueryFieldSort
 	38,  // 17: aster.insights.v1.ViewRecycleBinPage.items:type_name -> aster.insights.v1.ViewRecycleBinEntry
 	5,   // 18: aster.insights.v1.ViewRecycleBinEntry.visibility:type_name -> aster.insights.v1.ViewRecycleBinEntry.VisibilityKind
-	108, // 19: aster.insights.v1.PanoramaViewRecycleBinPage.items:type_name -> aster.insights.v1.PanoramaViewRecycleBinPage.ItemsItemValue
+	113, // 19: aster.insights.v1.PanoramaViewRecycleBinPage.items:type_name -> aster.insights.v1.PanoramaViewRecycleBinPage.ItemsItemValue
 	44,  // 20: aster.insights.v1.ProjectViewSettings.savedViewMetadata:type_name -> aster.insights.v1.SavedViewMetadata
-	109, // 21: aster.insights.v1.ProjectViewSettings.fields2:type_name -> aster.insights.v1.ProjectViewSettings.Fields2Value
+	114, // 21: aster.insights.v1.ProjectViewSettings.fields2:type_name -> aster.insights.v1.ProjectViewSettings.Fields2Value
 	7,   // 22: aster.insights.v1.SavedViewMetadata.visibility:type_name -> aster.insights.v1.SavedViewMetadata.VisibilityKind
 	8,   // 23: aster.insights.v1.SavedViewMetadata.criteriaAudience:type_name -> aster.insights.v1.SavedViewMetadata.CriteriaAudienceKind
 	45,  // 24: aster.insights.v1.SavedViewMetadata.accessMode:type_name -> aster.insights.v1.ViewAccessMode
 	9,   // 25: aster.insights.v1.SavedViewMetadata.scope:type_name -> aster.insights.v1.SavedViewMetadata.ScopeKind
 	10,  // 26: aster.insights.v1.SavedViewMetadata.mode:type_name -> aster.insights.v1.SavedViewMetadata.ModeKind
-	118, // 27: aster.insights.v1.SavedViewMetadata.tree:type_name -> aster.common.v1.ProjectTreeViewSettings
-	119, // 28: aster.insights.v1.SavedViewMetadata.schedule:type_name -> aster.common.v1.ProjectViewScheduleSettings
-	120, // 29: aster.insights.v1.SavedViewMetadata.columns:type_name -> aster.common.v1.Id
-	121, // 30: aster.insights.v1.SavedViewMetadata.filter:type_name -> aster.common.v1.RecordQueryFilter
-	122, // 31: aster.insights.v1.SavedViewMetadata.formulaSort:type_name -> aster.common.v1.RecordQueryFormulaSort
-	123, // 32: aster.insights.v1.SavedViewMetadata.businessLineFilter:type_name -> aster.common.v1.BusinessLineFilter
-	124, // 33: aster.insights.v1.SavedViewMetadata.fieldSorts:type_name -> aster.common.v1.RecordQueryFieldSort
+	123, // 27: aster.insights.v1.SavedViewMetadata.tree:type_name -> aster.common.v1.ProjectTreeViewSettings
+	124, // 28: aster.insights.v1.SavedViewMetadata.schedule:type_name -> aster.common.v1.ProjectViewScheduleSettings
+	125, // 29: aster.insights.v1.SavedViewMetadata.columns:type_name -> aster.common.v1.Id
+	126, // 30: aster.insights.v1.SavedViewMetadata.filter:type_name -> aster.common.v1.RecordQueryFilter
+	127, // 31: aster.insights.v1.SavedViewMetadata.formulaSort:type_name -> aster.common.v1.RecordQueryFormulaSort
+	128, // 32: aster.insights.v1.SavedViewMetadata.businessLineFilter:type_name -> aster.common.v1.BusinessLineFilter
+	129, // 33: aster.insights.v1.SavedViewMetadata.fieldSorts:type_name -> aster.common.v1.RecordQueryFieldSort
 	11,  // 34: aster.insights.v1.ViewAccessMode.value:type_name -> aster.insights.v1.ViewAccessMode.ValueKind
 	12,  // 35: aster.insights.v1.ViewAccessGrant.role:type_name -> aster.insights.v1.ViewAccessGrant.RoleKind
 	46,  // 36: aster.insights.v1.ViewAccessGrants.value:type_name -> aster.insights.v1.ViewAccessGrant
@@ -8868,30 +9280,30 @@ var file_business_insights_v1_models_proto_depIdxs = []int32{
 	47,  // 43: aster.insights.v1.ViewAccessInput.grants:type_name -> aster.insights.v1.ViewAccessGrants
 	49,  // 44: aster.insights.v1.ViewAccessInput.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
 	51,  // 45: aster.insights.v1.ViewAccessResponse.viewAccessInput:type_name -> aster.insights.v1.ViewAccessInput
-	125, // 46: aster.insights.v1.FixedViewMembershipInput.addRecordIds:type_name -> aster.common.v1.WorkItemId
-	125, // 47: aster.insights.v1.FixedViewMembershipInput.removeRecordIds:type_name -> aster.common.v1.WorkItemId
-	126, // 48: aster.insights.v1.RecordRelatedViewSettingsInput.operations:type_name -> aster.common.v1.RecordRelatedViewOperations
-	126, // 49: aster.insights.v1.RecordRelatedViewSettings.operations:type_name -> aster.common.v1.RecordRelatedViewOperations
+	130, // 46: aster.insights.v1.FixedViewMembershipInput.addRecordIds:type_name -> aster.common.v1.WorkItemId
+	130, // 47: aster.insights.v1.FixedViewMembershipInput.removeRecordIds:type_name -> aster.common.v1.WorkItemId
+	131, // 48: aster.insights.v1.RecordRelatedViewSettingsInput.operations:type_name -> aster.common.v1.RecordRelatedViewOperations
+	131, // 49: aster.insights.v1.RecordRelatedViewSettings.operations:type_name -> aster.common.v1.RecordRelatedViewOperations
 	14,  // 50: aster.insights.v1.PanoramaViewInput.visibility:type_name -> aster.insights.v1.PanoramaViewInput.VisibilityKind
 	60,  // 51: aster.insights.v1.PanoramaViewInput.scope:type_name -> aster.insights.v1.PanoramaViewScope
 	64,  // 52: aster.insights.v1.PanoramaViewInput.access:type_name -> aster.insights.v1.PanoramaViewAccessSettings
 	61,  // 53: aster.insights.v1.PanoramaViewInput.records:type_name -> aster.insights.v1.PanoramaViewRecordRef
-	127, // 54: aster.insights.v1.PanoramaViewInput.sort:type_name -> aster.common.v1.RecordQuerySort
-	128, // 55: aster.insights.v1.PanoramaViewInput.sources:type_name -> aster.insights.v1.PanoramaViewSource
-	110, // 56: aster.insights.v1.PanoramaViewInput.columns:type_name -> aster.insights.v1.PanoramaViewInput.ColumnsItemValue
+	132, // 54: aster.insights.v1.PanoramaViewInput.sort:type_name -> aster.common.v1.RecordQuerySort
+	133, // 55: aster.insights.v1.PanoramaViewInput.sources:type_name -> aster.insights.v1.PanoramaViewSource
+	115, // 56: aster.insights.v1.PanoramaViewInput.columns:type_name -> aster.insights.v1.PanoramaViewInput.ColumnsItemValue
 	69,  // 57: aster.insights.v1.PanoramaViewInput.defaultOperations:type_name -> aster.insights.v1.PanoramaViewOperations
 	77,  // 58: aster.insights.v1.PanoramaViewInput.workloadTimelineDefaults:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDefaults
-	127, // 59: aster.insights.v1.PanoramaViewEditInput.sort:type_name -> aster.common.v1.RecordQuerySort
-	128, // 60: aster.insights.v1.PanoramaViewEditInput.sources:type_name -> aster.insights.v1.PanoramaViewSource
-	111, // 61: aster.insights.v1.PanoramaViewEditInput.columns:type_name -> aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue
+	132, // 59: aster.insights.v1.PanoramaViewEditInput.sort:type_name -> aster.common.v1.RecordQuerySort
+	133, // 60: aster.insights.v1.PanoramaViewEditInput.sources:type_name -> aster.insights.v1.PanoramaViewSource
+	116, // 61: aster.insights.v1.PanoramaViewEditInput.columns:type_name -> aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue
 	69,  // 62: aster.insights.v1.PanoramaViewEditInput.defaultOperations:type_name -> aster.insights.v1.PanoramaViewOperations
 	77,  // 63: aster.insights.v1.PanoramaViewEditInput.workloadTimelineDefaults:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDefaults
 	15,  // 64: aster.insights.v1.PanoramaView.visibility:type_name -> aster.insights.v1.PanoramaView.VisibilityKind
 	60,  // 65: aster.insights.v1.PanoramaView.scope:type_name -> aster.insights.v1.PanoramaViewScope
 	63,  // 66: aster.insights.v1.PanoramaView.accessMode:type_name -> aster.insights.v1.PanoramaViewAccessMode
-	127, // 67: aster.insights.v1.PanoramaView.sort:type_name -> aster.common.v1.RecordQuerySort
-	128, // 68: aster.insights.v1.PanoramaView.sources:type_name -> aster.insights.v1.PanoramaViewSource
-	129, // 69: aster.insights.v1.PanoramaView.columns:type_name -> aster.insights.v1.PanoramaViewColumn
+	132, // 67: aster.insights.v1.PanoramaView.sort:type_name -> aster.common.v1.RecordQuerySort
+	133, // 68: aster.insights.v1.PanoramaView.sources:type_name -> aster.insights.v1.PanoramaViewSource
+	134, // 69: aster.insights.v1.PanoramaView.columns:type_name -> aster.insights.v1.PanoramaViewColumn
 	69,  // 70: aster.insights.v1.PanoramaView.defaultOperations:type_name -> aster.insights.v1.PanoramaViewOperations
 	77,  // 71: aster.insights.v1.PanoramaView.workloadTimelineDefaults:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDefaults
 	16,  // 72: aster.insights.v1.PanoramaViewScope.value:type_name -> aster.insights.v1.PanoramaViewScope.ValueKind
@@ -8906,34 +9318,34 @@ var file_business_insights_v1_models_proto_depIdxs = []int32{
 	49,  // 81: aster.insights.v1.PanoramaViewAccessInput.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
 	65,  // 82: aster.insights.v1.PanoramaViewAccessResponse.panoramaViewAccessInput:type_name -> aster.insights.v1.PanoramaViewAccessInput
 	68,  // 83: aster.insights.v1.PanoramaViewPage.items:type_name -> aster.insights.v1.PanoramaViewItem
-	130, // 84: aster.insights.v1.PanoramaViewItem.metricSourceRecord:type_name -> aster.insights.v1.MetricSourceRecord
-	131, // 85: aster.insights.v1.PanoramaViewOperations.filter:type_name -> aster.common.v1.PanoramaQueryFilter
+	135, // 84: aster.insights.v1.PanoramaViewItem.metricSourceRecord:type_name -> aster.insights.v1.MetricSourceRecord
+	136, // 85: aster.insights.v1.PanoramaViewOperations.filter:type_name -> aster.common.v1.PanoramaQueryFilter
 	18,  // 86: aster.insights.v1.PanoramaViewOperations.sortDirection:type_name -> aster.insights.v1.PanoramaViewOperations.SortDirectionKind
 	71,  // 87: aster.insights.v1.PanoramaWorkloadSourceOptions.types:type_name -> aster.insights.v1.PanoramaWorkloadSourceOption
-	113, // 88: aster.insights.v1.PanoramaWorkloadSourceOption.scheduleKinds:type_name -> aster.insights.v1.PanoramaWorkloadSourceOption.ScheduleKindsItemValue
+	118, // 88: aster.insights.v1.PanoramaWorkloadSourceOption.scheduleKinds:type_name -> aster.insights.v1.PanoramaWorkloadSourceOption.ScheduleKindsItemValue
 	72,  // 89: aster.insights.v1.PanoramaWorkloadSourceOption.nodes:type_name -> aster.insights.v1.PanoramaWorkloadSourceNode
 	75,  // 90: aster.insights.v1.PanoramaWorkloadNavigation.system:type_name -> aster.insights.v1.PanoramaWorkloadNavigationView
 	76,  // 91: aster.insights.v1.PanoramaWorkloadNavigation.personal:type_name -> aster.insights.v1.PanoramaWorkloadViewPin
 	20,  // 92: aster.insights.v1.PanoramaWorkloadTimelineDefaults.scope:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDefaults.ScopeKind
-	132, // 93: aster.insights.v1.PanoramaWorkloadTimelineDefaults.teamIds:type_name -> aster.common.v1.PlanningTeamUUID
-	120, // 94: aster.insights.v1.PanoramaWorkloadTimelineDefaults.memberIds:type_name -> aster.common.v1.Id
+	137, // 93: aster.insights.v1.PanoramaWorkloadTimelineDefaults.teamIds:type_name -> aster.common.v1.PlanningTeamUUID
+	125, // 94: aster.insights.v1.PanoramaWorkloadTimelineDefaults.memberIds:type_name -> aster.common.v1.Id
 	81,  // 95: aster.insights.v1.PanoramaWorkloadTimelineDefaults.nodeFilters:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeFilters
 	82,  // 96: aster.insights.v1.PanoramaWorkloadTimelineDefaults.memberSort:type_name -> aster.insights.v1.PanoramaWorkloadTimelineMemberSort
 	79,  // 97: aster.insights.v1.PanoramaWorkloadTimelineInput.workloadTimelineInput:type_name -> aster.insights.v1.WorkloadTimelineInput
 	21,  // 98: aster.insights.v1.WorkloadTimelineInput.scope:type_name -> aster.insights.v1.WorkloadTimelineInput.ScopeKind
 	83,  // 99: aster.insights.v1.WorkloadTimelineInput.dateRange:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDateRange
-	132, // 100: aster.insights.v1.WorkloadTimelineInput.teamIds:type_name -> aster.common.v1.PlanningTeamUUID
-	120, // 101: aster.insights.v1.WorkloadTimelineInput.memberIds:type_name -> aster.common.v1.Id
+	137, // 100: aster.insights.v1.WorkloadTimelineInput.teamIds:type_name -> aster.common.v1.PlanningTeamUUID
+	125, // 101: aster.insights.v1.WorkloadTimelineInput.memberIds:type_name -> aster.common.v1.Id
 	81,  // 102: aster.insights.v1.WorkloadTimelineInput.nodeFilters:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeFilters
 	82,  // 103: aster.insights.v1.WorkloadTimelineInput.memberSort:type_name -> aster.insights.v1.PanoramaWorkloadTimelineMemberSort
 	79,  // 104: aster.insights.v1.SpaceWorkloadTimelineInput.workloadTimelineInput:type_name -> aster.insights.v1.WorkloadTimelineInput
-	114, // 105: aster.insights.v1.PanoramaWorkloadTimelineNodeFilters.value:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeFilters.ValueItemValue
+	119, // 105: aster.insights.v1.PanoramaWorkloadTimelineNodeFilters.value:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeFilters.ValueItemValue
 	22,  // 106: aster.insights.v1.PanoramaWorkloadTimelineMemberSort.value:type_name -> aster.insights.v1.PanoramaWorkloadTimelineMemberSort.ValueKind
 	86,  // 107: aster.insights.v1.PanoramaWorkloadTimelinePage.workloadTimelinePage:type_name -> aster.insights.v1.WorkloadTimelinePage
-	115, // 108: aster.insights.v1.PanoramaWorkloadTimelinePage.fields2:type_name -> aster.insights.v1.PanoramaWorkloadTimelinePage.Fields2Value
+	120, // 108: aster.insights.v1.PanoramaWorkloadTimelinePage.fields2:type_name -> aster.insights.v1.PanoramaWorkloadTimelinePage.Fields2Value
 	86,  // 109: aster.insights.v1.SpaceWorkloadTimelinePage.workloadTimelinePage:type_name -> aster.insights.v1.WorkloadTimelinePage
 	83,  // 110: aster.insights.v1.WorkloadTimelinePage.dateRange:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDateRange
-	116, // 111: aster.insights.v1.WorkloadTimelinePage.days:type_name -> aster.insights.v1.WorkloadTimelinePage.DaysItemValue
+	121, // 111: aster.insights.v1.WorkloadTimelinePage.days:type_name -> aster.insights.v1.WorkloadTimelinePage.DaysItemValue
 	87,  // 112: aster.insights.v1.WorkloadTimelinePage.members:type_name -> aster.insights.v1.PanoramaWorkloadTimelineMember
 	88,  // 113: aster.insights.v1.WorkloadTimelinePage.items:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem
 	23,  // 114: aster.insights.v1.PanoramaWorkloadTimelineItem.kind:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem.KindKind
@@ -8943,41 +9355,47 @@ var file_business_insights_v1_models_proto_depIdxs = []int32{
 	25,  // 118: aster.insights.v1.PanoramaWorkloadTimelineItem.statusCategory:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem.StatusCategoryKind
 	26,  // 119: aster.insights.v1.PanoramaWorkloadTimelineItem.statusColor:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem.StatusColorKind
 	27,  // 120: aster.insights.v1.PanoramaWorkloadTimelineNodeTask.scheduleStatus:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeTask.ScheduleStatusKind
-	133, // 121: aster.insights.v1.MemberPanoramaMetricDrilldownPage.panoramaMetricDrilldownPage:type_name -> aster.insights.v1.PanoramaMetricDrilldownPage
-	134, // 122: aster.insights.v1.CreateProjectMetricBoardInput.filters:type_name -> aster.insights.v1.MetricBoardFilters
+	138, // 121: aster.insights.v1.MemberPanoramaMetricDrilldownPage.panoramaMetricDrilldownPage:type_name -> aster.insights.v1.PanoramaMetricDrilldownPage
+	139, // 122: aster.insights.v1.CreateProjectMetricBoardInput.filters:type_name -> aster.insights.v1.MetricBoardFilters
 	50,  // 123: aster.insights.v1.CreateProjectMetricBoardInput.access:type_name -> aster.insights.v1.ViewAccessSettings
-	134, // 124: aster.insights.v1.CreateSpaceMetricBoardInput.filters:type_name -> aster.insights.v1.MetricBoardFilters
+	139, // 124: aster.insights.v1.CreateSpaceMetricBoardInput.filters:type_name -> aster.insights.v1.MetricBoardFilters
 	64,  // 125: aster.insights.v1.CreateSpaceMetricBoardInput.access:type_name -> aster.insights.v1.PanoramaViewAccessSettings
-	134, // 126: aster.insights.v1.UpdateMetricBoardInput.filters:type_name -> aster.insights.v1.MetricBoardFilters
+	139, // 126: aster.insights.v1.UpdateMetricBoardInput.filters:type_name -> aster.insights.v1.MetricBoardFilters
 	28,  // 127: aster.insights.v1.MetricBoardAccessInput.mode:type_name -> aster.insights.v1.MetricBoardAccessInput.ModeKind
 	47,  // 128: aster.insights.v1.MetricBoardAccessInput.grants:type_name -> aster.insights.v1.ViewAccessGrants
 	49,  // 129: aster.insights.v1.MetricBoardAccessInput.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
 	96,  // 130: aster.insights.v1.MetricBoardRecycleBinPage.items:type_name -> aster.insights.v1.MetricBoardRecycleBinEntry
-	135, // 131: aster.insights.v1.MetricBoardChartInput.source:type_name -> aster.insights.v1.MetricBoardChartSource
-	136, // 132: aster.insights.v1.MetricBoardChartInput.query:type_name -> aster.common.v1.PanoramaMetricQueryInput
-	137, // 133: aster.insights.v1.MetricBoardChartInput.display:type_name -> aster.common.v1.MetricChartDisplay
-	138, // 134: aster.insights.v1.MetricBoardChartInput.layout:type_name -> aster.insights.v1.MetricBoardChartLayout
-	139, // 135: aster.insights.v1.MetricBoardChartInput.updateMode:type_name -> aster.common.v1.MetricChartUpdateMode
+	140, // 131: aster.insights.v1.MetricBoardChartInput.source:type_name -> aster.insights.v1.MetricBoardChartSource
+	141, // 132: aster.insights.v1.MetricBoardChartInput.query:type_name -> aster.common.v1.PanoramaMetricQueryInput
+	142, // 133: aster.insights.v1.MetricBoardChartInput.display:type_name -> aster.common.v1.MetricChartDisplay
+	143, // 134: aster.insights.v1.MetricBoardChartInput.layout:type_name -> aster.insights.v1.MetricBoardChartLayout
+	144, // 135: aster.insights.v1.MetricBoardChartInput.updateMode:type_name -> aster.common.v1.MetricChartUpdateMode
 	98,  // 136: aster.insights.v1.CreateMetricBoardChartInput.metricBoardChartInput:type_name -> aster.insights.v1.MetricBoardChartInput
 	98,  // 137: aster.insights.v1.UpdateMetricBoardChartInput.metricBoardChartInput:type_name -> aster.insights.v1.MetricBoardChartInput
-	136, // 138: aster.insights.v1.MetricChartInput.query:type_name -> aster.common.v1.PanoramaMetricQueryInput
-	137, // 139: aster.insights.v1.MetricChartInput.display:type_name -> aster.common.v1.MetricChartDisplay
-	139, // 140: aster.insights.v1.MetricChartInput.updateMode:type_name -> aster.common.v1.MetricChartUpdateMode
-	140, // 141: aster.insights.v1.MetricChartSnapshotRefreshInput.chart:type_name -> aster.common.v1.MetricChartRef
+	141, // 138: aster.insights.v1.MetricChartInput.query:type_name -> aster.common.v1.PanoramaMetricQueryInput
+	142, // 139: aster.insights.v1.MetricChartInput.display:type_name -> aster.common.v1.MetricChartDisplay
+	144, // 140: aster.insights.v1.MetricChartInput.updateMode:type_name -> aster.common.v1.MetricChartUpdateMode
+	145, // 141: aster.insights.v1.MetricChartSnapshotRefreshInput.chart:type_name -> aster.common.v1.MetricChartRef
 	105, // 142: aster.insights.v1.MetricChartRecycleBinPage.items:type_name -> aster.insights.v1.MetricChartRecycleBinEntry
-	141, // 143: aster.insights.v1.MetricChartRecycleBinEntry.owner:type_name -> aster.insights.v1.MetricChartOwner
-	50,  // 144: aster.insights.v1.SavedViewInput.Fields2Value.access:type_name -> aster.insights.v1.ViewAccessSettings
-	125, // 145: aster.insights.v1.SavedViewInput.Fields2Value.recordIds:type_name -> aster.common.v1.WorkItemId
-	6,   // 146: aster.insights.v1.PanoramaViewRecycleBinPage.ItemsItemValue.visibility:type_name -> aster.insights.v1.PanoramaViewRecycleBinPage.ItemsItemValue.VisibilityKind
-	129, // 147: aster.insights.v1.PanoramaViewInput.ColumnsItemValue.panoramaViewColumn:type_name -> aster.insights.v1.PanoramaViewColumn
-	112, // 148: aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue.mappings:type_name -> aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue.MappingsItemValue
-	19,  // 149: aster.insights.v1.PanoramaWorkloadSourceOption.ScheduleKindsItemValue.value:type_name -> aster.insights.v1.PanoramaWorkloadSourceOption.ScheduleKindsItemValue.ValueKind
-	120, // 150: aster.insights.v1.PanoramaWorkloadTimelineNodeFilters.ValueItemValue.nodeIds:type_name -> aster.common.v1.Id
-	151, // [151:151] is the sub-list for method output_type
-	151, // [151:151] is the sub-list for method input_type
-	151, // [151:151] is the sub-list for extension type_name
-	151, // [151:151] is the sub-list for extension extendee
-	0,   // [0:151] is the sub-list for field type_name
+	146, // 143: aster.insights.v1.MetricChartRecycleBinEntry.owner:type_name -> aster.insights.v1.MetricChartOwner
+	125, // 144: aster.insights.v1.FlowMetricsQueryInput.projectIds:type_name -> aster.common.v1.Id
+	125, // 145: aster.insights.v1.FlowMetricsQueryInput.typeIds:type_name -> aster.common.v1.Id
+	108, // 146: aster.insights.v1.FlowMetrics.buckets:type_name -> aster.insights.v1.FlowMetricsBucket
+	109, // 147: aster.insights.v1.FlowMetrics.cycle:type_name -> aster.insights.v1.FlowMetricsCycle
+	110, // 148: aster.insights.v1.FlowMetricsCycle.leadHours:type_name -> aster.insights.v1.FlowMetricsDuration
+	110, // 149: aster.insights.v1.FlowMetricsCycle.cycleHours:type_name -> aster.insights.v1.FlowMetricsDuration
+	50,  // 150: aster.insights.v1.SavedViewInput.Fields2Value.access:type_name -> aster.insights.v1.ViewAccessSettings
+	130, // 151: aster.insights.v1.SavedViewInput.Fields2Value.recordIds:type_name -> aster.common.v1.WorkItemId
+	6,   // 152: aster.insights.v1.PanoramaViewRecycleBinPage.ItemsItemValue.visibility:type_name -> aster.insights.v1.PanoramaViewRecycleBinPage.ItemsItemValue.VisibilityKind
+	134, // 153: aster.insights.v1.PanoramaViewInput.ColumnsItemValue.panoramaViewColumn:type_name -> aster.insights.v1.PanoramaViewColumn
+	117, // 154: aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue.mappings:type_name -> aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue.MappingsItemValue
+	19,  // 155: aster.insights.v1.PanoramaWorkloadSourceOption.ScheduleKindsItemValue.value:type_name -> aster.insights.v1.PanoramaWorkloadSourceOption.ScheduleKindsItemValue.ValueKind
+	125, // 156: aster.insights.v1.PanoramaWorkloadTimelineNodeFilters.ValueItemValue.nodeIds:type_name -> aster.common.v1.Id
+	157, // [157:157] is the sub-list for method output_type
+	157, // [157:157] is the sub-list for method input_type
+	157, // [157:157] is the sub-list for extension type_name
+	157, // [157:157] is the sub-list for extension extendee
+	0,   // [0:157] is the sub-list for field type_name
 }
 
 func init() { file_business_insights_v1_models_proto_init() }
@@ -9042,22 +9460,27 @@ func file_business_insights_v1_models_proto_init() {
 	file_business_insights_v1_models_proto_msgTypes[74].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[75].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[76].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[77].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[78].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[79].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[80].OneofWrappers = []any{}
-	file_business_insights_v1_models_proto_msgTypes[82].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[81].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[83].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[84].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[85].OneofWrappers = []any{}
-	file_business_insights_v1_models_proto_msgTypes[86].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[87].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[88].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[89].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[90].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[91].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[92].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_business_insights_v1_models_proto_rawDesc), len(file_business_insights_v1_models_proto_rawDesc)),
 			NumEnums:      29,
-			NumMessages:   88,
+			NumMessages:   93,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

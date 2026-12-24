@@ -60,6 +60,14 @@ func (x *RestorePanoramaMetricChartFromRecycleBinRequest) ValidateAll() error {
 	return sdk.Validate(x, true, true)
 }
 
+func (x *QueryFlowMetricsRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *QueryFlowMetricsRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
 func (x *CreateProjectViewMetricChartRequest) Validate() error {
 	return sdk.Validate(x, true, false)
 }

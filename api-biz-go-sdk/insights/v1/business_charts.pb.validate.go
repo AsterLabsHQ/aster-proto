@@ -36,6 +36,8 @@ func ValidateRestorePanoramaMetricChartFromRecycleBinRequest(x *RestorePanoramaM
 	return x.ValidateAll()
 }
 
+func ValidateQueryFlowMetricsRequest(x *QueryFlowMetricsRequest) error { return x.ValidateAll() }
+
 func ValidateCreateProjectViewMetricChartRequest(x *CreateProjectViewMetricChartRequest) error {
 	return x.ValidateAll()
 }

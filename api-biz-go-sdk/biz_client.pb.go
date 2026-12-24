@@ -2484,6 +2484,22 @@ func (c *Client) RestorePanoramaMetricChartFromRecycleBin(ctx context.Context, i
 	return out, nil
 }
 
+// QueryFlowMetrics invokes POST /open/v1/spaces/{spaceId}/flow-metrics:query.
+func (c *Client) QueryFlowMetrics(ctx context.Context, in *insights.QueryFlowMetricsRequest, opts ...CallOption) (*insights.FlowMetrics, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(insights.FlowMetrics)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: insights.OperationBusinessChartsAPIQueryFlowMetrics, Method: "POST", Path: "/open/v1/spaces/{spaceId}/flow-metrics:query", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CreateProjectViewMetricChart invokes POST /open/v1/projects/{projectId}/views/{viewId}/charts.
 func (c *Client) CreateProjectViewMetricChart(ctx context.Context, in *insights.CreateProjectViewMetricChartRequest, opts ...CallOption) (*insights.MetricChart, error) {
 	if err := in.Validate(); err != nil {
