@@ -756,6 +756,7 @@ message PanoramaWorkloadTimelineMember {
   optional int64 unscheduledCount = 6 [(aster.common.v1.member) = { required: 6 description: "Count of actionable items with blank plans in the filtered result for this member." rules: "{\"minimum\":0}" }];
   optional string allocatedMinutes = 7 [(aster.common.v1.member) = { description: "Decimal total of known planned minutes in the filtered window. Omitted when no item has a known allocation." }];
   repeated int64 dailyMinutes = 8 [(aster.common.v1.member) = { description: "The same planned minutes for each date of days, in the same order, rounded to whole minutes. Compare them with availableMinutes to find an overload. Omitted when no item has a known allocation." item_rules: "{\"minimum\":0}" rules: "{\"minItems\":1,\"maxItems\":366}" }];
+  repeated int64 availableMinutes = 9 [(aster.common.v1.member) = { description: "The minutes that this member can work on each date of days, in the same order. Omitted when they equal those of the organization." item_rules: "{\"minimum\":0}" rules: "{\"minItems\":1,\"maxItems\":366}" }];
 }
 
 message PanoramaWorkloadTimelineItem {

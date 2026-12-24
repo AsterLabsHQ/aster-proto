@@ -1117,7 +1117,9 @@
       "WorkTimeSaturationPercent",
       "MyWorkTimeEntry",
       "WorkTimeSummary",
-      "WorkTimeSummaryGroup"
+      "WorkTimeSummaryGroup",
+      "MemberWorkTime",
+      "MemberWorkTimeAbsence"
     ]
   },
   "api/planning/v1/baselines.proto": {
@@ -1169,6 +1171,8 @@
       "GetTenantWorkCalendar",
       "UpdateTenantWorkCalendar",
       "PreviewTenantWorkCalendar",
+      "GetMemberWorkTime",
+      "ReplaceMemberWorkTime",
       "ListHolidayCalendars",
       "GetHolidayCalendar",
       "ReplaceHolidayCalendar",
@@ -1192,7 +1196,9 @@
       "ListPlanningTeamsReply",
       "CreatePlanningTeamRequest",
       "GetPlanningTeamRequest",
-      "UpdatePlanningTeamRequest"
+      "UpdatePlanningTeamRequest",
+      "GetMemberWorkTimeRequest",
+      "ReplaceMemberWorkTimeRequest"
     ]
   },
   "api/planning/v1/plans.proto": {

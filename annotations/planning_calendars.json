@@ -214,5 +214,41 @@
     "success": {
       "description": "Current planning team detail after the update."
     }
+  },
+  "getMemberWorkTime": {
+    "summary": "Get the working time and absences of a member",
+    "description": "A member without own settings is at revision 0 and uses the calendar of the organization. Members use their own id. Administrators of the organization can use the id of any active member. Everybody else gets 404 tenant_member_not_found.",
+    "responses": {
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The working time."
+    }
+  },
+  "replaceMemberWorkTime": {
+    "summary": "Replace the working time and absences of a member",
+    "description": "Workload timelines then compare the plans of the member with this time. Days off of the organization stay days off. Members use their own id. Administrators of the organization can use the id of any active member. Everybody else gets 404 tenant_member_not_found. 400 invalid_member_work_time names the first value that cannot be used, and 409 stale_member_work_time_revision means that expectedRevision is not current.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The saved working time."
+    }
   }
 }
