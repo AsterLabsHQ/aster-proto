@@ -6532,6 +6532,86 @@ func (c *Client) ListRecordChanges(ctx context.Context, in *workitem.ListRecordC
 	return out, nil
 }
 
+// CreateRecordExport invokes POST /open/v1/projects/{projectId}/record-exports.
+func (c *Client) CreateRecordExport(ctx context.Context, in *workitem.CreateRecordExportRequest, opts ...CallOption) (*workitem.RecordExport, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordExport)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPICreateRecordExport, Method: "POST", Path: "/open/v1/projects/{projectId}/record-exports", Status: 202,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListRecordExports invokes GET /open/v1/projects/{projectId}/record-exports.
+func (c *Client) ListRecordExports(ctx context.Context, in *workitem.ListRecordExportsRequest, opts ...CallOption) (*workitem.RecordExportList, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordExportList)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIListRecordExports, Method: "GET", Path: "/open/v1/projects/{projectId}/record-exports", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// GetRecordExport invokes GET /open/v1/projects/{projectId}/record-exports/{exportId}.
+func (c *Client) GetRecordExport(ctx context.Context, in *workitem.GetRecordExportRequest, opts ...CallOption) (*workitem.RecordExport, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordExport)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIGetRecordExport, Method: "GET", Path: "/open/v1/projects/{projectId}/record-exports/{exportId}", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CancelRecordExport invokes POST /open/v1/projects/{projectId}/record-exports/{exportId}:cancel.
+func (c *Client) CancelRecordExport(ctx context.Context, in *workitem.CancelRecordExportRequest, opts ...CallOption) (*workitem.RecordExport, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordExport)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPICancelRecordExport, Method: "POST", Path: "/open/v1/projects/{projectId}/record-exports/{exportId}:cancel", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// DownloadRecordExport invokes POST /open/v1/projects/{projectId}/record-exports/{exportId}:download.
+func (c *Client) DownloadRecordExport(ctx context.Context, in *workitem.DownloadRecordExportRequest, opts ...CallOption) (*workitem.RecordExportDownload, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordExportDownload)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIDownloadRecordExport, Method: "POST", Path: "/open/v1/projects/{projectId}/record-exports/{exportId}:download", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PreviewRecordWorkflowMigration invokes POST /open/v1/projects/{projectId}/records/workflow-migrations:preview.
 func (c *Client) PreviewRecordWorkflowMigration(ctx context.Context, in *workitem.PreviewRecordWorkflowMigrationRequest, opts ...CallOption) (*workitem.RecordWorkflowMigrationPreview, error) {
 	if err := in.Validate(); err != nil {

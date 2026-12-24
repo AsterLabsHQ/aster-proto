@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/records.proto sha256: 7988879869da4b1483adfedf5b6b184fda1b46197e508a56b39da3263626f66b
+// business/workitem/v1/records.proto sha256: 0fffa195d7fd9b6b5b5c3052ba45ef90140e72118e77f806403bac9c092fda6e
 // source: api-biz-go-sdk/workitem/v1/business_records.proto
 
 package workitemv1
@@ -31,6 +31,11 @@ type GetProjectWorkspaceRequest = v1.GetProjectWorkspaceRequest
 type GroupRecordsRequest = v1.GroupRecordsRequest
 type SelectRecordsRequest = v1.SelectRecordsRequest
 type ListRecordChangesRequest = v1.ListRecordChangesRequest
+type CreateRecordExportRequest = v1.CreateRecordExportRequest
+type ListRecordExportsRequest = v1.ListRecordExportsRequest
+type GetRecordExportRequest = v1.GetRecordExportRequest
+type CancelRecordExportRequest = v1.CancelRecordExportRequest
+type DownloadRecordExportRequest = v1.DownloadRecordExportRequest
 type PreviewRecordWorkflowMigrationRequest = v1.PreviewRecordWorkflowMigrationRequest
 type ApplyRecordWorkflowMigrationRequest = v1.ApplyRecordWorkflowMigrationRequest
 type DeleteRecordRequest = v1.DeleteRecordRequest

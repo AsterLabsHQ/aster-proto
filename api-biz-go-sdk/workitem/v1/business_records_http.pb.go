@@ -21,14 +21,19 @@ const _ = http.SupportPackageIsVersion3
 
 const OperationBusinessRecordsAPIApplyRecordWorkflowMigration = "/aster.workitem.v1.RecordsAPI/ApplyRecordWorkflowMigration"
 const OperationBusinessRecordsAPIArchiveRecord = "/aster.workitem.v1.RecordsAPI/ArchiveRecord"
+const OperationBusinessRecordsAPICancelRecordExport = "/aster.workitem.v1.RecordsAPI/CancelRecordExport"
+const OperationBusinessRecordsAPICreateRecordExport = "/aster.workitem.v1.RecordsAPI/CreateRecordExport"
 const OperationBusinessRecordsAPIDeleteRecord = "/aster.workitem.v1.RecordsAPI/DeleteRecord"
+const OperationBusinessRecordsAPIDownloadRecordExport = "/aster.workitem.v1.RecordsAPI/DownloadRecordExport"
 const OperationBusinessRecordsAPIFollowWorkItem = "/aster.workitem.v1.RecordsAPI/FollowWorkItem"
 const OperationBusinessRecordsAPIGetProjectRoleDefaultBindings = "/aster.workitem.v1.RecordsAPI/GetProjectRoleDefaultBindings"
 const OperationBusinessRecordsAPIGetProjectWorkspace = "/aster.workitem.v1.RecordsAPI/GetProjectWorkspace"
+const OperationBusinessRecordsAPIGetRecordExport = "/aster.workitem.v1.RecordsAPI/GetRecordExport"
 const OperationBusinessRecordsAPIGroupRecords = "/aster.workitem.v1.RecordsAPI/GroupRecords"
 const OperationBusinessRecordsAPIListArchivedRecords = "/aster.workitem.v1.RecordsAPI/ListArchivedRecords"
 const OperationBusinessRecordsAPIListMyWork = "/aster.workitem.v1.RecordsAPI/ListMyWork"
 const OperationBusinessRecordsAPIListRecordChanges = "/aster.workitem.v1.RecordsAPI/ListRecordChanges"
+const OperationBusinessRecordsAPIListRecordExports = "/aster.workitem.v1.RecordsAPI/ListRecordExports"
 const OperationBusinessRecordsAPIListRecordHistory = "/aster.workitem.v1.RecordsAPI/ListRecordHistory"
 const OperationBusinessRecordsAPIListRecordRecycleBin = "/aster.workitem.v1.RecordsAPI/ListRecordRecycleBin"
 const OperationBusinessRecordsAPIPreviewRecordWorkflowMigration = "/aster.workitem.v1.RecordsAPI/PreviewRecordWorkflowMigration"
@@ -41,14 +46,19 @@ const OperationBusinessRecordsAPIUnfollowWorkItem = "/aster.workitem.v1.RecordsA
 type BusinessRecordsAPIHTTPClient interface {
 	ApplyRecordWorkflowMigration(ctx context.Context, req *ApplyRecordWorkflowMigrationRequest, opts ...http.CallOption) (rsp *RecordWorkflowMigrationResult, err error)
 	ArchiveRecord(ctx context.Context, req *ArchiveRecordRequest, opts ...http.CallOption) (rsp *v1.WorkItemSnapshot, err error)
+	CancelRecordExport(ctx context.Context, req *CancelRecordExportRequest, opts ...http.CallOption) (rsp *RecordExport, err error)
+	CreateRecordExport(ctx context.Context, req *CreateRecordExportRequest, opts ...http.CallOption) (rsp *RecordExport, err error)
 	DeleteRecord(ctx context.Context, req *DeleteRecordRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	DownloadRecordExport(ctx context.Context, req *DownloadRecordExportRequest, opts ...http.CallOption) (rsp *RecordExportDownload, err error)
 	FollowWorkItem(ctx context.Context, req *FollowWorkItemRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	GetProjectRoleDefaultBindings(ctx context.Context, req *GetProjectRoleDefaultBindingsRequest, opts ...http.CallOption) (rsp *ProjectRoleDefaultBindings, err error)
 	GetProjectWorkspace(ctx context.Context, req *GetProjectWorkspaceRequest, opts ...http.CallOption) (rsp *Workspace, err error)
+	GetRecordExport(ctx context.Context, req *GetRecordExportRequest, opts ...http.CallOption) (rsp *RecordExport, err error)
 	GroupRecords(ctx context.Context, req *GroupRecordsRequest, opts ...http.CallOption) (rsp *RecordGroupResult, err error)
 	ListArchivedRecords(ctx context.Context, req *ListArchivedRecordsRequest, opts ...http.CallOption) (rsp *ArchivedRecordPage, err error)
 	ListMyWork(ctx context.Context, req *ListMyWorkRequest, opts ...http.CallOption) (rsp *MyWorkPage, err error)
 	ListRecordChanges(ctx context.Context, req *ListRecordChangesRequest, opts ...http.CallOption) (rsp *RecordChangePage, err error)
+	ListRecordExports(ctx context.Context, req *ListRecordExportsRequest, opts ...http.CallOption) (rsp *RecordExportList, err error)
 	ListRecordHistory(ctx context.Context, req *ListRecordHistoryRequest, opts ...http.CallOption) (rsp *RecordHistoryPage, err error)
 	ListRecordRecycleBin(ctx context.Context, req *ListRecordRecycleBinRequest, opts ...http.CallOption) (rsp *RecordRecycleBinPage, err error)
 	PreviewRecordWorkflowMigration(ctx context.Context, req *PreviewRecordWorkflowMigrationRequest, opts ...http.CallOption) (rsp *RecordWorkflowMigrationPreview, err error)
@@ -101,6 +111,39 @@ func (c *BusinessRecordsAPIHTTPClientImpl) ArchiveRecord(ctx context.Context, in
 	return &out, nil
 }
 
+func (c *BusinessRecordsAPIHTTPClientImpl) CancelRecordExport(ctx context.Context, in *CancelRecordExportRequest, opts ...http.CallOption) (*RecordExport, error) {
+	var out RecordExport
+	pattern := "/open/v1/projects/{projectId}/record-exports/{exportId}:cancel"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPICancelRecordExport),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessRecordsAPIHTTPClientImpl) CreateRecordExport(ctx context.Context, in *CreateRecordExportRequest, opts ...http.CallOption) (*RecordExport, error) {
+	var out RecordExport
+	pattern := "/open/v1/projects/{projectId}/record-exports"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPICreateRecordExport),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *BusinessRecordsAPIHTTPClientImpl) DeleteRecord(ctx context.Context, in *DeleteRecordRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
 	pattern := "/open/v1/projects/{projectId}/records/{recordId}"
@@ -111,6 +154,22 @@ func (c *BusinessRecordsAPIHTTPClientImpl) DeleteRecord(ctx context.Context, in 
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "DELETE", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessRecordsAPIHTTPClientImpl) DownloadRecordExport(ctx context.Context, in *DownloadRecordExportRequest, opts ...http.CallOption) (*RecordExportDownload, error) {
+	var out RecordExportDownload
+	pattern := "/open/v1/projects/{projectId}/record-exports/{exportId}:download"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPIDownloadRecordExport),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -156,6 +215,22 @@ func (c *BusinessRecordsAPIHTTPClientImpl) GetProjectWorkspace(ctx context.Conte
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationBusinessRecordsAPIGetProjectWorkspace),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessRecordsAPIHTTPClientImpl) GetRecordExport(ctx context.Context, in *GetRecordExportRequest, opts ...http.CallOption) (*RecordExport, error) {
+	var out RecordExport
+	pattern := "/open/v1/projects/{projectId}/record-exports/{exportId}"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPIGetRecordExport),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -225,6 +300,22 @@ func (c *BusinessRecordsAPIHTTPClientImpl) ListRecordChanges(ctx context.Context
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessRecordsAPIHTTPClientImpl) ListRecordExports(ctx context.Context, in *ListRecordExportsRequest, opts ...http.CallOption) (*RecordExportList, error) {
+	var out RecordExportList
+	pattern := "/open/v1/projects/{projectId}/record-exports"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPIListRecordExports),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

@@ -20,6 +20,18 @@ func ValidateSelectRecordsRequest(x *SelectRecordsRequest) error { return x.Vali
 
 func ValidateListRecordChangesRequest(x *ListRecordChangesRequest) error { return x.ValidateAll() }
 
+func ValidateCreateRecordExportRequest(x *CreateRecordExportRequest) error { return x.ValidateAll() }
+
+func ValidateListRecordExportsRequest(x *ListRecordExportsRequest) error { return x.ValidateAll() }
+
+func ValidateGetRecordExportRequest(x *GetRecordExportRequest) error { return x.ValidateAll() }
+
+func ValidateCancelRecordExportRequest(x *CancelRecordExportRequest) error { return x.ValidateAll() }
+
+func ValidateDownloadRecordExportRequest(x *DownloadRecordExportRequest) error {
+	return x.ValidateAll()
+}
+
 func ValidatePreviewRecordWorkflowMigrationRequest(x *PreviewRecordWorkflowMigrationRequest) error {
 	return x.ValidateAll()
 }

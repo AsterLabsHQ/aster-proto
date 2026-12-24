@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: e107c0cc218b09fc2b7d3acd7704b5e79fc9fa20165465450b9b9306e877e1e8
+// business/workitem/v1/models.proto sha256: 376e8866e81a4efb9d79ffabadb78b0dc96eccdbef101605e63aa140c4e3e5d6
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -120,6 +120,27 @@ const CrossSpaceCandidateField_KIND_MULTI_SELECT = v1.CrossSpaceCandidateField_K
 
 var CrossSpaceCandidateField_KindKind_name = v1.CrossSpaceCandidateField_KindKind_name
 var CrossSpaceCandidateField_KindKind_value = v1.CrossSpaceCandidateField_KindKind_value
+
+type RecordExport_StatusKind = v1.RecordExport_StatusKind
+
+const RecordExport_STATUS_UNSPECIFIED = v1.RecordExport_STATUS_UNSPECIFIED
+const RecordExport_STATUS_QUEUED = v1.RecordExport_STATUS_QUEUED
+const RecordExport_STATUS_RUNNING = v1.RecordExport_STATUS_RUNNING
+const RecordExport_STATUS_READY = v1.RecordExport_STATUS_READY
+const RecordExport_STATUS_FAILED = v1.RecordExport_STATUS_FAILED
+const RecordExport_STATUS_CANCELED = v1.RecordExport_STATUS_CANCELED
+
+var RecordExport_StatusKind_name = v1.RecordExport_StatusKind_name
+var RecordExport_StatusKind_value = v1.RecordExport_StatusKind_value
+
+type RecordExport_FormatKind = v1.RecordExport_FormatKind
+
+const RecordExport_FORMAT_UNSPECIFIED = v1.RecordExport_FORMAT_UNSPECIFIED
+const RecordExport_FORMAT_CSV = v1.RecordExport_FORMAT_CSV
+const RecordExport_FORMAT_XLSX = v1.RecordExport_FORMAT_XLSX
+
+var RecordExport_FormatKind_name = v1.RecordExport_FormatKind_name
+var RecordExport_FormatKind_value = v1.RecordExport_FormatKind_value
 
 type RecordGroupBy_PropertyKind = v1.RecordGroupBy_PropertyKind
 
@@ -339,6 +360,9 @@ type RecordSelection = v1.RecordSelection
 type RecordSelectionItem = v1.RecordSelectionItem
 type RecordChangeInput = v1.RecordChangeInput
 type RecordChangePage = v1.RecordChangePage
+type RecordExport = v1.RecordExport
+type RecordExportList = v1.RecordExportList
+type RecordExportDownload = v1.RecordExportDownload
 type RecordGroupInput = v1.RecordGroupInput
 type RecordGroupBy = v1.RecordGroupBy
 type RecordGroupResult = v1.RecordGroupResult

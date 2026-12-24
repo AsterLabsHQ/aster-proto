@@ -27,6 +27,11 @@ const (
 	BusinessRecordsAPI_GroupRecords_FullMethodName                      = "/aster.workitem.v1.RecordsAPI/GroupRecords"
 	BusinessRecordsAPI_SelectRecords_FullMethodName                     = "/aster.workitem.v1.RecordsAPI/SelectRecords"
 	BusinessRecordsAPI_ListRecordChanges_FullMethodName                 = "/aster.workitem.v1.RecordsAPI/ListRecordChanges"
+	BusinessRecordsAPI_CreateRecordExport_FullMethodName                = "/aster.workitem.v1.RecordsAPI/CreateRecordExport"
+	BusinessRecordsAPI_ListRecordExports_FullMethodName                 = "/aster.workitem.v1.RecordsAPI/ListRecordExports"
+	BusinessRecordsAPI_GetRecordExport_FullMethodName                   = "/aster.workitem.v1.RecordsAPI/GetRecordExport"
+	BusinessRecordsAPI_CancelRecordExport_FullMethodName                = "/aster.workitem.v1.RecordsAPI/CancelRecordExport"
+	BusinessRecordsAPI_DownloadRecordExport_FullMethodName              = "/aster.workitem.v1.RecordsAPI/DownloadRecordExport"
 	BusinessRecordsAPI_PreviewRecordWorkflowMigration_FullMethodName    = "/aster.workitem.v1.RecordsAPI/PreviewRecordWorkflowMigration"
 	BusinessRecordsAPI_ApplyRecordWorkflowMigration_FullMethodName      = "/aster.workitem.v1.RecordsAPI/ApplyRecordWorkflowMigration"
 	BusinessRecordsAPI_DeleteRecord_FullMethodName                      = "/aster.workitem.v1.RecordsAPI/DeleteRecord"
@@ -51,6 +56,11 @@ type BusinessRecordsAPIClient interface {
 	GroupRecords(ctx context.Context, in *GroupRecordsRequest, opts ...grpc.CallOption) (*RecordGroupResult, error)
 	SelectRecords(ctx context.Context, in *SelectRecordsRequest, opts ...grpc.CallOption) (*RecordSelection, error)
 	ListRecordChanges(ctx context.Context, in *ListRecordChangesRequest, opts ...grpc.CallOption) (*RecordChangePage, error)
+	CreateRecordExport(ctx context.Context, in *CreateRecordExportRequest, opts ...grpc.CallOption) (*RecordExport, error)
+	ListRecordExports(ctx context.Context, in *ListRecordExportsRequest, opts ...grpc.CallOption) (*RecordExportList, error)
+	GetRecordExport(ctx context.Context, in *GetRecordExportRequest, opts ...grpc.CallOption) (*RecordExport, error)
+	CancelRecordExport(ctx context.Context, in *CancelRecordExportRequest, opts ...grpc.CallOption) (*RecordExport, error)
+	DownloadRecordExport(ctx context.Context, in *DownloadRecordExportRequest, opts ...grpc.CallOption) (*RecordExportDownload, error)
 	PreviewRecordWorkflowMigration(ctx context.Context, in *PreviewRecordWorkflowMigrationRequest, opts ...grpc.CallOption) (*RecordWorkflowMigrationPreview, error)
 	ApplyRecordWorkflowMigration(ctx context.Context, in *ApplyRecordWorkflowMigrationRequest, opts ...grpc.CallOption) (*RecordWorkflowMigrationResult, error)
 	DeleteRecord(ctx context.Context, in *DeleteRecordRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
@@ -136,6 +146,56 @@ func (c *businessRecordsAPIClient) ListRecordChanges(ctx context.Context, in *Li
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RecordChangePage)
 	err := c.cc.Invoke(ctx, BusinessRecordsAPI_ListRecordChanges_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) CreateRecordExport(ctx context.Context, in *CreateRecordExportRequest, opts ...grpc.CallOption) (*RecordExport, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordExport)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_CreateRecordExport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) ListRecordExports(ctx context.Context, in *ListRecordExportsRequest, opts ...grpc.CallOption) (*RecordExportList, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordExportList)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_ListRecordExports_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) GetRecordExport(ctx context.Context, in *GetRecordExportRequest, opts ...grpc.CallOption) (*RecordExport, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordExport)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_GetRecordExport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) CancelRecordExport(ctx context.Context, in *CancelRecordExportRequest, opts ...grpc.CallOption) (*RecordExport, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordExport)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_CancelRecordExport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) DownloadRecordExport(ctx context.Context, in *DownloadRecordExportRequest, opts ...grpc.CallOption) (*RecordExportDownload, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordExportDownload)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_DownloadRecordExport_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

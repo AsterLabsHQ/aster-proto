@@ -60,6 +60,46 @@ func (x *ListRecordChangesRequest) ValidateAll() error {
 	return sdk.Validate(x, true, true)
 }
 
+func (x *CreateRecordExportRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *CreateRecordExportRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *ListRecordExportsRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *ListRecordExportsRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *GetRecordExportRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *GetRecordExportRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *CancelRecordExportRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *CancelRecordExportRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *DownloadRecordExportRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *DownloadRecordExportRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
 func (x *PreviewRecordWorkflowMigrationRequest) Validate() error {
 	return sdk.Validate(x, true, false)
 }

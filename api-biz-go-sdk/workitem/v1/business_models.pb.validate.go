@@ -130,6 +130,12 @@ func ValidateRecordChangeInput(x *RecordChangeInput) error { return sdk.Validate
 
 func ValidateRecordChangePage(x *RecordChangePage) error { return sdk.Validate(x, false, true) }
 
+func ValidateRecordExport(x *RecordExport) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordExportList(x *RecordExportList) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordExportDownload(x *RecordExportDownload) error { return sdk.Validate(x, false, true) }
+
 func ValidateRecordGroupInput(x *RecordGroupInput) error { return sdk.Validate(x, false, true) }
 
 func ValidateRecordGroupBy(x *RecordGroupBy) error { return sdk.Validate(x, false, true) }
