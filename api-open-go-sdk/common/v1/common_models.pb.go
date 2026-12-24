@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/v1/models.proto sha256: 64f93a58d3461f60024577f2ce7ba5a8fdc405b364c449e3cd726509279531ec
+// common/v1/models.proto sha256: a9e384220ac834241dbecc4e5df12a3eaf60c26a9c6f461bda01294038f7e6f2
 // source: api-open-go-sdk/common/v1/common_models.proto
 
 package commonv1
@@ -662,6 +662,7 @@ type PanoramaMetricActualDateRange = v1.PanoramaMetricActualDateRange
 type PanoramaMetricDimension = v1.PanoramaMetricDimension
 type PanoramaMetricDimension_Project = v1.PanoramaMetricDimension_Project
 type PanoramaMetricDimension_Column = v1.PanoramaMetricDimension_Column
+type PanoramaMetricDimension_Property = v1.PanoramaMetricDimension_Property
 type PanoramaMetricMeasure = v1.PanoramaMetricMeasure
 type PanoramaMetricMeasure_Id = v1.PanoramaMetricMeasure_Id
 type PanoramaMetricMeasure_Id2 = v1.PanoramaMetricMeasure_Id2
@@ -724,6 +725,7 @@ type ScalarFieldValue_ArrayValue = v1.ScalarFieldValue_ArrayValue
 type CompoundFieldValue_ValueItemValue = v1.CompoundFieldValue_ValueItemValue
 type PanoramaMetricDimension_ProjectValue = v1.PanoramaMetricDimension_ProjectValue
 type PanoramaMetricDimension_ColumnValue = v1.PanoramaMetricDimension_ColumnValue
+type PanoramaMetricDimension_PropertyValue = v1.PanoramaMetricDimension_PropertyValue
 type PanoramaMetricMeasure_IdValue = v1.PanoramaMetricMeasure_IdValue
 type PanoramaMetricMeasure_Id2Value = v1.PanoramaMetricMeasure_Id2Value
 type PanoramaMetricMeasure_Id3Value = v1.PanoramaMetricMeasure_Id3Value
