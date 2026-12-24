@@ -39,6 +39,14 @@ message TenantPermissionGroupSummary {
   optional int64 revision = 3 [(aster.common.v1.member) = { required: 3 alias: "Revision" }];
   optional bool active = 4 [(aster.common.v1.member) = { required: 4 }];
   optional string spaceId = 5 [(aster.common.v1.member) = { description: "Owning space for a space user group. Omission denotes a tenant-wide group." alias: "Id" }];
+  optional int64 memberCount = 6 [(aster.common.v1.member) = { description: "People who are in the group directly or through a department. Only in the user group directory of a space." rules: "{\"minimum\":0}" }];
+}
+
+message PermissionGroupDepartment {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "OrganizationDepartmentId" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
 }
 
 message TenantPermissionGroup {
@@ -47,6 +55,7 @@ message TenantPermissionGroup {
   message Fields2Value {
     PermissionGroupMemberIds memberIds = 1 [(aster.common.v1.member) = { required: 1 }];
     PermissionGroupDepartmentIds departmentIds = 2;
+    repeated PermissionGroupDepartment departments = 3 [(aster.common.v1.member) = { description: "The departments of departmentIds with their names, also inactive ones. Only for user groups of a space." }];
   }
 
   TenantPermissionGroupSummary tenantPermissionGroupSummary = 1 [(aster.common.v1.member) = { all_of: 1 }];

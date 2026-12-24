@@ -773,6 +773,17 @@ message SpaceAccessRequest {
   optional string replacesRequestId = 6 [(aster.common.v1.member) = { alias: "Id" }];
   optional string decidedByMemberId = 7 [(aster.common.v1.member) = { alias: "Id" }];
   optional string decidedAt = 8 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+  optional string applicantName = 9 [(aster.common.v1.member) = { required: 6 description: "Present name of the applicant, who is not a member of the space yet." }];
+  optional string decidedByName = 10 [(aster.common.v1.member) = { description: "Present name of the member who decided." }];
+}
+
+message SpaceAccessAvailability {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string spaceName = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional bool member = 2 [(aster.common.v1.member) = { required: 2 description: "Whether the caller already has access." }];
+  optional bool canRequest = 3 [(aster.common.v1.member) = { required: 3 description: "Whether the space accepts a request of the caller." }];
+  optional string pendingRequestId = 4 [(aster.common.v1.member) = { description: "The caller's request that waits for a decision. A new request has to replace it." alias: "Id" }];
 }
 
 message SpaceAccessRequestPage {
@@ -823,6 +834,7 @@ message SpaceUserGroupDirectory {
     optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
     repeated aster.common.v1.Id memberIds = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"uniqueItems\":true}" }];
     aster.common.v1.PermissionGroupDepartmentIds departmentIds = 4 [(aster.common.v1.member) = { description: "Configured department grants for this system group." }];
+    repeated aster.common.v1.PermissionGroupDepartment departments = 5 [(aster.common.v1.member) = { description: "The departments of departmentIds with their names." }];
   }
 
   repeated SystemGroupsItemValue systemGroups = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minItems\":2,\"maxItems\":2}" }];

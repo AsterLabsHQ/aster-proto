@@ -77,6 +77,10 @@ service SpacesAPI {
     option (google.api.http) = { post: "/open/v1/spaces/{spaceId}/access-requests" body: "body" };
     option (aster.common.v1.operation) = { id: "submitSpaceAccessRequest" status: 201 };
   }
+  rpc GetSpaceAccessAvailability(GetSpaceAccessAvailabilityRequest) returns (SpaceAccessAvailability) {
+    option (google.api.http) = { get: "/open/v1/spaces/{spaceId}/access-availability" };
+    option (aster.common.v1.operation) = { id: "getSpaceAccessAvailability" status: 200 };
+  }
   rpc GetSpaceAccessRequestDetail(GetSpaceAccessRequestDetailRequest) returns (SpaceAccessRequest) {
     option (google.api.http) = { get: "/open/v1/spaces/{spaceId}/access-requests/{requestId}" };
     option (aster.common.v1.operation) = { id: "getSpaceAccessRequestDetail" status: 200 };
@@ -214,7 +218,8 @@ message ListSpacePermissionGroupsRequest {
 
 message SearchSpacePermissionGroupDepartmentsRequest {
   optional string spaceId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "SpaceId" path_item: true required: true } alias: "Id" }];
-  optional string name = 2 [(aster.common.v1.member) = { parameter: { location: QUERY required: true } rules: "{\"minLength\":1,\"maxLength\":120}" }];
+  optional string name = 2 [(aster.common.v1.member) = { parameter: { location: QUERY description: "The exact name." } rules: "{\"minLength\":1,\"maxLength\":120}" }];
+  optional string search = 3 [(aster.common.v1.member) = { parameter: { location: QUERY description: "A part of the name, in any case." } rules: "{\"minLength\":1,\"maxLength\":120}" }];
 }
 
 message SearchSpacePermissionGroupDepartmentsReply {
@@ -265,6 +270,10 @@ message SubmitSpaceAccessRequestRequest {
   optional string spaceId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "SpaceId" path_item: true required: true } alias: "Id" }];
   optional string idempotencyKey = 2 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER required: true } alias: "Id" }];
   SubmitSpaceAccessRequest body = 3;
+}
+
+message GetSpaceAccessAvailabilityRequest {
+  optional string spaceId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "SpaceId" path_item: true required: true } alias: "Id" }];
 }
 
 message GetSpaceAccessRequestDetailRequest {
