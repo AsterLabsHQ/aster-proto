@@ -680,6 +680,121 @@
       }
     }
   },
+  "createRecordBatch": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Change many work items in the background",
+    "description": "Answers at once with a queued batch. Up to 5000 items are then changed with the member's permissions at that moment, in groups of 50. Each item is accepted or rejected by itself with the rules of the direct batch operations; a rejected item does not stop the others. An item whose revision changed since it was read is rejected with a conflict, so a repeated request changes nothing twice. A member can have 3 unfinished batches in a project. When using a member session cookie, send its CSRF header.",
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The queued batch."
+    }
+  },
+  "listRecordBatches": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "List the current member's batches of a project",
+    "description": "The latest 20 batches that have not expired, newest first. Batches of other members are never listed.",
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The member's batches."
+    }
+  },
+  "getRecordBatch": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Read one batch",
+    "description": "Ask every few seconds while the status is queued or running. A batch of another member, or an expired one, returns 404.",
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The current state of the batch."
+    }
+  },
+  "listRecordBatchRejections": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "List the rejected items of a batch",
+    "description": "The items that the batch could not change so far, with the reason for each.",
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The rejected items."
+    }
+  },
+  "cancelRecordBatch": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Cancel a batch",
+    "description": "Stops a queued or running batch after the group of items that is being changed. The changes made before stay. A finished batch is returned as it is. When using a member session cookie, send its CSRF header.",
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The batch after the call."
+    }
+  },
   "previewRecordWorkflowMigration": {
     "tags": [
       "Records",

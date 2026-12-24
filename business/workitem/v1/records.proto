@@ -61,6 +61,26 @@ service BusinessRecordsAPI {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/record-exports/{exportId}:download" };
     option (aster.common.v1.operation) = { id: "downloadRecordExport" status: 200 };
   }
+  rpc CreateRecordBatch(CreateRecordBatchRequest) returns (RecordBatch) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/record-batches" body: "body" };
+    option (aster.common.v1.operation) = { id: "createRecordBatch" status: 202 };
+  }
+  rpc ListRecordBatches(ListRecordBatchesRequest) returns (RecordBatchList) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/record-batches" };
+    option (aster.common.v1.operation) = { id: "listRecordBatches" status: 200 };
+  }
+  rpc GetRecordBatch(GetRecordBatchRequest) returns (RecordBatch) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/record-batches/{batchId}" };
+    option (aster.common.v1.operation) = { id: "getRecordBatch" status: 200 };
+  }
+  rpc ListRecordBatchRejections(ListRecordBatchRejectionsRequest) returns (RecordBatchRejectionList) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/record-batches/{batchId}/rejections" };
+    option (aster.common.v1.operation) = { id: "listRecordBatchRejections" status: 200 };
+  }
+  rpc CancelRecordBatch(CancelRecordBatchRequest) returns (RecordBatch) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/record-batches/{batchId}:cancel" };
+    option (aster.common.v1.operation) = { id: "cancelRecordBatch" status: 200 };
+  }
   rpc PreviewRecordWorkflowMigration(PreviewRecordWorkflowMigrationRequest) returns (RecordWorkflowMigrationPreview) {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/workflow-migrations:preview" body: "body" };
     option (aster.common.v1.operation) = { id: "previewRecordWorkflowMigration" status: 200 };
@@ -170,6 +190,30 @@ message CancelRecordExportRequest {
 message DownloadRecordExportRequest {
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
   optional string exportId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+}
+
+message CreateRecordBatchRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  RecordBatchInput body = 2;
+}
+
+message ListRecordBatchesRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+}
+
+message GetRecordBatchRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string batchId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+}
+
+message ListRecordBatchRejectionsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string batchId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+}
+
+message CancelRecordBatchRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string batchId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
 }
 
 message PreviewRecordWorkflowMigrationRequest {

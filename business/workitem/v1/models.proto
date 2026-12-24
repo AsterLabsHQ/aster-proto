@@ -560,6 +560,80 @@ message RecordChangePage {
   repeated aster.common.v1.WorkItemId unavailableIds = 5 [(aster.common.v1.member) = { required: 5 description: "Those of the submitted recordIds that are archived, deleted or not readable. The answer does not tell which." rules: "{\"maxItems\":500}" }];
 }
 
+message RecordBatchInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum ActionKind {
+    ACTION_UNSPECIFIED = 0;
+    ACTION_UPDATE = 1 [(aster.common.v1.spelling) = "update"];
+    ACTION_TRANSITION = 2 [(aster.common.v1.spelling) = "transition"];
+    ACTION_ARCHIVE = 3 [(aster.common.v1.spelling) = "archive"];
+    ACTION_DELETE = 4 [(aster.common.v1.spelling) = "delete"];
+  }
+
+  optional ActionKind action = 1 [(aster.common.v1.member) = { required: 1 description: "update needs values, assigneeIds or schedule. transition needs status and accepts transitionValues. archive and delete accept no other member." }];
+  optional int64 expectedConfigRevision = 2 [(aster.common.v1.member) = { required: 2 alias: "Revision" }];
+  repeated WorkItemBatchItem items = 3 [(aster.common.v1.member) = { required: 3 description: "The work items with the revisions that the member saw, for example from the selection of a query. Each ID may occur once." rules: "{\"minItems\":1,\"maxItems\":5000}" }];
+  map<string, aster.common.v1.NullableFieldValue> values = 4 [(aster.common.v1.member) = { description: "Field values for every item. A null value clears an optional field. Attachments can only be cleared." rules: "{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
+  repeated aster.common.v1.Id assigneeIds = 5 [(aster.common.v1.member) = { description: "Replace the assignees of every item. An empty array clears them." }];
+  aster.common.v1.Schedule schedule = 6 [(aster.common.v1.member) = { description: "Replace the schedule of every item. An empty object clears it." }];
+  aster.common.v1.RecordStatus status = 7 [(aster.common.v1.member) = { description: "The status to move every item to." }];
+  map<string, aster.common.v1.NullableFieldValue> transitionValues = 8 [(aster.common.v1.member) = { description: "Field values for the transition form of every item." rules: "{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
+}
+
+message RecordBatch {
+  option (aster.common.v1.model) = { component: true description: "A change of many work items that runs in the background. It belongs to the member who created it; nobody else can see it." rules: "{\"additionalProperties\":false}" };
+
+  enum ActionKind {
+    ACTION_UNSPECIFIED = 0;
+    ACTION_UPDATE = 1 [(aster.common.v1.spelling) = "update"];
+    ACTION_TRANSITION = 2 [(aster.common.v1.spelling) = "transition"];
+    ACTION_ARCHIVE = 3 [(aster.common.v1.spelling) = "archive"];
+    ACTION_DELETE = 4 [(aster.common.v1.spelling) = "delete"];
+  }
+
+  enum StatusKind {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_QUEUED = 1 [(aster.common.v1.spelling) = "queued"];
+    STATUS_RUNNING = 2 [(aster.common.v1.spelling) = "running"];
+    STATUS_COMPLETED = 3 [(aster.common.v1.spelling) = "completed"];
+    STATUS_FAILED = 4 [(aster.common.v1.spelling) = "failed"];
+    STATUS_CANCELED = 5 [(aster.common.v1.spelling) = "canceled"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional ActionKind action = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional StatusKind status = 3 [(aster.common.v1.member) = { required: 3 description: "completed means that every item was tried; some can be rejected. After failed or canceled, the items that were changed before stay changed." }];
+  optional int64 totalItems = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"minimum\":1}" }];
+  optional int64 changedItems = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"minimum\":0}" }];
+  optional int64 rejectedItems = 6 [(aster.common.v1.member) = { required: 6 rules: "{\"minimum\":0}" }];
+  optional string errorCode = 7 [(aster.common.v1.member) = { description: "Why the batch failed as a whole, for example because the member lost access to the project. record_batch_failed stands for an unexpected failure." }];
+  optional string errorMessage = 8;
+  optional string createdAt = 9 [(aster.common.v1.member) = { required: 7 rules: "{\"format\":\"date-time\"}" }];
+  optional string finishedAt = 10 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+  optional string expiresAt = 11 [(aster.common.v1.member) = { required: 8 description: "The batch and its rejections are forgotten after this time, 24 hours after it was created. The changes stay." rules: "{\"format\":\"date-time\"}" }];
+}
+
+message RecordBatchList {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated RecordBatch items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":20}" }];
+}
+
+message RecordBatchRejection {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string code = 2 [(aster.common.v1.member) = { required: 2 description: "The code that the direct batch operation gives for this item. record_not_found also stands for an item that the member cannot see." }];
+  optional string message = 3 [(aster.common.v1.member) = { required: 3 }];
+}
+
+message RecordBatchRejectionList {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated RecordBatchRejection items = 1 [(aster.common.v1.member) = { required: 1 description: "In the order in which the items were tried." rules: "{\"maxItems\":5000}" }];
+}
+
 message RecordExport {
   option (aster.common.v1.model) = { component: true description: "A work item export that runs in the background. It belongs to the member who created it; nobody else can see it." rules: "{\"additionalProperties\":false}" };
 
