@@ -1222,6 +1222,7 @@ message RecordQueryFilter {
     PROPERTY_START_DATE = 8 [(aster.common.v1.spelling) = "start_date"];
     PROPERTY_DUE_DATE = 9 [(aster.common.v1.spelling) = "due_date"];
     PROPERTY_ESTIMATE_MINUTES = 10 [(aster.common.v1.spelling) = "estimate_minutes"];
+    PROPERTY_STATE = 11 [(aster.common.v1.spelling) = "state"];
   }
 
   enum PartKind {
@@ -1237,7 +1238,7 @@ message RecordQueryFilter {
   FieldValue value = 5 [(aster.common.v1.member) = { description: "Omit for is_empty and is_set. Attachments and compound fields support only these two operators. Multi-value contains takes one option ID, member ID or tag label. Equality of array values includes their order. Use an exact JSON number when comparing numeric formula results. Projected numeric formula values are returned as decimal strings." }];
   optional bool includeCurrentMember = 6 [(aster.common.v1.member) = { description: "Adds the calling member to the list of any_of, none_of or all_of on a member field, so a shared view follows its viewer. value can then be omitted. Applications have no current member and cannot use it." rules: "{\"const\":true}" }];
   RelativeDateRange relativeDate = 7 [(aster.common.v1.member) = { description: "Replaces value for lt, lte, gt, gte and within on a date field, and for within on a date range field. lt and gte compare with the first day of the range, lte and gt with the last day." }];
-  optional PropertyKind property = 8 [(aster.common.v1.member) = { description: "A built-in property in place of fieldId. title is a text; number and estimate_minutes are numbers; type and status are single choices whose values are IDs; assignee is a list of members and does not accept eq and ne; the others are calendar dates. created_at and updated_at compare the day in the time zone of the space. A status ID that no current workflow has is accepted, because items can keep an earlier version." }];
+  optional PropertyKind property = 8 [(aster.common.v1.member) = { description: "A built-in property in place of fieldId. title is a text; number and estimate_minutes are numbers; state is open, frozen or terminated and takes any_of and none_of, and an item that is both counts as terminated; type and status are single choices whose values are IDs; assignee is a list of members and does not accept eq and ne; the others are calendar dates. created_at and updated_at compare the day in the time zone of the space. A status ID that no current workflow has is accepted, because items can keep an earlier version." }];
   optional PartKind part = 9 [(aster.common.v1.member) = { description: "Compares only the start or the end of a date range field, with the operators of a date field." }];
 }
 
@@ -1357,6 +1358,8 @@ message RecordQueryItemFields {
   optional string statusName = 15 [(aster.common.v1.member) = { description: "Name of the status in the workflow that the work item uses, which can be an earlier version than the published one. Present in project and cross-project work item queries and in view rows." rules: "{\"readOnly\":true}" }];
   optional StatusCategoryKind statusCategory = 16 [(aster.common.v1.member) = { description: "Category of the status in that workflow. Present together with statusName." rules: "{\"readOnly\":true}" }];
   optional StatusColorKind statusColor = 17 [(aster.common.v1.member) = { description: "Named color of the status in the published workflow, so that a new color appears on all work items at once. The version that the work item uses decides for a status that is no longer published. Absent when no color was chosen." rules: "{\"readOnly\":true}" }];
+  RecordTermination termination = 18 [(aster.common.v1.member) = { description: "Present while the work item is terminated. It cannot be changed until it is resumed." }];
+  RecordFreeze freeze = 19 [(aster.common.v1.member) = { description: "Present while the work item is frozen. It cannot be changed until it is unfrozen." }];
 }
 
 message RecordHierarchyParent {
@@ -1433,6 +1436,31 @@ message Schedule {
   optional int64 estimateMinutes = 3 [(aster.common.v1.member) = { rules: "{\"minimum\":0,\"maximum\":525600}" }];
 }
 
+message TerminationReason {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minLength\":1,\"maxLength\":120}" }];
+  optional bool disabled = 3 [(aster.common.v1.member) = { description: "Cannot be chosen any more. Work items that have the reason keep it." rules: "{\"default\":false}" }];
+}
+
+message RecordTermination {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string at = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"date-time\"}" }];
+  optional string memberId = 2 [(aster.common.v1.member) = { description: "Absent when the member no longer exists." alias: "Id" }];
+  optional string reasonId = 3 [(aster.common.v1.member) = { description: "A termination reason of the type at that time." alias: "Id" }];
+  optional string note = 4 [(aster.common.v1.member) = { rules: "{\"maxLength\":1000}" }];
+}
+
+message RecordFreeze {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string at = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"date-time\"}" }];
+  optional string memberId = 2 [(aster.common.v1.member) = { description: "Absent when the member no longer exists." alias: "Id" }];
+  optional string note = 3 [(aster.common.v1.member) = { rules: "{\"maxLength\":1000}" }];
+}
+
 message RecordFields {
   option (aster.common.v1.model) = { component: true };
 
@@ -1465,6 +1493,8 @@ message RecordFields {
   repeated RecordFlowTransition flowTransitions = 20;
   TaskTemplateApplicationValue taskTemplateApplication = 21 [(aster.common.v1.member) = { description: "Present on a successful creation response when a task template generated child work items. A retry uses the original batch, rechecks visibility and requires active children for application callers." }];
   repeated Id assigneeIds = 22 [(aster.common.v1.member) = { required: 6 }];
+  RecordTermination termination = 23 [(aster.common.v1.member) = { description: "Present while the work item is terminated. It cannot be changed until it is resumed." }];
+  RecordFreeze freeze = 24 [(aster.common.v1.member) = { description: "Present while the work item is frozen. It cannot be changed until it is unfrozen." }];
 }
 
 message RecordRoleAssignments {

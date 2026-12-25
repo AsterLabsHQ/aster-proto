@@ -187,6 +187,9 @@
       "ProjectCrossProjectDateRuleBindingList",
       "RecordPlanRowCriticalPath",
       "Schedule",
+      "TerminationReason",
+      "RecordTermination",
+      "RecordFreeze",
       "RecordFields",
       "ProjectNodeReviewIssues",
       "RecordNodeRevision",
@@ -2140,7 +2143,9 @@
       "RecordTypeChangeCommit",
       "RecordTypeChangeFieldResult",
       "RecordTypeChangeDroppedLink",
-      "RecordTypeChangePreview"
+      "RecordTypeChangePreview",
+      "RecordTerminationInput",
+      "RecordLifecycleInput"
     ]
   },
   "api/workitem/v1/agent_tools.proto": {
@@ -2382,6 +2387,10 @@
       "CopyRecord",
       "PreviewRecordTypeChange",
       "ChangeRecordType",
+      "TerminateRecord",
+      "ResumeRecord",
+      "FreezeRecord",
+      "UnfreezeRecord",
       "ArchiveRecord",
       "RestoreRecord",
       "ListRecordHistory",
@@ -2430,7 +2439,11 @@
       "FollowWorkItemRequest",
       "UnfollowWorkItemRequest",
       "PreviewRecordTypeChangeRequest",
-      "ChangeRecordTypeRequest"
+      "ChangeRecordTypeRequest",
+      "TerminateRecordRequest",
+      "ResumeRecordRequest",
+      "FreezeRecordRequest",
+      "UnfreezeRecordRequest"
     ]
   },
   "api/workitem/v1/relations.proto": {

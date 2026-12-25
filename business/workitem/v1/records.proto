@@ -117,6 +117,22 @@ service BusinessRecordsAPI {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:change-type" body: "body" };
     option (aster.common.v1.operation) = { id: "changeRecordType" status: 200 response_component: "WorkItemResult" };
   }
+  rpc TerminateRecord(TerminateRecordRequest) returns (WorkItemSnapshot) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:terminate" body: "body" };
+    option (aster.common.v1.operation) = { id: "terminateRecord" status: 200 response_component: "WorkItemResult" };
+  }
+  rpc ResumeRecord(ResumeRecordRequest) returns (WorkItemSnapshot) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:resume" body: "body" };
+    option (aster.common.v1.operation) = { id: "resumeRecord" status: 200 response_component: "WorkItemResult" };
+  }
+  rpc FreezeRecord(FreezeRecordRequest) returns (WorkItemSnapshot) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:freeze" body: "body" };
+    option (aster.common.v1.operation) = { id: "freezeRecord" status: 200 response_component: "WorkItemResult" };
+  }
+  rpc UnfreezeRecord(UnfreezeRecordRequest) returns (WorkItemSnapshot) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:unfreeze" body: "body" };
+    option (aster.common.v1.operation) = { id: "unfreezeRecord" status: 200 response_component: "WorkItemResult" };
+  }
   rpc ArchiveRecord(ArchiveRecordRequest) returns (WorkItemSnapshot) {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:archive" body: "body" };
     option (aster.common.v1.operation) = { id: "archiveRecord" status: 200 request_component: "ScopedWorkItemRevision" response_component: "WorkItemResult" };
@@ -318,4 +334,28 @@ message ChangeRecordTypeRequest {
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
   optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
   RecordTypeChangeCommit body = 3;
+}
+
+message TerminateRecordRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  RecordTerminationInput body = 3;
+}
+
+message ResumeRecordRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  RecordLifecycleInput body = 3;
+}
+
+message FreezeRecordRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  RecordLifecycleInput body = 3;
+}
+
+message UnfreezeRecordRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  RecordLifecycleInput body = 3;
 }

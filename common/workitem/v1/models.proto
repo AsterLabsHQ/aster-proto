@@ -471,6 +471,7 @@ message RecordSchemaType {
   repeated RecordSchemaWorkflow workflows = 11 [(aster.common.v1.member) = { required: 7 }];
   optional string defaultWorkflowId = 12 [(aster.common.v1.member) = { alias: "Id" }];
   aster.common.v1.WorkflowSelectionRules workflowSelectionRules = 13;
+  repeated aster.common.v1.TerminationReason terminationReasons = 14 [(aster.common.v1.member) = { description: "Reasons to choose from when a work item of this type is terminated. A reason is required while one of them is enabled. IDs are unique." rules: "{\"maxItems\":30}" }];
 }
 
 message RecordSchemaField {

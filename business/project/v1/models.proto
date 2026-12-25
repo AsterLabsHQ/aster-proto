@@ -225,6 +225,10 @@ message MemberFollowedWorkItemNotification {
     EVENT_TYPE_WORK_ITEM_DELETED = 11 [(aster.common.v1.spelling) = "work_item.deleted"];
     EVENT_TYPE_WORK_ITEM_RECOVERED = 12 [(aster.common.v1.spelling) = "work_item.recovered"];
     EVENT_TYPE_WORK_ITEM_TYPE_CHANGED = 13 [(aster.common.v1.spelling) = "work_item.type_changed"];
+    EVENT_TYPE_WORK_ITEM_TERMINATED = 14 [(aster.common.v1.spelling) = "work_item.terminated"];
+    EVENT_TYPE_WORK_ITEM_RESUMED = 15 [(aster.common.v1.spelling) = "work_item.resumed"];
+    EVENT_TYPE_WORK_ITEM_FROZEN = 16 [(aster.common.v1.spelling) = "work_item.frozen"];
+    EVENT_TYPE_WORK_ITEM_UNFROZEN = 17 [(aster.common.v1.spelling) = "work_item.unfrozen"];
   }
 
   optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];

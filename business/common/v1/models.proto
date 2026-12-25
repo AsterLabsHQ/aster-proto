@@ -279,6 +279,7 @@ message ProjectWorkItemType {
   repeated ProjectDetailMetricChart detailMetricCharts = 25 [(aster.common.v1.member) = { description: "Detail charts authored in a definition draft. Chart keys are unique within this work item type. Publishing makes the charts available on readable work items of the type." rules: "{\"maxItems\":50}" }];
   ProjectWorkItemBaselinePolicy baseline = 26;
   repeated DetailFormVariantsItemValue detailFormVariants = 27 [(aster.common.v1.member) = { description: "First matching detail form wins. A selector may use a business-line routing key, any of the listed roles currently assigned to the reader, or both. Roles and routing key must both match when both are configured. Field access is still checked independently." rules: "{\"maxItems\":80}" }];
+  repeated TerminationReason terminationReasons = 28 [(aster.common.v1.member) = { description: "Reasons to choose from when a work item of this type is terminated. A reason is required while one of them is enabled. IDs are unique." rules: "{\"maxItems\":30}" }];
 }
 
 message ProjectBusinessLineForm {
