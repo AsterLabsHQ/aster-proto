@@ -211,7 +211,8 @@
       "ScopedWorkItemRevisionBody",
       "RecordRevisionBody",
       "PermissionGroupSummariesPayload",
-      "OAuthErrorPayload"
+      "OAuthErrorPayload",
+      "ViewQuickFilter"
     ]
   },
   "api/identity/v1/models.proto": {
@@ -2155,7 +2156,11 @@
       "SprintReport",
       "MoveSprintItemsInput",
       "MoveSprintItemsSkipped",
-      "MoveSprintItemsResult"
+      "MoveSprintItemsResult",
+      "UpdateRecordFieldGroupInput",
+      "RecordHistoryQueryInput",
+      "RecordHistoryQueryEntry",
+      "RecordHistoryQueryPage"
     ]
   },
   "api/workitem/v1/agent_tools.proto": {
@@ -2404,6 +2409,8 @@
       "ListProjectSprints",
       "GetSprintReport",
       "MoveSprintItems",
+      "UpdateRecordFieldGroup",
+      "QueryRecordHistory",
       "ArchiveRecord",
       "RestoreRecord",
       "ListRecordHistory",
@@ -2459,7 +2466,9 @@
       "UnfreezeRecordRequest",
       "ListProjectSprintsRequest",
       "GetSprintReportRequest",
-      "MoveSprintItemsRequest"
+      "MoveSprintItemsRequest",
+      "UpdateRecordFieldGroupRequest",
+      "QueryRecordHistoryRequest"
     ]
   },
   "api/workitem/v1/relations.proto": {

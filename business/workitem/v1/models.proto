@@ -1800,3 +1800,50 @@ message MoveSprintItemsResult {
   optional string revision = 3 [(aster.common.v1.member) = { required: 3 description: "New revision of the sprint that the items left." alias: "WorkItemRevision" }];
   optional int64 remaining = 4 [(aster.common.v1.member) = { description: "Present when more than 200 items were to be moved. Repeat the request with the new revision." rules: "{\"minimum\":1}" }];
 }
+
+message UpdateRecordFieldGroupInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"oneOf\":[{\"properties\":{\"action\":{\"const\":\"append\"}},\"required\":[\"group\"],\"not\":{\"anyOf\":[{\"required\":[\"index\"]},{\"required\":[\"expected\"]}]}},{\"properties\":{\"action\":{\"const\":\"replace\"}},\"required\":[\"index\",\"expected\",\"group\"]},{\"properties\":{\"action\":{\"const\":\"remove\"}},\"required\":[\"index\",\"expected\"],\"not\":{\"required\":[\"group\"]}}]}" };
+
+  enum ActionKind {
+    ACTION_UNSPECIFIED = 0;
+    ACTION_APPEND = 1 [(aster.common.v1.spelling) = "append"];
+    ACTION_REPLACE = 2 [(aster.common.v1.spelling) = "replace"];
+    ACTION_REMOVE = 3 [(aster.common.v1.spelling) = "remove"];
+  }
+
+  optional string fieldId = 1 [(aster.common.v1.member) = { required: 1 description: "A compound field of the item." alias: "Id" }];
+  optional ActionKind action = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional int64 index = 3 [(aster.common.v1.member) = { description: "Position of the group, counted from 0." rules: "{\"minimum\":0}" }];
+  map<string, google.protobuf.Value> expected = 4 [(aster.common.v1.member) = { open_object: true description: "The cells of the group as the caller read them. A null cell is the same as an absent one." }];
+  map<string, google.protobuf.Value> group = 5 [(aster.common.v1.member) = { open_object: true description: "All cells of the new group by sub-field ID." }];
+}
+
+message RecordHistoryQueryInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated aster.common.v1.WorkItemId recordIds = 1 [(aster.common.v1.member) = { description: "Omit for all work items of the project that the caller can read. An item that the caller cannot read is left out without a hint." rules: "{\"minItems\":1,\"maxItems\":50,\"uniqueItems\":true}" }];
+  repeated aster.common.v1.Id memberIds = 2 [(aster.common.v1.member) = { description: "Only changes that these members made." rules: "{\"minItems\":1,\"maxItems\":20,\"uniqueItems\":true}" }];
+  repeated string eventTypes = 3 [(aster.common.v1.member) = { description: "Only these event types, as in RecordHistoryEntry.type." rules: "{\"minItems\":1,\"maxItems\":50,\"uniqueItems\":true}" }];
+  optional string from = 4 [(aster.common.v1.member) = { description: "Earliest time, inclusive." rules: "{\"format\":\"date-time\"}" }];
+  optional string to = 5 [(aster.common.v1.member) = { description: "Latest time, inclusive. At most 366 days after from." rules: "{\"format\":\"date-time\"}" }];
+  optional int64 limit = 6 [(aster.common.v1.member) = { rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
+  optional string cursor = 7 [(aster.common.v1.member) = { description: "nextCursor of the previous page of the same query." rules: "{\"maxLength\":512}" }];
+}
+
+message RecordHistoryQueryEntry {
+  option (aster.common.v1.model) = { component: true implicit_object: true };
+
+  message Fields2Value {
+    optional string recordId = 1 [(aster.common.v1.member) = { required: 1 description: "The work item that this entry belongs to. A link between two of the items gives one entry for each." alias: "WorkItemId" }];
+  }
+
+  RecordHistoryEntry recordHistoryEntry = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
+}
+
+message RecordHistoryQueryPage {
+  option (aster.common.v1.model) = { component: true };
+
+  repeated RecordHistoryQueryEntry items = 1 [(aster.common.v1.member) = { required: 1 description: "Newest first. A page can have fewer entries than the limit, or none, although more follow." rules: "{\"maxItems\":100}" }];
+  optional string nextCursor = 2 [(aster.common.v1.member) = { description: "Present while older entries may exist." rules: "{\"maxLength\":512}" }];
+}

@@ -121,6 +121,7 @@ message SavedViewWritableFields {
   aster.common.v1.BusinessLineFilter businessLineFilter = 16 [(aster.common.v1.member) = { description: "Local line IDs must belong to this project's space. Shared views with local IDs are excluded when capturing a reusable project template." }];
   optional string groupFieldId = 17 [(aster.common.v1.member) = { description: "Optional select field to group the board of a single work item type." alias: "Id" }];
   repeated aster.common.v1.RecordQueryFieldSort fieldSorts = 18 [(aster.common.v1.member) = { description: "Saved ordering for list and board views, not combined with formulaSort. An explicit sort, formulaSort or fieldSorts in a query or query export takes precedence. Tree and schedule queries keep their own order." rules: "{\"minItems\":1,\"maxItems\":3}" }];
+  repeated aster.common.v1.ViewQuickFilter quickFilters = 19 [(aster.common.v1.member) = { description: "Named filters that readers of the view switch on and off. A filter on fields that the caller cannot read is left out." rules: "{\"maxItems\":10}" }];
 }
 
 message ViewRecycleBinPage {

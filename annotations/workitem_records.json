@@ -1720,5 +1720,79 @@
         }
       }
     }
+  },
+  "updateRecordFieldGroup": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Change one group of a compound field",
+    "description": "Appends, replaces or removes a single group, so that two people can change different groups of the same field at the same time. There is no item revision in the request: for replace and remove the group is compared with expected instead, and 409 field_group_changed means that it is no longer the same or no longer at this position. Validation, rights, history and notifications are those of an update of the whole field. A field of another kind returns 400 field_is_not_compound.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
+      "415": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The item with its new revision.",
+      "headers": {
+        "X-Request-ID": {
+          "$ref": "#/components/headers/RequestId"
+        }
+      }
+    }
+  },
+  "queryRecordHistory": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Read the change history of several work items",
+    "description": "The entries of listRecordHistory for up to 50 items or for the whole project, newest first, with the same rules for hidden fields, links and comments. A page looks through a limited number of changes, so continue with nextCursor until it is absent. When using a member session cookie, send its CSRF header.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
+      "415": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "A page of changes."
+    }
   }
 }

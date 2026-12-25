@@ -1526,3 +1526,11 @@ message PermissionGroupSummariesPayload {
 
   repeated TenantPermissionGroupSummary items = 1 [(aster.common.v1.member) = { required: 1 }];
 }
+
+message ViewQuickFilter {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 description: "Unique in the view. A new filter gets its ID from the client." alias: "Id" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 description: "Unique in the view." rules: "{\"minLength\":1,\"maxLength\":60}" }];
+  RecordQueryFilter filter = 3 [(aster.common.v1.member) = { required: 3 }];
+}

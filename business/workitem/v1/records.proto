@@ -145,6 +145,14 @@ service BusinessRecordsAPI {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:move-sprint-items" body: "body" };
     option (aster.common.v1.operation) = { id: "moveSprintItems" status: 200 };
   }
+  rpc UpdateRecordFieldGroup(UpdateRecordFieldGroupRequest) returns (WorkItemSnapshot) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:update-field-group" body: "body" };
+    option (aster.common.v1.operation) = { id: "updateRecordFieldGroup" status: 200 response_component: "WorkItemResult" };
+  }
+  rpc QueryRecordHistory(QueryRecordHistoryRequest) returns (RecordHistoryQueryPage) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records:query-history" body: "body" };
+    option (aster.common.v1.operation) = { id: "queryRecordHistory" status: 200 };
+  }
   rpc ArchiveRecord(ArchiveRecordRequest) returns (WorkItemSnapshot) {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:archive" body: "body" };
     option (aster.common.v1.operation) = { id: "archiveRecord" status: 200 request_component: "ScopedWorkItemRevision" response_component: "WorkItemResult" };
@@ -396,4 +404,15 @@ message MoveSprintItemsRequest {
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
   optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
   MoveSprintItemsInput body = 3;
+}
+
+message UpdateRecordFieldGroupRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  UpdateRecordFieldGroupInput body = 3;
+}
+
+message QueryRecordHistoryRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  RecordHistoryQueryInput body = 2;
 }
