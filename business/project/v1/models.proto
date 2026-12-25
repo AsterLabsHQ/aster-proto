@@ -9,13 +9,13 @@ import "common/v1/options.proto";
 
 option go_package = "github.com/AsterLabsHQ/aster-proto/business/project/v1;projectv1";
 
-option (aster.common.v1.constraint) = { name: "AutomationMetricDigestRuleShape" rules: "{\"if\":{\"properties\":{\"trigger\":{\"properties\":{\"eventType\":{\"const\":\"automation.recurring_scheduled\"}}}}},\"then\":{\"properties\":{\"conditions\":{\"maxItems\":0},\"action\":{\"properties\":{\"kind\":{\"const\":\"send_metric_digest\"}}}}},\"else\":{\"properties\":{\"action\":{\"properties\":{\"kind\":{\"not\":{\"const\":\"send_metric_digest\"}}}}}}}" };
+option (aster.common.v1.constraint) = { name: "AutomationMetricDigestRuleShape" rules: "{\"if\":{\"properties\":{\"trigger\":{\"properties\":{\"eventType\":{\"const\":\"automation.recurring_scheduled\"}}}}},\"then\":{\"properties\":{\"conditions\":{\"maxItems\":0},\"action\":{\"properties\":{\"kind\":{\"const\":\"send_metric_digest\"}}},\"actions\":{\"maxItems\":1,\"items\":{\"properties\":{\"kind\":{\"const\":\"send_metric_digest\"}}}}}},\"else\":{\"properties\":{\"action\":{\"properties\":{\"kind\":{\"not\":{\"const\":\"send_metric_digest\"}}}},\"actions\":{\"items\":{\"properties\":{\"kind\":{\"not\":{\"const\":\"send_metric_digest\"}}}}}}}}" };
 
 option (aster.common.v1.constraint) = { name: "AutomationNodeNotificationTrigger" rules: "{\"type\":\"object\",\"required\":[\"workflowId\"],\"oneOf\":[{\"required\":[\"eventType\",\"nodeId\"],\"not\":{\"required\":[\"nodeIds\"]},\"properties\":{\"eventType\":{\"const\":\"work_item.node_completed\"}}},{\"required\":[\"eventType\"],\"not\":{\"required\":[\"nodeIds\"]},\"properties\":{\"eventType\":{\"const\":\"work_item.node_activated\"}}},{\"required\":[\"eventType\",\"deadline\"],\"oneOf\":[{\"required\":[\"nodeId\"]},{\"required\":[\"nodeIds\"]}],\"properties\":{\"eventType\":{\"const\":\"work_item.date_reached\"},\"deadline\":{\"required\":[\"source\"],\"properties\":{\"source\":{\"enum\":[\"node_planned_start\",\"node_planned_due\"]}}}}},{\"required\":[\"eventType\",\"dwell\"],\"oneOf\":[{\"required\":[\"nodeId\"]},{\"required\":[\"nodeIds\"]}],\"properties\":{\"eventType\":{\"const\":\"work_item.dwell_elapsed\"},\"dwell\":{\"required\":[\"source\"],\"properties\":{\"source\":{\"const\":\"node\"}}}}}]}" };
 
-option (aster.common.v1.constraint) = { name: "AutomationNotificationTriggerAllowed" rules: "{\"allOf\":[{\"if\":{\"required\":[\"action\"],\"properties\":{\"action\":{\"required\":[\"recipients\"],\"properties\":{\"recipients\":{\"contains\":{\"required\":[\"addedOnly\"],\"properties\":{\"addedOnly\":{\"const\":true}}}}}}}},\"then\":{\"properties\":{\"trigger\":{\"properties\":{\"eventType\":{\"const\":\"work_item.assignees_changed\"}}}}}},{\"if\":{\"required\":[\"action\"],\"properties\":{\"action\":{\"required\":[\"recipients\"],\"properties\":{\"recipients\":{\"contains\":{\"required\":[\"kind\"],\"properties\":{\"kind\":{\"const\":\"trigger_node_assignees\"}}}}}}}},\"then\":{\"properties\":{\"trigger\":{\"$ref\":\"#/components/schemas/AutomationNodeNotificationTrigger\"}}}},{\"if\":{\"required\":[\"action\"],\"properties\":{\"action\":{\"required\":[\"recipients\"],\"properties\":{\"recipients\":{\"contains\":{\"required\":[\"kind\"],\"properties\":{\"kind\":{\"const\":\"trigger_actor\"}}}}}}}},\"then\":{\"properties\":{\"trigger\":{\"properties\":{\"eventType\":{\"not\":{\"enum\":[\"work_item.created\",\"work_item.date_reached\",\"work_item.dwell_elapsed\",\"automation.collection_scheduled\"]}}}}}}}]}" };
+option (aster.common.v1.constraint) = { name: "AutomationNotificationTriggerAllowed" rules: "{\"allOf\":[{\"if\":{\"anyOf\":[{\"required\":[\"action\"],\"properties\":{\"action\":{\"required\":[\"recipients\"],\"properties\":{\"recipients\":{\"contains\":{\"required\":[\"addedOnly\"],\"properties\":{\"addedOnly\":{\"const\":true}}}}}}}},{\"required\":[\"actions\"],\"properties\":{\"actions\":{\"contains\":{\"required\":[\"recipients\"],\"properties\":{\"recipients\":{\"contains\":{\"required\":[\"addedOnly\"],\"properties\":{\"addedOnly\":{\"const\":true}}}}}}}}}]},\"then\":{\"properties\":{\"trigger\":{\"properties\":{\"eventType\":{\"const\":\"work_item.assignees_changed\"}}}}}},{\"if\":{\"anyOf\":[{\"required\":[\"action\"],\"properties\":{\"action\":{\"required\":[\"recipients\"],\"properties\":{\"recipients\":{\"contains\":{\"required\":[\"kind\"],\"properties\":{\"kind\":{\"const\":\"trigger_node_assignees\"}}}}}}}},{\"required\":[\"actions\"],\"properties\":{\"actions\":{\"contains\":{\"required\":[\"recipients\"],\"properties\":{\"recipients\":{\"contains\":{\"required\":[\"kind\"],\"properties\":{\"kind\":{\"const\":\"trigger_node_assignees\"}}}}}}}}}]},\"then\":{\"properties\":{\"trigger\":{\"$ref\":\"#/components/schemas/AutomationNodeNotificationTrigger\"}}}},{\"if\":{\"anyOf\":[{\"required\":[\"action\"],\"properties\":{\"action\":{\"required\":[\"recipients\"],\"properties\":{\"recipients\":{\"contains\":{\"required\":[\"kind\"],\"properties\":{\"kind\":{\"const\":\"trigger_actor\"}}}}}}}},{\"required\":[\"actions\"],\"properties\":{\"actions\":{\"contains\":{\"required\":[\"recipients\"],\"properties\":{\"recipients\":{\"contains\":{\"required\":[\"kind\"],\"properties\":{\"kind\":{\"const\":\"trigger_actor\"}}}}}}}}}]},\"then\":{\"properties\":{\"trigger\":{\"properties\":{\"eventType\":{\"not\":{\"enum\":[\"work_item.created\",\"work_item.date_reached\",\"work_item.dwell_elapsed\",\"automation.collection_scheduled\"]}}}}}}}]}" };
 
-option (aster.common.v1.constraint) = { name: "AutomationCollectionConditionsRequired" rules: "{\"if\":{\"required\":[\"trigger\"],\"properties\":{\"trigger\":{\"required\":[\"eventType\"],\"properties\":{\"eventType\":{\"const\":\"automation.collection_scheduled\"}}}}},\"then\":{\"description\":\"Match all equality conditions and structured filters. The combined count must be 1 to 20.\",\"anyOf\":[{\"required\":[\"conditions\"],\"properties\":{\"conditions\":{\"minItems\":1}}},{\"properties\":{\"trigger\":{\"required\":[\"collection\"],\"properties\":{\"collection\":{\"required\":[\"filters\"],\"properties\":{\"filters\":{\"minItems\":1}}}}}}}]}}" };
+option (aster.common.v1.constraint) = { name: "AutomationCollectionConditionsRequired" rules: "{\"if\":{\"required\":[\"trigger\"],\"properties\":{\"trigger\":{\"required\":[\"eventType\"],\"properties\":{\"eventType\":{\"const\":\"automation.collection_scheduled\"}}}}},\"then\":{\"description\":\"Structured filters must all match. conditionMatch applies to the conditions. The combined count must be 1 to 20.\",\"anyOf\":[{\"required\":[\"conditions\"],\"properties\":{\"conditions\":{\"minItems\":1}}},{\"properties\":{\"trigger\":{\"required\":[\"collection\"],\"properties\":{\"collection\":{\"required\":[\"filters\"],\"properties\":{\"filters\":{\"minItems\":1}}}}}}}]}}" };
 
 option (aster.common.v1.constraint) = { name: "MemberWorkItemNotificationActions" rules: "{\"if\":{\"required\":[\"actionable\"],\"properties\":{\"actionable\":{\"const\":true}}},\"then\":{\"properties\":{\"content\":{\"required\":[\"actions\"]}}},\"else\":{\"properties\":{\"content\":{\"not\":{\"required\":[\"actions\"]}}}}}" };
 
@@ -1327,7 +1327,7 @@ message AutomationCollectionSchedule {
   optional string timeZone = 6 [(aster.common.v1.member) = { required: 5 description: "UTC or a case-sensitive IANA time zone name." rules: "{\"minLength\":1,\"maxLength\":128}" }];
   optional int64 weekday = 7 [(aster.common.v1.member) = { description: "ISO weekday, from Monday (1) to Sunday (7). Week intervals are anchored to the ISO week containing startDate." rules: "{\"minimum\":1,\"maximum\":7}" }];
   MonthDayValue monthDay = 8 [(aster.common.v1.member) = { description: "Calendar day of the month. Skip months without this date. Use -1 for the last day of every selected month." }];
-  repeated AutomationCollectionFilter filters = 9 [(aster.common.v1.member) = { description: "Match all structured filters alongside the rule's equality conditions. The combined count must be 1 to 20." rules: "{\"maxItems\":20}" }];
+  repeated AutomationCollectionFilter filters = 9 [(aster.common.v1.member) = { description: "Match all structured filters alongside the rule's conditions. The combined count must be 1 to 20." rules: "{\"maxItems\":20}" }];
 }
 
 message AutomationCollectionFilter {
@@ -1447,7 +1447,7 @@ message AutomationDeadlineRecurrence {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
 
   optional int64 everyDays = 1 [(aster.common.v1.member) = { required: 1 description: "Repeat interval in calendar days, preserving the rule's local time." rules: "{\"minimum\":1,\"maximum\":365}" }];
-  AutomationConditions stopWhen = 2 [(aster.common.v1.member) = { description: "Stop the recurrence when all supplied equality conditions match. Only public scalar work item fields are eligible." rules: "{\"minItems\":1}" }];
+  AutomationConditions stopWhen = 2 [(aster.common.v1.member) = { description: "Stop the recurrence when all supplied conditions match. Only public scalar work item fields are eligible." rules: "{\"minItems\":1}" }];
 }
 
 message AutomationDwell {
@@ -1463,31 +1463,84 @@ message AutomationDwell {
   optional int64 durationMinutes = 2 [(aster.common.v1.member) = { required: 2 description: "Elapsed minutes from entry into the status or activation of the current node attempt." rules: "{\"minimum\":1,\"maximum\":525600}" }];
 }
 
-message AutomationConditions {
-  option (aster.common.v1.model) = { component: true description: "All conditions must match the work item values at execution time." layout: VALUE };
+message AutomationConditionMatch {
+  option (aster.common.v1.model) = { component: true layout: VALUE };
 
-  message ValueItemValue {
-    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
-
-    message EqualsValue {
-      option (aster.common.v1.model) = { layout: TYPE_SET };
-
-      oneof variant {
-        bool boolean = 1;
-        double number = 2;
-        string string = 3;
-      }
-    }
-
-    optional string fieldId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
-    EqualsValue equals = 2 [(aster.common.v1.member) = { required: 2 }];
+  enum ValueKind {
+    VALUE_UNSPECIFIED = 0;
+    VALUE_ALL = 1 [(aster.common.v1.spelling) = "all"];
+    VALUE_ANY = 2 [(aster.common.v1.spelling) = "any"];
   }
 
-  repeated ValueItemValue value = 1 [(aster.common.v1.member) = { rules: "{\"maxItems\":20}" }];
+  optional ValueKind value = 1;
+}
+
+message AutomationCondition {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]}],\"not\":{\"required\":[\"equals\",\"value\"]},\"if\":{\"required\":[\"operator\"],\"properties\":{\"operator\":{\"enum\":[\"is_empty\",\"is_set\"]}}},\"then\":{\"properties\":{\"equals\":false,\"value\":false}},\"else\":{\"anyOf\":[{\"required\":[\"equals\"]},{\"required\":[\"value\"]}]}}" };
+
+  enum PropertyKind {
+    PROPERTY_UNSPECIFIED = 0;
+    PROPERTY_STATUS = 1 [(aster.common.v1.spelling) = "status"];
+    PROPERTY_ASSIGNEE = 2 [(aster.common.v1.spelling) = "assignee"];
+    PROPERTY_TYPE = 3 [(aster.common.v1.spelling) = "type"];
+    PROPERTY_DUE_DATE = 4 [(aster.common.v1.spelling) = "due_date"];
+  }
+
+  enum OperatorKind {
+    OPERATOR_UNSPECIFIED = 0;
+    OPERATOR_EQ = 1 [(aster.common.v1.spelling) = "eq"];
+    OPERATOR_NE = 2 [(aster.common.v1.spelling) = "ne"];
+    OPERATOR_GT = 3 [(aster.common.v1.spelling) = "gt"];
+    OPERATOR_LT = 4 [(aster.common.v1.spelling) = "lt"];
+    OPERATOR_CONTAINS = 5 [(aster.common.v1.spelling) = "contains"];
+    OPERATOR_ANY_OF = 6 [(aster.common.v1.spelling) = "any_of"];
+    OPERATOR_NONE_OF = 7 [(aster.common.v1.spelling) = "none_of"];
+    OPERATOR_IS_EMPTY = 8 [(aster.common.v1.spelling) = "is_empty"];
+    OPERATOR_IS_SET = 9 [(aster.common.v1.spelling) = "is_set"];
+  }
+
+  message EqualsValue {
+    option (aster.common.v1.model) = { layout: TYPE_SET };
+
+    oneof variant {
+      bool boolean = 1;
+      double number = 2;
+      string string = 3;
+    }
+  }
+
+  message ValueValue {
+    option (aster.common.v1.model) = { layout: ONE_OF };
+
+    message ArrayValue {
+      option (aster.common.v1.model) = { layout: VALUE };
+
+      repeated string value = 1 [(aster.common.v1.member) = { item_rules: "{\"minLength\":1,\"maxLength\":128}" rules: "{\"minItems\":1,\"maxItems\":50}" }];
+    }
+
+    oneof variant {
+      string string = 1 [(aster.common.v1.member) = { rules: "{\"maxLength\":1000}" }];
+      bool boolean = 2;
+      double number = 3;
+      ArrayValue array = 4;
+    }
+  }
+
+  optional string fieldId = 1 [(aster.common.v1.member) = { alias: "Id" }];
+  optional PropertyKind property = 2 [(aster.common.v1.member) = { description: "A built-in property in place of fieldId. Values are status IDs, member IDs, type IDs and a calendar date. assignee supports any_of, none_of, is_empty and is_set." }];
+  optional OperatorKind operator = 3 [(aster.common.v1.member) = { description: "Named as in RecordQueryFilter. gt and lt compare numbers, percentages and calendar dates. contains searches a text without regard to case. any_of and none_of take a list of IDs. Missing values match neither eq nor ne, and they match none_of." rules: "{\"default\":\"eq\"}" }];
+  EqualsValue equals = 4 [(aster.common.v1.member) = { description: "The value for eq. Responses always use it for eq." }];
+  ValueValue value = 5 [(aster.common.v1.member) = { description: "The value for the other operators. Accepted for eq as well." }];
+}
+
+message AutomationConditions {
+  option (aster.common.v1.model) = { component: true description: "Compared with the work item values at execution time. All conditions must match unless conditionMatch is any." layout: VALUE };
+
+  repeated AutomationCondition value = 1 [(aster.common.v1.member) = { rules: "{\"maxItems\":20}" }];
 }
 
 message AutomationAction {
-  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"allOf\":[{\"if\":{\"properties\":{\"kind\":{\"const\":\"create_record\"}}},\"then\":{\"required\":[\"typeId\",\"title\"]}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"set_fields\"}}},\"then\":{\"required\":[\"values\"],\"properties\":{\"values\":{\"minProperties\":1}},\"not\":{\"anyOf\":[{\"required\":[\"typeId\"]},{\"required\":[\"title\"]}]}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"transition_status\"}}},\"then\":{\"required\":[\"fromStatusId\",\"toStatusId\"],\"not\":{\"anyOf\":[{\"required\":[\"typeId\"]},{\"required\":[\"title\"]},{\"required\":[\"values\"]}]}},\"else\":{\"not\":{\"anyOf\":[{\"required\":[\"workflowId\"]},{\"required\":[\"fromStatusId\"]},{\"required\":[\"toStatusId\"]}]}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"send_notification\"}}},\"then\":{\"required\":[\"recipients\",\"notificationTemplate\"],\"not\":{\"anyOf\":[{\"required\":[\"typeId\"]},{\"required\":[\"title\"]},{\"required\":[\"values\"]}]}},\"else\":{\"not\":{\"required\":[\"recipients\"]}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"send_channel_message\"}}},\"then\":{\"required\":[\"channelId\",\"notificationTemplate\"],\"not\":{\"anyOf\":[{\"required\":[\"typeId\"]},{\"required\":[\"title\"]},{\"required\":[\"values\"]}]}},\"else\":{\"if\":{\"required\":[\"channelId\"]},\"then\":{\"properties\":{\"kind\":{\"const\":\"send_metric_digest\"}}}}},{\"if\":{\"properties\":{\"kind\":{\"enum\":[\"send_notification\",\"send_channel_message\"]}}},\"else\":{\"not\":{\"required\":[\"notificationTemplate\"]}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"send_metric_digest\"}}},\"then\":{\"required\":[\"charts\"],\"oneOf\":[{\"required\":[\"memberIds\"]},{\"required\":[\"channelId\"]}],\"properties\":{\"typeId\":false,\"title\":false,\"values\":false}},\"else\":{\"properties\":{\"charts\":false,\"memberIds\":false}}}]}" };
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"allOf\":[{\"if\":{\"properties\":{\"kind\":{\"const\":\"create_record\"}}},\"then\":{\"required\":[\"typeId\",\"title\"]}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"set_fields\"}}},\"then\":{\"required\":[\"values\"],\"properties\":{\"values\":{\"minProperties\":1}},\"not\":{\"anyOf\":[{\"required\":[\"typeId\"]},{\"required\":[\"title\"]}]}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"transition_status\"}}},\"then\":{\"required\":[\"fromStatusId\",\"toStatusId\"],\"not\":{\"anyOf\":[{\"required\":[\"typeId\"]},{\"required\":[\"title\"]},{\"required\":[\"values\"]}]}},\"else\":{\"not\":{\"anyOf\":[{\"required\":[\"workflowId\"]},{\"required\":[\"fromStatusId\"]},{\"required\":[\"toStatusId\"]}]}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"send_notification\"}}},\"then\":{\"required\":[\"recipients\",\"notificationTemplate\"],\"not\":{\"anyOf\":[{\"required\":[\"typeId\"]},{\"required\":[\"title\"]},{\"required\":[\"values\"]}]}},\"else\":{\"not\":{\"required\":[\"recipients\"]}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"send_channel_message\"}}},\"then\":{\"required\":[\"channelId\",\"notificationTemplate\"],\"not\":{\"anyOf\":[{\"required\":[\"typeId\"]},{\"required\":[\"title\"]},{\"required\":[\"values\"]}]}},\"else\":{\"if\":{\"required\":[\"channelId\"]},\"then\":{\"properties\":{\"kind\":{\"const\":\"send_metric_digest\"}}}}},{\"if\":{\"properties\":{\"kind\":{\"enum\":[\"send_notification\",\"send_channel_message\"]}}},\"else\":{\"not\":{\"required\":[\"notificationTemplate\"]}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"send_metric_digest\"}}},\"then\":{\"required\":[\"charts\"],\"oneOf\":[{\"required\":[\"memberIds\"]},{\"required\":[\"channelId\"]}],\"properties\":{\"typeId\":false,\"title\":false,\"values\":false}},\"else\":{\"properties\":{\"charts\":false,\"memberIds\":false}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"set_dates\"}}},\"then\":{\"anyOf\":[{\"required\":[\"startDate\"]},{\"required\":[\"dueDate\"]}],\"properties\":{\"typeId\":false,\"title\":false,\"values\":false}},\"else\":{\"properties\":{\"startDate\":false,\"dueDate\":false}}}]}" };
 
   enum KindKind {
     KIND_UNSPECIFIED = 0;
@@ -1497,6 +1550,7 @@ message AutomationAction {
     KIND_SEND_NOTIFICATION = 4 [(aster.common.v1.spelling) = "send_notification"];
     KIND_SEND_CHANNEL_MESSAGE = 5 [(aster.common.v1.spelling) = "send_channel_message"];
     KIND_SEND_METRIC_DIGEST = 6 [(aster.common.v1.spelling) = "send_metric_digest"];
+    KIND_SET_DATES = 7 [(aster.common.v1.spelling) = "set_dates"];
   }
 
   optional KindKind kind = 1 [(aster.common.v1.member) = { required: 1 implicit_type: true }];
@@ -1511,6 +1565,8 @@ message AutomationAction {
   NotificationTemplate notificationTemplate = 10 [(aster.common.v1.member) = { description: "Channel messages mask fields with read restrictions as \"***\" and include a work item link." }];
   repeated MetricDigestChartRef charts = 11 [(aster.common.v1.member) = { description: "Ordered charts included by a metric digest. Each chart ID occurs at most once. Member delivery reads each chart as the current recipient. Channel delivery requires the rule revision's author to retain access to each chart source and the installation to retain its source project grants. A channel renders only project-public work items and fields. An unavailable section omits its chart identity and values.\n" rules: "{\"minItems\":1,\"maxItems\":10,\"uniqueItems\":true}" }];
   repeated aster.common.v1.Id memberIds = 12 [(aster.common.v1.member) = { description: "Active project members receiving a metric digest. Mutually exclusive with channelId." rules: "{\"minItems\":1,\"maxItems\":50,\"uniqueItems\":true}" }];
+  optional string startDate = 13 [(aster.common.v1.member) = { description: "Planned start date for set_dates. An ISO date, or today with up to 999 days added or subtracted, such as today+3. today is the day of the run in the time zone of the space. An empty string clears the date, and an absent one stays unchanged." }];
+  optional string dueDate = 14 [(aster.common.v1.member) = { description: "Planned due date for set_dates. An ISO date, or today with up to 999 days added or subtracted, such as today+3. today is the day of the run in the time zone of the space. An empty string clears the date, and an absent one stays unchanged." }];
 }
 
 message NotificationTemplate {
@@ -1550,13 +1606,15 @@ message AutomationNotificationRecipient {
 }
 
 message AutomationTemplateFields {
-  option (aster.common.v1.model) = { component: true rules: "{\"allOf\":[{\"$ref\":\"#/components/schemas/AutomationCollectionConditionsRequired\"},{\"$ref\":\"#/components/schemas/AutomationNotificationTriggerAllowed\"}]}" };
+  option (aster.common.v1.model) = { component: true rules: "{\"allOf\":[{\"$ref\":\"#/components/schemas/AutomationCollectionConditionsRequired\"},{\"$ref\":\"#/components/schemas/AutomationNotificationTriggerAllowed\"}],\"oneOf\":[{\"required\":[\"action\"]},{\"required\":[\"actions\"]}]}" };
 
   optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
   optional string name = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minLength\":1,\"maxLength\":120}" }];
   AutomationTrigger trigger = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"properties\":{\"eventType\":{\"not\":{\"const\":\"automation.recurring_scheduled\"}}}}" }];
   AutomationConditions conditions = 4;
-  AutomationAction action = 5 [(aster.common.v1.member) = { required: 4 rules: "{\"properties\":{\"kind\":{\"not\":{\"enum\":[\"send_channel_message\",\"send_metric_digest\"]}}}}" }];
+  AutomationAction action = 5 [(aster.common.v1.member) = { description: "The only step of a rule with one step. New clients use actions." rules: "{\"properties\":{\"kind\":{\"not\":{\"enum\":[\"send_channel_message\",\"send_metric_digest\"]}}}}" }];
+  optional AutomationConditionMatch conditionMatch = 6 [(aster.common.v1.member) = { description: "all when omitted. Does not apply to collection filters or stopWhen." }];
+  repeated AutomationAction actions = 7 [(aster.common.v1.member) = { description: "Run in this order. The steps of a run are saved together: when one fails, none has an effect. A step without work to do, such as a notification without recipients, is skipped alone. At most one send_notification and one send_channel_message." rules: "{\"minItems\":1,\"maxItems\":10}" item_rules: "{\"properties\":{\"kind\":{\"not\":{\"enum\":[\"send_channel_message\",\"send_metric_digest\"]}}}}" }];
 }
 
 message AutomationTemplate {
@@ -1566,7 +1624,7 @@ message AutomationTemplate {
 }
 
 message AutomationRuleInput {
-  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"allOf\":[{\"$ref\":\"#/components/schemas/AutomationCollectionConditionsRequired\"},{\"$ref\":\"#/components/schemas/AutomationNotificationTriggerAllowed\"},{\"$ref\":\"#/components/schemas/AutomationMetricDigestRuleShape\"}]}" };
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"allOf\":[{\"$ref\":\"#/components/schemas/AutomationCollectionConditionsRequired\"},{\"$ref\":\"#/components/schemas/AutomationNotificationTriggerAllowed\"},{\"$ref\":\"#/components/schemas/AutomationMetricDigestRuleShape\"}],\"oneOf\":[{\"required\":[\"action\"]},{\"required\":[\"actions\"]}]}" };
 
   optional int64 expectedRevision = 1 [(aster.common.v1.member) = { description: "Zero creates a new rule. Replacement requires its current revision." rules: "{\"minimum\":0,\"default\":0}" }];
   optional string name = 2 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":1,\"maxLength\":120}" }];
@@ -1574,7 +1632,9 @@ message AutomationRuleInput {
   optional bool enabled = 4 [(aster.common.v1.member) = { required: 3 }];
   AutomationTrigger trigger = 5 [(aster.common.v1.member) = { required: 4 }];
   AutomationConditions conditions = 6;
-  AutomationAction action = 7 [(aster.common.v1.member) = { required: 5 }];
+  AutomationAction action = 7 [(aster.common.v1.member) = { description: "The only step of a rule with one step. New clients use actions." }];
+  optional AutomationConditionMatch conditionMatch = 8 [(aster.common.v1.member) = { description: "all when omitted. Does not apply to collection filters or stopWhen." }];
+  repeated AutomationAction actions = 9 [(aster.common.v1.member) = { description: "Run in this order. The steps of a run are saved together: when one fails, none has an effect. A step without work to do, such as a notification without recipients, is skipped alone. At most one send_notification and one send_channel_message." rules: "{\"minItems\":1,\"maxItems\":10}" }];
 }
 
 message AutomationRule {
@@ -1588,8 +1648,10 @@ message AutomationRule {
   optional bool enabled = 6 [(aster.common.v1.member) = { required: 6 }];
   AutomationTrigger trigger = 7 [(aster.common.v1.member) = { required: 7 }];
   AutomationConditions conditions = 8 [(aster.common.v1.member) = { required: 8 }];
-  AutomationAction action = 9 [(aster.common.v1.member) = { required: 9 }];
-  optional string updatedAt = 10 [(aster.common.v1.member) = { required: 10 rules: "{\"format\":\"date-time\"}" }];
+  AutomationAction action = 9 [(aster.common.v1.member) = { description: "Present when the rule has one step." }];
+  optional string updatedAt = 10 [(aster.common.v1.member) = { required: 11 rules: "{\"format\":\"date-time\"}" }];
+  optional AutomationConditionMatch conditionMatch = 11 [(aster.common.v1.member) = { required: 9 }];
+  repeated AutomationAction actions = 12 [(aster.common.v1.member) = { required: 10 description: "Run in this order. The steps of a run are saved together: when one fails, none has an effect. A step without work to do, such as a notification without recipients, is skipped alone. At most one send_notification and one send_channel_message." rules: "{\"minItems\":1,\"maxItems\":10}" }];
 }
 
 message AutomationPreviewInput {
@@ -1599,6 +1661,33 @@ message AutomationPreviewInput {
   optional string recordId = 2 [(aster.common.v1.member) = { description: "Work item in this project for a date or dwell trigger." alias: "WorkItemId" }];
   optional string nodeId = 3 [(aster.common.v1.member) = { description: "Optional single node of the selected work item for a node-date or node-dwell rule. If the rule limits its nodes, the supplied node must match that selection." alias: "Id" }];
   optional int64 expectedRevision = 4 [(aster.common.v1.member) = { alias: "Revision" }];
+}
+
+message AutomationPreviewStep {
+  option (aster.common.v1.model) = { component: true };
+
+  enum KindKind {
+    KIND_UNSPECIFIED = 0;
+    KIND_SET_FIELDS = 1 [(aster.common.v1.spelling) = "set_fields"];
+    KIND_CREATE_RECORD = 2 [(aster.common.v1.spelling) = "create_record"];
+    KIND_TRANSITION_STATUS = 3 [(aster.common.v1.spelling) = "transition_status"];
+    KIND_SEND_NOTIFICATION = 4 [(aster.common.v1.spelling) = "send_notification"];
+    KIND_SEND_CHANNEL_MESSAGE = 5 [(aster.common.v1.spelling) = "send_channel_message"];
+    KIND_SEND_METRIC_DIGEST = 6 [(aster.common.v1.spelling) = "send_metric_digest"];
+    KIND_SET_DATES = 7 [(aster.common.v1.spelling) = "set_dates"];
+  }
+
+  enum StatusKind {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_WOULD_APPLY = 1 [(aster.common.v1.spelling) = "would_apply"];
+    STATUS_SKIPPED = 2 [(aster.common.v1.spelling) = "skipped"];
+    STATUS_FAILED = 3 [(aster.common.v1.spelling) = "failed"];
+  }
+
+  optional KindKind kind = 1 [(aster.common.v1.member) = { required: 1 implicit_type: true }];
+  optional StatusKind status = 2 [(aster.common.v1.member) = { required: 2 implicit_type: true }];
+  optional string reasonCode = 3;
+  repeated AutomationNotificationRecipientResolution recipientResolution = 4;
 }
 
 message AutomationPreview {
@@ -1619,6 +1708,7 @@ message AutomationPreview {
     ACTION_KIND_SEND_NOTIFICATION = 4 [(aster.common.v1.spelling) = "send_notification"];
     ACTION_KIND_SEND_CHANNEL_MESSAGE = 5 [(aster.common.v1.spelling) = "send_channel_message"];
     ACTION_KIND_SEND_METRIC_DIGEST = 6 [(aster.common.v1.spelling) = "send_metric_digest"];
+    ACTION_KIND_SET_DATES = 7 [(aster.common.v1.spelling) = "set_dates"];
   }
 
   enum StatusKind {
@@ -1643,6 +1733,7 @@ message AutomationPreview {
   optional StatusKind status = 13 [(aster.common.v1.member) = { required: 4 implicit_type: true }];
   repeated AutomationNotificationRecipientResolution recipientResolution = 14;
   optional string reasonCode = 15 [(aster.common.v1.member) = { description: "Includes recurrence_stopped for a stopped recurrence, automation_notification_no_recipients for an empty recipient set, automation_notification_source_node_mismatch for an unavailable node attempt, and automation_notification_channel_unavailable for an unavailable channel." }];
+  repeated AutomationPreviewStep steps = 16 [(aster.common.v1.member) = { description: "One entry for each step of a rule with several steps, in order. A failed preview ends at the failing step." }];
 }
 
 message AutomationNotificationRecipientResolution {
@@ -1665,6 +1756,34 @@ message AutomationNotificationRecipientResolution {
   optional string kind = 1 [(aster.common.v1.member) = { required: 1 }];
   repeated aster.common.v1.Id memberIds = 2 [(aster.common.v1.member) = { required: 2 description: "Eligible IDs from this selector. The same member may appear in more than one selector's resolution." }];
   repeated SkippedItemValue skipped = 3 [(aster.common.v1.member) = { required: 3 }];
+}
+
+message AutomationRunStep {
+  option (aster.common.v1.model) = { component: true };
+
+  enum KindKind {
+    KIND_UNSPECIFIED = 0;
+    KIND_SET_FIELDS = 1 [(aster.common.v1.spelling) = "set_fields"];
+    KIND_CREATE_RECORD = 2 [(aster.common.v1.spelling) = "create_record"];
+    KIND_TRANSITION_STATUS = 3 [(aster.common.v1.spelling) = "transition_status"];
+    KIND_SEND_NOTIFICATION = 4 [(aster.common.v1.spelling) = "send_notification"];
+    KIND_SEND_CHANNEL_MESSAGE = 5 [(aster.common.v1.spelling) = "send_channel_message"];
+    KIND_SEND_METRIC_DIGEST = 6 [(aster.common.v1.spelling) = "send_metric_digest"];
+    KIND_SET_DATES = 7 [(aster.common.v1.spelling) = "set_dates"];
+  }
+
+  enum StatusKind {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_SUCCEEDED = 1 [(aster.common.v1.spelling) = "succeeded"];
+    STATUS_SKIPPED = 2 [(aster.common.v1.spelling) = "skipped"];
+    STATUS_FAILED = 3 [(aster.common.v1.spelling) = "failed"];
+  }
+
+  optional KindKind kind = 1 [(aster.common.v1.member) = { required: 1 implicit_type: true }];
+  optional StatusKind status = 2 [(aster.common.v1.member) = { required: 2 implicit_type: true }];
+  optional string reasonCode = 3;
+  optional string resultRecordId = 4 [(aster.common.v1.member) = { alias: "WorkItemId" }];
+  NotificationChannelDeliveryReceipt channelDelivery = 5;
 }
 
 message AutomationRun {
@@ -1709,6 +1828,7 @@ message AutomationRun {
   optional string reasonCode = 17;
   optional string processedAt = 18 [(aster.common.v1.member) = { required: 6 rules: "{\"format\":\"date-time\"}" }];
   NotificationChannelDeliveryReceipt channelDelivery = 19 [(aster.common.v1.member) = { description: "Current external delivery outcome for a queued channel message. The automation run's success records that it was queued." }];
+  repeated AutomationRunStep steps = 20 [(aster.common.v1.member) = { description: "One entry for each step of a rule with several steps, in order. A failed run names the failing step, and no step has an effect." }];
 }
 
 message NotificationChannelDeliveryReceipt {

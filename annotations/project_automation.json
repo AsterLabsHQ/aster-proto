@@ -72,7 +72,7 @@
       "Automation"
     ],
     "summary": "Publish a project automation rule revision",
-    "description": "An enabled event-triggered revision starts after the current project event position.\nScheduled triggers use the configured calendar date or elapsed time in a status or node.\nThe installation must hold a current editor grant and approved events and work item scopes.\nA channel message requires an enabled channel in this project's space.\nA recurring metric digest uses saved project view, panorama view or metric board charts. Choose active members of this project or one enabled channel in its space.\nA deleted rule ID cannot be reused.\n",
+    "description": "An enabled event-triggered revision starts after the current project event position.\nScheduled triggers use the configured calendar date or elapsed time in a status or node.\nThe installation must hold a current editor grant and approved events and work item scopes.\nA channel message requires an enabled channel in this project's space.\nA recurring metric digest uses saved project view, panorama view or metric board charts. Choose active members of this project or one enabled channel in its space.\nA deleted rule ID cannot be reused.\nA rule with several steps can be replaced only with actions. A request with action gets automation_multi_step_requires_actions, so that an older client does not remove steps it cannot show.\n",
     "responses": {
       "400": {
         "description": "Invalid rule settings or an unavailable digest recipient or channel.",
