@@ -81,3 +81,11 @@ func ValidatePreviewRecordTypeChangeRequest(x *PreviewRecordTypeChangeRequest) e
 }
 
 func ValidateChangeRecordTypeRequest(x *ChangeRecordTypeRequest) error { return x.ValidateAll() }
+
+func ValidateTerminateRecordRequest(x *TerminateRecordRequest) error { return x.ValidateAll() }
+
+func ValidateResumeRecordRequest(x *ResumeRecordRequest) error { return x.ValidateAll() }
+
+func ValidateFreezeRecordRequest(x *FreezeRecordRequest) error { return x.ValidateAll() }
+
+func ValidateUnfreezeRecordRequest(x *UnfreezeRecordRequest) error { return x.ValidateAll() }

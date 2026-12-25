@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: cab6450c1317b627e3f65ec586336bf2ce889fc1af7f56e76e9b06223116a8e8
+// business/workitem/v1/models.proto sha256: d5e71ac26b2e7276ff7d62a9b991b266ccc642fc06572d9a45a5b06651cb3b2b
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -260,6 +260,10 @@ const RecordCapabilityItem_ACTION_DELETE = v1.RecordCapabilityItem_ACTION_DELETE
 const RecordCapabilityItem_ACTION_EXPORT = v1.RecordCapabilityItem_ACTION_EXPORT
 const RecordCapabilityItem_ACTION_UNARCHIVE = v1.RecordCapabilityItem_ACTION_UNARCHIVE
 const RecordCapabilityItem_ACTION_CHANGE_TYPE = v1.RecordCapabilityItem_ACTION_CHANGE_TYPE
+const RecordCapabilityItem_ACTION_TERMINATE = v1.RecordCapabilityItem_ACTION_TERMINATE
+const RecordCapabilityItem_ACTION_RESUME = v1.RecordCapabilityItem_ACTION_RESUME
+const RecordCapabilityItem_ACTION_FREEZE = v1.RecordCapabilityItem_ACTION_FREEZE
+const RecordCapabilityItem_ACTION_UNFREEZE = v1.RecordCapabilityItem_ACTION_UNFREEZE
 
 var RecordCapabilityItem_ActionKind_name = v1.RecordCapabilityItem_ActionKind_name
 var RecordCapabilityItem_ActionKind_value = v1.RecordCapabilityItem_ActionKind_value
@@ -573,6 +577,8 @@ type RecordTypeChangeCommit = v1.RecordTypeChangeCommit
 type RecordTypeChangeFieldResult = v1.RecordTypeChangeFieldResult
 type RecordTypeChangeDroppedLink = v1.RecordTypeChangeDroppedLink
 type RecordTypeChangePreview = v1.RecordTypeChangePreview
+type RecordTerminationInput = v1.RecordTerminationInput
+type RecordLifecycleInput = v1.RecordLifecycleInput
 type CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue = v1.CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue
 type CrossSpaceNodeSyncDirection_GrantValue = v1.CrossSpaceNodeSyncDirection_GrantValue
 type CrossSpaceNodeSyncDirection_RuleValue = v1.CrossSpaceNodeSyncDirection_RuleValue

@@ -30,6 +30,7 @@ const OperationBusinessRecordsAPICreateRecordExport = "/aster.workitem.v1.Record
 const OperationBusinessRecordsAPIDeleteRecord = "/aster.workitem.v1.RecordsAPI/DeleteRecord"
 const OperationBusinessRecordsAPIDownloadRecordExport = "/aster.workitem.v1.RecordsAPI/DownloadRecordExport"
 const OperationBusinessRecordsAPIFollowWorkItem = "/aster.workitem.v1.RecordsAPI/FollowWorkItem"
+const OperationBusinessRecordsAPIFreezeRecord = "/aster.workitem.v1.RecordsAPI/FreezeRecord"
 const OperationBusinessRecordsAPIGetProjectRoleDefaultBindings = "/aster.workitem.v1.RecordsAPI/GetProjectRoleDefaultBindings"
 const OperationBusinessRecordsAPIGetProjectWorkspace = "/aster.workitem.v1.RecordsAPI/GetProjectWorkspace"
 const OperationBusinessRecordsAPIGetRecordBatch = "/aster.workitem.v1.RecordsAPI/GetRecordBatch"
@@ -48,8 +49,11 @@ const OperationBusinessRecordsAPIPreviewRecordWorkflowMigration = "/aster.workit
 const OperationBusinessRecordsAPIReplaceProjectRoleDefaultBindings = "/aster.workitem.v1.RecordsAPI/ReplaceProjectRoleDefaultBindings"
 const OperationBusinessRecordsAPIRestoreRecord = "/aster.workitem.v1.RecordsAPI/RestoreRecord"
 const OperationBusinessRecordsAPIRestoreRecordFromRecycleBin = "/aster.workitem.v1.RecordsAPI/RestoreRecordFromRecycleBin"
+const OperationBusinessRecordsAPIResumeRecord = "/aster.workitem.v1.RecordsAPI/ResumeRecord"
 const OperationBusinessRecordsAPISelectRecords = "/aster.workitem.v1.RecordsAPI/SelectRecords"
+const OperationBusinessRecordsAPITerminateRecord = "/aster.workitem.v1.RecordsAPI/TerminateRecord"
 const OperationBusinessRecordsAPIUnfollowWorkItem = "/aster.workitem.v1.RecordsAPI/UnfollowWorkItem"
+const OperationBusinessRecordsAPIUnfreezeRecord = "/aster.workitem.v1.RecordsAPI/UnfreezeRecord"
 
 type BusinessRecordsAPIHTTPServer interface {
 	ApplyRecordWorkflowMigration(context.Context, *ApplyRecordWorkflowMigrationRequest) (*RecordWorkflowMigrationResult, error)
@@ -63,6 +67,7 @@ type BusinessRecordsAPIHTTPServer interface {
 	DeleteRecord(context.Context, *DeleteRecordRequest) (*emptypb.Empty, error)
 	DownloadRecordExport(context.Context, *DownloadRecordExportRequest) (*RecordExportDownload, error)
 	FollowWorkItem(context.Context, *FollowWorkItemRequest) (*emptypb.Empty, error)
+	FreezeRecord(context.Context, *FreezeRecordRequest) (*v1.WorkItemSnapshot, error)
 	GetProjectRoleDefaultBindings(context.Context, *GetProjectRoleDefaultBindingsRequest) (*ProjectRoleDefaultBindings, error)
 	GetProjectWorkspace(context.Context, *GetProjectWorkspaceRequest) (*Workspace, error)
 	GetRecordBatch(context.Context, *GetRecordBatchRequest) (*RecordBatch, error)
@@ -81,8 +86,11 @@ type BusinessRecordsAPIHTTPServer interface {
 	ReplaceProjectRoleDefaultBindings(context.Context, *ReplaceProjectRoleDefaultBindingsRequest) (*ProjectRoleDefaultBindings, error)
 	RestoreRecord(context.Context, *RestoreRecordRequest) (*v1.WorkItemSnapshot, error)
 	RestoreRecordFromRecycleBin(context.Context, *RestoreRecordFromRecycleBinRequest) (*RecordRecycleBinEntry, error)
+	ResumeRecord(context.Context, *ResumeRecordRequest) (*v1.WorkItemSnapshot, error)
 	SelectRecords(context.Context, *SelectRecordsRequest) (*RecordSelection, error)
+	TerminateRecord(context.Context, *TerminateRecordRequest) (*v1.WorkItemSnapshot, error)
 	UnfollowWorkItem(context.Context, *UnfollowWorkItemRequest) (*emptypb.Empty, error)
+	UnfreezeRecord(context.Context, *UnfreezeRecordRequest) (*v1.WorkItemSnapshot, error)
 }
 
 func RegisterBusinessRecordsAPIHTTPServer(s *http.Server, srv BusinessRecordsAPIHTTPServer) {
@@ -113,6 +121,10 @@ func RegisterBusinessRecordsAPIHTTPServer(s *http.Server, srv BusinessRecordsAPI
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:copy", _BusinessRecordsAPI_CopyRecord0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:preview-type-change", _BusinessRecordsAPI_PreviewRecordTypeChange0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:change-type", _BusinessRecordsAPI_ChangeRecordType0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:terminate", _BusinessRecordsAPI_TerminateRecord0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:resume", _BusinessRecordsAPI_ResumeRecord0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:freeze", _BusinessRecordsAPI_FreezeRecord0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:unfreeze", _BusinessRecordsAPI_UnfreezeRecord0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:archive", _BusinessRecordsAPI_ArchiveRecord0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:restore", _BusinessRecordsAPI_RestoreRecord0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/projects/{projectId}/records/{recordId}/history", _BusinessRecordsAPI_ListRecordHistory0_HTTP_Handler(srv))
@@ -725,6 +737,106 @@ func _BusinessRecordsAPI_ChangeRecordType0_HTTP_Handler(srv BusinessRecordsAPIHT
 	}
 }
 
+func _BusinessRecordsAPI_TerminateRecord0_HTTP_Handler(srv BusinessRecordsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in TerminateRecordRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessRecordsAPITerminateRecord)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.TerminateRecord(ctx, req.(*TerminateRecordRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.WorkItemSnapshot)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BusinessRecordsAPI_ResumeRecord0_HTTP_Handler(srv BusinessRecordsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ResumeRecordRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessRecordsAPIResumeRecord)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ResumeRecord(ctx, req.(*ResumeRecordRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.WorkItemSnapshot)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BusinessRecordsAPI_FreezeRecord0_HTTP_Handler(srv BusinessRecordsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in FreezeRecordRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessRecordsAPIFreezeRecord)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.FreezeRecord(ctx, req.(*FreezeRecordRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.WorkItemSnapshot)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BusinessRecordsAPI_UnfreezeRecord0_HTTP_Handler(srv BusinessRecordsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in UnfreezeRecordRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessRecordsAPIUnfreezeRecord)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UnfreezeRecord(ctx, req.(*UnfreezeRecordRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.WorkItemSnapshot)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BusinessRecordsAPI_ArchiveRecord0_HTTP_Handler(srv BusinessRecordsAPIHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ArchiveRecordRequest
@@ -853,6 +965,7 @@ type BusinessRecordsAPIHTTPClient interface {
 	DeleteRecord(ctx context.Context, req *DeleteRecordRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	DownloadRecordExport(ctx context.Context, req *DownloadRecordExportRequest, opts ...http.CallOption) (rsp *RecordExportDownload, err error)
 	FollowWorkItem(ctx context.Context, req *FollowWorkItemRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	FreezeRecord(ctx context.Context, req *FreezeRecordRequest, opts ...http.CallOption) (rsp *v1.WorkItemSnapshot, err error)
 	GetProjectRoleDefaultBindings(ctx context.Context, req *GetProjectRoleDefaultBindingsRequest, opts ...http.CallOption) (rsp *ProjectRoleDefaultBindings, err error)
 	GetProjectWorkspace(ctx context.Context, req *GetProjectWorkspaceRequest, opts ...http.CallOption) (rsp *Workspace, err error)
 	GetRecordBatch(ctx context.Context, req *GetRecordBatchRequest, opts ...http.CallOption) (rsp *RecordBatch, err error)
@@ -871,8 +984,11 @@ type BusinessRecordsAPIHTTPClient interface {
 	ReplaceProjectRoleDefaultBindings(ctx context.Context, req *ReplaceProjectRoleDefaultBindingsRequest, opts ...http.CallOption) (rsp *ProjectRoleDefaultBindings, err error)
 	RestoreRecord(ctx context.Context, req *RestoreRecordRequest, opts ...http.CallOption) (rsp *v1.WorkItemSnapshot, err error)
 	RestoreRecordFromRecycleBin(ctx context.Context, req *RestoreRecordFromRecycleBinRequest, opts ...http.CallOption) (rsp *RecordRecycleBinEntry, err error)
+	ResumeRecord(ctx context.Context, req *ResumeRecordRequest, opts ...http.CallOption) (rsp *v1.WorkItemSnapshot, err error)
 	SelectRecords(ctx context.Context, req *SelectRecordsRequest, opts ...http.CallOption) (rsp *RecordSelection, err error)
+	TerminateRecord(ctx context.Context, req *TerminateRecordRequest, opts ...http.CallOption) (rsp *v1.WorkItemSnapshot, err error)
 	UnfollowWorkItem(ctx context.Context, req *UnfollowWorkItemRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	UnfreezeRecord(ctx context.Context, req *UnfreezeRecordRequest, opts ...http.CallOption) (rsp *v1.WorkItemSnapshot, err error)
 }
 
 type BusinessRecordsAPIHTTPClientImpl struct {
@@ -1059,6 +1175,23 @@ func (c *BusinessRecordsAPIHTTPClientImpl) FollowWorkItem(ctx context.Context, i
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "PUT", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessRecordsAPIHTTPClientImpl) FreezeRecord(ctx context.Context, in *FreezeRecordRequest, opts ...http.CallOption) (*v1.WorkItemSnapshot, error) {
+	var out v1.WorkItemSnapshot
+	pattern := "/open/v1/projects/{projectId}/records/{recordId}:freeze"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPIFreezeRecord),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1360,6 +1493,23 @@ func (c *BusinessRecordsAPIHTTPClientImpl) RestoreRecordFromRecycleBin(ctx conte
 	return &out, nil
 }
 
+func (c *BusinessRecordsAPIHTTPClientImpl) ResumeRecord(ctx context.Context, in *ResumeRecordRequest, opts ...http.CallOption) (*v1.WorkItemSnapshot, error) {
+	var out v1.WorkItemSnapshot
+	pattern := "/open/v1/projects/{projectId}/records/{recordId}:resume"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPIResumeRecord),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *BusinessRecordsAPIHTTPClientImpl) SelectRecords(ctx context.Context, in *SelectRecordsRequest, opts ...http.CallOption) (*RecordSelection, error) {
 	var out RecordSelection
 	pattern := "/open/v1/projects/{projectId}/records:select"
@@ -1368,6 +1518,23 @@ func (c *BusinessRecordsAPIHTTPClientImpl) SelectRecords(ctx context.Context, in
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBusinessRecordsAPISelectRecords),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessRecordsAPIHTTPClientImpl) TerminateRecord(ctx context.Context, in *TerminateRecordRequest, opts ...http.CallOption) (*v1.WorkItemSnapshot, error) {
+	var out v1.WorkItemSnapshot
+	pattern := "/open/v1/projects/{projectId}/records/{recordId}:terminate"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPITerminateRecord),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
@@ -1387,6 +1554,23 @@ func (c *BusinessRecordsAPIHTTPClientImpl) UnfollowWorkItem(ctx context.Context,
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "DELETE", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessRecordsAPIHTTPClientImpl) UnfreezeRecord(ctx context.Context, in *UnfreezeRecordRequest, opts ...http.CallOption) (*v1.WorkItemSnapshot, error) {
+	var out v1.WorkItemSnapshot
+	pattern := "/open/v1/projects/{projectId}/records/{recordId}:unfreeze"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPIUnfreezeRecord),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

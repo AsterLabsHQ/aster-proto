@@ -286,6 +286,12 @@ func ValidateRecordPlanRowCriticalPath(x *RecordPlanRowCriticalPath) error {
 
 func ValidateSchedule(x *Schedule) error { return sdk.Validate(x, false, true) }
 
+func ValidateTerminationReason(x *TerminationReason) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordTermination(x *RecordTermination) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordFreeze(x *RecordFreeze) error { return sdk.Validate(x, false, true) }
+
 func ValidateRecordFields(x *RecordFields) error { return sdk.Validate(x, false, true) }
 
 func ValidateRecordRoleAssignments(x *RecordRoleAssignments) error {

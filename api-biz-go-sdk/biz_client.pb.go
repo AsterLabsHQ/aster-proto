@@ -7652,6 +7652,70 @@ func (c *Client) ChangeRecordType(ctx context.Context, in *workitem.ChangeRecord
 	return out, nil
 }
 
+// TerminateRecord invokes POST /open/v1/projects/{projectId}/records/{recordId}:terminate.
+func (c *Client) TerminateRecord(ctx context.Context, in *workitem.TerminateRecordRequest, opts ...CallOption) (*workitem.WorkItemSnapshot, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.WorkItemSnapshot)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPITerminateRecord, Method: "POST", Path: "/open/v1/projects/{projectId}/records/{recordId}:terminate", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ResumeRecord invokes POST /open/v1/projects/{projectId}/records/{recordId}:resume.
+func (c *Client) ResumeRecord(ctx context.Context, in *workitem.ResumeRecordRequest, opts ...CallOption) (*workitem.WorkItemSnapshot, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.WorkItemSnapshot)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIResumeRecord, Method: "POST", Path: "/open/v1/projects/{projectId}/records/{recordId}:resume", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// FreezeRecord invokes POST /open/v1/projects/{projectId}/records/{recordId}:freeze.
+func (c *Client) FreezeRecord(ctx context.Context, in *workitem.FreezeRecordRequest, opts ...CallOption) (*workitem.WorkItemSnapshot, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.WorkItemSnapshot)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIFreezeRecord, Method: "POST", Path: "/open/v1/projects/{projectId}/records/{recordId}:freeze", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// UnfreezeRecord invokes POST /open/v1/projects/{projectId}/records/{recordId}:unfreeze.
+func (c *Client) UnfreezeRecord(ctx context.Context, in *workitem.UnfreezeRecordRequest, opts ...CallOption) (*workitem.WorkItemSnapshot, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.WorkItemSnapshot)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIUnfreezeRecord, Method: "POST", Path: "/open/v1/projects/{projectId}/records/{recordId}:unfreeze", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ArchiveRecord invokes POST /open/v1/projects/{projectId}/records/{recordId}:archive.
 func (c *Client) ArchiveRecord(ctx context.Context, in *workitem.ArchiveRecordRequest, opts ...CallOption) (*workitem.WorkItemSnapshot, error) {
 	if err := in.Validate(); err != nil {

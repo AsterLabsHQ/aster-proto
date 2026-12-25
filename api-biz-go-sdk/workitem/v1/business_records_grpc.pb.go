@@ -46,6 +46,10 @@ const (
 	BusinessRecordsAPI_CopyRecord_FullMethodName                        = "/aster.workitem.v1.RecordsAPI/CopyRecord"
 	BusinessRecordsAPI_PreviewRecordTypeChange_FullMethodName           = "/aster.workitem.v1.RecordsAPI/PreviewRecordTypeChange"
 	BusinessRecordsAPI_ChangeRecordType_FullMethodName                  = "/aster.workitem.v1.RecordsAPI/ChangeRecordType"
+	BusinessRecordsAPI_TerminateRecord_FullMethodName                   = "/aster.workitem.v1.RecordsAPI/TerminateRecord"
+	BusinessRecordsAPI_ResumeRecord_FullMethodName                      = "/aster.workitem.v1.RecordsAPI/ResumeRecord"
+	BusinessRecordsAPI_FreezeRecord_FullMethodName                      = "/aster.workitem.v1.RecordsAPI/FreezeRecord"
+	BusinessRecordsAPI_UnfreezeRecord_FullMethodName                    = "/aster.workitem.v1.RecordsAPI/UnfreezeRecord"
 	BusinessRecordsAPI_ArchiveRecord_FullMethodName                     = "/aster.workitem.v1.RecordsAPI/ArchiveRecord"
 	BusinessRecordsAPI_RestoreRecord_FullMethodName                     = "/aster.workitem.v1.RecordsAPI/RestoreRecord"
 	BusinessRecordsAPI_ListRecordHistory_FullMethodName                 = "/aster.workitem.v1.RecordsAPI/ListRecordHistory"
@@ -83,6 +87,10 @@ type BusinessRecordsAPIClient interface {
 	CopyRecord(ctx context.Context, in *CopyRecordRequest, opts ...grpc.CallOption) (*CopyRecordResult, error)
 	PreviewRecordTypeChange(ctx context.Context, in *PreviewRecordTypeChangeRequest, opts ...grpc.CallOption) (*RecordTypeChangePreview, error)
 	ChangeRecordType(ctx context.Context, in *ChangeRecordTypeRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
+	TerminateRecord(ctx context.Context, in *TerminateRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
+	ResumeRecord(ctx context.Context, in *ResumeRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
+	FreezeRecord(ctx context.Context, in *FreezeRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
+	UnfreezeRecord(ctx context.Context, in *UnfreezeRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
 	ArchiveRecord(ctx context.Context, in *ArchiveRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
 	RestoreRecord(ctx context.Context, in *RestoreRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
 	ListRecordHistory(ctx context.Context, in *ListRecordHistoryRequest, opts ...grpc.CallOption) (*RecordHistoryPage, error)
@@ -352,6 +360,46 @@ func (c *businessRecordsAPIClient) ChangeRecordType(ctx context.Context, in *Cha
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.WorkItemSnapshot)
 	err := c.cc.Invoke(ctx, BusinessRecordsAPI_ChangeRecordType_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) TerminateRecord(ctx context.Context, in *TerminateRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.WorkItemSnapshot)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_TerminateRecord_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) ResumeRecord(ctx context.Context, in *ResumeRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.WorkItemSnapshot)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_ResumeRecord_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) FreezeRecord(ctx context.Context, in *FreezeRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.WorkItemSnapshot)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_FreezeRecord_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) UnfreezeRecord(ctx context.Context, in *UnfreezeRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.WorkItemSnapshot)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_UnfreezeRecord_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

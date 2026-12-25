@@ -251,3 +251,35 @@ func (x *ChangeRecordTypeRequest) Validate() error {
 func (x *ChangeRecordTypeRequest) ValidateAll() error {
 	return sdk.Validate(x, true, true)
 }
+
+func (x *TerminateRecordRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *TerminateRecordRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *ResumeRecordRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *ResumeRecordRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *FreezeRecordRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *FreezeRecordRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *UnfreezeRecordRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *UnfreezeRecordRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}

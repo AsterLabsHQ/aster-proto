@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/v1/models.proto sha256: a9e384220ac834241dbecc4e5df12a3eaf60c26a9c6f461bda01294038f7e6f2
+// common/v1/models.proto sha256: 6204fb0b29907ab7da489a5e74cccc2a7899f5ec7b185995ff2c35a58268bea4
 // source: api-open-go-sdk/common/v1/common_models.proto
 
 package commonv1
@@ -489,6 +489,7 @@ const RecordQueryFilter_PROPERTY_UPDATED_AT = v1.RecordQueryFilter_PROPERTY_UPDA
 const RecordQueryFilter_PROPERTY_START_DATE = v1.RecordQueryFilter_PROPERTY_START_DATE
 const RecordQueryFilter_PROPERTY_DUE_DATE = v1.RecordQueryFilter_PROPERTY_DUE_DATE
 const RecordQueryFilter_PROPERTY_ESTIMATE_MINUTES = v1.RecordQueryFilter_PROPERTY_ESTIMATE_MINUTES
+const RecordQueryFilter_PROPERTY_STATE = v1.RecordQueryFilter_PROPERTY_STATE
 
 var RecordQueryFilter_PropertyKind_name = v1.RecordQueryFilter_PropertyKind_name
 var RecordQueryFilter_PropertyKind_value = v1.RecordQueryFilter_PropertyKind_value
@@ -699,6 +700,9 @@ type PlanActivityId = v1.PlanActivityId
 type PlanRuleDateEndpoint = v1.PlanRuleDateEndpoint
 type RecordPlanRowCriticalPath = v1.RecordPlanRowCriticalPath
 type Schedule = v1.Schedule
+type TerminationReason = v1.TerminationReason
+type RecordTermination = v1.RecordTermination
+type RecordFreeze = v1.RecordFreeze
 type RecordFields = v1.RecordFields
 type RecordRoleAssignments = v1.RecordRoleAssignments
 type RecordFlowTransition = v1.RecordFlowTransition

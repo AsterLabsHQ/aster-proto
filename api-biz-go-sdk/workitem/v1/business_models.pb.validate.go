@@ -361,3 +361,9 @@ func ValidateRecordTypeChangeDroppedLink(x *RecordTypeChangeDroppedLink) error {
 func ValidateRecordTypeChangePreview(x *RecordTypeChangePreview) error {
 	return sdk.Validate(x, false, true)
 }
+
+func ValidateRecordTerminationInput(x *RecordTerminationInput) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordLifecycleInput(x *RecordLifecycleInput) error { return sdk.Validate(x, false, true) }

@@ -441,6 +441,10 @@ const (
 	MemberFollowedWorkItemNotification_EVENT_TYPE_WORK_ITEM_DELETED                MemberFollowedWorkItemNotification_EventTypeKind = 11
 	MemberFollowedWorkItemNotification_EVENT_TYPE_WORK_ITEM_RECOVERED              MemberFollowedWorkItemNotification_EventTypeKind = 12
 	MemberFollowedWorkItemNotification_EVENT_TYPE_WORK_ITEM_TYPE_CHANGED           MemberFollowedWorkItemNotification_EventTypeKind = 13
+	MemberFollowedWorkItemNotification_EVENT_TYPE_WORK_ITEM_TERMINATED             MemberFollowedWorkItemNotification_EventTypeKind = 14
+	MemberFollowedWorkItemNotification_EVENT_TYPE_WORK_ITEM_RESUMED                MemberFollowedWorkItemNotification_EventTypeKind = 15
+	MemberFollowedWorkItemNotification_EVENT_TYPE_WORK_ITEM_FROZEN                 MemberFollowedWorkItemNotification_EventTypeKind = 16
+	MemberFollowedWorkItemNotification_EVENT_TYPE_WORK_ITEM_UNFROZEN               MemberFollowedWorkItemNotification_EventTypeKind = 17
 )
 
 // Enum value maps for MemberFollowedWorkItemNotification_EventTypeKind.
@@ -460,6 +464,10 @@ var (
 		11: "EVENT_TYPE_WORK_ITEM_DELETED",
 		12: "EVENT_TYPE_WORK_ITEM_RECOVERED",
 		13: "EVENT_TYPE_WORK_ITEM_TYPE_CHANGED",
+		14: "EVENT_TYPE_WORK_ITEM_TERMINATED",
+		15: "EVENT_TYPE_WORK_ITEM_RESUMED",
+		16: "EVENT_TYPE_WORK_ITEM_FROZEN",
+		17: "EVENT_TYPE_WORK_ITEM_UNFROZEN",
 	}
 	MemberFollowedWorkItemNotification_EventTypeKind_value = map[string]int32{
 		"EVENT_TYPE_UNSPECIFIED":                      0,
@@ -476,6 +484,10 @@ var (
 		"EVENT_TYPE_WORK_ITEM_DELETED":                11,
 		"EVENT_TYPE_WORK_ITEM_RECOVERED":              12,
 		"EVENT_TYPE_WORK_ITEM_TYPE_CHANGED":           13,
+		"EVENT_TYPE_WORK_ITEM_TERMINATED":             14,
+		"EVENT_TYPE_WORK_ITEM_RESUMED":                15,
+		"EVENT_TYPE_WORK_ITEM_FROZEN":                 16,
+		"EVENT_TYPE_WORK_ITEM_UNFROZEN":               17,
 	}
 )
 
@@ -23489,7 +23501,7 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"_createdAtB\v\n" +
 	"\t_latestAtB\r\n" +
 	"\v_mergeCountB\t\n" +
-	"\a_readAt\"\x8d\x10\n" +
+	"\a_readAt\"\xf7\x11\n" +
 	"\"MemberFollowedWorkItemNotification\x12\x1f\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x02id\x88\x01\x01\x12?\n" +
@@ -23510,7 +23522,7 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	" \x01(\x03B\x15\xd2\xf3\x18\x11\b\t\"\r{\"minimum\":1}H\bR\n" +
 	"mergeCount\x88\x01\x01\x12M\n" +
 	"\ftriggerActor\x18\v \x01(\v2).aster.project.v1.MemberNotificationActorR\ftriggerActor\x129\n" +
-	"\x06readAt\x18\f \x01(\tB\x1c\xd2\xf3\x18\x18\"\x16{\"format\":\"date-time\"}H\tR\x06readAt\x88\x01\x01\"\xac\a\n" +
+	"\x06readAt\x18\f \x01(\tB\x1c\xd2\xf3\x18\x18\"\x16{\"format\":\"date-time\"}H\tR\x06readAt\x88\x01\x01\"\x96\t\n" +
 	"\rEventTypeKind\x12\x1a\n" +
 	"\x16EVENT_TYPE_UNSPECIFIED\x10\x00\x12E\n" +
 	"#EVENT_TYPE_WORK_ITEM_STATUS_CHANGED\x10\x01\x1a\x1c\xda\xf3\x18\x18work_item.status_changed\x12K\n" +
@@ -23526,7 +23538,11 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\x1a\x16\xda\xf3\x18\x12work_item.restored\x127\n" +
 	"\x1cEVENT_TYPE_WORK_ITEM_DELETED\x10\v\x1a\x15\xda\xf3\x18\x11work_item.deleted\x12;\n" +
 	"\x1eEVENT_TYPE_WORK_ITEM_RECOVERED\x10\f\x1a\x17\xda\xf3\x18\x13work_item.recovered\x12A\n" +
-	"!EVENT_TYPE_WORK_ITEM_TYPE_CHANGED\x10\r\x1a\x1a\xda\xf3\x18\x16work_item.type_changed:r\xca\xf3\x18n\b\x01*j{\"additionalProperties\":false,\"allOf\":[{\"$ref\":\"#/components/schemas/MemberWorkItemNotificationActions\"}]}B\x05\n" +
+	"!EVENT_TYPE_WORK_ITEM_TYPE_CHANGED\x10\r\x1a\x1a\xda\xf3\x18\x16work_item.type_changed\x12=\n" +
+	"\x1fEVENT_TYPE_WORK_ITEM_TERMINATED\x10\x0e\x1a\x18\xda\xf3\x18\x14work_item.terminated\x127\n" +
+	"\x1cEVENT_TYPE_WORK_ITEM_RESUMED\x10\x0f\x1a\x15\xda\xf3\x18\x11work_item.resumed\x125\n" +
+	"\x1bEVENT_TYPE_WORK_ITEM_FROZEN\x10\x10\x1a\x14\xda\xf3\x18\x10work_item.frozen\x129\n" +
+	"\x1dEVENT_TYPE_WORK_ITEM_UNFROZEN\x10\x11\x1a\x16\xda\xf3\x18\x12work_item.unfrozen:r\xca\xf3\x18n\b\x01*j{\"additionalProperties\":false,\"allOf\":[{\"$ref\":\"#/components/schemas/MemberWorkItemNotificationActions\"}]}B\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_kindB\f\n" +
 	"\n" +

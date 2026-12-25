@@ -30,6 +30,7 @@ const OperationBusinessRecordsAPICreateRecordExport = "/aster.workitem.v1.Record
 const OperationBusinessRecordsAPIDeleteRecord = "/aster.workitem.v1.RecordsAPI/DeleteRecord"
 const OperationBusinessRecordsAPIDownloadRecordExport = "/aster.workitem.v1.RecordsAPI/DownloadRecordExport"
 const OperationBusinessRecordsAPIFollowWorkItem = "/aster.workitem.v1.RecordsAPI/FollowWorkItem"
+const OperationBusinessRecordsAPIFreezeRecord = "/aster.workitem.v1.RecordsAPI/FreezeRecord"
 const OperationBusinessRecordsAPIGetProjectRoleDefaultBindings = "/aster.workitem.v1.RecordsAPI/GetProjectRoleDefaultBindings"
 const OperationBusinessRecordsAPIGetProjectWorkspace = "/aster.workitem.v1.RecordsAPI/GetProjectWorkspace"
 const OperationBusinessRecordsAPIGetRecordBatch = "/aster.workitem.v1.RecordsAPI/GetRecordBatch"
@@ -48,8 +49,11 @@ const OperationBusinessRecordsAPIPreviewRecordWorkflowMigration = "/aster.workit
 const OperationBusinessRecordsAPIReplaceProjectRoleDefaultBindings = "/aster.workitem.v1.RecordsAPI/ReplaceProjectRoleDefaultBindings"
 const OperationBusinessRecordsAPIRestoreRecord = "/aster.workitem.v1.RecordsAPI/RestoreRecord"
 const OperationBusinessRecordsAPIRestoreRecordFromRecycleBin = "/aster.workitem.v1.RecordsAPI/RestoreRecordFromRecycleBin"
+const OperationBusinessRecordsAPIResumeRecord = "/aster.workitem.v1.RecordsAPI/ResumeRecord"
 const OperationBusinessRecordsAPISelectRecords = "/aster.workitem.v1.RecordsAPI/SelectRecords"
+const OperationBusinessRecordsAPITerminateRecord = "/aster.workitem.v1.RecordsAPI/TerminateRecord"
 const OperationBusinessRecordsAPIUnfollowWorkItem = "/aster.workitem.v1.RecordsAPI/UnfollowWorkItem"
+const OperationBusinessRecordsAPIUnfreezeRecord = "/aster.workitem.v1.RecordsAPI/UnfreezeRecord"
 
 type BusinessRecordsAPIHTTPClient interface {
 	ApplyRecordWorkflowMigration(ctx context.Context, req *ApplyRecordWorkflowMigrationRequest, opts ...http.CallOption) (rsp *RecordWorkflowMigrationResult, err error)
@@ -63,6 +67,7 @@ type BusinessRecordsAPIHTTPClient interface {
 	DeleteRecord(ctx context.Context, req *DeleteRecordRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	DownloadRecordExport(ctx context.Context, req *DownloadRecordExportRequest, opts ...http.CallOption) (rsp *RecordExportDownload, err error)
 	FollowWorkItem(ctx context.Context, req *FollowWorkItemRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	FreezeRecord(ctx context.Context, req *FreezeRecordRequest, opts ...http.CallOption) (rsp *v1.WorkItemSnapshot, err error)
 	GetProjectRoleDefaultBindings(ctx context.Context, req *GetProjectRoleDefaultBindingsRequest, opts ...http.CallOption) (rsp *ProjectRoleDefaultBindings, err error)
 	GetProjectWorkspace(ctx context.Context, req *GetProjectWorkspaceRequest, opts ...http.CallOption) (rsp *Workspace, err error)
 	GetRecordBatch(ctx context.Context, req *GetRecordBatchRequest, opts ...http.CallOption) (rsp *RecordBatch, err error)
@@ -81,8 +86,11 @@ type BusinessRecordsAPIHTTPClient interface {
 	ReplaceProjectRoleDefaultBindings(ctx context.Context, req *ReplaceProjectRoleDefaultBindingsRequest, opts ...http.CallOption) (rsp *ProjectRoleDefaultBindings, err error)
 	RestoreRecord(ctx context.Context, req *RestoreRecordRequest, opts ...http.CallOption) (rsp *v1.WorkItemSnapshot, err error)
 	RestoreRecordFromRecycleBin(ctx context.Context, req *RestoreRecordFromRecycleBinRequest, opts ...http.CallOption) (rsp *RecordRecycleBinEntry, err error)
+	ResumeRecord(ctx context.Context, req *ResumeRecordRequest, opts ...http.CallOption) (rsp *v1.WorkItemSnapshot, err error)
 	SelectRecords(ctx context.Context, req *SelectRecordsRequest, opts ...http.CallOption) (rsp *RecordSelection, err error)
+	TerminateRecord(ctx context.Context, req *TerminateRecordRequest, opts ...http.CallOption) (rsp *v1.WorkItemSnapshot, err error)
 	UnfollowWorkItem(ctx context.Context, req *UnfollowWorkItemRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	UnfreezeRecord(ctx context.Context, req *UnfreezeRecordRequest, opts ...http.CallOption) (rsp *v1.WorkItemSnapshot, err error)
 }
 
 type BusinessRecordsAPIHTTPClientImpl struct {
@@ -269,6 +277,23 @@ func (c *BusinessRecordsAPIHTTPClientImpl) FollowWorkItem(ctx context.Context, i
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "PUT", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessRecordsAPIHTTPClientImpl) FreezeRecord(ctx context.Context, in *FreezeRecordRequest, opts ...http.CallOption) (*v1.WorkItemSnapshot, error) {
+	var out v1.WorkItemSnapshot
+	pattern := "/open/v1/projects/{projectId}/records/{recordId}:freeze"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPIFreezeRecord),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -570,6 +595,23 @@ func (c *BusinessRecordsAPIHTTPClientImpl) RestoreRecordFromRecycleBin(ctx conte
 	return &out, nil
 }
 
+func (c *BusinessRecordsAPIHTTPClientImpl) ResumeRecord(ctx context.Context, in *ResumeRecordRequest, opts ...http.CallOption) (*v1.WorkItemSnapshot, error) {
+	var out v1.WorkItemSnapshot
+	pattern := "/open/v1/projects/{projectId}/records/{recordId}:resume"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPIResumeRecord),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *BusinessRecordsAPIHTTPClientImpl) SelectRecords(ctx context.Context, in *SelectRecordsRequest, opts ...http.CallOption) (*RecordSelection, error) {
 	var out RecordSelection
 	pattern := "/open/v1/projects/{projectId}/records:select"
@@ -578,6 +620,23 @@ func (c *BusinessRecordsAPIHTTPClientImpl) SelectRecords(ctx context.Context, in
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBusinessRecordsAPISelectRecords),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessRecordsAPIHTTPClientImpl) TerminateRecord(ctx context.Context, in *TerminateRecordRequest, opts ...http.CallOption) (*v1.WorkItemSnapshot, error) {
+	var out v1.WorkItemSnapshot
+	pattern := "/open/v1/projects/{projectId}/records/{recordId}:terminate"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPITerminateRecord),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
@@ -597,6 +656,23 @@ func (c *BusinessRecordsAPIHTTPClientImpl) UnfollowWorkItem(ctx context.Context,
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "DELETE", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessRecordsAPIHTTPClientImpl) UnfreezeRecord(ctx context.Context, in *UnfreezeRecordRequest, opts ...http.CallOption) (*v1.WorkItemSnapshot, error) {
+	var out v1.WorkItemSnapshot
+	pattern := "/open/v1/projects/{projectId}/records/{recordId}:unfreeze"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPIUnfreezeRecord),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
