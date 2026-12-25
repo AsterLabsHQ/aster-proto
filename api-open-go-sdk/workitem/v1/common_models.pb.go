@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/workitem/v1/models.proto sha256: 1dc5e90e71f223150c7f8e11b84e2e662a4946cbe1699dc576e8080d534e3da1
+// common/workitem/v1/models.proto sha256: 16abf5be22235b259d2dda84a0d7616523d425f04e7f19000a99de8f7f755de8
 // source: api-open-go-sdk/workitem/v1/common_models.proto
 
 package workitemv1
@@ -71,6 +71,10 @@ const RecordForm_LIFECYCLE_ACTION_ARCHIVE = v1.RecordForm_LIFECYCLE_ACTION_ARCHI
 const RecordForm_LIFECYCLE_ACTION_UNARCHIVE = v1.RecordForm_LIFECYCLE_ACTION_UNARCHIVE
 const RecordForm_LIFECYCLE_ACTION_DELETE = v1.RecordForm_LIFECYCLE_ACTION_DELETE
 const RecordForm_LIFECYCLE_ACTION_CHANGE_TYPE = v1.RecordForm_LIFECYCLE_ACTION_CHANGE_TYPE
+const RecordForm_LIFECYCLE_ACTION_TERMINATE = v1.RecordForm_LIFECYCLE_ACTION_TERMINATE
+const RecordForm_LIFECYCLE_ACTION_RESUME = v1.RecordForm_LIFECYCLE_ACTION_RESUME
+const RecordForm_LIFECYCLE_ACTION_FREEZE = v1.RecordForm_LIFECYCLE_ACTION_FREEZE
+const RecordForm_LIFECYCLE_ACTION_UNFREEZE = v1.RecordForm_LIFECYCLE_ACTION_UNFREEZE
 
 var RecordForm_LifecycleActionKind_name = v1.RecordForm_LifecycleActionKind_name
 var RecordForm_LifecycleActionKind_value = v1.RecordForm_LifecycleActionKind_value
