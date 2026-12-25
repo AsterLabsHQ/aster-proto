@@ -52,7 +52,7 @@
       "Member Identity"
     ],
     "summary": "Read the current member's notification preferences",
-    "description": "Nothing is muted before the first change.",
+    "description": "Nothing is muted and no mail is sent before the first change.",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -68,7 +68,7 @@
       }
     },
     "success": {
-      "description": "The muted kinds and projects."
+      "description": "The muted kinds and projects and the e-mail settings."
     }
   },
   "updateMemberNotificationPreferences": {
@@ -76,7 +76,7 @@
       "Member Identity"
     ],
     "summary": "Replace the current member's notification preferences",
-    "description": "Mutes later inbox notifications. Earlier ones stay in the inbox. Mentions, space access reviews and questions of agents are always delivered.",
+    "description": "Mutes later inbox notifications. Earlier ones stay in the inbox. Mentions, space access reviews and questions of agents are always delivered. A muted notification sends no mail either. A mail is sent only while the member can still read the notification, at most 100 a day.",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"

@@ -612,12 +612,71 @@ message MutableNotificationKind {
   optional ValueKind value = 1;
 }
 
+message EmailNotificationKind {
+  option (aster.common.v1.model) = { component: true layout: VALUE };
+
+  enum ValueKind {
+    VALUE_UNSPECIFIED = 0;
+    VALUE_SPACE_ACCESS_REVIEW = 1 [(aster.common.v1.spelling) = "space_access_review"];
+    VALUE_SPACE_ACCESS_RESULT = 2 [(aster.common.v1.spelling) = "space_access_result"];
+    VALUE_AUTOMATION_WORK_ITEM = 3 [(aster.common.v1.spelling) = "automation_work_item"];
+    VALUE_FOLLOWED_WORK_ITEM = 4 [(aster.common.v1.spelling) = "followed_work_item"];
+    VALUE_COMMENT_MENTION = 5 [(aster.common.v1.spelling) = "comment_mention"];
+    VALUE_METRIC_DIGEST = 6 [(aster.common.v1.spelling) = "metric_digest"];
+    VALUE_REVIEW_ISSUE = 7 [(aster.common.v1.spelling) = "review_issue"];
+    VALUE_RECORD_IMPORT_COMPLETED = 8 [(aster.common.v1.spelling) = "record_import_completed"];
+    VALUE_NODE_CONSENT_REVOKED = 9 [(aster.common.v1.spelling) = "node_consent_revoked"];
+    VALUE_AGENT_QUESTION = 10 [(aster.common.v1.spelling) = "agent_question"];
+    VALUE_AGENT_COMPLETED = 11 [(aster.common.v1.spelling) = "agent_completed"];
+    VALUE_AGENT_FAILED = 12 [(aster.common.v1.spelling) = "agent_failed"];
+    VALUE_WORK_ITEM_ASSIGNED = 13 [(aster.common.v1.spelling) = "work_item_assigned"];
+    VALUE_WORK_ITEM_NODE_ASSIGNED = 14 [(aster.common.v1.spelling) = "work_item_node_assigned"];
+    VALUE_WORK_ITEM_DUE = 15 [(aster.common.v1.spelling) = "work_item_due"];
+  }
+
+  optional ValueKind value = 1;
+}
+
+message EmailNotificationPreferences {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum ModeKind {
+    MODE_UNSPECIFIED = 0;
+    MODE_OFF = 1 [(aster.common.v1.spelling) = "off"];
+    MODE_INSTANT = 2 [(aster.common.v1.spelling) = "instant"];
+    MODE_DAILY = 3 [(aster.common.v1.spelling) = "daily"];
+  }
+
+  optional ModeKind mode = 1 [(aster.common.v1.member) = { required: 1 description: "instant sends a notification that is still unread after two minutes. daily sends one mail with the unread notifications since the last one. Both start with the notifications that arrive after the change." }];
+  repeated EmailNotificationKind kinds = 2 [(aster.common.v1.member) = { required: 2 description: "Empty for every kind that is not muted." rules: "{\"maxItems\":50,\"uniqueItems\":true}" }];
+  optional string timeZone = 3 [(aster.common.v1.member) = { required: 3 description: "IANA name, for the daily mail." rules: "{\"minLength\":1,\"maxLength\":128}" }];
+  optional int64 dailyHour = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"minimum\":0,\"maximum\":23}" }];
+  optional string address = 5 [(aster.common.v1.member) = { description: "The verified address of the account, masked. Absent when there is none; no mail is sent then." }];
+}
+
+message UpdateEmailNotificationPreferences {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum ModeKind {
+    MODE_UNSPECIFIED = 0;
+    MODE_OFF = 1 [(aster.common.v1.spelling) = "off"];
+    MODE_INSTANT = 2 [(aster.common.v1.spelling) = "instant"];
+    MODE_DAILY = 3 [(aster.common.v1.spelling) = "daily"];
+  }
+
+  optional ModeKind mode = 1 [(aster.common.v1.member) = { required: 1 description: "instant sends a notification that is still unread after two minutes. daily sends one mail with the unread notifications since the last one. Both start with the notifications that arrive after the change." }];
+  repeated EmailNotificationKind kinds = 2 [(aster.common.v1.member) = { description: "Empty for every kind that is not muted." rules: "{\"maxItems\":50,\"uniqueItems\":true}" }];
+  optional string timeZone = 3 [(aster.common.v1.member) = { description: "IANA name. An absent value keeps the stored one." rules: "{\"minLength\":1,\"maxLength\":128}" }];
+  optional int64 dailyHour = 4 [(aster.common.v1.member) = { description: "An absent value keeps the stored one." rules: "{\"minimum\":0,\"maximum\":23}" }];
+}
+
 message MemberNotificationPreferences {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
 
   optional int64 revision = 1 [(aster.common.v1.member) = { required: 1 description: "0 before the first change." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
   repeated MutableNotificationKind mutedKinds = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"uniqueItems\":true}" }];
   repeated string mutedProjectIds = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"maxItems\":200,\"uniqueItems\":true}" alias: "Id" }];
+  optional EmailNotificationPreferences email = 4 [(aster.common.v1.member) = { required: 4 }];
 }
 
 message UpdateMemberNotificationPreferences {
@@ -626,6 +685,7 @@ message UpdateMemberNotificationPreferences {
   optional int64 expectedRevision = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
   repeated MutableNotificationKind mutedKinds = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"uniqueItems\":true}" }];
   repeated string mutedProjectIds = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"maxItems\":200,\"uniqueItems\":true}" alias: "Id" }];
+  optional UpdateEmailNotificationPreferences email = 4 [(aster.common.v1.member) = { description: "An absent object keeps the stored settings." }];
 }
 
 message MemberNotificationPage {
