@@ -122,6 +122,18 @@ func ValidateMutableNotificationKind(x *MutableNotificationKind) error {
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateEmailNotificationKind(x *EmailNotificationKind) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateEmailNotificationPreferences(x *EmailNotificationPreferences) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateUpdateEmailNotificationPreferences(x *UpdateEmailNotificationPreferences) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateMemberNotificationPreferences(x *MemberNotificationPreferences) error {
 	return sdk.Validate(x, false, true)
 }
