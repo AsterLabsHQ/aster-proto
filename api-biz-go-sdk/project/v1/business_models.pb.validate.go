@@ -334,6 +334,12 @@ func ValidateAutomationDeadlineRecurrence(x *AutomationDeadlineRecurrence) error
 
 func ValidateAutomationDwell(x *AutomationDwell) error { return sdk.Validate(x, false, true) }
 
+func ValidateAutomationConditionMatch(x *AutomationConditionMatch) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateAutomationCondition(x *AutomationCondition) error { return sdk.Validate(x, false, true) }
+
 func ValidateAutomationConditions(x *AutomationConditions) error { return sdk.Validate(x, false, true) }
 
 func ValidateAutomationAction(x *AutomationAction) error { return sdk.Validate(x, false, true) }
@@ -358,11 +364,17 @@ func ValidateAutomationPreviewInput(x *AutomationPreviewInput) error {
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateAutomationPreviewStep(x *AutomationPreviewStep) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateAutomationPreview(x *AutomationPreview) error { return sdk.Validate(x, false, true) }
 
 func ValidateAutomationNotificationRecipientResolution(x *AutomationNotificationRecipientResolution) error {
 	return sdk.Validate(x, false, true)
 }
+
+func ValidateAutomationRunStep(x *AutomationRunStep) error { return sdk.Validate(x, false, true) }
 
 func ValidateAutomationRun(x *AutomationRun) error { return sdk.Validate(x, false, true) }
 
