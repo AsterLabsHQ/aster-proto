@@ -1733,7 +1733,7 @@ message AutomationPreview {
   optional StatusKind status = 13 [(aster.common.v1.member) = { required: 4 implicit_type: true }];
   repeated AutomationNotificationRecipientResolution recipientResolution = 14;
   optional string reasonCode = 15 [(aster.common.v1.member) = { description: "Includes recurrence_stopped for a stopped recurrence, automation_notification_no_recipients for an empty recipient set, automation_notification_source_node_mismatch for an unavailable node attempt, and automation_notification_channel_unavailable for an unavailable channel." }];
-  repeated AutomationPreviewStep steps = 16 [(aster.common.v1.member) = { description: "One entry for each step of a rule with several steps, in order. A failed preview ends at the failing step." }];
+  repeated AutomationPreviewStep steps = 16 [(aster.common.v1.member) = { description: "One entry for each step of the rule, in order. The steps after a failing one are skipped." }];
 }
 
 message AutomationNotificationRecipientResolution {
@@ -1828,7 +1828,7 @@ message AutomationRun {
   optional string reasonCode = 17;
   optional string processedAt = 18 [(aster.common.v1.member) = { required: 6 rules: "{\"format\":\"date-time\"}" }];
   NotificationChannelDeliveryReceipt channelDelivery = 19 [(aster.common.v1.member) = { description: "Current external delivery outcome for a queued channel message. The automation run's success records that it was queued." }];
-  repeated AutomationRunStep steps = 20 [(aster.common.v1.member) = { description: "One entry for each step of a rule with several steps, in order. A failed run names the failing step, and no step has an effect." }];
+  repeated AutomationRunStep steps = 20 [(aster.common.v1.member) = { description: "One entry for each step of the rule, in order. A failed run names the failing step, and no step has an effect. Absent for runs from before this property." }];
 }
 
 message NotificationChannelDeliveryReceipt {
