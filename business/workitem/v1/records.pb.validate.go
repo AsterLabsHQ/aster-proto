@@ -307,3 +307,19 @@ func (x *MoveSprintItemsRequest) Validate() error {
 func (x *MoveSprintItemsRequest) ValidateAll() error {
 	return sdk.Validate(x, true, true)
 }
+
+func (x *UpdateRecordFieldGroupRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *UpdateRecordFieldGroupRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *QueryRecordHistoryRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *QueryRecordHistoryRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}

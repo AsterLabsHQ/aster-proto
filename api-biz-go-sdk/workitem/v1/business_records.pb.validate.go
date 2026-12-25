@@ -95,3 +95,9 @@ func ValidateListProjectSprintsRequest(x *ListProjectSprintsRequest) error { ret
 func ValidateGetSprintReportRequest(x *GetSprintReportRequest) error { return x.ValidateAll() }
 
 func ValidateMoveSprintItemsRequest(x *MoveSprintItemsRequest) error { return x.ValidateAll() }
+
+func ValidateUpdateRecordFieldGroupRequest(x *UpdateRecordFieldGroupRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateQueryRecordHistoryRequest(x *QueryRecordHistoryRequest) error { return x.ValidateAll() }

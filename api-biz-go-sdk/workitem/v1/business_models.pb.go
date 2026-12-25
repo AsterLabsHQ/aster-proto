@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: 84ba1c4499da614a78dc1935c0bc598849605f4653c487c281fa4d6ba1c6f4e8
+// business/workitem/v1/models.proto sha256: ba85d5bda9176781163a067f4e41c61ceacbf3413cd1f2adbf8edec9fda2e168
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -491,6 +491,16 @@ const SprintReportItem_SCOPE_REMOVED = v1.SprintReportItem_SCOPE_REMOVED
 var SprintReportItem_ScopeKind_name = v1.SprintReportItem_ScopeKind_name
 var SprintReportItem_ScopeKind_value = v1.SprintReportItem_ScopeKind_value
 
+type UpdateRecordFieldGroupInput_ActionKind = v1.UpdateRecordFieldGroupInput_ActionKind
+
+const UpdateRecordFieldGroupInput_ACTION_UNSPECIFIED = v1.UpdateRecordFieldGroupInput_ACTION_UNSPECIFIED
+const UpdateRecordFieldGroupInput_ACTION_APPEND = v1.UpdateRecordFieldGroupInput_ACTION_APPEND
+const UpdateRecordFieldGroupInput_ACTION_REPLACE = v1.UpdateRecordFieldGroupInput_ACTION_REPLACE
+const UpdateRecordFieldGroupInput_ACTION_REMOVE = v1.UpdateRecordFieldGroupInput_ACTION_REMOVE
+
+var UpdateRecordFieldGroupInput_ActionKind_name = v1.UpdateRecordFieldGroupInput_ActionKind_name
+var UpdateRecordFieldGroupInput_ActionKind_value = v1.UpdateRecordFieldGroupInput_ActionKind_value
+
 type CrossSpaceSyncDirectionId = v1.CrossSpaceSyncDirectionId
 type CrossSpaceNodeSyncGrantItem = v1.CrossSpaceNodeSyncGrantItem
 type CrossSpaceNodeSyncGrantInput = v1.CrossSpaceNodeSyncGrantInput
@@ -618,6 +628,10 @@ type SprintReport = v1.SprintReport
 type MoveSprintItemsInput = v1.MoveSprintItemsInput
 type MoveSprintItemsSkipped = v1.MoveSprintItemsSkipped
 type MoveSprintItemsResult = v1.MoveSprintItemsResult
+type UpdateRecordFieldGroupInput = v1.UpdateRecordFieldGroupInput
+type RecordHistoryQueryInput = v1.RecordHistoryQueryInput
+type RecordHistoryQueryEntry = v1.RecordHistoryQueryEntry
+type RecordHistoryQueryPage = v1.RecordHistoryQueryPage
 type CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue = v1.CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue
 type CrossSpaceNodeSyncDirection_GrantValue = v1.CrossSpaceNodeSyncDirection_GrantValue
 type CrossSpaceNodeSyncDirection_RuleValue = v1.CrossSpaceNodeSyncDirection_RuleValue
@@ -661,6 +675,7 @@ type RecordHistoryChange_Before_Value = v1.RecordHistoryChange_Before_Value
 type RecordHistoryChange_After = v1.RecordHistoryChange_After
 type RecordHistoryChange_After_Review = v1.RecordHistoryChange_After_Review
 type RecordHistoryChange_After_Value = v1.RecordHistoryChange_After_Value
+type RecordHistoryQueryEntry_Fields2Value = v1.RecordHistoryQueryEntry_Fields2Value
 
 var File_api_biz_go_sdk_workitem_v1_business_models_proto protoreflect.FileDescriptor
 

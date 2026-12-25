@@ -7764,6 +7764,38 @@ func (c *Client) MoveSprintItems(ctx context.Context, in *workitem.MoveSprintIte
 	return out, nil
 }
 
+// UpdateRecordFieldGroup invokes POST /open/v1/projects/{projectId}/records/{recordId}:update-field-group.
+func (c *Client) UpdateRecordFieldGroup(ctx context.Context, in *workitem.UpdateRecordFieldGroupRequest, opts ...CallOption) (*workitem.WorkItemSnapshot, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.WorkItemSnapshot)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIUpdateRecordFieldGroup, Method: "POST", Path: "/open/v1/projects/{projectId}/records/{recordId}:update-field-group", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// QueryRecordHistory invokes POST /open/v1/projects/{projectId}/records:query-history.
+func (c *Client) QueryRecordHistory(ctx context.Context, in *workitem.QueryRecordHistoryRequest, opts ...CallOption) (*workitem.RecordHistoryQueryPage, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordHistoryQueryPage)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIQueryRecordHistory, Method: "POST", Path: "/open/v1/projects/{projectId}/records:query-history", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ArchiveRecord invokes POST /open/v1/projects/{projectId}/records/{recordId}:archive.
 func (c *Client) ArchiveRecord(ctx context.Context, in *workitem.ArchiveRecordRequest, opts ...CallOption) (*workitem.WorkItemSnapshot, error) {
 	if err := in.Validate(); err != nil {

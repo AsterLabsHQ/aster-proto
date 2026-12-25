@@ -387,3 +387,19 @@ func ValidateMoveSprintItemsSkipped(x *MoveSprintItemsSkipped) error {
 func ValidateMoveSprintItemsResult(x *MoveSprintItemsResult) error {
 	return sdk.Validate(x, false, true)
 }
+
+func ValidateUpdateRecordFieldGroupInput(x *UpdateRecordFieldGroupInput) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordHistoryQueryInput(x *RecordHistoryQueryInput) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordHistoryQueryEntry(x *RecordHistoryQueryEntry) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordHistoryQueryPage(x *RecordHistoryQueryPage) error {
+	return sdk.Validate(x, false, true)
+}

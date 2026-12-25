@@ -2101,6 +2101,7 @@ type SavedViewWritableFields struct {
 	BusinessLineFilter *v12.BusinessLineFilter                       `protobuf:"bytes,16,opt,name=businessLineFilter,proto3" json:"businessLineFilter,omitempty"`
 	GroupFieldId       *string                                       `protobuf:"bytes,17,opt,name=groupFieldId,proto3,oneof" json:"groupFieldId,omitempty"`
 	FieldSorts         []*v12.RecordQueryFieldSort                   `protobuf:"bytes,18,rep,name=fieldSorts,proto3" json:"fieldSorts,omitempty"`
+	QuickFilters       []*v11.ViewQuickFilter                        `protobuf:"bytes,19,rep,name=quickFilters,proto3" json:"quickFilters,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -2257,6 +2258,13 @@ func (x *SavedViewWritableFields) GetGroupFieldId() string {
 func (x *SavedViewWritableFields) GetFieldSorts() []*v12.RecordQueryFieldSort {
 	if x != nil {
 		return x.FieldSorts
+	}
+	return nil
+}
+
+func (x *SavedViewWritableFields) GetQuickFilters() []*v11.ViewQuickFilter {
+	if x != nil {
+		return x.QuickFilters
 	}
 	return nil
 }
@@ -8092,7 +8100,7 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\brevision\x18\x01 \x01(\tB#\xd2\xf3\x18\x1f\b\x01b\x1bProjectViewSettingsRevisionH\x00R\brevision\x88\x01\x01\x12\xb0\x01\n" +
 	"\x0freplaceCriteria\x18\x02 \x01(\bB\x80\x01\xd2\xf3\x18|\x1azExplicitly replace query criteria or change a shared view audience. A shared view requires a direct project administrator.H\x01R\x0freplaceCriteria\x88\x01\x01B\v\n" +
 	"\t_revisionB\x12\n" +
-	"\x10_replaceCriteria:)\xca\xf3\x18%\b\x01\x18\x01*\x1f{\"unevaluatedProperties\":false}\"\xfc\x1e\n" +
+	"\x10_replaceCriteria:)\xca\xf3\x18%\b\x01\x18\x01*\x1f{\"unevaluatedProperties\":false}\"\xd3 \n" +
 	"\x17SavedViewWritableFields\x120\n" +
 	"\x04name\x18\x01 \x01(\tB\x17\xd2\xf3\x18\x13\b\x01\"\x0f{\"minLength\":1}H\x00R\x04name\x88\x01\x01\x12f\n" +
 	"\n" +
@@ -8121,7 +8129,8 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"R\fgroupFieldId\x88\x01\x01\x12\xbd\x02\n" +
 	"\n" +
 	"fieldSorts\x18\x12 \x03(\v2%.aster.common.v1.RecordQueryFieldSortB\xf5\x01\xd2\xf3\x18\xf0\x01\x1a\xd0\x01Saved ordering for list and board views, not combined with formulaSort. An explicit sort, formulaSort or fieldSorts in a query or query export takes precedence. Tree and schedule queries keep their own order.\"\x1b{\"minItems\":1,\"maxItems\":3}R\n" +
-	"fieldSorts\"t\n" +
+	"fieldSorts\x12\xd4\x01\n" +
+	"\fquickFilters\x18\x13 \x03(\v2 .aster.common.v1.ViewQuickFilterB\x8d\x01\xd2\xf3\x18\x88\x01\x1auNamed filters that readers of the view switch on and off. A filter on fields that the caller cannot read is left out.\"\x0f{\"maxItems\":10}R\fquickFilters\"t\n" +
 	"\x0eVisibilityKind\x12\x1a\n" +
 	"\x16VISIBILITY_UNSPECIFIED\x10\x00\x12#\n" +
 	"\x12VISIBILITY_PRIVATE\x10\x01\x1a\v\xda\xf3\x18\aprivate\x12!\n" +
@@ -9215,23 +9224,24 @@ var file_business_insights_v1_models_proto_goTypes = []any{
 	(*v12.RecordQueryFormulaSort)(nil),                                 // 127: aster.common.v1.RecordQueryFormulaSort
 	(*v12.BusinessLineFilter)(nil),                                     // 128: aster.common.v1.BusinessLineFilter
 	(*v12.RecordQueryFieldSort)(nil),                                   // 129: aster.common.v1.RecordQueryFieldSort
-	(*v12.WorkItemId)(nil),                                             // 130: aster.common.v1.WorkItemId
-	(*v11.RecordRelatedViewOperations)(nil),                            // 131: aster.common.v1.RecordRelatedViewOperations
-	(*v12.RecordQuerySort)(nil),                                        // 132: aster.common.v1.RecordQuerySort
-	(*v1.PanoramaViewSource)(nil),                                      // 133: aster.insights.v1.PanoramaViewSource
-	(*v1.PanoramaViewColumn)(nil),                                      // 134: aster.insights.v1.PanoramaViewColumn
-	(*v1.MetricSourceRecord)(nil),                                      // 135: aster.insights.v1.MetricSourceRecord
-	(*v12.PanoramaQueryFilter)(nil),                                    // 136: aster.common.v1.PanoramaQueryFilter
-	(*v12.PlanningTeamUUID)(nil),                                       // 137: aster.common.v1.PlanningTeamUUID
-	(*v1.PanoramaMetricDrilldownPage)(nil),                             // 138: aster.insights.v1.PanoramaMetricDrilldownPage
-	(*v1.MetricBoardFilters)(nil),                                      // 139: aster.insights.v1.MetricBoardFilters
-	(*v1.MetricBoardChartSource)(nil),                                  // 140: aster.insights.v1.MetricBoardChartSource
-	(*v12.PanoramaMetricQueryInput)(nil),                               // 141: aster.common.v1.PanoramaMetricQueryInput
-	(*v12.MetricChartDisplay)(nil),                                     // 142: aster.common.v1.MetricChartDisplay
-	(*v1.MetricBoardChartLayout)(nil),                                  // 143: aster.insights.v1.MetricBoardChartLayout
-	(*v12.MetricChartUpdateMode)(nil),                                  // 144: aster.common.v1.MetricChartUpdateMode
-	(*v12.MetricChartRef)(nil),                                         // 145: aster.common.v1.MetricChartRef
-	(*v1.MetricChartOwner)(nil),                                        // 146: aster.insights.v1.MetricChartOwner
+	(*v11.ViewQuickFilter)(nil),                                        // 130: aster.common.v1.ViewQuickFilter
+	(*v12.WorkItemId)(nil),                                             // 131: aster.common.v1.WorkItemId
+	(*v11.RecordRelatedViewOperations)(nil),                            // 132: aster.common.v1.RecordRelatedViewOperations
+	(*v12.RecordQuerySort)(nil),                                        // 133: aster.common.v1.RecordQuerySort
+	(*v1.PanoramaViewSource)(nil),                                      // 134: aster.insights.v1.PanoramaViewSource
+	(*v1.PanoramaViewColumn)(nil),                                      // 135: aster.insights.v1.PanoramaViewColumn
+	(*v1.MetricSourceRecord)(nil),                                      // 136: aster.insights.v1.MetricSourceRecord
+	(*v12.PanoramaQueryFilter)(nil),                                    // 137: aster.common.v1.PanoramaQueryFilter
+	(*v12.PlanningTeamUUID)(nil),                                       // 138: aster.common.v1.PlanningTeamUUID
+	(*v1.PanoramaMetricDrilldownPage)(nil),                             // 139: aster.insights.v1.PanoramaMetricDrilldownPage
+	(*v1.MetricBoardFilters)(nil),                                      // 140: aster.insights.v1.MetricBoardFilters
+	(*v1.MetricBoardChartSource)(nil),                                  // 141: aster.insights.v1.MetricBoardChartSource
+	(*v12.PanoramaMetricQueryInput)(nil),                               // 142: aster.common.v1.PanoramaMetricQueryInput
+	(*v12.MetricChartDisplay)(nil),                                     // 143: aster.common.v1.MetricChartDisplay
+	(*v1.MetricBoardChartLayout)(nil),                                  // 144: aster.insights.v1.MetricBoardChartLayout
+	(*v12.MetricChartUpdateMode)(nil),                                  // 145: aster.common.v1.MetricChartUpdateMode
+	(*v12.MetricChartRef)(nil),                                         // 146: aster.common.v1.MetricChartRef
+	(*v1.MetricChartOwner)(nil),                                        // 147: aster.insights.v1.MetricChartOwner
 }
 var file_business_insights_v1_models_proto_depIdxs = []int32{
 	0,   // 0: aster.insights.v1.RecentSearchItemRef.kind:type_name -> aster.insights.v1.RecentSearchItemRef.KindKind
@@ -9251,151 +9261,152 @@ var file_business_insights_v1_models_proto_depIdxs = []int32{
 	127, // 14: aster.insights.v1.SavedViewWritableFields.formulaSort:type_name -> aster.common.v1.RecordQueryFormulaSort
 	128, // 15: aster.insights.v1.SavedViewWritableFields.businessLineFilter:type_name -> aster.common.v1.BusinessLineFilter
 	129, // 16: aster.insights.v1.SavedViewWritableFields.fieldSorts:type_name -> aster.common.v1.RecordQueryFieldSort
-	38,  // 17: aster.insights.v1.ViewRecycleBinPage.items:type_name -> aster.insights.v1.ViewRecycleBinEntry
-	5,   // 18: aster.insights.v1.ViewRecycleBinEntry.visibility:type_name -> aster.insights.v1.ViewRecycleBinEntry.VisibilityKind
-	113, // 19: aster.insights.v1.PanoramaViewRecycleBinPage.items:type_name -> aster.insights.v1.PanoramaViewRecycleBinPage.ItemsItemValue
-	44,  // 20: aster.insights.v1.ProjectViewSettings.savedViewMetadata:type_name -> aster.insights.v1.SavedViewMetadata
-	114, // 21: aster.insights.v1.ProjectViewSettings.fields2:type_name -> aster.insights.v1.ProjectViewSettings.Fields2Value
-	7,   // 22: aster.insights.v1.SavedViewMetadata.visibility:type_name -> aster.insights.v1.SavedViewMetadata.VisibilityKind
-	8,   // 23: aster.insights.v1.SavedViewMetadata.criteriaAudience:type_name -> aster.insights.v1.SavedViewMetadata.CriteriaAudienceKind
-	45,  // 24: aster.insights.v1.SavedViewMetadata.accessMode:type_name -> aster.insights.v1.ViewAccessMode
-	9,   // 25: aster.insights.v1.SavedViewMetadata.scope:type_name -> aster.insights.v1.SavedViewMetadata.ScopeKind
-	10,  // 26: aster.insights.v1.SavedViewMetadata.mode:type_name -> aster.insights.v1.SavedViewMetadata.ModeKind
-	123, // 27: aster.insights.v1.SavedViewMetadata.tree:type_name -> aster.common.v1.ProjectTreeViewSettings
-	124, // 28: aster.insights.v1.SavedViewMetadata.schedule:type_name -> aster.common.v1.ProjectViewScheduleSettings
-	125, // 29: aster.insights.v1.SavedViewMetadata.columns:type_name -> aster.common.v1.Id
-	126, // 30: aster.insights.v1.SavedViewMetadata.filter:type_name -> aster.common.v1.RecordQueryFilter
-	127, // 31: aster.insights.v1.SavedViewMetadata.formulaSort:type_name -> aster.common.v1.RecordQueryFormulaSort
-	128, // 32: aster.insights.v1.SavedViewMetadata.businessLineFilter:type_name -> aster.common.v1.BusinessLineFilter
-	129, // 33: aster.insights.v1.SavedViewMetadata.fieldSorts:type_name -> aster.common.v1.RecordQueryFieldSort
-	11,  // 34: aster.insights.v1.ViewAccessMode.value:type_name -> aster.insights.v1.ViewAccessMode.ValueKind
-	12,  // 35: aster.insights.v1.ViewAccessGrant.role:type_name -> aster.insights.v1.ViewAccessGrant.RoleKind
-	46,  // 36: aster.insights.v1.ViewAccessGrants.value:type_name -> aster.insights.v1.ViewAccessGrant
-	13,  // 37: aster.insights.v1.ViewAccessGroupGrant.role:type_name -> aster.insights.v1.ViewAccessGroupGrant.RoleKind
-	48,  // 38: aster.insights.v1.ViewAccessGroupGrants.value:type_name -> aster.insights.v1.ViewAccessGroupGrant
-	45,  // 39: aster.insights.v1.ViewAccessSettings.mode:type_name -> aster.insights.v1.ViewAccessMode
-	47,  // 40: aster.insights.v1.ViewAccessSettings.grants:type_name -> aster.insights.v1.ViewAccessGrants
-	49,  // 41: aster.insights.v1.ViewAccessSettings.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
-	45,  // 42: aster.insights.v1.ViewAccessInput.mode:type_name -> aster.insights.v1.ViewAccessMode
-	47,  // 43: aster.insights.v1.ViewAccessInput.grants:type_name -> aster.insights.v1.ViewAccessGrants
-	49,  // 44: aster.insights.v1.ViewAccessInput.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
-	51,  // 45: aster.insights.v1.ViewAccessResponse.viewAccessInput:type_name -> aster.insights.v1.ViewAccessInput
-	130, // 46: aster.insights.v1.FixedViewMembershipInput.addRecordIds:type_name -> aster.common.v1.WorkItemId
-	130, // 47: aster.insights.v1.FixedViewMembershipInput.removeRecordIds:type_name -> aster.common.v1.WorkItemId
-	131, // 48: aster.insights.v1.RecordRelatedViewSettingsInput.operations:type_name -> aster.common.v1.RecordRelatedViewOperations
-	131, // 49: aster.insights.v1.RecordRelatedViewSettings.operations:type_name -> aster.common.v1.RecordRelatedViewOperations
-	14,  // 50: aster.insights.v1.PanoramaViewInput.visibility:type_name -> aster.insights.v1.PanoramaViewInput.VisibilityKind
-	60,  // 51: aster.insights.v1.PanoramaViewInput.scope:type_name -> aster.insights.v1.PanoramaViewScope
-	64,  // 52: aster.insights.v1.PanoramaViewInput.access:type_name -> aster.insights.v1.PanoramaViewAccessSettings
-	61,  // 53: aster.insights.v1.PanoramaViewInput.records:type_name -> aster.insights.v1.PanoramaViewRecordRef
-	132, // 54: aster.insights.v1.PanoramaViewInput.sort:type_name -> aster.common.v1.RecordQuerySort
-	133, // 55: aster.insights.v1.PanoramaViewInput.sources:type_name -> aster.insights.v1.PanoramaViewSource
-	115, // 56: aster.insights.v1.PanoramaViewInput.columns:type_name -> aster.insights.v1.PanoramaViewInput.ColumnsItemValue
-	69,  // 57: aster.insights.v1.PanoramaViewInput.defaultOperations:type_name -> aster.insights.v1.PanoramaViewOperations
-	77,  // 58: aster.insights.v1.PanoramaViewInput.workloadTimelineDefaults:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDefaults
-	132, // 59: aster.insights.v1.PanoramaViewEditInput.sort:type_name -> aster.common.v1.RecordQuerySort
-	133, // 60: aster.insights.v1.PanoramaViewEditInput.sources:type_name -> aster.insights.v1.PanoramaViewSource
-	116, // 61: aster.insights.v1.PanoramaViewEditInput.columns:type_name -> aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue
-	69,  // 62: aster.insights.v1.PanoramaViewEditInput.defaultOperations:type_name -> aster.insights.v1.PanoramaViewOperations
-	77,  // 63: aster.insights.v1.PanoramaViewEditInput.workloadTimelineDefaults:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDefaults
-	15,  // 64: aster.insights.v1.PanoramaView.visibility:type_name -> aster.insights.v1.PanoramaView.VisibilityKind
-	60,  // 65: aster.insights.v1.PanoramaView.scope:type_name -> aster.insights.v1.PanoramaViewScope
-	63,  // 66: aster.insights.v1.PanoramaView.accessMode:type_name -> aster.insights.v1.PanoramaViewAccessMode
-	132, // 67: aster.insights.v1.PanoramaView.sort:type_name -> aster.common.v1.RecordQuerySort
-	133, // 68: aster.insights.v1.PanoramaView.sources:type_name -> aster.insights.v1.PanoramaViewSource
-	134, // 69: aster.insights.v1.PanoramaView.columns:type_name -> aster.insights.v1.PanoramaViewColumn
-	69,  // 70: aster.insights.v1.PanoramaView.defaultOperations:type_name -> aster.insights.v1.PanoramaViewOperations
-	77,  // 71: aster.insights.v1.PanoramaView.workloadTimelineDefaults:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDefaults
-	16,  // 72: aster.insights.v1.PanoramaViewScope.value:type_name -> aster.insights.v1.PanoramaViewScope.ValueKind
-	61,  // 73: aster.insights.v1.PanoramaViewMembershipInput.addRecords:type_name -> aster.insights.v1.PanoramaViewRecordRef
-	61,  // 74: aster.insights.v1.PanoramaViewMembershipInput.removeRecords:type_name -> aster.insights.v1.PanoramaViewRecordRef
-	17,  // 75: aster.insights.v1.PanoramaViewAccessMode.value:type_name -> aster.insights.v1.PanoramaViewAccessMode.ValueKind
-	63,  // 76: aster.insights.v1.PanoramaViewAccessSettings.mode:type_name -> aster.insights.v1.PanoramaViewAccessMode
-	47,  // 77: aster.insights.v1.PanoramaViewAccessSettings.grants:type_name -> aster.insights.v1.ViewAccessGrants
-	49,  // 78: aster.insights.v1.PanoramaViewAccessSettings.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
-	63,  // 79: aster.insights.v1.PanoramaViewAccessInput.mode:type_name -> aster.insights.v1.PanoramaViewAccessMode
-	47,  // 80: aster.insights.v1.PanoramaViewAccessInput.grants:type_name -> aster.insights.v1.ViewAccessGrants
-	49,  // 81: aster.insights.v1.PanoramaViewAccessInput.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
-	65,  // 82: aster.insights.v1.PanoramaViewAccessResponse.panoramaViewAccessInput:type_name -> aster.insights.v1.PanoramaViewAccessInput
-	68,  // 83: aster.insights.v1.PanoramaViewPage.items:type_name -> aster.insights.v1.PanoramaViewItem
-	135, // 84: aster.insights.v1.PanoramaViewItem.metricSourceRecord:type_name -> aster.insights.v1.MetricSourceRecord
-	136, // 85: aster.insights.v1.PanoramaViewOperations.filter:type_name -> aster.common.v1.PanoramaQueryFilter
-	18,  // 86: aster.insights.v1.PanoramaViewOperations.sortDirection:type_name -> aster.insights.v1.PanoramaViewOperations.SortDirectionKind
-	71,  // 87: aster.insights.v1.PanoramaWorkloadSourceOptions.types:type_name -> aster.insights.v1.PanoramaWorkloadSourceOption
-	118, // 88: aster.insights.v1.PanoramaWorkloadSourceOption.scheduleKinds:type_name -> aster.insights.v1.PanoramaWorkloadSourceOption.ScheduleKindsItemValue
-	72,  // 89: aster.insights.v1.PanoramaWorkloadSourceOption.nodes:type_name -> aster.insights.v1.PanoramaWorkloadSourceNode
-	75,  // 90: aster.insights.v1.PanoramaWorkloadNavigation.system:type_name -> aster.insights.v1.PanoramaWorkloadNavigationView
-	76,  // 91: aster.insights.v1.PanoramaWorkloadNavigation.personal:type_name -> aster.insights.v1.PanoramaWorkloadViewPin
-	20,  // 92: aster.insights.v1.PanoramaWorkloadTimelineDefaults.scope:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDefaults.ScopeKind
-	137, // 93: aster.insights.v1.PanoramaWorkloadTimelineDefaults.teamIds:type_name -> aster.common.v1.PlanningTeamUUID
-	125, // 94: aster.insights.v1.PanoramaWorkloadTimelineDefaults.memberIds:type_name -> aster.common.v1.Id
-	81,  // 95: aster.insights.v1.PanoramaWorkloadTimelineDefaults.nodeFilters:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeFilters
-	82,  // 96: aster.insights.v1.PanoramaWorkloadTimelineDefaults.memberSort:type_name -> aster.insights.v1.PanoramaWorkloadTimelineMemberSort
-	79,  // 97: aster.insights.v1.PanoramaWorkloadTimelineInput.workloadTimelineInput:type_name -> aster.insights.v1.WorkloadTimelineInput
-	21,  // 98: aster.insights.v1.WorkloadTimelineInput.scope:type_name -> aster.insights.v1.WorkloadTimelineInput.ScopeKind
-	83,  // 99: aster.insights.v1.WorkloadTimelineInput.dateRange:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDateRange
-	137, // 100: aster.insights.v1.WorkloadTimelineInput.teamIds:type_name -> aster.common.v1.PlanningTeamUUID
-	125, // 101: aster.insights.v1.WorkloadTimelineInput.memberIds:type_name -> aster.common.v1.Id
-	81,  // 102: aster.insights.v1.WorkloadTimelineInput.nodeFilters:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeFilters
-	82,  // 103: aster.insights.v1.WorkloadTimelineInput.memberSort:type_name -> aster.insights.v1.PanoramaWorkloadTimelineMemberSort
-	79,  // 104: aster.insights.v1.SpaceWorkloadTimelineInput.workloadTimelineInput:type_name -> aster.insights.v1.WorkloadTimelineInput
-	119, // 105: aster.insights.v1.PanoramaWorkloadTimelineNodeFilters.value:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeFilters.ValueItemValue
-	22,  // 106: aster.insights.v1.PanoramaWorkloadTimelineMemberSort.value:type_name -> aster.insights.v1.PanoramaWorkloadTimelineMemberSort.ValueKind
-	86,  // 107: aster.insights.v1.PanoramaWorkloadTimelinePage.workloadTimelinePage:type_name -> aster.insights.v1.WorkloadTimelinePage
-	120, // 108: aster.insights.v1.PanoramaWorkloadTimelinePage.fields2:type_name -> aster.insights.v1.PanoramaWorkloadTimelinePage.Fields2Value
-	86,  // 109: aster.insights.v1.SpaceWorkloadTimelinePage.workloadTimelinePage:type_name -> aster.insights.v1.WorkloadTimelinePage
-	83,  // 110: aster.insights.v1.WorkloadTimelinePage.dateRange:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDateRange
-	121, // 111: aster.insights.v1.WorkloadTimelinePage.days:type_name -> aster.insights.v1.WorkloadTimelinePage.DaysItemValue
-	87,  // 112: aster.insights.v1.WorkloadTimelinePage.members:type_name -> aster.insights.v1.PanoramaWorkloadTimelineMember
-	88,  // 113: aster.insights.v1.WorkloadTimelinePage.items:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem
-	23,  // 114: aster.insights.v1.PanoramaWorkloadTimelineItem.kind:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem.KindKind
-	24,  // 115: aster.insights.v1.PanoramaWorkloadTimelineItem.scheduleStatus:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem.ScheduleStatusKind
-	90,  // 116: aster.insights.v1.PanoramaWorkloadTimelineItem.segments:type_name -> aster.insights.v1.PanoramaWorkloadTimelineSegment
-	89,  // 117: aster.insights.v1.PanoramaWorkloadTimelineItem.nodeTasks:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeTask
-	25,  // 118: aster.insights.v1.PanoramaWorkloadTimelineItem.statusCategory:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem.StatusCategoryKind
-	26,  // 119: aster.insights.v1.PanoramaWorkloadTimelineItem.statusColor:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem.StatusColorKind
-	27,  // 120: aster.insights.v1.PanoramaWorkloadTimelineNodeTask.scheduleStatus:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeTask.ScheduleStatusKind
-	138, // 121: aster.insights.v1.MemberPanoramaMetricDrilldownPage.panoramaMetricDrilldownPage:type_name -> aster.insights.v1.PanoramaMetricDrilldownPage
-	139, // 122: aster.insights.v1.CreateProjectMetricBoardInput.filters:type_name -> aster.insights.v1.MetricBoardFilters
-	50,  // 123: aster.insights.v1.CreateProjectMetricBoardInput.access:type_name -> aster.insights.v1.ViewAccessSettings
-	139, // 124: aster.insights.v1.CreateSpaceMetricBoardInput.filters:type_name -> aster.insights.v1.MetricBoardFilters
-	64,  // 125: aster.insights.v1.CreateSpaceMetricBoardInput.access:type_name -> aster.insights.v1.PanoramaViewAccessSettings
-	139, // 126: aster.insights.v1.UpdateMetricBoardInput.filters:type_name -> aster.insights.v1.MetricBoardFilters
-	28,  // 127: aster.insights.v1.MetricBoardAccessInput.mode:type_name -> aster.insights.v1.MetricBoardAccessInput.ModeKind
-	47,  // 128: aster.insights.v1.MetricBoardAccessInput.grants:type_name -> aster.insights.v1.ViewAccessGrants
-	49,  // 129: aster.insights.v1.MetricBoardAccessInput.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
-	96,  // 130: aster.insights.v1.MetricBoardRecycleBinPage.items:type_name -> aster.insights.v1.MetricBoardRecycleBinEntry
-	140, // 131: aster.insights.v1.MetricBoardChartInput.source:type_name -> aster.insights.v1.MetricBoardChartSource
-	141, // 132: aster.insights.v1.MetricBoardChartInput.query:type_name -> aster.common.v1.PanoramaMetricQueryInput
-	142, // 133: aster.insights.v1.MetricBoardChartInput.display:type_name -> aster.common.v1.MetricChartDisplay
-	143, // 134: aster.insights.v1.MetricBoardChartInput.layout:type_name -> aster.insights.v1.MetricBoardChartLayout
-	144, // 135: aster.insights.v1.MetricBoardChartInput.updateMode:type_name -> aster.common.v1.MetricChartUpdateMode
-	98,  // 136: aster.insights.v1.CreateMetricBoardChartInput.metricBoardChartInput:type_name -> aster.insights.v1.MetricBoardChartInput
-	98,  // 137: aster.insights.v1.UpdateMetricBoardChartInput.metricBoardChartInput:type_name -> aster.insights.v1.MetricBoardChartInput
-	141, // 138: aster.insights.v1.MetricChartInput.query:type_name -> aster.common.v1.PanoramaMetricQueryInput
-	142, // 139: aster.insights.v1.MetricChartInput.display:type_name -> aster.common.v1.MetricChartDisplay
-	144, // 140: aster.insights.v1.MetricChartInput.updateMode:type_name -> aster.common.v1.MetricChartUpdateMode
-	145, // 141: aster.insights.v1.MetricChartSnapshotRefreshInput.chart:type_name -> aster.common.v1.MetricChartRef
-	105, // 142: aster.insights.v1.MetricChartRecycleBinPage.items:type_name -> aster.insights.v1.MetricChartRecycleBinEntry
-	146, // 143: aster.insights.v1.MetricChartRecycleBinEntry.owner:type_name -> aster.insights.v1.MetricChartOwner
-	125, // 144: aster.insights.v1.FlowMetricsQueryInput.projectIds:type_name -> aster.common.v1.Id
-	125, // 145: aster.insights.v1.FlowMetricsQueryInput.typeIds:type_name -> aster.common.v1.Id
-	108, // 146: aster.insights.v1.FlowMetrics.buckets:type_name -> aster.insights.v1.FlowMetricsBucket
-	109, // 147: aster.insights.v1.FlowMetrics.cycle:type_name -> aster.insights.v1.FlowMetricsCycle
-	110, // 148: aster.insights.v1.FlowMetricsCycle.leadHours:type_name -> aster.insights.v1.FlowMetricsDuration
-	110, // 149: aster.insights.v1.FlowMetricsCycle.cycleHours:type_name -> aster.insights.v1.FlowMetricsDuration
-	50,  // 150: aster.insights.v1.SavedViewInput.Fields2Value.access:type_name -> aster.insights.v1.ViewAccessSettings
-	130, // 151: aster.insights.v1.SavedViewInput.Fields2Value.recordIds:type_name -> aster.common.v1.WorkItemId
-	6,   // 152: aster.insights.v1.PanoramaViewRecycleBinPage.ItemsItemValue.visibility:type_name -> aster.insights.v1.PanoramaViewRecycleBinPage.ItemsItemValue.VisibilityKind
-	134, // 153: aster.insights.v1.PanoramaViewInput.ColumnsItemValue.panoramaViewColumn:type_name -> aster.insights.v1.PanoramaViewColumn
-	117, // 154: aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue.mappings:type_name -> aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue.MappingsItemValue
-	19,  // 155: aster.insights.v1.PanoramaWorkloadSourceOption.ScheduleKindsItemValue.value:type_name -> aster.insights.v1.PanoramaWorkloadSourceOption.ScheduleKindsItemValue.ValueKind
-	125, // 156: aster.insights.v1.PanoramaWorkloadTimelineNodeFilters.ValueItemValue.nodeIds:type_name -> aster.common.v1.Id
-	157, // [157:157] is the sub-list for method output_type
-	157, // [157:157] is the sub-list for method input_type
-	157, // [157:157] is the sub-list for extension type_name
-	157, // [157:157] is the sub-list for extension extendee
-	0,   // [0:157] is the sub-list for field type_name
+	130, // 17: aster.insights.v1.SavedViewWritableFields.quickFilters:type_name -> aster.common.v1.ViewQuickFilter
+	38,  // 18: aster.insights.v1.ViewRecycleBinPage.items:type_name -> aster.insights.v1.ViewRecycleBinEntry
+	5,   // 19: aster.insights.v1.ViewRecycleBinEntry.visibility:type_name -> aster.insights.v1.ViewRecycleBinEntry.VisibilityKind
+	113, // 20: aster.insights.v1.PanoramaViewRecycleBinPage.items:type_name -> aster.insights.v1.PanoramaViewRecycleBinPage.ItemsItemValue
+	44,  // 21: aster.insights.v1.ProjectViewSettings.savedViewMetadata:type_name -> aster.insights.v1.SavedViewMetadata
+	114, // 22: aster.insights.v1.ProjectViewSettings.fields2:type_name -> aster.insights.v1.ProjectViewSettings.Fields2Value
+	7,   // 23: aster.insights.v1.SavedViewMetadata.visibility:type_name -> aster.insights.v1.SavedViewMetadata.VisibilityKind
+	8,   // 24: aster.insights.v1.SavedViewMetadata.criteriaAudience:type_name -> aster.insights.v1.SavedViewMetadata.CriteriaAudienceKind
+	45,  // 25: aster.insights.v1.SavedViewMetadata.accessMode:type_name -> aster.insights.v1.ViewAccessMode
+	9,   // 26: aster.insights.v1.SavedViewMetadata.scope:type_name -> aster.insights.v1.SavedViewMetadata.ScopeKind
+	10,  // 27: aster.insights.v1.SavedViewMetadata.mode:type_name -> aster.insights.v1.SavedViewMetadata.ModeKind
+	123, // 28: aster.insights.v1.SavedViewMetadata.tree:type_name -> aster.common.v1.ProjectTreeViewSettings
+	124, // 29: aster.insights.v1.SavedViewMetadata.schedule:type_name -> aster.common.v1.ProjectViewScheduleSettings
+	125, // 30: aster.insights.v1.SavedViewMetadata.columns:type_name -> aster.common.v1.Id
+	126, // 31: aster.insights.v1.SavedViewMetadata.filter:type_name -> aster.common.v1.RecordQueryFilter
+	127, // 32: aster.insights.v1.SavedViewMetadata.formulaSort:type_name -> aster.common.v1.RecordQueryFormulaSort
+	128, // 33: aster.insights.v1.SavedViewMetadata.businessLineFilter:type_name -> aster.common.v1.BusinessLineFilter
+	129, // 34: aster.insights.v1.SavedViewMetadata.fieldSorts:type_name -> aster.common.v1.RecordQueryFieldSort
+	11,  // 35: aster.insights.v1.ViewAccessMode.value:type_name -> aster.insights.v1.ViewAccessMode.ValueKind
+	12,  // 36: aster.insights.v1.ViewAccessGrant.role:type_name -> aster.insights.v1.ViewAccessGrant.RoleKind
+	46,  // 37: aster.insights.v1.ViewAccessGrants.value:type_name -> aster.insights.v1.ViewAccessGrant
+	13,  // 38: aster.insights.v1.ViewAccessGroupGrant.role:type_name -> aster.insights.v1.ViewAccessGroupGrant.RoleKind
+	48,  // 39: aster.insights.v1.ViewAccessGroupGrants.value:type_name -> aster.insights.v1.ViewAccessGroupGrant
+	45,  // 40: aster.insights.v1.ViewAccessSettings.mode:type_name -> aster.insights.v1.ViewAccessMode
+	47,  // 41: aster.insights.v1.ViewAccessSettings.grants:type_name -> aster.insights.v1.ViewAccessGrants
+	49,  // 42: aster.insights.v1.ViewAccessSettings.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
+	45,  // 43: aster.insights.v1.ViewAccessInput.mode:type_name -> aster.insights.v1.ViewAccessMode
+	47,  // 44: aster.insights.v1.ViewAccessInput.grants:type_name -> aster.insights.v1.ViewAccessGrants
+	49,  // 45: aster.insights.v1.ViewAccessInput.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
+	51,  // 46: aster.insights.v1.ViewAccessResponse.viewAccessInput:type_name -> aster.insights.v1.ViewAccessInput
+	131, // 47: aster.insights.v1.FixedViewMembershipInput.addRecordIds:type_name -> aster.common.v1.WorkItemId
+	131, // 48: aster.insights.v1.FixedViewMembershipInput.removeRecordIds:type_name -> aster.common.v1.WorkItemId
+	132, // 49: aster.insights.v1.RecordRelatedViewSettingsInput.operations:type_name -> aster.common.v1.RecordRelatedViewOperations
+	132, // 50: aster.insights.v1.RecordRelatedViewSettings.operations:type_name -> aster.common.v1.RecordRelatedViewOperations
+	14,  // 51: aster.insights.v1.PanoramaViewInput.visibility:type_name -> aster.insights.v1.PanoramaViewInput.VisibilityKind
+	60,  // 52: aster.insights.v1.PanoramaViewInput.scope:type_name -> aster.insights.v1.PanoramaViewScope
+	64,  // 53: aster.insights.v1.PanoramaViewInput.access:type_name -> aster.insights.v1.PanoramaViewAccessSettings
+	61,  // 54: aster.insights.v1.PanoramaViewInput.records:type_name -> aster.insights.v1.PanoramaViewRecordRef
+	133, // 55: aster.insights.v1.PanoramaViewInput.sort:type_name -> aster.common.v1.RecordQuerySort
+	134, // 56: aster.insights.v1.PanoramaViewInput.sources:type_name -> aster.insights.v1.PanoramaViewSource
+	115, // 57: aster.insights.v1.PanoramaViewInput.columns:type_name -> aster.insights.v1.PanoramaViewInput.ColumnsItemValue
+	69,  // 58: aster.insights.v1.PanoramaViewInput.defaultOperations:type_name -> aster.insights.v1.PanoramaViewOperations
+	77,  // 59: aster.insights.v1.PanoramaViewInput.workloadTimelineDefaults:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDefaults
+	133, // 60: aster.insights.v1.PanoramaViewEditInput.sort:type_name -> aster.common.v1.RecordQuerySort
+	134, // 61: aster.insights.v1.PanoramaViewEditInput.sources:type_name -> aster.insights.v1.PanoramaViewSource
+	116, // 62: aster.insights.v1.PanoramaViewEditInput.columns:type_name -> aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue
+	69,  // 63: aster.insights.v1.PanoramaViewEditInput.defaultOperations:type_name -> aster.insights.v1.PanoramaViewOperations
+	77,  // 64: aster.insights.v1.PanoramaViewEditInput.workloadTimelineDefaults:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDefaults
+	15,  // 65: aster.insights.v1.PanoramaView.visibility:type_name -> aster.insights.v1.PanoramaView.VisibilityKind
+	60,  // 66: aster.insights.v1.PanoramaView.scope:type_name -> aster.insights.v1.PanoramaViewScope
+	63,  // 67: aster.insights.v1.PanoramaView.accessMode:type_name -> aster.insights.v1.PanoramaViewAccessMode
+	133, // 68: aster.insights.v1.PanoramaView.sort:type_name -> aster.common.v1.RecordQuerySort
+	134, // 69: aster.insights.v1.PanoramaView.sources:type_name -> aster.insights.v1.PanoramaViewSource
+	135, // 70: aster.insights.v1.PanoramaView.columns:type_name -> aster.insights.v1.PanoramaViewColumn
+	69,  // 71: aster.insights.v1.PanoramaView.defaultOperations:type_name -> aster.insights.v1.PanoramaViewOperations
+	77,  // 72: aster.insights.v1.PanoramaView.workloadTimelineDefaults:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDefaults
+	16,  // 73: aster.insights.v1.PanoramaViewScope.value:type_name -> aster.insights.v1.PanoramaViewScope.ValueKind
+	61,  // 74: aster.insights.v1.PanoramaViewMembershipInput.addRecords:type_name -> aster.insights.v1.PanoramaViewRecordRef
+	61,  // 75: aster.insights.v1.PanoramaViewMembershipInput.removeRecords:type_name -> aster.insights.v1.PanoramaViewRecordRef
+	17,  // 76: aster.insights.v1.PanoramaViewAccessMode.value:type_name -> aster.insights.v1.PanoramaViewAccessMode.ValueKind
+	63,  // 77: aster.insights.v1.PanoramaViewAccessSettings.mode:type_name -> aster.insights.v1.PanoramaViewAccessMode
+	47,  // 78: aster.insights.v1.PanoramaViewAccessSettings.grants:type_name -> aster.insights.v1.ViewAccessGrants
+	49,  // 79: aster.insights.v1.PanoramaViewAccessSettings.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
+	63,  // 80: aster.insights.v1.PanoramaViewAccessInput.mode:type_name -> aster.insights.v1.PanoramaViewAccessMode
+	47,  // 81: aster.insights.v1.PanoramaViewAccessInput.grants:type_name -> aster.insights.v1.ViewAccessGrants
+	49,  // 82: aster.insights.v1.PanoramaViewAccessInput.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
+	65,  // 83: aster.insights.v1.PanoramaViewAccessResponse.panoramaViewAccessInput:type_name -> aster.insights.v1.PanoramaViewAccessInput
+	68,  // 84: aster.insights.v1.PanoramaViewPage.items:type_name -> aster.insights.v1.PanoramaViewItem
+	136, // 85: aster.insights.v1.PanoramaViewItem.metricSourceRecord:type_name -> aster.insights.v1.MetricSourceRecord
+	137, // 86: aster.insights.v1.PanoramaViewOperations.filter:type_name -> aster.common.v1.PanoramaQueryFilter
+	18,  // 87: aster.insights.v1.PanoramaViewOperations.sortDirection:type_name -> aster.insights.v1.PanoramaViewOperations.SortDirectionKind
+	71,  // 88: aster.insights.v1.PanoramaWorkloadSourceOptions.types:type_name -> aster.insights.v1.PanoramaWorkloadSourceOption
+	118, // 89: aster.insights.v1.PanoramaWorkloadSourceOption.scheduleKinds:type_name -> aster.insights.v1.PanoramaWorkloadSourceOption.ScheduleKindsItemValue
+	72,  // 90: aster.insights.v1.PanoramaWorkloadSourceOption.nodes:type_name -> aster.insights.v1.PanoramaWorkloadSourceNode
+	75,  // 91: aster.insights.v1.PanoramaWorkloadNavigation.system:type_name -> aster.insights.v1.PanoramaWorkloadNavigationView
+	76,  // 92: aster.insights.v1.PanoramaWorkloadNavigation.personal:type_name -> aster.insights.v1.PanoramaWorkloadViewPin
+	20,  // 93: aster.insights.v1.PanoramaWorkloadTimelineDefaults.scope:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDefaults.ScopeKind
+	138, // 94: aster.insights.v1.PanoramaWorkloadTimelineDefaults.teamIds:type_name -> aster.common.v1.PlanningTeamUUID
+	125, // 95: aster.insights.v1.PanoramaWorkloadTimelineDefaults.memberIds:type_name -> aster.common.v1.Id
+	81,  // 96: aster.insights.v1.PanoramaWorkloadTimelineDefaults.nodeFilters:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeFilters
+	82,  // 97: aster.insights.v1.PanoramaWorkloadTimelineDefaults.memberSort:type_name -> aster.insights.v1.PanoramaWorkloadTimelineMemberSort
+	79,  // 98: aster.insights.v1.PanoramaWorkloadTimelineInput.workloadTimelineInput:type_name -> aster.insights.v1.WorkloadTimelineInput
+	21,  // 99: aster.insights.v1.WorkloadTimelineInput.scope:type_name -> aster.insights.v1.WorkloadTimelineInput.ScopeKind
+	83,  // 100: aster.insights.v1.WorkloadTimelineInput.dateRange:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDateRange
+	138, // 101: aster.insights.v1.WorkloadTimelineInput.teamIds:type_name -> aster.common.v1.PlanningTeamUUID
+	125, // 102: aster.insights.v1.WorkloadTimelineInput.memberIds:type_name -> aster.common.v1.Id
+	81,  // 103: aster.insights.v1.WorkloadTimelineInput.nodeFilters:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeFilters
+	82,  // 104: aster.insights.v1.WorkloadTimelineInput.memberSort:type_name -> aster.insights.v1.PanoramaWorkloadTimelineMemberSort
+	79,  // 105: aster.insights.v1.SpaceWorkloadTimelineInput.workloadTimelineInput:type_name -> aster.insights.v1.WorkloadTimelineInput
+	119, // 106: aster.insights.v1.PanoramaWorkloadTimelineNodeFilters.value:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeFilters.ValueItemValue
+	22,  // 107: aster.insights.v1.PanoramaWorkloadTimelineMemberSort.value:type_name -> aster.insights.v1.PanoramaWorkloadTimelineMemberSort.ValueKind
+	86,  // 108: aster.insights.v1.PanoramaWorkloadTimelinePage.workloadTimelinePage:type_name -> aster.insights.v1.WorkloadTimelinePage
+	120, // 109: aster.insights.v1.PanoramaWorkloadTimelinePage.fields2:type_name -> aster.insights.v1.PanoramaWorkloadTimelinePage.Fields2Value
+	86,  // 110: aster.insights.v1.SpaceWorkloadTimelinePage.workloadTimelinePage:type_name -> aster.insights.v1.WorkloadTimelinePage
+	83,  // 111: aster.insights.v1.WorkloadTimelinePage.dateRange:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDateRange
+	121, // 112: aster.insights.v1.WorkloadTimelinePage.days:type_name -> aster.insights.v1.WorkloadTimelinePage.DaysItemValue
+	87,  // 113: aster.insights.v1.WorkloadTimelinePage.members:type_name -> aster.insights.v1.PanoramaWorkloadTimelineMember
+	88,  // 114: aster.insights.v1.WorkloadTimelinePage.items:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem
+	23,  // 115: aster.insights.v1.PanoramaWorkloadTimelineItem.kind:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem.KindKind
+	24,  // 116: aster.insights.v1.PanoramaWorkloadTimelineItem.scheduleStatus:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem.ScheduleStatusKind
+	90,  // 117: aster.insights.v1.PanoramaWorkloadTimelineItem.segments:type_name -> aster.insights.v1.PanoramaWorkloadTimelineSegment
+	89,  // 118: aster.insights.v1.PanoramaWorkloadTimelineItem.nodeTasks:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeTask
+	25,  // 119: aster.insights.v1.PanoramaWorkloadTimelineItem.statusCategory:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem.StatusCategoryKind
+	26,  // 120: aster.insights.v1.PanoramaWorkloadTimelineItem.statusColor:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem.StatusColorKind
+	27,  // 121: aster.insights.v1.PanoramaWorkloadTimelineNodeTask.scheduleStatus:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeTask.ScheduleStatusKind
+	139, // 122: aster.insights.v1.MemberPanoramaMetricDrilldownPage.panoramaMetricDrilldownPage:type_name -> aster.insights.v1.PanoramaMetricDrilldownPage
+	140, // 123: aster.insights.v1.CreateProjectMetricBoardInput.filters:type_name -> aster.insights.v1.MetricBoardFilters
+	50,  // 124: aster.insights.v1.CreateProjectMetricBoardInput.access:type_name -> aster.insights.v1.ViewAccessSettings
+	140, // 125: aster.insights.v1.CreateSpaceMetricBoardInput.filters:type_name -> aster.insights.v1.MetricBoardFilters
+	64,  // 126: aster.insights.v1.CreateSpaceMetricBoardInput.access:type_name -> aster.insights.v1.PanoramaViewAccessSettings
+	140, // 127: aster.insights.v1.UpdateMetricBoardInput.filters:type_name -> aster.insights.v1.MetricBoardFilters
+	28,  // 128: aster.insights.v1.MetricBoardAccessInput.mode:type_name -> aster.insights.v1.MetricBoardAccessInput.ModeKind
+	47,  // 129: aster.insights.v1.MetricBoardAccessInput.grants:type_name -> aster.insights.v1.ViewAccessGrants
+	49,  // 130: aster.insights.v1.MetricBoardAccessInput.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
+	96,  // 131: aster.insights.v1.MetricBoardRecycleBinPage.items:type_name -> aster.insights.v1.MetricBoardRecycleBinEntry
+	141, // 132: aster.insights.v1.MetricBoardChartInput.source:type_name -> aster.insights.v1.MetricBoardChartSource
+	142, // 133: aster.insights.v1.MetricBoardChartInput.query:type_name -> aster.common.v1.PanoramaMetricQueryInput
+	143, // 134: aster.insights.v1.MetricBoardChartInput.display:type_name -> aster.common.v1.MetricChartDisplay
+	144, // 135: aster.insights.v1.MetricBoardChartInput.layout:type_name -> aster.insights.v1.MetricBoardChartLayout
+	145, // 136: aster.insights.v1.MetricBoardChartInput.updateMode:type_name -> aster.common.v1.MetricChartUpdateMode
+	98,  // 137: aster.insights.v1.CreateMetricBoardChartInput.metricBoardChartInput:type_name -> aster.insights.v1.MetricBoardChartInput
+	98,  // 138: aster.insights.v1.UpdateMetricBoardChartInput.metricBoardChartInput:type_name -> aster.insights.v1.MetricBoardChartInput
+	142, // 139: aster.insights.v1.MetricChartInput.query:type_name -> aster.common.v1.PanoramaMetricQueryInput
+	143, // 140: aster.insights.v1.MetricChartInput.display:type_name -> aster.common.v1.MetricChartDisplay
+	145, // 141: aster.insights.v1.MetricChartInput.updateMode:type_name -> aster.common.v1.MetricChartUpdateMode
+	146, // 142: aster.insights.v1.MetricChartSnapshotRefreshInput.chart:type_name -> aster.common.v1.MetricChartRef
+	105, // 143: aster.insights.v1.MetricChartRecycleBinPage.items:type_name -> aster.insights.v1.MetricChartRecycleBinEntry
+	147, // 144: aster.insights.v1.MetricChartRecycleBinEntry.owner:type_name -> aster.insights.v1.MetricChartOwner
+	125, // 145: aster.insights.v1.FlowMetricsQueryInput.projectIds:type_name -> aster.common.v1.Id
+	125, // 146: aster.insights.v1.FlowMetricsQueryInput.typeIds:type_name -> aster.common.v1.Id
+	108, // 147: aster.insights.v1.FlowMetrics.buckets:type_name -> aster.insights.v1.FlowMetricsBucket
+	109, // 148: aster.insights.v1.FlowMetrics.cycle:type_name -> aster.insights.v1.FlowMetricsCycle
+	110, // 149: aster.insights.v1.FlowMetricsCycle.leadHours:type_name -> aster.insights.v1.FlowMetricsDuration
+	110, // 150: aster.insights.v1.FlowMetricsCycle.cycleHours:type_name -> aster.insights.v1.FlowMetricsDuration
+	50,  // 151: aster.insights.v1.SavedViewInput.Fields2Value.access:type_name -> aster.insights.v1.ViewAccessSettings
+	131, // 152: aster.insights.v1.SavedViewInput.Fields2Value.recordIds:type_name -> aster.common.v1.WorkItemId
+	6,   // 153: aster.insights.v1.PanoramaViewRecycleBinPage.ItemsItemValue.visibility:type_name -> aster.insights.v1.PanoramaViewRecycleBinPage.ItemsItemValue.VisibilityKind
+	135, // 154: aster.insights.v1.PanoramaViewInput.ColumnsItemValue.panoramaViewColumn:type_name -> aster.insights.v1.PanoramaViewColumn
+	117, // 155: aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue.mappings:type_name -> aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue.MappingsItemValue
+	19,  // 156: aster.insights.v1.PanoramaWorkloadSourceOption.ScheduleKindsItemValue.value:type_name -> aster.insights.v1.PanoramaWorkloadSourceOption.ScheduleKindsItemValue.ValueKind
+	125, // 157: aster.insights.v1.PanoramaWorkloadTimelineNodeFilters.ValueItemValue.nodeIds:type_name -> aster.common.v1.Id
+	158, // [158:158] is the sub-list for method output_type
+	158, // [158:158] is the sub-list for method input_type
+	158, // [158:158] is the sub-list for extension type_name
+	158, // [158:158] is the sub-list for extension extendee
+	0,   // [0:158] is the sub-list for field type_name
 }
 
 func init() { file_business_insights_v1_models_proto_init() }

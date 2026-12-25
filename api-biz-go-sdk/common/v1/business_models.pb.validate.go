@@ -321,3 +321,5 @@ func ValidateRecordRevisionBody(x *RecordRevisionBody) error { return sdk.Valida
 func ValidatePermissionGroupSummariesPayload(x *PermissionGroupSummariesPayload) error {
 	return sdk.Validate(x, false, true)
 }
+
+func ValidateViewQuickFilter(x *ViewQuickFilter) error { return sdk.Validate(x, false, true) }

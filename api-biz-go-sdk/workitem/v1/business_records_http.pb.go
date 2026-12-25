@@ -49,6 +49,7 @@ const OperationBusinessRecordsAPIListRecordRecycleBin = "/aster.workitem.v1.Reco
 const OperationBusinessRecordsAPIMoveSprintItems = "/aster.workitem.v1.RecordsAPI/MoveSprintItems"
 const OperationBusinessRecordsAPIPreviewRecordTypeChange = "/aster.workitem.v1.RecordsAPI/PreviewRecordTypeChange"
 const OperationBusinessRecordsAPIPreviewRecordWorkflowMigration = "/aster.workitem.v1.RecordsAPI/PreviewRecordWorkflowMigration"
+const OperationBusinessRecordsAPIQueryRecordHistory = "/aster.workitem.v1.RecordsAPI/QueryRecordHistory"
 const OperationBusinessRecordsAPIReplaceProjectRoleDefaultBindings = "/aster.workitem.v1.RecordsAPI/ReplaceProjectRoleDefaultBindings"
 const OperationBusinessRecordsAPIRestoreRecord = "/aster.workitem.v1.RecordsAPI/RestoreRecord"
 const OperationBusinessRecordsAPIRestoreRecordFromRecycleBin = "/aster.workitem.v1.RecordsAPI/RestoreRecordFromRecycleBin"
@@ -57,6 +58,7 @@ const OperationBusinessRecordsAPISelectRecords = "/aster.workitem.v1.RecordsAPI/
 const OperationBusinessRecordsAPITerminateRecord = "/aster.workitem.v1.RecordsAPI/TerminateRecord"
 const OperationBusinessRecordsAPIUnfollowWorkItem = "/aster.workitem.v1.RecordsAPI/UnfollowWorkItem"
 const OperationBusinessRecordsAPIUnfreezeRecord = "/aster.workitem.v1.RecordsAPI/UnfreezeRecord"
+const OperationBusinessRecordsAPIUpdateRecordFieldGroup = "/aster.workitem.v1.RecordsAPI/UpdateRecordFieldGroup"
 
 type BusinessRecordsAPIHTTPClient interface {
 	ApplyRecordWorkflowMigration(ctx context.Context, req *ApplyRecordWorkflowMigrationRequest, opts ...http.CallOption) (rsp *RecordWorkflowMigrationResult, err error)
@@ -89,6 +91,7 @@ type BusinessRecordsAPIHTTPClient interface {
 	MoveSprintItems(ctx context.Context, req *MoveSprintItemsRequest, opts ...http.CallOption) (rsp *MoveSprintItemsResult, err error)
 	PreviewRecordTypeChange(ctx context.Context, req *PreviewRecordTypeChangeRequest, opts ...http.CallOption) (rsp *RecordTypeChangePreview, err error)
 	PreviewRecordWorkflowMigration(ctx context.Context, req *PreviewRecordWorkflowMigrationRequest, opts ...http.CallOption) (rsp *RecordWorkflowMigrationPreview, err error)
+	QueryRecordHistory(ctx context.Context, req *QueryRecordHistoryRequest, opts ...http.CallOption) (rsp *RecordHistoryQueryPage, err error)
 	ReplaceProjectRoleDefaultBindings(ctx context.Context, req *ReplaceProjectRoleDefaultBindingsRequest, opts ...http.CallOption) (rsp *ProjectRoleDefaultBindings, err error)
 	RestoreRecord(ctx context.Context, req *RestoreRecordRequest, opts ...http.CallOption) (rsp *v1.WorkItemSnapshot, err error)
 	RestoreRecordFromRecycleBin(ctx context.Context, req *RestoreRecordFromRecycleBinRequest, opts ...http.CallOption) (rsp *RecordRecycleBinEntry, err error)
@@ -97,6 +100,7 @@ type BusinessRecordsAPIHTTPClient interface {
 	TerminateRecord(ctx context.Context, req *TerminateRecordRequest, opts ...http.CallOption) (rsp *v1.WorkItemSnapshot, err error)
 	UnfollowWorkItem(ctx context.Context, req *UnfollowWorkItemRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	UnfreezeRecord(ctx context.Context, req *UnfreezeRecordRequest, opts ...http.CallOption) (rsp *v1.WorkItemSnapshot, err error)
+	UpdateRecordFieldGroup(ctx context.Context, req *UpdateRecordFieldGroupRequest, opts ...http.CallOption) (rsp *v1.WorkItemSnapshot, err error)
 }
 
 type BusinessRecordsAPIHTTPClientImpl struct {
@@ -599,6 +603,23 @@ func (c *BusinessRecordsAPIHTTPClientImpl) PreviewRecordWorkflowMigration(ctx co
 	return &out, nil
 }
 
+func (c *BusinessRecordsAPIHTTPClientImpl) QueryRecordHistory(ctx context.Context, in *QueryRecordHistoryRequest, opts ...http.CallOption) (*RecordHistoryQueryPage, error) {
+	var out RecordHistoryQueryPage
+	pattern := "/open/v1/projects/{projectId}/records:query-history"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPIQueryRecordHistory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *BusinessRecordsAPIHTTPClientImpl) ReplaceProjectRoleDefaultBindings(ctx context.Context, in *ReplaceProjectRoleDefaultBindingsRequest, opts ...http.CallOption) (*ProjectRoleDefaultBindings, error) {
 	var out ProjectRoleDefaultBindings
 	pattern := "/open/v1/projects/{projectId}/role-default-bindings"
@@ -725,6 +746,23 @@ func (c *BusinessRecordsAPIHTTPClientImpl) UnfreezeRecord(ctx context.Context, i
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBusinessRecordsAPIUnfreezeRecord),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessRecordsAPIHTTPClientImpl) UpdateRecordFieldGroup(ctx context.Context, in *UpdateRecordFieldGroupRequest, opts ...http.CallOption) (*v1.WorkItemSnapshot, error) {
+	var out v1.WorkItemSnapshot
+	pattern := "/open/v1/projects/{projectId}/records/{recordId}:update-field-group"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPIUpdateRecordFieldGroup),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)

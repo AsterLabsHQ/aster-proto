@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/common/v1/models.proto sha256: 9ccd5d1ce064c4de0911faa10a2cd9d5631a3887763ef9af71c2488749d1c0c3
+// business/common/v1/models.proto sha256: 2623f0ea4bac6bf2635f2ad75ca48ac5c93dd378ad2e27d84b7e34806a8691f7
 // source: api-biz-go-sdk/common/v1/business_models.proto
 
 package commonv1
@@ -573,6 +573,7 @@ type CrossSpaceRelationTransitionBody = v1.CrossSpaceRelationTransitionBody
 type ScopedWorkItemRevisionBody = v1.ScopedWorkItemRevisionBody
 type RecordRevisionBody = v1.RecordRevisionBody
 type PermissionGroupSummariesPayload = v1.PermissionGroupSummariesPayload
+type ViewQuickFilter = v1.ViewQuickFilter
 type TenantPermissionGroup_Fields2Value = v1.TenantPermissionGroup_Fields2Value
 type ProjectDefinition_Fields2Value = v1.ProjectDefinition_Fields2Value
 type ProjectHierarchyTreeLevel_HierarchyValue = v1.ProjectHierarchyTreeLevel_HierarchyValue

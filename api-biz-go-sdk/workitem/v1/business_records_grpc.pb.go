@@ -53,6 +53,8 @@ const (
 	BusinessRecordsAPI_ListProjectSprints_FullMethodName                = "/aster.workitem.v1.RecordsAPI/ListProjectSprints"
 	BusinessRecordsAPI_GetSprintReport_FullMethodName                   = "/aster.workitem.v1.RecordsAPI/GetSprintReport"
 	BusinessRecordsAPI_MoveSprintItems_FullMethodName                   = "/aster.workitem.v1.RecordsAPI/MoveSprintItems"
+	BusinessRecordsAPI_UpdateRecordFieldGroup_FullMethodName            = "/aster.workitem.v1.RecordsAPI/UpdateRecordFieldGroup"
+	BusinessRecordsAPI_QueryRecordHistory_FullMethodName                = "/aster.workitem.v1.RecordsAPI/QueryRecordHistory"
 	BusinessRecordsAPI_ArchiveRecord_FullMethodName                     = "/aster.workitem.v1.RecordsAPI/ArchiveRecord"
 	BusinessRecordsAPI_RestoreRecord_FullMethodName                     = "/aster.workitem.v1.RecordsAPI/RestoreRecord"
 	BusinessRecordsAPI_ListRecordHistory_FullMethodName                 = "/aster.workitem.v1.RecordsAPI/ListRecordHistory"
@@ -97,6 +99,8 @@ type BusinessRecordsAPIClient interface {
 	ListProjectSprints(ctx context.Context, in *ListProjectSprintsRequest, opts ...grpc.CallOption) (*SprintPage, error)
 	GetSprintReport(ctx context.Context, in *GetSprintReportRequest, opts ...grpc.CallOption) (*SprintReport, error)
 	MoveSprintItems(ctx context.Context, in *MoveSprintItemsRequest, opts ...grpc.CallOption) (*MoveSprintItemsResult, error)
+	UpdateRecordFieldGroup(ctx context.Context, in *UpdateRecordFieldGroupRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
+	QueryRecordHistory(ctx context.Context, in *QueryRecordHistoryRequest, opts ...grpc.CallOption) (*RecordHistoryQueryPage, error)
 	ArchiveRecord(ctx context.Context, in *ArchiveRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
 	RestoreRecord(ctx context.Context, in *RestoreRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
 	ListRecordHistory(ctx context.Context, in *ListRecordHistoryRequest, opts ...grpc.CallOption) (*RecordHistoryPage, error)
@@ -436,6 +440,26 @@ func (c *businessRecordsAPIClient) MoveSprintItems(ctx context.Context, in *Move
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(MoveSprintItemsResult)
 	err := c.cc.Invoke(ctx, BusinessRecordsAPI_MoveSprintItems_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) UpdateRecordFieldGroup(ctx context.Context, in *UpdateRecordFieldGroupRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.WorkItemSnapshot)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_UpdateRecordFieldGroup_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) QueryRecordHistory(ctx context.Context, in *QueryRecordHistoryRequest, opts ...grpc.CallOption) (*RecordHistoryQueryPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordHistoryQueryPage)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_QueryRecordHistory_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

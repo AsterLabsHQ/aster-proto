@@ -2277,6 +2277,118 @@ func (x *MoveSprintItemsRequest) GetBody() *MoveSprintItemsInput {
 	return nil
 }
 
+type UpdateRecordFieldGroupRequest struct {
+	state         protoimpl.MessageState       `protogen:"open.v1"`
+	ProjectId     *string                      `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
+	RecordId      *string                      `protobuf:"bytes,2,opt,name=recordId,proto3,oneof" json:"recordId,omitempty"`
+	Body          *UpdateRecordFieldGroupInput `protobuf:"bytes,3,opt,name=body,proto3" json:"body,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateRecordFieldGroupRequest) Reset() {
+	*x = UpdateRecordFieldGroupRequest{}
+	mi := &file_business_workitem_v1_records_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateRecordFieldGroupRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateRecordFieldGroupRequest) ProtoMessage() {}
+
+func (x *UpdateRecordFieldGroupRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_records_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateRecordFieldGroupRequest.ProtoReflect.Descriptor instead.
+func (*UpdateRecordFieldGroupRequest) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_records_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *UpdateRecordFieldGroupRequest) GetProjectId() string {
+	if x != nil && x.ProjectId != nil {
+		return *x.ProjectId
+	}
+	return ""
+}
+
+func (x *UpdateRecordFieldGroupRequest) GetRecordId() string {
+	if x != nil && x.RecordId != nil {
+		return *x.RecordId
+	}
+	return ""
+}
+
+func (x *UpdateRecordFieldGroupRequest) GetBody() *UpdateRecordFieldGroupInput {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
+type QueryRecordHistoryRequest struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	ProjectId     *string                  `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
+	Body          *RecordHistoryQueryInput `protobuf:"bytes,2,opt,name=body,proto3" json:"body,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryRecordHistoryRequest) Reset() {
+	*x = QueryRecordHistoryRequest{}
+	mi := &file_business_workitem_v1_records_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryRecordHistoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryRecordHistoryRequest) ProtoMessage() {}
+
+func (x *QueryRecordHistoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_records_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryRecordHistoryRequest.ProtoReflect.Descriptor instead.
+func (*QueryRecordHistoryRequest) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_records_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *QueryRecordHistoryRequest) GetProjectId() string {
+	if x != nil && x.ProjectId != nil {
+		return *x.ProjectId
+	}
+	return ""
+}
+
+func (x *QueryRecordHistoryRequest) GetBody() *RecordHistoryQueryInput {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
 type ReplaceProjectRoleDefaultBindingsRequest_BodyValue struct {
 	state                  protoimpl.MessageState          `protogen:"open.v1"`
 	ExpectedRevision       *int64                          `protobuf:"varint,1,opt,name=expectedRevision,proto3,oneof" json:"expectedRevision,omitempty"`
@@ -2288,7 +2400,7 @@ type ReplaceProjectRoleDefaultBindingsRequest_BodyValue struct {
 
 func (x *ReplaceProjectRoleDefaultBindingsRequest_BodyValue) Reset() {
 	*x = ReplaceProjectRoleDefaultBindingsRequest_BodyValue{}
-	mi := &file_business_workitem_v1_records_proto_msgTypes[38]
+	mi := &file_business_workitem_v1_records_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2300,7 +2412,7 @@ func (x *ReplaceProjectRoleDefaultBindingsRequest_BodyValue) String() string {
 func (*ReplaceProjectRoleDefaultBindingsRequest_BodyValue) ProtoMessage() {}
 
 func (x *ReplaceProjectRoleDefaultBindingsRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_records_proto_msgTypes[38]
+	mi := &file_business_workitem_v1_records_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2630,7 +2742,20 @@ const file_business_workitem_v1_records_proto_rawDesc = "" +
 	"\x04body\x18\x03 \x01(\v2'.aster.workitem.v1.MoveSprintItemsInputR\x04bodyB\f\n" +
 	"\n" +
 	"_projectIdB\v\n" +
-	"\t_recordId2\xa8<\n" +
+	"\t_recordId\"\xff\x01\n" +
+	"\x1dUpdateRecordFieldGroupRequest\x12<\n" +
+	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12A\n" +
+	"\brecordId\x18\x02 \x01(\tB \xd2\xf3\x18\x1c:\x0e\x12\bRecordId\x18\x01 \x01b\n" +
+	"WorkItemIdH\x01R\brecordId\x88\x01\x01\x12B\n" +
+	"\x04body\x18\x03 \x01(\v2..aster.workitem.v1.UpdateRecordFieldGroupInputR\x04bodyB\f\n" +
+	"\n" +
+	"_projectIdB\v\n" +
+	"\t_recordId\"\xa7\x01\n" +
+	"\x19QueryRecordHistoryRequest\x12<\n" +
+	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12>\n" +
+	"\x04body\x18\x02 \x01(\v2*.aster.workitem.v1.RecordHistoryQueryInputR\x04bodyB\f\n" +
+	"\n" +
+	"_projectId2\xeb?\n" +
 	"\x12BusinessRecordsAPI\x12~\n" +
 	"\n" +
 	"ListMyWork\x12$.aster.workitem.v1.ListMyWorkRequest\x1a\x1d.aster.workitem.v1.MyWorkPage\"+\xe2\xf3\x18\x0f\n" +
@@ -2701,7 +2826,11 @@ const file_business_workitem_v1_records_proto_rawDesc = "" +
 	"\x0fGetSprintReport\x12).aster.workitem.v1.GetSprintReportRequest\x1a\x1f.aster.workitem.v1.SprintReport\"^\xe2\xf3\x18\x14\n" +
 	"\x0fgetSprintReport\x10\xc8\x01\x82\xd3\xe4\x93\x02@\x12>/open/v1/projects/{projectId}/records/{recordId}/sprint-report\x12\xd0\x01\n" +
 	"\x0fMoveSprintItems\x12).aster.workitem.v1.MoveSprintItemsRequest\x1a(.aster.workitem.v1.MoveSprintItemsResult\"h\xe2\xf3\x18\x14\n" +
-	"\x0fmoveSprintItems\x10\xc8\x01\x82\xd3\xe4\x93\x02J:\x04body\"B/open/v1/projects/{projectId}/records/{recordId}:move-sprint-items\x12\xe4\x01\n" +
+	"\x0fmoveSprintItems\x10\xc8\x01\x82\xd3\xe4\x93\x02J:\x04body\"B/open/v1/projects/{projectId}/records/{recordId}:move-sprint-items\x12\xf2\x01\n" +
+	"\x16UpdateRecordFieldGroup\x120.aster.workitem.v1.UpdateRecordFieldGroupRequest\x1a#.aster.workitem.v1.WorkItemSnapshot\"\x80\x01\xe2\xf3\x18+\n" +
+	"\x16updateRecordFieldGroup\x10\xc8\x012\x0eWorkItemResult\x82\xd3\xe4\x93\x02K:\x04body\"C/open/v1/projects/{projectId}/records/{recordId}:update-field-group\x12\xcb\x01\n" +
+	"\x12QueryRecordHistory\x12,.aster.workitem.v1.QueryRecordHistoryRequest\x1a).aster.workitem.v1.RecordHistoryQueryPage\"\\\xe2\xf3\x18\x17\n" +
+	"\x12queryRecordHistory\x10\xc8\x01\x82\xd3\xe4\x93\x02;:\x04body\"3/open/v1/projects/{projectId}/records:query-history\x12\xe4\x01\n" +
 	"\rArchiveRecord\x12'.aster.workitem.v1.ArchiveRecordRequest\x1a#.aster.workitem.v1.WorkItemSnapshot\"\x84\x01\xe2\xf3\x18:\n" +
 	"\rarchiveRecord\x10\xc8\x01*\x16ScopedWorkItemRevision2\x0eWorkItemResult\x82\xd3\xe4\x93\x02@:\x04body\"8/open/v1/projects/{projectId}/records/{recordId}:archive\x12\xe4\x01\n" +
 	"\rRestoreRecord\x12'.aster.workitem.v1.RestoreRecordRequest\x1a#.aster.workitem.v1.WorkItemSnapshot\"\x84\x01\xe2\xf3\x18:\n" +
@@ -2726,7 +2855,7 @@ func file_business_workitem_v1_records_proto_rawDescGZIP() []byte {
 }
 
 var file_business_workitem_v1_records_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_business_workitem_v1_records_proto_msgTypes = make([]protoimpl.MessageInfo, 39)
+var file_business_workitem_v1_records_proto_msgTypes = make([]protoimpl.MessageInfo, 41)
 var file_business_workitem_v1_records_proto_goTypes = []any{
 	(ListMyWorkRequest_SortKind)(0),                            // 0: aster.workitem.v1.ListMyWorkRequest.SortKind
 	(ListProjectSprintsRequest_StateKind)(0),                   // 1: aster.workitem.v1.ListProjectSprintsRequest.StateKind
@@ -2768,153 +2897,164 @@ var file_business_workitem_v1_records_proto_goTypes = []any{
 	(*ListProjectSprintsRequest)(nil),                          // 37: aster.workitem.v1.ListProjectSprintsRequest
 	(*GetSprintReportRequest)(nil),                             // 38: aster.workitem.v1.GetSprintReportRequest
 	(*MoveSprintItemsRequest)(nil),                             // 39: aster.workitem.v1.MoveSprintItemsRequest
-	(*ReplaceProjectRoleDefaultBindingsRequest_BodyValue)(nil), // 40: aster.workitem.v1.ReplaceProjectRoleDefaultBindingsRequest.BodyValue
-	(*RecordGroupInput)(nil),                                   // 41: aster.workitem.v1.RecordGroupInput
-	(*RecordSelectionInput)(nil),                               // 42: aster.workitem.v1.RecordSelectionInput
-	(*RecordChangeInput)(nil),                                  // 43: aster.workitem.v1.RecordChangeInput
-	(*v1.RecordExportInput)(nil),                               // 44: aster.workitem.v1.RecordExportInput
-	(*RecordBatchInput)(nil),                                   // 45: aster.workitem.v1.RecordBatchInput
-	(*RecordWorkflowMigrationInput)(nil),                       // 46: aster.workitem.v1.RecordWorkflowMigrationInput
-	(*RecordWorkflowMigrationCommit)(nil),                      // 47: aster.workitem.v1.RecordWorkflowMigrationCommit
-	(*RecordRecycleBinRestoreInput)(nil),                       // 48: aster.workitem.v1.RecordRecycleBinRestoreInput
-	(*CopyRecordInput)(nil),                                    // 49: aster.workitem.v1.CopyRecordInput
-	(*v11.ScopedWorkItemRevisionBody)(nil),                     // 50: aster.common.v1.ScopedWorkItemRevisionBody
-	(*RecordTypeChangeInput)(nil),                              // 51: aster.workitem.v1.RecordTypeChangeInput
-	(*RecordTypeChangeCommit)(nil),                             // 52: aster.workitem.v1.RecordTypeChangeCommit
-	(*RecordTerminationInput)(nil),                             // 53: aster.workitem.v1.RecordTerminationInput
-	(*RecordLifecycleInput)(nil),                               // 54: aster.workitem.v1.RecordLifecycleInput
-	(*MoveSprintItemsInput)(nil),                               // 55: aster.workitem.v1.MoveSprintItemsInput
-	(*v1.ProjectRoleDefaultBinding)(nil),                       // 56: aster.workitem.v1.ProjectRoleDefaultBinding
-	(*MyWorkPage)(nil),                                         // 57: aster.workitem.v1.MyWorkPage
-	(*ProjectRoleDefaultBindings)(nil),                         // 58: aster.workitem.v1.ProjectRoleDefaultBindings
-	(*Workspace)(nil),                                          // 59: aster.workitem.v1.Workspace
-	(*RecordGroupResult)(nil),                                  // 60: aster.workitem.v1.RecordGroupResult
-	(*RecordSelection)(nil),                                    // 61: aster.workitem.v1.RecordSelection
-	(*RecordChangePage)(nil),                                   // 62: aster.workitem.v1.RecordChangePage
-	(*RecordExport)(nil),                                       // 63: aster.workitem.v1.RecordExport
-	(*RecordExportList)(nil),                                   // 64: aster.workitem.v1.RecordExportList
-	(*RecordExportDownload)(nil),                               // 65: aster.workitem.v1.RecordExportDownload
-	(*RecordBatch)(nil),                                        // 66: aster.workitem.v1.RecordBatch
-	(*RecordBatchList)(nil),                                    // 67: aster.workitem.v1.RecordBatchList
-	(*RecordBatchRejectionList)(nil),                           // 68: aster.workitem.v1.RecordBatchRejectionList
-	(*RecordWorkflowMigrationPreview)(nil),                     // 69: aster.workitem.v1.RecordWorkflowMigrationPreview
-	(*RecordWorkflowMigrationResult)(nil),                      // 70: aster.workitem.v1.RecordWorkflowMigrationResult
-	(*emptypb.Empty)(nil),                                      // 71: google.protobuf.Empty
-	(*ArchivedRecordPage)(nil),                                 // 72: aster.workitem.v1.ArchivedRecordPage
-	(*RecordRecycleBinPage)(nil),                               // 73: aster.workitem.v1.RecordRecycleBinPage
-	(*RecordRecycleBinEntry)(nil),                              // 74: aster.workitem.v1.RecordRecycleBinEntry
-	(*CopyRecordResult)(nil),                                   // 75: aster.workitem.v1.CopyRecordResult
-	(*RecordTypeChangePreview)(nil),                            // 76: aster.workitem.v1.RecordTypeChangePreview
-	(*v1.WorkItemSnapshot)(nil),                                // 77: aster.workitem.v1.WorkItemSnapshot
-	(*SprintPage)(nil),                                         // 78: aster.workitem.v1.SprintPage
-	(*SprintReport)(nil),                                       // 79: aster.workitem.v1.SprintReport
-	(*MoveSprintItemsResult)(nil),                              // 80: aster.workitem.v1.MoveSprintItemsResult
-	(*RecordHistoryPage)(nil),                                  // 81: aster.workitem.v1.RecordHistoryPage
+	(*UpdateRecordFieldGroupRequest)(nil),                      // 40: aster.workitem.v1.UpdateRecordFieldGroupRequest
+	(*QueryRecordHistoryRequest)(nil),                          // 41: aster.workitem.v1.QueryRecordHistoryRequest
+	(*ReplaceProjectRoleDefaultBindingsRequest_BodyValue)(nil), // 42: aster.workitem.v1.ReplaceProjectRoleDefaultBindingsRequest.BodyValue
+	(*RecordGroupInput)(nil),                                   // 43: aster.workitem.v1.RecordGroupInput
+	(*RecordSelectionInput)(nil),                               // 44: aster.workitem.v1.RecordSelectionInput
+	(*RecordChangeInput)(nil),                                  // 45: aster.workitem.v1.RecordChangeInput
+	(*v1.RecordExportInput)(nil),                               // 46: aster.workitem.v1.RecordExportInput
+	(*RecordBatchInput)(nil),                                   // 47: aster.workitem.v1.RecordBatchInput
+	(*RecordWorkflowMigrationInput)(nil),                       // 48: aster.workitem.v1.RecordWorkflowMigrationInput
+	(*RecordWorkflowMigrationCommit)(nil),                      // 49: aster.workitem.v1.RecordWorkflowMigrationCommit
+	(*RecordRecycleBinRestoreInput)(nil),                       // 50: aster.workitem.v1.RecordRecycleBinRestoreInput
+	(*CopyRecordInput)(nil),                                    // 51: aster.workitem.v1.CopyRecordInput
+	(*v11.ScopedWorkItemRevisionBody)(nil),                     // 52: aster.common.v1.ScopedWorkItemRevisionBody
+	(*RecordTypeChangeInput)(nil),                              // 53: aster.workitem.v1.RecordTypeChangeInput
+	(*RecordTypeChangeCommit)(nil),                             // 54: aster.workitem.v1.RecordTypeChangeCommit
+	(*RecordTerminationInput)(nil),                             // 55: aster.workitem.v1.RecordTerminationInput
+	(*RecordLifecycleInput)(nil),                               // 56: aster.workitem.v1.RecordLifecycleInput
+	(*MoveSprintItemsInput)(nil),                               // 57: aster.workitem.v1.MoveSprintItemsInput
+	(*UpdateRecordFieldGroupInput)(nil),                        // 58: aster.workitem.v1.UpdateRecordFieldGroupInput
+	(*RecordHistoryQueryInput)(nil),                            // 59: aster.workitem.v1.RecordHistoryQueryInput
+	(*v1.ProjectRoleDefaultBinding)(nil),                       // 60: aster.workitem.v1.ProjectRoleDefaultBinding
+	(*MyWorkPage)(nil),                                         // 61: aster.workitem.v1.MyWorkPage
+	(*ProjectRoleDefaultBindings)(nil),                         // 62: aster.workitem.v1.ProjectRoleDefaultBindings
+	(*Workspace)(nil),                                          // 63: aster.workitem.v1.Workspace
+	(*RecordGroupResult)(nil),                                  // 64: aster.workitem.v1.RecordGroupResult
+	(*RecordSelection)(nil),                                    // 65: aster.workitem.v1.RecordSelection
+	(*RecordChangePage)(nil),                                   // 66: aster.workitem.v1.RecordChangePage
+	(*RecordExport)(nil),                                       // 67: aster.workitem.v1.RecordExport
+	(*RecordExportList)(nil),                                   // 68: aster.workitem.v1.RecordExportList
+	(*RecordExportDownload)(nil),                               // 69: aster.workitem.v1.RecordExportDownload
+	(*RecordBatch)(nil),                                        // 70: aster.workitem.v1.RecordBatch
+	(*RecordBatchList)(nil),                                    // 71: aster.workitem.v1.RecordBatchList
+	(*RecordBatchRejectionList)(nil),                           // 72: aster.workitem.v1.RecordBatchRejectionList
+	(*RecordWorkflowMigrationPreview)(nil),                     // 73: aster.workitem.v1.RecordWorkflowMigrationPreview
+	(*RecordWorkflowMigrationResult)(nil),                      // 74: aster.workitem.v1.RecordWorkflowMigrationResult
+	(*emptypb.Empty)(nil),                                      // 75: google.protobuf.Empty
+	(*ArchivedRecordPage)(nil),                                 // 76: aster.workitem.v1.ArchivedRecordPage
+	(*RecordRecycleBinPage)(nil),                               // 77: aster.workitem.v1.RecordRecycleBinPage
+	(*RecordRecycleBinEntry)(nil),                              // 78: aster.workitem.v1.RecordRecycleBinEntry
+	(*CopyRecordResult)(nil),                                   // 79: aster.workitem.v1.CopyRecordResult
+	(*RecordTypeChangePreview)(nil),                            // 80: aster.workitem.v1.RecordTypeChangePreview
+	(*v1.WorkItemSnapshot)(nil),                                // 81: aster.workitem.v1.WorkItemSnapshot
+	(*SprintPage)(nil),                                         // 82: aster.workitem.v1.SprintPage
+	(*SprintReport)(nil),                                       // 83: aster.workitem.v1.SprintReport
+	(*MoveSprintItemsResult)(nil),                              // 84: aster.workitem.v1.MoveSprintItemsResult
+	(*RecordHistoryQueryPage)(nil),                             // 85: aster.workitem.v1.RecordHistoryQueryPage
+	(*RecordHistoryPage)(nil),                                  // 86: aster.workitem.v1.RecordHistoryPage
 }
 var file_business_workitem_v1_records_proto_depIdxs = []int32{
 	0,  // 0: aster.workitem.v1.ListMyWorkRequest.sort:type_name -> aster.workitem.v1.ListMyWorkRequest.SortKind
-	40, // 1: aster.workitem.v1.ReplaceProjectRoleDefaultBindingsRequest.body:type_name -> aster.workitem.v1.ReplaceProjectRoleDefaultBindingsRequest.BodyValue
-	41, // 2: aster.workitem.v1.GroupRecordsRequest.body:type_name -> aster.workitem.v1.RecordGroupInput
-	42, // 3: aster.workitem.v1.SelectRecordsRequest.body:type_name -> aster.workitem.v1.RecordSelectionInput
-	43, // 4: aster.workitem.v1.ListRecordChangesRequest.body:type_name -> aster.workitem.v1.RecordChangeInput
-	44, // 5: aster.workitem.v1.CreateRecordExportRequest.body:type_name -> aster.workitem.v1.RecordExportInput
-	45, // 6: aster.workitem.v1.CreateRecordBatchRequest.body:type_name -> aster.workitem.v1.RecordBatchInput
-	46, // 7: aster.workitem.v1.PreviewRecordWorkflowMigrationRequest.body:type_name -> aster.workitem.v1.RecordWorkflowMigrationInput
-	47, // 8: aster.workitem.v1.ApplyRecordWorkflowMigrationRequest.body:type_name -> aster.workitem.v1.RecordWorkflowMigrationCommit
-	48, // 9: aster.workitem.v1.RestoreRecordFromRecycleBinRequest.body:type_name -> aster.workitem.v1.RecordRecycleBinRestoreInput
-	49, // 10: aster.workitem.v1.CopyRecordRequest.body:type_name -> aster.workitem.v1.CopyRecordInput
-	50, // 11: aster.workitem.v1.ArchiveRecordRequest.body:type_name -> aster.common.v1.ScopedWorkItemRevisionBody
-	50, // 12: aster.workitem.v1.RestoreRecordRequest.body:type_name -> aster.common.v1.ScopedWorkItemRevisionBody
-	51, // 13: aster.workitem.v1.PreviewRecordTypeChangeRequest.body:type_name -> aster.workitem.v1.RecordTypeChangeInput
-	52, // 14: aster.workitem.v1.ChangeRecordTypeRequest.body:type_name -> aster.workitem.v1.RecordTypeChangeCommit
-	53, // 15: aster.workitem.v1.TerminateRecordRequest.body:type_name -> aster.workitem.v1.RecordTerminationInput
-	54, // 16: aster.workitem.v1.ResumeRecordRequest.body:type_name -> aster.workitem.v1.RecordLifecycleInput
-	54, // 17: aster.workitem.v1.FreezeRecordRequest.body:type_name -> aster.workitem.v1.RecordLifecycleInput
-	54, // 18: aster.workitem.v1.UnfreezeRecordRequest.body:type_name -> aster.workitem.v1.RecordLifecycleInput
+	42, // 1: aster.workitem.v1.ReplaceProjectRoleDefaultBindingsRequest.body:type_name -> aster.workitem.v1.ReplaceProjectRoleDefaultBindingsRequest.BodyValue
+	43, // 2: aster.workitem.v1.GroupRecordsRequest.body:type_name -> aster.workitem.v1.RecordGroupInput
+	44, // 3: aster.workitem.v1.SelectRecordsRequest.body:type_name -> aster.workitem.v1.RecordSelectionInput
+	45, // 4: aster.workitem.v1.ListRecordChangesRequest.body:type_name -> aster.workitem.v1.RecordChangeInput
+	46, // 5: aster.workitem.v1.CreateRecordExportRequest.body:type_name -> aster.workitem.v1.RecordExportInput
+	47, // 6: aster.workitem.v1.CreateRecordBatchRequest.body:type_name -> aster.workitem.v1.RecordBatchInput
+	48, // 7: aster.workitem.v1.PreviewRecordWorkflowMigrationRequest.body:type_name -> aster.workitem.v1.RecordWorkflowMigrationInput
+	49, // 8: aster.workitem.v1.ApplyRecordWorkflowMigrationRequest.body:type_name -> aster.workitem.v1.RecordWorkflowMigrationCommit
+	50, // 9: aster.workitem.v1.RestoreRecordFromRecycleBinRequest.body:type_name -> aster.workitem.v1.RecordRecycleBinRestoreInput
+	51, // 10: aster.workitem.v1.CopyRecordRequest.body:type_name -> aster.workitem.v1.CopyRecordInput
+	52, // 11: aster.workitem.v1.ArchiveRecordRequest.body:type_name -> aster.common.v1.ScopedWorkItemRevisionBody
+	52, // 12: aster.workitem.v1.RestoreRecordRequest.body:type_name -> aster.common.v1.ScopedWorkItemRevisionBody
+	53, // 13: aster.workitem.v1.PreviewRecordTypeChangeRequest.body:type_name -> aster.workitem.v1.RecordTypeChangeInput
+	54, // 14: aster.workitem.v1.ChangeRecordTypeRequest.body:type_name -> aster.workitem.v1.RecordTypeChangeCommit
+	55, // 15: aster.workitem.v1.TerminateRecordRequest.body:type_name -> aster.workitem.v1.RecordTerminationInput
+	56, // 16: aster.workitem.v1.ResumeRecordRequest.body:type_name -> aster.workitem.v1.RecordLifecycleInput
+	56, // 17: aster.workitem.v1.FreezeRecordRequest.body:type_name -> aster.workitem.v1.RecordLifecycleInput
+	56, // 18: aster.workitem.v1.UnfreezeRecordRequest.body:type_name -> aster.workitem.v1.RecordLifecycleInput
 	1,  // 19: aster.workitem.v1.ListProjectSprintsRequest.state:type_name -> aster.workitem.v1.ListProjectSprintsRequest.StateKind
-	55, // 20: aster.workitem.v1.MoveSprintItemsRequest.body:type_name -> aster.workitem.v1.MoveSprintItemsInput
-	56, // 21: aster.workitem.v1.ReplaceProjectRoleDefaultBindingsRequest.BodyValue.bindings:type_name -> aster.workitem.v1.ProjectRoleDefaultBinding
-	2,  // 22: aster.workitem.v1.BusinessRecordsAPI.ListMyWork:input_type -> aster.workitem.v1.ListMyWorkRequest
-	3,  // 23: aster.workitem.v1.BusinessRecordsAPI.GetProjectRoleDefaultBindings:input_type -> aster.workitem.v1.GetProjectRoleDefaultBindingsRequest
-	4,  // 24: aster.workitem.v1.BusinessRecordsAPI.ReplaceProjectRoleDefaultBindings:input_type -> aster.workitem.v1.ReplaceProjectRoleDefaultBindingsRequest
-	5,  // 25: aster.workitem.v1.BusinessRecordsAPI.GetProjectWorkspace:input_type -> aster.workitem.v1.GetProjectWorkspaceRequest
-	6,  // 26: aster.workitem.v1.BusinessRecordsAPI.GroupRecords:input_type -> aster.workitem.v1.GroupRecordsRequest
-	7,  // 27: aster.workitem.v1.BusinessRecordsAPI.SelectRecords:input_type -> aster.workitem.v1.SelectRecordsRequest
-	8,  // 28: aster.workitem.v1.BusinessRecordsAPI.ListRecordChanges:input_type -> aster.workitem.v1.ListRecordChangesRequest
-	9,  // 29: aster.workitem.v1.BusinessRecordsAPI.CreateRecordExport:input_type -> aster.workitem.v1.CreateRecordExportRequest
-	10, // 30: aster.workitem.v1.BusinessRecordsAPI.ListRecordExports:input_type -> aster.workitem.v1.ListRecordExportsRequest
-	11, // 31: aster.workitem.v1.BusinessRecordsAPI.GetRecordExport:input_type -> aster.workitem.v1.GetRecordExportRequest
-	12, // 32: aster.workitem.v1.BusinessRecordsAPI.CancelRecordExport:input_type -> aster.workitem.v1.CancelRecordExportRequest
-	13, // 33: aster.workitem.v1.BusinessRecordsAPI.DownloadRecordExport:input_type -> aster.workitem.v1.DownloadRecordExportRequest
-	14, // 34: aster.workitem.v1.BusinessRecordsAPI.CreateRecordBatch:input_type -> aster.workitem.v1.CreateRecordBatchRequest
-	15, // 35: aster.workitem.v1.BusinessRecordsAPI.ListRecordBatches:input_type -> aster.workitem.v1.ListRecordBatchesRequest
-	16, // 36: aster.workitem.v1.BusinessRecordsAPI.GetRecordBatch:input_type -> aster.workitem.v1.GetRecordBatchRequest
-	17, // 37: aster.workitem.v1.BusinessRecordsAPI.ListRecordBatchRejections:input_type -> aster.workitem.v1.ListRecordBatchRejectionsRequest
-	18, // 38: aster.workitem.v1.BusinessRecordsAPI.CancelRecordBatch:input_type -> aster.workitem.v1.CancelRecordBatchRequest
-	19, // 39: aster.workitem.v1.BusinessRecordsAPI.PreviewRecordWorkflowMigration:input_type -> aster.workitem.v1.PreviewRecordWorkflowMigrationRequest
-	20, // 40: aster.workitem.v1.BusinessRecordsAPI.ApplyRecordWorkflowMigration:input_type -> aster.workitem.v1.ApplyRecordWorkflowMigrationRequest
-	21, // 41: aster.workitem.v1.BusinessRecordsAPI.DeleteRecord:input_type -> aster.workitem.v1.DeleteRecordRequest
-	22, // 42: aster.workitem.v1.BusinessRecordsAPI.ListArchivedRecords:input_type -> aster.workitem.v1.ListArchivedRecordsRequest
-	23, // 43: aster.workitem.v1.BusinessRecordsAPI.ListRecordRecycleBin:input_type -> aster.workitem.v1.ListRecordRecycleBinRequest
-	24, // 44: aster.workitem.v1.BusinessRecordsAPI.RestoreRecordFromRecycleBin:input_type -> aster.workitem.v1.RestoreRecordFromRecycleBinRequest
-	25, // 45: aster.workitem.v1.BusinessRecordsAPI.CopyRecord:input_type -> aster.workitem.v1.CopyRecordRequest
-	31, // 46: aster.workitem.v1.BusinessRecordsAPI.PreviewRecordTypeChange:input_type -> aster.workitem.v1.PreviewRecordTypeChangeRequest
-	32, // 47: aster.workitem.v1.BusinessRecordsAPI.ChangeRecordType:input_type -> aster.workitem.v1.ChangeRecordTypeRequest
-	33, // 48: aster.workitem.v1.BusinessRecordsAPI.TerminateRecord:input_type -> aster.workitem.v1.TerminateRecordRequest
-	34, // 49: aster.workitem.v1.BusinessRecordsAPI.ResumeRecord:input_type -> aster.workitem.v1.ResumeRecordRequest
-	35, // 50: aster.workitem.v1.BusinessRecordsAPI.FreezeRecord:input_type -> aster.workitem.v1.FreezeRecordRequest
-	36, // 51: aster.workitem.v1.BusinessRecordsAPI.UnfreezeRecord:input_type -> aster.workitem.v1.UnfreezeRecordRequest
-	37, // 52: aster.workitem.v1.BusinessRecordsAPI.ListProjectSprints:input_type -> aster.workitem.v1.ListProjectSprintsRequest
-	38, // 53: aster.workitem.v1.BusinessRecordsAPI.GetSprintReport:input_type -> aster.workitem.v1.GetSprintReportRequest
-	39, // 54: aster.workitem.v1.BusinessRecordsAPI.MoveSprintItems:input_type -> aster.workitem.v1.MoveSprintItemsRequest
-	26, // 55: aster.workitem.v1.BusinessRecordsAPI.ArchiveRecord:input_type -> aster.workitem.v1.ArchiveRecordRequest
-	27, // 56: aster.workitem.v1.BusinessRecordsAPI.RestoreRecord:input_type -> aster.workitem.v1.RestoreRecordRequest
-	28, // 57: aster.workitem.v1.BusinessRecordsAPI.ListRecordHistory:input_type -> aster.workitem.v1.ListRecordHistoryRequest
-	29, // 58: aster.workitem.v1.BusinessRecordsAPI.FollowWorkItem:input_type -> aster.workitem.v1.FollowWorkItemRequest
-	30, // 59: aster.workitem.v1.BusinessRecordsAPI.UnfollowWorkItem:input_type -> aster.workitem.v1.UnfollowWorkItemRequest
-	57, // 60: aster.workitem.v1.BusinessRecordsAPI.ListMyWork:output_type -> aster.workitem.v1.MyWorkPage
-	58, // 61: aster.workitem.v1.BusinessRecordsAPI.GetProjectRoleDefaultBindings:output_type -> aster.workitem.v1.ProjectRoleDefaultBindings
-	58, // 62: aster.workitem.v1.BusinessRecordsAPI.ReplaceProjectRoleDefaultBindings:output_type -> aster.workitem.v1.ProjectRoleDefaultBindings
-	59, // 63: aster.workitem.v1.BusinessRecordsAPI.GetProjectWorkspace:output_type -> aster.workitem.v1.Workspace
-	60, // 64: aster.workitem.v1.BusinessRecordsAPI.GroupRecords:output_type -> aster.workitem.v1.RecordGroupResult
-	61, // 65: aster.workitem.v1.BusinessRecordsAPI.SelectRecords:output_type -> aster.workitem.v1.RecordSelection
-	62, // 66: aster.workitem.v1.BusinessRecordsAPI.ListRecordChanges:output_type -> aster.workitem.v1.RecordChangePage
-	63, // 67: aster.workitem.v1.BusinessRecordsAPI.CreateRecordExport:output_type -> aster.workitem.v1.RecordExport
-	64, // 68: aster.workitem.v1.BusinessRecordsAPI.ListRecordExports:output_type -> aster.workitem.v1.RecordExportList
-	63, // 69: aster.workitem.v1.BusinessRecordsAPI.GetRecordExport:output_type -> aster.workitem.v1.RecordExport
-	63, // 70: aster.workitem.v1.BusinessRecordsAPI.CancelRecordExport:output_type -> aster.workitem.v1.RecordExport
-	65, // 71: aster.workitem.v1.BusinessRecordsAPI.DownloadRecordExport:output_type -> aster.workitem.v1.RecordExportDownload
-	66, // 72: aster.workitem.v1.BusinessRecordsAPI.CreateRecordBatch:output_type -> aster.workitem.v1.RecordBatch
-	67, // 73: aster.workitem.v1.BusinessRecordsAPI.ListRecordBatches:output_type -> aster.workitem.v1.RecordBatchList
-	66, // 74: aster.workitem.v1.BusinessRecordsAPI.GetRecordBatch:output_type -> aster.workitem.v1.RecordBatch
-	68, // 75: aster.workitem.v1.BusinessRecordsAPI.ListRecordBatchRejections:output_type -> aster.workitem.v1.RecordBatchRejectionList
-	66, // 76: aster.workitem.v1.BusinessRecordsAPI.CancelRecordBatch:output_type -> aster.workitem.v1.RecordBatch
-	69, // 77: aster.workitem.v1.BusinessRecordsAPI.PreviewRecordWorkflowMigration:output_type -> aster.workitem.v1.RecordWorkflowMigrationPreview
-	70, // 78: aster.workitem.v1.BusinessRecordsAPI.ApplyRecordWorkflowMigration:output_type -> aster.workitem.v1.RecordWorkflowMigrationResult
-	71, // 79: aster.workitem.v1.BusinessRecordsAPI.DeleteRecord:output_type -> google.protobuf.Empty
-	72, // 80: aster.workitem.v1.BusinessRecordsAPI.ListArchivedRecords:output_type -> aster.workitem.v1.ArchivedRecordPage
-	73, // 81: aster.workitem.v1.BusinessRecordsAPI.ListRecordRecycleBin:output_type -> aster.workitem.v1.RecordRecycleBinPage
-	74, // 82: aster.workitem.v1.BusinessRecordsAPI.RestoreRecordFromRecycleBin:output_type -> aster.workitem.v1.RecordRecycleBinEntry
-	75, // 83: aster.workitem.v1.BusinessRecordsAPI.CopyRecord:output_type -> aster.workitem.v1.CopyRecordResult
-	76, // 84: aster.workitem.v1.BusinessRecordsAPI.PreviewRecordTypeChange:output_type -> aster.workitem.v1.RecordTypeChangePreview
-	77, // 85: aster.workitem.v1.BusinessRecordsAPI.ChangeRecordType:output_type -> aster.workitem.v1.WorkItemSnapshot
-	77, // 86: aster.workitem.v1.BusinessRecordsAPI.TerminateRecord:output_type -> aster.workitem.v1.WorkItemSnapshot
-	77, // 87: aster.workitem.v1.BusinessRecordsAPI.ResumeRecord:output_type -> aster.workitem.v1.WorkItemSnapshot
-	77, // 88: aster.workitem.v1.BusinessRecordsAPI.FreezeRecord:output_type -> aster.workitem.v1.WorkItemSnapshot
-	77, // 89: aster.workitem.v1.BusinessRecordsAPI.UnfreezeRecord:output_type -> aster.workitem.v1.WorkItemSnapshot
-	78, // 90: aster.workitem.v1.BusinessRecordsAPI.ListProjectSprints:output_type -> aster.workitem.v1.SprintPage
-	79, // 91: aster.workitem.v1.BusinessRecordsAPI.GetSprintReport:output_type -> aster.workitem.v1.SprintReport
-	80, // 92: aster.workitem.v1.BusinessRecordsAPI.MoveSprintItems:output_type -> aster.workitem.v1.MoveSprintItemsResult
-	77, // 93: aster.workitem.v1.BusinessRecordsAPI.ArchiveRecord:output_type -> aster.workitem.v1.WorkItemSnapshot
-	77, // 94: aster.workitem.v1.BusinessRecordsAPI.RestoreRecord:output_type -> aster.workitem.v1.WorkItemSnapshot
-	81, // 95: aster.workitem.v1.BusinessRecordsAPI.ListRecordHistory:output_type -> aster.workitem.v1.RecordHistoryPage
-	71, // 96: aster.workitem.v1.BusinessRecordsAPI.FollowWorkItem:output_type -> google.protobuf.Empty
-	71, // 97: aster.workitem.v1.BusinessRecordsAPI.UnfollowWorkItem:output_type -> google.protobuf.Empty
-	60, // [60:98] is the sub-list for method output_type
-	22, // [22:60] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	57, // 20: aster.workitem.v1.MoveSprintItemsRequest.body:type_name -> aster.workitem.v1.MoveSprintItemsInput
+	58, // 21: aster.workitem.v1.UpdateRecordFieldGroupRequest.body:type_name -> aster.workitem.v1.UpdateRecordFieldGroupInput
+	59, // 22: aster.workitem.v1.QueryRecordHistoryRequest.body:type_name -> aster.workitem.v1.RecordHistoryQueryInput
+	60, // 23: aster.workitem.v1.ReplaceProjectRoleDefaultBindingsRequest.BodyValue.bindings:type_name -> aster.workitem.v1.ProjectRoleDefaultBinding
+	2,  // 24: aster.workitem.v1.BusinessRecordsAPI.ListMyWork:input_type -> aster.workitem.v1.ListMyWorkRequest
+	3,  // 25: aster.workitem.v1.BusinessRecordsAPI.GetProjectRoleDefaultBindings:input_type -> aster.workitem.v1.GetProjectRoleDefaultBindingsRequest
+	4,  // 26: aster.workitem.v1.BusinessRecordsAPI.ReplaceProjectRoleDefaultBindings:input_type -> aster.workitem.v1.ReplaceProjectRoleDefaultBindingsRequest
+	5,  // 27: aster.workitem.v1.BusinessRecordsAPI.GetProjectWorkspace:input_type -> aster.workitem.v1.GetProjectWorkspaceRequest
+	6,  // 28: aster.workitem.v1.BusinessRecordsAPI.GroupRecords:input_type -> aster.workitem.v1.GroupRecordsRequest
+	7,  // 29: aster.workitem.v1.BusinessRecordsAPI.SelectRecords:input_type -> aster.workitem.v1.SelectRecordsRequest
+	8,  // 30: aster.workitem.v1.BusinessRecordsAPI.ListRecordChanges:input_type -> aster.workitem.v1.ListRecordChangesRequest
+	9,  // 31: aster.workitem.v1.BusinessRecordsAPI.CreateRecordExport:input_type -> aster.workitem.v1.CreateRecordExportRequest
+	10, // 32: aster.workitem.v1.BusinessRecordsAPI.ListRecordExports:input_type -> aster.workitem.v1.ListRecordExportsRequest
+	11, // 33: aster.workitem.v1.BusinessRecordsAPI.GetRecordExport:input_type -> aster.workitem.v1.GetRecordExportRequest
+	12, // 34: aster.workitem.v1.BusinessRecordsAPI.CancelRecordExport:input_type -> aster.workitem.v1.CancelRecordExportRequest
+	13, // 35: aster.workitem.v1.BusinessRecordsAPI.DownloadRecordExport:input_type -> aster.workitem.v1.DownloadRecordExportRequest
+	14, // 36: aster.workitem.v1.BusinessRecordsAPI.CreateRecordBatch:input_type -> aster.workitem.v1.CreateRecordBatchRequest
+	15, // 37: aster.workitem.v1.BusinessRecordsAPI.ListRecordBatches:input_type -> aster.workitem.v1.ListRecordBatchesRequest
+	16, // 38: aster.workitem.v1.BusinessRecordsAPI.GetRecordBatch:input_type -> aster.workitem.v1.GetRecordBatchRequest
+	17, // 39: aster.workitem.v1.BusinessRecordsAPI.ListRecordBatchRejections:input_type -> aster.workitem.v1.ListRecordBatchRejectionsRequest
+	18, // 40: aster.workitem.v1.BusinessRecordsAPI.CancelRecordBatch:input_type -> aster.workitem.v1.CancelRecordBatchRequest
+	19, // 41: aster.workitem.v1.BusinessRecordsAPI.PreviewRecordWorkflowMigration:input_type -> aster.workitem.v1.PreviewRecordWorkflowMigrationRequest
+	20, // 42: aster.workitem.v1.BusinessRecordsAPI.ApplyRecordWorkflowMigration:input_type -> aster.workitem.v1.ApplyRecordWorkflowMigrationRequest
+	21, // 43: aster.workitem.v1.BusinessRecordsAPI.DeleteRecord:input_type -> aster.workitem.v1.DeleteRecordRequest
+	22, // 44: aster.workitem.v1.BusinessRecordsAPI.ListArchivedRecords:input_type -> aster.workitem.v1.ListArchivedRecordsRequest
+	23, // 45: aster.workitem.v1.BusinessRecordsAPI.ListRecordRecycleBin:input_type -> aster.workitem.v1.ListRecordRecycleBinRequest
+	24, // 46: aster.workitem.v1.BusinessRecordsAPI.RestoreRecordFromRecycleBin:input_type -> aster.workitem.v1.RestoreRecordFromRecycleBinRequest
+	25, // 47: aster.workitem.v1.BusinessRecordsAPI.CopyRecord:input_type -> aster.workitem.v1.CopyRecordRequest
+	31, // 48: aster.workitem.v1.BusinessRecordsAPI.PreviewRecordTypeChange:input_type -> aster.workitem.v1.PreviewRecordTypeChangeRequest
+	32, // 49: aster.workitem.v1.BusinessRecordsAPI.ChangeRecordType:input_type -> aster.workitem.v1.ChangeRecordTypeRequest
+	33, // 50: aster.workitem.v1.BusinessRecordsAPI.TerminateRecord:input_type -> aster.workitem.v1.TerminateRecordRequest
+	34, // 51: aster.workitem.v1.BusinessRecordsAPI.ResumeRecord:input_type -> aster.workitem.v1.ResumeRecordRequest
+	35, // 52: aster.workitem.v1.BusinessRecordsAPI.FreezeRecord:input_type -> aster.workitem.v1.FreezeRecordRequest
+	36, // 53: aster.workitem.v1.BusinessRecordsAPI.UnfreezeRecord:input_type -> aster.workitem.v1.UnfreezeRecordRequest
+	37, // 54: aster.workitem.v1.BusinessRecordsAPI.ListProjectSprints:input_type -> aster.workitem.v1.ListProjectSprintsRequest
+	38, // 55: aster.workitem.v1.BusinessRecordsAPI.GetSprintReport:input_type -> aster.workitem.v1.GetSprintReportRequest
+	39, // 56: aster.workitem.v1.BusinessRecordsAPI.MoveSprintItems:input_type -> aster.workitem.v1.MoveSprintItemsRequest
+	40, // 57: aster.workitem.v1.BusinessRecordsAPI.UpdateRecordFieldGroup:input_type -> aster.workitem.v1.UpdateRecordFieldGroupRequest
+	41, // 58: aster.workitem.v1.BusinessRecordsAPI.QueryRecordHistory:input_type -> aster.workitem.v1.QueryRecordHistoryRequest
+	26, // 59: aster.workitem.v1.BusinessRecordsAPI.ArchiveRecord:input_type -> aster.workitem.v1.ArchiveRecordRequest
+	27, // 60: aster.workitem.v1.BusinessRecordsAPI.RestoreRecord:input_type -> aster.workitem.v1.RestoreRecordRequest
+	28, // 61: aster.workitem.v1.BusinessRecordsAPI.ListRecordHistory:input_type -> aster.workitem.v1.ListRecordHistoryRequest
+	29, // 62: aster.workitem.v1.BusinessRecordsAPI.FollowWorkItem:input_type -> aster.workitem.v1.FollowWorkItemRequest
+	30, // 63: aster.workitem.v1.BusinessRecordsAPI.UnfollowWorkItem:input_type -> aster.workitem.v1.UnfollowWorkItemRequest
+	61, // 64: aster.workitem.v1.BusinessRecordsAPI.ListMyWork:output_type -> aster.workitem.v1.MyWorkPage
+	62, // 65: aster.workitem.v1.BusinessRecordsAPI.GetProjectRoleDefaultBindings:output_type -> aster.workitem.v1.ProjectRoleDefaultBindings
+	62, // 66: aster.workitem.v1.BusinessRecordsAPI.ReplaceProjectRoleDefaultBindings:output_type -> aster.workitem.v1.ProjectRoleDefaultBindings
+	63, // 67: aster.workitem.v1.BusinessRecordsAPI.GetProjectWorkspace:output_type -> aster.workitem.v1.Workspace
+	64, // 68: aster.workitem.v1.BusinessRecordsAPI.GroupRecords:output_type -> aster.workitem.v1.RecordGroupResult
+	65, // 69: aster.workitem.v1.BusinessRecordsAPI.SelectRecords:output_type -> aster.workitem.v1.RecordSelection
+	66, // 70: aster.workitem.v1.BusinessRecordsAPI.ListRecordChanges:output_type -> aster.workitem.v1.RecordChangePage
+	67, // 71: aster.workitem.v1.BusinessRecordsAPI.CreateRecordExport:output_type -> aster.workitem.v1.RecordExport
+	68, // 72: aster.workitem.v1.BusinessRecordsAPI.ListRecordExports:output_type -> aster.workitem.v1.RecordExportList
+	67, // 73: aster.workitem.v1.BusinessRecordsAPI.GetRecordExport:output_type -> aster.workitem.v1.RecordExport
+	67, // 74: aster.workitem.v1.BusinessRecordsAPI.CancelRecordExport:output_type -> aster.workitem.v1.RecordExport
+	69, // 75: aster.workitem.v1.BusinessRecordsAPI.DownloadRecordExport:output_type -> aster.workitem.v1.RecordExportDownload
+	70, // 76: aster.workitem.v1.BusinessRecordsAPI.CreateRecordBatch:output_type -> aster.workitem.v1.RecordBatch
+	71, // 77: aster.workitem.v1.BusinessRecordsAPI.ListRecordBatches:output_type -> aster.workitem.v1.RecordBatchList
+	70, // 78: aster.workitem.v1.BusinessRecordsAPI.GetRecordBatch:output_type -> aster.workitem.v1.RecordBatch
+	72, // 79: aster.workitem.v1.BusinessRecordsAPI.ListRecordBatchRejections:output_type -> aster.workitem.v1.RecordBatchRejectionList
+	70, // 80: aster.workitem.v1.BusinessRecordsAPI.CancelRecordBatch:output_type -> aster.workitem.v1.RecordBatch
+	73, // 81: aster.workitem.v1.BusinessRecordsAPI.PreviewRecordWorkflowMigration:output_type -> aster.workitem.v1.RecordWorkflowMigrationPreview
+	74, // 82: aster.workitem.v1.BusinessRecordsAPI.ApplyRecordWorkflowMigration:output_type -> aster.workitem.v1.RecordWorkflowMigrationResult
+	75, // 83: aster.workitem.v1.BusinessRecordsAPI.DeleteRecord:output_type -> google.protobuf.Empty
+	76, // 84: aster.workitem.v1.BusinessRecordsAPI.ListArchivedRecords:output_type -> aster.workitem.v1.ArchivedRecordPage
+	77, // 85: aster.workitem.v1.BusinessRecordsAPI.ListRecordRecycleBin:output_type -> aster.workitem.v1.RecordRecycleBinPage
+	78, // 86: aster.workitem.v1.BusinessRecordsAPI.RestoreRecordFromRecycleBin:output_type -> aster.workitem.v1.RecordRecycleBinEntry
+	79, // 87: aster.workitem.v1.BusinessRecordsAPI.CopyRecord:output_type -> aster.workitem.v1.CopyRecordResult
+	80, // 88: aster.workitem.v1.BusinessRecordsAPI.PreviewRecordTypeChange:output_type -> aster.workitem.v1.RecordTypeChangePreview
+	81, // 89: aster.workitem.v1.BusinessRecordsAPI.ChangeRecordType:output_type -> aster.workitem.v1.WorkItemSnapshot
+	81, // 90: aster.workitem.v1.BusinessRecordsAPI.TerminateRecord:output_type -> aster.workitem.v1.WorkItemSnapshot
+	81, // 91: aster.workitem.v1.BusinessRecordsAPI.ResumeRecord:output_type -> aster.workitem.v1.WorkItemSnapshot
+	81, // 92: aster.workitem.v1.BusinessRecordsAPI.FreezeRecord:output_type -> aster.workitem.v1.WorkItemSnapshot
+	81, // 93: aster.workitem.v1.BusinessRecordsAPI.UnfreezeRecord:output_type -> aster.workitem.v1.WorkItemSnapshot
+	82, // 94: aster.workitem.v1.BusinessRecordsAPI.ListProjectSprints:output_type -> aster.workitem.v1.SprintPage
+	83, // 95: aster.workitem.v1.BusinessRecordsAPI.GetSprintReport:output_type -> aster.workitem.v1.SprintReport
+	84, // 96: aster.workitem.v1.BusinessRecordsAPI.MoveSprintItems:output_type -> aster.workitem.v1.MoveSprintItemsResult
+	81, // 97: aster.workitem.v1.BusinessRecordsAPI.UpdateRecordFieldGroup:output_type -> aster.workitem.v1.WorkItemSnapshot
+	85, // 98: aster.workitem.v1.BusinessRecordsAPI.QueryRecordHistory:output_type -> aster.workitem.v1.RecordHistoryQueryPage
+	81, // 99: aster.workitem.v1.BusinessRecordsAPI.ArchiveRecord:output_type -> aster.workitem.v1.WorkItemSnapshot
+	81, // 100: aster.workitem.v1.BusinessRecordsAPI.RestoreRecord:output_type -> aster.workitem.v1.WorkItemSnapshot
+	86, // 101: aster.workitem.v1.BusinessRecordsAPI.ListRecordHistory:output_type -> aster.workitem.v1.RecordHistoryPage
+	75, // 102: aster.workitem.v1.BusinessRecordsAPI.FollowWorkItem:output_type -> google.protobuf.Empty
+	75, // 103: aster.workitem.v1.BusinessRecordsAPI.UnfollowWorkItem:output_type -> google.protobuf.Empty
+	64, // [64:104] is the sub-list for method output_type
+	24, // [24:64] is the sub-list for method input_type
+	24, // [24:24] is the sub-list for extension type_name
+	24, // [24:24] is the sub-list for extension extendee
+	0,  // [0:24] is the sub-list for field type_name
 }
 
 func init() { file_business_workitem_v1_records_proto_init() }
@@ -2962,13 +3102,15 @@ func file_business_workitem_v1_records_proto_init() {
 	file_business_workitem_v1_records_proto_msgTypes[36].OneofWrappers = []any{}
 	file_business_workitem_v1_records_proto_msgTypes[37].OneofWrappers = []any{}
 	file_business_workitem_v1_records_proto_msgTypes[38].OneofWrappers = []any{}
+	file_business_workitem_v1_records_proto_msgTypes[39].OneofWrappers = []any{}
+	file_business_workitem_v1_records_proto_msgTypes[40].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_business_workitem_v1_records_proto_rawDesc), len(file_business_workitem_v1_records_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   39,
+			NumMessages:   41,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
