@@ -224,6 +224,7 @@ message MemberFollowedWorkItemNotification {
     EVENT_TYPE_WORK_ITEM_RESTORED = 10 [(aster.common.v1.spelling) = "work_item.restored"];
     EVENT_TYPE_WORK_ITEM_DELETED = 11 [(aster.common.v1.spelling) = "work_item.deleted"];
     EVENT_TYPE_WORK_ITEM_RECOVERED = 12 [(aster.common.v1.spelling) = "work_item.recovered"];
+    EVENT_TYPE_WORK_ITEM_TYPE_CHANGED = 13 [(aster.common.v1.spelling) = "work_item.type_changed"];
   }
 
   optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];

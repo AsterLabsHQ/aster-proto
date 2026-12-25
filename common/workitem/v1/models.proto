@@ -262,6 +262,7 @@ message RecordForm {
     LIFECYCLE_ACTION_ARCHIVE = 1 [(aster.common.v1.spelling) = "archive"];
     LIFECYCLE_ACTION_UNARCHIVE = 2 [(aster.common.v1.spelling) = "unarchive"];
     LIFECYCLE_ACTION_DELETE = 3 [(aster.common.v1.spelling) = "delete"];
+    LIFECYCLE_ACTION_CHANGE_TYPE = 4 [(aster.common.v1.spelling) = "changeType"];
   }
 
   enum ContextKind {

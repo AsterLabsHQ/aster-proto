@@ -1382,5 +1382,87 @@
     "success": {
       "description": "The member no longer follows the work item."
     }
+  },
+  "previewRecordTypeChange": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Preview another type for a work item",
+    "description": "Shows what a change of the type within the project keeps and loses. ID, code, title, comments, history, followers and work time always stay. An option of a select field stays when the target field has the same ID or label. A link stays when the target type has a relation with the same name, direction and other type.\nThe caller needs the rights to update the item and to create the target type. 409 type_change_requires_administrator means that the change concerns data that the caller cannot read or write.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
+      "415": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "What would happen. A change that is not possible is blocked and has issues.",
+      "headers": {
+        "X-Request-ID": {
+          "$ref": "#/components/headers/RequestId"
+        }
+      }
+    }
+  },
+  "changeRecordType": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Change the type of a work item",
+    "description": "Applies the previewed change with one event, work_item.type_changed. 409 stale_workflow_migration_preview means that something changed since the preview, and 409 stale_revision that the item changed. A blocked change answers 409 with the code of the first issue of the preview, for example record_type_change_has_plan, record_type_change_bound_task or record_type_change_has_cross_space_links. Callers who are not administrators get record_type_change_blocked for all dependencies of the item, because the reason could reveal hidden data.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
+      "415": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The item with its new type.",
+      "headers": {
+        "X-Request-ID": {
+          "$ref": "#/components/headers/RequestId"
+        }
+      }
+    }
   }
 }

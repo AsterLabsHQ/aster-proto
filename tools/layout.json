@@ -2127,7 +2127,13 @@
       "AgentToolRequest",
       "AgentToolResponse",
       "AgentToolCallId",
-      "AgentToolProtocolError"
+      "AgentToolProtocolError",
+      "RecordTypeChangeFieldMapping",
+      "RecordTypeChangeInput",
+      "RecordTypeChangeCommit",
+      "RecordTypeChangeFieldResult",
+      "RecordTypeChangeDroppedLink",
+      "RecordTypeChangePreview"
     ]
   },
   "api/workitem/v1/agent_tools.proto": {
@@ -2367,6 +2373,8 @@
       "ListRecordRecycleBin",
       "RestoreRecordFromRecycleBin",
       "CopyRecord",
+      "PreviewRecordTypeChange",
+      "ChangeRecordType",
       "ArchiveRecord",
       "RestoreRecord",
       "ListRecordHistory",
@@ -2413,7 +2421,9 @@
       "RestoreRecordRequest",
       "ListRecordHistoryRequest",
       "FollowWorkItemRequest",
-      "UnfollowWorkItemRequest"
+      "UnfollowWorkItemRequest",
+      "PreviewRecordTypeChangeRequest",
+      "ChangeRecordTypeRequest"
     ]
   },
   "api/workitem/v1/relations.proto": {

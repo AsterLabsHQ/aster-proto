@@ -109,6 +109,14 @@ service BusinessRecordsAPI {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:copy" body: "body" };
     option (aster.common.v1.operation) = { id: "copyRecord" status: 201 };
   }
+  rpc PreviewRecordTypeChange(PreviewRecordTypeChangeRequest) returns (RecordTypeChangePreview) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:preview-type-change" body: "body" };
+    option (aster.common.v1.operation) = { id: "previewRecordTypeChange" status: 200 };
+  }
+  rpc ChangeRecordType(ChangeRecordTypeRequest) returns (WorkItemSnapshot) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:change-type" body: "body" };
+    option (aster.common.v1.operation) = { id: "changeRecordType" status: 200 response_component: "WorkItemResult" };
+  }
   rpc ArchiveRecord(ArchiveRecordRequest) returns (WorkItemSnapshot) {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:archive" body: "body" };
     option (aster.common.v1.operation) = { id: "archiveRecord" status: 200 request_component: "ScopedWorkItemRevision" response_component: "WorkItemResult" };
@@ -298,4 +306,16 @@ message UnfollowWorkItemRequest {
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
   optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
   optional string memberId = 3 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true description: "Specify me for the current member. A project administrator may specify another project member's ID." } alias: "Id" }];
+}
+
+message PreviewRecordTypeChangeRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  RecordTypeChangeInput body = 3;
+}
+
+message ChangeRecordTypeRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  RecordTypeChangeCommit body = 3;
 }
