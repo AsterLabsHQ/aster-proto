@@ -425,6 +425,7 @@ message ProjectField {
   CompoundFieldChildren children = 8;
   CompoundFieldLayout compoundLayout = 9;
   FieldFormula formula = 10;
+  NumberFormat numberFormat = 11 [(aster.common.v1.member) = { description: "For number fields and formulas with a number result." }];
 }
 
 message ProjectFieldBinding {
@@ -628,6 +629,7 @@ message ProjectWorkflowNode {
   optional int64 baseDurationWorkdays = 20 [(aster.common.v1.member) = { rules: "{\"minimum\":1,\"maximum\":366}" }];
   repeated Id returnToNodeIds = 21 [(aster.common.v1.member) = { rules: "{\"maxItems\":50,\"uniqueItems\":true}" }];
   ProjectNodeConclusion conclusion = 22 [(aster.common.v1.member) = { description: "Optional review conclusions for a manual node. A linked node resource's conclusion is authoritative." }];
+  optional string completionTips = 23 [(aster.common.v1.member) = { description: "Plain text to show to a person before they complete the node. Not for automatic nodes." rules: "{\"maxLength\":1000}" }];
 }
 
 message NodeAssigneeDefaults {

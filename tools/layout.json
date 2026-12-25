@@ -101,6 +101,7 @@
       "FieldOption",
       "FieldHelpLinks",
       "FieldHelpLink",
+      "NumberFormat",
       "Field",
       "RecordType",
       "Workflow",

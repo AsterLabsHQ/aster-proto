@@ -503,6 +503,8 @@ message FieldOption {
   optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
   optional string label = 2 [(aster.common.v1.member) = { required: 2 }];
   optional ColorKind color = 3 [(aster.common.v1.member) = { description: "A named color, so that every client can pick shades that fit its theme. Absent when no color was chosen." }];
+  optional bool disabled = 4 [(aster.common.v1.member) = { description: "Cannot be chosen any more. Work items that have the option keep it. The options below a disabled one are disabled too." rules: "{\"default\":false}" }];
+  optional string parentId = 5 [(aster.common.v1.member) = { description: "Another option of the same field, at most 5 levels. An option that has others below it cannot be chosen, and a filter by it includes them." alias: "Id" }];
 }
 
 message FieldHelpLinks {
@@ -516,6 +518,21 @@ message FieldHelpLink {
 
   optional string label = 1 [(aster.common.v1.member) = { required: 1 description: "Plain-text link label with 1 to 100 Unicode code points after trimming and no control characters." rules: "{\"minLength\":1,\"maxLength\":100}" }];
   optional string url = 2 [(aster.common.v1.member) = { required: 2 description: "Absolute HTTP or HTTPS URL with a nonempty host, no URI credentials or control characters, and at most 2048 UTF-8 bytes after trimming." rules: "{\"minLength\":1,\"maxLength\":2048}" }];
+}
+
+message NumberFormat {
+  option (aster.common.v1.model) = { component: true description: "How clients show the numbers of a field. Stored values, calculations, filters and exports do not change." rules: "{\"additionalProperties\":false}" };
+
+  enum StyleKind {
+    STYLE_UNSPECIFIED = 0;
+    STYLE_PLAIN = 1 [(aster.common.v1.spelling) = "plain"];
+    STYLE_PERCENT = 2 [(aster.common.v1.spelling) = "percent"];
+  }
+
+  optional int64 decimals = 1 [(aster.common.v1.member) = { description: "Number of decimal places. Omitted: as entered." rules: "{\"minimum\":0,\"maximum\":6}" }];
+  optional bool grouping = 2 [(aster.common.v1.member) = { description: "Separate the thousands." rules: "{\"default\":false}" }];
+  optional StyleKind style = 3;
+  optional string unit = 4 [(aster.common.v1.member) = { description: "Shown after the number." rules: "{\"maxLength\":16}" }];
 }
 
 message Field {
@@ -536,6 +553,7 @@ message Field {
   CompoundFieldChildren children = 13;
   CompoundFieldLayout compoundLayout = 14;
   FieldFormula formula = 15;
+  NumberFormat numberFormat = 16 [(aster.common.v1.member) = { description: "For number fields and formulas with a number result." }];
 }
 
 message Workflow {
@@ -788,6 +806,7 @@ message CompoundFieldChild {
   optional KindKind kind = 5 [(aster.common.v1.member) = { required: 3 }];
   optional bool required = 6 [(aster.common.v1.member) = { description: "Require the child in each supplied group." rules: "{\"default\":false}" }];
   repeated FieldOption options = 7 [(aster.common.v1.member) = { rules: "{\"maxItems\":100}" }];
+  NumberFormat numberFormat = 8 [(aster.common.v1.member) = { description: "For number fields and formulas with a number result." }];
 }
 
 message FieldDateRange {

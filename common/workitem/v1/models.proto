@@ -493,6 +493,7 @@ message RecordSchemaField {
   aster.common.v1.CompoundFieldChildren children = 9;
   aster.common.v1.CompoundFieldLayout compoundLayout = 10;
   aster.common.v1.FieldFormula formula = 11;
+  aster.common.v1.NumberFormat numberFormat = 12 [(aster.common.v1.member) = { description: "For number fields and formulas with a number result." }];
 }
 
 message RecordSchemaWorkflow {
