@@ -133,6 +133,18 @@ service BusinessRecordsAPI {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:unfreeze" body: "body" };
     option (aster.common.v1.operation) = { id: "unfreezeRecord" status: 200 response_component: "WorkItemResult" };
   }
+  rpc ListProjectSprints(ListProjectSprintsRequest) returns (SprintPage) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/sprints" };
+    option (aster.common.v1.operation) = { id: "listProjectSprints" status: 200 };
+  }
+  rpc GetSprintReport(GetSprintReportRequest) returns (SprintReport) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/records/{recordId}/sprint-report" };
+    option (aster.common.v1.operation) = { id: "getSprintReport" status: 200 };
+  }
+  rpc MoveSprintItems(MoveSprintItemsRequest) returns (MoveSprintItemsResult) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:move-sprint-items" body: "body" };
+    option (aster.common.v1.operation) = { id: "moveSprintItems" status: 200 };
+  }
   rpc ArchiveRecord(ArchiveRecordRequest) returns (WorkItemSnapshot) {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:archive" body: "body" };
     option (aster.common.v1.operation) = { id: "archiveRecord" status: 200 request_component: "ScopedWorkItemRevision" response_component: "WorkItemResult" };
@@ -358,4 +370,30 @@ message UnfreezeRecordRequest {
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
   optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
   RecordLifecycleInput body = 3;
+}
+
+message ListProjectSprintsRequest {
+  enum StateKind {
+    STATE_UNSPECIFIED = 0;
+    STATE_PLANNED = 1 [(aster.common.v1.spelling) = "planned"];
+    STATE_ACTIVE = 2 [(aster.common.v1.spelling) = "active"];
+    STATE_COMPLETED = 3 [(aster.common.v1.spelling) = "completed"];
+  }
+
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string typeId = 2 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Return the sprints of one type." } alias: "Id" }];
+  optional StateKind state = 3 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Return the sprints in one state." } }];
+  optional int64 limit = 4 [(aster.common.v1.member) = { parameter: { location: QUERY reference: "RecordPageLimit" } rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
+  optional string cursor = 5 [(aster.common.v1.member) = { parameter: { location: QUERY reference: "RecordPageCursor" description: "Opaque nextCursor returned by the previous page of this query." } rules: "{\"maxLength\":512}" }];
+}
+
+message GetSprintReportRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+}
+
+message MoveSprintItemsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  MoveSprintItemsInput body = 3;
 }

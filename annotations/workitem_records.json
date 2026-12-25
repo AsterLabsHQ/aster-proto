@@ -1628,5 +1628,97 @@
         }
       }
     }
+  },
+  "listProjectSprints": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "List the sprints of a project",
+    "description": "Returns the work items of sprint types that the caller can read: active ones first, then planned ones by start date, then completed ones from the latest. Archived sprints are left out. The numbers count only items that the caller can read.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "A page of sprints."
+    }
+  },
+  "getSprintReport": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Read the report of a sprint",
+    "description": "Compares what the sprint started with and what came of it. The scope is recorded from the start: items that come or leave later appear as added or removed, and completion keeps the result, so that later changes of the items do not alter it. Returning a sprint to the planned state discards the record. 409 record_is_not_sprint means that the type of the item is not a sprint type. Items that the caller cannot read are left out without a hint.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The report."
+    }
+  },
+  "moveSprintItems": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Move items to another sprint",
+    "description": "Moves items of a sprint into another sprint or out of sprints, for example the unfinished ones before the sprint is completed. An item that cannot be moved stays where it is and is named in skipped. 409 sprint_target_unavailable means that the target does not exist, is not readable, is of another type or no longer accepts items. An active sprint holds at most 1000 items; above that, starting it or linking another item returns 409 sprint_too_large.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
+      "415": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "What was moved.",
+      "headers": {
+        "X-Request-ID": {
+          "$ref": "#/components/headers/RequestId"
+        }
+      }
+    }
   }
 }

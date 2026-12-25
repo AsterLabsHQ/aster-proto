@@ -1693,3 +1693,110 @@ message RecordLifecycleInput {
   optional string revision = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemRevision" }];
   optional string note = 2 [(aster.common.v1.member) = { rules: "{\"maxLength\":1000}" }];
 }
+
+message SprintSummary {
+  option (aster.common.v1.model) = { component: true };
+
+  enum StateKind {
+    STATE_UNSPECIFIED = 0;
+    STATE_PLANNED = 1 [(aster.common.v1.spelling) = "planned"];
+    STATE_ACTIVE = 2 [(aster.common.v1.spelling) = "active"];
+    STATE_COMPLETED = 3 [(aster.common.v1.spelling) = "completed"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string displayCode = 2;
+  optional string title = 3 [(aster.common.v1.member) = { required: 2 }];
+  optional string typeId = 4 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
+  optional string status = 5 [(aster.common.v1.member) = { required: 4 alias: "Id" }];
+  optional StateKind state = 6 [(aster.common.v1.member) = { required: 5 description: "Follows the category of the status: todo is planned, in_progress is active, done is completed. An active sprint that was terminated counts as completed." }];
+  optional string startDate = 7 [(aster.common.v1.member) = { rules: "{\"format\":\"date\"}" }];
+  optional string dueDate = 8 [(aster.common.v1.member) = { rules: "{\"format\":\"date\"}" }];
+  optional string startedAt = 9 [(aster.common.v1.member) = { description: "When the sprint entered the active state." rules: "{\"format\":\"date-time\"}" }];
+  optional string completedAt = 10 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+  optional int64 itemCount = 11 [(aster.common.v1.member) = { required: 6 description: "Items in the sprint that the caller can read, without terminated ones. After completion the state at that time." rules: "{\"minimum\":0}" }];
+  optional int64 completedItemCount = 12 [(aster.common.v1.member) = { required: 7 rules: "{\"minimum\":0}" }];
+  optional int64 estimateMinutes = 13 [(aster.common.v1.member) = { required: 8 rules: "{\"minimum\":0}" }];
+  optional int64 completedEstimateMinutes = 14 [(aster.common.v1.member) = { required: 9 rules: "{\"minimum\":0}" }];
+}
+
+message SprintPage {
+  option (aster.common.v1.model) = { component: true };
+
+  repeated SprintSummary items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":100}" }];
+  optional string nextCursor = 2 [(aster.common.v1.member) = { rules: "{\"maxLength\":512}" }];
+}
+
+message SprintScopeTotals {
+  option (aster.common.v1.model) = { component: true };
+
+  optional int64 itemCount = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":0}" }];
+  optional int64 estimateMinutes = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":0}" }];
+}
+
+message SprintReportItem {
+  option (aster.common.v1.model) = { component: true };
+
+  enum StatusCategoryKind {
+    STATUS_CATEGORY_UNSPECIFIED = 0;
+    STATUS_CATEGORY_TODO = 1 [(aster.common.v1.spelling) = "todo"];
+    STATUS_CATEGORY_IN_PROGRESS = 2 [(aster.common.v1.spelling) = "in_progress"];
+    STATUS_CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
+    STATUS_CATEGORY_TERMINATED = 4 [(aster.common.v1.spelling) = "terminated"];
+  }
+
+  enum ScopeKind {
+    SCOPE_UNSPECIFIED = 0;
+    SCOPE_INITIAL = 1 [(aster.common.v1.spelling) = "initial"];
+    SCOPE_ADDED = 2 [(aster.common.v1.spelling) = "added"];
+    SCOPE_REMOVED = 3 [(aster.common.v1.spelling) = "removed"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string displayCode = 2;
+  optional string title = 3 [(aster.common.v1.member) = { required: 2 }];
+  optional string typeId = 4 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
+  optional string status = 5 [(aster.common.v1.member) = { required: 4 description: "The present status, also in a completed sprint." alias: "Id" }];
+  optional StatusCategoryKind statusCategory = 6 [(aster.common.v1.member) = { required: 5 description: "In a completed sprint the category at its completion. terminated is an item that ended without being completed." }];
+  optional int64 estimateMinutes = 7 [(aster.common.v1.member) = { rules: "{\"minimum\":0}" }];
+  optional ScopeKind scope = 8 [(aster.common.v1.member) = { required: 6 description: "initial was in the sprint at its start, added came later, removed is no longer in it." }];
+  optional bool completed = 9 [(aster.common.v1.member) = { required: 7 }];
+  optional string removedAt = 10 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+}
+
+message SprintReport {
+  option (aster.common.v1.model) = { component: true };
+
+  SprintSummary sprint = 1 [(aster.common.v1.member) = { required: 1 }];
+  SprintScopeTotals committed = 2 [(aster.common.v1.member) = { required: 2 description: "Items in the sprint at its start with their estimates at that time. In a planned sprint its present items." }];
+  SprintScopeTotals added = 3 [(aster.common.v1.member) = { required: 3 description: "Items that came after the start, also when they were removed again." }];
+  SprintScopeTotals removed = 4 [(aster.common.v1.member) = { required: 4 }];
+  SprintScopeTotals completed = 5 [(aster.common.v1.member) = { required: 5 }];
+  SprintScopeTotals incomplete = 6 [(aster.common.v1.member) = { required: 6 }];
+  repeated SprintReportItem items = 7 [(aster.common.v1.member) = { required: 7 rules: "{\"maxItems\":1000}" }];
+}
+
+message MoveSprintItemsInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string revision = 1 [(aster.common.v1.member) = { required: 1 description: "Revision of the sprint that the items leave." alias: "WorkItemRevision" }];
+  optional string targetSprintId = 2 [(aster.common.v1.member) = { description: "A planned or active sprint of the same type. Omit to take the items out of the sprint." alias: "WorkItemId" }];
+  repeated aster.common.v1.WorkItemId recordIds = 3 [(aster.common.v1.member) = { description: "Omit to move every item that is not done." rules: "{\"minItems\":1,\"maxItems\":200,\"uniqueItems\":true}" }];
+}
+
+message MoveSprintItemsSkipped {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string code = 2 [(aster.common.v1.member) = { required: 2 description: "Error code that a change of this item alone would return." }];
+  optional string message = 3 [(aster.common.v1.member) = { required: 3 }];
+}
+
+message MoveSprintItemsResult {
+  option (aster.common.v1.model) = { component: true };
+
+  repeated aster.common.v1.WorkItemId moved = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":200}" }];
+  repeated MoveSprintItemsSkipped skipped = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"maxItems\":200}" }];
+  optional string revision = 3 [(aster.common.v1.member) = { required: 3 description: "New revision of the sprint that the items left." alias: "WorkItemRevision" }];
+  optional int64 remaining = 4 [(aster.common.v1.member) = { description: "Present when more than 200 items were to be moved. Repeat the request with the new revision." rules: "{\"minimum\":1}" }];
+}

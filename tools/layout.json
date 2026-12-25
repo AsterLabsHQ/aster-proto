@@ -190,6 +190,7 @@
       "TerminationReason",
       "RecordTermination",
       "RecordFreeze",
+      "SprintSettings",
       "RecordFields",
       "ProjectNodeReviewIssues",
       "RecordNodeRevision",
@@ -2145,7 +2146,15 @@
       "RecordTypeChangeDroppedLink",
       "RecordTypeChangePreview",
       "RecordTerminationInput",
-      "RecordLifecycleInput"
+      "RecordLifecycleInput",
+      "SprintSummary",
+      "SprintPage",
+      "SprintScopeTotals",
+      "SprintReportItem",
+      "SprintReport",
+      "MoveSprintItemsInput",
+      "MoveSprintItemsSkipped",
+      "MoveSprintItemsResult"
     ]
   },
   "api/workitem/v1/agent_tools.proto": {
@@ -2391,6 +2400,9 @@
       "ResumeRecord",
       "FreezeRecord",
       "UnfreezeRecord",
+      "ListProjectSprints",
+      "GetSprintReport",
+      "MoveSprintItems",
       "ArchiveRecord",
       "RestoreRecord",
       "ListRecordHistory",
@@ -2443,7 +2455,10 @@
       "TerminateRecordRequest",
       "ResumeRecordRequest",
       "FreezeRecordRequest",
-      "UnfreezeRecordRequest"
+      "UnfreezeRecordRequest",
+      "ListProjectSprintsRequest",
+      "GetSprintReportRequest",
+      "MoveSprintItemsRequest"
     ]
   },
   "api/workitem/v1/relations.proto": {

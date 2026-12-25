@@ -280,6 +280,7 @@ message ProjectWorkItemType {
   ProjectWorkItemBaselinePolicy baseline = 26;
   repeated DetailFormVariantsItemValue detailFormVariants = 27 [(aster.common.v1.member) = { description: "First matching detail form wins. A selector may use a business-line routing key, any of the listed roles currently assigned to the reader, or both. Roles and routing key must both match when both are configured. Field access is still checked independently." rules: "{\"maxItems\":80}" }];
   repeated TerminationReason terminationReasons = 28 [(aster.common.v1.member) = { description: "Reasons to choose from when a work item of this type is terminated. A reason is required while one of them is enabled. IDs are unique." rules: "{\"maxItems\":30}" }];
+  SprintSettings sprint = 29 [(aster.common.v1.member) = { description: "Present when work items of this type are sprints. The type uses status workflows only. A sprint is planned, active or completed by the category of its status." }];
 }
 
 message ProjectBusinessLineForm {

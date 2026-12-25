@@ -476,6 +476,7 @@ message RecordSchemaType {
   optional string defaultWorkflowId = 12 [(aster.common.v1.member) = { alias: "Id" }];
   aster.common.v1.WorkflowSelectionRules workflowSelectionRules = 13;
   repeated aster.common.v1.TerminationReason terminationReasons = 14 [(aster.common.v1.member) = { description: "Reasons to choose from when a work item of this type is terminated. A reason is required while one of them is enabled. IDs are unique." rules: "{\"maxItems\":30}" }];
+  aster.common.v1.SprintSettings sprint = 15 [(aster.common.v1.member) = { description: "Present when work items of this type are sprints. The type uses status workflows only. A sprint is planned, active or completed by the category of its status." }];
 }
 
 message RecordSchemaField {
