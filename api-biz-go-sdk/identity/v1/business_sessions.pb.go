@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/identity/v1/sessions.proto sha256: dccfeffbe2aa26a3393eb3e9147dcc4a4ac9c685dd2d9b63aba0584262956f22
+// business/identity/v1/sessions.proto sha256: 9bd54a7a15b64a1efb963c0df0b2633e86eeed714b7e79e6bf5608c3b8757f19
 // source: api-biz-go-sdk/identity/v1/business_sessions.proto
 
 package identityv1
@@ -91,6 +91,11 @@ type CreateAccountOrganizationReply = v1.CreateAccountOrganizationReply
 type RegisterAccountRequest = v1.RegisterAccountRequest
 type GetPlatformSettingsRequest = v1.GetPlatformSettingsRequest
 type UpdatePlatformSettingsRequest = v1.UpdatePlatformSettingsRequest
+type ListTenantDomainsRequest = v1.ListTenantDomainsRequest
+type ListTenantDomainsReply = v1.ListTenantDomainsReply
+type CreateTenantDomainRequest = v1.CreateTenantDomainRequest
+type VerifyTenantDomainRequest = v1.VerifyTenantDomainRequest
+type DeleteTenantDomainRequest = v1.DeleteTenantDomainRequest
 type CreateAccountSessionRequest_BodyValue = v1.CreateAccountSessionRequest_BodyValue
 type ListAccountOrganizationsReply_ItemsItemValue = v1.ListAccountOrganizationsReply_ItemsItemValue
 type IssueOrganizationSignInTicketRequest_BodyValue = v1.IssueOrganizationSignInTicketRequest_BodyValue
@@ -115,6 +120,7 @@ type AddAccountContactRequest_BodyValue = v1.AddAccountContactRequest_BodyValue
 type InspectAccountInvitationRequest_BodyValue = v1.InspectAccountInvitationRequest_BodyValue
 type CreateAccountOrganizationRequest_BodyValue = v1.CreateAccountOrganizationRequest_BodyValue
 type RegisterAccountRequest_BodyValue = v1.RegisterAccountRequest_BodyValue
+type CreateTenantDomainRequest_BodyValue = v1.CreateTenantDomainRequest_BodyValue
 
 var File_api_biz_go_sdk_identity_v1_business_sessions_proto protoreflect.FileDescriptor
 

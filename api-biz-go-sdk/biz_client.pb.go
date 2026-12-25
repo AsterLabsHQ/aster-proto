@@ -1892,6 +1892,70 @@ func (c *Client) UpdateSignInPolicy(ctx context.Context, in *identity.UpdateSign
 	return out, nil
 }
 
+// ListTenantDomains invokes GET /open/v1/tenant/domains.
+func (c *Client) ListTenantDomains(ctx context.Context, in *identity.ListTenantDomainsRequest, opts ...CallOption) (*identity.ListTenantDomainsReply, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.ListTenantDomainsReply)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIListTenantDomains, Method: "GET", Path: "/open/v1/tenant/domains", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CreateTenantDomain invokes POST /open/v1/tenant/domains.
+func (c *Client) CreateTenantDomain(ctx context.Context, in *identity.CreateTenantDomainRequest, opts ...CallOption) (*identity.TenantDomain, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.TenantDomain)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPICreateTenantDomain, Method: "POST", Path: "/open/v1/tenant/domains", Status: 201,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// VerifyTenantDomain invokes POST /open/v1/tenant/domains/{domain}:verify.
+func (c *Client) VerifyTenantDomain(ctx context.Context, in *identity.VerifyTenantDomainRequest, opts ...CallOption) (*identity.TenantDomain, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.TenantDomain)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIVerifyTenantDomain, Method: "POST", Path: "/open/v1/tenant/domains/{domain}:verify", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// DeleteTenantDomain invokes DELETE /open/v1/tenant/domains/{domain}.
+func (c *Client) DeleteTenantDomain(ctx context.Context, in *identity.DeleteTenantDomainRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIDeleteTenantDomain, Method: "DELETE", Path: "/open/v1/tenant/domains/{domain}", Status: 204,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ListProjectMetricBoards invokes GET /open/v1/projects/{projectId}/metric-boards.
 func (c *Client) ListProjectMetricBoards(ctx context.Context, in *insights.ListProjectMetricBoardsRequest, opts ...CallOption) (*insights.MetricBoardList, error) {
 	if err := in.Validate(); err != nil {

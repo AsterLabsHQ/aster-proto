@@ -75,6 +75,10 @@ const (
 	SessionsAPI_DisableIdentityConnection_FullMethodName     = "/aster.identity.v1.SessionsAPI/DisableIdentityConnection"
 	SessionsAPI_GetSignInPolicy_FullMethodName               = "/aster.identity.v1.SessionsAPI/GetSignInPolicy"
 	SessionsAPI_UpdateSignInPolicy_FullMethodName            = "/aster.identity.v1.SessionsAPI/UpdateSignInPolicy"
+	SessionsAPI_ListTenantDomains_FullMethodName             = "/aster.identity.v1.SessionsAPI/ListTenantDomains"
+	SessionsAPI_CreateTenantDomain_FullMethodName            = "/aster.identity.v1.SessionsAPI/CreateTenantDomain"
+	SessionsAPI_VerifyTenantDomain_FullMethodName            = "/aster.identity.v1.SessionsAPI/VerifyTenantDomain"
+	SessionsAPI_DeleteTenantDomain_FullMethodName            = "/aster.identity.v1.SessionsAPI/DeleteTenantDomain"
 )
 
 // SessionsAPIClient is the client API for SessionsAPI service.
@@ -136,6 +140,10 @@ type SessionsAPIClient interface {
 	DisableIdentityConnection(ctx context.Context, in *DisableIdentityConnectionRequest, opts ...grpc.CallOption) (*IdentityConnection, error)
 	GetSignInPolicy(ctx context.Context, in *GetSignInPolicyRequest, opts ...grpc.CallOption) (*SignInPolicy, error)
 	UpdateSignInPolicy(ctx context.Context, in *UpdateSignInPolicyRequest, opts ...grpc.CallOption) (*SignInPolicy, error)
+	ListTenantDomains(ctx context.Context, in *ListTenantDomainsRequest, opts ...grpc.CallOption) (*ListTenantDomainsReply, error)
+	CreateTenantDomain(ctx context.Context, in *CreateTenantDomainRequest, opts ...grpc.CallOption) (*TenantDomain, error)
+	VerifyTenantDomain(ctx context.Context, in *VerifyTenantDomainRequest, opts ...grpc.CallOption) (*TenantDomain, error)
+	DeleteTenantDomain(ctx context.Context, in *DeleteTenantDomainRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 }
 
 type sessionsAPIClient struct {
@@ -690,6 +698,46 @@ func (c *sessionsAPIClient) UpdateSignInPolicy(ctx context.Context, in *UpdateSi
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SignInPolicy)
 	err := c.cc.Invoke(ctx, SessionsAPI_UpdateSignInPolicy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) ListTenantDomains(ctx context.Context, in *ListTenantDomainsRequest, opts ...grpc.CallOption) (*ListTenantDomainsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListTenantDomainsReply)
+	err := c.cc.Invoke(ctx, SessionsAPI_ListTenantDomains_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) CreateTenantDomain(ctx context.Context, in *CreateTenantDomainRequest, opts ...grpc.CallOption) (*TenantDomain, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TenantDomain)
+	err := c.cc.Invoke(ctx, SessionsAPI_CreateTenantDomain_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) VerifyTenantDomain(ctx context.Context, in *VerifyTenantDomainRequest, opts ...grpc.CallOption) (*TenantDomain, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TenantDomain)
+	err := c.cc.Invoke(ctx, SessionsAPI_VerifyTenantDomain_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sessionsAPIClient) DeleteTenantDomain(ctx context.Context, in *DeleteTenantDomainRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SessionsAPI_DeleteTenantDomain_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

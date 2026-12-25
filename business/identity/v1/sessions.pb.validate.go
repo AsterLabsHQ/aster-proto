@@ -443,3 +443,35 @@ func (x *UpdatePlatformSettingsRequest) Validate() error {
 func (x *UpdatePlatformSettingsRequest) ValidateAll() error {
 	return sdk.Validate(x, true, true)
 }
+
+func (x *ListTenantDomainsRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *ListTenantDomainsRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *CreateTenantDomainRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *CreateTenantDomainRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *VerifyTenantDomainRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *VerifyTenantDomainRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *DeleteTenantDomainRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *DeleteTenantDomainRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}

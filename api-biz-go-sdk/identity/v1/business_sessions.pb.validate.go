@@ -231,3 +231,15 @@ func ValidateGetPlatformSettingsRequest(x *GetPlatformSettingsRequest) error { r
 func ValidateUpdatePlatformSettingsRequest(x *UpdatePlatformSettingsRequest) error {
 	return x.ValidateAll()
 }
+
+func ValidateListTenantDomainsRequest(x *ListTenantDomainsRequest) error { return x.ValidateAll() }
+
+func ValidateListTenantDomainsReply(x *ListTenantDomainsReply) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateCreateTenantDomainRequest(x *CreateTenantDomainRequest) error { return x.ValidateAll() }
+
+func ValidateVerifyTenantDomainRequest(x *VerifyTenantDomainRequest) error { return x.ValidateAll() }
+
+func ValidateDeleteTenantDomainRequest(x *DeleteTenantDomainRequest) error { return x.ValidateAll() }

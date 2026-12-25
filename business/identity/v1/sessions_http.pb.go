@@ -33,10 +33,12 @@ const OperationSessionsAPICreateAccountSession = "/aster.identity.v1.SessionsAPI
 const OperationSessionsAPICreateAccountSessionByCode = "/aster.identity.v1.SessionsAPI/CreateAccountSessionByCode"
 const OperationSessionsAPICreateIdentityConnection = "/aster.identity.v1.SessionsAPI/CreateIdentityConnection"
 const OperationSessionsAPICreatePasswordSession = "/aster.identity.v1.SessionsAPI/CreatePasswordSession"
+const OperationSessionsAPICreateTenantDomain = "/aster.identity.v1.SessionsAPI/CreateTenantDomain"
 const OperationSessionsAPIDeclineAccountInvitation = "/aster.identity.v1.SessionsAPI/DeclineAccountInvitation"
 const OperationSessionsAPIDeleteAccountContact = "/aster.identity.v1.SessionsAPI/DeleteAccountContact"
 const OperationSessionsAPIDeleteAccountSession = "/aster.identity.v1.SessionsAPI/DeleteAccountSession"
 const OperationSessionsAPIDeleteIdentityConnection = "/aster.identity.v1.SessionsAPI/DeleteIdentityConnection"
+const OperationSessionsAPIDeleteTenantDomain = "/aster.identity.v1.SessionsAPI/DeleteTenantDomain"
 const OperationSessionsAPIDisableIdentityConnection = "/aster.identity.v1.SessionsAPI/DisableIdentityConnection"
 const OperationSessionsAPIEndOtherOwnSessions = "/aster.identity.v1.SessionsAPI/EndOtherOwnSessions"
 const OperationSessionsAPIEndOwnSession = "/aster.identity.v1.SessionsAPI/EndOwnSession"
@@ -60,6 +62,7 @@ const OperationSessionsAPIListAccountOrganizations = "/aster.identity.v1.Session
 const OperationSessionsAPIListIdentityConnections = "/aster.identity.v1.SessionsAPI/ListIdentityConnections"
 const OperationSessionsAPIListOwnIdentityLinks = "/aster.identity.v1.SessionsAPI/ListOwnIdentityLinks"
 const OperationSessionsAPIListOwnSessions = "/aster.identity.v1.SessionsAPI/ListOwnSessions"
+const OperationSessionsAPIListTenantDomains = "/aster.identity.v1.SessionsAPI/ListTenantDomains"
 const OperationSessionsAPILogoutMemberSession = "/aster.identity.v1.SessionsAPI/LogoutMemberSession"
 const OperationSessionsAPIRegisterAccount = "/aster.identity.v1.SessionsAPI/RegisterAccount"
 const OperationSessionsAPIRemoveOwnIdentityLink = "/aster.identity.v1.SessionsAPI/RemoveOwnIdentityLink"
@@ -74,6 +77,7 @@ const OperationSessionsAPITestIdentityConnection = "/aster.identity.v1.SessionsA
 const OperationSessionsAPIUpdateIdentityConnection = "/aster.identity.v1.SessionsAPI/UpdateIdentityConnection"
 const OperationSessionsAPIUpdatePlatformSettings = "/aster.identity.v1.SessionsAPI/UpdatePlatformSettings"
 const OperationSessionsAPIUpdateSignInPolicy = "/aster.identity.v1.SessionsAPI/UpdateSignInPolicy"
+const OperationSessionsAPIVerifyTenantDomain = "/aster.identity.v1.SessionsAPI/VerifyTenantDomain"
 
 type SessionsAPIHTTPServer interface {
 	AcceptAccountInvitation(context.Context, *AcceptAccountInvitationRequest) (*AcceptedInvitation, error)
@@ -90,10 +94,12 @@ type SessionsAPIHTTPServer interface {
 	CreateAccountSessionByCode(context.Context, *CreateAccountSessionByCodeRequest) (*emptypb.Empty, error)
 	CreateIdentityConnection(context.Context, *CreateIdentityConnectionRequest) (*IdentityConnection, error)
 	CreatePasswordSession(context.Context, *CreatePasswordSessionRequest) (*emptypb.Empty, error)
+	CreateTenantDomain(context.Context, *CreateTenantDomainRequest) (*TenantDomain, error)
 	DeclineAccountInvitation(context.Context, *DeclineAccountInvitationRequest) (*emptypb.Empty, error)
 	DeleteAccountContact(context.Context, *DeleteAccountContactRequest) (*emptypb.Empty, error)
 	DeleteAccountSession(context.Context, *DeleteAccountSessionRequest) (*emptypb.Empty, error)
 	DeleteIdentityConnection(context.Context, *DeleteIdentityConnectionRequest) (*emptypb.Empty, error)
+	DeleteTenantDomain(context.Context, *DeleteTenantDomainRequest) (*emptypb.Empty, error)
 	DisableIdentityConnection(context.Context, *DisableIdentityConnectionRequest) (*IdentityConnection, error)
 	EndOtherOwnSessions(context.Context, *EndOtherOwnSessionsRequest) (*emptypb.Empty, error)
 	EndOwnSession(context.Context, *EndOwnSessionRequest) (*emptypb.Empty, error)
@@ -117,6 +123,7 @@ type SessionsAPIHTTPServer interface {
 	ListIdentityConnections(context.Context, *ListIdentityConnectionsRequest) (*ListIdentityConnectionsReply, error)
 	ListOwnIdentityLinks(context.Context, *ListOwnIdentityLinksRequest) (*ListOwnIdentityLinksReply, error)
 	ListOwnSessions(context.Context, *ListOwnSessionsRequest) (*ListOwnSessionsReply, error)
+	ListTenantDomains(context.Context, *ListTenantDomainsRequest) (*ListTenantDomainsReply, error)
 	LogoutMemberSession(context.Context, *LogoutMemberSessionRequest) (*emptypb.Empty, error)
 	RegisterAccount(context.Context, *RegisterAccountRequest) (*emptypb.Empty, error)
 	RemoveOwnIdentityLink(context.Context, *RemoveOwnIdentityLinkRequest) (*emptypb.Empty, error)
@@ -131,6 +138,7 @@ type SessionsAPIHTTPServer interface {
 	UpdateIdentityConnection(context.Context, *UpdateIdentityConnectionRequest) (*IdentityConnection, error)
 	UpdatePlatformSettings(context.Context, *UpdatePlatformSettingsRequest) (*PlatformSettings, error)
 	UpdateSignInPolicy(context.Context, *UpdateSignInPolicyRequest) (*SignInPolicy, error)
+	VerifyTenantDomain(context.Context, *VerifyTenantDomainRequest) (*TenantDomain, error)
 }
 
 func RegisterSessionsAPIHTTPServer(s *http.Server, srv SessionsAPIHTTPServer) {
@@ -190,6 +198,10 @@ func RegisterSessionsAPIHTTPServer(s *http.Server, srv SessionsAPIHTTPServer) {
 	r.Handle("POST", "/open/v1/tenant/identity-connections/{connectionId}:disable", _SessionsAPI_DisableIdentityConnection0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/tenant/sign-in-policy", _SessionsAPI_GetSignInPolicy0_HTTP_Handler(srv))
 	r.Handle("PUT", "/open/v1/tenant/sign-in-policy", _SessionsAPI_UpdateSignInPolicy0_HTTP_Handler(srv))
+	r.Handle("GET", "/open/v1/tenant/domains", _SessionsAPI_ListTenantDomains0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/tenant/domains", _SessionsAPI_CreateTenantDomain0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/tenant/domains/{domain}:verify", _SessionsAPI_VerifyTenantDomain0_HTTP_Handler(srv))
+	r.Handle("DELETE", "/open/v1/tenant/domains/{domain}", _SessionsAPI_DeleteTenantDomain0_HTTP_Handler(srv))
 }
 
 func _SessionsAPI_GetAccountCenter0_HTTP_Handler(srv SessionsAPIHTTPServer) func(ctx http.Context) error {
@@ -1345,6 +1357,91 @@ func _SessionsAPI_UpdateSignInPolicy0_HTTP_Handler(srv SessionsAPIHTTPServer) fu
 	}
 }
 
+func _SessionsAPI_ListTenantDomains0_HTTP_Handler(srv SessionsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListTenantDomainsRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSessionsAPIListTenantDomains)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListTenantDomains(ctx, req.(*ListTenantDomainsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListTenantDomainsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SessionsAPI_CreateTenantDomain0_HTTP_Handler(srv SessionsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in CreateTenantDomainRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSessionsAPICreateTenantDomain)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CreateTenantDomain(ctx, req.(*CreateTenantDomainRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TenantDomain)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SessionsAPI_VerifyTenantDomain0_HTTP_Handler(srv SessionsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in VerifyTenantDomainRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSessionsAPIVerifyTenantDomain)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.VerifyTenantDomain(ctx, req.(*VerifyTenantDomainRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TenantDomain)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SessionsAPI_DeleteTenantDomain0_HTTP_Handler(srv SessionsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DeleteTenantDomainRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSessionsAPIDeleteTenantDomain)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeleteTenantDomain(ctx, req.(*DeleteTenantDomainRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*emptypb.Empty)
+		return ctx.Result(200, reply)
+	}
+}
+
 type SessionsAPIHTTPClient interface {
 	AcceptAccountInvitation(ctx context.Context, req *AcceptAccountInvitationRequest, opts ...http.CallOption) (rsp *AcceptedInvitation, err error)
 	ActivateIdentityConnection(ctx context.Context, req *ActivateIdentityConnectionRequest, opts ...http.CallOption) (rsp *IdentityConnection, err error)
@@ -1360,10 +1457,12 @@ type SessionsAPIHTTPClient interface {
 	CreateAccountSessionByCode(ctx context.Context, req *CreateAccountSessionByCodeRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	CreateIdentityConnection(ctx context.Context, req *CreateIdentityConnectionRequest, opts ...http.CallOption) (rsp *IdentityConnection, err error)
 	CreatePasswordSession(ctx context.Context, req *CreatePasswordSessionRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	CreateTenantDomain(ctx context.Context, req *CreateTenantDomainRequest, opts ...http.CallOption) (rsp *TenantDomain, err error)
 	DeclineAccountInvitation(ctx context.Context, req *DeclineAccountInvitationRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	DeleteAccountContact(ctx context.Context, req *DeleteAccountContactRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	DeleteAccountSession(ctx context.Context, req *DeleteAccountSessionRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	DeleteIdentityConnection(ctx context.Context, req *DeleteIdentityConnectionRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	DeleteTenantDomain(ctx context.Context, req *DeleteTenantDomainRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	DisableIdentityConnection(ctx context.Context, req *DisableIdentityConnectionRequest, opts ...http.CallOption) (rsp *IdentityConnection, err error)
 	EndOtherOwnSessions(ctx context.Context, req *EndOtherOwnSessionsRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	EndOwnSession(ctx context.Context, req *EndOwnSessionRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
@@ -1387,6 +1486,7 @@ type SessionsAPIHTTPClient interface {
 	ListIdentityConnections(ctx context.Context, req *ListIdentityConnectionsRequest, opts ...http.CallOption) (rsp *ListIdentityConnectionsReply, err error)
 	ListOwnIdentityLinks(ctx context.Context, req *ListOwnIdentityLinksRequest, opts ...http.CallOption) (rsp *ListOwnIdentityLinksReply, err error)
 	ListOwnSessions(ctx context.Context, req *ListOwnSessionsRequest, opts ...http.CallOption) (rsp *ListOwnSessionsReply, err error)
+	ListTenantDomains(ctx context.Context, req *ListTenantDomainsRequest, opts ...http.CallOption) (rsp *ListTenantDomainsReply, err error)
 	LogoutMemberSession(ctx context.Context, req *LogoutMemberSessionRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	RegisterAccount(ctx context.Context, req *RegisterAccountRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	RemoveOwnIdentityLink(ctx context.Context, req *RemoveOwnIdentityLinkRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
@@ -1401,6 +1501,7 @@ type SessionsAPIHTTPClient interface {
 	UpdateIdentityConnection(ctx context.Context, req *UpdateIdentityConnectionRequest, opts ...http.CallOption) (rsp *IdentityConnection, err error)
 	UpdatePlatformSettings(ctx context.Context, req *UpdatePlatformSettingsRequest, opts ...http.CallOption) (rsp *PlatformSettings, err error)
 	UpdateSignInPolicy(ctx context.Context, req *UpdateSignInPolicyRequest, opts ...http.CallOption) (rsp *SignInPolicy, err error)
+	VerifyTenantDomain(ctx context.Context, req *VerifyTenantDomainRequest, opts ...http.CallOption) (rsp *TenantDomain, err error)
 }
 
 type SessionsAPIHTTPClientImpl struct {
@@ -1646,6 +1747,23 @@ func (c *SessionsAPIHTTPClientImpl) CreatePasswordSession(ctx context.Context, i
 	return &out, nil
 }
 
+func (c *SessionsAPIHTTPClientImpl) CreateTenantDomain(ctx context.Context, in *CreateTenantDomainRequest, opts ...http.CallOption) (*TenantDomain, error) {
+	var out TenantDomain
+	pattern := "/open/v1/tenant/domains"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSessionsAPICreateTenantDomain),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *SessionsAPIHTTPClientImpl) DeclineAccountInvitation(ctx context.Context, in *DeclineAccountInvitationRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
 	pattern := "/open/v1/account/invitations/{invitationId}:decline"
@@ -1701,6 +1819,22 @@ func (c *SessionsAPIHTTPClientImpl) DeleteIdentityConnection(ctx context.Context
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationSessionsAPIDeleteIdentityConnection),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "DELETE", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SessionsAPIHTTPClientImpl) DeleteTenantDomain(ctx context.Context, in *DeleteTenantDomainRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+	var out emptypb.Empty
+	pattern := "/open/v1/tenant/domains/{domain}"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSessionsAPIDeleteTenantDomain),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "DELETE", path, nil, &out, opts...)
@@ -2082,6 +2216,22 @@ func (c *SessionsAPIHTTPClientImpl) ListOwnSessions(ctx context.Context, in *Lis
 	return &out, nil
 }
 
+func (c *SessionsAPIHTTPClientImpl) ListTenantDomains(ctx context.Context, in *ListTenantDomainsRequest, opts ...http.CallOption) (*ListTenantDomainsReply, error) {
+	var out ListTenantDomainsReply
+	pattern := "/open/v1/tenant/domains"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSessionsAPIListTenantDomains),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *SessionsAPIHTTPClientImpl) LogoutMemberSession(ctx context.Context, in *LogoutMemberSessionRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
 	pattern := "/open/v1/auth/session"
@@ -2307,6 +2457,22 @@ func (c *SessionsAPIHTTPClientImpl) UpdateSignInPolicy(ctx context.Context, in *
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "PUT", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *SessionsAPIHTTPClientImpl) VerifyTenantDomain(ctx context.Context, in *VerifyTenantDomainRequest, opts ...http.CallOption) (*TenantDomain, error) {
+	var out TenantDomain
+	pattern := "/open/v1/tenant/domains/{domain}:verify"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSessionsAPIVerifyTenantDomain),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
