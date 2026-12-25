@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/v1/models.proto sha256: a5efb0cdf59b77a39b7c1eaeb63f59b48148994afa08fd604828fd328f2f669f
+// common/v1/models.proto sha256: 9bf4b559eebbab991586c1dfb96c5771683540bde347642b45b7f903d6f79352
 // source: api-biz-go-sdk/common/v1/common_models.proto
 
 package commonv1
@@ -164,6 +164,15 @@ const FieldOption_COLOR_BROWN = v1.FieldOption_COLOR_BROWN
 
 var FieldOption_ColorKind_name = v1.FieldOption_ColorKind_name
 var FieldOption_ColorKind_value = v1.FieldOption_ColorKind_value
+
+type NumberFormat_StyleKind = v1.NumberFormat_StyleKind
+
+const NumberFormat_STYLE_UNSPECIFIED = v1.NumberFormat_STYLE_UNSPECIFIED
+const NumberFormat_STYLE_PLAIN = v1.NumberFormat_STYLE_PLAIN
+const NumberFormat_STYLE_PERCENT = v1.NumberFormat_STYLE_PERCENT
+
+var NumberFormat_StyleKind_name = v1.NumberFormat_StyleKind_name
+var NumberFormat_StyleKind_value = v1.NumberFormat_StyleKind_value
 
 type WorkflowStatus_CategoryKind = v1.WorkflowStatus_CategoryKind
 
@@ -624,6 +633,7 @@ type Member = v1.Member
 type FieldOption = v1.FieldOption
 type FieldHelpLinks = v1.FieldHelpLinks
 type FieldHelpLink = v1.FieldHelpLink
+type NumberFormat = v1.NumberFormat
 type Field = v1.Field
 type Workflow = v1.Workflow
 type WorkflowStatus = v1.WorkflowStatus

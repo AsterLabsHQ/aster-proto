@@ -138,6 +138,8 @@ func ValidateFieldHelpLinks(x *FieldHelpLinks) error { return sdk.Validate(x, fa
 
 func ValidateFieldHelpLink(x *FieldHelpLink) error { return sdk.Validate(x, false, true) }
 
+func ValidateNumberFormat(x *NumberFormat) error { return sdk.Validate(x, false, true) }
+
 func ValidateField(x *Field) error { return sdk.Validate(x, false, true) }
 
 func ValidateWorkflow(x *Workflow) error { return sdk.Validate(x, false, true) }
