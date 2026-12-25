@@ -320,7 +320,8 @@
       "InvitationInspection",
       "AccountInvitation",
       "AcceptedInvitation",
-      "PlatformSettings"
+      "PlatformSettings",
+      "TenantDomain"
     ]
   },
   "api/identity/v1/agents.proto": {
@@ -587,7 +588,11 @@
       "ActivateIdentityConnection",
       "DisableIdentityConnection",
       "GetSignInPolicy",
-      "UpdateSignInPolicy"
+      "UpdateSignInPolicy",
+      "ListTenantDomains",
+      "CreateTenantDomain",
+      "VerifyTenantDomain",
+      "DeleteTenantDomain"
     ],
     "messages": [
       "GetAccountCenterRequest",
@@ -656,7 +661,12 @@
       "CreateAccountOrganizationReply",
       "RegisterAccountRequest",
       "GetPlatformSettingsRequest",
-      "UpdatePlatformSettingsRequest"
+      "UpdatePlatformSettingsRequest",
+      "ListTenantDomainsRequest",
+      "ListTenantDomainsReply",
+      "CreateTenantDomainRequest",
+      "VerifyTenantDomainRequest",
+      "DeleteTenantDomainRequest"
     ]
   },
   "api/insights/v1/models.proto": {

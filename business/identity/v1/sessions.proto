@@ -231,6 +231,22 @@ service SessionsAPI {
     option (google.api.http) = { put: "/open/v1/tenant/sign-in-policy" body: "body" };
     option (aster.common.v1.operation) = { id: "updateSignInPolicy" status: 200 };
   }
+  rpc ListTenantDomains(ListTenantDomainsRequest) returns (ListTenantDomainsReply) {
+    option (google.api.http) = { get: "/open/v1/tenant/domains" };
+    option (aster.common.v1.operation) = { id: "listTenantDomains" status: 200 };
+  }
+  rpc CreateTenantDomain(CreateTenantDomainRequest) returns (TenantDomain) {
+    option (google.api.http) = { post: "/open/v1/tenant/domains" body: "body" };
+    option (aster.common.v1.operation) = { id: "createTenantDomain" status: 201 };
+  }
+  rpc VerifyTenantDomain(VerifyTenantDomainRequest) returns (TenantDomain) {
+    option (google.api.http) = { post: "/open/v1/tenant/domains/{domain}:verify" };
+    option (aster.common.v1.operation) = { id: "verifyTenantDomain" status: 200 };
+  }
+  rpc DeleteTenantDomain(DeleteTenantDomainRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { delete: "/open/v1/tenant/domains/{domain}" };
+    option (aster.common.v1.operation) = { id: "deleteTenantDomain" status: 204 };
+  }
 }
 
 message GetAccountCenterRequest {}
@@ -295,6 +311,8 @@ message IssueOrganizationSignInTicketRequest {
     option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
 
     optional string state = 1 [(aster.common.v1.member) = { required: 1 }];
+    optional string challengeId = 2 [(aster.common.v1.member) = { description: "Only for emergency access: from requestVerificationCode with the purpose emergency." rules: "{\"format\":\"uuid\"}" }];
+    optional string code = 3 [(aster.common.v1.member) = { description: "Only for emergency access, together with challengeId." rules: "{\"pattern\":\"^[0-9]{6}$\"}" }];
   }
 
   optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "AccountSessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/account/session." } rules: "{\"minLength\":1}" }];
@@ -552,6 +570,9 @@ message UpdateSignInPolicyRequest {
     optional string joinMode = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"enum\":[\"invite_only\",\"sso\"]}" }];
     optional int64 sessionHours = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minimum\":1,\"maximum\":720}" }];
     optional int64 expectedRevision = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"minimum\":0}" }];
+    optional bool ssoRequired = 5 [(aster.common.v1.member) = { required: 5 }];
+    repeated string emergencyMemberIds = 6 [(aster.common.v1.member) = { required: 6 rules: "{\"maxItems\":100,\"uniqueItems\":true}" alias: "Id" }];
+    optional int64 tokenMaxDays = 7 [(aster.common.v1.member) = { required: 7 nullable: true rules: "{\"minimum\":1,\"maximum\":365}" }];
   }
 
   optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
@@ -562,12 +583,12 @@ message RequestVerificationCodeRequest {
   message BodyValue {
     option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
 
-    optional string purpose = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"enum\":[\"sign_in\",\"reset_password\",\"add_contact\",\"register\"]}" }];
+    optional string purpose = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"enum\":[\"sign_in\",\"reset_password\",\"add_contact\",\"register\",\"emergency\"]}" }];
     optional string kind = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"enum\":[\"email\"]}" }];
     optional string target = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minLength\":3,\"maxLength\":254}" }];
   }
 
-  optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER description: "Current CSRF token returned by GET /open/v1/account/session. Required for add_contact." } rules: "{\"minLength\":1}" }];
+  optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER description: "Current CSRF token returned by GET /open/v1/account/session. Required for add_contact and emergency." } rules: "{\"minLength\":1}" }];
   BodyValue body = 2;
 }
 
@@ -688,4 +709,31 @@ message GetPlatformSettingsRequest {}
 message UpdatePlatformSettingsRequest {
   optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "AccountSessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/account/session." } rules: "{\"minLength\":1}" }];
   PlatformSettings body = 2;
+}
+
+message ListTenantDomainsRequest {}
+
+message ListTenantDomainsReply {
+  repeated TenantDomain items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":20}" }];
+}
+
+message CreateTenantDomainRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string domain = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":3,\"maxLength\":253}" }];
+  }
+
+  optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
+  BodyValue body = 2;
+}
+
+message VerifyTenantDomainRequest {
+  optional string domain = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"minLength\":3,\"maxLength\":253}" }];
+  optional string xCSRFToken = 2 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
+}
+
+message DeleteTenantDomainRequest {
+  optional string domain = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"minLength\":3,\"maxLength\":253}" }];
+  optional string xCSRFToken = 2 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
 }

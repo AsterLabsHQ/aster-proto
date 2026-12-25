@@ -710,10 +710,13 @@ message IdentityConnection {
 message SignInPolicy {
   option (aster.common.v1.model) = { component: true };
 
-  optional bool passwordEnabled = 1 [(aster.common.v1.member) = { required: 1 description: "Whether members can sign in with a password. Owners always can." }];
+  optional bool passwordEnabled = 1 [(aster.common.v1.member) = { required: 1 description: "Whether members can sign in with a password. Owners always can, unless ssoRequired is true." }];
   optional string joinMode = 2 [(aster.common.v1.member) = { required: 2 description: "sso creates a member for a person who is new to the organization. invite_only refuses them." rules: "{\"enum\":[\"invite_only\",\"sso\"]}" }];
   optional int64 sessionHours = 3 [(aster.common.v1.member) = { required: 3 description: "The hours after which a member has to sign in again. A change applies to open sessions at their next renewal." rules: "{\"minimum\":1,\"maximum\":720}" }];
   optional int64 revision = 4 [(aster.common.v1.member) = { required: 4 description: "0 until the policy was saved for the first time." rules: "{\"minimum\":0}" }];
+  optional bool ssoRequired = 5 [(aster.common.v1.member) = { required: 5 description: "Members can only enter through a sign-in service of the organization. Turning it on ends all other sessions." }];
+  repeated string emergencyMemberIds = 6 [(aster.common.v1.member) = { required: 6 description: "Owners with a personal account who can still enter with their password and an e-mail code." rules: "{\"maxItems\":100,\"uniqueItems\":true}" alias: "Id" }];
+  optional int64 tokenMaxDays = 7 [(aster.common.v1.member) = { required: 7 description: "Longest life of a personal access token in days, also for present tokens. null means no limit." nullable: true rules: "{\"minimum\":1,\"maximum\":365}" }];
 }
 
 message ConnectionStart {
@@ -804,4 +807,14 @@ message PlatformSettings {
   optional string organizationCreation = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"enum\":[\"any_account\",\"platform_admin\"]}" }];
   repeated string allowedMethods = 3 [(aster.common.v1.member) = { required: 3 description: "password, code or both must stay, so that the account center can be reached." rules: "{\"minItems\":1,\"maxItems\":3,\"uniqueItems\":true}" item_rules: "{\"enum\":[\"password\",\"code\",\"sso\"]}" }];
   optional int64 revision = 4 [(aster.common.v1.member) = { required: 4 description: "0 stands for the defaults of the deployment. An update names the revision that it replaces." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+}
+
+message TenantDomain {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string domain = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional string recordName = 2 [(aster.common.v1.member) = { required: 2 description: "Name of the DNS TXT record that proves the ownership." }];
+  optional string recordValue = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional string verifiedAt = 4 [(aster.common.v1.member) = { required: 4 description: "null until the record was found." nullable: true rules: "{\"format\":\"date-time\"}" }];
+  optional string lastCheckedAt = 5 [(aster.common.v1.member) = { required: 5 nullable: true rules: "{\"format\":\"date-time\"}" }];
 }

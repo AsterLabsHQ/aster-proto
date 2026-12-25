@@ -232,7 +232,7 @@
       "Member Identity"
     ],
     "summary": "Issue a personal or agent member access token",
-    "description": "An active human member issues their own personal token. An active tenant administrator issues read-only tokens for active agent memberships.",
+    "description": "An active human member issues their own personal token. An active tenant administrator issues read-only tokens for active agent memberships. 400 token_expiry_required and 400 token_expiry_too_long follow from tokenMaxDays in the sign-in policy.",
     "security": [
       {
         "memberSessionCookie": []
