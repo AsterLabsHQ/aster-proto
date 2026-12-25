@@ -238,6 +238,7 @@ const (
 	RecordForm_LIFECYCLE_ACTION_ARCHIVE     RecordForm_LifecycleActionKind = 1
 	RecordForm_LIFECYCLE_ACTION_UNARCHIVE   RecordForm_LifecycleActionKind = 2
 	RecordForm_LIFECYCLE_ACTION_DELETE      RecordForm_LifecycleActionKind = 3
+	RecordForm_LIFECYCLE_ACTION_CHANGE_TYPE RecordForm_LifecycleActionKind = 4
 )
 
 // Enum value maps for RecordForm_LifecycleActionKind.
@@ -247,12 +248,14 @@ var (
 		1: "LIFECYCLE_ACTION_ARCHIVE",
 		2: "LIFECYCLE_ACTION_UNARCHIVE",
 		3: "LIFECYCLE_ACTION_DELETE",
+		4: "LIFECYCLE_ACTION_CHANGE_TYPE",
 	}
 	RecordForm_LifecycleActionKind_value = map[string]int32{
 		"LIFECYCLE_ACTION_UNSPECIFIED": 0,
 		"LIFECYCLE_ACTION_ARCHIVE":     1,
 		"LIFECYCLE_ACTION_UNARCHIVE":   2,
 		"LIFECYCLE_ACTION_DELETE":      3,
+		"LIFECYCLE_ACTION_CHANGE_TYPE": 4,
 	}
 )
 
@@ -11388,7 +11391,7 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\t_readOnlyB\r\n" +
 	"\v_relationIdB\x06\n" +
 	"\x04_maxB\x14\n" +
-	"\x12_pathSourceFieldId\"\xdc+\n" +
+	"\x12_pathSourceFieldId\"\x8e,\n" +
 	"\n" +
 	"RecordForm\x12\x1d\n" +
 	"\x02id\x18\x01 \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x00R\x02id\x88\x01\x01\x12'\n" +
@@ -11450,13 +11453,15 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\t_readOnly:\x06\xca\xf3\x18\x02\x18\x01\x1a\x80\x01\n" +
 	"\x14ConditionValuesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12R\n" +
-	"\x05value\x18\x02 \x01(\v2<.aster.workitem.v1.RecordForm.ConditionValuesEntryValueValueR\x05value:\x028\x01\"\xba\x01\n" +
+	"\x05value\x18\x02 \x01(\v2<.aster.workitem.v1.RecordForm.ConditionValuesEntryValueValueR\x05value:\x028\x01\"\xec\x01\n" +
 	"\x13LifecycleActionKind\x12 \n" +
 	"\x1cLIFECYCLE_ACTION_UNSPECIFIED\x10\x00\x12)\n" +
 	"\x18LIFECYCLE_ACTION_ARCHIVE\x10\x01\x1a\v\xda\xf3\x18\aarchive\x12-\n" +
 	"\x1aLIFECYCLE_ACTION_UNARCHIVE\x10\x02\x1a\r\xda\xf3\x18\tunarchive\x12'\n" +
 	"\x17LIFECYCLE_ACTION_DELETE\x10\x03\x1a\n" +
-	"\xda\xf3\x18\x06delete\"f\n" +
+	"\xda\xf3\x18\x06delete\x120\n" +
+	"\x1cLIFECYCLE_ACTION_CHANGE_TYPE\x10\x04\x1a\x0e\xda\xf3\x18\n" +
+	"changeType\"f\n" +
 	"\vContextKind\x12\x17\n" +
 	"\x13CONTEXT_UNSPECIFIED\x10\x00\x12\x1e\n" +
 	"\x0eCONTEXT_CREATE\x10\x01\x1a\n" +

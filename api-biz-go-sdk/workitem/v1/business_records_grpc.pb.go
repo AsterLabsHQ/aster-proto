@@ -44,6 +44,8 @@ const (
 	BusinessRecordsAPI_ListRecordRecycleBin_FullMethodName              = "/aster.workitem.v1.RecordsAPI/ListRecordRecycleBin"
 	BusinessRecordsAPI_RestoreRecordFromRecycleBin_FullMethodName       = "/aster.workitem.v1.RecordsAPI/RestoreRecordFromRecycleBin"
 	BusinessRecordsAPI_CopyRecord_FullMethodName                        = "/aster.workitem.v1.RecordsAPI/CopyRecord"
+	BusinessRecordsAPI_PreviewRecordTypeChange_FullMethodName           = "/aster.workitem.v1.RecordsAPI/PreviewRecordTypeChange"
+	BusinessRecordsAPI_ChangeRecordType_FullMethodName                  = "/aster.workitem.v1.RecordsAPI/ChangeRecordType"
 	BusinessRecordsAPI_ArchiveRecord_FullMethodName                     = "/aster.workitem.v1.RecordsAPI/ArchiveRecord"
 	BusinessRecordsAPI_RestoreRecord_FullMethodName                     = "/aster.workitem.v1.RecordsAPI/RestoreRecord"
 	BusinessRecordsAPI_ListRecordHistory_FullMethodName                 = "/aster.workitem.v1.RecordsAPI/ListRecordHistory"
@@ -79,6 +81,8 @@ type BusinessRecordsAPIClient interface {
 	ListRecordRecycleBin(ctx context.Context, in *ListRecordRecycleBinRequest, opts ...grpc.CallOption) (*RecordRecycleBinPage, error)
 	RestoreRecordFromRecycleBin(ctx context.Context, in *RestoreRecordFromRecycleBinRequest, opts ...grpc.CallOption) (*RecordRecycleBinEntry, error)
 	CopyRecord(ctx context.Context, in *CopyRecordRequest, opts ...grpc.CallOption) (*CopyRecordResult, error)
+	PreviewRecordTypeChange(ctx context.Context, in *PreviewRecordTypeChangeRequest, opts ...grpc.CallOption) (*RecordTypeChangePreview, error)
+	ChangeRecordType(ctx context.Context, in *ChangeRecordTypeRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
 	ArchiveRecord(ctx context.Context, in *ArchiveRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
 	RestoreRecord(ctx context.Context, in *RestoreRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
 	ListRecordHistory(ctx context.Context, in *ListRecordHistoryRequest, opts ...grpc.CallOption) (*RecordHistoryPage, error)
@@ -328,6 +332,26 @@ func (c *businessRecordsAPIClient) CopyRecord(ctx context.Context, in *CopyRecor
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CopyRecordResult)
 	err := c.cc.Invoke(ctx, BusinessRecordsAPI_CopyRecord_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) PreviewRecordTypeChange(ctx context.Context, in *PreviewRecordTypeChangeRequest, opts ...grpc.CallOption) (*RecordTypeChangePreview, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordTypeChangePreview)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_PreviewRecordTypeChange_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) ChangeRecordType(ctx context.Context, in *ChangeRecordTypeRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.WorkItemSnapshot)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_ChangeRecordType_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

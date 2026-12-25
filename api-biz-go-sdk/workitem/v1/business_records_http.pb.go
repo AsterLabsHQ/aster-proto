@@ -23,6 +23,7 @@ const OperationBusinessRecordsAPIApplyRecordWorkflowMigration = "/aster.workitem
 const OperationBusinessRecordsAPIArchiveRecord = "/aster.workitem.v1.RecordsAPI/ArchiveRecord"
 const OperationBusinessRecordsAPICancelRecordBatch = "/aster.workitem.v1.RecordsAPI/CancelRecordBatch"
 const OperationBusinessRecordsAPICancelRecordExport = "/aster.workitem.v1.RecordsAPI/CancelRecordExport"
+const OperationBusinessRecordsAPIChangeRecordType = "/aster.workitem.v1.RecordsAPI/ChangeRecordType"
 const OperationBusinessRecordsAPICopyRecord = "/aster.workitem.v1.RecordsAPI/CopyRecord"
 const OperationBusinessRecordsAPICreateRecordBatch = "/aster.workitem.v1.RecordsAPI/CreateRecordBatch"
 const OperationBusinessRecordsAPICreateRecordExport = "/aster.workitem.v1.RecordsAPI/CreateRecordExport"
@@ -42,6 +43,7 @@ const OperationBusinessRecordsAPIListRecordChanges = "/aster.workitem.v1.Records
 const OperationBusinessRecordsAPIListRecordExports = "/aster.workitem.v1.RecordsAPI/ListRecordExports"
 const OperationBusinessRecordsAPIListRecordHistory = "/aster.workitem.v1.RecordsAPI/ListRecordHistory"
 const OperationBusinessRecordsAPIListRecordRecycleBin = "/aster.workitem.v1.RecordsAPI/ListRecordRecycleBin"
+const OperationBusinessRecordsAPIPreviewRecordTypeChange = "/aster.workitem.v1.RecordsAPI/PreviewRecordTypeChange"
 const OperationBusinessRecordsAPIPreviewRecordWorkflowMigration = "/aster.workitem.v1.RecordsAPI/PreviewRecordWorkflowMigration"
 const OperationBusinessRecordsAPIReplaceProjectRoleDefaultBindings = "/aster.workitem.v1.RecordsAPI/ReplaceProjectRoleDefaultBindings"
 const OperationBusinessRecordsAPIRestoreRecord = "/aster.workitem.v1.RecordsAPI/RestoreRecord"
@@ -54,6 +56,7 @@ type BusinessRecordsAPIHTTPClient interface {
 	ArchiveRecord(ctx context.Context, req *ArchiveRecordRequest, opts ...http.CallOption) (rsp *v1.WorkItemSnapshot, err error)
 	CancelRecordBatch(ctx context.Context, req *CancelRecordBatchRequest, opts ...http.CallOption) (rsp *RecordBatch, err error)
 	CancelRecordExport(ctx context.Context, req *CancelRecordExportRequest, opts ...http.CallOption) (rsp *RecordExport, err error)
+	ChangeRecordType(ctx context.Context, req *ChangeRecordTypeRequest, opts ...http.CallOption) (rsp *v1.WorkItemSnapshot, err error)
 	CopyRecord(ctx context.Context, req *CopyRecordRequest, opts ...http.CallOption) (rsp *CopyRecordResult, err error)
 	CreateRecordBatch(ctx context.Context, req *CreateRecordBatchRequest, opts ...http.CallOption) (rsp *RecordBatch, err error)
 	CreateRecordExport(ctx context.Context, req *CreateRecordExportRequest, opts ...http.CallOption) (rsp *RecordExport, err error)
@@ -73,6 +76,7 @@ type BusinessRecordsAPIHTTPClient interface {
 	ListRecordExports(ctx context.Context, req *ListRecordExportsRequest, opts ...http.CallOption) (rsp *RecordExportList, err error)
 	ListRecordHistory(ctx context.Context, req *ListRecordHistoryRequest, opts ...http.CallOption) (rsp *RecordHistoryPage, err error)
 	ListRecordRecycleBin(ctx context.Context, req *ListRecordRecycleBinRequest, opts ...http.CallOption) (rsp *RecordRecycleBinPage, err error)
+	PreviewRecordTypeChange(ctx context.Context, req *PreviewRecordTypeChangeRequest, opts ...http.CallOption) (rsp *RecordTypeChangePreview, err error)
 	PreviewRecordWorkflowMigration(ctx context.Context, req *PreviewRecordWorkflowMigrationRequest, opts ...http.CallOption) (rsp *RecordWorkflowMigrationPreview, err error)
 	ReplaceProjectRoleDefaultBindings(ctx context.Context, req *ReplaceProjectRoleDefaultBindingsRequest, opts ...http.CallOption) (rsp *ProjectRoleDefaultBindings, err error)
 	RestoreRecord(ctx context.Context, req *RestoreRecordRequest, opts ...http.CallOption) (rsp *v1.WorkItemSnapshot, err error)
@@ -149,6 +153,23 @@ func (c *BusinessRecordsAPIHTTPClientImpl) CancelRecordExport(ctx context.Contex
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessRecordsAPIHTTPClientImpl) ChangeRecordType(ctx context.Context, in *ChangeRecordTypeRequest, opts ...http.CallOption) (*v1.WorkItemSnapshot, error) {
+	var out v1.WorkItemSnapshot
+	pattern := "/open/v1/projects/{projectId}/records/{recordId}:change-type"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPIChangeRecordType),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -458,6 +479,23 @@ func (c *BusinessRecordsAPIHTTPClientImpl) ListRecordRecycleBin(ctx context.Cont
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessRecordsAPIHTTPClientImpl) PreviewRecordTypeChange(ctx context.Context, in *PreviewRecordTypeChangeRequest, opts ...http.CallOption) (*RecordTypeChangePreview, error) {
+	var out RecordTypeChangePreview
+	pattern := "/open/v1/projects/{projectId}/records/{recordId}:preview-type-change"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPIPreviewRecordTypeChange),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

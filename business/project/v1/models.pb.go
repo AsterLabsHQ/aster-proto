@@ -440,6 +440,7 @@ const (
 	MemberFollowedWorkItemNotification_EVENT_TYPE_WORK_ITEM_RESTORED               MemberFollowedWorkItemNotification_EventTypeKind = 10
 	MemberFollowedWorkItemNotification_EVENT_TYPE_WORK_ITEM_DELETED                MemberFollowedWorkItemNotification_EventTypeKind = 11
 	MemberFollowedWorkItemNotification_EVENT_TYPE_WORK_ITEM_RECOVERED              MemberFollowedWorkItemNotification_EventTypeKind = 12
+	MemberFollowedWorkItemNotification_EVENT_TYPE_WORK_ITEM_TYPE_CHANGED           MemberFollowedWorkItemNotification_EventTypeKind = 13
 )
 
 // Enum value maps for MemberFollowedWorkItemNotification_EventTypeKind.
@@ -458,6 +459,7 @@ var (
 		10: "EVENT_TYPE_WORK_ITEM_RESTORED",
 		11: "EVENT_TYPE_WORK_ITEM_DELETED",
 		12: "EVENT_TYPE_WORK_ITEM_RECOVERED",
+		13: "EVENT_TYPE_WORK_ITEM_TYPE_CHANGED",
 	}
 	MemberFollowedWorkItemNotification_EventTypeKind_value = map[string]int32{
 		"EVENT_TYPE_UNSPECIFIED":                      0,
@@ -473,6 +475,7 @@ var (
 		"EVENT_TYPE_WORK_ITEM_RESTORED":               10,
 		"EVENT_TYPE_WORK_ITEM_DELETED":                11,
 		"EVENT_TYPE_WORK_ITEM_RECOVERED":              12,
+		"EVENT_TYPE_WORK_ITEM_TYPE_CHANGED":           13,
 	}
 )
 
@@ -22231,7 +22234,7 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"_createdAtB\v\n" +
 	"\t_latestAtB\r\n" +
 	"\v_mergeCountB\t\n" +
-	"\a_readAt\"\xca\x0f\n" +
+	"\a_readAt\"\x8d\x10\n" +
 	"\"MemberFollowedWorkItemNotification\x12\x1f\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x02id\x88\x01\x01\x12?\n" +
@@ -22252,7 +22255,7 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	" \x01(\x03B\x15\xd2\xf3\x18\x11\b\t\"\r{\"minimum\":1}H\bR\n" +
 	"mergeCount\x88\x01\x01\x12M\n" +
 	"\ftriggerActor\x18\v \x01(\v2).aster.project.v1.MemberNotificationActorR\ftriggerActor\x129\n" +
-	"\x06readAt\x18\f \x01(\tB\x1c\xd2\xf3\x18\x18\"\x16{\"format\":\"date-time\"}H\tR\x06readAt\x88\x01\x01\"\xe9\x06\n" +
+	"\x06readAt\x18\f \x01(\tB\x1c\xd2\xf3\x18\x18\"\x16{\"format\":\"date-time\"}H\tR\x06readAt\x88\x01\x01\"\xac\a\n" +
 	"\rEventTypeKind\x12\x1a\n" +
 	"\x16EVENT_TYPE_UNSPECIFIED\x10\x00\x12E\n" +
 	"#EVENT_TYPE_WORK_ITEM_STATUS_CHANGED\x10\x01\x1a\x1c\xda\xf3\x18\x18work_item.status_changed\x12K\n" +
@@ -22267,7 +22270,8 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\x1dEVENT_TYPE_WORK_ITEM_RESTORED\x10\n" +
 	"\x1a\x16\xda\xf3\x18\x12work_item.restored\x127\n" +
 	"\x1cEVENT_TYPE_WORK_ITEM_DELETED\x10\v\x1a\x15\xda\xf3\x18\x11work_item.deleted\x12;\n" +
-	"\x1eEVENT_TYPE_WORK_ITEM_RECOVERED\x10\f\x1a\x17\xda\xf3\x18\x13work_item.recovered:r\xca\xf3\x18n\b\x01*j{\"additionalProperties\":false,\"allOf\":[{\"$ref\":\"#/components/schemas/MemberWorkItemNotificationActions\"}]}B\x05\n" +
+	"\x1eEVENT_TYPE_WORK_ITEM_RECOVERED\x10\f\x1a\x17\xda\xf3\x18\x13work_item.recovered\x12A\n" +
+	"!EVENT_TYPE_WORK_ITEM_TYPE_CHANGED\x10\r\x1a\x1a\xda\xf3\x18\x16work_item.type_changed:r\xca\xf3\x18n\b\x01*j{\"additionalProperties\":false,\"allOf\":[{\"$ref\":\"#/components/schemas/MemberWorkItemNotificationActions\"}]}B\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_kindB\f\n" +
 	"\n" +

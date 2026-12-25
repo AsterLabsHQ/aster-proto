@@ -75,3 +75,9 @@ func ValidateListRecordHistoryRequest(x *ListRecordHistoryRequest) error { retur
 func ValidateFollowWorkItemRequest(x *FollowWorkItemRequest) error { return x.ValidateAll() }
 
 func ValidateUnfollowWorkItemRequest(x *UnfollowWorkItemRequest) error { return x.ValidateAll() }
+
+func ValidatePreviewRecordTypeChangeRequest(x *PreviewRecordTypeChangeRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateChangeRecordTypeRequest(x *ChangeRecordTypeRequest) error { return x.ValidateAll() }

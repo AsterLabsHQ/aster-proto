@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/project/v1/models.proto sha256: 8dabbe18f9f6a19125f44d08c0a9c4350cd2e8a88e3ca9f7067029c2109ec452
+// business/project/v1/models.proto sha256: 7cf5a79f33b5e0a49ba4af3d6fd5fbdad86a46293be6ac368d3902faae58b241
 // source: api-biz-go-sdk/project/v1/business_models.proto
 
 package projectv1
@@ -121,6 +121,7 @@ const MemberFollowedWorkItemNotification_EVENT_TYPE_WORK_ITEM_ARCHIVED = v1.Memb
 const MemberFollowedWorkItemNotification_EVENT_TYPE_WORK_ITEM_RESTORED = v1.MemberFollowedWorkItemNotification_EVENT_TYPE_WORK_ITEM_RESTORED
 const MemberFollowedWorkItemNotification_EVENT_TYPE_WORK_ITEM_DELETED = v1.MemberFollowedWorkItemNotification_EVENT_TYPE_WORK_ITEM_DELETED
 const MemberFollowedWorkItemNotification_EVENT_TYPE_WORK_ITEM_RECOVERED = v1.MemberFollowedWorkItemNotification_EVENT_TYPE_WORK_ITEM_RECOVERED
+const MemberFollowedWorkItemNotification_EVENT_TYPE_WORK_ITEM_TYPE_CHANGED = v1.MemberFollowedWorkItemNotification_EVENT_TYPE_WORK_ITEM_TYPE_CHANGED
 
 var MemberFollowedWorkItemNotification_EventTypeKind_name = v1.MemberFollowedWorkItemNotification_EventTypeKind_name
 var MemberFollowedWorkItemNotification_EventTypeKind_value = v1.MemberFollowedWorkItemNotification_EventTypeKind_value

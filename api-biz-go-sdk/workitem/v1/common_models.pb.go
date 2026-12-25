@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/workitem/v1/models.proto sha256: 563f979831bbccbef125c32e99915fe7395a1214bde271b59e2be1c1a575c155
+// common/workitem/v1/models.proto sha256: 1c2430ccd5e4681f7c2bc89f873b9316ac0d97d013a1ded41d4203d4789c7dd4
 // source: api-biz-go-sdk/workitem/v1/common_models.proto
 
 package workitemv1
@@ -70,6 +70,7 @@ const RecordForm_LIFECYCLE_ACTION_UNSPECIFIED = v1.RecordForm_LIFECYCLE_ACTION_U
 const RecordForm_LIFECYCLE_ACTION_ARCHIVE = v1.RecordForm_LIFECYCLE_ACTION_ARCHIVE
 const RecordForm_LIFECYCLE_ACTION_UNARCHIVE = v1.RecordForm_LIFECYCLE_ACTION_UNARCHIVE
 const RecordForm_LIFECYCLE_ACTION_DELETE = v1.RecordForm_LIFECYCLE_ACTION_DELETE
+const RecordForm_LIFECYCLE_ACTION_CHANGE_TYPE = v1.RecordForm_LIFECYCLE_ACTION_CHANGE_TYPE
 
 var RecordForm_LifecycleActionKind_name = v1.RecordForm_LifecycleActionKind_name
 var RecordForm_LifecycleActionKind_value = v1.RecordForm_LifecycleActionKind_value

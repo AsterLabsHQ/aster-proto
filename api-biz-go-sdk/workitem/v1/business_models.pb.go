@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: 36868948708675a973c6eefc772606f330f943186cbff972c154fcf04925327d
+// business/workitem/v1/models.proto sha256: cab6450c1317b627e3f65ec586336bf2ce889fc1af7f56e76e9b06223116a8e8
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -259,6 +259,7 @@ const RecordCapabilityItem_ACTION_ARCHIVE = v1.RecordCapabilityItem_ACTION_ARCHI
 const RecordCapabilityItem_ACTION_DELETE = v1.RecordCapabilityItem_ACTION_DELETE
 const RecordCapabilityItem_ACTION_EXPORT = v1.RecordCapabilityItem_ACTION_EXPORT
 const RecordCapabilityItem_ACTION_UNARCHIVE = v1.RecordCapabilityItem_ACTION_UNARCHIVE
+const RecordCapabilityItem_ACTION_CHANGE_TYPE = v1.RecordCapabilityItem_ACTION_CHANGE_TYPE
 
 var RecordCapabilityItem_ActionKind_name = v1.RecordCapabilityItem_ActionKind_name
 var RecordCapabilityItem_ActionKind_value = v1.RecordCapabilityItem_ActionKind_value
@@ -446,6 +447,15 @@ const RecordHistoryChange_FIELD_NODE_REVIEW_OPINION = v1.RecordHistoryChange_FIE
 var RecordHistoryChange_FieldKind_name = v1.RecordHistoryChange_FieldKind_name
 var RecordHistoryChange_FieldKind_value = v1.RecordHistoryChange_FieldKind_value
 
+type RecordTypeChangePreview_ActionKind = v1.RecordTypeChangePreview_ActionKind
+
+const RecordTypeChangePreview_ACTION_UNSPECIFIED = v1.RecordTypeChangePreview_ACTION_UNSPECIFIED
+const RecordTypeChangePreview_ACTION_CHANGE = v1.RecordTypeChangePreview_ACTION_CHANGE
+const RecordTypeChangePreview_ACTION_BLOCKED = v1.RecordTypeChangePreview_ACTION_BLOCKED
+
+var RecordTypeChangePreview_ActionKind_name = v1.RecordTypeChangePreview_ActionKind_name
+var RecordTypeChangePreview_ActionKind_value = v1.RecordTypeChangePreview_ActionKind_value
+
 type CrossSpaceSyncDirectionId = v1.CrossSpaceSyncDirectionId
 type CrossSpaceNodeSyncGrantItem = v1.CrossSpaceNodeSyncGrantItem
 type CrossSpaceNodeSyncGrantInput = v1.CrossSpaceNodeSyncGrantInput
@@ -557,6 +567,12 @@ type AgentToolCallId = v1.AgentToolCallId
 type AgentToolCallId_Text = v1.AgentToolCallId_Text
 type AgentToolCallId_Number = v1.AgentToolCallId_Number
 type AgentToolProtocolError = v1.AgentToolProtocolError
+type RecordTypeChangeFieldMapping = v1.RecordTypeChangeFieldMapping
+type RecordTypeChangeInput = v1.RecordTypeChangeInput
+type RecordTypeChangeCommit = v1.RecordTypeChangeCommit
+type RecordTypeChangeFieldResult = v1.RecordTypeChangeFieldResult
+type RecordTypeChangeDroppedLink = v1.RecordTypeChangeDroppedLink
+type RecordTypeChangePreview = v1.RecordTypeChangePreview
 type CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue = v1.CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue
 type CrossSpaceNodeSyncDirection_GrantValue = v1.CrossSpaceNodeSyncDirection_GrantValue
 type CrossSpaceNodeSyncDirection_RuleValue = v1.CrossSpaceNodeSyncDirection_RuleValue

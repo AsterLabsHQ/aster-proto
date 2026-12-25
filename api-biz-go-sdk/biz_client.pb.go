@@ -7620,6 +7620,38 @@ func (c *Client) CopyRecord(ctx context.Context, in *workitem.CopyRecordRequest,
 	return out, nil
 }
 
+// PreviewRecordTypeChange invokes POST /open/v1/projects/{projectId}/records/{recordId}:preview-type-change.
+func (c *Client) PreviewRecordTypeChange(ctx context.Context, in *workitem.PreviewRecordTypeChangeRequest, opts ...CallOption) (*workitem.RecordTypeChangePreview, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordTypeChangePreview)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIPreviewRecordTypeChange, Method: "POST", Path: "/open/v1/projects/{projectId}/records/{recordId}:preview-type-change", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ChangeRecordType invokes POST /open/v1/projects/{projectId}/records/{recordId}:change-type.
+func (c *Client) ChangeRecordType(ctx context.Context, in *workitem.ChangeRecordTypeRequest, opts ...CallOption) (*workitem.WorkItemSnapshot, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.WorkItemSnapshot)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIChangeRecordType, Method: "POST", Path: "/open/v1/projects/{projectId}/records/{recordId}:change-type", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ArchiveRecord invokes POST /open/v1/projects/{projectId}/records/{recordId}:archive.
 func (c *Client) ArchiveRecord(ctx context.Context, in *workitem.ArchiveRecordRequest, opts ...CallOption) (*workitem.WorkItemSnapshot, error) {
 	if err := in.Validate(); err != nil {

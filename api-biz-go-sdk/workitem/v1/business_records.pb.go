@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/records.proto sha256: dbbb17eed1d1784f1a8736e67e01c55b1c08bd51a38ccfc4e2c70489c0e97907
+// business/workitem/v1/records.proto sha256: 2c040c1674b51ba1c1a8d8c2c21adc3666003014328484a9ae0dbdc7a9dbe1b0
 // source: api-biz-go-sdk/workitem/v1/business_records.proto
 
 package workitemv1
@@ -62,6 +62,8 @@ type RestoreRecordRequest = v1.RestoreRecordRequest
 type ListRecordHistoryRequest = v1.ListRecordHistoryRequest
 type FollowWorkItemRequest = v1.FollowWorkItemRequest
 type UnfollowWorkItemRequest = v1.UnfollowWorkItemRequest
+type PreviewRecordTypeChangeRequest = v1.PreviewRecordTypeChangeRequest
+type ChangeRecordTypeRequest = v1.ChangeRecordTypeRequest
 type ReplaceProjectRoleDefaultBindingsRequest_BodyValue = v1.ReplaceProjectRoleDefaultBindingsRequest_BodyValue
 
 var File_api_biz_go_sdk_workitem_v1_business_records_proto protoreflect.FileDescriptor

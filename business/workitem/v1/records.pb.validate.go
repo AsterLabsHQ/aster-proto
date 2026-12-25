@@ -235,3 +235,19 @@ func (x *UnfollowWorkItemRequest) Validate() error {
 func (x *UnfollowWorkItemRequest) ValidateAll() error {
 	return sdk.Validate(x, false, true)
 }
+
+func (x *PreviewRecordTypeChangeRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *PreviewRecordTypeChangeRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *ChangeRecordTypeRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *ChangeRecordTypeRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}

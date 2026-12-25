@@ -337,3 +337,27 @@ func ValidateAgentToolCallId(x *AgentToolCallId) error { return sdk.Validate(x, 
 func ValidateAgentToolProtocolError(x *AgentToolProtocolError) error {
 	return sdk.Validate(x, false, true)
 }
+
+func ValidateRecordTypeChangeFieldMapping(x *RecordTypeChangeFieldMapping) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordTypeChangeInput(x *RecordTypeChangeInput) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordTypeChangeCommit(x *RecordTypeChangeCommit) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordTypeChangeFieldResult(x *RecordTypeChangeFieldResult) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordTypeChangeDroppedLink(x *RecordTypeChangeDroppedLink) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordTypeChangePreview(x *RecordTypeChangePreview) error {
+	return sdk.Validate(x, false, true)
+}
