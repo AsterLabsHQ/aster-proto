@@ -367,3 +367,23 @@ func ValidateRecordTerminationInput(x *RecordTerminationInput) error {
 }
 
 func ValidateRecordLifecycleInput(x *RecordLifecycleInput) error { return sdk.Validate(x, false, true) }
+
+func ValidateSprintSummary(x *SprintSummary) error { return sdk.Validate(x, false, true) }
+
+func ValidateSprintPage(x *SprintPage) error { return sdk.Validate(x, false, true) }
+
+func ValidateSprintScopeTotals(x *SprintScopeTotals) error { return sdk.Validate(x, false, true) }
+
+func ValidateSprintReportItem(x *SprintReportItem) error { return sdk.Validate(x, false, true) }
+
+func ValidateSprintReport(x *SprintReport) error { return sdk.Validate(x, false, true) }
+
+func ValidateMoveSprintItemsInput(x *MoveSprintItemsInput) error { return sdk.Validate(x, false, true) }
+
+func ValidateMoveSprintItemsSkipped(x *MoveSprintItemsSkipped) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateMoveSprintItemsResult(x *MoveSprintItemsResult) error {
+	return sdk.Validate(x, false, true)
+}

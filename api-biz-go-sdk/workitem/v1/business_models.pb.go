@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: d5e71ac26b2e7276ff7d62a9b991b266ccc642fc06572d9a45a5b06651cb3b2b
+// business/workitem/v1/models.proto sha256: 84ba1c4499da614a78dc1935c0bc598849605f4653c487c281fa4d6ba1c6f4e8
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -460,6 +460,37 @@ const RecordTypeChangePreview_ACTION_BLOCKED = v1.RecordTypeChangePreview_ACTION
 var RecordTypeChangePreview_ActionKind_name = v1.RecordTypeChangePreview_ActionKind_name
 var RecordTypeChangePreview_ActionKind_value = v1.RecordTypeChangePreview_ActionKind_value
 
+type SprintSummary_StateKind = v1.SprintSummary_StateKind
+
+const SprintSummary_STATE_UNSPECIFIED = v1.SprintSummary_STATE_UNSPECIFIED
+const SprintSummary_STATE_PLANNED = v1.SprintSummary_STATE_PLANNED
+const SprintSummary_STATE_ACTIVE = v1.SprintSummary_STATE_ACTIVE
+const SprintSummary_STATE_COMPLETED = v1.SprintSummary_STATE_COMPLETED
+
+var SprintSummary_StateKind_name = v1.SprintSummary_StateKind_name
+var SprintSummary_StateKind_value = v1.SprintSummary_StateKind_value
+
+type SprintReportItem_StatusCategoryKind = v1.SprintReportItem_StatusCategoryKind
+
+const SprintReportItem_STATUS_CATEGORY_UNSPECIFIED = v1.SprintReportItem_STATUS_CATEGORY_UNSPECIFIED
+const SprintReportItem_STATUS_CATEGORY_TODO = v1.SprintReportItem_STATUS_CATEGORY_TODO
+const SprintReportItem_STATUS_CATEGORY_IN_PROGRESS = v1.SprintReportItem_STATUS_CATEGORY_IN_PROGRESS
+const SprintReportItem_STATUS_CATEGORY_DONE = v1.SprintReportItem_STATUS_CATEGORY_DONE
+const SprintReportItem_STATUS_CATEGORY_TERMINATED = v1.SprintReportItem_STATUS_CATEGORY_TERMINATED
+
+var SprintReportItem_StatusCategoryKind_name = v1.SprintReportItem_StatusCategoryKind_name
+var SprintReportItem_StatusCategoryKind_value = v1.SprintReportItem_StatusCategoryKind_value
+
+type SprintReportItem_ScopeKind = v1.SprintReportItem_ScopeKind
+
+const SprintReportItem_SCOPE_UNSPECIFIED = v1.SprintReportItem_SCOPE_UNSPECIFIED
+const SprintReportItem_SCOPE_INITIAL = v1.SprintReportItem_SCOPE_INITIAL
+const SprintReportItem_SCOPE_ADDED = v1.SprintReportItem_SCOPE_ADDED
+const SprintReportItem_SCOPE_REMOVED = v1.SprintReportItem_SCOPE_REMOVED
+
+var SprintReportItem_ScopeKind_name = v1.SprintReportItem_ScopeKind_name
+var SprintReportItem_ScopeKind_value = v1.SprintReportItem_ScopeKind_value
+
 type CrossSpaceSyncDirectionId = v1.CrossSpaceSyncDirectionId
 type CrossSpaceNodeSyncGrantItem = v1.CrossSpaceNodeSyncGrantItem
 type CrossSpaceNodeSyncGrantInput = v1.CrossSpaceNodeSyncGrantInput
@@ -579,6 +610,14 @@ type RecordTypeChangeDroppedLink = v1.RecordTypeChangeDroppedLink
 type RecordTypeChangePreview = v1.RecordTypeChangePreview
 type RecordTerminationInput = v1.RecordTerminationInput
 type RecordLifecycleInput = v1.RecordLifecycleInput
+type SprintSummary = v1.SprintSummary
+type SprintPage = v1.SprintPage
+type SprintScopeTotals = v1.SprintScopeTotals
+type SprintReportItem = v1.SprintReportItem
+type SprintReport = v1.SprintReport
+type MoveSprintItemsInput = v1.MoveSprintItemsInput
+type MoveSprintItemsSkipped = v1.MoveSprintItemsSkipped
+type MoveSprintItemsResult = v1.MoveSprintItemsResult
 type CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue = v1.CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue
 type CrossSpaceNodeSyncDirection_GrantValue = v1.CrossSpaceNodeSyncDirection_GrantValue
 type CrossSpaceNodeSyncDirection_RuleValue = v1.CrossSpaceNodeSyncDirection_RuleValue

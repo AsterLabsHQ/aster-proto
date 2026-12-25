@@ -283,3 +283,27 @@ func (x *UnfreezeRecordRequest) Validate() error {
 func (x *UnfreezeRecordRequest) ValidateAll() error {
 	return sdk.Validate(x, true, true)
 }
+
+func (x *ListProjectSprintsRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *ListProjectSprintsRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *GetSprintReportRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *GetSprintReportRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *MoveSprintItemsRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *MoveSprintItemsRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}

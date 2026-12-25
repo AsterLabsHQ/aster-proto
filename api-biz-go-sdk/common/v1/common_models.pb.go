@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/v1/models.proto sha256: 6204fb0b29907ab7da489a5e74cccc2a7899f5ec7b185995ff2c35a58268bea4
+// common/v1/models.proto sha256: a5efb0cdf59b77a39b7c1eaeb63f59b48148994afa08fd604828fd328f2f669f
 // source: api-biz-go-sdk/common/v1/common_models.proto
 
 package commonv1
@@ -490,6 +490,7 @@ const RecordQueryFilter_PROPERTY_START_DATE = v1.RecordQueryFilter_PROPERTY_STAR
 const RecordQueryFilter_PROPERTY_DUE_DATE = v1.RecordQueryFilter_PROPERTY_DUE_DATE
 const RecordQueryFilter_PROPERTY_ESTIMATE_MINUTES = v1.RecordQueryFilter_PROPERTY_ESTIMATE_MINUTES
 const RecordQueryFilter_PROPERTY_STATE = v1.RecordQueryFilter_PROPERTY_STATE
+const RecordQueryFilter_PROPERTY_SPRINT = v1.RecordQueryFilter_PROPERTY_SPRINT
 
 var RecordQueryFilter_PropertyKind_name = v1.RecordQueryFilter_PropertyKind_name
 var RecordQueryFilter_PropertyKind_value = v1.RecordQueryFilter_PropertyKind_value
@@ -703,6 +704,7 @@ type Schedule = v1.Schedule
 type TerminationReason = v1.TerminationReason
 type RecordTermination = v1.RecordTermination
 type RecordFreeze = v1.RecordFreeze
+type SprintSettings = v1.SprintSettings
 type RecordFields = v1.RecordFields
 type RecordRoleAssignments = v1.RecordRoleAssignments
 type RecordFlowTransition = v1.RecordFlowTransition

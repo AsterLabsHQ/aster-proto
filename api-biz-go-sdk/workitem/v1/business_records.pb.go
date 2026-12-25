@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/records.proto sha256: 001d9e629c9747557cb04e3cb4794b667f7386b587d77bd8d65bd8ef8254b0b3
+// business/workitem/v1/records.proto sha256: a5cc032a5342eea712c51f3d109ccca98c8e50e53d6820ea420f8f2d574ce591
 // source: api-biz-go-sdk/workitem/v1/business_records.proto
 
 package workitemv1
@@ -32,6 +32,16 @@ const ListMyWorkRequest_SORT_DUE_DATE = v1.ListMyWorkRequest_SORT_DUE_DATE
 
 var ListMyWorkRequest_SortKind_name = v1.ListMyWorkRequest_SortKind_name
 var ListMyWorkRequest_SortKind_value = v1.ListMyWorkRequest_SortKind_value
+
+type ListProjectSprintsRequest_StateKind = v1.ListProjectSprintsRequest_StateKind
+
+const ListProjectSprintsRequest_STATE_UNSPECIFIED = v1.ListProjectSprintsRequest_STATE_UNSPECIFIED
+const ListProjectSprintsRequest_STATE_PLANNED = v1.ListProjectSprintsRequest_STATE_PLANNED
+const ListProjectSprintsRequest_STATE_ACTIVE = v1.ListProjectSprintsRequest_STATE_ACTIVE
+const ListProjectSprintsRequest_STATE_COMPLETED = v1.ListProjectSprintsRequest_STATE_COMPLETED
+
+var ListProjectSprintsRequest_StateKind_name = v1.ListProjectSprintsRequest_StateKind_name
+var ListProjectSprintsRequest_StateKind_value = v1.ListProjectSprintsRequest_StateKind_value
 
 type ListMyWorkRequest = v1.ListMyWorkRequest
 type GetProjectRoleDefaultBindingsRequest = v1.GetProjectRoleDefaultBindingsRequest
@@ -68,6 +78,9 @@ type TerminateRecordRequest = v1.TerminateRecordRequest
 type ResumeRecordRequest = v1.ResumeRecordRequest
 type FreezeRecordRequest = v1.FreezeRecordRequest
 type UnfreezeRecordRequest = v1.UnfreezeRecordRequest
+type ListProjectSprintsRequest = v1.ListProjectSprintsRequest
+type GetSprintReportRequest = v1.GetSprintReportRequest
+type MoveSprintItemsRequest = v1.MoveSprintItemsRequest
 type ReplaceProjectRoleDefaultBindingsRequest_BodyValue = v1.ReplaceProjectRoleDefaultBindingsRequest_BodyValue
 
 var File_api_biz_go_sdk_workitem_v1_business_records_proto protoreflect.FileDescriptor

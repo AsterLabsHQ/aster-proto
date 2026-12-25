@@ -89,3 +89,9 @@ func ValidateResumeRecordRequest(x *ResumeRecordRequest) error { return x.Valida
 func ValidateFreezeRecordRequest(x *FreezeRecordRequest) error { return x.ValidateAll() }
 
 func ValidateUnfreezeRecordRequest(x *UnfreezeRecordRequest) error { return x.ValidateAll() }
+
+func ValidateListProjectSprintsRequest(x *ListProjectSprintsRequest) error { return x.ValidateAll() }
+
+func ValidateGetSprintReportRequest(x *GetSprintReportRequest) error { return x.ValidateAll() }
+
+func ValidateMoveSprintItemsRequest(x *MoveSprintItemsRequest) error { return x.ValidateAll() }

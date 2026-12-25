@@ -35,15 +35,18 @@ const OperationBusinessRecordsAPIGetProjectRoleDefaultBindings = "/aster.workite
 const OperationBusinessRecordsAPIGetProjectWorkspace = "/aster.workitem.v1.RecordsAPI/GetProjectWorkspace"
 const OperationBusinessRecordsAPIGetRecordBatch = "/aster.workitem.v1.RecordsAPI/GetRecordBatch"
 const OperationBusinessRecordsAPIGetRecordExport = "/aster.workitem.v1.RecordsAPI/GetRecordExport"
+const OperationBusinessRecordsAPIGetSprintReport = "/aster.workitem.v1.RecordsAPI/GetSprintReport"
 const OperationBusinessRecordsAPIGroupRecords = "/aster.workitem.v1.RecordsAPI/GroupRecords"
 const OperationBusinessRecordsAPIListArchivedRecords = "/aster.workitem.v1.RecordsAPI/ListArchivedRecords"
 const OperationBusinessRecordsAPIListMyWork = "/aster.workitem.v1.RecordsAPI/ListMyWork"
+const OperationBusinessRecordsAPIListProjectSprints = "/aster.workitem.v1.RecordsAPI/ListProjectSprints"
 const OperationBusinessRecordsAPIListRecordBatchRejections = "/aster.workitem.v1.RecordsAPI/ListRecordBatchRejections"
 const OperationBusinessRecordsAPIListRecordBatches = "/aster.workitem.v1.RecordsAPI/ListRecordBatches"
 const OperationBusinessRecordsAPIListRecordChanges = "/aster.workitem.v1.RecordsAPI/ListRecordChanges"
 const OperationBusinessRecordsAPIListRecordExports = "/aster.workitem.v1.RecordsAPI/ListRecordExports"
 const OperationBusinessRecordsAPIListRecordHistory = "/aster.workitem.v1.RecordsAPI/ListRecordHistory"
 const OperationBusinessRecordsAPIListRecordRecycleBin = "/aster.workitem.v1.RecordsAPI/ListRecordRecycleBin"
+const OperationBusinessRecordsAPIMoveSprintItems = "/aster.workitem.v1.RecordsAPI/MoveSprintItems"
 const OperationBusinessRecordsAPIPreviewRecordTypeChange = "/aster.workitem.v1.RecordsAPI/PreviewRecordTypeChange"
 const OperationBusinessRecordsAPIPreviewRecordWorkflowMigration = "/aster.workitem.v1.RecordsAPI/PreviewRecordWorkflowMigration"
 const OperationBusinessRecordsAPIReplaceProjectRoleDefaultBindings = "/aster.workitem.v1.RecordsAPI/ReplaceProjectRoleDefaultBindings"
@@ -72,15 +75,18 @@ type BusinessRecordsAPIHTTPServer interface {
 	GetProjectWorkspace(context.Context, *GetProjectWorkspaceRequest) (*Workspace, error)
 	GetRecordBatch(context.Context, *GetRecordBatchRequest) (*RecordBatch, error)
 	GetRecordExport(context.Context, *GetRecordExportRequest) (*RecordExport, error)
+	GetSprintReport(context.Context, *GetSprintReportRequest) (*SprintReport, error)
 	GroupRecords(context.Context, *GroupRecordsRequest) (*RecordGroupResult, error)
 	ListArchivedRecords(context.Context, *ListArchivedRecordsRequest) (*ArchivedRecordPage, error)
 	ListMyWork(context.Context, *ListMyWorkRequest) (*MyWorkPage, error)
+	ListProjectSprints(context.Context, *ListProjectSprintsRequest) (*SprintPage, error)
 	ListRecordBatchRejections(context.Context, *ListRecordBatchRejectionsRequest) (*RecordBatchRejectionList, error)
 	ListRecordBatches(context.Context, *ListRecordBatchesRequest) (*RecordBatchList, error)
 	ListRecordChanges(context.Context, *ListRecordChangesRequest) (*RecordChangePage, error)
 	ListRecordExports(context.Context, *ListRecordExportsRequest) (*RecordExportList, error)
 	ListRecordHistory(context.Context, *ListRecordHistoryRequest) (*RecordHistoryPage, error)
 	ListRecordRecycleBin(context.Context, *ListRecordRecycleBinRequest) (*RecordRecycleBinPage, error)
+	MoveSprintItems(context.Context, *MoveSprintItemsRequest) (*MoveSprintItemsResult, error)
 	PreviewRecordTypeChange(context.Context, *PreviewRecordTypeChangeRequest) (*RecordTypeChangePreview, error)
 	PreviewRecordWorkflowMigration(context.Context, *PreviewRecordWorkflowMigrationRequest) (*RecordWorkflowMigrationPreview, error)
 	ReplaceProjectRoleDefaultBindings(context.Context, *ReplaceProjectRoleDefaultBindingsRequest) (*ProjectRoleDefaultBindings, error)
@@ -125,6 +131,9 @@ func RegisterBusinessRecordsAPIHTTPServer(s *http.Server, srv BusinessRecordsAPI
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:resume", _BusinessRecordsAPI_ResumeRecord0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:freeze", _BusinessRecordsAPI_FreezeRecord0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:unfreeze", _BusinessRecordsAPI_UnfreezeRecord0_HTTP_Handler(srv))
+	r.Handle("GET", "/open/v1/projects/{projectId}/sprints", _BusinessRecordsAPI_ListProjectSprints0_HTTP_Handler(srv))
+	r.Handle("GET", "/open/v1/projects/{projectId}/records/{recordId}/sprint-report", _BusinessRecordsAPI_GetSprintReport0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:move-sprint-items", _BusinessRecordsAPI_MoveSprintItems0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:archive", _BusinessRecordsAPI_ArchiveRecord0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:restore", _BusinessRecordsAPI_RestoreRecord0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/projects/{projectId}/records/{recordId}/history", _BusinessRecordsAPI_ListRecordHistory0_HTTP_Handler(srv))
@@ -837,6 +846,75 @@ func _BusinessRecordsAPI_UnfreezeRecord0_HTTP_Handler(srv BusinessRecordsAPIHTTP
 	}
 }
 
+func _BusinessRecordsAPI_ListProjectSprints0_HTTP_Handler(srv BusinessRecordsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListProjectSprintsRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessRecordsAPIListProjectSprints)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListProjectSprints(ctx, req.(*ListProjectSprintsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SprintPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BusinessRecordsAPI_GetSprintReport0_HTTP_Handler(srv BusinessRecordsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetSprintReportRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessRecordsAPIGetSprintReport)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetSprintReport(ctx, req.(*GetSprintReportRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SprintReport)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BusinessRecordsAPI_MoveSprintItems0_HTTP_Handler(srv BusinessRecordsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MoveSprintItemsRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessRecordsAPIMoveSprintItems)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MoveSprintItems(ctx, req.(*MoveSprintItemsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MoveSprintItemsResult)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BusinessRecordsAPI_ArchiveRecord0_HTTP_Handler(srv BusinessRecordsAPIHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ArchiveRecordRequest
@@ -970,15 +1048,18 @@ type BusinessRecordsAPIHTTPClient interface {
 	GetProjectWorkspace(ctx context.Context, req *GetProjectWorkspaceRequest, opts ...http.CallOption) (rsp *Workspace, err error)
 	GetRecordBatch(ctx context.Context, req *GetRecordBatchRequest, opts ...http.CallOption) (rsp *RecordBatch, err error)
 	GetRecordExport(ctx context.Context, req *GetRecordExportRequest, opts ...http.CallOption) (rsp *RecordExport, err error)
+	GetSprintReport(ctx context.Context, req *GetSprintReportRequest, opts ...http.CallOption) (rsp *SprintReport, err error)
 	GroupRecords(ctx context.Context, req *GroupRecordsRequest, opts ...http.CallOption) (rsp *RecordGroupResult, err error)
 	ListArchivedRecords(ctx context.Context, req *ListArchivedRecordsRequest, opts ...http.CallOption) (rsp *ArchivedRecordPage, err error)
 	ListMyWork(ctx context.Context, req *ListMyWorkRequest, opts ...http.CallOption) (rsp *MyWorkPage, err error)
+	ListProjectSprints(ctx context.Context, req *ListProjectSprintsRequest, opts ...http.CallOption) (rsp *SprintPage, err error)
 	ListRecordBatchRejections(ctx context.Context, req *ListRecordBatchRejectionsRequest, opts ...http.CallOption) (rsp *RecordBatchRejectionList, err error)
 	ListRecordBatches(ctx context.Context, req *ListRecordBatchesRequest, opts ...http.CallOption) (rsp *RecordBatchList, err error)
 	ListRecordChanges(ctx context.Context, req *ListRecordChangesRequest, opts ...http.CallOption) (rsp *RecordChangePage, err error)
 	ListRecordExports(ctx context.Context, req *ListRecordExportsRequest, opts ...http.CallOption) (rsp *RecordExportList, err error)
 	ListRecordHistory(ctx context.Context, req *ListRecordHistoryRequest, opts ...http.CallOption) (rsp *RecordHistoryPage, err error)
 	ListRecordRecycleBin(ctx context.Context, req *ListRecordRecycleBinRequest, opts ...http.CallOption) (rsp *RecordRecycleBinPage, err error)
+	MoveSprintItems(ctx context.Context, req *MoveSprintItemsRequest, opts ...http.CallOption) (rsp *MoveSprintItemsResult, err error)
 	PreviewRecordTypeChange(ctx context.Context, req *PreviewRecordTypeChangeRequest, opts ...http.CallOption) (rsp *RecordTypeChangePreview, err error)
 	PreviewRecordWorkflowMigration(ctx context.Context, req *PreviewRecordWorkflowMigrationRequest, opts ...http.CallOption) (rsp *RecordWorkflowMigrationPreview, err error)
 	ReplaceProjectRoleDefaultBindings(ctx context.Context, req *ReplaceProjectRoleDefaultBindingsRequest, opts ...http.CallOption) (rsp *ProjectRoleDefaultBindings, err error)
@@ -1262,6 +1343,22 @@ func (c *BusinessRecordsAPIHTTPClientImpl) GetRecordExport(ctx context.Context, 
 	return &out, nil
 }
 
+func (c *BusinessRecordsAPIHTTPClientImpl) GetSprintReport(ctx context.Context, in *GetSprintReportRequest, opts ...http.CallOption) (*SprintReport, error) {
+	var out SprintReport
+	pattern := "/open/v1/projects/{projectId}/records/{recordId}/sprint-report"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPIGetSprintReport),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *BusinessRecordsAPIHTTPClientImpl) GroupRecords(ctx context.Context, in *GroupRecordsRequest, opts ...http.CallOption) (*RecordGroupResult, error) {
 	var out RecordGroupResult
 	pattern := "/open/v1/projects/{projectId}/records:group"
@@ -1302,6 +1399,22 @@ func (c *BusinessRecordsAPIHTTPClientImpl) ListMyWork(ctx context.Context, in *L
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationBusinessRecordsAPIListMyWork),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessRecordsAPIHTTPClientImpl) ListProjectSprints(ctx context.Context, in *ListProjectSprintsRequest, opts ...http.CallOption) (*SprintPage, error) {
+	var out SprintPage
+	pattern := "/open/v1/projects/{projectId}/sprints"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPIListProjectSprints),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -1402,6 +1515,23 @@ func (c *BusinessRecordsAPIHTTPClientImpl) ListRecordRecycleBin(ctx context.Cont
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessRecordsAPIHTTPClientImpl) MoveSprintItems(ctx context.Context, in *MoveSprintItemsRequest, opts ...http.CallOption) (*MoveSprintItemsResult, error) {
+	var out MoveSprintItemsResult
+	pattern := "/open/v1/projects/{projectId}/records/{recordId}:move-sprint-items"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPIMoveSprintItems),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

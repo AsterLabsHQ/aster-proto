@@ -292,6 +292,8 @@ func ValidateRecordTermination(x *RecordTermination) error { return sdk.Validate
 
 func ValidateRecordFreeze(x *RecordFreeze) error { return sdk.Validate(x, false, true) }
 
+func ValidateSprintSettings(x *SprintSettings) error { return sdk.Validate(x, false, true) }
+
 func ValidateRecordFields(x *RecordFields) error { return sdk.Validate(x, false, true) }
 
 func ValidateRecordRoleAssignments(x *RecordRoleAssignments) error {

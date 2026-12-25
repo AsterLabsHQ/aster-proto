@@ -7716,6 +7716,54 @@ func (c *Client) UnfreezeRecord(ctx context.Context, in *workitem.UnfreezeRecord
 	return out, nil
 }
 
+// ListProjectSprints invokes GET /open/v1/projects/{projectId}/sprints.
+func (c *Client) ListProjectSprints(ctx context.Context, in *workitem.ListProjectSprintsRequest, opts ...CallOption) (*workitem.SprintPage, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.SprintPage)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIListProjectSprints, Method: "GET", Path: "/open/v1/projects/{projectId}/sprints", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// GetSprintReport invokes GET /open/v1/projects/{projectId}/records/{recordId}/sprint-report.
+func (c *Client) GetSprintReport(ctx context.Context, in *workitem.GetSprintReportRequest, opts ...CallOption) (*workitem.SprintReport, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.SprintReport)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIGetSprintReport, Method: "GET", Path: "/open/v1/projects/{projectId}/records/{recordId}/sprint-report", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// MoveSprintItems invokes POST /open/v1/projects/{projectId}/records/{recordId}:move-sprint-items.
+func (c *Client) MoveSprintItems(ctx context.Context, in *workitem.MoveSprintItemsRequest, opts ...CallOption) (*workitem.MoveSprintItemsResult, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.MoveSprintItemsResult)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIMoveSprintItems, Method: "POST", Path: "/open/v1/projects/{projectId}/records/{recordId}:move-sprint-items", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ArchiveRecord invokes POST /open/v1/projects/{projectId}/records/{recordId}:archive.
 func (c *Client) ArchiveRecord(ctx context.Context, in *workitem.ArchiveRecordRequest, opts ...CallOption) (*workitem.WorkItemSnapshot, error) {
 	if err := in.Validate(); err != nil {
