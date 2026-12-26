@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/project/v1/models.proto sha256: 9a16c978a663c194b92910e1fcb6f3b9cd75b91fc7d876cc45217b957a4c7691
+// business/project/v1/models.proto sha256: 7b2da22a0f1507e0d781d14693b1b35a80833b6bcbc764ecbecc69b1b9f1272b
 // source: api-biz-go-sdk/project/v1/business_models.proto
 
 package projectv1
@@ -545,9 +545,29 @@ const AutomationAction_KIND_SEND_NOTIFICATION = v1.AutomationAction_KIND_SEND_NO
 const AutomationAction_KIND_SEND_CHANNEL_MESSAGE = v1.AutomationAction_KIND_SEND_CHANNEL_MESSAGE
 const AutomationAction_KIND_SEND_METRIC_DIGEST = v1.AutomationAction_KIND_SEND_METRIC_DIGEST
 const AutomationAction_KIND_SET_DATES = v1.AutomationAction_KIND_SET_DATES
+const AutomationAction_KIND_SET_ASSIGNEES = v1.AutomationAction_KIND_SET_ASSIGNEES
 
 var AutomationAction_KindKind_name = v1.AutomationAction_KindKind_name
 var AutomationAction_KindKind_value = v1.AutomationAction_KindKind_value
+
+type AutomationAssignees_KindKind = v1.AutomationAssignees_KindKind
+
+const AutomationAssignees_KIND_UNSPECIFIED = v1.AutomationAssignees_KIND_UNSPECIFIED
+const AutomationAssignees_KIND_MEMBERS = v1.AutomationAssignees_KIND_MEMBERS
+const AutomationAssignees_KIND_CREATOR = v1.AutomationAssignees_KIND_CREATOR
+const AutomationAssignees_KIND_ROLE = v1.AutomationAssignees_KIND_ROLE
+
+var AutomationAssignees_KindKind_name = v1.AutomationAssignees_KindKind_name
+var AutomationAssignees_KindKind_value = v1.AutomationAssignees_KindKind_value
+
+type AutomationAssignees_ModeKind = v1.AutomationAssignees_ModeKind
+
+const AutomationAssignees_MODE_UNSPECIFIED = v1.AutomationAssignees_MODE_UNSPECIFIED
+const AutomationAssignees_MODE_REPLACE = v1.AutomationAssignees_MODE_REPLACE
+const AutomationAssignees_MODE_ADD = v1.AutomationAssignees_MODE_ADD
+
+var AutomationAssignees_ModeKind_name = v1.AutomationAssignees_ModeKind_name
+var AutomationAssignees_ModeKind_value = v1.AutomationAssignees_ModeKind_value
 
 type AutomationNotificationRecipient_KindKind = v1.AutomationNotificationRecipient_KindKind
 
@@ -574,6 +594,7 @@ const AutomationPreviewStep_KIND_SEND_NOTIFICATION = v1.AutomationPreviewStep_KI
 const AutomationPreviewStep_KIND_SEND_CHANNEL_MESSAGE = v1.AutomationPreviewStep_KIND_SEND_CHANNEL_MESSAGE
 const AutomationPreviewStep_KIND_SEND_METRIC_DIGEST = v1.AutomationPreviewStep_KIND_SEND_METRIC_DIGEST
 const AutomationPreviewStep_KIND_SET_DATES = v1.AutomationPreviewStep_KIND_SET_DATES
+const AutomationPreviewStep_KIND_SET_ASSIGNEES = v1.AutomationPreviewStep_KIND_SET_ASSIGNEES
 
 var AutomationPreviewStep_KindKind_name = v1.AutomationPreviewStep_KindKind_name
 var AutomationPreviewStep_KindKind_value = v1.AutomationPreviewStep_KindKind_value
@@ -608,6 +629,7 @@ const AutomationPreview_ACTION_KIND_SEND_NOTIFICATION = v1.AutomationPreview_ACT
 const AutomationPreview_ACTION_KIND_SEND_CHANNEL_MESSAGE = v1.AutomationPreview_ACTION_KIND_SEND_CHANNEL_MESSAGE
 const AutomationPreview_ACTION_KIND_SEND_METRIC_DIGEST = v1.AutomationPreview_ACTION_KIND_SEND_METRIC_DIGEST
 const AutomationPreview_ACTION_KIND_SET_DATES = v1.AutomationPreview_ACTION_KIND_SET_DATES
+const AutomationPreview_ACTION_KIND_SET_ASSIGNEES = v1.AutomationPreview_ACTION_KIND_SET_ASSIGNEES
 
 var AutomationPreview_ActionKindKind_name = v1.AutomationPreview_ActionKindKind_name
 var AutomationPreview_ActionKindKind_value = v1.AutomationPreview_ActionKindKind_value
@@ -644,6 +666,7 @@ const AutomationRunStep_KIND_SEND_NOTIFICATION = v1.AutomationRunStep_KIND_SEND_
 const AutomationRunStep_KIND_SEND_CHANNEL_MESSAGE = v1.AutomationRunStep_KIND_SEND_CHANNEL_MESSAGE
 const AutomationRunStep_KIND_SEND_METRIC_DIGEST = v1.AutomationRunStep_KIND_SEND_METRIC_DIGEST
 const AutomationRunStep_KIND_SET_DATES = v1.AutomationRunStep_KIND_SET_DATES
+const AutomationRunStep_KIND_SET_ASSIGNEES = v1.AutomationRunStep_KIND_SET_ASSIGNEES
 
 var AutomationRunStep_KindKind_name = v1.AutomationRunStep_KindKind_name
 var AutomationRunStep_KindKind_value = v1.AutomationRunStep_KindKind_value
@@ -1106,6 +1129,7 @@ type AutomationDwell = v1.AutomationDwell
 type AutomationConditionMatch = v1.AutomationConditionMatch
 type AutomationConditions = v1.AutomationConditions
 type AutomationAction = v1.AutomationAction
+type AutomationAssignees = v1.AutomationAssignees
 type NotificationTemplate = v1.NotificationTemplate
 type AutomationNotificationRecipient = v1.AutomationNotificationRecipient
 type AutomationTemplateFields = v1.AutomationTemplateFields
@@ -1116,6 +1140,7 @@ type AutomationPreviewInput = v1.AutomationPreviewInput
 type AutomationPreviewStep = v1.AutomationPreviewStep
 type AutomationPreview = v1.AutomationPreview
 type AutomationNotificationRecipientResolution = v1.AutomationNotificationRecipientResolution
+type AutomationAssigneeResult = v1.AutomationAssigneeResult
 type AutomationRunStep = v1.AutomationRunStep
 type AutomationRun = v1.AutomationRun
 type NotificationChannelDeliveryReceipt = v1.NotificationChannelDeliveryReceipt

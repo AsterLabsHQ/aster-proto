@@ -30,6 +30,12 @@ func ValidateSavedViewWritableFields(x *SavedViewWritableFields) error {
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateProjectBoardViewSettings(x *ProjectBoardViewSettings) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateBoardColumnLimit(x *BoardColumnLimit) error { return sdk.Validate(x, false, true) }
+
 func ValidateViewRecycleBinPage(x *ViewRecycleBinPage) error { return sdk.Validate(x, false, true) }
 
 func ValidateViewRecycleBinEntry(x *ViewRecycleBinEntry) error { return sdk.Validate(x, false, true) }

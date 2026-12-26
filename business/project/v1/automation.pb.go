@@ -1061,11 +1061,12 @@ func (x *ListProjectAutomationTemplatesReply_ItemsItemValue_Fields2Value) GetAct
 }
 
 type ListProjectAutomationExecutorsReply_ItemsItemValue struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            *string                `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	Name          *string                `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Id               *string                `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	Name             *string                `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	AutomationAssign *bool                  `protobuf:"varint,3,opt,name=automationAssign,proto3,oneof" json:"automationAssign,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *ListProjectAutomationExecutorsReply_ItemsItemValue) Reset() {
@@ -1110,6 +1111,13 @@ func (x *ListProjectAutomationExecutorsReply_ItemsItemValue) GetName() string {
 		return *x.Name
 	}
 	return ""
+}
+
+func (x *ListProjectAutomationExecutorsReply_ItemsItemValue) GetAutomationAssign() bool {
+	if x != nil && x.AutomationAssign != nil {
+		return *x.AutomationAssign
+	}
+	return false
 }
 
 type ActivateProjectAutomationTemplateRequest_BodyValue struct {
@@ -1232,15 +1240,17 @@ const file_business_project_v1_automation_proto_rawDesc = "" +
 	"%ListProjectAutomationExecutorsRequest\x12<\n" +
 	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01B\f\n" +
 	"\n" +
-	"_projectId\"\xed\x01\n" +
+	"_projectId\"\x80\x03\n" +
 	"#ListProjectAutomationExecutorsReply\x12b\n" +
-	"\x05items\x18\x01 \x03(\v2D.aster.project.v1.ListProjectAutomationExecutorsReply.ItemsItemValueB\x06\xd2\xf3\x18\x02\b\x01R\x05items\x1ab\n" +
+	"\x05items\x18\x01 \x03(\v2D.aster.project.v1.ListProjectAutomationExecutorsReply.ItemsItemValueB\x06\xd2\xf3\x18\x02\b\x01R\x05items\x1a\xf4\x01\n" +
 	"\x0eItemsItemValue\x12\x1f\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
-	"\x04name\x18\x02 \x01(\tB\x06\xd2\xf3\x18\x02\b\x02H\x01R\x04name\x88\x01\x01B\x05\n" +
+	"\x04name\x18\x02 \x01(\tB\x06\xd2\xf3\x18\x02\b\x02H\x01R\x04name\x88\x01\x01\x12{\n" +
+	"\x10automationAssign\x18\x03 \x01(\bBJ\xd2\xf3\x18F\x1aDWhether this installation can execute set_assignees on this project.H\x02R\x10automationAssign\x88\x01\x01B\x05\n" +
 	"\x03_idB\a\n" +
-	"\x05_name\"\xf8\x03\n" +
+	"\x05_nameB\x13\n" +
+	"\x11_automationAssign\"\xf8\x03\n" +
 	"(ActivateProjectAutomationTemplateRequest\x12<\n" +
 	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12/\n" +
 	"\bpresetId\x18\x02 \x01(\tB\x0e\xd2\xf3\x18\n" +
