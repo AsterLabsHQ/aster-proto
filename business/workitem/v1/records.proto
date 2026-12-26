@@ -109,6 +109,26 @@ service BusinessRecordsAPI {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:copy" body: "body" };
     option (aster.common.v1.operation) = { id: "copyRecord" status: 201 };
   }
+  rpc ListRecordPresets(ListRecordPresetsRequest) returns (RecordPresetPage) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/record-presets" };
+    option (aster.common.v1.operation) = { id: "listRecordPresets" status: 200 };
+  }
+  rpc GetRecordPreset(GetRecordPresetRequest) returns (RecordPreset) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/record-presets/{presetId}" };
+    option (aster.common.v1.operation) = { id: "getRecordPreset" status: 200 };
+  }
+  rpc CreateRecordPreset(CreateRecordPresetRequest) returns (RecordPreset) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/record-presets" body: "body" };
+    option (aster.common.v1.operation) = { id: "createRecordPreset" status: 201 };
+  }
+  rpc UpdateRecordPreset(UpdateRecordPresetRequest) returns (RecordPreset) {
+    option (google.api.http) = { patch: "/open/v1/projects/{projectId}/record-presets/{presetId}" body: "body" };
+    option (aster.common.v1.operation) = { id: "updateRecordPreset" status: 200 };
+  }
+  rpc DeleteRecordPreset(DeleteRecordPresetRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { delete: "/open/v1/projects/{projectId}/record-presets/{presetId}" };
+    option (aster.common.v1.operation) = { id: "deleteRecordPreset" status: 204 };
+  }
   rpc PreviewRecordTypeChange(PreviewRecordTypeChangeRequest) returns (RecordTypeChangePreview) {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:preview-type-change" body: "body" };
     option (aster.common.v1.operation) = { id: "previewRecordTypeChange" status: 200 };
@@ -436,4 +456,33 @@ message MoveRecordRequest {
   optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
   optional string idempotencyKey = 3 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER description: "Retry identifier scoped to the acting member and the project. Reuse the same payload for retries." } alias: "Id" }];
   RecordMoveCommit body = 4;
+}
+
+message ListRecordPresetsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string typeId = 2 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Only the presets of this type." } alias: "Id" }];
+  optional int64 limit = 3 [(aster.common.v1.member) = { parameter: { location: QUERY } rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
+  optional string cursor = 4 [(aster.common.v1.member) = { parameter: { location: QUERY description: "nextCursor of the previous page of the same query." } rules: "{\"maxLength\":1024}" }];
+}
+
+message GetRecordPresetRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string presetId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+}
+
+message CreateRecordPresetRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  CreateRecordPresetInput body = 2;
+}
+
+message UpdateRecordPresetRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string presetId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+  UpdateRecordPresetInput body = 3;
+}
+
+message DeleteRecordPresetRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string presetId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+  optional int64 revision = 3 [(aster.common.v1.member) = { parameter: { location: QUERY required: true } alias: "Revision" }];
 }

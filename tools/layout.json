@@ -2168,7 +2168,12 @@
       "RecordMoveTargetType",
       "RecordMoveDroppedOption",
       "RecordMoveStaysBehind",
-      "RecordMovePreview"
+      "RecordMovePreview",
+      "RecordPresetSummary",
+      "RecordPreset",
+      "RecordPresetPage",
+      "CreateRecordPresetInput",
+      "UpdateRecordPresetInput"
     ]
   },
   "api/workitem/v1/agent_tools.proto": {
@@ -2408,6 +2413,11 @@
       "ListRecordRecycleBin",
       "RestoreRecordFromRecycleBin",
       "CopyRecord",
+      "ListRecordPresets",
+      "GetRecordPreset",
+      "CreateRecordPreset",
+      "UpdateRecordPreset",
+      "DeleteRecordPreset",
       "PreviewRecordTypeChange",
       "ChangeRecordType",
       "PreviewRecordMove",
@@ -2480,7 +2490,12 @@
       "UpdateRecordFieldGroupRequest",
       "QueryRecordHistoryRequest",
       "PreviewRecordMoveRequest",
-      "MoveRecordRequest"
+      "MoveRecordRequest",
+      "ListRecordPresetsRequest",
+      "GetRecordPresetRequest",
+      "CreateRecordPresetRequest",
+      "UpdateRecordPresetRequest",
+      "DeleteRecordPresetRequest"
     ]
   },
   "api/workitem/v1/relations.proto": {

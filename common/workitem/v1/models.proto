@@ -1251,7 +1251,7 @@ message RecordReviewIssuePage {
 }
 
 message CreateRecord {
-  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"dependentRequired\":{\"ownerNodeId\":[\"ownerId\"],\"crossSpaceRelatedView\":[\"expectedConfigRevision\"]},\"not\":{\"required\":[\"workflowId\",\"expectedWorkflowId\"]},\"if\":{\"required\":[\"skipBusinessLineDefault\"],\"properties\":{\"skipBusinessLineDefault\":{\"const\":true}}},\"then\":{\"not\":{\"required\":[\"businessLineId\"]}}}" };
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"anyOf\":[{\"required\":[\"title\"]},{\"required\":[\"presetId\"]}],\"dependentRequired\":{\"ownerNodeId\":[\"ownerId\"],\"crossSpaceRelatedView\":[\"expectedConfigRevision\"]},\"not\":{\"required\":[\"workflowId\",\"expectedWorkflowId\"]},\"if\":{\"required\":[\"skipBusinessLineDefault\"],\"properties\":{\"skipBusinessLineDefault\":{\"const\":true}}},\"then\":{\"not\":{\"required\":[\"businessLineId\"]}}}" };
 
   message CrossSpaceFieldValuesEntryValueValue {
     option (aster.common.v1.model) = { layout: VALUE };
@@ -1264,7 +1264,7 @@ message CreateRecord {
   optional bool skipBusinessLineDefault = 3 [(aster.common.v1.member) = { description: "Set true to choose no line on a visible field with a configured default. The policy still enforces required selection." }];
   optional int64 expectedBusinessLineDirectoryRevision = 4 [(aster.common.v1.member) = { description: "Require the previewed directory revision for an explicit line or a configured business line form. A changed revision returns 409 stale_business_line_directory_revision. A successful idempotent replay returns the authorized original result." alias: "BusinessLineDirectoryRevision" }];
   optional int64 expectedConfigRevision = 5 [(aster.common.v1.member) = { description: "Optional form configuration revision required for a new execution. Matching idempotent retries return the prior authorized result." alias: "Revision" }];
-  optional string title = 6 [(aster.common.v1.member) = { required: 2 description: "Leading and trailing whitespace is trimmed." rules: "{\"minLength\":1,\"maxLength\":200}" }];
+  optional string title = 6 [(aster.common.v1.member) = { description: "Leading and trailing whitespace is trimmed. Can be omitted when presetId gives one." rules: "{\"minLength\":1,\"maxLength\":200}" }];
   map<string, aster.common.v1.NullableFieldValue> values = 7 [(aster.common.v1.member) = { description: "Values keyed by field ID. For space-backed records, null suppresses an optional field default." }];
   optional string workflowId = 8 [(aster.common.v1.member) = { description: "Explicit workflow allowed by the published type. Omit to evaluate creation rules on effective field values and the selected business line's routing key." alias: "Id" }];
   optional string expectedWorkflowId = 9 [(aster.common.v1.member) = { description: "Guard an automatic workflow selection. A changed result returns 409 stale_workflow_selection and rolls back creation. A successful idempotent replay returns the authorized original result." alias: "Id" }];
@@ -1280,6 +1280,7 @@ message CreateRecord {
   optional string ownerId = 19 [(aster.common.v1.member) = { description: "Available only for task types. Omit to create a standalone task." alias: "WorkItemId" }];
   optional string ownerNodeId = 20 [(aster.common.v1.member) = { description: "Optional human node of the active parent work item. Requires ownerId and authorization to manage that node's tasks." alias: "Id" }];
   repeated aster.common.v1.Id assigneeIds = 21 [(aster.common.v1.member) = { description: "Project members assigned to the work item." rules: "{\"maxItems\":50}" }];
+  optional string presetId = 22 [(aster.common.v1.member) = { description: "Start from this preset of the same type. Values in the request win, then those of the preset, then the defaults. Values that are no longer valid or that the caller may not write are left out. For members only." alias: "WorkItemId" }];
 }
 
 message CreateRecordInitialLink {
