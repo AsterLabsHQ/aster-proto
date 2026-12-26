@@ -4,7 +4,7 @@ import json
 import re
 from pathlib import Path
 
-COUNTS = {"common": 108, "business": 510, "openapi": 109}
+COUNTS = {"common": 108, "business": 512, "openapi": 109}
 
 
 def inventory():
