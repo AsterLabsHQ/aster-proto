@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: 89b72a39803b9a566b33e7aa5b3df04b7b7e0b0f0a66f9a51f09a0c043ca9d68
+// business/workitem/v1/models.proto sha256: c65bad92c7c0c494faaa43f4038bf529752c369e34baf993589ab221abe7b553
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -465,6 +465,15 @@ const RecordCommentReactionKey_VALUE_ROCKET = v1.RecordCommentReactionKey_VALUE_
 
 var RecordCommentReactionKey_ValueKind_name = v1.RecordCommentReactionKey_ValueKind_name
 var RecordCommentReactionKey_ValueKind_value = v1.RecordCommentReactionKey_ValueKind_value
+
+type RecordComment_ActionKind = v1.RecordComment_ActionKind
+
+const RecordComment_ACTION_UNSPECIFIED = v1.RecordComment_ACTION_UNSPECIFIED
+const RecordComment_ACTION_UPDATE = v1.RecordComment_ACTION_UPDATE
+const RecordComment_ACTION_DELETE = v1.RecordComment_ACTION_DELETE
+
+var RecordComment_ActionKind_name = v1.RecordComment_ActionKind_name
+var RecordComment_ActionKind_value = v1.RecordComment_ActionKind_value
 
 type RecordHistoryActor_KindKind = v1.RecordHistoryActor_KindKind
 
