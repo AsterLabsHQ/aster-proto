@@ -581,7 +581,7 @@ message DevelopmentLinkReport {
   message RejectionsItemValue {
     optional string displayCode = 1 [(aster.common.v1.member) = { description: "Present when the request named the item by its code." }];
     optional string recordId = 2 [(aster.common.v1.member) = { description: "Present when the request named the item by its ID." alias: "WorkItemId" }];
-    optional string code = 3 [(aster.common.v1.member) = { required: 1 description: "record_not_found for an item that is missing, archived or not visible to the caller. Otherwise record_terminated, record_frozen or development_link_limit." }];
+    optional string code = 3 [(aster.common.v1.member) = { required: 1 description: "record_not_found for an item that is missing, archived or not visible to the caller. development_link_limit for an item that already has 100 links." }];
   }
 
   repeated DevelopmentLink items = 1 [(aster.common.v1.member) = { required: 1 description: "One link for each accepted item." rules: "{\"maxItems\":20}" }];

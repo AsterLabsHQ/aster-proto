@@ -608,7 +608,7 @@
       }
     ],
     "summary": "Remove a branch, commit or pull request from a work item",
-    "description": "Needs write access to the project and a visible active work item that is neither terminated nor frozen. Other work items keep their link to the same address.",
+    "description": "Needs write access to the project and a visible active work item. Other work items keep their link to the same address.",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
