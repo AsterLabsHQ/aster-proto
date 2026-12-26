@@ -1068,7 +1068,7 @@ message RecordQueryInput {
   optional int64 offset = 18 [(aster.common.v1.member) = { description: "Start at this position of the result, counted from 0, for a list that scrolls to any row. The page has no nextCursor. Rows can shift between two requests when others change the project; a cursor has no such gaps." rules: "{\"minimum\":0,\"maximum\":1000000}" }];
   optional string positionOf = 19 [(aster.common.v1.member) = { description: "Also return the position of this work item in the result. The page starts at offset, or at 0 without one, and has no nextCursor." alias: "WorkItemId" }];
   optional bool unassigned = 20 [(aster.common.v1.member) = { description: "Only work items without assignees." rules: "{\"const\":true}" }];
-  repeated aster.common.v1.Id quickFilterIds = 21 [(aster.common.v1.member) = { description: "Quick filters of the view in viewId to switch on. An item has to match all of them. An unknown ID, or one that the caller cannot read, returns 400 view_quick_filter_not_found." rules: "{\"maxItems\":10,\"uniqueItems\":true}" }];
+  repeated aster.common.v1.Id quickFilterIds = 21 [(aster.common.v1.member) = { description: "Quick filters of the view in viewId to switch on. An item has to match all of them. An unknown ID returns 400 view_quick_filter_not_found." rules: "{\"maxItems\":10,\"uniqueItems\":true}" }];
 }
 
 message CrossProjectRecordQueryInput {

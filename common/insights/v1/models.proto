@@ -698,7 +698,7 @@ message RecordTreeQueryFields {
   optional int64 offset = 7 [(aster.common.v1.member) = { description: "Number of the first row to return, counted from 0 over the displayed rows from top to bottom. The answer has the rows of all levels in display order, without cursors. At most 20000 rows can be displayed at once; collapse branches or narrow the query beyond that." rules: "{\"minimum\":0,\"maximum\":1000000}" }];
   optional string positionOf = 8 [(aster.common.v1.member) = { description: "Also return the row number of this work item. Without offset, the rows start at the top." alias: "WorkItemId" }];
   repeated aster.common.v1.WorkItemId toggledIds = 9 [(aster.common.v1.member) = { description: "Items whose expansion differs from expandDepth: closed ones at the levels that expandDepth opens, open ones below. Only together with offset or positionOf. A list schedule has a single level and ignores them." rules: "{\"maxItems\":1000,\"uniqueItems\":true}" }];
-  repeated aster.common.v1.Id quickFilterIds = 10 [(aster.common.v1.member) = { description: "Quick filters of the view to switch on. An item has to match all of them. An unknown ID, or one that the caller cannot read, returns 400 view_quick_filter_not_found." rules: "{\"maxItems\":10,\"uniqueItems\":true}" }];
+  repeated aster.common.v1.Id quickFilterIds = 10 [(aster.common.v1.member) = { description: "Quick filters of the view to switch on. An item has to match all of them. An unknown ID returns 400 view_quick_filter_not_found." rules: "{\"maxItems\":10,\"uniqueItems\":true}" }];
 }
 
 message RecordScheduleQuery {
