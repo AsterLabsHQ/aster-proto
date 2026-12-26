@@ -127,7 +127,7 @@
       "Applications"
     ],
     "summary": "Set the installation's role in a project that the tenant administrator also administers",
-    "description": "Rechecks the caller's current tenant and direct project authority under the write locks.",
+    "description": "Rechecks the caller's current tenant and direct project authority under the write locks. Only an editor may receive automationAssign. It defaults to false on a new grant and is cleared on downgrade. Omitting it on an existing editor grant preserves the current setting. After revocation and regrant, publish a new revision of each rule using set_assignees. This permission does not allow direct application changes to assignees.",
     "responses": {
       "default": {
         "$ref": "#/components/responses/Error"

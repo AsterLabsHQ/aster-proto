@@ -682,6 +682,7 @@ message ApplicationProjectGrant {
   optional string installationId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
   optional string projectId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
   ApplicationProjectRole role = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional bool automationAssign = 4 [(aster.common.v1.member) = { description: "Whether project rules can use this installation for set_assignees. Direct application writes cannot change assignees." }];
 }
 
 message SignInConnection {
