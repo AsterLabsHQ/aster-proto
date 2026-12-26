@@ -20,10 +20,14 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationBusinessProjectsAPICreateProject = "/aster.project.v1.ProjectsAPI/CreateProject"
+const OperationBusinessProjectsAPIDecideProjectAccessRequest = "/aster.project.v1.ProjectsAPI/DecideProjectAccessRequest"
 const OperationBusinessProjectsAPIDeleteProject = "/aster.project.v1.ProjectsAPI/DeleteProject"
+const OperationBusinessProjectsAPIGetProjectAccessAvailability = "/aster.project.v1.ProjectsAPI/GetProjectAccessAvailability"
+const OperationBusinessProjectsAPIGetProjectAccessRequest = "/aster.project.v1.ProjectsAPI/GetProjectAccessRequest"
 const OperationBusinessProjectsAPIGetProjectLifecycle = "/aster.project.v1.ProjectsAPI/GetProjectLifecycle"
 const OperationBusinessProjectsAPIGetProjectSettings = "/aster.project.v1.ProjectsAPI/GetProjectSettings"
 const OperationBusinessProjectsAPIGetProjectWorkflowUpgrade = "/aster.project.v1.ProjectsAPI/GetProjectWorkflowUpgrade"
+const OperationBusinessProjectsAPIListProjectAccessRequests = "/aster.project.v1.ProjectsAPI/ListProjectAccessRequests"
 const OperationBusinessProjectsAPIListProjectMemberCandidates = "/aster.project.v1.ProjectsAPI/ListProjectMemberCandidates"
 const OperationBusinessProjectsAPIListProjectMembers = "/aster.project.v1.ProjectsAPI/ListProjectMembers"
 const OperationBusinessProjectsAPIListProjectPermissionGroups = "/aster.project.v1.ProjectsAPI/ListProjectPermissionGroups"
@@ -33,14 +37,20 @@ const OperationBusinessProjectsAPIPreviewProjectPermissions = "/aster.project.v1
 const OperationBusinessProjectsAPIRemoveProjectMember = "/aster.project.v1.ProjectsAPI/RemoveProjectMember"
 const OperationBusinessProjectsAPIRestoreProjectFromRecycleBin = "/aster.project.v1.ProjectsAPI/RestoreProjectFromRecycleBin"
 const OperationBusinessProjectsAPISetProjectMember = "/aster.project.v1.ProjectsAPI/SetProjectMember"
+const OperationBusinessProjectsAPISubmitProjectAccessRequest = "/aster.project.v1.ProjectsAPI/SubmitProjectAccessRequest"
 const OperationBusinessProjectsAPIUpdateProjectSettings = "/aster.project.v1.ProjectsAPI/UpdateProjectSettings"
+const OperationBusinessProjectsAPIWithdrawProjectAccessRequest = "/aster.project.v1.ProjectsAPI/WithdrawProjectAccessRequest"
 
 type BusinessProjectsAPIHTTPServer interface {
 	CreateProject(context.Context, *CreateProjectRequest) (*v1.Project, error)
+	DecideProjectAccessRequest(context.Context, *DecideProjectAccessRequestRequest) (*ProjectAccessRequest, error)
 	DeleteProject(context.Context, *DeleteProjectRequest) (*ProjectRecycleBinEntry, error)
+	GetProjectAccessAvailability(context.Context, *GetProjectAccessAvailabilityRequest) (*ProjectAccessAvailability, error)
+	GetProjectAccessRequest(context.Context, *GetProjectAccessRequestRequest) (*ProjectAccessRequest, error)
 	GetProjectLifecycle(context.Context, *GetProjectLifecycleRequest) (*ProjectRecycleBinEntry, error)
 	GetProjectSettings(context.Context, *GetProjectSettingsRequest) (*ProjectSettings, error)
 	GetProjectWorkflowUpgrade(context.Context, *GetProjectWorkflowUpgradeRequest) (*ProjectWorkflowUpgradeStatus, error)
+	ListProjectAccessRequests(context.Context, *ListProjectAccessRequestsRequest) (*ProjectAccessRequestPage, error)
 	ListProjectMemberCandidates(context.Context, *ListProjectMemberCandidatesRequest) (*ListProjectMemberCandidatesReply, error)
 	ListProjectMembers(context.Context, *ListProjectMembersRequest) (*ListProjectMembersReply, error)
 	ListProjectPermissionGroups(context.Context, *ListProjectPermissionGroupsRequest) (*ListProjectPermissionGroupsReply, error)
@@ -50,7 +60,9 @@ type BusinessProjectsAPIHTTPServer interface {
 	RemoveProjectMember(context.Context, *RemoveProjectMemberRequest) (*emptypb.Empty, error)
 	RestoreProjectFromRecycleBin(context.Context, *RestoreProjectFromRecycleBinRequest) (*ProjectRecycleBinEntry, error)
 	SetProjectMember(context.Context, *SetProjectMemberRequest) (*ProjectMember, error)
+	SubmitProjectAccessRequest(context.Context, *SubmitProjectAccessRequestRequest) (*ProjectAccessRequest, error)
 	UpdateProjectSettings(context.Context, *UpdateProjectSettingsRequest) (*ProjectSettings, error)
+	WithdrawProjectAccessRequest(context.Context, *WithdrawProjectAccessRequestRequest) (*ProjectAccessRequest, error)
 }
 
 func RegisterBusinessProjectsAPIHTTPServer(s *http.Server, srv BusinessProjectsAPIHTTPServer) {
@@ -60,6 +72,12 @@ func RegisterBusinessProjectsAPIHTTPServer(s *http.Server, srv BusinessProjectsA
 	r.Handle("GET", "/open/v1/projects/{projectId}/lifecycle", _BusinessProjectsAPI_GetProjectLifecycle0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/projects/{projectId}/settings", _BusinessProjectsAPI_GetProjectSettings0_HTTP_Handler(srv))
 	r.Handle("PUT", "/open/v1/projects/{projectId}/settings", _BusinessProjectsAPI_UpdateProjectSettings0_HTTP_Handler(srv))
+	r.Handle("GET", "/open/v1/projects/{projectId}/access-requests", _BusinessProjectsAPI_ListProjectAccessRequests0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/projects/{projectId}/access-requests", _BusinessProjectsAPI_SubmitProjectAccessRequest0_HTTP_Handler(srv))
+	r.Handle("GET", "/open/v1/projects/{projectId}/access-availability", _BusinessProjectsAPI_GetProjectAccessAvailability0_HTTP_Handler(srv))
+	r.Handle("GET", "/open/v1/projects/{projectId}/access-requests/{requestId}", _BusinessProjectsAPI_GetProjectAccessRequest0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/projects/{projectId}/access-requests/{requestId}:decide", _BusinessProjectsAPI_DecideProjectAccessRequest0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/projects/{projectId}/access-requests/{requestId}:withdraw", _BusinessProjectsAPI_WithdrawProjectAccessRequest0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/projects/recycle-bin", _BusinessProjectsAPI_ListProjectRecycleBin0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/recycle-bin/{projectId}:restore", _BusinessProjectsAPI_RestoreProjectFromRecycleBin0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects:preview", _BusinessProjectsAPI_PreviewProjectCreation0_HTTP_Handler(srv))
@@ -181,6 +199,147 @@ func _BusinessProjectsAPI_UpdateProjectSettings0_HTTP_Handler(srv BusinessProjec
 			return err
 		}
 		reply := out.(*ProjectSettings)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BusinessProjectsAPI_ListProjectAccessRequests0_HTTP_Handler(srv BusinessProjectsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListProjectAccessRequestsRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessProjectsAPIListProjectAccessRequests)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListProjectAccessRequests(ctx, req.(*ListProjectAccessRequestsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ProjectAccessRequestPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BusinessProjectsAPI_SubmitProjectAccessRequest0_HTTP_Handler(srv BusinessProjectsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in SubmitProjectAccessRequestRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessProjectsAPISubmitProjectAccessRequest)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SubmitProjectAccessRequest(ctx, req.(*SubmitProjectAccessRequestRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ProjectAccessRequest)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BusinessProjectsAPI_GetProjectAccessAvailability0_HTTP_Handler(srv BusinessProjectsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetProjectAccessAvailabilityRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessProjectsAPIGetProjectAccessAvailability)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetProjectAccessAvailability(ctx, req.(*GetProjectAccessAvailabilityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ProjectAccessAvailability)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BusinessProjectsAPI_GetProjectAccessRequest0_HTTP_Handler(srv BusinessProjectsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetProjectAccessRequestRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessProjectsAPIGetProjectAccessRequest)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetProjectAccessRequest(ctx, req.(*GetProjectAccessRequestRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ProjectAccessRequest)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BusinessProjectsAPI_DecideProjectAccessRequest0_HTTP_Handler(srv BusinessProjectsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DecideProjectAccessRequestRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessProjectsAPIDecideProjectAccessRequest)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DecideProjectAccessRequest(ctx, req.(*DecideProjectAccessRequestRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ProjectAccessRequest)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BusinessProjectsAPI_WithdrawProjectAccessRequest0_HTTP_Handler(srv BusinessProjectsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in WithdrawProjectAccessRequestRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessProjectsAPIWithdrawProjectAccessRequest)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.WithdrawProjectAccessRequest(ctx, req.(*WithdrawProjectAccessRequestRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ProjectAccessRequest)
 		return ctx.Result(200, reply)
 	}
 }
@@ -413,10 +572,14 @@ func _BusinessProjectsAPI_RemoveProjectMember0_HTTP_Handler(srv BusinessProjects
 
 type BusinessProjectsAPIHTTPClient interface {
 	CreateProject(ctx context.Context, req *CreateProjectRequest, opts ...http.CallOption) (rsp *v1.Project, err error)
+	DecideProjectAccessRequest(ctx context.Context, req *DecideProjectAccessRequestRequest, opts ...http.CallOption) (rsp *ProjectAccessRequest, err error)
 	DeleteProject(ctx context.Context, req *DeleteProjectRequest, opts ...http.CallOption) (rsp *ProjectRecycleBinEntry, err error)
+	GetProjectAccessAvailability(ctx context.Context, req *GetProjectAccessAvailabilityRequest, opts ...http.CallOption) (rsp *ProjectAccessAvailability, err error)
+	GetProjectAccessRequest(ctx context.Context, req *GetProjectAccessRequestRequest, opts ...http.CallOption) (rsp *ProjectAccessRequest, err error)
 	GetProjectLifecycle(ctx context.Context, req *GetProjectLifecycleRequest, opts ...http.CallOption) (rsp *ProjectRecycleBinEntry, err error)
 	GetProjectSettings(ctx context.Context, req *GetProjectSettingsRequest, opts ...http.CallOption) (rsp *ProjectSettings, err error)
 	GetProjectWorkflowUpgrade(ctx context.Context, req *GetProjectWorkflowUpgradeRequest, opts ...http.CallOption) (rsp *ProjectWorkflowUpgradeStatus, err error)
+	ListProjectAccessRequests(ctx context.Context, req *ListProjectAccessRequestsRequest, opts ...http.CallOption) (rsp *ProjectAccessRequestPage, err error)
 	ListProjectMemberCandidates(ctx context.Context, req *ListProjectMemberCandidatesRequest, opts ...http.CallOption) (rsp *ListProjectMemberCandidatesReply, err error)
 	ListProjectMembers(ctx context.Context, req *ListProjectMembersRequest, opts ...http.CallOption) (rsp *ListProjectMembersReply, err error)
 	ListProjectPermissionGroups(ctx context.Context, req *ListProjectPermissionGroupsRequest, opts ...http.CallOption) (rsp *ListProjectPermissionGroupsReply, err error)
@@ -426,7 +589,9 @@ type BusinessProjectsAPIHTTPClient interface {
 	RemoveProjectMember(ctx context.Context, req *RemoveProjectMemberRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	RestoreProjectFromRecycleBin(ctx context.Context, req *RestoreProjectFromRecycleBinRequest, opts ...http.CallOption) (rsp *ProjectRecycleBinEntry, err error)
 	SetProjectMember(ctx context.Context, req *SetProjectMemberRequest, opts ...http.CallOption) (rsp *ProjectMember, err error)
+	SubmitProjectAccessRequest(ctx context.Context, req *SubmitProjectAccessRequestRequest, opts ...http.CallOption) (rsp *ProjectAccessRequest, err error)
 	UpdateProjectSettings(ctx context.Context, req *UpdateProjectSettingsRequest, opts ...http.CallOption) (rsp *ProjectSettings, err error)
+	WithdrawProjectAccessRequest(ctx context.Context, req *WithdrawProjectAccessRequestRequest, opts ...http.CallOption) (rsp *ProjectAccessRequest, err error)
 }
 
 type BusinessProjectsAPIHTTPClientImpl struct {
@@ -454,6 +619,23 @@ func (c *BusinessProjectsAPIHTTPClientImpl) CreateProject(ctx context.Context, i
 	return &out, nil
 }
 
+func (c *BusinessProjectsAPIHTTPClientImpl) DecideProjectAccessRequest(ctx context.Context, in *DecideProjectAccessRequestRequest, opts ...http.CallOption) (*ProjectAccessRequest, error) {
+	var out ProjectAccessRequest
+	pattern := "/open/v1/projects/{projectId}/access-requests/{requestId}:decide"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessProjectsAPIDecideProjectAccessRequest),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *BusinessProjectsAPIHTTPClientImpl) DeleteProject(ctx context.Context, in *DeleteProjectRequest, opts ...http.CallOption) (*ProjectRecycleBinEntry, error) {
 	var out ProjectRecycleBinEntry
 	pattern := "/open/v1/projects/{projectId}"
@@ -464,6 +646,38 @@ func (c *BusinessProjectsAPIHTTPClientImpl) DeleteProject(ctx context.Context, i
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "DELETE", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessProjectsAPIHTTPClientImpl) GetProjectAccessAvailability(ctx context.Context, in *GetProjectAccessAvailabilityRequest, opts ...http.CallOption) (*ProjectAccessAvailability, error) {
+	var out ProjectAccessAvailability
+	pattern := "/open/v1/projects/{projectId}/access-availability"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBusinessProjectsAPIGetProjectAccessAvailability),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessProjectsAPIHTTPClientImpl) GetProjectAccessRequest(ctx context.Context, in *GetProjectAccessRequestRequest, opts ...http.CallOption) (*ProjectAccessRequest, error) {
+	var out ProjectAccessRequest
+	pattern := "/open/v1/projects/{projectId}/access-requests/{requestId}"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBusinessProjectsAPIGetProjectAccessRequest),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -509,6 +723,22 @@ func (c *BusinessProjectsAPIHTTPClientImpl) GetProjectWorkflowUpgrade(ctx contex
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationBusinessProjectsAPIGetProjectWorkflowUpgrade),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessProjectsAPIHTTPClientImpl) ListProjectAccessRequests(ctx context.Context, in *ListProjectAccessRequestsRequest, opts ...http.CallOption) (*ProjectAccessRequestPage, error) {
+	var out ProjectAccessRequestPage
+	pattern := "/open/v1/projects/{projectId}/access-requests"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBusinessProjectsAPIListProjectAccessRequests),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -666,6 +896,23 @@ func (c *BusinessProjectsAPIHTTPClientImpl) SetProjectMember(ctx context.Context
 	return &out, nil
 }
 
+func (c *BusinessProjectsAPIHTTPClientImpl) SubmitProjectAccessRequest(ctx context.Context, in *SubmitProjectAccessRequestRequest, opts ...http.CallOption) (*ProjectAccessRequest, error) {
+	var out ProjectAccessRequest
+	pattern := "/open/v1/projects/{projectId}/access-requests"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessProjectsAPISubmitProjectAccessRequest),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *BusinessProjectsAPIHTTPClientImpl) UpdateProjectSettings(ctx context.Context, in *UpdateProjectSettingsRequest, opts ...http.CallOption) (*ProjectSettings, error) {
 	var out ProjectSettings
 	pattern := "/open/v1/projects/{projectId}/settings"
@@ -677,6 +924,23 @@ func (c *BusinessProjectsAPIHTTPClientImpl) UpdateProjectSettings(ctx context.Co
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "PUT", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessProjectsAPIHTTPClientImpl) WithdrawProjectAccessRequest(ctx context.Context, in *WithdrawProjectAccessRequestRequest, opts ...http.CallOption) (*ProjectAccessRequest, error) {
+	var out ProjectAccessRequest
+	pattern := "/open/v1/projects/{projectId}/access-requests/{requestId}:withdraw"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessProjectsAPIWithdrawProjectAccessRequest),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

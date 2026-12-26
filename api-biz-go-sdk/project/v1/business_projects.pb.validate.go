@@ -16,6 +16,30 @@ func ValidateUpdateProjectSettingsRequest(x *UpdateProjectSettingsRequest) error
 	return x.ValidateAll()
 }
 
+func ValidateListProjectAccessRequestsRequest(x *ListProjectAccessRequestsRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateSubmitProjectAccessRequestRequest(x *SubmitProjectAccessRequestRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateGetProjectAccessAvailabilityRequest(x *GetProjectAccessAvailabilityRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateGetProjectAccessRequestRequest(x *GetProjectAccessRequestRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateDecideProjectAccessRequestRequest(x *DecideProjectAccessRequestRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateWithdrawProjectAccessRequestRequest(x *WithdrawProjectAccessRequestRequest) error {
+	return x.ValidateAll()
+}
+
 func ValidateListProjectRecycleBinRequest(x *ListProjectRecycleBinRequest) error {
 	return x.ValidateAll()
 }

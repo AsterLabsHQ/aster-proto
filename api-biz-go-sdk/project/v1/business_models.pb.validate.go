@@ -38,6 +38,10 @@ func ValidateMemberSpaceAccessNotification(x *MemberSpaceAccessNotification) err
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateMemberProjectAccessNotification(x *MemberProjectAccessNotification) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateMemberAutomationWorkItemNotification(x *MemberAutomationWorkItemNotification) error {
 	return sdk.Validate(x, false, true)
 }
@@ -221,6 +225,36 @@ func ValidateSubmitSpaceAccessRequest(x *SubmitSpaceAccessRequest) error {
 }
 
 func ValidateDecideSpaceAccessRequest(x *DecideSpaceAccessRequest) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateProjectAccessRequestStatus(x *ProjectAccessRequestStatus) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateProjectAccessRequestRole(x *ProjectAccessRequestRole) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateProjectAccessRequest(x *ProjectAccessRequest) error { return sdk.Validate(x, false, true) }
+
+func ValidateProjectAccessAvailability(x *ProjectAccessAvailability) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateProjectAccessRequestPage(x *ProjectAccessRequestPage) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateSubmitProjectAccessRequest(x *SubmitProjectAccessRequest) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateDecideProjectAccessRequest(x *DecideProjectAccessRequest) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateWithdrawProjectAccessRequest(x *WithdrawProjectAccessRequest) error {
 	return sdk.Validate(x, false, true)
 }
 
