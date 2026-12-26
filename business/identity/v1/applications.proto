@@ -87,9 +87,10 @@ message ListApplicationProjectGrantsReply {
 
 message SetApplicationProjectGrantRequest {
   message BodyValue {
-    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false,\"if\":{\"required\":[\"automationAssign\"],\"properties\":{\"automationAssign\":{\"const\":true}}},\"then\":{\"properties\":{\"role\":{\"const\":\"editor\"}}}}" };
 
     ApplicationProjectRole role = 1 [(aster.common.v1.member) = { required: 1 }];
+    optional bool automationAssign = 2 [(aster.common.v1.member) = { description: "Allow set_assignees in project automation rules. Only an editor can receive this permission. Omission preserves it on an existing editor grant. New grants and viewer grants disable it." }];
   }
 
   optional string installationId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "InstallationId" path_item: true required: true } alias: "Id" }];

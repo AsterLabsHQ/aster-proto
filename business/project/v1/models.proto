@@ -1608,7 +1608,7 @@ message AutomationConditions {
 }
 
 message AutomationAction {
-  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"allOf\":[{\"if\":{\"properties\":{\"kind\":{\"const\":\"create_record\"}}},\"then\":{\"required\":[\"typeId\",\"title\"]}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"set_fields\"}}},\"then\":{\"required\":[\"values\"],\"properties\":{\"values\":{\"minProperties\":1}},\"not\":{\"anyOf\":[{\"required\":[\"typeId\"]},{\"required\":[\"title\"]}]}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"transition_status\"}}},\"then\":{\"required\":[\"fromStatusId\",\"toStatusId\"],\"not\":{\"anyOf\":[{\"required\":[\"typeId\"]},{\"required\":[\"title\"]},{\"required\":[\"values\"]}]}},\"else\":{\"not\":{\"anyOf\":[{\"required\":[\"workflowId\"]},{\"required\":[\"fromStatusId\"]},{\"required\":[\"toStatusId\"]}]}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"send_notification\"}}},\"then\":{\"required\":[\"recipients\",\"notificationTemplate\"],\"not\":{\"anyOf\":[{\"required\":[\"typeId\"]},{\"required\":[\"title\"]},{\"required\":[\"values\"]}]}},\"else\":{\"not\":{\"required\":[\"recipients\"]}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"send_channel_message\"}}},\"then\":{\"required\":[\"channelId\",\"notificationTemplate\"],\"not\":{\"anyOf\":[{\"required\":[\"typeId\"]},{\"required\":[\"title\"]},{\"required\":[\"values\"]}]}},\"else\":{\"if\":{\"required\":[\"channelId\"]},\"then\":{\"properties\":{\"kind\":{\"const\":\"send_metric_digest\"}}}}},{\"if\":{\"properties\":{\"kind\":{\"enum\":[\"send_notification\",\"send_channel_message\"]}}},\"else\":{\"not\":{\"required\":[\"notificationTemplate\"]}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"send_metric_digest\"}}},\"then\":{\"required\":[\"charts\"],\"oneOf\":[{\"required\":[\"memberIds\"]},{\"required\":[\"channelId\"]}],\"properties\":{\"typeId\":false,\"title\":false,\"values\":false}},\"else\":{\"properties\":{\"charts\":false,\"memberIds\":false}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"set_dates\"}}},\"then\":{\"anyOf\":[{\"required\":[\"startDate\"]},{\"required\":[\"dueDate\"]}],\"properties\":{\"typeId\":false,\"title\":false,\"values\":false}},\"else\":{\"properties\":{\"startDate\":false,\"dueDate\":false}}}]}" };
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"allOf\":[{\"if\":{\"properties\":{\"kind\":{\"const\":\"create_record\"}}},\"then\":{\"required\":[\"typeId\",\"title\"]}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"set_fields\"}}},\"then\":{\"required\":[\"values\"],\"properties\":{\"values\":{\"minProperties\":1}},\"not\":{\"anyOf\":[{\"required\":[\"typeId\"]},{\"required\":[\"title\"]}]}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"transition_status\"}}},\"then\":{\"required\":[\"fromStatusId\",\"toStatusId\"],\"not\":{\"anyOf\":[{\"required\":[\"typeId\"]},{\"required\":[\"title\"]},{\"required\":[\"values\"]}]}},\"else\":{\"not\":{\"anyOf\":[{\"required\":[\"workflowId\"]},{\"required\":[\"fromStatusId\"]},{\"required\":[\"toStatusId\"]}]}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"send_notification\"}}},\"then\":{\"required\":[\"recipients\",\"notificationTemplate\"],\"not\":{\"anyOf\":[{\"required\":[\"typeId\"]},{\"required\":[\"title\"]},{\"required\":[\"values\"]}]}},\"else\":{\"not\":{\"required\":[\"recipients\"]}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"send_channel_message\"}}},\"then\":{\"required\":[\"channelId\",\"notificationTemplate\"],\"not\":{\"anyOf\":[{\"required\":[\"typeId\"]},{\"required\":[\"title\"]},{\"required\":[\"values\"]}]}},\"else\":{\"if\":{\"required\":[\"channelId\"]},\"then\":{\"properties\":{\"kind\":{\"const\":\"send_metric_digest\"}}}}},{\"if\":{\"properties\":{\"kind\":{\"enum\":[\"send_notification\",\"send_channel_message\"]}}},\"else\":{\"not\":{\"required\":[\"notificationTemplate\"]}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"send_metric_digest\"}}},\"then\":{\"required\":[\"charts\"],\"oneOf\":[{\"required\":[\"memberIds\"]},{\"required\":[\"channelId\"]}],\"properties\":{\"typeId\":false,\"title\":false,\"values\":false}},\"else\":{\"properties\":{\"charts\":false,\"memberIds\":false}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"set_dates\"}}},\"then\":{\"anyOf\":[{\"required\":[\"startDate\"]},{\"required\":[\"dueDate\"]}],\"properties\":{\"typeId\":false,\"title\":false,\"values\":false}},\"else\":{\"properties\":{\"startDate\":false,\"dueDate\":false}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"set_assignees\"}}},\"then\":{\"required\":[\"assignees\"],\"properties\":{\"typeId\":false,\"title\":false,\"values\":false}},\"else\":{\"properties\":{\"assignees\":false}}}]}" };
 
   enum KindKind {
     KIND_UNSPECIFIED = 0;
@@ -1619,6 +1619,7 @@ message AutomationAction {
     KIND_SEND_CHANNEL_MESSAGE = 5 [(aster.common.v1.spelling) = "send_channel_message"];
     KIND_SEND_METRIC_DIGEST = 6 [(aster.common.v1.spelling) = "send_metric_digest"];
     KIND_SET_DATES = 7 [(aster.common.v1.spelling) = "set_dates"];
+    KIND_SET_ASSIGNEES = 8 [(aster.common.v1.spelling) = "set_assignees"];
   }
 
   optional KindKind kind = 1 [(aster.common.v1.member) = { required: 1 implicit_type: true }];
@@ -1635,6 +1636,30 @@ message AutomationAction {
   repeated aster.common.v1.Id memberIds = 12 [(aster.common.v1.member) = { description: "Active project members receiving a metric digest. Mutually exclusive with channelId." rules: "{\"minItems\":1,\"maxItems\":50,\"uniqueItems\":true}" }];
   optional string startDate = 13 [(aster.common.v1.member) = { description: "Planned start date for set_dates. An ISO date, or today with up to 999 days added or subtracted, such as today+3. today is the day of the run in the time zone of the space. An empty string clears the date, and an absent one stays unchanged." }];
   optional string dueDate = 14 [(aster.common.v1.member) = { description: "Planned due date for set_dates. An ISO date, or today with up to 999 days added or subtracted, such as today+3. today is the day of the run in the time zone of the space. An empty string clears the date, and an absent one stays unchanged." }];
+  AutomationAssignees assignees = 15 [(aster.common.v1.member) = { description: "Required only for set_assignees. Changes the triggering work item's assignees, leaving its roles and node assignments alone." }];
+}
+
+message AutomationAssignees {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"allOf\":[{\"if\":{\"properties\":{\"kind\":{\"const\":\"members\"}}},\"then\":{\"required\":[\"memberIds\"]},\"else\":{\"properties\":{\"memberIds\":false}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"role\"}}},\"then\":{\"required\":[\"roleId\"]},\"else\":{\"properties\":{\"roleId\":false}}}]}" };
+
+  enum KindKind {
+    KIND_UNSPECIFIED = 0;
+    KIND_MEMBERS = 1 [(aster.common.v1.spelling) = "members"];
+    KIND_CREATOR = 2 [(aster.common.v1.spelling) = "creator"];
+    KIND_ROLE = 3 [(aster.common.v1.spelling) = "role"];
+  }
+
+  enum ModeKind {
+    MODE_UNSPECIFIED = 0;
+    MODE_REPLACE = 1 [(aster.common.v1.spelling) = "replace"];
+    MODE_ADD = 2 [(aster.common.v1.spelling) = "add"];
+  }
+
+  optional KindKind kind = 1 [(aster.common.v1.member) = { required: 1 description: "Select named project members, the item's creator or the current members of one role on the item." implicit_type: true }];
+  repeated aster.common.v1.Id memberIds = 2 [(aster.common.v1.member) = { description: "For members only. Choose entries with kind human and disabled false from listProjectMembers." rules: "{\"minItems\":1,\"maxItems\":10,\"uniqueItems\":true}" }];
+  optional string roleId = 3 [(aster.common.v1.member) = { description: "Role of the triggering work item type, for role only." alias: "Id" }];
+  optional ModeKind mode = 4 [(aster.common.v1.member) = { required: 2 description: "Replace the current assignees or add to them without duplicates." implicit_type: true }];
+  optional bool onlyIfUnassigned = 5 [(aster.common.v1.member) = { description: "Skip this step if the item has any assignees when the step starts." rules: "{\"default\":false}" }];
 }
 
 message NotificationTemplate {
@@ -1743,6 +1768,7 @@ message AutomationPreviewStep {
     KIND_SEND_CHANNEL_MESSAGE = 5 [(aster.common.v1.spelling) = "send_channel_message"];
     KIND_SEND_METRIC_DIGEST = 6 [(aster.common.v1.spelling) = "send_metric_digest"];
     KIND_SET_DATES = 7 [(aster.common.v1.spelling) = "set_dates"];
+    KIND_SET_ASSIGNEES = 8 [(aster.common.v1.spelling) = "set_assignees"];
   }
 
   enum StatusKind {
@@ -1756,10 +1782,11 @@ message AutomationPreviewStep {
   optional StatusKind status = 2 [(aster.common.v1.member) = { required: 2 implicit_type: true }];
   optional string reasonCode = 3;
   repeated AutomationNotificationRecipientResolution recipientResolution = 4;
+  AutomationAssigneeResult assigneeResult = 5;
 }
 
 message AutomationPreview {
-  option (aster.common.v1.model) = { component: true rules: "{\"not\":{\"required\":[\"eventId\",\"scheduledFor\"]},\"dependentRequired\":{\"sourceNodeId\":[\"sourceNodeAttempt\"],\"sourceNodeAttempt\":[\"sourceNodeId\"],\"sourceStatusId\":[\"sourceEnteredAt\",\"scheduledFor\"],\"sourceEnteredAt\":[\"scheduledFor\"],\"occurrenceDate\":[\"scheduledFor\"],\"datePhase\":[\"occurrenceDate\"]},\"if\":{\"required\":[\"sourceEnteredAt\"]},\"then\":{\"oneOf\":[{\"required\":[\"sourceStatusId\"]},{\"required\":[\"sourceNodeId\"]}]},\"allOf\":[{\"if\":{\"properties\":{\"actionKind\":{\"const\":\"send_metric_digest\"}}},\"then\":{\"properties\":{\"eventId\":false,\"sourceRecordId\":false,\"sourceNodeId\":false,\"sourceNodeAttempt\":false,\"sourceStatusId\":false,\"sourceEnteredAt\":false,\"datePhase\":false,\"recipientResolution\":false}},\"else\":{\"dependentRequired\":{\"occurrenceDate\":[\"datePhase\"]}}},{\"if\":{\"required\":[\"sourceNodeId\"]},\"then\":{\"oneOf\":[{\"required\":[\"scheduledFor\"]},{\"required\":[\"eventId\"],\"properties\":{\"actionKind\":{\"enum\":[\"send_notification\",\"send_channel_message\"]}}}]}}]}" };
+  option (aster.common.v1.model) = { component: true rules: "{\"not\":{\"required\":[\"eventId\",\"scheduledFor\"]},\"dependentRequired\":{\"sourceNodeId\":[\"sourceNodeAttempt\"],\"sourceNodeAttempt\":[\"sourceNodeId\"],\"sourceStatusId\":[\"sourceEnteredAt\",\"scheduledFor\"],\"sourceEnteredAt\":[\"scheduledFor\"],\"occurrenceDate\":[\"scheduledFor\"],\"datePhase\":[\"occurrenceDate\"]},\"if\":{\"required\":[\"sourceEnteredAt\"]},\"then\":{\"oneOf\":[{\"required\":[\"sourceStatusId\"]},{\"required\":[\"sourceNodeId\"]}]},\"allOf\":[{\"if\":{\"properties\":{\"actionKind\":{\"const\":\"send_metric_digest\"}}},\"then\":{\"properties\":{\"eventId\":false,\"sourceRecordId\":false,\"sourceNodeId\":false,\"sourceNodeAttempt\":false,\"sourceStatusId\":false,\"sourceEnteredAt\":false,\"datePhase\":false,\"recipientResolution\":false}},\"else\":{\"dependentRequired\":{\"occurrenceDate\":[\"datePhase\"]}}},{\"if\":{\"required\":[\"sourceNodeId\"]},\"then\":{\"oneOf\":[{\"required\":[\"scheduledFor\"]},{\"required\":[\"eventId\"],\"anyOf\":[{\"properties\":{\"actionKind\":{\"enum\":[\"send_notification\",\"send_channel_message\"]}}},{\"required\":[\"steps\"],\"properties\":{\"steps\":{\"contains\":{\"required\":[\"kind\"],\"properties\":{\"kind\":{\"const\":\"send_notification\"}}}}}}]}]}}]}" };
 
   enum DatePhaseKind {
     DATE_PHASE_UNSPECIFIED = 0;
@@ -1777,6 +1804,7 @@ message AutomationPreview {
     ACTION_KIND_SEND_CHANNEL_MESSAGE = 5 [(aster.common.v1.spelling) = "send_channel_message"];
     ACTION_KIND_SEND_METRIC_DIGEST = 6 [(aster.common.v1.spelling) = "send_metric_digest"];
     ACTION_KIND_SET_DATES = 7 [(aster.common.v1.spelling) = "set_dates"];
+    ACTION_KIND_SET_ASSIGNEES = 8 [(aster.common.v1.spelling) = "set_assignees"];
   }
 
   enum StatusKind {
@@ -1826,6 +1854,14 @@ message AutomationNotificationRecipientResolution {
   repeated SkippedItemValue skipped = 3 [(aster.common.v1.member) = { required: 3 }];
 }
 
+message AutomationAssigneeResult {
+  option (aster.common.v1.model) = { component: true };
+
+  optional int64 assignedCount = 1 [(aster.common.v1.member) = { required: 1 description: "Total assignees after a successful or skipped step. Zero on failure, which leaves the previous assignment intact." rules: "{\"minimum\":0}" }];
+  optional int64 excludedCount = 2 [(aster.common.v1.member) = { required: 2 description: "Number of candidates excluded as ineligible." rules: "{\"minimum\":0}" }];
+  repeated aster.common.v1.Id memberIds = 3 [(aster.common.v1.member) = { description: "Resulting assignees for a successful or skipped preview. Execution receipts omit member IDs." rules: "{\"uniqueItems\":true}" }];
+}
+
 message AutomationRunStep {
   option (aster.common.v1.model) = { component: true };
 
@@ -1838,6 +1874,7 @@ message AutomationRunStep {
     KIND_SEND_CHANNEL_MESSAGE = 5 [(aster.common.v1.spelling) = "send_channel_message"];
     KIND_SEND_METRIC_DIGEST = 6 [(aster.common.v1.spelling) = "send_metric_digest"];
     KIND_SET_DATES = 7 [(aster.common.v1.spelling) = "set_dates"];
+    KIND_SET_ASSIGNEES = 8 [(aster.common.v1.spelling) = "set_assignees"];
   }
 
   enum StatusKind {
@@ -1852,6 +1889,7 @@ message AutomationRunStep {
   optional string reasonCode = 3;
   optional string resultRecordId = 4 [(aster.common.v1.member) = { alias: "WorkItemId" }];
   NotificationChannelDeliveryReceipt channelDelivery = 5;
+  AutomationAssigneeResult assigneeResult = 6 [(aster.common.v1.member) = { rules: "{\"properties\":{\"memberIds\":false}}" }];
 }
 
 message AutomationRun {
@@ -1962,6 +2000,7 @@ message AutomationCollectionSample {
   optional ActionStatusKind actionStatus = 3 [(aster.common.v1.member) = { description: "Available for notification actions. A work item with no eligible recipients is skipped." }];
   repeated AutomationNotificationRecipientResolution recipientResolution = 4;
   optional string reasonCode = 5 [(aster.common.v1.member) = { description: "Reason for skipping the notification action." rules: "{\"const\":\"automation_notification_no_recipients\"}" }];
+  repeated AutomationPreviewStep steps = 6 [(aster.common.v1.member) = { description: "Ordered results for a collection rule that assigns work items." rules: "{\"minItems\":1,\"maxItems\":10}" }];
 }
 
 message AutomationCollectionBatchPage {

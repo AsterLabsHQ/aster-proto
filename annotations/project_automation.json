@@ -24,7 +24,7 @@
       }
     },
     "success": {
-      "description": "Active installations with the required scopes and project grant."
+      "description": "Active installations with the required scopes and project grant. For set_assignees select one with automationAssign enabled."
     }
   },
   "activateProjectAutomationTemplate": {
@@ -61,6 +61,7 @@
       "Automation"
     ],
     "summary": "Read the current automation rule revision",
+    "description": "The ordered actions include the target and mode for each set_assignees step.",
     "responses": {
       "default": {
         "$ref": "#/components/responses/Error"
@@ -72,10 +73,10 @@
       "Automation"
     ],
     "summary": "Publish a project automation rule revision",
-    "description": "An enabled event-triggered revision starts after the current project event position.\nScheduled triggers use the configured calendar date or elapsed time in a status or node.\nThe installation must hold a current editor grant and approved events and work item scopes.\nA channel message requires an enabled channel in this project's space.\nA recurring metric digest uses saved project view, panorama view or metric board charts. Choose active members of this project or one enabled channel in its space.\nA deleted rule ID cannot be reused.\nA rule with several steps can be replaced only with actions. A request with action gets automation_multi_step_requires_actions, so that an older client does not remove steps it cannot show.\n",
+    "description": "An enabled event-triggered revision starts after the current project event position.\nScheduled triggers use the configured calendar date or elapsed time in a status or node.\nThe installation must hold a current editor grant and approved events and work item scopes.\nRules with set_assignees also require automationAssign on the project grant. Select one to ten distinct human members of this project, the work item's creator, or one role on the item. At execution the rule rechecks the publisher's authority and the grant, then excludes ineligible candidates. If no eligible candidates remain, the step fails and the work item keeps its previous assignees.\nA channel message requires an enabled channel in this project's space.\nA recurring metric digest uses saved project view, panorama view or metric board charts. Choose active members of this project or one enabled channel in its space.\nA deleted rule ID cannot be reused.\nA rule with several steps can be replaced only with actions. A request with action gets automation_multi_step_requires_actions, so that an older client does not remove steps it cannot show.\n",
     "responses": {
       "400": {
-        "description": "Invalid rule settings or an unavailable digest recipient or channel.",
+        "description": "Invalid rule settings or an unavailable assignee, digest recipient or channel.",
         "content": {
           "application/json": {
             "schema": {
@@ -165,7 +166,7 @@
       "Automation"
     ],
     "summary": "Preview an automation rule",
-    "description": "A read-only trial using the installation's current permissions. A date or dwell trial\nevaluates the selected work item and resolves the trigger time, including future times.\nFor a rule based on nodes, omit nodeId to use the earliest eligible node. An enabled\ndwell rule reports skipped with timing details if the threshold was reached before this\nrule revision was enabled. A channel trial checks whether the destination is available.\nUse the collection-preview operation for collection rules.\nFor a recurring metric digest, send an empty object or only expectedRevision. The trial checks the schedule and destination without evaluating chart data for other recipients.\n",
+    "description": "A read-only trial using the installation's current permissions. A date or dwell trial\nevaluates the selected work item and resolves the trigger time, including future times.\nFor a rule based on nodes, omit nodeId to use the earliest eligible node. An enabled\ndwell rule reports skipped with timing details if the threshold was reached before this\nrule revision was enabled. A channel trial checks whether the destination is available.\nEach set_assignees step reports the projected assignment and excluded count. Later steps, including notifications, see that projection. automation_already_assigned and automation_assignees_unchanged skip just that step. automation_no_eligible_assignees and automation_assignment_forbidden fail the rule.\nUse the collection-preview operation for collection rules.\nFor a recurring metric digest, send an empty object or only expectedRevision. The trial checks the schedule and destination without evaluating chart data for other recipients.\n",
     "responses": {
       "default": {
         "$ref": "#/components/responses/Error"
@@ -180,7 +181,7 @@
       "Automation"
     ],
     "summary": "List scoped execution receipts across rule revisions",
-    "description": "Includes historical receipts for deleted rules.",
+    "description": "Includes historical receipts for deleted rules. For set_assignees the step reports counts or its reason code. A later failure rolls back the assignment and its notifications.",
     "responses": {
       "default": {
         "$ref": "#/components/responses/Error"
@@ -195,7 +196,7 @@
       "Automation"
     ],
     "summary": "Preview the next collection schedule and sample matching work items",
-    "description": "Read-only trial for project administrators. It returns up to 25 matches\nvisible to both the execution installation and the caller, without\nexecuting the rule. A disabled creation target or unavailable channel is reported separately\nwhile retaining the matches. For notification actions, each sample\nindicates whether it has eligible work item assignees.\n",
+    "description": "Read-only trial for project administrators. It returns up to 25 matches\nvisible to both the execution installation and the caller, without\nexecuting the rule. A disabled creation target or unavailable channel is reported separately\nwhile retaining the matches. For notification actions, each sample\nindicates whether it has eligible work item assignees.\nIf the rule includes set_assignees, steps shows the ordered trial for each sample.\n",
     "responses": {
       "default": {
         "$ref": "#/components/responses/Error"
