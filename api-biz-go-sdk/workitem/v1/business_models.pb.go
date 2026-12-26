@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: ba85d5bda9176781163a067f4e41c61ceacbf3413cd1f2adbf8edec9fda2e168
+// business/workitem/v1/models.proto sha256: 1482abcbcdafa05b163265b57dfa93f319d66142c01419e83871cf62678d5b30
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -632,6 +632,13 @@ type UpdateRecordFieldGroupInput = v1.UpdateRecordFieldGroupInput
 type RecordHistoryQueryInput = v1.RecordHistoryQueryInput
 type RecordHistoryQueryEntry = v1.RecordHistoryQueryEntry
 type RecordHistoryQueryPage = v1.RecordHistoryQueryPage
+type RecordMoveOptionMapping = v1.RecordMoveOptionMapping
+type RecordMoveInput = v1.RecordMoveInput
+type RecordMoveCommit = v1.RecordMoveCommit
+type RecordMoveTargetType = v1.RecordMoveTargetType
+type RecordMoveDroppedOption = v1.RecordMoveDroppedOption
+type RecordMoveStaysBehind = v1.RecordMoveStaysBehind
+type RecordMovePreview = v1.RecordMovePreview
 type CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue = v1.CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue
 type CrossSpaceNodeSyncDirection_GrantValue = v1.CrossSpaceNodeSyncDirection_GrantValue
 type CrossSpaceNodeSyncDirection_RuleValue = v1.CrossSpaceNodeSyncDirection_RuleValue

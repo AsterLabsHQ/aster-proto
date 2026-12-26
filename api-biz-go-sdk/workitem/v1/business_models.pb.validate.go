@@ -403,3 +403,23 @@ func ValidateRecordHistoryQueryEntry(x *RecordHistoryQueryEntry) error {
 func ValidateRecordHistoryQueryPage(x *RecordHistoryQueryPage) error {
 	return sdk.Validate(x, false, true)
 }
+
+func ValidateRecordMoveOptionMapping(x *RecordMoveOptionMapping) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordMoveInput(x *RecordMoveInput) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordMoveCommit(x *RecordMoveCommit) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordMoveTargetType(x *RecordMoveTargetType) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordMoveDroppedOption(x *RecordMoveDroppedOption) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordMoveStaysBehind(x *RecordMoveStaysBehind) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordMovePreview(x *RecordMovePreview) error { return sdk.Validate(x, false, true) }

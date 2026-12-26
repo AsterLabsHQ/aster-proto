@@ -703,6 +703,7 @@ type RecordTreePageFields = v1.RecordTreePageFields
 type RecordTreeRow = v1.RecordTreeRow
 type WorkItemQuerySnapshot = v1.WorkItemQuerySnapshot
 type RecordQueryItemFields = v1.RecordQueryItemFields
+type RecordMoveReference = v1.RecordMoveReference
 type RecordHierarchyParent = v1.RecordHierarchyParent
 type RecordStatus = v1.RecordStatus
 type NodeScheduleMode = v1.NodeScheduleMode

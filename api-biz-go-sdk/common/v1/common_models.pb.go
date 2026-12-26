@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/v1/models.proto sha256: 9bf4b559eebbab991586c1dfb96c5771683540bde347642b45b7f903d6f79352
+// common/v1/models.proto sha256: 5028e84e7163da4e6e916ff9bf9cfdb5a156efc41cc6d2e30523dcefcfe3da62
 // source: api-biz-go-sdk/common/v1/common_models.proto
 
 package commonv1
@@ -703,6 +703,7 @@ type RecordTreePageFields = v1.RecordTreePageFields
 type RecordTreeRow = v1.RecordTreeRow
 type WorkItemQuerySnapshot = v1.WorkItemQuerySnapshot
 type RecordQueryItemFields = v1.RecordQueryItemFields
+type RecordMoveReference = v1.RecordMoveReference
 type RecordHierarchyParent = v1.RecordHierarchyParent
 type RecordStatus = v1.RecordStatus
 type NodeScheduleMode = v1.NodeScheduleMode
