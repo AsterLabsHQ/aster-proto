@@ -675,6 +675,7 @@ message RecordBatch {
   optional string createdAt = 9 [(aster.common.v1.member) = { required: 7 rules: "{\"format\":\"date-time\"}" }];
   optional string finishedAt = 10 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
   optional string expiresAt = 11 [(aster.common.v1.member) = { required: 8 description: "The batch and its rejections are forgotten after this time, 24 hours after it was created. The changes stay." rules: "{\"format\":\"date-time\"}" }];
+  optional bool handover = 12 [(aster.common.v1.member) = { description: "True for a member handover. Its action is update." }];
 }
 
 message RecordBatchList {
@@ -695,6 +696,37 @@ message RecordBatchRejectionList {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
 
   repeated RecordBatchRejection items = 1 [(aster.common.v1.member) = { required: 1 description: "In the order in which the groups of items were tried." rules: "{\"maxItems\":5000}" }];
+}
+
+message MemberHandoverInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum Kind {
+    KIND_UNSPECIFIED = 0;
+    KIND_ASSIGNEE = 1 [(aster.common.v1.spelling) = "assignee"];
+    KIND_ROLES = 2 [(aster.common.v1.spelling) = "roles"];
+    KIND_NODE_OWNERS = 3 [(aster.common.v1.spelling) = "nodeOwners"];
+  }
+
+  optional string memberId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" description: "The project member handing over work. The member may already be disabled." }];
+  optional string successorId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" description: "A different, active project member. Neither member may be an agent." }];
+  repeated Kind kinds = 3 [(aster.common.v1.member) = { description: "Omit to include all three kinds of assignment." rules: "{\"minItems\":1,\"maxItems\":3,\"uniqueItems\":true}" }];
+  repeated aster.common.v1.Id typeIds = 4 [(aster.common.v1.member) = { description: "Omit to include all work item types." rules: "{\"minItems\":1,\"maxItems\":100,\"uniqueItems\":true}" }];
+  optional string previewHash = 5 [(aster.common.v1.member) = { description: "Omit for preview. To queue a handover, supply the hash from the preview of the same selection and successor." rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
+}
+
+message MemberHandoverPreview {
+  option (aster.common.v1.model) = { component: true description: "Each count measures distinct work items. One visible item can match several kinds. Hidden items contribute only to hiddenItems." rules: "{\"additionalProperties\":false}" };
+
+  optional int64 assigneeItems = 1 [(aster.common.v1.member) = { required: 1 description: "Open items assigned to the member." rules: "{\"minimum\":0}" }];
+  optional int64 roleItems = 2 [(aster.common.v1.member) = { required: 2 description: "Open items where the member holds a role." rules: "{\"minimum\":0}" }];
+  optional int64 nodeOwnerItems = 3 [(aster.common.v1.member) = { required: 3 description: "Open items with the member selected for an unfinished node." rules: "{\"minimum\":0}" }];
+  optional int64 soleActiveNodeItems = 4 [(aster.common.v1.member) = { required: 4 description: "Open items where an active node has no other eligible owner." rules: "{\"minimum\":0}" }];
+  optional int64 hiddenItems = 5 [(aster.common.v1.member) = { required: 5 description: "Matching items the caller cannot see." rules: "{\"minimum\":0}" }];
+  optional int64 blockedItems = 6 [(aster.common.v1.member) = { required: 6 description: "All matching visible items that cannot be handed over automatically." rules: "{\"minimum\":0}" }];
+  optional int64 eligibleItems = 7 [(aster.common.v1.member) = { required: 7 description: "Matching visible items eligible for handover before the batch limit." rules: "{\"minimum\":0}" }];
+  repeated RecordBatchRejection rejections = 8 [(aster.common.v1.member) = { required: 8 description: "Reasons for the first 5000 blocked visible items." rules: "{\"maxItems\":5000}" }];
+  optional string previewHash = 9 [(aster.common.v1.member) = { required: 9 rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
 }
 
 message RecordExport {

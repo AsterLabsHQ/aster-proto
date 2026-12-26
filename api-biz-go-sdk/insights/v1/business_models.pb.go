@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/insights/v1/models.proto sha256: e04df652f866a0ce7ca3738343e768590cf5661fb85768b6b152856f9dce9639
+// business/insights/v1/models.proto sha256: af29f4e3d39686c1cf1aa30cafdc137332ff016d825b71a27b53aae65e5f67ea
 // source: api-biz-go-sdk/insights/v1/business_models.proto
 
 package insightsv1
@@ -323,6 +323,8 @@ type ProjectViewSettingsRevision = v1.ProjectViewSettingsRevision
 type SavedViewInput = v1.SavedViewInput
 type ProjectViewEditInput = v1.ProjectViewEditInput
 type SavedViewWritableFields = v1.SavedViewWritableFields
+type ProjectBoardViewSettings = v1.ProjectBoardViewSettings
+type BoardColumnLimit = v1.BoardColumnLimit
 type ViewRecycleBinPage = v1.ViewRecycleBinPage
 type ViewRecycleBinEntry = v1.ViewRecycleBinEntry
 type ViewRecycleBinRestoreInput = v1.ViewRecycleBinRestoreInput

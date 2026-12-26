@@ -560,7 +560,7 @@ func (x ViewRecycleBinEntry_VisibilityKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ViewRecycleBinEntry_VisibilityKind.Descriptor instead.
 func (ViewRecycleBinEntry_VisibilityKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{9, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{11, 0}
 }
 
 type PanoramaViewRecycleBinPage_ItemsItemValue_VisibilityKind int32
@@ -609,7 +609,7 @@ func (x PanoramaViewRecycleBinPage_ItemsItemValue_VisibilityKind) Number() proto
 
 // Deprecated: Use PanoramaViewRecycleBinPage_ItemsItemValue_VisibilityKind.Descriptor instead.
 func (PanoramaViewRecycleBinPage_ItemsItemValue_VisibilityKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{12, 0, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{14, 0, 0}
 }
 
 type SavedViewMetadata_VisibilityKind int32
@@ -658,7 +658,7 @@ func (x SavedViewMetadata_VisibilityKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SavedViewMetadata_VisibilityKind.Descriptor instead.
 func (SavedViewMetadata_VisibilityKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{15, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{17, 0}
 }
 
 type SavedViewMetadata_CriteriaAudienceKind int32
@@ -707,7 +707,7 @@ func (x SavedViewMetadata_CriteriaAudienceKind) Number() protoreflect.EnumNumber
 
 // Deprecated: Use SavedViewMetadata_CriteriaAudienceKind.Descriptor instead.
 func (SavedViewMetadata_CriteriaAudienceKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{15, 1}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{17, 1}
 }
 
 type SavedViewMetadata_ScopeKind int32
@@ -756,7 +756,7 @@ func (x SavedViewMetadata_ScopeKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SavedViewMetadata_ScopeKind.Descriptor instead.
 func (SavedViewMetadata_ScopeKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{15, 2}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{17, 2}
 }
 
 type SavedViewMetadata_ModeKind int32
@@ -811,7 +811,7 @@ func (x SavedViewMetadata_ModeKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SavedViewMetadata_ModeKind.Descriptor instead.
 func (SavedViewMetadata_ModeKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{15, 3}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{17, 3}
 }
 
 type ViewAccessMode_ValueKind int32
@@ -860,7 +860,7 @@ func (x ViewAccessMode_ValueKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ViewAccessMode_ValueKind.Descriptor instead.
 func (ViewAccessMode_ValueKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{16, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{18, 0}
 }
 
 type ViewAccessGrant_RoleKind int32
@@ -909,7 +909,7 @@ func (x ViewAccessGrant_RoleKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ViewAccessGrant_RoleKind.Descriptor instead.
 func (ViewAccessGrant_RoleKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{17, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{19, 0}
 }
 
 type ViewAccessGroupGrant_RoleKind int32
@@ -958,7 +958,7 @@ func (x ViewAccessGroupGrant_RoleKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ViewAccessGroupGrant_RoleKind.Descriptor instead.
 func (ViewAccessGroupGrant_RoleKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{19, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{21, 0}
 }
 
 type PanoramaViewInput_VisibilityKind int32
@@ -1007,7 +1007,7 @@ func (x PanoramaViewInput_VisibilityKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PanoramaViewInput_VisibilityKind.Descriptor instead.
 func (PanoramaViewInput_VisibilityKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{27, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{29, 0}
 }
 
 type PanoramaView_VisibilityKind int32
@@ -1056,7 +1056,7 @@ func (x PanoramaView_VisibilityKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PanoramaView_VisibilityKind.Descriptor instead.
 func (PanoramaView_VisibilityKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{30, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{32, 0}
 }
 
 type PanoramaViewScope_ValueKind int32
@@ -1105,7 +1105,7 @@ func (x PanoramaViewScope_ValueKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PanoramaViewScope_ValueKind.Descriptor instead.
 func (PanoramaViewScope_ValueKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{31, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{33, 0}
 }
 
 type PanoramaViewAccessMode_ValueKind int32
@@ -1154,7 +1154,7 @@ func (x PanoramaViewAccessMode_ValueKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PanoramaViewAccessMode_ValueKind.Descriptor instead.
 func (PanoramaViewAccessMode_ValueKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{34, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{36, 0}
 }
 
 type PanoramaViewOperations_SortDirectionKind int32
@@ -1203,7 +1203,7 @@ func (x PanoramaViewOperations_SortDirectionKind) Number() protoreflect.EnumNumb
 
 // Deprecated: Use PanoramaViewOperations_SortDirectionKind.Descriptor instead.
 func (PanoramaViewOperations_SortDirectionKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{40, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{42, 0}
 }
 
 type PanoramaWorkloadSourceOption_ScheduleKindsItemValue_ValueKind int32
@@ -1255,7 +1255,7 @@ func (x PanoramaWorkloadSourceOption_ScheduleKindsItemValue_ValueKind) Number() 
 
 // Deprecated: Use PanoramaWorkloadSourceOption_ScheduleKindsItemValue_ValueKind.Descriptor instead.
 func (PanoramaWorkloadSourceOption_ScheduleKindsItemValue_ValueKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{42, 0, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{44, 0, 0}
 }
 
 type PanoramaWorkloadTimelineDefaults_ScopeKind int32
@@ -1304,7 +1304,7 @@ func (x PanoramaWorkloadTimelineDefaults_ScopeKind) Number() protoreflect.EnumNu
 
 // Deprecated: Use PanoramaWorkloadTimelineDefaults_ScopeKind.Descriptor instead.
 func (PanoramaWorkloadTimelineDefaults_ScopeKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{48, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{50, 0}
 }
 
 type WorkloadTimelineInput_ScopeKind int32
@@ -1353,7 +1353,7 @@ func (x WorkloadTimelineInput_ScopeKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use WorkloadTimelineInput_ScopeKind.Descriptor instead.
 func (WorkloadTimelineInput_ScopeKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{50, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{52, 0}
 }
 
 type PanoramaWorkloadTimelineMemberSort_ValueKind int32
@@ -1408,7 +1408,7 @@ func (x PanoramaWorkloadTimelineMemberSort_ValueKind) Number() protoreflect.Enum
 
 // Deprecated: Use PanoramaWorkloadTimelineMemberSort_ValueKind.Descriptor instead.
 func (PanoramaWorkloadTimelineMemberSort_ValueKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{53, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{55, 0}
 }
 
 type PanoramaWorkloadTimelineItem_KindKind int32
@@ -1460,7 +1460,7 @@ func (x PanoramaWorkloadTimelineItem_KindKind) Number() protoreflect.EnumNumber 
 
 // Deprecated: Use PanoramaWorkloadTimelineItem_KindKind.Descriptor instead.
 func (PanoramaWorkloadTimelineItem_KindKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{59, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{61, 0}
 }
 
 type PanoramaWorkloadTimelineItem_ScheduleStatusKind int32
@@ -1512,7 +1512,7 @@ func (x PanoramaWorkloadTimelineItem_ScheduleStatusKind) Number() protoreflect.E
 
 // Deprecated: Use PanoramaWorkloadTimelineItem_ScheduleStatusKind.Descriptor instead.
 func (PanoramaWorkloadTimelineItem_ScheduleStatusKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{59, 1}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{61, 1}
 }
 
 type PanoramaWorkloadTimelineItem_StatusCategoryKind int32
@@ -1564,7 +1564,7 @@ func (x PanoramaWorkloadTimelineItem_StatusCategoryKind) Number() protoreflect.E
 
 // Deprecated: Use PanoramaWorkloadTimelineItem_StatusCategoryKind.Descriptor instead.
 func (PanoramaWorkloadTimelineItem_StatusCategoryKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{59, 2}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{61, 2}
 }
 
 type PanoramaWorkloadTimelineItem_StatusColorKind int32
@@ -1637,7 +1637,7 @@ func (x PanoramaWorkloadTimelineItem_StatusColorKind) Number() protoreflect.Enum
 
 // Deprecated: Use PanoramaWorkloadTimelineItem_StatusColorKind.Descriptor instead.
 func (PanoramaWorkloadTimelineItem_StatusColorKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{59, 3}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{61, 3}
 }
 
 type PanoramaWorkloadTimelineNodeTask_ScheduleStatusKind int32
@@ -1686,7 +1686,7 @@ func (x PanoramaWorkloadTimelineNodeTask_ScheduleStatusKind) Number() protorefle
 
 // Deprecated: Use PanoramaWorkloadTimelineNodeTask_ScheduleStatusKind.Descriptor instead.
 func (PanoramaWorkloadTimelineNodeTask_ScheduleStatusKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{60, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{62, 0}
 }
 
 type MetricBoardAccessInput_ModeKind int32
@@ -1738,7 +1738,7 @@ func (x MetricBoardAccessInput_ModeKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use MetricBoardAccessInput_ModeKind.Descriptor instead.
 func (MetricBoardAccessInput_ModeKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{66, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{68, 0}
 }
 
 type FlowMetricsQueryInput_GranularityKind int32
@@ -1790,7 +1790,7 @@ func (x FlowMetricsQueryInput_GranularityKind) Number() protoreflect.EnumNumber 
 
 // Deprecated: Use FlowMetricsQueryInput_GranularityKind.Descriptor instead.
 func (FlowMetricsQueryInput_GranularityKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{77, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{79, 0}
 }
 
 type RecentSearchItemRef struct {
@@ -2154,6 +2154,7 @@ type SavedViewWritableFields struct {
 	GroupFieldId       *string                                       `protobuf:"bytes,17,opt,name=groupFieldId,proto3,oneof" json:"groupFieldId,omitempty"`
 	FieldSorts         []*v12.RecordQueryFieldSort                   `protobuf:"bytes,18,rep,name=fieldSorts,proto3" json:"fieldSorts,omitempty"`
 	QuickFilters       []*v11.ViewQuickFilter                        `protobuf:"bytes,19,rep,name=quickFilters,proto3" json:"quickFilters,omitempty"`
+	Board              *ProjectBoardViewSettings                     `protobuf:"bytes,20,opt,name=board,proto3" json:"board,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -2321,6 +2322,117 @@ func (x *SavedViewWritableFields) GetQuickFilters() []*v11.ViewQuickFilter {
 	return nil
 }
 
+func (x *SavedViewWritableFields) GetBoard() *ProjectBoardViewSettings {
+	if x != nil {
+		return x.Board
+	}
+	return nil
+}
+
+type ProjectBoardViewSettings struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SwimlaneBy    *v11.BoardSwimlaneBy   `protobuf:"bytes,1,opt,name=swimlaneBy,proto3" json:"swimlaneBy,omitempty"`
+	ColumnLimits  []*BoardColumnLimit    `protobuf:"bytes,2,rep,name=columnLimits,proto3" json:"columnLimits,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProjectBoardViewSettings) Reset() {
+	*x = ProjectBoardViewSettings{}
+	mi := &file_business_insights_v1_models_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProjectBoardViewSettings) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProjectBoardViewSettings) ProtoMessage() {}
+
+func (x *ProjectBoardViewSettings) ProtoReflect() protoreflect.Message {
+	mi := &file_business_insights_v1_models_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProjectBoardViewSettings.ProtoReflect.Descriptor instead.
+func (*ProjectBoardViewSettings) Descriptor() ([]byte, []int) {
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *ProjectBoardViewSettings) GetSwimlaneBy() *v11.BoardSwimlaneBy {
+	if x != nil {
+		return x.SwimlaneBy
+	}
+	return nil
+}
+
+func (x *ProjectBoardViewSettings) GetColumnLimits() []*BoardColumnLimit {
+	if x != nil {
+		return x.ColumnLimits
+	}
+	return nil
+}
+
+type BoardColumnLimit struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	StatusId      *string                `protobuf:"bytes,1,opt,name=statusId,proto3,oneof" json:"statusId,omitempty"`
+	Limit         *int64                 `protobuf:"varint,2,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BoardColumnLimit) Reset() {
+	*x = BoardColumnLimit{}
+	mi := &file_business_insights_v1_models_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BoardColumnLimit) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BoardColumnLimit) ProtoMessage() {}
+
+func (x *BoardColumnLimit) ProtoReflect() protoreflect.Message {
+	mi := &file_business_insights_v1_models_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BoardColumnLimit.ProtoReflect.Descriptor instead.
+func (*BoardColumnLimit) Descriptor() ([]byte, []int) {
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *BoardColumnLimit) GetStatusId() string {
+	if x != nil && x.StatusId != nil {
+		return *x.StatusId
+	}
+	return ""
+}
+
+func (x *BoardColumnLimit) GetLimit() int64 {
+	if x != nil && x.Limit != nil {
+		return *x.Limit
+	}
+	return 0
+}
+
 type ViewRecycleBinPage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*ViewRecycleBinEntry `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
@@ -2331,7 +2443,7 @@ type ViewRecycleBinPage struct {
 
 func (x *ViewRecycleBinPage) Reset() {
 	*x = ViewRecycleBinPage{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[8]
+	mi := &file_business_insights_v1_models_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2343,7 +2455,7 @@ func (x *ViewRecycleBinPage) String() string {
 func (*ViewRecycleBinPage) ProtoMessage() {}
 
 func (x *ViewRecycleBinPage) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[8]
+	mi := &file_business_insights_v1_models_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2356,7 +2468,7 @@ func (x *ViewRecycleBinPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewRecycleBinPage.ProtoReflect.Descriptor instead.
 func (*ViewRecycleBinPage) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{8}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ViewRecycleBinPage) GetItems() []*ViewRecycleBinEntry {
@@ -2387,7 +2499,7 @@ type ViewRecycleBinEntry struct {
 
 func (x *ViewRecycleBinEntry) Reset() {
 	*x = ViewRecycleBinEntry{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[9]
+	mi := &file_business_insights_v1_models_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2399,7 +2511,7 @@ func (x *ViewRecycleBinEntry) String() string {
 func (*ViewRecycleBinEntry) ProtoMessage() {}
 
 func (x *ViewRecycleBinEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[9]
+	mi := &file_business_insights_v1_models_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2412,7 +2524,7 @@ func (x *ViewRecycleBinEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewRecycleBinEntry.ProtoReflect.Descriptor instead.
 func (*ViewRecycleBinEntry) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{9}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ViewRecycleBinEntry) GetId() string {
@@ -2466,7 +2578,7 @@ type ViewRecycleBinRestoreInput struct {
 
 func (x *ViewRecycleBinRestoreInput) Reset() {
 	*x = ViewRecycleBinRestoreInput{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[10]
+	mi := &file_business_insights_v1_models_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2478,7 +2590,7 @@ func (x *ViewRecycleBinRestoreInput) String() string {
 func (*ViewRecycleBinRestoreInput) ProtoMessage() {}
 
 func (x *ViewRecycleBinRestoreInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[10]
+	mi := &file_business_insights_v1_models_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2491,7 +2603,7 @@ func (x *ViewRecycleBinRestoreInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewRecycleBinRestoreInput.ProtoReflect.Descriptor instead.
 func (*ViewRecycleBinRestoreInput) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{10}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ViewRecycleBinRestoreInput) GetRevision() string {
@@ -2510,7 +2622,7 @@ type PanoramaRecycleRevision struct {
 
 func (x *PanoramaRecycleRevision) Reset() {
 	*x = PanoramaRecycleRevision{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[11]
+	mi := &file_business_insights_v1_models_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2522,7 +2634,7 @@ func (x *PanoramaRecycleRevision) String() string {
 func (*PanoramaRecycleRevision) ProtoMessage() {}
 
 func (x *PanoramaRecycleRevision) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[11]
+	mi := &file_business_insights_v1_models_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2535,7 +2647,7 @@ func (x *PanoramaRecycleRevision) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaRecycleRevision.ProtoReflect.Descriptor instead.
 func (*PanoramaRecycleRevision) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{11}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *PanoramaRecycleRevision) GetValue() string {
@@ -2555,7 +2667,7 @@ type PanoramaViewRecycleBinPage struct {
 
 func (x *PanoramaViewRecycleBinPage) Reset() {
 	*x = PanoramaViewRecycleBinPage{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[12]
+	mi := &file_business_insights_v1_models_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2567,7 +2679,7 @@ func (x *PanoramaViewRecycleBinPage) String() string {
 func (*PanoramaViewRecycleBinPage) ProtoMessage() {}
 
 func (x *PanoramaViewRecycleBinPage) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[12]
+	mi := &file_business_insights_v1_models_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2580,7 +2692,7 @@ func (x *PanoramaViewRecycleBinPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaViewRecycleBinPage.ProtoReflect.Descriptor instead.
 func (*PanoramaViewRecycleBinPage) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{12}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *PanoramaViewRecycleBinPage) GetItems() []*PanoramaViewRecycleBinPage_ItemsItemValue {
@@ -2606,7 +2718,7 @@ type PanoramaViewRecycleBinRestoreInput struct {
 
 func (x *PanoramaViewRecycleBinRestoreInput) Reset() {
 	*x = PanoramaViewRecycleBinRestoreInput{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[13]
+	mi := &file_business_insights_v1_models_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2618,7 +2730,7 @@ func (x *PanoramaViewRecycleBinRestoreInput) String() string {
 func (*PanoramaViewRecycleBinRestoreInput) ProtoMessage() {}
 
 func (x *PanoramaViewRecycleBinRestoreInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[13]
+	mi := &file_business_insights_v1_models_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2631,7 +2743,7 @@ func (x *PanoramaViewRecycleBinRestoreInput) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use PanoramaViewRecycleBinRestoreInput.ProtoReflect.Descriptor instead.
 func (*PanoramaViewRecycleBinRestoreInput) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{13}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *PanoramaViewRecycleBinRestoreInput) GetRevision() string {
@@ -2651,7 +2763,7 @@ type ProjectViewSettings struct {
 
 func (x *ProjectViewSettings) Reset() {
 	*x = ProjectViewSettings{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[14]
+	mi := &file_business_insights_v1_models_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2663,7 +2775,7 @@ func (x *ProjectViewSettings) String() string {
 func (*ProjectViewSettings) ProtoMessage() {}
 
 func (x *ProjectViewSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[14]
+	mi := &file_business_insights_v1_models_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2676,7 +2788,7 @@ func (x *ProjectViewSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectViewSettings.ProtoReflect.Descriptor instead.
 func (*ProjectViewSettings) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{14}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ProjectViewSettings) GetSavedViewMetadata() *SavedViewMetadata {
@@ -2721,13 +2833,14 @@ type SavedViewMetadata struct {
 	Stale              *bool                                   `protobuf:"varint,24,opt,name=stale,proto3,oneof" json:"stale,omitempty"`
 	FieldSorts         []*v12.RecordQueryFieldSort             `protobuf:"bytes,25,rep,name=fieldSorts,proto3" json:"fieldSorts,omitempty"`
 	QuickFilters       []*v11.ViewQuickFilter                  `protobuf:"bytes,26,rep,name=quickFilters,proto3" json:"quickFilters,omitempty"`
+	Board              *ProjectBoardViewSettings               `protobuf:"bytes,27,opt,name=board,proto3" json:"board,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
 
 func (x *SavedViewMetadata) Reset() {
 	*x = SavedViewMetadata{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[15]
+	mi := &file_business_insights_v1_models_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2739,7 +2852,7 @@ func (x *SavedViewMetadata) String() string {
 func (*SavedViewMetadata) ProtoMessage() {}
 
 func (x *SavedViewMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[15]
+	mi := &file_business_insights_v1_models_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2752,7 +2865,7 @@ func (x *SavedViewMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SavedViewMetadata.ProtoReflect.Descriptor instead.
 func (*SavedViewMetadata) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{15}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *SavedViewMetadata) GetId() string {
@@ -2937,6 +3050,13 @@ func (x *SavedViewMetadata) GetQuickFilters() []*v11.ViewQuickFilter {
 	return nil
 }
 
+func (x *SavedViewMetadata) GetBoard() *ProjectBoardViewSettings {
+	if x != nil {
+		return x.Board
+	}
+	return nil
+}
+
 type ViewAccessMode struct {
 	state         protoimpl.MessageState    `protogen:"open.v1"`
 	Value         *ViewAccessMode_ValueKind `protobuf:"varint,1,opt,name=value,proto3,enum=aster.insights.v1.ViewAccessMode_ValueKind,oneof" json:"value,omitempty"`
@@ -2946,7 +3066,7 @@ type ViewAccessMode struct {
 
 func (x *ViewAccessMode) Reset() {
 	*x = ViewAccessMode{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[16]
+	mi := &file_business_insights_v1_models_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2958,7 +3078,7 @@ func (x *ViewAccessMode) String() string {
 func (*ViewAccessMode) ProtoMessage() {}
 
 func (x *ViewAccessMode) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[16]
+	mi := &file_business_insights_v1_models_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2971,7 +3091,7 @@ func (x *ViewAccessMode) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewAccessMode.ProtoReflect.Descriptor instead.
 func (*ViewAccessMode) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{16}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ViewAccessMode) GetValue() ViewAccessMode_ValueKind {
@@ -2991,7 +3111,7 @@ type ViewAccessGrant struct {
 
 func (x *ViewAccessGrant) Reset() {
 	*x = ViewAccessGrant{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[17]
+	mi := &file_business_insights_v1_models_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3003,7 +3123,7 @@ func (x *ViewAccessGrant) String() string {
 func (*ViewAccessGrant) ProtoMessage() {}
 
 func (x *ViewAccessGrant) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[17]
+	mi := &file_business_insights_v1_models_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3016,7 +3136,7 @@ func (x *ViewAccessGrant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewAccessGrant.ProtoReflect.Descriptor instead.
 func (*ViewAccessGrant) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{17}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ViewAccessGrant) GetMemberId() string {
@@ -3042,7 +3162,7 @@ type ViewAccessGrants struct {
 
 func (x *ViewAccessGrants) Reset() {
 	*x = ViewAccessGrants{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[18]
+	mi := &file_business_insights_v1_models_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3054,7 +3174,7 @@ func (x *ViewAccessGrants) String() string {
 func (*ViewAccessGrants) ProtoMessage() {}
 
 func (x *ViewAccessGrants) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[18]
+	mi := &file_business_insights_v1_models_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3067,7 +3187,7 @@ func (x *ViewAccessGrants) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewAccessGrants.ProtoReflect.Descriptor instead.
 func (*ViewAccessGrants) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{18}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ViewAccessGrants) GetValue() []*ViewAccessGrant {
@@ -3087,7 +3207,7 @@ type ViewAccessGroupGrant struct {
 
 func (x *ViewAccessGroupGrant) Reset() {
 	*x = ViewAccessGroupGrant{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[19]
+	mi := &file_business_insights_v1_models_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3099,7 +3219,7 @@ func (x *ViewAccessGroupGrant) String() string {
 func (*ViewAccessGroupGrant) ProtoMessage() {}
 
 func (x *ViewAccessGroupGrant) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[19]
+	mi := &file_business_insights_v1_models_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3112,7 +3232,7 @@ func (x *ViewAccessGroupGrant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewAccessGroupGrant.ProtoReflect.Descriptor instead.
 func (*ViewAccessGroupGrant) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{19}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ViewAccessGroupGrant) GetGroupId() string {
@@ -3138,7 +3258,7 @@ type ViewAccessGroupGrants struct {
 
 func (x *ViewAccessGroupGrants) Reset() {
 	*x = ViewAccessGroupGrants{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[20]
+	mi := &file_business_insights_v1_models_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3150,7 +3270,7 @@ func (x *ViewAccessGroupGrants) String() string {
 func (*ViewAccessGroupGrants) ProtoMessage() {}
 
 func (x *ViewAccessGroupGrants) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[20]
+	mi := &file_business_insights_v1_models_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3163,7 +3283,7 @@ func (x *ViewAccessGroupGrants) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewAccessGroupGrants.ProtoReflect.Descriptor instead.
 func (*ViewAccessGroupGrants) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{20}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ViewAccessGroupGrants) GetValue() []*ViewAccessGroupGrant {
@@ -3184,7 +3304,7 @@ type ViewAccessSettings struct {
 
 func (x *ViewAccessSettings) Reset() {
 	*x = ViewAccessSettings{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[21]
+	mi := &file_business_insights_v1_models_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3196,7 +3316,7 @@ func (x *ViewAccessSettings) String() string {
 func (*ViewAccessSettings) ProtoMessage() {}
 
 func (x *ViewAccessSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[21]
+	mi := &file_business_insights_v1_models_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3209,7 +3329,7 @@ func (x *ViewAccessSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewAccessSettings.ProtoReflect.Descriptor instead.
 func (*ViewAccessSettings) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{21}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ViewAccessSettings) GetMode() *ViewAccessMode {
@@ -3245,7 +3365,7 @@ type ViewAccessInput struct {
 
 func (x *ViewAccessInput) Reset() {
 	*x = ViewAccessInput{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[22]
+	mi := &file_business_insights_v1_models_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3257,7 +3377,7 @@ func (x *ViewAccessInput) String() string {
 func (*ViewAccessInput) ProtoMessage() {}
 
 func (x *ViewAccessInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[22]
+	mi := &file_business_insights_v1_models_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3270,7 +3390,7 @@ func (x *ViewAccessInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewAccessInput.ProtoReflect.Descriptor instead.
 func (*ViewAccessInput) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{22}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ViewAccessInput) GetMode() *ViewAccessMode {
@@ -3310,7 +3430,7 @@ type ViewAccessResponse struct {
 
 func (x *ViewAccessResponse) Reset() {
 	*x = ViewAccessResponse{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[23]
+	mi := &file_business_insights_v1_models_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3322,7 +3442,7 @@ func (x *ViewAccessResponse) String() string {
 func (*ViewAccessResponse) ProtoMessage() {}
 
 func (x *ViewAccessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[23]
+	mi := &file_business_insights_v1_models_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3335,7 +3455,7 @@ func (x *ViewAccessResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewAccessResponse.ProtoReflect.Descriptor instead.
 func (*ViewAccessResponse) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{23}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ViewAccessResponse) GetViewAccessInput() *ViewAccessInput {
@@ -3356,7 +3476,7 @@ type FixedViewMembershipInput struct {
 
 func (x *FixedViewMembershipInput) Reset() {
 	*x = FixedViewMembershipInput{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[24]
+	mi := &file_business_insights_v1_models_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3368,7 +3488,7 @@ func (x *FixedViewMembershipInput) String() string {
 func (*FixedViewMembershipInput) ProtoMessage() {}
 
 func (x *FixedViewMembershipInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[24]
+	mi := &file_business_insights_v1_models_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3381,7 +3501,7 @@ func (x *FixedViewMembershipInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FixedViewMembershipInput.ProtoReflect.Descriptor instead.
 func (*FixedViewMembershipInput) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{24}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *FixedViewMembershipInput) GetRevision() string {
@@ -3418,7 +3538,7 @@ type RecordRelatedViewSettingsInput struct {
 
 func (x *RecordRelatedViewSettingsInput) Reset() {
 	*x = RecordRelatedViewSettingsInput{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[25]
+	mi := &file_business_insights_v1_models_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3430,7 +3550,7 @@ func (x *RecordRelatedViewSettingsInput) String() string {
 func (*RecordRelatedViewSettingsInput) ProtoMessage() {}
 
 func (x *RecordRelatedViewSettingsInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[25]
+	mi := &file_business_insights_v1_models_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3443,7 +3563,7 @@ func (x *RecordRelatedViewSettingsInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordRelatedViewSettingsInput.ProtoReflect.Descriptor instead.
 func (*RecordRelatedViewSettingsInput) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{25}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *RecordRelatedViewSettingsInput) GetExpectedConfigRevision() int64 {
@@ -3496,7 +3616,7 @@ type RecordRelatedViewSettings struct {
 
 func (x *RecordRelatedViewSettings) Reset() {
 	*x = RecordRelatedViewSettings{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[26]
+	mi := &file_business_insights_v1_models_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3508,7 +3628,7 @@ func (x *RecordRelatedViewSettings) String() string {
 func (*RecordRelatedViewSettings) ProtoMessage() {}
 
 func (x *RecordRelatedViewSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[26]
+	mi := &file_business_insights_v1_models_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3521,7 +3641,7 @@ func (x *RecordRelatedViewSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordRelatedViewSettings.ProtoReflect.Descriptor instead.
 func (*RecordRelatedViewSettings) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{26}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *RecordRelatedViewSettings) GetViewId() string {
@@ -3592,7 +3712,7 @@ type PanoramaViewInput struct {
 
 func (x *PanoramaViewInput) Reset() {
 	*x = PanoramaViewInput{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[27]
+	mi := &file_business_insights_v1_models_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3604,7 +3724,7 @@ func (x *PanoramaViewInput) String() string {
 func (*PanoramaViewInput) ProtoMessage() {}
 
 func (x *PanoramaViewInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[27]
+	mi := &file_business_insights_v1_models_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3617,7 +3737,7 @@ func (x *PanoramaViewInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaViewInput.ProtoReflect.Descriptor instead.
 func (*PanoramaViewInput) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{27}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *PanoramaViewInput) GetName() string {
@@ -3706,7 +3826,7 @@ type PanoramaSettingsRevision struct {
 
 func (x *PanoramaSettingsRevision) Reset() {
 	*x = PanoramaSettingsRevision{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[28]
+	mi := &file_business_insights_v1_models_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3718,7 +3838,7 @@ func (x *PanoramaSettingsRevision) String() string {
 func (*PanoramaSettingsRevision) ProtoMessage() {}
 
 func (x *PanoramaSettingsRevision) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[28]
+	mi := &file_business_insights_v1_models_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3731,7 +3851,7 @@ func (x *PanoramaSettingsRevision) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaSettingsRevision.ProtoReflect.Descriptor instead.
 func (*PanoramaSettingsRevision) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{28}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *PanoramaSettingsRevision) GetValue() string {
@@ -3757,7 +3877,7 @@ type PanoramaViewEditInput struct {
 
 func (x *PanoramaViewEditInput) Reset() {
 	*x = PanoramaViewEditInput{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[29]
+	mi := &file_business_insights_v1_models_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3769,7 +3889,7 @@ func (x *PanoramaViewEditInput) String() string {
 func (*PanoramaViewEditInput) ProtoMessage() {}
 
 func (x *PanoramaViewEditInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[29]
+	mi := &file_business_insights_v1_models_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3782,7 +3902,7 @@ func (x *PanoramaViewEditInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaViewEditInput.ProtoReflect.Descriptor instead.
 func (*PanoramaViewEditInput) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{29}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *PanoramaViewEditInput) GetRevision() string {
@@ -3866,7 +3986,7 @@ type PanoramaView struct {
 
 func (x *PanoramaView) Reset() {
 	*x = PanoramaView{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[30]
+	mi := &file_business_insights_v1_models_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3878,7 +3998,7 @@ func (x *PanoramaView) String() string {
 func (*PanoramaView) ProtoMessage() {}
 
 func (x *PanoramaView) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[30]
+	mi := &file_business_insights_v1_models_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3891,7 +4011,7 @@ func (x *PanoramaView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaView.ProtoReflect.Descriptor instead.
 func (*PanoramaView) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{30}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *PanoramaView) GetId() string {
@@ -4022,7 +4142,7 @@ type PanoramaViewScope struct {
 
 func (x *PanoramaViewScope) Reset() {
 	*x = PanoramaViewScope{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[31]
+	mi := &file_business_insights_v1_models_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4034,7 +4154,7 @@ func (x *PanoramaViewScope) String() string {
 func (*PanoramaViewScope) ProtoMessage() {}
 
 func (x *PanoramaViewScope) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[31]
+	mi := &file_business_insights_v1_models_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4047,7 +4167,7 @@ func (x *PanoramaViewScope) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaViewScope.ProtoReflect.Descriptor instead.
 func (*PanoramaViewScope) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{31}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *PanoramaViewScope) GetValue() PanoramaViewScope_ValueKind {
@@ -4067,7 +4187,7 @@ type PanoramaViewRecordRef struct {
 
 func (x *PanoramaViewRecordRef) Reset() {
 	*x = PanoramaViewRecordRef{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[32]
+	mi := &file_business_insights_v1_models_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4079,7 +4199,7 @@ func (x *PanoramaViewRecordRef) String() string {
 func (*PanoramaViewRecordRef) ProtoMessage() {}
 
 func (x *PanoramaViewRecordRef) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[32]
+	mi := &file_business_insights_v1_models_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4092,7 +4212,7 @@ func (x *PanoramaViewRecordRef) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaViewRecordRef.ProtoReflect.Descriptor instead.
 func (*PanoramaViewRecordRef) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{32}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *PanoramaViewRecordRef) GetProjectId() string {
@@ -4120,7 +4240,7 @@ type PanoramaViewMembershipInput struct {
 
 func (x *PanoramaViewMembershipInput) Reset() {
 	*x = PanoramaViewMembershipInput{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[33]
+	mi := &file_business_insights_v1_models_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4132,7 +4252,7 @@ func (x *PanoramaViewMembershipInput) String() string {
 func (*PanoramaViewMembershipInput) ProtoMessage() {}
 
 func (x *PanoramaViewMembershipInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[33]
+	mi := &file_business_insights_v1_models_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4145,7 +4265,7 @@ func (x *PanoramaViewMembershipInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaViewMembershipInput.ProtoReflect.Descriptor instead.
 func (*PanoramaViewMembershipInput) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{33}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *PanoramaViewMembershipInput) GetRevision() string {
@@ -4178,7 +4298,7 @@ type PanoramaViewAccessMode struct {
 
 func (x *PanoramaViewAccessMode) Reset() {
 	*x = PanoramaViewAccessMode{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[34]
+	mi := &file_business_insights_v1_models_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4190,7 +4310,7 @@ func (x *PanoramaViewAccessMode) String() string {
 func (*PanoramaViewAccessMode) ProtoMessage() {}
 
 func (x *PanoramaViewAccessMode) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[34]
+	mi := &file_business_insights_v1_models_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4203,7 +4323,7 @@ func (x *PanoramaViewAccessMode) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaViewAccessMode.ProtoReflect.Descriptor instead.
 func (*PanoramaViewAccessMode) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{34}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *PanoramaViewAccessMode) GetValue() PanoramaViewAccessMode_ValueKind {
@@ -4224,7 +4344,7 @@ type PanoramaViewAccessSettings struct {
 
 func (x *PanoramaViewAccessSettings) Reset() {
 	*x = PanoramaViewAccessSettings{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[35]
+	mi := &file_business_insights_v1_models_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4236,7 +4356,7 @@ func (x *PanoramaViewAccessSettings) String() string {
 func (*PanoramaViewAccessSettings) ProtoMessage() {}
 
 func (x *PanoramaViewAccessSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[35]
+	mi := &file_business_insights_v1_models_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4249,7 +4369,7 @@ func (x *PanoramaViewAccessSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaViewAccessSettings.ProtoReflect.Descriptor instead.
 func (*PanoramaViewAccessSettings) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{35}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *PanoramaViewAccessSettings) GetMode() *PanoramaViewAccessMode {
@@ -4285,7 +4405,7 @@ type PanoramaViewAccessInput struct {
 
 func (x *PanoramaViewAccessInput) Reset() {
 	*x = PanoramaViewAccessInput{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[36]
+	mi := &file_business_insights_v1_models_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4297,7 +4417,7 @@ func (x *PanoramaViewAccessInput) String() string {
 func (*PanoramaViewAccessInput) ProtoMessage() {}
 
 func (x *PanoramaViewAccessInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[36]
+	mi := &file_business_insights_v1_models_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4310,7 +4430,7 @@ func (x *PanoramaViewAccessInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaViewAccessInput.ProtoReflect.Descriptor instead.
 func (*PanoramaViewAccessInput) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{36}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *PanoramaViewAccessInput) GetMode() *PanoramaViewAccessMode {
@@ -4350,7 +4470,7 @@ type PanoramaViewAccessResponse struct {
 
 func (x *PanoramaViewAccessResponse) Reset() {
 	*x = PanoramaViewAccessResponse{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[37]
+	mi := &file_business_insights_v1_models_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4362,7 +4482,7 @@ func (x *PanoramaViewAccessResponse) String() string {
 func (*PanoramaViewAccessResponse) ProtoMessage() {}
 
 func (x *PanoramaViewAccessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[37]
+	mi := &file_business_insights_v1_models_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4375,7 +4495,7 @@ func (x *PanoramaViewAccessResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaViewAccessResponse.ProtoReflect.Descriptor instead.
 func (*PanoramaViewAccessResponse) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{37}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *PanoramaViewAccessResponse) GetPanoramaViewAccessInput() *PanoramaViewAccessInput {
@@ -4396,7 +4516,7 @@ type PanoramaViewPage struct {
 
 func (x *PanoramaViewPage) Reset() {
 	*x = PanoramaViewPage{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[38]
+	mi := &file_business_insights_v1_models_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4408,7 +4528,7 @@ func (x *PanoramaViewPage) String() string {
 func (*PanoramaViewPage) ProtoMessage() {}
 
 func (x *PanoramaViewPage) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[38]
+	mi := &file_business_insights_v1_models_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4421,7 +4541,7 @@ func (x *PanoramaViewPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaViewPage.ProtoReflect.Descriptor instead.
 func (*PanoramaViewPage) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{38}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *PanoramaViewPage) GetViewRevision() string {
@@ -4454,7 +4574,7 @@ type PanoramaViewItem struct {
 
 func (x *PanoramaViewItem) Reset() {
 	*x = PanoramaViewItem{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[39]
+	mi := &file_business_insights_v1_models_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4466,7 +4586,7 @@ func (x *PanoramaViewItem) String() string {
 func (*PanoramaViewItem) ProtoMessage() {}
 
 func (x *PanoramaViewItem) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[39]
+	mi := &file_business_insights_v1_models_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4479,7 +4599,7 @@ func (x *PanoramaViewItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaViewItem.ProtoReflect.Descriptor instead.
 func (*PanoramaViewItem) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{39}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *PanoramaViewItem) GetMetricSourceRecord() *v1.MetricSourceRecord {
@@ -4501,7 +4621,7 @@ type PanoramaViewOperations struct {
 
 func (x *PanoramaViewOperations) Reset() {
 	*x = PanoramaViewOperations{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[40]
+	mi := &file_business_insights_v1_models_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4513,7 +4633,7 @@ func (x *PanoramaViewOperations) String() string {
 func (*PanoramaViewOperations) ProtoMessage() {}
 
 func (x *PanoramaViewOperations) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[40]
+	mi := &file_business_insights_v1_models_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4526,7 +4646,7 @@ func (x *PanoramaViewOperations) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaViewOperations.ProtoReflect.Descriptor instead.
 func (*PanoramaViewOperations) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{40}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *PanoramaViewOperations) GetFilter() *v12.PanoramaQueryFilter {
@@ -4569,7 +4689,7 @@ type PanoramaWorkloadSourceOptions struct {
 
 func (x *PanoramaWorkloadSourceOptions) Reset() {
 	*x = PanoramaWorkloadSourceOptions{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[41]
+	mi := &file_business_insights_v1_models_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4581,7 +4701,7 @@ func (x *PanoramaWorkloadSourceOptions) String() string {
 func (*PanoramaWorkloadSourceOptions) ProtoMessage() {}
 
 func (x *PanoramaWorkloadSourceOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[41]
+	mi := &file_business_insights_v1_models_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4594,7 +4714,7 @@ func (x *PanoramaWorkloadSourceOptions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaWorkloadSourceOptions.ProtoReflect.Descriptor instead.
 func (*PanoramaWorkloadSourceOptions) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{41}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *PanoramaWorkloadSourceOptions) GetProjectId() string {
@@ -4638,7 +4758,7 @@ type PanoramaWorkloadSourceOption struct {
 
 func (x *PanoramaWorkloadSourceOption) Reset() {
 	*x = PanoramaWorkloadSourceOption{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[42]
+	mi := &file_business_insights_v1_models_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4650,7 +4770,7 @@ func (x *PanoramaWorkloadSourceOption) String() string {
 func (*PanoramaWorkloadSourceOption) ProtoMessage() {}
 
 func (x *PanoramaWorkloadSourceOption) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[42]
+	mi := &file_business_insights_v1_models_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4663,7 +4783,7 @@ func (x *PanoramaWorkloadSourceOption) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaWorkloadSourceOption.ProtoReflect.Descriptor instead.
 func (*PanoramaWorkloadSourceOption) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{42}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *PanoramaWorkloadSourceOption) GetTypeId() string {
@@ -4711,7 +4831,7 @@ type PanoramaWorkloadSourceNode struct {
 
 func (x *PanoramaWorkloadSourceNode) Reset() {
 	*x = PanoramaWorkloadSourceNode{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[43]
+	mi := &file_business_insights_v1_models_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4723,7 +4843,7 @@ func (x *PanoramaWorkloadSourceNode) String() string {
 func (*PanoramaWorkloadSourceNode) ProtoMessage() {}
 
 func (x *PanoramaWorkloadSourceNode) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[43]
+	mi := &file_business_insights_v1_models_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4736,7 +4856,7 @@ func (x *PanoramaWorkloadSourceNode) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaWorkloadSourceNode.ProtoReflect.Descriptor instead.
 func (*PanoramaWorkloadSourceNode) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{43}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *PanoramaWorkloadSourceNode) GetId() string {
@@ -4763,7 +4883,7 @@ type PanoramaWorkloadNavigationPublication struct {
 
 func (x *PanoramaWorkloadNavigationPublication) Reset() {
 	*x = PanoramaWorkloadNavigationPublication{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[44]
+	mi := &file_business_insights_v1_models_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4775,7 +4895,7 @@ func (x *PanoramaWorkloadNavigationPublication) String() string {
 func (*PanoramaWorkloadNavigationPublication) ProtoMessage() {}
 
 func (x *PanoramaWorkloadNavigationPublication) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[44]
+	mi := &file_business_insights_v1_models_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4788,7 +4908,7 @@ func (x *PanoramaWorkloadNavigationPublication) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use PanoramaWorkloadNavigationPublication.ProtoReflect.Descriptor instead.
 func (*PanoramaWorkloadNavigationPublication) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{44}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *PanoramaWorkloadNavigationPublication) GetRevision() string {
@@ -4815,7 +4935,7 @@ type PanoramaWorkloadNavigation struct {
 
 func (x *PanoramaWorkloadNavigation) Reset() {
 	*x = PanoramaWorkloadNavigation{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[45]
+	mi := &file_business_insights_v1_models_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4827,7 +4947,7 @@ func (x *PanoramaWorkloadNavigation) String() string {
 func (*PanoramaWorkloadNavigation) ProtoMessage() {}
 
 func (x *PanoramaWorkloadNavigation) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[45]
+	mi := &file_business_insights_v1_models_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4840,7 +4960,7 @@ func (x *PanoramaWorkloadNavigation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaWorkloadNavigation.ProtoReflect.Descriptor instead.
 func (*PanoramaWorkloadNavigation) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{45}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *PanoramaWorkloadNavigation) GetSystem() []*PanoramaWorkloadNavigationView {
@@ -4868,7 +4988,7 @@ type PanoramaWorkloadNavigationView struct {
 
 func (x *PanoramaWorkloadNavigationView) Reset() {
 	*x = PanoramaWorkloadNavigationView{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[46]
+	mi := &file_business_insights_v1_models_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4880,7 +5000,7 @@ func (x *PanoramaWorkloadNavigationView) String() string {
 func (*PanoramaWorkloadNavigationView) ProtoMessage() {}
 
 func (x *PanoramaWorkloadNavigationView) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[46]
+	mi := &file_business_insights_v1_models_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4893,7 +5013,7 @@ func (x *PanoramaWorkloadNavigationView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaWorkloadNavigationView.ProtoReflect.Descriptor instead.
 func (*PanoramaWorkloadNavigationView) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{46}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *PanoramaWorkloadNavigationView) GetViewId() string {
@@ -4929,7 +5049,7 @@ type PanoramaWorkloadViewPin struct {
 
 func (x *PanoramaWorkloadViewPin) Reset() {
 	*x = PanoramaWorkloadViewPin{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[47]
+	mi := &file_business_insights_v1_models_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4941,7 +5061,7 @@ func (x *PanoramaWorkloadViewPin) String() string {
 func (*PanoramaWorkloadViewPin) ProtoMessage() {}
 
 func (x *PanoramaWorkloadViewPin) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[47]
+	mi := &file_business_insights_v1_models_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4954,7 +5074,7 @@ func (x *PanoramaWorkloadViewPin) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaWorkloadViewPin.ProtoReflect.Descriptor instead.
 func (*PanoramaWorkloadViewPin) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{47}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *PanoramaWorkloadViewPin) GetViewId() string {
@@ -5002,7 +5122,7 @@ type PanoramaWorkloadTimelineDefaults struct {
 
 func (x *PanoramaWorkloadTimelineDefaults) Reset() {
 	*x = PanoramaWorkloadTimelineDefaults{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[48]
+	mi := &file_business_insights_v1_models_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5014,7 +5134,7 @@ func (x *PanoramaWorkloadTimelineDefaults) String() string {
 func (*PanoramaWorkloadTimelineDefaults) ProtoMessage() {}
 
 func (x *PanoramaWorkloadTimelineDefaults) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[48]
+	mi := &file_business_insights_v1_models_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5027,7 +5147,7 @@ func (x *PanoramaWorkloadTimelineDefaults) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaWorkloadTimelineDefaults.ProtoReflect.Descriptor instead.
 func (*PanoramaWorkloadTimelineDefaults) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{48}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *PanoramaWorkloadTimelineDefaults) GetScope() PanoramaWorkloadTimelineDefaults_ScopeKind {
@@ -5102,7 +5222,7 @@ type PanoramaWorkloadTimelineInput struct {
 
 func (x *PanoramaWorkloadTimelineInput) Reset() {
 	*x = PanoramaWorkloadTimelineInput{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[49]
+	mi := &file_business_insights_v1_models_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5114,7 +5234,7 @@ func (x *PanoramaWorkloadTimelineInput) String() string {
 func (*PanoramaWorkloadTimelineInput) ProtoMessage() {}
 
 func (x *PanoramaWorkloadTimelineInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[49]
+	mi := &file_business_insights_v1_models_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5127,7 +5247,7 @@ func (x *PanoramaWorkloadTimelineInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaWorkloadTimelineInput.ProtoReflect.Descriptor instead.
 func (*PanoramaWorkloadTimelineInput) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{49}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *PanoramaWorkloadTimelineInput) GetWorkloadTimelineInput() *WorkloadTimelineInput {
@@ -5159,7 +5279,7 @@ type WorkloadTimelineInput struct {
 
 func (x *WorkloadTimelineInput) Reset() {
 	*x = WorkloadTimelineInput{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[50]
+	mi := &file_business_insights_v1_models_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5171,7 +5291,7 @@ func (x *WorkloadTimelineInput) String() string {
 func (*WorkloadTimelineInput) ProtoMessage() {}
 
 func (x *WorkloadTimelineInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[50]
+	mi := &file_business_insights_v1_models_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5184,7 +5304,7 @@ func (x *WorkloadTimelineInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkloadTimelineInput.ProtoReflect.Descriptor instead.
 func (*WorkloadTimelineInput) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{50}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *WorkloadTimelineInput) GetUseViewDefaults() bool {
@@ -5294,7 +5414,7 @@ type SpaceWorkloadTimelineInput struct {
 
 func (x *SpaceWorkloadTimelineInput) Reset() {
 	*x = SpaceWorkloadTimelineInput{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[51]
+	mi := &file_business_insights_v1_models_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5306,7 +5426,7 @@ func (x *SpaceWorkloadTimelineInput) String() string {
 func (*SpaceWorkloadTimelineInput) ProtoMessage() {}
 
 func (x *SpaceWorkloadTimelineInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[51]
+	mi := &file_business_insights_v1_models_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5319,7 +5439,7 @@ func (x *SpaceWorkloadTimelineInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SpaceWorkloadTimelineInput.ProtoReflect.Descriptor instead.
 func (*SpaceWorkloadTimelineInput) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{51}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *SpaceWorkloadTimelineInput) GetWorkloadTimelineInput() *WorkloadTimelineInput {
@@ -5338,7 +5458,7 @@ type PanoramaWorkloadTimelineNodeFilters struct {
 
 func (x *PanoramaWorkloadTimelineNodeFilters) Reset() {
 	*x = PanoramaWorkloadTimelineNodeFilters{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[52]
+	mi := &file_business_insights_v1_models_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5350,7 +5470,7 @@ func (x *PanoramaWorkloadTimelineNodeFilters) String() string {
 func (*PanoramaWorkloadTimelineNodeFilters) ProtoMessage() {}
 
 func (x *PanoramaWorkloadTimelineNodeFilters) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[52]
+	mi := &file_business_insights_v1_models_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5363,7 +5483,7 @@ func (x *PanoramaWorkloadTimelineNodeFilters) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use PanoramaWorkloadTimelineNodeFilters.ProtoReflect.Descriptor instead.
 func (*PanoramaWorkloadTimelineNodeFilters) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{52}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *PanoramaWorkloadTimelineNodeFilters) GetValue() []*PanoramaWorkloadTimelineNodeFilters_ValueItemValue {
@@ -5382,7 +5502,7 @@ type PanoramaWorkloadTimelineMemberSort struct {
 
 func (x *PanoramaWorkloadTimelineMemberSort) Reset() {
 	*x = PanoramaWorkloadTimelineMemberSort{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[53]
+	mi := &file_business_insights_v1_models_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5394,7 +5514,7 @@ func (x *PanoramaWorkloadTimelineMemberSort) String() string {
 func (*PanoramaWorkloadTimelineMemberSort) ProtoMessage() {}
 
 func (x *PanoramaWorkloadTimelineMemberSort) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[53]
+	mi := &file_business_insights_v1_models_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5407,7 +5527,7 @@ func (x *PanoramaWorkloadTimelineMemberSort) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use PanoramaWorkloadTimelineMemberSort.ProtoReflect.Descriptor instead.
 func (*PanoramaWorkloadTimelineMemberSort) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{53}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *PanoramaWorkloadTimelineMemberSort) GetValue() PanoramaWorkloadTimelineMemberSort_ValueKind {
@@ -5427,7 +5547,7 @@ type PanoramaWorkloadTimelineDateRange struct {
 
 func (x *PanoramaWorkloadTimelineDateRange) Reset() {
 	*x = PanoramaWorkloadTimelineDateRange{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[54]
+	mi := &file_business_insights_v1_models_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5439,7 +5559,7 @@ func (x *PanoramaWorkloadTimelineDateRange) String() string {
 func (*PanoramaWorkloadTimelineDateRange) ProtoMessage() {}
 
 func (x *PanoramaWorkloadTimelineDateRange) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[54]
+	mi := &file_business_insights_v1_models_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5452,7 +5572,7 @@ func (x *PanoramaWorkloadTimelineDateRange) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use PanoramaWorkloadTimelineDateRange.ProtoReflect.Descriptor instead.
 func (*PanoramaWorkloadTimelineDateRange) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{54}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *PanoramaWorkloadTimelineDateRange) GetStartDate() string {
@@ -5479,7 +5599,7 @@ type PanoramaWorkloadTimelinePage struct {
 
 func (x *PanoramaWorkloadTimelinePage) Reset() {
 	*x = PanoramaWorkloadTimelinePage{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[55]
+	mi := &file_business_insights_v1_models_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5491,7 +5611,7 @@ func (x *PanoramaWorkloadTimelinePage) String() string {
 func (*PanoramaWorkloadTimelinePage) ProtoMessage() {}
 
 func (x *PanoramaWorkloadTimelinePage) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[55]
+	mi := &file_business_insights_v1_models_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5504,7 +5624,7 @@ func (x *PanoramaWorkloadTimelinePage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaWorkloadTimelinePage.ProtoReflect.Descriptor instead.
 func (*PanoramaWorkloadTimelinePage) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{55}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *PanoramaWorkloadTimelinePage) GetWorkloadTimelinePage() *WorkloadTimelinePage {
@@ -5530,7 +5650,7 @@ type SpaceWorkloadTimelinePage struct {
 
 func (x *SpaceWorkloadTimelinePage) Reset() {
 	*x = SpaceWorkloadTimelinePage{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[56]
+	mi := &file_business_insights_v1_models_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5542,7 +5662,7 @@ func (x *SpaceWorkloadTimelinePage) String() string {
 func (*SpaceWorkloadTimelinePage) ProtoMessage() {}
 
 func (x *SpaceWorkloadTimelinePage) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[56]
+	mi := &file_business_insights_v1_models_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5555,7 +5675,7 @@ func (x *SpaceWorkloadTimelinePage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SpaceWorkloadTimelinePage.ProtoReflect.Descriptor instead.
 func (*SpaceWorkloadTimelinePage) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{56}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *SpaceWorkloadTimelinePage) GetWorkloadTimelinePage() *WorkloadTimelinePage {
@@ -5579,7 +5699,7 @@ type WorkloadTimelinePage struct {
 
 func (x *WorkloadTimelinePage) Reset() {
 	*x = WorkloadTimelinePage{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[57]
+	mi := &file_business_insights_v1_models_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5591,7 +5711,7 @@ func (x *WorkloadTimelinePage) String() string {
 func (*WorkloadTimelinePage) ProtoMessage() {}
 
 func (x *WorkloadTimelinePage) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[57]
+	mi := &file_business_insights_v1_models_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5604,7 +5724,7 @@ func (x *WorkloadTimelinePage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkloadTimelinePage.ProtoReflect.Descriptor instead.
 func (*WorkloadTimelinePage) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{57}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *WorkloadTimelinePage) GetCalendarRevision() int64 {
@@ -5666,7 +5786,7 @@ type PanoramaWorkloadTimelineMember struct {
 
 func (x *PanoramaWorkloadTimelineMember) Reset() {
 	*x = PanoramaWorkloadTimelineMember{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[58]
+	mi := &file_business_insights_v1_models_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5678,7 +5798,7 @@ func (x *PanoramaWorkloadTimelineMember) String() string {
 func (*PanoramaWorkloadTimelineMember) ProtoMessage() {}
 
 func (x *PanoramaWorkloadTimelineMember) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[58]
+	mi := &file_business_insights_v1_models_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5691,7 +5811,7 @@ func (x *PanoramaWorkloadTimelineMember) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaWorkloadTimelineMember.ProtoReflect.Descriptor instead.
 func (*PanoramaWorkloadTimelineMember) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{58}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *PanoramaWorkloadTimelineMember) GetMemberId() string {
@@ -5787,7 +5907,7 @@ type PanoramaWorkloadTimelineItem struct {
 
 func (x *PanoramaWorkloadTimelineItem) Reset() {
 	*x = PanoramaWorkloadTimelineItem{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[59]
+	mi := &file_business_insights_v1_models_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5799,7 +5919,7 @@ func (x *PanoramaWorkloadTimelineItem) String() string {
 func (*PanoramaWorkloadTimelineItem) ProtoMessage() {}
 
 func (x *PanoramaWorkloadTimelineItem) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[59]
+	mi := &file_business_insights_v1_models_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5812,7 +5932,7 @@ func (x *PanoramaWorkloadTimelineItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaWorkloadTimelineItem.ProtoReflect.Descriptor instead.
 func (*PanoramaWorkloadTimelineItem) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{59}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *PanoramaWorkloadTimelineItem) GetMemberId() string {
@@ -5990,7 +6110,7 @@ type PanoramaWorkloadTimelineNodeTask struct {
 
 func (x *PanoramaWorkloadTimelineNodeTask) Reset() {
 	*x = PanoramaWorkloadTimelineNodeTask{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[60]
+	mi := &file_business_insights_v1_models_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6002,7 +6122,7 @@ func (x *PanoramaWorkloadTimelineNodeTask) String() string {
 func (*PanoramaWorkloadTimelineNodeTask) ProtoMessage() {}
 
 func (x *PanoramaWorkloadTimelineNodeTask) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[60]
+	mi := &file_business_insights_v1_models_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6015,7 +6135,7 @@ func (x *PanoramaWorkloadTimelineNodeTask) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaWorkloadTimelineNodeTask.ProtoReflect.Descriptor instead.
 func (*PanoramaWorkloadTimelineNodeTask) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{60}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *PanoramaWorkloadTimelineNodeTask) GetRecordId() string {
@@ -6122,7 +6242,7 @@ type PanoramaWorkloadTimelineSegment struct {
 
 func (x *PanoramaWorkloadTimelineSegment) Reset() {
 	*x = PanoramaWorkloadTimelineSegment{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[61]
+	mi := &file_business_insights_v1_models_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6134,7 +6254,7 @@ func (x *PanoramaWorkloadTimelineSegment) String() string {
 func (*PanoramaWorkloadTimelineSegment) ProtoMessage() {}
 
 func (x *PanoramaWorkloadTimelineSegment) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[61]
+	mi := &file_business_insights_v1_models_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6147,7 +6267,7 @@ func (x *PanoramaWorkloadTimelineSegment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PanoramaWorkloadTimelineSegment.ProtoReflect.Descriptor instead.
 func (*PanoramaWorkloadTimelineSegment) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{61}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *PanoramaWorkloadTimelineSegment) GetStartDate() string {
@@ -6194,7 +6314,7 @@ type MemberPanoramaMetricDrilldownPage struct {
 
 func (x *MemberPanoramaMetricDrilldownPage) Reset() {
 	*x = MemberPanoramaMetricDrilldownPage{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[62]
+	mi := &file_business_insights_v1_models_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6206,7 +6326,7 @@ func (x *MemberPanoramaMetricDrilldownPage) String() string {
 func (*MemberPanoramaMetricDrilldownPage) ProtoMessage() {}
 
 func (x *MemberPanoramaMetricDrilldownPage) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[62]
+	mi := &file_business_insights_v1_models_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6219,7 +6339,7 @@ func (x *MemberPanoramaMetricDrilldownPage) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use MemberPanoramaMetricDrilldownPage.ProtoReflect.Descriptor instead.
 func (*MemberPanoramaMetricDrilldownPage) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{62}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *MemberPanoramaMetricDrilldownPage) GetPanoramaMetricDrilldownPage() *v1.PanoramaMetricDrilldownPage {
@@ -6240,7 +6360,7 @@ type CreateProjectMetricBoardInput struct {
 
 func (x *CreateProjectMetricBoardInput) Reset() {
 	*x = CreateProjectMetricBoardInput{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[63]
+	mi := &file_business_insights_v1_models_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6252,7 +6372,7 @@ func (x *CreateProjectMetricBoardInput) String() string {
 func (*CreateProjectMetricBoardInput) ProtoMessage() {}
 
 func (x *CreateProjectMetricBoardInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[63]
+	mi := &file_business_insights_v1_models_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6265,7 +6385,7 @@ func (x *CreateProjectMetricBoardInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateProjectMetricBoardInput.ProtoReflect.Descriptor instead.
 func (*CreateProjectMetricBoardInput) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{63}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *CreateProjectMetricBoardInput) GetName() string {
@@ -6300,7 +6420,7 @@ type CreateSpaceMetricBoardInput struct {
 
 func (x *CreateSpaceMetricBoardInput) Reset() {
 	*x = CreateSpaceMetricBoardInput{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[64]
+	mi := &file_business_insights_v1_models_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6312,7 +6432,7 @@ func (x *CreateSpaceMetricBoardInput) String() string {
 func (*CreateSpaceMetricBoardInput) ProtoMessage() {}
 
 func (x *CreateSpaceMetricBoardInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[64]
+	mi := &file_business_insights_v1_models_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6325,7 +6445,7 @@ func (x *CreateSpaceMetricBoardInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSpaceMetricBoardInput.ProtoReflect.Descriptor instead.
 func (*CreateSpaceMetricBoardInput) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{64}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *CreateSpaceMetricBoardInput) GetName() string {
@@ -6360,7 +6480,7 @@ type UpdateMetricBoardInput struct {
 
 func (x *UpdateMetricBoardInput) Reset() {
 	*x = UpdateMetricBoardInput{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[65]
+	mi := &file_business_insights_v1_models_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6372,7 +6492,7 @@ func (x *UpdateMetricBoardInput) String() string {
 func (*UpdateMetricBoardInput) ProtoMessage() {}
 
 func (x *UpdateMetricBoardInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[65]
+	mi := &file_business_insights_v1_models_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6385,7 +6505,7 @@ func (x *UpdateMetricBoardInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateMetricBoardInput.ProtoReflect.Descriptor instead.
 func (*UpdateMetricBoardInput) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{65}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *UpdateMetricBoardInput) GetName() string {
@@ -6421,7 +6541,7 @@ type MetricBoardAccessInput struct {
 
 func (x *MetricBoardAccessInput) Reset() {
 	*x = MetricBoardAccessInput{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[66]
+	mi := &file_business_insights_v1_models_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6433,7 +6553,7 @@ func (x *MetricBoardAccessInput) String() string {
 func (*MetricBoardAccessInput) ProtoMessage() {}
 
 func (x *MetricBoardAccessInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[66]
+	mi := &file_business_insights_v1_models_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6446,7 +6566,7 @@ func (x *MetricBoardAccessInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetricBoardAccessInput.ProtoReflect.Descriptor instead.
 func (*MetricBoardAccessInput) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{66}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *MetricBoardAccessInput) GetMode() MetricBoardAccessInput_ModeKind {
@@ -6492,7 +6612,7 @@ type MetricBoardRecycleBinEntry struct {
 
 func (x *MetricBoardRecycleBinEntry) Reset() {
 	*x = MetricBoardRecycleBinEntry{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[67]
+	mi := &file_business_insights_v1_models_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6504,7 +6624,7 @@ func (x *MetricBoardRecycleBinEntry) String() string {
 func (*MetricBoardRecycleBinEntry) ProtoMessage() {}
 
 func (x *MetricBoardRecycleBinEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[67]
+	mi := &file_business_insights_v1_models_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6517,7 +6637,7 @@ func (x *MetricBoardRecycleBinEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetricBoardRecycleBinEntry.ProtoReflect.Descriptor instead.
 func (*MetricBoardRecycleBinEntry) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{67}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *MetricBoardRecycleBinEntry) GetId() string {
@@ -6579,7 +6699,7 @@ type MetricBoardRecycleBinPage struct {
 
 func (x *MetricBoardRecycleBinPage) Reset() {
 	*x = MetricBoardRecycleBinPage{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[68]
+	mi := &file_business_insights_v1_models_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6591,7 +6711,7 @@ func (x *MetricBoardRecycleBinPage) String() string {
 func (*MetricBoardRecycleBinPage) ProtoMessage() {}
 
 func (x *MetricBoardRecycleBinPage) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[68]
+	mi := &file_business_insights_v1_models_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6604,7 +6724,7 @@ func (x *MetricBoardRecycleBinPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetricBoardRecycleBinPage.ProtoReflect.Descriptor instead.
 func (*MetricBoardRecycleBinPage) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{68}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *MetricBoardRecycleBinPage) GetItems() []*MetricBoardRecycleBinEntry {
@@ -6637,7 +6757,7 @@ type MetricBoardChartInput struct {
 
 func (x *MetricBoardChartInput) Reset() {
 	*x = MetricBoardChartInput{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[69]
+	mi := &file_business_insights_v1_models_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6649,7 +6769,7 @@ func (x *MetricBoardChartInput) String() string {
 func (*MetricBoardChartInput) ProtoMessage() {}
 
 func (x *MetricBoardChartInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[69]
+	mi := &file_business_insights_v1_models_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6662,7 +6782,7 @@ func (x *MetricBoardChartInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetricBoardChartInput.ProtoReflect.Descriptor instead.
 func (*MetricBoardChartInput) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{69}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *MetricBoardChartInput) GetRebindFields() bool {
@@ -6730,7 +6850,7 @@ type CreateMetricBoardChartInput struct {
 
 func (x *CreateMetricBoardChartInput) Reset() {
 	*x = CreateMetricBoardChartInput{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[70]
+	mi := &file_business_insights_v1_models_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6742,7 +6862,7 @@ func (x *CreateMetricBoardChartInput) String() string {
 func (*CreateMetricBoardChartInput) ProtoMessage() {}
 
 func (x *CreateMetricBoardChartInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[70]
+	mi := &file_business_insights_v1_models_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6755,7 +6875,7 @@ func (x *CreateMetricBoardChartInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateMetricBoardChartInput.ProtoReflect.Descriptor instead.
 func (*CreateMetricBoardChartInput) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{70}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *CreateMetricBoardChartInput) GetMetricBoardChartInput() *MetricBoardChartInput {
@@ -6774,7 +6894,7 @@ type UpdateMetricBoardChartInput struct {
 
 func (x *UpdateMetricBoardChartInput) Reset() {
 	*x = UpdateMetricBoardChartInput{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[71]
+	mi := &file_business_insights_v1_models_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6786,7 +6906,7 @@ func (x *UpdateMetricBoardChartInput) String() string {
 func (*UpdateMetricBoardChartInput) ProtoMessage() {}
 
 func (x *UpdateMetricBoardChartInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[71]
+	mi := &file_business_insights_v1_models_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6799,7 +6919,7 @@ func (x *UpdateMetricBoardChartInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateMetricBoardChartInput.ProtoReflect.Descriptor instead.
 func (*UpdateMetricBoardChartInput) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{71}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *UpdateMetricBoardChartInput) GetMetricBoardChartInput() *MetricBoardChartInput {
@@ -6818,7 +6938,7 @@ type MetricChartRebindFields struct {
 
 func (x *MetricChartRebindFields) Reset() {
 	*x = MetricChartRebindFields{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[72]
+	mi := &file_business_insights_v1_models_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6830,7 +6950,7 @@ func (x *MetricChartRebindFields) String() string {
 func (*MetricChartRebindFields) ProtoMessage() {}
 
 func (x *MetricChartRebindFields) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[72]
+	mi := &file_business_insights_v1_models_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6843,7 +6963,7 @@ func (x *MetricChartRebindFields) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetricChartRebindFields.ProtoReflect.Descriptor instead.
 func (*MetricChartRebindFields) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{72}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *MetricChartRebindFields) GetValue() bool {
@@ -6867,7 +6987,7 @@ type MetricChartInput struct {
 
 func (x *MetricChartInput) Reset() {
 	*x = MetricChartInput{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[73]
+	mi := &file_business_insights_v1_models_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6879,7 +6999,7 @@ func (x *MetricChartInput) String() string {
 func (*MetricChartInput) ProtoMessage() {}
 
 func (x *MetricChartInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[73]
+	mi := &file_business_insights_v1_models_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6892,7 +7012,7 @@ func (x *MetricChartInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetricChartInput.ProtoReflect.Descriptor instead.
 func (*MetricChartInput) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{73}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *MetricChartInput) GetRebindFields() bool {
@@ -6947,7 +7067,7 @@ type MetricChartSnapshotRefreshInput struct {
 
 func (x *MetricChartSnapshotRefreshInput) Reset() {
 	*x = MetricChartSnapshotRefreshInput{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[74]
+	mi := &file_business_insights_v1_models_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6959,7 +7079,7 @@ func (x *MetricChartSnapshotRefreshInput) String() string {
 func (*MetricChartSnapshotRefreshInput) ProtoMessage() {}
 
 func (x *MetricChartSnapshotRefreshInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[74]
+	mi := &file_business_insights_v1_models_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6972,7 +7092,7 @@ func (x *MetricChartSnapshotRefreshInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetricChartSnapshotRefreshInput.ProtoReflect.Descriptor instead.
 func (*MetricChartSnapshotRefreshInput) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{74}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *MetricChartSnapshotRefreshInput) GetChart() *v12.MetricChartRef {
@@ -6999,7 +7119,7 @@ type MetricChartRecycleBinPage struct {
 
 func (x *MetricChartRecycleBinPage) Reset() {
 	*x = MetricChartRecycleBinPage{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[75]
+	mi := &file_business_insights_v1_models_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7011,7 +7131,7 @@ func (x *MetricChartRecycleBinPage) String() string {
 func (*MetricChartRecycleBinPage) ProtoMessage() {}
 
 func (x *MetricChartRecycleBinPage) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[75]
+	mi := &file_business_insights_v1_models_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7024,7 +7144,7 @@ func (x *MetricChartRecycleBinPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetricChartRecycleBinPage.ProtoReflect.Descriptor instead.
 func (*MetricChartRecycleBinPage) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{75}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *MetricChartRecycleBinPage) GetItems() []*MetricChartRecycleBinEntry {
@@ -7055,7 +7175,7 @@ type MetricChartRecycleBinEntry struct {
 
 func (x *MetricChartRecycleBinEntry) Reset() {
 	*x = MetricChartRecycleBinEntry{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[76]
+	mi := &file_business_insights_v1_models_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7067,7 +7187,7 @@ func (x *MetricChartRecycleBinEntry) String() string {
 func (*MetricChartRecycleBinEntry) ProtoMessage() {}
 
 func (x *MetricChartRecycleBinEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[76]
+	mi := &file_business_insights_v1_models_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7080,7 +7200,7 @@ func (x *MetricChartRecycleBinEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MetricChartRecycleBinEntry.ProtoReflect.Descriptor instead.
 func (*MetricChartRecycleBinEntry) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{76}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *MetricChartRecycleBinEntry) GetId() string {
@@ -7138,7 +7258,7 @@ type FlowMetricsQueryInput struct {
 
 func (x *FlowMetricsQueryInput) Reset() {
 	*x = FlowMetricsQueryInput{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[77]
+	mi := &file_business_insights_v1_models_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7150,7 +7270,7 @@ func (x *FlowMetricsQueryInput) String() string {
 func (*FlowMetricsQueryInput) ProtoMessage() {}
 
 func (x *FlowMetricsQueryInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[77]
+	mi := &file_business_insights_v1_models_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7163,7 +7283,7 @@ func (x *FlowMetricsQueryInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FlowMetricsQueryInput.ProtoReflect.Descriptor instead.
 func (*FlowMetricsQueryInput) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{77}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *FlowMetricsQueryInput) GetProjectIds() []*v12.Id {
@@ -7214,7 +7334,7 @@ type FlowMetrics struct {
 
 func (x *FlowMetrics) Reset() {
 	*x = FlowMetrics{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[78]
+	mi := &file_business_insights_v1_models_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7226,7 +7346,7 @@ func (x *FlowMetrics) String() string {
 func (*FlowMetrics) ProtoMessage() {}
 
 func (x *FlowMetrics) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[78]
+	mi := &file_business_insights_v1_models_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7239,7 +7359,7 @@ func (x *FlowMetrics) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FlowMetrics.ProtoReflect.Descriptor instead.
 func (*FlowMetrics) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{78}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *FlowMetrics) GetTimeZone() string {
@@ -7291,7 +7411,7 @@ type FlowMetricsBucket struct {
 
 func (x *FlowMetricsBucket) Reset() {
 	*x = FlowMetricsBucket{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[79]
+	mi := &file_business_insights_v1_models_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7303,7 +7423,7 @@ func (x *FlowMetricsBucket) String() string {
 func (*FlowMetricsBucket) ProtoMessage() {}
 
 func (x *FlowMetricsBucket) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[79]
+	mi := &file_business_insights_v1_models_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7316,7 +7436,7 @@ func (x *FlowMetricsBucket) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FlowMetricsBucket.ProtoReflect.Descriptor instead.
 func (*FlowMetricsBucket) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{79}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *FlowMetricsBucket) GetStart() string {
@@ -7372,7 +7492,7 @@ type FlowMetricsCycle struct {
 
 func (x *FlowMetricsCycle) Reset() {
 	*x = FlowMetricsCycle{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[80]
+	mi := &file_business_insights_v1_models_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7384,7 +7504,7 @@ func (x *FlowMetricsCycle) String() string {
 func (*FlowMetricsCycle) ProtoMessage() {}
 
 func (x *FlowMetricsCycle) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[80]
+	mi := &file_business_insights_v1_models_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7397,7 +7517,7 @@ func (x *FlowMetricsCycle) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FlowMetricsCycle.ProtoReflect.Descriptor instead.
 func (*FlowMetricsCycle) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{80}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *FlowMetricsCycle) GetCount() int64 {
@@ -7432,7 +7552,7 @@ type FlowMetricsDuration struct {
 
 func (x *FlowMetricsDuration) Reset() {
 	*x = FlowMetricsDuration{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[81]
+	mi := &file_business_insights_v1_models_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7444,7 +7564,7 @@ func (x *FlowMetricsDuration) String() string {
 func (*FlowMetricsDuration) ProtoMessage() {}
 
 func (x *FlowMetricsDuration) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[81]
+	mi := &file_business_insights_v1_models_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7457,7 +7577,7 @@ func (x *FlowMetricsDuration) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FlowMetricsDuration.ProtoReflect.Descriptor instead.
 func (*FlowMetricsDuration) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{81}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *FlowMetricsDuration) GetAverage() float64 {
@@ -7491,7 +7611,7 @@ type SavedViewInput_Fields2Value struct {
 
 func (x *SavedViewInput_Fields2Value) Reset() {
 	*x = SavedViewInput_Fields2Value{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[82]
+	mi := &file_business_insights_v1_models_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7503,7 +7623,7 @@ func (x *SavedViewInput_Fields2Value) String() string {
 func (*SavedViewInput_Fields2Value) ProtoMessage() {}
 
 func (x *SavedViewInput_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[82]
+	mi := &file_business_insights_v1_models_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7543,7 +7663,7 @@ type ProjectViewEditInput_Fields2Value struct {
 
 func (x *ProjectViewEditInput_Fields2Value) Reset() {
 	*x = ProjectViewEditInput_Fields2Value{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[83]
+	mi := &file_business_insights_v1_models_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7555,7 +7675,7 @@ func (x *ProjectViewEditInput_Fields2Value) String() string {
 func (*ProjectViewEditInput_Fields2Value) ProtoMessage() {}
 
 func (x *ProjectViewEditInput_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[83]
+	mi := &file_business_insights_v1_models_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7599,7 +7719,7 @@ type PanoramaViewRecycleBinPage_ItemsItemValue struct {
 
 func (x *PanoramaViewRecycleBinPage_ItemsItemValue) Reset() {
 	*x = PanoramaViewRecycleBinPage_ItemsItemValue{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[84]
+	mi := &file_business_insights_v1_models_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7611,7 +7731,7 @@ func (x *PanoramaViewRecycleBinPage_ItemsItemValue) String() string {
 func (*PanoramaViewRecycleBinPage_ItemsItemValue) ProtoMessage() {}
 
 func (x *PanoramaViewRecycleBinPage_ItemsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[84]
+	mi := &file_business_insights_v1_models_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7624,7 +7744,7 @@ func (x *PanoramaViewRecycleBinPage_ItemsItemValue) ProtoReflect() protoreflect.
 
 // Deprecated: Use PanoramaViewRecycleBinPage_ItemsItemValue.ProtoReflect.Descriptor instead.
 func (*PanoramaViewRecycleBinPage_ItemsItemValue) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{12, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{14, 0}
 }
 
 func (x *PanoramaViewRecycleBinPage_ItemsItemValue) GetId() string {
@@ -7682,7 +7802,7 @@ type ProjectViewSettings_Fields2Value struct {
 
 func (x *ProjectViewSettings_Fields2Value) Reset() {
 	*x = ProjectViewSettings_Fields2Value{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[85]
+	mi := &file_business_insights_v1_models_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7694,7 +7814,7 @@ func (x *ProjectViewSettings_Fields2Value) String() string {
 func (*ProjectViewSettings_Fields2Value) ProtoMessage() {}
 
 func (x *ProjectViewSettings_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[85]
+	mi := &file_business_insights_v1_models_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7707,7 +7827,7 @@ func (x *ProjectViewSettings_Fields2Value) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectViewSettings_Fields2Value.ProtoReflect.Descriptor instead.
 func (*ProjectViewSettings_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{14, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{16, 0}
 }
 
 func (x *ProjectViewSettings_Fields2Value) GetRevision() string {
@@ -7754,7 +7874,7 @@ type PanoramaViewInput_ColumnsItemValue struct {
 
 func (x *PanoramaViewInput_ColumnsItemValue) Reset() {
 	*x = PanoramaViewInput_ColumnsItemValue{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[86]
+	mi := &file_business_insights_v1_models_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7766,7 +7886,7 @@ func (x *PanoramaViewInput_ColumnsItemValue) String() string {
 func (*PanoramaViewInput_ColumnsItemValue) ProtoMessage() {}
 
 func (x *PanoramaViewInput_ColumnsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[86]
+	mi := &file_business_insights_v1_models_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7779,7 +7899,7 @@ func (x *PanoramaViewInput_ColumnsItemValue) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use PanoramaViewInput_ColumnsItemValue.ProtoReflect.Descriptor instead.
 func (*PanoramaViewInput_ColumnsItemValue) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{27, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{29, 0}
 }
 
 func (x *PanoramaViewInput_ColumnsItemValue) GetPanoramaViewColumn() *v1.PanoramaViewColumn {
@@ -7800,7 +7920,7 @@ type PanoramaViewEditInput_ColumnsItemValue struct {
 
 func (x *PanoramaViewEditInput_ColumnsItemValue) Reset() {
 	*x = PanoramaViewEditInput_ColumnsItemValue{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[87]
+	mi := &file_business_insights_v1_models_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7812,7 +7932,7 @@ func (x *PanoramaViewEditInput_ColumnsItemValue) String() string {
 func (*PanoramaViewEditInput_ColumnsItemValue) ProtoMessage() {}
 
 func (x *PanoramaViewEditInput_ColumnsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[87]
+	mi := &file_business_insights_v1_models_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7825,7 +7945,7 @@ func (x *PanoramaViewEditInput_ColumnsItemValue) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use PanoramaViewEditInput_ColumnsItemValue.ProtoReflect.Descriptor instead.
 func (*PanoramaViewEditInput_ColumnsItemValue) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{29, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{31, 0}
 }
 
 func (x *PanoramaViewEditInput_ColumnsItemValue) GetId() string {
@@ -7860,7 +7980,7 @@ type PanoramaViewEditInput_ColumnsItemValue_MappingsItemValue struct {
 
 func (x *PanoramaViewEditInput_ColumnsItemValue_MappingsItemValue) Reset() {
 	*x = PanoramaViewEditInput_ColumnsItemValue_MappingsItemValue{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[88]
+	mi := &file_business_insights_v1_models_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7872,7 +7992,7 @@ func (x *PanoramaViewEditInput_ColumnsItemValue_MappingsItemValue) String() stri
 func (*PanoramaViewEditInput_ColumnsItemValue_MappingsItemValue) ProtoMessage() {}
 
 func (x *PanoramaViewEditInput_ColumnsItemValue_MappingsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[88]
+	mi := &file_business_insights_v1_models_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7885,7 +8005,7 @@ func (x *PanoramaViewEditInput_ColumnsItemValue_MappingsItemValue) ProtoReflect(
 
 // Deprecated: Use PanoramaViewEditInput_ColumnsItemValue_MappingsItemValue.ProtoReflect.Descriptor instead.
 func (*PanoramaViewEditInput_ColumnsItemValue_MappingsItemValue) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{29, 0, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{31, 0, 0}
 }
 
 func (x *PanoramaViewEditInput_ColumnsItemValue_MappingsItemValue) GetProjectId() string {
@@ -7918,7 +8038,7 @@ type PanoramaWorkloadSourceOption_ScheduleKindsItemValue struct {
 
 func (x *PanoramaWorkloadSourceOption_ScheduleKindsItemValue) Reset() {
 	*x = PanoramaWorkloadSourceOption_ScheduleKindsItemValue{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[89]
+	mi := &file_business_insights_v1_models_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7930,7 +8050,7 @@ func (x *PanoramaWorkloadSourceOption_ScheduleKindsItemValue) String() string {
 func (*PanoramaWorkloadSourceOption_ScheduleKindsItemValue) ProtoMessage() {}
 
 func (x *PanoramaWorkloadSourceOption_ScheduleKindsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[89]
+	mi := &file_business_insights_v1_models_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7943,7 +8063,7 @@ func (x *PanoramaWorkloadSourceOption_ScheduleKindsItemValue) ProtoReflect() pro
 
 // Deprecated: Use PanoramaWorkloadSourceOption_ScheduleKindsItemValue.ProtoReflect.Descriptor instead.
 func (*PanoramaWorkloadSourceOption_ScheduleKindsItemValue) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{42, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{44, 0}
 }
 
 func (x *PanoramaWorkloadSourceOption_ScheduleKindsItemValue) GetValue() PanoramaWorkloadSourceOption_ScheduleKindsItemValue_ValueKind {
@@ -7964,7 +8084,7 @@ type PanoramaWorkloadTimelineNodeFilters_ValueItemValue struct {
 
 func (x *PanoramaWorkloadTimelineNodeFilters_ValueItemValue) Reset() {
 	*x = PanoramaWorkloadTimelineNodeFilters_ValueItemValue{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[90]
+	mi := &file_business_insights_v1_models_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7976,7 +8096,7 @@ func (x *PanoramaWorkloadTimelineNodeFilters_ValueItemValue) String() string {
 func (*PanoramaWorkloadTimelineNodeFilters_ValueItemValue) ProtoMessage() {}
 
 func (x *PanoramaWorkloadTimelineNodeFilters_ValueItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[90]
+	mi := &file_business_insights_v1_models_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7989,7 +8109,7 @@ func (x *PanoramaWorkloadTimelineNodeFilters_ValueItemValue) ProtoReflect() prot
 
 // Deprecated: Use PanoramaWorkloadTimelineNodeFilters_ValueItemValue.ProtoReflect.Descriptor instead.
 func (*PanoramaWorkloadTimelineNodeFilters_ValueItemValue) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{52, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{54, 0}
 }
 
 func (x *PanoramaWorkloadTimelineNodeFilters_ValueItemValue) GetProjectId() string {
@@ -8022,7 +8142,7 @@ type PanoramaWorkloadTimelinePage_Fields2Value struct {
 
 func (x *PanoramaWorkloadTimelinePage_Fields2Value) Reset() {
 	*x = PanoramaWorkloadTimelinePage_Fields2Value{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[91]
+	mi := &file_business_insights_v1_models_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8034,7 +8154,7 @@ func (x *PanoramaWorkloadTimelinePage_Fields2Value) String() string {
 func (*PanoramaWorkloadTimelinePage_Fields2Value) ProtoMessage() {}
 
 func (x *PanoramaWorkloadTimelinePage_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[91]
+	mi := &file_business_insights_v1_models_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8047,7 +8167,7 @@ func (x *PanoramaWorkloadTimelinePage_Fields2Value) ProtoReflect() protoreflect.
 
 // Deprecated: Use PanoramaWorkloadTimelinePage_Fields2Value.ProtoReflect.Descriptor instead.
 func (*PanoramaWorkloadTimelinePage_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{55, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{57, 0}
 }
 
 func (x *PanoramaWorkloadTimelinePage_Fields2Value) GetViewRevision() string {
@@ -8068,7 +8188,7 @@ type WorkloadTimelinePage_DaysItemValue struct {
 
 func (x *WorkloadTimelinePage_DaysItemValue) Reset() {
 	*x = WorkloadTimelinePage_DaysItemValue{}
-	mi := &file_business_insights_v1_models_proto_msgTypes[92]
+	mi := &file_business_insights_v1_models_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8080,7 +8200,7 @@ func (x *WorkloadTimelinePage_DaysItemValue) String() string {
 func (*WorkloadTimelinePage_DaysItemValue) ProtoMessage() {}
 
 func (x *WorkloadTimelinePage_DaysItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_models_proto_msgTypes[92]
+	mi := &file_business_insights_v1_models_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8093,7 +8213,7 @@ func (x *WorkloadTimelinePage_DaysItemValue) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use WorkloadTimelinePage_DaysItemValue.ProtoReflect.Descriptor instead.
 func (*WorkloadTimelinePage_DaysItemValue) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{57, 0}
+	return file_business_insights_v1_models_proto_rawDescGZIP(), []int{59, 0}
 }
 
 func (x *WorkloadTimelinePage_DaysItemValue) GetDate() string {
@@ -8160,7 +8280,7 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\brevision\x18\x01 \x01(\tB#\xd2\xf3\x18\x1f\b\x01b\x1bProjectViewSettingsRevisionH\x00R\brevision\x88\x01\x01\x12\xb0\x01\n" +
 	"\x0freplaceCriteria\x18\x02 \x01(\bB\x80\x01\xd2\xf3\x18|\x1azExplicitly replace query criteria or change a shared view audience. A shared view requires a direct project administrator.H\x01R\x0freplaceCriteria\x88\x01\x01B\v\n" +
 	"\t_revisionB\x12\n" +
-	"\x10_replaceCriteria:)\xca\xf3\x18%\b\x01\x18\x01*\x1f{\"unevaluatedProperties\":false}\"\xd3 \n" +
+	"\x10_replaceCriteria:)\xca\xf3\x18%\b\x01\x18\x01*\x1f{\"unevaluatedProperties\":false}\"\xec#\n" +
 	"\x17SavedViewWritableFields\x120\n" +
 	"\x04name\x18\x01 \x01(\tB\x17\xd2\xf3\x18\x13\b\x01\"\x0f{\"minLength\":1}H\x00R\x04name\x88\x01\x01\x12f\n" +
 	"\n" +
@@ -8190,7 +8310,8 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"fieldSorts\x18\x12 \x03(\v2%.aster.common.v1.RecordQueryFieldSortB\xf5\x01\xd2\xf3\x18\xf0\x01\x1a\xd0\x01Saved ordering for list and board views, not combined with formulaSort. An explicit sort, formulaSort or fieldSorts in a query or query export takes precedence. Tree and schedule queries keep their own order.\"\x1b{\"minItems\":1,\"maxItems\":3}R\n" +
 	"fieldSorts\x12\xd4\x01\n" +
-	"\fquickFilters\x18\x13 \x03(\v2 .aster.common.v1.ViewQuickFilterB\x8d\x01\xd2\xf3\x18\x88\x01\x1auNamed filters that readers of the view switch on and off. A filter on fields that the caller cannot read is left out.\"\x0f{\"maxItems\":10}R\fquickFilters\"t\n" +
+	"\fquickFilters\x18\x13 \x03(\v2 .aster.common.v1.ViewQuickFilterB\x8d\x01\xd2\xf3\x18\x88\x01\x1auNamed filters that readers of the view switch on and off. A filter on fields that the caller cannot read is left out.\"\x0f{\"maxItems\":10}R\fquickFilters\x12\x96\x03\n" +
+	"\x05board\x18\x14 \x01(\v2+.aster.insights.v1.ProjectBoardViewSettingsB\xd2\x02\xd2\xf3\x18\xcd\x02\x1a\xca\x02Omission on update preserves the saved settings, even with replaceCriteria. Supply the complete object to replace them or {} to clear them. Changing a shared board requires a direct project administrator. Set replaceCriteria to true for an administrator-only audience or when editing your own private board as a non-administrator.R\x05board\"t\n" +
 	"\x0eVisibilityKind\x12\x1a\n" +
 	"\x16VISIBILITY_UNSPECIFIED\x10\x00\x12#\n" +
 	"\x12VISIBILITY_PRIVATE\x10\x01\x1a\v\xda\xf3\x18\aprivate\x12!\n" +
@@ -8221,7 +8342,17 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\t_statusIdB\r\n" +
 	"\v_descendingB\r\n" +
 	"\v_assigneeIdB\x0f\n" +
-	"\r_groupFieldId\"\xe1\x01\n" +
+	"\r_groupFieldId\"\xbb\x05\n" +
+	"\x18ProjectBoardViewSettings\x12\x91\x01\n" +
+	"\n" +
+	"swimlaneBy\x18\x01 \x01(\v2 .aster.common.v1.BoardSwimlaneByBO\xd2\xf3\x18K\x1aIOmit for a board without lanes. A field lane requires typeId on the view.R\n" +
+	"swimlaneBy\x12\xf4\x02\n" +
+	"\fcolumnLimits\x18\x02 \x03(\v2#.aster.insights.v1.BoardColumnLimitB\xaa\x02\xd2\xf3\x18\xa5\x02\x1a\xfc\x01At most one limit per status ID, including empty columns. Omit a status for no limit. Removal from the published workflow keeps the saved limit. A workflow still used by an active item can supply the status. Unresolved settings can make the view stale.\"${\"maxItems\":1000,\"uniqueItems\":true}R\fcolumnLimits:\x93\x01\xca\xf3\x18\x8e\x01\b\x01\"jSettings for mode board with workflow status columns. A board with groupFieldId cannot use these settings.*\x1e{\"additionalProperties\":false}\"\xdf\x02\n" +
+	"\x10BoardColumnLimit\x12g\n" +
+	"\bstatusId\x18\x01 \x01(\tBF\xd2\xf3\x18B\b\x01\x1a:Workflow status ID used as the column key by groupRecords.b\x02IdH\x00R\bstatusId\x88\x01\x01\x12\xa2\x01\n" +
+	"\x05limit\x18\x02 \x01(\x03B\x86\x01\xd2\xf3\x18\x81\x01\b\x02\x1aYWarn when the visible item count exceeds this value. A warning never blocks a transition.\"\"{\"minimum\":1,\"maximum\":2147483647}H\x01R\x05limit\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
+	"\t_statusIdB\b\n" +
+	"\x06_limit\"\xe1\x01\n" +
 	"\x12ViewRecycleBinPage\x12V\n" +
 	"\x05items\x18\x01 \x03(\v2&.aster.insights.v1.ViewRecycleBinEntryB\x18\xd2\xf3\x18\x14\b\x01\"\x10{\"maxItems\":100}R\x05items\x12<\n" +
 	"\n" +
@@ -8300,7 +8431,7 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\x13_membershipRevisionB\x15\n" +
 	"\x13_canAddFixedMembersB\x14\n" +
 	"\x12_lifecycleRevisionB\x15\n" +
-	"\x13_canReplaceCriteria:\b\xca\xf3\x18\x04\b\x01\x18\x01\"\x92\x1c\n" +
+	"\x13_canReplaceCriteria:\b\xca\xf3\x18\x04\b\x01\x18\x01\"\xdc\x1e\n" +
 	"\x11SavedViewMetadata\x12\x1f\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
@@ -8340,7 +8471,8 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"fieldSorts\x18\x19 \x03(\v2%.aster.common.v1.RecordQueryFieldSortR\n" +
 	"fieldSorts\x12\xb0\x02\n" +
-	"\fquickFilters\x18\x1a \x03(\v2 .aster.common.v1.ViewQuickFilterB\xe9\x01\xd2\xf3\x18\xe4\x01\x1a\xd0\x01Named filters available to this reader. Conditions on unreadable fields, types or sprints are removed. Filters with no remaining conditions are omitted. Pass the IDs of the selected filters in quickFilterIds.\"\x0f{\"maxItems\":10}R\fquickFilters\"t\n" +
+	"\fquickFilters\x18\x1a \x03(\v2 .aster.common.v1.ViewQuickFilterB\xe9\x01\xd2\xf3\x18\xe4\x01\x1a\xd0\x01Named filters available to this reader. Conditions on unreadable fields, types or sprints are removed. Filters with no remaining conditions are omitted. Pass the IDs of the selected filters in quickFilterIds.\"\x0f{\"maxItems\":10}R\fquickFilters\x12\xc7\x02\n" +
+	"\x05board\x18\x1b \x01(\v2+.aster.insights.v1.ProjectBoardViewSettingsB\x83\x02\xd2\xf3\x18\xfe\x01\x1a\xfb\x01A lane based on an unreadable field is omitted. For an all-types board, non-administrators only see limits for statuses in their visible workflows. Pass board.swimlaneBy to groupRecords to request the lanes and query.viewId to get the column warnings.R\x05board\"t\n" +
 	"\x0eVisibilityKind\x12\x1a\n" +
 	"\x16VISIBILITY_UNSPECIFIED\x10\x00\x12#\n" +
 	"\x12VISIBILITY_PRIVATE\x10\x01\x1a\v\xda\xf3\x18\aprivate\x12!\n" +
@@ -9158,7 +9290,7 @@ func file_business_insights_v1_models_proto_rawDescGZIP() []byte {
 }
 
 var file_business_insights_v1_models_proto_enumTypes = make([]protoimpl.EnumInfo, 30)
-var file_business_insights_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 93)
+var file_business_insights_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 95)
 var file_business_insights_v1_models_proto_goTypes = []any{
 	(RecentSearchItemRef_KindKind)(0),                                  // 0: aster.insights.v1.RecentSearchItemRef.KindKind
 	(SavedViewWritableFields_VisibilityKind)(0),                        // 1: aster.insights.v1.SavedViewWritableFields.VisibilityKind
@@ -9198,284 +9330,291 @@ var file_business_insights_v1_models_proto_goTypes = []any{
 	(*SavedViewInput)(nil),                                             // 35: aster.insights.v1.SavedViewInput
 	(*ProjectViewEditInput)(nil),                                       // 36: aster.insights.v1.ProjectViewEditInput
 	(*SavedViewWritableFields)(nil),                                    // 37: aster.insights.v1.SavedViewWritableFields
-	(*ViewRecycleBinPage)(nil),                                         // 38: aster.insights.v1.ViewRecycleBinPage
-	(*ViewRecycleBinEntry)(nil),                                        // 39: aster.insights.v1.ViewRecycleBinEntry
-	(*ViewRecycleBinRestoreInput)(nil),                                 // 40: aster.insights.v1.ViewRecycleBinRestoreInput
-	(*PanoramaRecycleRevision)(nil),                                    // 41: aster.insights.v1.PanoramaRecycleRevision
-	(*PanoramaViewRecycleBinPage)(nil),                                 // 42: aster.insights.v1.PanoramaViewRecycleBinPage
-	(*PanoramaViewRecycleBinRestoreInput)(nil),                         // 43: aster.insights.v1.PanoramaViewRecycleBinRestoreInput
-	(*ProjectViewSettings)(nil),                                        // 44: aster.insights.v1.ProjectViewSettings
-	(*SavedViewMetadata)(nil),                                          // 45: aster.insights.v1.SavedViewMetadata
-	(*ViewAccessMode)(nil),                                             // 46: aster.insights.v1.ViewAccessMode
-	(*ViewAccessGrant)(nil),                                            // 47: aster.insights.v1.ViewAccessGrant
-	(*ViewAccessGrants)(nil),                                           // 48: aster.insights.v1.ViewAccessGrants
-	(*ViewAccessGroupGrant)(nil),                                       // 49: aster.insights.v1.ViewAccessGroupGrant
-	(*ViewAccessGroupGrants)(nil),                                      // 50: aster.insights.v1.ViewAccessGroupGrants
-	(*ViewAccessSettings)(nil),                                         // 51: aster.insights.v1.ViewAccessSettings
-	(*ViewAccessInput)(nil),                                            // 52: aster.insights.v1.ViewAccessInput
-	(*ViewAccessResponse)(nil),                                         // 53: aster.insights.v1.ViewAccessResponse
-	(*FixedViewMembershipInput)(nil),                                   // 54: aster.insights.v1.FixedViewMembershipInput
-	(*RecordRelatedViewSettingsInput)(nil),                             // 55: aster.insights.v1.RecordRelatedViewSettingsInput
-	(*RecordRelatedViewSettings)(nil),                                  // 56: aster.insights.v1.RecordRelatedViewSettings
-	(*PanoramaViewInput)(nil),                                          // 57: aster.insights.v1.PanoramaViewInput
-	(*PanoramaSettingsRevision)(nil),                                   // 58: aster.insights.v1.PanoramaSettingsRevision
-	(*PanoramaViewEditInput)(nil),                                      // 59: aster.insights.v1.PanoramaViewEditInput
-	(*PanoramaView)(nil),                                               // 60: aster.insights.v1.PanoramaView
-	(*PanoramaViewScope)(nil),                                          // 61: aster.insights.v1.PanoramaViewScope
-	(*PanoramaViewRecordRef)(nil),                                      // 62: aster.insights.v1.PanoramaViewRecordRef
-	(*PanoramaViewMembershipInput)(nil),                                // 63: aster.insights.v1.PanoramaViewMembershipInput
-	(*PanoramaViewAccessMode)(nil),                                     // 64: aster.insights.v1.PanoramaViewAccessMode
-	(*PanoramaViewAccessSettings)(nil),                                 // 65: aster.insights.v1.PanoramaViewAccessSettings
-	(*PanoramaViewAccessInput)(nil),                                    // 66: aster.insights.v1.PanoramaViewAccessInput
-	(*PanoramaViewAccessResponse)(nil),                                 // 67: aster.insights.v1.PanoramaViewAccessResponse
-	(*PanoramaViewPage)(nil),                                           // 68: aster.insights.v1.PanoramaViewPage
-	(*PanoramaViewItem)(nil),                                           // 69: aster.insights.v1.PanoramaViewItem
-	(*PanoramaViewOperations)(nil),                                     // 70: aster.insights.v1.PanoramaViewOperations
-	(*PanoramaWorkloadSourceOptions)(nil),                              // 71: aster.insights.v1.PanoramaWorkloadSourceOptions
-	(*PanoramaWorkloadSourceOption)(nil),                               // 72: aster.insights.v1.PanoramaWorkloadSourceOption
-	(*PanoramaWorkloadSourceNode)(nil),                                 // 73: aster.insights.v1.PanoramaWorkloadSourceNode
-	(*PanoramaWorkloadNavigationPublication)(nil),                      // 74: aster.insights.v1.PanoramaWorkloadNavigationPublication
-	(*PanoramaWorkloadNavigation)(nil),                                 // 75: aster.insights.v1.PanoramaWorkloadNavigation
-	(*PanoramaWorkloadNavigationView)(nil),                             // 76: aster.insights.v1.PanoramaWorkloadNavigationView
-	(*PanoramaWorkloadViewPin)(nil),                                    // 77: aster.insights.v1.PanoramaWorkloadViewPin
-	(*PanoramaWorkloadTimelineDefaults)(nil),                           // 78: aster.insights.v1.PanoramaWorkloadTimelineDefaults
-	(*PanoramaWorkloadTimelineInput)(nil),                              // 79: aster.insights.v1.PanoramaWorkloadTimelineInput
-	(*WorkloadTimelineInput)(nil),                                      // 80: aster.insights.v1.WorkloadTimelineInput
-	(*SpaceWorkloadTimelineInput)(nil),                                 // 81: aster.insights.v1.SpaceWorkloadTimelineInput
-	(*PanoramaWorkloadTimelineNodeFilters)(nil),                        // 82: aster.insights.v1.PanoramaWorkloadTimelineNodeFilters
-	(*PanoramaWorkloadTimelineMemberSort)(nil),                         // 83: aster.insights.v1.PanoramaWorkloadTimelineMemberSort
-	(*PanoramaWorkloadTimelineDateRange)(nil),                          // 84: aster.insights.v1.PanoramaWorkloadTimelineDateRange
-	(*PanoramaWorkloadTimelinePage)(nil),                               // 85: aster.insights.v1.PanoramaWorkloadTimelinePage
-	(*SpaceWorkloadTimelinePage)(nil),                                  // 86: aster.insights.v1.SpaceWorkloadTimelinePage
-	(*WorkloadTimelinePage)(nil),                                       // 87: aster.insights.v1.WorkloadTimelinePage
-	(*PanoramaWorkloadTimelineMember)(nil),                             // 88: aster.insights.v1.PanoramaWorkloadTimelineMember
-	(*PanoramaWorkloadTimelineItem)(nil),                               // 89: aster.insights.v1.PanoramaWorkloadTimelineItem
-	(*PanoramaWorkloadTimelineNodeTask)(nil),                           // 90: aster.insights.v1.PanoramaWorkloadTimelineNodeTask
-	(*PanoramaWorkloadTimelineSegment)(nil),                            // 91: aster.insights.v1.PanoramaWorkloadTimelineSegment
-	(*MemberPanoramaMetricDrilldownPage)(nil),                          // 92: aster.insights.v1.MemberPanoramaMetricDrilldownPage
-	(*CreateProjectMetricBoardInput)(nil),                              // 93: aster.insights.v1.CreateProjectMetricBoardInput
-	(*CreateSpaceMetricBoardInput)(nil),                                // 94: aster.insights.v1.CreateSpaceMetricBoardInput
-	(*UpdateMetricBoardInput)(nil),                                     // 95: aster.insights.v1.UpdateMetricBoardInput
-	(*MetricBoardAccessInput)(nil),                                     // 96: aster.insights.v1.MetricBoardAccessInput
-	(*MetricBoardRecycleBinEntry)(nil),                                 // 97: aster.insights.v1.MetricBoardRecycleBinEntry
-	(*MetricBoardRecycleBinPage)(nil),                                  // 98: aster.insights.v1.MetricBoardRecycleBinPage
-	(*MetricBoardChartInput)(nil),                                      // 99: aster.insights.v1.MetricBoardChartInput
-	(*CreateMetricBoardChartInput)(nil),                                // 100: aster.insights.v1.CreateMetricBoardChartInput
-	(*UpdateMetricBoardChartInput)(nil),                                // 101: aster.insights.v1.UpdateMetricBoardChartInput
-	(*MetricChartRebindFields)(nil),                                    // 102: aster.insights.v1.MetricChartRebindFields
-	(*MetricChartInput)(nil),                                           // 103: aster.insights.v1.MetricChartInput
-	(*MetricChartSnapshotRefreshInput)(nil),                            // 104: aster.insights.v1.MetricChartSnapshotRefreshInput
-	(*MetricChartRecycleBinPage)(nil),                                  // 105: aster.insights.v1.MetricChartRecycleBinPage
-	(*MetricChartRecycleBinEntry)(nil),                                 // 106: aster.insights.v1.MetricChartRecycleBinEntry
-	(*FlowMetricsQueryInput)(nil),                                      // 107: aster.insights.v1.FlowMetricsQueryInput
-	(*FlowMetrics)(nil),                                                // 108: aster.insights.v1.FlowMetrics
-	(*FlowMetricsBucket)(nil),                                          // 109: aster.insights.v1.FlowMetricsBucket
-	(*FlowMetricsCycle)(nil),                                           // 110: aster.insights.v1.FlowMetricsCycle
-	(*FlowMetricsDuration)(nil),                                        // 111: aster.insights.v1.FlowMetricsDuration
-	(*SavedViewInput_Fields2Value)(nil),                                // 112: aster.insights.v1.SavedViewInput.Fields2Value
-	(*ProjectViewEditInput_Fields2Value)(nil),                          // 113: aster.insights.v1.ProjectViewEditInput.Fields2Value
-	(*PanoramaViewRecycleBinPage_ItemsItemValue)(nil),                  // 114: aster.insights.v1.PanoramaViewRecycleBinPage.ItemsItemValue
-	(*ProjectViewSettings_Fields2Value)(nil),                           // 115: aster.insights.v1.ProjectViewSettings.Fields2Value
-	(*PanoramaViewInput_ColumnsItemValue)(nil),                         // 116: aster.insights.v1.PanoramaViewInput.ColumnsItemValue
-	(*PanoramaViewEditInput_ColumnsItemValue)(nil),                     // 117: aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue
-	(*PanoramaViewEditInput_ColumnsItemValue_MappingsItemValue)(nil),   // 118: aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue.MappingsItemValue
-	(*PanoramaWorkloadSourceOption_ScheduleKindsItemValue)(nil),        // 119: aster.insights.v1.PanoramaWorkloadSourceOption.ScheduleKindsItemValue
-	(*PanoramaWorkloadTimelineNodeFilters_ValueItemValue)(nil),         // 120: aster.insights.v1.PanoramaWorkloadTimelineNodeFilters.ValueItemValue
-	(*PanoramaWorkloadTimelinePage_Fields2Value)(nil),                  // 121: aster.insights.v1.PanoramaWorkloadTimelinePage.Fields2Value
-	(*WorkloadTimelinePage_DaysItemValue)(nil),                         // 122: aster.insights.v1.WorkloadTimelinePage.DaysItemValue
-	(*v1.RecentSearchItem)(nil),                                        // 123: aster.insights.v1.RecentSearchItem
-	(*v11.ProjectTreeViewSettings)(nil),                                // 124: aster.common.v1.ProjectTreeViewSettings
-	(*v11.ProjectViewScheduleSettings)(nil),                            // 125: aster.common.v1.ProjectViewScheduleSettings
-	(*v12.Id)(nil),                                                     // 126: aster.common.v1.Id
-	(*v12.RecordQueryFilter)(nil),                                      // 127: aster.common.v1.RecordQueryFilter
-	(*v12.RecordQueryFormulaSort)(nil),                                 // 128: aster.common.v1.RecordQueryFormulaSort
-	(*v12.BusinessLineFilter)(nil),                                     // 129: aster.common.v1.BusinessLineFilter
-	(*v12.RecordQueryFieldSort)(nil),                                   // 130: aster.common.v1.RecordQueryFieldSort
-	(*v11.ViewQuickFilter)(nil),                                        // 131: aster.common.v1.ViewQuickFilter
-	(*v12.WorkItemId)(nil),                                             // 132: aster.common.v1.WorkItemId
-	(*v11.RecordRelatedViewOperations)(nil),                            // 133: aster.common.v1.RecordRelatedViewOperations
-	(*v12.RecordQuerySort)(nil),                                        // 134: aster.common.v1.RecordQuerySort
-	(*v1.PanoramaViewSource)(nil),                                      // 135: aster.insights.v1.PanoramaViewSource
-	(*v1.PanoramaViewColumn)(nil),                                      // 136: aster.insights.v1.PanoramaViewColumn
-	(*v1.MetricSourceRecord)(nil),                                      // 137: aster.insights.v1.MetricSourceRecord
-	(*v12.PanoramaQueryFilter)(nil),                                    // 138: aster.common.v1.PanoramaQueryFilter
-	(*v12.PlanningTeamUUID)(nil),                                       // 139: aster.common.v1.PlanningTeamUUID
-	(*v1.PanoramaMetricDrilldownPage)(nil),                             // 140: aster.insights.v1.PanoramaMetricDrilldownPage
-	(*v1.MetricBoardFilters)(nil),                                      // 141: aster.insights.v1.MetricBoardFilters
-	(*v1.MetricBoardChartSource)(nil),                                  // 142: aster.insights.v1.MetricBoardChartSource
-	(*v12.PanoramaMetricQueryInput)(nil),                               // 143: aster.common.v1.PanoramaMetricQueryInput
-	(*v12.MetricChartDisplay)(nil),                                     // 144: aster.common.v1.MetricChartDisplay
-	(*v1.MetricBoardChartLayout)(nil),                                  // 145: aster.insights.v1.MetricBoardChartLayout
-	(*v12.MetricChartUpdateMode)(nil),                                  // 146: aster.common.v1.MetricChartUpdateMode
-	(*v12.MetricChartRef)(nil),                                         // 147: aster.common.v1.MetricChartRef
-	(*v1.MetricChartOwner)(nil),                                        // 148: aster.insights.v1.MetricChartOwner
+	(*ProjectBoardViewSettings)(nil),                                   // 38: aster.insights.v1.ProjectBoardViewSettings
+	(*BoardColumnLimit)(nil),                                           // 39: aster.insights.v1.BoardColumnLimit
+	(*ViewRecycleBinPage)(nil),                                         // 40: aster.insights.v1.ViewRecycleBinPage
+	(*ViewRecycleBinEntry)(nil),                                        // 41: aster.insights.v1.ViewRecycleBinEntry
+	(*ViewRecycleBinRestoreInput)(nil),                                 // 42: aster.insights.v1.ViewRecycleBinRestoreInput
+	(*PanoramaRecycleRevision)(nil),                                    // 43: aster.insights.v1.PanoramaRecycleRevision
+	(*PanoramaViewRecycleBinPage)(nil),                                 // 44: aster.insights.v1.PanoramaViewRecycleBinPage
+	(*PanoramaViewRecycleBinRestoreInput)(nil),                         // 45: aster.insights.v1.PanoramaViewRecycleBinRestoreInput
+	(*ProjectViewSettings)(nil),                                        // 46: aster.insights.v1.ProjectViewSettings
+	(*SavedViewMetadata)(nil),                                          // 47: aster.insights.v1.SavedViewMetadata
+	(*ViewAccessMode)(nil),                                             // 48: aster.insights.v1.ViewAccessMode
+	(*ViewAccessGrant)(nil),                                            // 49: aster.insights.v1.ViewAccessGrant
+	(*ViewAccessGrants)(nil),                                           // 50: aster.insights.v1.ViewAccessGrants
+	(*ViewAccessGroupGrant)(nil),                                       // 51: aster.insights.v1.ViewAccessGroupGrant
+	(*ViewAccessGroupGrants)(nil),                                      // 52: aster.insights.v1.ViewAccessGroupGrants
+	(*ViewAccessSettings)(nil),                                         // 53: aster.insights.v1.ViewAccessSettings
+	(*ViewAccessInput)(nil),                                            // 54: aster.insights.v1.ViewAccessInput
+	(*ViewAccessResponse)(nil),                                         // 55: aster.insights.v1.ViewAccessResponse
+	(*FixedViewMembershipInput)(nil),                                   // 56: aster.insights.v1.FixedViewMembershipInput
+	(*RecordRelatedViewSettingsInput)(nil),                             // 57: aster.insights.v1.RecordRelatedViewSettingsInput
+	(*RecordRelatedViewSettings)(nil),                                  // 58: aster.insights.v1.RecordRelatedViewSettings
+	(*PanoramaViewInput)(nil),                                          // 59: aster.insights.v1.PanoramaViewInput
+	(*PanoramaSettingsRevision)(nil),                                   // 60: aster.insights.v1.PanoramaSettingsRevision
+	(*PanoramaViewEditInput)(nil),                                      // 61: aster.insights.v1.PanoramaViewEditInput
+	(*PanoramaView)(nil),                                               // 62: aster.insights.v1.PanoramaView
+	(*PanoramaViewScope)(nil),                                          // 63: aster.insights.v1.PanoramaViewScope
+	(*PanoramaViewRecordRef)(nil),                                      // 64: aster.insights.v1.PanoramaViewRecordRef
+	(*PanoramaViewMembershipInput)(nil),                                // 65: aster.insights.v1.PanoramaViewMembershipInput
+	(*PanoramaViewAccessMode)(nil),                                     // 66: aster.insights.v1.PanoramaViewAccessMode
+	(*PanoramaViewAccessSettings)(nil),                                 // 67: aster.insights.v1.PanoramaViewAccessSettings
+	(*PanoramaViewAccessInput)(nil),                                    // 68: aster.insights.v1.PanoramaViewAccessInput
+	(*PanoramaViewAccessResponse)(nil),                                 // 69: aster.insights.v1.PanoramaViewAccessResponse
+	(*PanoramaViewPage)(nil),                                           // 70: aster.insights.v1.PanoramaViewPage
+	(*PanoramaViewItem)(nil),                                           // 71: aster.insights.v1.PanoramaViewItem
+	(*PanoramaViewOperations)(nil),                                     // 72: aster.insights.v1.PanoramaViewOperations
+	(*PanoramaWorkloadSourceOptions)(nil),                              // 73: aster.insights.v1.PanoramaWorkloadSourceOptions
+	(*PanoramaWorkloadSourceOption)(nil),                               // 74: aster.insights.v1.PanoramaWorkloadSourceOption
+	(*PanoramaWorkloadSourceNode)(nil),                                 // 75: aster.insights.v1.PanoramaWorkloadSourceNode
+	(*PanoramaWorkloadNavigationPublication)(nil),                      // 76: aster.insights.v1.PanoramaWorkloadNavigationPublication
+	(*PanoramaWorkloadNavigation)(nil),                                 // 77: aster.insights.v1.PanoramaWorkloadNavigation
+	(*PanoramaWorkloadNavigationView)(nil),                             // 78: aster.insights.v1.PanoramaWorkloadNavigationView
+	(*PanoramaWorkloadViewPin)(nil),                                    // 79: aster.insights.v1.PanoramaWorkloadViewPin
+	(*PanoramaWorkloadTimelineDefaults)(nil),                           // 80: aster.insights.v1.PanoramaWorkloadTimelineDefaults
+	(*PanoramaWorkloadTimelineInput)(nil),                              // 81: aster.insights.v1.PanoramaWorkloadTimelineInput
+	(*WorkloadTimelineInput)(nil),                                      // 82: aster.insights.v1.WorkloadTimelineInput
+	(*SpaceWorkloadTimelineInput)(nil),                                 // 83: aster.insights.v1.SpaceWorkloadTimelineInput
+	(*PanoramaWorkloadTimelineNodeFilters)(nil),                        // 84: aster.insights.v1.PanoramaWorkloadTimelineNodeFilters
+	(*PanoramaWorkloadTimelineMemberSort)(nil),                         // 85: aster.insights.v1.PanoramaWorkloadTimelineMemberSort
+	(*PanoramaWorkloadTimelineDateRange)(nil),                          // 86: aster.insights.v1.PanoramaWorkloadTimelineDateRange
+	(*PanoramaWorkloadTimelinePage)(nil),                               // 87: aster.insights.v1.PanoramaWorkloadTimelinePage
+	(*SpaceWorkloadTimelinePage)(nil),                                  // 88: aster.insights.v1.SpaceWorkloadTimelinePage
+	(*WorkloadTimelinePage)(nil),                                       // 89: aster.insights.v1.WorkloadTimelinePage
+	(*PanoramaWorkloadTimelineMember)(nil),                             // 90: aster.insights.v1.PanoramaWorkloadTimelineMember
+	(*PanoramaWorkloadTimelineItem)(nil),                               // 91: aster.insights.v1.PanoramaWorkloadTimelineItem
+	(*PanoramaWorkloadTimelineNodeTask)(nil),                           // 92: aster.insights.v1.PanoramaWorkloadTimelineNodeTask
+	(*PanoramaWorkloadTimelineSegment)(nil),                            // 93: aster.insights.v1.PanoramaWorkloadTimelineSegment
+	(*MemberPanoramaMetricDrilldownPage)(nil),                          // 94: aster.insights.v1.MemberPanoramaMetricDrilldownPage
+	(*CreateProjectMetricBoardInput)(nil),                              // 95: aster.insights.v1.CreateProjectMetricBoardInput
+	(*CreateSpaceMetricBoardInput)(nil),                                // 96: aster.insights.v1.CreateSpaceMetricBoardInput
+	(*UpdateMetricBoardInput)(nil),                                     // 97: aster.insights.v1.UpdateMetricBoardInput
+	(*MetricBoardAccessInput)(nil),                                     // 98: aster.insights.v1.MetricBoardAccessInput
+	(*MetricBoardRecycleBinEntry)(nil),                                 // 99: aster.insights.v1.MetricBoardRecycleBinEntry
+	(*MetricBoardRecycleBinPage)(nil),                                  // 100: aster.insights.v1.MetricBoardRecycleBinPage
+	(*MetricBoardChartInput)(nil),                                      // 101: aster.insights.v1.MetricBoardChartInput
+	(*CreateMetricBoardChartInput)(nil),                                // 102: aster.insights.v1.CreateMetricBoardChartInput
+	(*UpdateMetricBoardChartInput)(nil),                                // 103: aster.insights.v1.UpdateMetricBoardChartInput
+	(*MetricChartRebindFields)(nil),                                    // 104: aster.insights.v1.MetricChartRebindFields
+	(*MetricChartInput)(nil),                                           // 105: aster.insights.v1.MetricChartInput
+	(*MetricChartSnapshotRefreshInput)(nil),                            // 106: aster.insights.v1.MetricChartSnapshotRefreshInput
+	(*MetricChartRecycleBinPage)(nil),                                  // 107: aster.insights.v1.MetricChartRecycleBinPage
+	(*MetricChartRecycleBinEntry)(nil),                                 // 108: aster.insights.v1.MetricChartRecycleBinEntry
+	(*FlowMetricsQueryInput)(nil),                                      // 109: aster.insights.v1.FlowMetricsQueryInput
+	(*FlowMetrics)(nil),                                                // 110: aster.insights.v1.FlowMetrics
+	(*FlowMetricsBucket)(nil),                                          // 111: aster.insights.v1.FlowMetricsBucket
+	(*FlowMetricsCycle)(nil),                                           // 112: aster.insights.v1.FlowMetricsCycle
+	(*FlowMetricsDuration)(nil),                                        // 113: aster.insights.v1.FlowMetricsDuration
+	(*SavedViewInput_Fields2Value)(nil),                                // 114: aster.insights.v1.SavedViewInput.Fields2Value
+	(*ProjectViewEditInput_Fields2Value)(nil),                          // 115: aster.insights.v1.ProjectViewEditInput.Fields2Value
+	(*PanoramaViewRecycleBinPage_ItemsItemValue)(nil),                  // 116: aster.insights.v1.PanoramaViewRecycleBinPage.ItemsItemValue
+	(*ProjectViewSettings_Fields2Value)(nil),                           // 117: aster.insights.v1.ProjectViewSettings.Fields2Value
+	(*PanoramaViewInput_ColumnsItemValue)(nil),                         // 118: aster.insights.v1.PanoramaViewInput.ColumnsItemValue
+	(*PanoramaViewEditInput_ColumnsItemValue)(nil),                     // 119: aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue
+	(*PanoramaViewEditInput_ColumnsItemValue_MappingsItemValue)(nil),   // 120: aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue.MappingsItemValue
+	(*PanoramaWorkloadSourceOption_ScheduleKindsItemValue)(nil),        // 121: aster.insights.v1.PanoramaWorkloadSourceOption.ScheduleKindsItemValue
+	(*PanoramaWorkloadTimelineNodeFilters_ValueItemValue)(nil),         // 122: aster.insights.v1.PanoramaWorkloadTimelineNodeFilters.ValueItemValue
+	(*PanoramaWorkloadTimelinePage_Fields2Value)(nil),                  // 123: aster.insights.v1.PanoramaWorkloadTimelinePage.Fields2Value
+	(*WorkloadTimelinePage_DaysItemValue)(nil),                         // 124: aster.insights.v1.WorkloadTimelinePage.DaysItemValue
+	(*v1.RecentSearchItem)(nil),                                        // 125: aster.insights.v1.RecentSearchItem
+	(*v11.ProjectTreeViewSettings)(nil),                                // 126: aster.common.v1.ProjectTreeViewSettings
+	(*v11.ProjectViewScheduleSettings)(nil),                            // 127: aster.common.v1.ProjectViewScheduleSettings
+	(*v12.Id)(nil),                                                     // 128: aster.common.v1.Id
+	(*v12.RecordQueryFilter)(nil),                                      // 129: aster.common.v1.RecordQueryFilter
+	(*v12.RecordQueryFormulaSort)(nil),                                 // 130: aster.common.v1.RecordQueryFormulaSort
+	(*v12.BusinessLineFilter)(nil),                                     // 131: aster.common.v1.BusinessLineFilter
+	(*v12.RecordQueryFieldSort)(nil),                                   // 132: aster.common.v1.RecordQueryFieldSort
+	(*v11.ViewQuickFilter)(nil),                                        // 133: aster.common.v1.ViewQuickFilter
+	(*v11.BoardSwimlaneBy)(nil),                                        // 134: aster.common.v1.BoardSwimlaneBy
+	(*v12.WorkItemId)(nil),                                             // 135: aster.common.v1.WorkItemId
+	(*v11.RecordRelatedViewOperations)(nil),                            // 136: aster.common.v1.RecordRelatedViewOperations
+	(*v12.RecordQuerySort)(nil),                                        // 137: aster.common.v1.RecordQuerySort
+	(*v1.PanoramaViewSource)(nil),                                      // 138: aster.insights.v1.PanoramaViewSource
+	(*v1.PanoramaViewColumn)(nil),                                      // 139: aster.insights.v1.PanoramaViewColumn
+	(*v1.MetricSourceRecord)(nil),                                      // 140: aster.insights.v1.MetricSourceRecord
+	(*v12.PanoramaQueryFilter)(nil),                                    // 141: aster.common.v1.PanoramaQueryFilter
+	(*v12.PlanningTeamUUID)(nil),                                       // 142: aster.common.v1.PlanningTeamUUID
+	(*v1.PanoramaMetricDrilldownPage)(nil),                             // 143: aster.insights.v1.PanoramaMetricDrilldownPage
+	(*v1.MetricBoardFilters)(nil),                                      // 144: aster.insights.v1.MetricBoardFilters
+	(*v1.MetricBoardChartSource)(nil),                                  // 145: aster.insights.v1.MetricBoardChartSource
+	(*v12.PanoramaMetricQueryInput)(nil),                               // 146: aster.common.v1.PanoramaMetricQueryInput
+	(*v12.MetricChartDisplay)(nil),                                     // 147: aster.common.v1.MetricChartDisplay
+	(*v1.MetricBoardChartLayout)(nil),                                  // 148: aster.insights.v1.MetricBoardChartLayout
+	(*v12.MetricChartUpdateMode)(nil),                                  // 149: aster.common.v1.MetricChartUpdateMode
+	(*v12.MetricChartRef)(nil),                                         // 150: aster.common.v1.MetricChartRef
+	(*v1.MetricChartOwner)(nil),                                        // 151: aster.insights.v1.MetricChartOwner
 }
 var file_business_insights_v1_models_proto_depIdxs = []int32{
 	0,   // 0: aster.insights.v1.RecentSearchItemRef.kind:type_name -> aster.insights.v1.RecentSearchItemRef.KindKind
-	123, // 1: aster.insights.v1.RecentSearchItemsResult.items:type_name -> aster.insights.v1.RecentSearchItem
+	125, // 1: aster.insights.v1.RecentSearchItemsResult.items:type_name -> aster.insights.v1.RecentSearchItem
 	37,  // 2: aster.insights.v1.SavedViewInput.savedViewWritableFields:type_name -> aster.insights.v1.SavedViewWritableFields
-	112, // 3: aster.insights.v1.SavedViewInput.fields2:type_name -> aster.insights.v1.SavedViewInput.Fields2Value
+	114, // 3: aster.insights.v1.SavedViewInput.fields2:type_name -> aster.insights.v1.SavedViewInput.Fields2Value
 	37,  // 4: aster.insights.v1.ProjectViewEditInput.savedViewWritableFields:type_name -> aster.insights.v1.SavedViewWritableFields
-	113, // 5: aster.insights.v1.ProjectViewEditInput.fields2:type_name -> aster.insights.v1.ProjectViewEditInput.Fields2Value
+	115, // 5: aster.insights.v1.ProjectViewEditInput.fields2:type_name -> aster.insights.v1.ProjectViewEditInput.Fields2Value
 	1,   // 6: aster.insights.v1.SavedViewWritableFields.visibility:type_name -> aster.insights.v1.SavedViewWritableFields.VisibilityKind
 	2,   // 7: aster.insights.v1.SavedViewWritableFields.criteriaAudience:type_name -> aster.insights.v1.SavedViewWritableFields.CriteriaAudienceKind
 	3,   // 8: aster.insights.v1.SavedViewWritableFields.scope:type_name -> aster.insights.v1.SavedViewWritableFields.ScopeKind
 	4,   // 9: aster.insights.v1.SavedViewWritableFields.mode:type_name -> aster.insights.v1.SavedViewWritableFields.ModeKind
-	124, // 10: aster.insights.v1.SavedViewWritableFields.tree:type_name -> aster.common.v1.ProjectTreeViewSettings
-	125, // 11: aster.insights.v1.SavedViewWritableFields.schedule:type_name -> aster.common.v1.ProjectViewScheduleSettings
-	126, // 12: aster.insights.v1.SavedViewWritableFields.columns:type_name -> aster.common.v1.Id
-	127, // 13: aster.insights.v1.SavedViewWritableFields.filter:type_name -> aster.common.v1.RecordQueryFilter
-	128, // 14: aster.insights.v1.SavedViewWritableFields.formulaSort:type_name -> aster.common.v1.RecordQueryFormulaSort
-	129, // 15: aster.insights.v1.SavedViewWritableFields.businessLineFilter:type_name -> aster.common.v1.BusinessLineFilter
-	130, // 16: aster.insights.v1.SavedViewWritableFields.fieldSorts:type_name -> aster.common.v1.RecordQueryFieldSort
-	131, // 17: aster.insights.v1.SavedViewWritableFields.quickFilters:type_name -> aster.common.v1.ViewQuickFilter
-	39,  // 18: aster.insights.v1.ViewRecycleBinPage.items:type_name -> aster.insights.v1.ViewRecycleBinEntry
-	5,   // 19: aster.insights.v1.ViewRecycleBinEntry.visibility:type_name -> aster.insights.v1.ViewRecycleBinEntry.VisibilityKind
-	114, // 20: aster.insights.v1.PanoramaViewRecycleBinPage.items:type_name -> aster.insights.v1.PanoramaViewRecycleBinPage.ItemsItemValue
-	45,  // 21: aster.insights.v1.ProjectViewSettings.savedViewMetadata:type_name -> aster.insights.v1.SavedViewMetadata
-	115, // 22: aster.insights.v1.ProjectViewSettings.fields2:type_name -> aster.insights.v1.ProjectViewSettings.Fields2Value
-	7,   // 23: aster.insights.v1.SavedViewMetadata.visibility:type_name -> aster.insights.v1.SavedViewMetadata.VisibilityKind
-	8,   // 24: aster.insights.v1.SavedViewMetadata.criteriaAudience:type_name -> aster.insights.v1.SavedViewMetadata.CriteriaAudienceKind
-	46,  // 25: aster.insights.v1.SavedViewMetadata.accessMode:type_name -> aster.insights.v1.ViewAccessMode
-	9,   // 26: aster.insights.v1.SavedViewMetadata.scope:type_name -> aster.insights.v1.SavedViewMetadata.ScopeKind
-	10,  // 27: aster.insights.v1.SavedViewMetadata.mode:type_name -> aster.insights.v1.SavedViewMetadata.ModeKind
-	124, // 28: aster.insights.v1.SavedViewMetadata.tree:type_name -> aster.common.v1.ProjectTreeViewSettings
-	125, // 29: aster.insights.v1.SavedViewMetadata.schedule:type_name -> aster.common.v1.ProjectViewScheduleSettings
-	126, // 30: aster.insights.v1.SavedViewMetadata.columns:type_name -> aster.common.v1.Id
-	127, // 31: aster.insights.v1.SavedViewMetadata.filter:type_name -> aster.common.v1.RecordQueryFilter
-	128, // 32: aster.insights.v1.SavedViewMetadata.formulaSort:type_name -> aster.common.v1.RecordQueryFormulaSort
-	129, // 33: aster.insights.v1.SavedViewMetadata.businessLineFilter:type_name -> aster.common.v1.BusinessLineFilter
-	130, // 34: aster.insights.v1.SavedViewMetadata.fieldSorts:type_name -> aster.common.v1.RecordQueryFieldSort
-	131, // 35: aster.insights.v1.SavedViewMetadata.quickFilters:type_name -> aster.common.v1.ViewQuickFilter
-	11,  // 36: aster.insights.v1.ViewAccessMode.value:type_name -> aster.insights.v1.ViewAccessMode.ValueKind
-	12,  // 37: aster.insights.v1.ViewAccessGrant.role:type_name -> aster.insights.v1.ViewAccessGrant.RoleKind
-	47,  // 38: aster.insights.v1.ViewAccessGrants.value:type_name -> aster.insights.v1.ViewAccessGrant
-	13,  // 39: aster.insights.v1.ViewAccessGroupGrant.role:type_name -> aster.insights.v1.ViewAccessGroupGrant.RoleKind
-	49,  // 40: aster.insights.v1.ViewAccessGroupGrants.value:type_name -> aster.insights.v1.ViewAccessGroupGrant
-	46,  // 41: aster.insights.v1.ViewAccessSettings.mode:type_name -> aster.insights.v1.ViewAccessMode
-	48,  // 42: aster.insights.v1.ViewAccessSettings.grants:type_name -> aster.insights.v1.ViewAccessGrants
-	50,  // 43: aster.insights.v1.ViewAccessSettings.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
-	46,  // 44: aster.insights.v1.ViewAccessInput.mode:type_name -> aster.insights.v1.ViewAccessMode
-	48,  // 45: aster.insights.v1.ViewAccessInput.grants:type_name -> aster.insights.v1.ViewAccessGrants
-	50,  // 46: aster.insights.v1.ViewAccessInput.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
-	52,  // 47: aster.insights.v1.ViewAccessResponse.viewAccessInput:type_name -> aster.insights.v1.ViewAccessInput
-	132, // 48: aster.insights.v1.FixedViewMembershipInput.addRecordIds:type_name -> aster.common.v1.WorkItemId
-	132, // 49: aster.insights.v1.FixedViewMembershipInput.removeRecordIds:type_name -> aster.common.v1.WorkItemId
-	133, // 50: aster.insights.v1.RecordRelatedViewSettingsInput.operations:type_name -> aster.common.v1.RecordRelatedViewOperations
-	133, // 51: aster.insights.v1.RecordRelatedViewSettings.operations:type_name -> aster.common.v1.RecordRelatedViewOperations
-	14,  // 52: aster.insights.v1.PanoramaViewInput.visibility:type_name -> aster.insights.v1.PanoramaViewInput.VisibilityKind
-	61,  // 53: aster.insights.v1.PanoramaViewInput.scope:type_name -> aster.insights.v1.PanoramaViewScope
-	65,  // 54: aster.insights.v1.PanoramaViewInput.access:type_name -> aster.insights.v1.PanoramaViewAccessSettings
-	62,  // 55: aster.insights.v1.PanoramaViewInput.records:type_name -> aster.insights.v1.PanoramaViewRecordRef
-	134, // 56: aster.insights.v1.PanoramaViewInput.sort:type_name -> aster.common.v1.RecordQuerySort
-	135, // 57: aster.insights.v1.PanoramaViewInput.sources:type_name -> aster.insights.v1.PanoramaViewSource
-	116, // 58: aster.insights.v1.PanoramaViewInput.columns:type_name -> aster.insights.v1.PanoramaViewInput.ColumnsItemValue
-	70,  // 59: aster.insights.v1.PanoramaViewInput.defaultOperations:type_name -> aster.insights.v1.PanoramaViewOperations
-	78,  // 60: aster.insights.v1.PanoramaViewInput.workloadTimelineDefaults:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDefaults
-	134, // 61: aster.insights.v1.PanoramaViewEditInput.sort:type_name -> aster.common.v1.RecordQuerySort
-	135, // 62: aster.insights.v1.PanoramaViewEditInput.sources:type_name -> aster.insights.v1.PanoramaViewSource
-	117, // 63: aster.insights.v1.PanoramaViewEditInput.columns:type_name -> aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue
-	70,  // 64: aster.insights.v1.PanoramaViewEditInput.defaultOperations:type_name -> aster.insights.v1.PanoramaViewOperations
-	78,  // 65: aster.insights.v1.PanoramaViewEditInput.workloadTimelineDefaults:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDefaults
-	15,  // 66: aster.insights.v1.PanoramaView.visibility:type_name -> aster.insights.v1.PanoramaView.VisibilityKind
-	61,  // 67: aster.insights.v1.PanoramaView.scope:type_name -> aster.insights.v1.PanoramaViewScope
-	64,  // 68: aster.insights.v1.PanoramaView.accessMode:type_name -> aster.insights.v1.PanoramaViewAccessMode
-	134, // 69: aster.insights.v1.PanoramaView.sort:type_name -> aster.common.v1.RecordQuerySort
-	135, // 70: aster.insights.v1.PanoramaView.sources:type_name -> aster.insights.v1.PanoramaViewSource
-	136, // 71: aster.insights.v1.PanoramaView.columns:type_name -> aster.insights.v1.PanoramaViewColumn
-	70,  // 72: aster.insights.v1.PanoramaView.defaultOperations:type_name -> aster.insights.v1.PanoramaViewOperations
-	78,  // 73: aster.insights.v1.PanoramaView.workloadTimelineDefaults:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDefaults
-	16,  // 74: aster.insights.v1.PanoramaViewScope.value:type_name -> aster.insights.v1.PanoramaViewScope.ValueKind
-	62,  // 75: aster.insights.v1.PanoramaViewMembershipInput.addRecords:type_name -> aster.insights.v1.PanoramaViewRecordRef
-	62,  // 76: aster.insights.v1.PanoramaViewMembershipInput.removeRecords:type_name -> aster.insights.v1.PanoramaViewRecordRef
-	17,  // 77: aster.insights.v1.PanoramaViewAccessMode.value:type_name -> aster.insights.v1.PanoramaViewAccessMode.ValueKind
-	64,  // 78: aster.insights.v1.PanoramaViewAccessSettings.mode:type_name -> aster.insights.v1.PanoramaViewAccessMode
-	48,  // 79: aster.insights.v1.PanoramaViewAccessSettings.grants:type_name -> aster.insights.v1.ViewAccessGrants
-	50,  // 80: aster.insights.v1.PanoramaViewAccessSettings.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
-	64,  // 81: aster.insights.v1.PanoramaViewAccessInput.mode:type_name -> aster.insights.v1.PanoramaViewAccessMode
-	48,  // 82: aster.insights.v1.PanoramaViewAccessInput.grants:type_name -> aster.insights.v1.ViewAccessGrants
-	50,  // 83: aster.insights.v1.PanoramaViewAccessInput.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
-	66,  // 84: aster.insights.v1.PanoramaViewAccessResponse.panoramaViewAccessInput:type_name -> aster.insights.v1.PanoramaViewAccessInput
-	69,  // 85: aster.insights.v1.PanoramaViewPage.items:type_name -> aster.insights.v1.PanoramaViewItem
-	137, // 86: aster.insights.v1.PanoramaViewItem.metricSourceRecord:type_name -> aster.insights.v1.MetricSourceRecord
-	138, // 87: aster.insights.v1.PanoramaViewOperations.filter:type_name -> aster.common.v1.PanoramaQueryFilter
-	18,  // 88: aster.insights.v1.PanoramaViewOperations.sortDirection:type_name -> aster.insights.v1.PanoramaViewOperations.SortDirectionKind
-	72,  // 89: aster.insights.v1.PanoramaWorkloadSourceOptions.types:type_name -> aster.insights.v1.PanoramaWorkloadSourceOption
-	119, // 90: aster.insights.v1.PanoramaWorkloadSourceOption.scheduleKinds:type_name -> aster.insights.v1.PanoramaWorkloadSourceOption.ScheduleKindsItemValue
-	73,  // 91: aster.insights.v1.PanoramaWorkloadSourceOption.nodes:type_name -> aster.insights.v1.PanoramaWorkloadSourceNode
-	76,  // 92: aster.insights.v1.PanoramaWorkloadNavigation.system:type_name -> aster.insights.v1.PanoramaWorkloadNavigationView
-	77,  // 93: aster.insights.v1.PanoramaWorkloadNavigation.personal:type_name -> aster.insights.v1.PanoramaWorkloadViewPin
-	20,  // 94: aster.insights.v1.PanoramaWorkloadTimelineDefaults.scope:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDefaults.ScopeKind
-	139, // 95: aster.insights.v1.PanoramaWorkloadTimelineDefaults.teamIds:type_name -> aster.common.v1.PlanningTeamUUID
-	126, // 96: aster.insights.v1.PanoramaWorkloadTimelineDefaults.memberIds:type_name -> aster.common.v1.Id
-	82,  // 97: aster.insights.v1.PanoramaWorkloadTimelineDefaults.nodeFilters:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeFilters
-	83,  // 98: aster.insights.v1.PanoramaWorkloadTimelineDefaults.memberSort:type_name -> aster.insights.v1.PanoramaWorkloadTimelineMemberSort
-	80,  // 99: aster.insights.v1.PanoramaWorkloadTimelineInput.workloadTimelineInput:type_name -> aster.insights.v1.WorkloadTimelineInput
-	21,  // 100: aster.insights.v1.WorkloadTimelineInput.scope:type_name -> aster.insights.v1.WorkloadTimelineInput.ScopeKind
-	84,  // 101: aster.insights.v1.WorkloadTimelineInput.dateRange:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDateRange
-	139, // 102: aster.insights.v1.WorkloadTimelineInput.teamIds:type_name -> aster.common.v1.PlanningTeamUUID
-	126, // 103: aster.insights.v1.WorkloadTimelineInput.memberIds:type_name -> aster.common.v1.Id
-	82,  // 104: aster.insights.v1.WorkloadTimelineInput.nodeFilters:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeFilters
-	83,  // 105: aster.insights.v1.WorkloadTimelineInput.memberSort:type_name -> aster.insights.v1.PanoramaWorkloadTimelineMemberSort
-	80,  // 106: aster.insights.v1.SpaceWorkloadTimelineInput.workloadTimelineInput:type_name -> aster.insights.v1.WorkloadTimelineInput
-	120, // 107: aster.insights.v1.PanoramaWorkloadTimelineNodeFilters.value:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeFilters.ValueItemValue
-	22,  // 108: aster.insights.v1.PanoramaWorkloadTimelineMemberSort.value:type_name -> aster.insights.v1.PanoramaWorkloadTimelineMemberSort.ValueKind
-	87,  // 109: aster.insights.v1.PanoramaWorkloadTimelinePage.workloadTimelinePage:type_name -> aster.insights.v1.WorkloadTimelinePage
-	121, // 110: aster.insights.v1.PanoramaWorkloadTimelinePage.fields2:type_name -> aster.insights.v1.PanoramaWorkloadTimelinePage.Fields2Value
-	87,  // 111: aster.insights.v1.SpaceWorkloadTimelinePage.workloadTimelinePage:type_name -> aster.insights.v1.WorkloadTimelinePage
-	84,  // 112: aster.insights.v1.WorkloadTimelinePage.dateRange:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDateRange
-	122, // 113: aster.insights.v1.WorkloadTimelinePage.days:type_name -> aster.insights.v1.WorkloadTimelinePage.DaysItemValue
-	88,  // 114: aster.insights.v1.WorkloadTimelinePage.members:type_name -> aster.insights.v1.PanoramaWorkloadTimelineMember
-	89,  // 115: aster.insights.v1.WorkloadTimelinePage.items:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem
-	23,  // 116: aster.insights.v1.PanoramaWorkloadTimelineItem.kind:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem.KindKind
-	24,  // 117: aster.insights.v1.PanoramaWorkloadTimelineItem.scheduleStatus:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem.ScheduleStatusKind
-	91,  // 118: aster.insights.v1.PanoramaWorkloadTimelineItem.segments:type_name -> aster.insights.v1.PanoramaWorkloadTimelineSegment
-	90,  // 119: aster.insights.v1.PanoramaWorkloadTimelineItem.nodeTasks:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeTask
-	25,  // 120: aster.insights.v1.PanoramaWorkloadTimelineItem.statusCategory:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem.StatusCategoryKind
-	26,  // 121: aster.insights.v1.PanoramaWorkloadTimelineItem.statusColor:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem.StatusColorKind
-	27,  // 122: aster.insights.v1.PanoramaWorkloadTimelineNodeTask.scheduleStatus:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeTask.ScheduleStatusKind
-	140, // 123: aster.insights.v1.MemberPanoramaMetricDrilldownPage.panoramaMetricDrilldownPage:type_name -> aster.insights.v1.PanoramaMetricDrilldownPage
-	141, // 124: aster.insights.v1.CreateProjectMetricBoardInput.filters:type_name -> aster.insights.v1.MetricBoardFilters
-	51,  // 125: aster.insights.v1.CreateProjectMetricBoardInput.access:type_name -> aster.insights.v1.ViewAccessSettings
-	141, // 126: aster.insights.v1.CreateSpaceMetricBoardInput.filters:type_name -> aster.insights.v1.MetricBoardFilters
-	65,  // 127: aster.insights.v1.CreateSpaceMetricBoardInput.access:type_name -> aster.insights.v1.PanoramaViewAccessSettings
-	141, // 128: aster.insights.v1.UpdateMetricBoardInput.filters:type_name -> aster.insights.v1.MetricBoardFilters
-	28,  // 129: aster.insights.v1.MetricBoardAccessInput.mode:type_name -> aster.insights.v1.MetricBoardAccessInput.ModeKind
-	48,  // 130: aster.insights.v1.MetricBoardAccessInput.grants:type_name -> aster.insights.v1.ViewAccessGrants
-	50,  // 131: aster.insights.v1.MetricBoardAccessInput.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
-	97,  // 132: aster.insights.v1.MetricBoardRecycleBinPage.items:type_name -> aster.insights.v1.MetricBoardRecycleBinEntry
-	142, // 133: aster.insights.v1.MetricBoardChartInput.source:type_name -> aster.insights.v1.MetricBoardChartSource
-	143, // 134: aster.insights.v1.MetricBoardChartInput.query:type_name -> aster.common.v1.PanoramaMetricQueryInput
-	144, // 135: aster.insights.v1.MetricBoardChartInput.display:type_name -> aster.common.v1.MetricChartDisplay
-	145, // 136: aster.insights.v1.MetricBoardChartInput.layout:type_name -> aster.insights.v1.MetricBoardChartLayout
-	146, // 137: aster.insights.v1.MetricBoardChartInput.updateMode:type_name -> aster.common.v1.MetricChartUpdateMode
-	99,  // 138: aster.insights.v1.CreateMetricBoardChartInput.metricBoardChartInput:type_name -> aster.insights.v1.MetricBoardChartInput
-	99,  // 139: aster.insights.v1.UpdateMetricBoardChartInput.metricBoardChartInput:type_name -> aster.insights.v1.MetricBoardChartInput
-	143, // 140: aster.insights.v1.MetricChartInput.query:type_name -> aster.common.v1.PanoramaMetricQueryInput
-	144, // 141: aster.insights.v1.MetricChartInput.display:type_name -> aster.common.v1.MetricChartDisplay
-	146, // 142: aster.insights.v1.MetricChartInput.updateMode:type_name -> aster.common.v1.MetricChartUpdateMode
-	147, // 143: aster.insights.v1.MetricChartSnapshotRefreshInput.chart:type_name -> aster.common.v1.MetricChartRef
-	106, // 144: aster.insights.v1.MetricChartRecycleBinPage.items:type_name -> aster.insights.v1.MetricChartRecycleBinEntry
-	148, // 145: aster.insights.v1.MetricChartRecycleBinEntry.owner:type_name -> aster.insights.v1.MetricChartOwner
-	126, // 146: aster.insights.v1.FlowMetricsQueryInput.projectIds:type_name -> aster.common.v1.Id
-	126, // 147: aster.insights.v1.FlowMetricsQueryInput.typeIds:type_name -> aster.common.v1.Id
-	29,  // 148: aster.insights.v1.FlowMetricsQueryInput.granularity:type_name -> aster.insights.v1.FlowMetricsQueryInput.GranularityKind
-	109, // 149: aster.insights.v1.FlowMetrics.buckets:type_name -> aster.insights.v1.FlowMetricsBucket
-	110, // 150: aster.insights.v1.FlowMetrics.cycle:type_name -> aster.insights.v1.FlowMetricsCycle
-	111, // 151: aster.insights.v1.FlowMetricsCycle.leadHours:type_name -> aster.insights.v1.FlowMetricsDuration
-	111, // 152: aster.insights.v1.FlowMetricsCycle.cycleHours:type_name -> aster.insights.v1.FlowMetricsDuration
-	51,  // 153: aster.insights.v1.SavedViewInput.Fields2Value.access:type_name -> aster.insights.v1.ViewAccessSettings
-	132, // 154: aster.insights.v1.SavedViewInput.Fields2Value.recordIds:type_name -> aster.common.v1.WorkItemId
-	6,   // 155: aster.insights.v1.PanoramaViewRecycleBinPage.ItemsItemValue.visibility:type_name -> aster.insights.v1.PanoramaViewRecycleBinPage.ItemsItemValue.VisibilityKind
-	136, // 156: aster.insights.v1.PanoramaViewInput.ColumnsItemValue.panoramaViewColumn:type_name -> aster.insights.v1.PanoramaViewColumn
-	118, // 157: aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue.mappings:type_name -> aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue.MappingsItemValue
-	19,  // 158: aster.insights.v1.PanoramaWorkloadSourceOption.ScheduleKindsItemValue.value:type_name -> aster.insights.v1.PanoramaWorkloadSourceOption.ScheduleKindsItemValue.ValueKind
-	126, // 159: aster.insights.v1.PanoramaWorkloadTimelineNodeFilters.ValueItemValue.nodeIds:type_name -> aster.common.v1.Id
-	160, // [160:160] is the sub-list for method output_type
-	160, // [160:160] is the sub-list for method input_type
-	160, // [160:160] is the sub-list for extension type_name
-	160, // [160:160] is the sub-list for extension extendee
-	0,   // [0:160] is the sub-list for field type_name
+	126, // 10: aster.insights.v1.SavedViewWritableFields.tree:type_name -> aster.common.v1.ProjectTreeViewSettings
+	127, // 11: aster.insights.v1.SavedViewWritableFields.schedule:type_name -> aster.common.v1.ProjectViewScheduleSettings
+	128, // 12: aster.insights.v1.SavedViewWritableFields.columns:type_name -> aster.common.v1.Id
+	129, // 13: aster.insights.v1.SavedViewWritableFields.filter:type_name -> aster.common.v1.RecordQueryFilter
+	130, // 14: aster.insights.v1.SavedViewWritableFields.formulaSort:type_name -> aster.common.v1.RecordQueryFormulaSort
+	131, // 15: aster.insights.v1.SavedViewWritableFields.businessLineFilter:type_name -> aster.common.v1.BusinessLineFilter
+	132, // 16: aster.insights.v1.SavedViewWritableFields.fieldSorts:type_name -> aster.common.v1.RecordQueryFieldSort
+	133, // 17: aster.insights.v1.SavedViewWritableFields.quickFilters:type_name -> aster.common.v1.ViewQuickFilter
+	38,  // 18: aster.insights.v1.SavedViewWritableFields.board:type_name -> aster.insights.v1.ProjectBoardViewSettings
+	134, // 19: aster.insights.v1.ProjectBoardViewSettings.swimlaneBy:type_name -> aster.common.v1.BoardSwimlaneBy
+	39,  // 20: aster.insights.v1.ProjectBoardViewSettings.columnLimits:type_name -> aster.insights.v1.BoardColumnLimit
+	41,  // 21: aster.insights.v1.ViewRecycleBinPage.items:type_name -> aster.insights.v1.ViewRecycleBinEntry
+	5,   // 22: aster.insights.v1.ViewRecycleBinEntry.visibility:type_name -> aster.insights.v1.ViewRecycleBinEntry.VisibilityKind
+	116, // 23: aster.insights.v1.PanoramaViewRecycleBinPage.items:type_name -> aster.insights.v1.PanoramaViewRecycleBinPage.ItemsItemValue
+	47,  // 24: aster.insights.v1.ProjectViewSettings.savedViewMetadata:type_name -> aster.insights.v1.SavedViewMetadata
+	117, // 25: aster.insights.v1.ProjectViewSettings.fields2:type_name -> aster.insights.v1.ProjectViewSettings.Fields2Value
+	7,   // 26: aster.insights.v1.SavedViewMetadata.visibility:type_name -> aster.insights.v1.SavedViewMetadata.VisibilityKind
+	8,   // 27: aster.insights.v1.SavedViewMetadata.criteriaAudience:type_name -> aster.insights.v1.SavedViewMetadata.CriteriaAudienceKind
+	48,  // 28: aster.insights.v1.SavedViewMetadata.accessMode:type_name -> aster.insights.v1.ViewAccessMode
+	9,   // 29: aster.insights.v1.SavedViewMetadata.scope:type_name -> aster.insights.v1.SavedViewMetadata.ScopeKind
+	10,  // 30: aster.insights.v1.SavedViewMetadata.mode:type_name -> aster.insights.v1.SavedViewMetadata.ModeKind
+	126, // 31: aster.insights.v1.SavedViewMetadata.tree:type_name -> aster.common.v1.ProjectTreeViewSettings
+	127, // 32: aster.insights.v1.SavedViewMetadata.schedule:type_name -> aster.common.v1.ProjectViewScheduleSettings
+	128, // 33: aster.insights.v1.SavedViewMetadata.columns:type_name -> aster.common.v1.Id
+	129, // 34: aster.insights.v1.SavedViewMetadata.filter:type_name -> aster.common.v1.RecordQueryFilter
+	130, // 35: aster.insights.v1.SavedViewMetadata.formulaSort:type_name -> aster.common.v1.RecordQueryFormulaSort
+	131, // 36: aster.insights.v1.SavedViewMetadata.businessLineFilter:type_name -> aster.common.v1.BusinessLineFilter
+	132, // 37: aster.insights.v1.SavedViewMetadata.fieldSorts:type_name -> aster.common.v1.RecordQueryFieldSort
+	133, // 38: aster.insights.v1.SavedViewMetadata.quickFilters:type_name -> aster.common.v1.ViewQuickFilter
+	38,  // 39: aster.insights.v1.SavedViewMetadata.board:type_name -> aster.insights.v1.ProjectBoardViewSettings
+	11,  // 40: aster.insights.v1.ViewAccessMode.value:type_name -> aster.insights.v1.ViewAccessMode.ValueKind
+	12,  // 41: aster.insights.v1.ViewAccessGrant.role:type_name -> aster.insights.v1.ViewAccessGrant.RoleKind
+	49,  // 42: aster.insights.v1.ViewAccessGrants.value:type_name -> aster.insights.v1.ViewAccessGrant
+	13,  // 43: aster.insights.v1.ViewAccessGroupGrant.role:type_name -> aster.insights.v1.ViewAccessGroupGrant.RoleKind
+	51,  // 44: aster.insights.v1.ViewAccessGroupGrants.value:type_name -> aster.insights.v1.ViewAccessGroupGrant
+	48,  // 45: aster.insights.v1.ViewAccessSettings.mode:type_name -> aster.insights.v1.ViewAccessMode
+	50,  // 46: aster.insights.v1.ViewAccessSettings.grants:type_name -> aster.insights.v1.ViewAccessGrants
+	52,  // 47: aster.insights.v1.ViewAccessSettings.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
+	48,  // 48: aster.insights.v1.ViewAccessInput.mode:type_name -> aster.insights.v1.ViewAccessMode
+	50,  // 49: aster.insights.v1.ViewAccessInput.grants:type_name -> aster.insights.v1.ViewAccessGrants
+	52,  // 50: aster.insights.v1.ViewAccessInput.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
+	54,  // 51: aster.insights.v1.ViewAccessResponse.viewAccessInput:type_name -> aster.insights.v1.ViewAccessInput
+	135, // 52: aster.insights.v1.FixedViewMembershipInput.addRecordIds:type_name -> aster.common.v1.WorkItemId
+	135, // 53: aster.insights.v1.FixedViewMembershipInput.removeRecordIds:type_name -> aster.common.v1.WorkItemId
+	136, // 54: aster.insights.v1.RecordRelatedViewSettingsInput.operations:type_name -> aster.common.v1.RecordRelatedViewOperations
+	136, // 55: aster.insights.v1.RecordRelatedViewSettings.operations:type_name -> aster.common.v1.RecordRelatedViewOperations
+	14,  // 56: aster.insights.v1.PanoramaViewInput.visibility:type_name -> aster.insights.v1.PanoramaViewInput.VisibilityKind
+	63,  // 57: aster.insights.v1.PanoramaViewInput.scope:type_name -> aster.insights.v1.PanoramaViewScope
+	67,  // 58: aster.insights.v1.PanoramaViewInput.access:type_name -> aster.insights.v1.PanoramaViewAccessSettings
+	64,  // 59: aster.insights.v1.PanoramaViewInput.records:type_name -> aster.insights.v1.PanoramaViewRecordRef
+	137, // 60: aster.insights.v1.PanoramaViewInput.sort:type_name -> aster.common.v1.RecordQuerySort
+	138, // 61: aster.insights.v1.PanoramaViewInput.sources:type_name -> aster.insights.v1.PanoramaViewSource
+	118, // 62: aster.insights.v1.PanoramaViewInput.columns:type_name -> aster.insights.v1.PanoramaViewInput.ColumnsItemValue
+	72,  // 63: aster.insights.v1.PanoramaViewInput.defaultOperations:type_name -> aster.insights.v1.PanoramaViewOperations
+	80,  // 64: aster.insights.v1.PanoramaViewInput.workloadTimelineDefaults:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDefaults
+	137, // 65: aster.insights.v1.PanoramaViewEditInput.sort:type_name -> aster.common.v1.RecordQuerySort
+	138, // 66: aster.insights.v1.PanoramaViewEditInput.sources:type_name -> aster.insights.v1.PanoramaViewSource
+	119, // 67: aster.insights.v1.PanoramaViewEditInput.columns:type_name -> aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue
+	72,  // 68: aster.insights.v1.PanoramaViewEditInput.defaultOperations:type_name -> aster.insights.v1.PanoramaViewOperations
+	80,  // 69: aster.insights.v1.PanoramaViewEditInput.workloadTimelineDefaults:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDefaults
+	15,  // 70: aster.insights.v1.PanoramaView.visibility:type_name -> aster.insights.v1.PanoramaView.VisibilityKind
+	63,  // 71: aster.insights.v1.PanoramaView.scope:type_name -> aster.insights.v1.PanoramaViewScope
+	66,  // 72: aster.insights.v1.PanoramaView.accessMode:type_name -> aster.insights.v1.PanoramaViewAccessMode
+	137, // 73: aster.insights.v1.PanoramaView.sort:type_name -> aster.common.v1.RecordQuerySort
+	138, // 74: aster.insights.v1.PanoramaView.sources:type_name -> aster.insights.v1.PanoramaViewSource
+	139, // 75: aster.insights.v1.PanoramaView.columns:type_name -> aster.insights.v1.PanoramaViewColumn
+	72,  // 76: aster.insights.v1.PanoramaView.defaultOperations:type_name -> aster.insights.v1.PanoramaViewOperations
+	80,  // 77: aster.insights.v1.PanoramaView.workloadTimelineDefaults:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDefaults
+	16,  // 78: aster.insights.v1.PanoramaViewScope.value:type_name -> aster.insights.v1.PanoramaViewScope.ValueKind
+	64,  // 79: aster.insights.v1.PanoramaViewMembershipInput.addRecords:type_name -> aster.insights.v1.PanoramaViewRecordRef
+	64,  // 80: aster.insights.v1.PanoramaViewMembershipInput.removeRecords:type_name -> aster.insights.v1.PanoramaViewRecordRef
+	17,  // 81: aster.insights.v1.PanoramaViewAccessMode.value:type_name -> aster.insights.v1.PanoramaViewAccessMode.ValueKind
+	66,  // 82: aster.insights.v1.PanoramaViewAccessSettings.mode:type_name -> aster.insights.v1.PanoramaViewAccessMode
+	50,  // 83: aster.insights.v1.PanoramaViewAccessSettings.grants:type_name -> aster.insights.v1.ViewAccessGrants
+	52,  // 84: aster.insights.v1.PanoramaViewAccessSettings.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
+	66,  // 85: aster.insights.v1.PanoramaViewAccessInput.mode:type_name -> aster.insights.v1.PanoramaViewAccessMode
+	50,  // 86: aster.insights.v1.PanoramaViewAccessInput.grants:type_name -> aster.insights.v1.ViewAccessGrants
+	52,  // 87: aster.insights.v1.PanoramaViewAccessInput.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
+	68,  // 88: aster.insights.v1.PanoramaViewAccessResponse.panoramaViewAccessInput:type_name -> aster.insights.v1.PanoramaViewAccessInput
+	71,  // 89: aster.insights.v1.PanoramaViewPage.items:type_name -> aster.insights.v1.PanoramaViewItem
+	140, // 90: aster.insights.v1.PanoramaViewItem.metricSourceRecord:type_name -> aster.insights.v1.MetricSourceRecord
+	141, // 91: aster.insights.v1.PanoramaViewOperations.filter:type_name -> aster.common.v1.PanoramaQueryFilter
+	18,  // 92: aster.insights.v1.PanoramaViewOperations.sortDirection:type_name -> aster.insights.v1.PanoramaViewOperations.SortDirectionKind
+	74,  // 93: aster.insights.v1.PanoramaWorkloadSourceOptions.types:type_name -> aster.insights.v1.PanoramaWorkloadSourceOption
+	121, // 94: aster.insights.v1.PanoramaWorkloadSourceOption.scheduleKinds:type_name -> aster.insights.v1.PanoramaWorkloadSourceOption.ScheduleKindsItemValue
+	75,  // 95: aster.insights.v1.PanoramaWorkloadSourceOption.nodes:type_name -> aster.insights.v1.PanoramaWorkloadSourceNode
+	78,  // 96: aster.insights.v1.PanoramaWorkloadNavigation.system:type_name -> aster.insights.v1.PanoramaWorkloadNavigationView
+	79,  // 97: aster.insights.v1.PanoramaWorkloadNavigation.personal:type_name -> aster.insights.v1.PanoramaWorkloadViewPin
+	20,  // 98: aster.insights.v1.PanoramaWorkloadTimelineDefaults.scope:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDefaults.ScopeKind
+	142, // 99: aster.insights.v1.PanoramaWorkloadTimelineDefaults.teamIds:type_name -> aster.common.v1.PlanningTeamUUID
+	128, // 100: aster.insights.v1.PanoramaWorkloadTimelineDefaults.memberIds:type_name -> aster.common.v1.Id
+	84,  // 101: aster.insights.v1.PanoramaWorkloadTimelineDefaults.nodeFilters:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeFilters
+	85,  // 102: aster.insights.v1.PanoramaWorkloadTimelineDefaults.memberSort:type_name -> aster.insights.v1.PanoramaWorkloadTimelineMemberSort
+	82,  // 103: aster.insights.v1.PanoramaWorkloadTimelineInput.workloadTimelineInput:type_name -> aster.insights.v1.WorkloadTimelineInput
+	21,  // 104: aster.insights.v1.WorkloadTimelineInput.scope:type_name -> aster.insights.v1.WorkloadTimelineInput.ScopeKind
+	86,  // 105: aster.insights.v1.WorkloadTimelineInput.dateRange:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDateRange
+	142, // 106: aster.insights.v1.WorkloadTimelineInput.teamIds:type_name -> aster.common.v1.PlanningTeamUUID
+	128, // 107: aster.insights.v1.WorkloadTimelineInput.memberIds:type_name -> aster.common.v1.Id
+	84,  // 108: aster.insights.v1.WorkloadTimelineInput.nodeFilters:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeFilters
+	85,  // 109: aster.insights.v1.WorkloadTimelineInput.memberSort:type_name -> aster.insights.v1.PanoramaWorkloadTimelineMemberSort
+	82,  // 110: aster.insights.v1.SpaceWorkloadTimelineInput.workloadTimelineInput:type_name -> aster.insights.v1.WorkloadTimelineInput
+	122, // 111: aster.insights.v1.PanoramaWorkloadTimelineNodeFilters.value:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeFilters.ValueItemValue
+	22,  // 112: aster.insights.v1.PanoramaWorkloadTimelineMemberSort.value:type_name -> aster.insights.v1.PanoramaWorkloadTimelineMemberSort.ValueKind
+	89,  // 113: aster.insights.v1.PanoramaWorkloadTimelinePage.workloadTimelinePage:type_name -> aster.insights.v1.WorkloadTimelinePage
+	123, // 114: aster.insights.v1.PanoramaWorkloadTimelinePage.fields2:type_name -> aster.insights.v1.PanoramaWorkloadTimelinePage.Fields2Value
+	89,  // 115: aster.insights.v1.SpaceWorkloadTimelinePage.workloadTimelinePage:type_name -> aster.insights.v1.WorkloadTimelinePage
+	86,  // 116: aster.insights.v1.WorkloadTimelinePage.dateRange:type_name -> aster.insights.v1.PanoramaWorkloadTimelineDateRange
+	124, // 117: aster.insights.v1.WorkloadTimelinePage.days:type_name -> aster.insights.v1.WorkloadTimelinePage.DaysItemValue
+	90,  // 118: aster.insights.v1.WorkloadTimelinePage.members:type_name -> aster.insights.v1.PanoramaWorkloadTimelineMember
+	91,  // 119: aster.insights.v1.WorkloadTimelinePage.items:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem
+	23,  // 120: aster.insights.v1.PanoramaWorkloadTimelineItem.kind:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem.KindKind
+	24,  // 121: aster.insights.v1.PanoramaWorkloadTimelineItem.scheduleStatus:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem.ScheduleStatusKind
+	93,  // 122: aster.insights.v1.PanoramaWorkloadTimelineItem.segments:type_name -> aster.insights.v1.PanoramaWorkloadTimelineSegment
+	92,  // 123: aster.insights.v1.PanoramaWorkloadTimelineItem.nodeTasks:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeTask
+	25,  // 124: aster.insights.v1.PanoramaWorkloadTimelineItem.statusCategory:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem.StatusCategoryKind
+	26,  // 125: aster.insights.v1.PanoramaWorkloadTimelineItem.statusColor:type_name -> aster.insights.v1.PanoramaWorkloadTimelineItem.StatusColorKind
+	27,  // 126: aster.insights.v1.PanoramaWorkloadTimelineNodeTask.scheduleStatus:type_name -> aster.insights.v1.PanoramaWorkloadTimelineNodeTask.ScheduleStatusKind
+	143, // 127: aster.insights.v1.MemberPanoramaMetricDrilldownPage.panoramaMetricDrilldownPage:type_name -> aster.insights.v1.PanoramaMetricDrilldownPage
+	144, // 128: aster.insights.v1.CreateProjectMetricBoardInput.filters:type_name -> aster.insights.v1.MetricBoardFilters
+	53,  // 129: aster.insights.v1.CreateProjectMetricBoardInput.access:type_name -> aster.insights.v1.ViewAccessSettings
+	144, // 130: aster.insights.v1.CreateSpaceMetricBoardInput.filters:type_name -> aster.insights.v1.MetricBoardFilters
+	67,  // 131: aster.insights.v1.CreateSpaceMetricBoardInput.access:type_name -> aster.insights.v1.PanoramaViewAccessSettings
+	144, // 132: aster.insights.v1.UpdateMetricBoardInput.filters:type_name -> aster.insights.v1.MetricBoardFilters
+	28,  // 133: aster.insights.v1.MetricBoardAccessInput.mode:type_name -> aster.insights.v1.MetricBoardAccessInput.ModeKind
+	50,  // 134: aster.insights.v1.MetricBoardAccessInput.grants:type_name -> aster.insights.v1.ViewAccessGrants
+	52,  // 135: aster.insights.v1.MetricBoardAccessInput.groupGrants:type_name -> aster.insights.v1.ViewAccessGroupGrants
+	99,  // 136: aster.insights.v1.MetricBoardRecycleBinPage.items:type_name -> aster.insights.v1.MetricBoardRecycleBinEntry
+	145, // 137: aster.insights.v1.MetricBoardChartInput.source:type_name -> aster.insights.v1.MetricBoardChartSource
+	146, // 138: aster.insights.v1.MetricBoardChartInput.query:type_name -> aster.common.v1.PanoramaMetricQueryInput
+	147, // 139: aster.insights.v1.MetricBoardChartInput.display:type_name -> aster.common.v1.MetricChartDisplay
+	148, // 140: aster.insights.v1.MetricBoardChartInput.layout:type_name -> aster.insights.v1.MetricBoardChartLayout
+	149, // 141: aster.insights.v1.MetricBoardChartInput.updateMode:type_name -> aster.common.v1.MetricChartUpdateMode
+	101, // 142: aster.insights.v1.CreateMetricBoardChartInput.metricBoardChartInput:type_name -> aster.insights.v1.MetricBoardChartInput
+	101, // 143: aster.insights.v1.UpdateMetricBoardChartInput.metricBoardChartInput:type_name -> aster.insights.v1.MetricBoardChartInput
+	146, // 144: aster.insights.v1.MetricChartInput.query:type_name -> aster.common.v1.PanoramaMetricQueryInput
+	147, // 145: aster.insights.v1.MetricChartInput.display:type_name -> aster.common.v1.MetricChartDisplay
+	149, // 146: aster.insights.v1.MetricChartInput.updateMode:type_name -> aster.common.v1.MetricChartUpdateMode
+	150, // 147: aster.insights.v1.MetricChartSnapshotRefreshInput.chart:type_name -> aster.common.v1.MetricChartRef
+	108, // 148: aster.insights.v1.MetricChartRecycleBinPage.items:type_name -> aster.insights.v1.MetricChartRecycleBinEntry
+	151, // 149: aster.insights.v1.MetricChartRecycleBinEntry.owner:type_name -> aster.insights.v1.MetricChartOwner
+	128, // 150: aster.insights.v1.FlowMetricsQueryInput.projectIds:type_name -> aster.common.v1.Id
+	128, // 151: aster.insights.v1.FlowMetricsQueryInput.typeIds:type_name -> aster.common.v1.Id
+	29,  // 152: aster.insights.v1.FlowMetricsQueryInput.granularity:type_name -> aster.insights.v1.FlowMetricsQueryInput.GranularityKind
+	111, // 153: aster.insights.v1.FlowMetrics.buckets:type_name -> aster.insights.v1.FlowMetricsBucket
+	112, // 154: aster.insights.v1.FlowMetrics.cycle:type_name -> aster.insights.v1.FlowMetricsCycle
+	113, // 155: aster.insights.v1.FlowMetricsCycle.leadHours:type_name -> aster.insights.v1.FlowMetricsDuration
+	113, // 156: aster.insights.v1.FlowMetricsCycle.cycleHours:type_name -> aster.insights.v1.FlowMetricsDuration
+	53,  // 157: aster.insights.v1.SavedViewInput.Fields2Value.access:type_name -> aster.insights.v1.ViewAccessSettings
+	135, // 158: aster.insights.v1.SavedViewInput.Fields2Value.recordIds:type_name -> aster.common.v1.WorkItemId
+	6,   // 159: aster.insights.v1.PanoramaViewRecycleBinPage.ItemsItemValue.visibility:type_name -> aster.insights.v1.PanoramaViewRecycleBinPage.ItemsItemValue.VisibilityKind
+	139, // 160: aster.insights.v1.PanoramaViewInput.ColumnsItemValue.panoramaViewColumn:type_name -> aster.insights.v1.PanoramaViewColumn
+	120, // 161: aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue.mappings:type_name -> aster.insights.v1.PanoramaViewEditInput.ColumnsItemValue.MappingsItemValue
+	19,  // 162: aster.insights.v1.PanoramaWorkloadSourceOption.ScheduleKindsItemValue.value:type_name -> aster.insights.v1.PanoramaWorkloadSourceOption.ScheduleKindsItemValue.ValueKind
+	128, // 163: aster.insights.v1.PanoramaWorkloadTimelineNodeFilters.ValueItemValue.nodeIds:type_name -> aster.common.v1.Id
+	164, // [164:164] is the sub-list for method output_type
+	164, // [164:164] is the sub-list for method input_type
+	164, // [164:164] is the sub-list for extension type_name
+	164, // [164:164] is the sub-list for extension extendee
+	0,   // [0:164] is the sub-list for field type_name
 }
 
 func init() { file_business_insights_v1_models_proto_init() }
@@ -9488,19 +9627,18 @@ func file_business_insights_v1_models_proto_init() {
 	file_business_insights_v1_models_proto_msgTypes[3].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[4].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[7].OneofWrappers = []any{}
-	file_business_insights_v1_models_proto_msgTypes[8].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[9].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[10].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[11].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[12].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[13].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[14].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[15].OneofWrappers = []any{}
-	file_business_insights_v1_models_proto_msgTypes[16].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[17].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[18].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[19].OneofWrappers = []any{}
-	file_business_insights_v1_models_proto_msgTypes[22].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[21].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[24].OneofWrappers = []any{}
-	file_business_insights_v1_models_proto_msgTypes[25].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[26].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[27].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[28].OneofWrappers = []any{}
@@ -9510,33 +9648,33 @@ func file_business_insights_v1_models_proto_init() {
 	file_business_insights_v1_models_proto_msgTypes[32].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[33].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[34].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[35].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[36].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[38].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[40].OneofWrappers = []any{}
-	file_business_insights_v1_models_proto_msgTypes[41].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[42].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[43].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[44].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[45].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[46].OneofWrappers = []any{}
-	file_business_insights_v1_models_proto_msgTypes[47].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[48].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[49].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[50].OneofWrappers = []any{}
-	file_business_insights_v1_models_proto_msgTypes[53].OneofWrappers = []any{}
-	file_business_insights_v1_models_proto_msgTypes[54].OneofWrappers = []any{}
-	file_business_insights_v1_models_proto_msgTypes[57].OneofWrappers = []any{}
-	file_business_insights_v1_models_proto_msgTypes[58].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[52].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[55].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[56].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[59].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[60].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[61].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[62].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[63].OneofWrappers = []any{}
-	file_business_insights_v1_models_proto_msgTypes[64].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[65].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[66].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[67].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[68].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[69].OneofWrappers = []any{}
-	file_business_insights_v1_models_proto_msgTypes[72].OneofWrappers = []any{}
-	file_business_insights_v1_models_proto_msgTypes[73].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[70].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[71].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[74].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[75].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[76].OneofWrappers = []any{}
@@ -9545,22 +9683,24 @@ func file_business_insights_v1_models_proto_init() {
 	file_business_insights_v1_models_proto_msgTypes[79].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[80].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[81].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[82].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[83].OneofWrappers = []any{}
-	file_business_insights_v1_models_proto_msgTypes[84].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[85].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[86].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[87].OneofWrappers = []any{}
-	file_business_insights_v1_models_proto_msgTypes[88].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[89].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[90].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[91].OneofWrappers = []any{}
 	file_business_insights_v1_models_proto_msgTypes[92].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[93].OneofWrappers = []any{}
+	file_business_insights_v1_models_proto_msgTypes[94].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_business_insights_v1_models_proto_rawDesc), len(file_business_insights_v1_models_proto_rawDesc)),
 			NumEnums:      30,
-			NumMessages:   93,
+			NumMessages:   95,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

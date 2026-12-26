@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/common/v1/models.proto sha256: 2623f0ea4bac6bf2635f2ad75ca48ac5c93dd378ad2e27d84b7e34806a8691f7
+// business/common/v1/models.proto sha256: f75e266fab25ef4fa5d65210ed0789fbc1c711a4a01ad3c38bc9357cf17e0000
 // source: api-biz-go-sdk/common/v1/business_models.proto
 
 package commonv1
@@ -465,6 +465,14 @@ const RecordNodeAttempt_STATE_SKIPPED = v1.RecordNodeAttempt_STATE_SKIPPED
 var RecordNodeAttempt_StateKind_name = v1.RecordNodeAttempt_StateKind_name
 var RecordNodeAttempt_StateKind_value = v1.RecordNodeAttempt_StateKind_value
 
+type BoardSwimlaneBy_PropertyKind = v1.BoardSwimlaneBy_PropertyKind
+
+const BoardSwimlaneBy_PROPERTY_UNSPECIFIED = v1.BoardSwimlaneBy_PROPERTY_UNSPECIFIED
+const BoardSwimlaneBy_PROPERTY_ASSIGNEE = v1.BoardSwimlaneBy_PROPERTY_ASSIGNEE
+
+var BoardSwimlaneBy_PropertyKind_name = v1.BoardSwimlaneBy_PropertyKind_name
+var BoardSwimlaneBy_PropertyKind_value = v1.BoardSwimlaneBy_PropertyKind_value
+
 type AgentRunId = v1.AgentRunId
 type PermissionGroupMemberIds = v1.PermissionGroupMemberIds
 type OrganizationDepartmentId = v1.OrganizationDepartmentId
@@ -574,6 +582,7 @@ type ScopedWorkItemRevisionBody = v1.ScopedWorkItemRevisionBody
 type RecordRevisionBody = v1.RecordRevisionBody
 type PermissionGroupSummariesPayload = v1.PermissionGroupSummariesPayload
 type ViewQuickFilter = v1.ViewQuickFilter
+type BoardSwimlaneBy = v1.BoardSwimlaneBy
 type TenantPermissionGroup_Fields2Value = v1.TenantPermissionGroup_Fields2Value
 type ProjectDefinition_Fields2Value = v1.ProjectDefinition_Fields2Value
 type ProjectHierarchyTreeLevel_HierarchyValue = v1.ProjectHierarchyTreeLevel_HierarchyValue

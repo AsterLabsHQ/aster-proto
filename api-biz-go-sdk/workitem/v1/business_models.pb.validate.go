@@ -154,6 +154,10 @@ func ValidateRecordGroupResult(x *RecordGroupResult) error { return sdk.Validate
 
 func ValidateRecordGroup(x *RecordGroup) error { return sdk.Validate(x, false, true) }
 
+func ValidateRecordGroupCell(x *RecordGroupCell) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordColumnLimit(x *RecordColumnLimit) error { return sdk.Validate(x, false, true) }
+
 func ValidateCopyRecordInput(x *CopyRecordInput) error { return sdk.Validate(x, false, true) }
 
 func ValidateCopyRecordResult(x *CopyRecordResult) error { return sdk.Validate(x, false, true) }
@@ -391,6 +395,8 @@ func ValidateSprintScopeTotals(x *SprintScopeTotals) error { return sdk.Validate
 func ValidateSprintReportItem(x *SprintReportItem) error { return sdk.Validate(x, false, true) }
 
 func ValidateSprintReport(x *SprintReport) error { return sdk.Validate(x, false, true) }
+
+func ValidateSprintReportDay(x *SprintReportDay) error { return sdk.Validate(x, false, true) }
 
 func ValidateMoveSprintItemsInput(x *MoveSprintItemsInput) error { return sdk.Validate(x, false, true) }
 

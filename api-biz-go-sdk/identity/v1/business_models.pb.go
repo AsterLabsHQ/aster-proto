@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/identity/v1/models.proto sha256: 6d6f2dae07541c4fa9e2afbcf98d5112ba1bd24cd0a09cd82e2e2c7e1a2eff4e
+// business/identity/v1/models.proto sha256: cda2aef4204d2c4cd71515badd501bbbca7f79eca8fe0e603aa547f77c239d0e
 // source: api-biz-go-sdk/identity/v1/business_models.proto
 
 package identityv1
