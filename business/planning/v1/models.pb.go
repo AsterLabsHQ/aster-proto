@@ -3680,21 +3680,23 @@ func (x *WorkTimeEntryPage) GetNextCursor() string {
 }
 
 type MyWorkTimeOverview struct {
-	state                     protoimpl.MessageState `protogen:"open.v1"`
-	StartDate                 *string                `protobuf:"bytes,1,opt,name=startDate,proto3,oneof" json:"startDate,omitempty"`
-	EndDate                   *string                `protobuf:"bytes,2,opt,name=endDate,proto3,oneof" json:"endDate,omitempty"`
-	CalendarRevision          *int64                 `protobuf:"varint,3,opt,name=calendarRevision,proto3,oneof" json:"calendarRevision,omitempty"`
-	StandardDailyMinutes      *int64                 `protobuf:"varint,4,opt,name=standardDailyMinutes,proto3,oneof" json:"standardDailyMinutes,omitempty"`
-	DailyWorkTimeLimitMinutes *int64                 `protobuf:"varint,5,opt,name=dailyWorkTimeLimitMinutes,proto3,oneof" json:"dailyWorkTimeLimitMinutes,omitempty"`
-	TotalActualMinutes        *int64                 `protobuf:"varint,6,opt,name=totalActualMinutes,proto3,oneof" json:"totalActualMinutes,omitempty"`
-	TotalStandardMinutes      *int64                 `protobuf:"varint,7,opt,name=totalStandardMinutes,proto3,oneof" json:"totalStandardMinutes,omitempty"`
-	EntryCount                *int64                 `protobuf:"varint,8,opt,name=entryCount,proto3,oneof" json:"entryCount,omitempty"`
-	SaturationPercent         *string                `protobuf:"bytes,9,opt,name=saturationPercent,proto3,oneof" json:"saturationPercent,omitempty"`
-	Days                      []*MyWorkTimeDay       `protobuf:"bytes,10,rep,name=days,proto3" json:"days,omitempty"`
-	Items                     []*MyWorkTimeEntry     `protobuf:"bytes,11,rep,name=items,proto3" json:"items,omitempty"`
-	NextCursor                *string                `protobuf:"bytes,12,opt,name=nextCursor,proto3,oneof" json:"nextCursor,omitempty"`
-	unknownFields             protoimpl.UnknownFields
-	sizeCache                 protoimpl.SizeCache
+	state                      protoimpl.MessageState `protogen:"open.v1"`
+	StartDate                  *string                `protobuf:"bytes,1,opt,name=startDate,proto3,oneof" json:"startDate,omitempty"`
+	EndDate                    *string                `protobuf:"bytes,2,opt,name=endDate,proto3,oneof" json:"endDate,omitempty"`
+	CalendarRevision           *int64                 `protobuf:"varint,3,opt,name=calendarRevision,proto3,oneof" json:"calendarRevision,omitempty"`
+	StandardDailyMinutes       *int64                 `protobuf:"varint,4,opt,name=standardDailyMinutes,proto3,oneof" json:"standardDailyMinutes,omitempty"`
+	DailyWorkTimeLimitMinutes  *int64                 `protobuf:"varint,5,opt,name=dailyWorkTimeLimitMinutes,proto3,oneof" json:"dailyWorkTimeLimitMinutes,omitempty"`
+	TotalActualMinutes         *int64                 `protobuf:"varint,6,opt,name=totalActualMinutes,proto3,oneof" json:"totalActualMinutes,omitempty"`
+	TotalStandardMinutes       *int64                 `protobuf:"varint,7,opt,name=totalStandardMinutes,proto3,oneof" json:"totalStandardMinutes,omitempty"`
+	EntryCount                 *int64                 `protobuf:"varint,8,opt,name=entryCount,proto3,oneof" json:"entryCount,omitempty"`
+	SaturationPercent          *string                `protobuf:"bytes,9,opt,name=saturationPercent,proto3,oneof" json:"saturationPercent,omitempty"`
+	Days                       []*MyWorkTimeDay       `protobuf:"bytes,10,rep,name=days,proto3" json:"days,omitempty"`
+	Items                      []*MyWorkTimeEntry     `protobuf:"bytes,11,rep,name=items,proto3" json:"items,omitempty"`
+	NextCursor                 *string                `protobuf:"bytes,12,opt,name=nextCursor,proto3,oneof" json:"nextCursor,omitempty"`
+	TotalAvailableMinutes      *int64                 `protobuf:"varint,13,opt,name=totalAvailableMinutes,proto3,oneof" json:"totalAvailableMinutes,omitempty"`
+	AvailableSaturationPercent *string                `protobuf:"bytes,14,opt,name=availableSaturationPercent,proto3,oneof" json:"availableSaturationPercent,omitempty"`
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
 }
 
 func (x *MyWorkTimeOverview) Reset() {
@@ -3811,16 +3813,32 @@ func (x *MyWorkTimeOverview) GetNextCursor() string {
 	return ""
 }
 
+func (x *MyWorkTimeOverview) GetTotalAvailableMinutes() int64 {
+	if x != nil && x.TotalAvailableMinutes != nil {
+		return *x.TotalAvailableMinutes
+	}
+	return 0
+}
+
+func (x *MyWorkTimeOverview) GetAvailableSaturationPercent() string {
+	if x != nil && x.AvailableSaturationPercent != nil {
+		return *x.AvailableSaturationPercent
+	}
+	return ""
+}
+
 type MyWorkTimeDay struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	WorkDate          *string                `protobuf:"bytes,1,opt,name=workDate,proto3,oneof" json:"workDate,omitempty"`
-	Working           *bool                  `protobuf:"varint,2,opt,name=working,proto3,oneof" json:"working,omitempty"`
-	ActualMinutes     *int64                 `protobuf:"varint,3,opt,name=actualMinutes,proto3,oneof" json:"actualMinutes,omitempty"`
-	StandardMinutes   *int64                 `protobuf:"varint,4,opt,name=standardMinutes,proto3,oneof" json:"standardMinutes,omitempty"`
-	EntryCount        *int64                 `protobuf:"varint,5,opt,name=entryCount,proto3,oneof" json:"entryCount,omitempty"`
-	SaturationPercent *string                `protobuf:"bytes,6,opt,name=saturationPercent,proto3,oneof" json:"saturationPercent,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	state                      protoimpl.MessageState `protogen:"open.v1"`
+	WorkDate                   *string                `protobuf:"bytes,1,opt,name=workDate,proto3,oneof" json:"workDate,omitempty"`
+	Working                    *bool                  `protobuf:"varint,2,opt,name=working,proto3,oneof" json:"working,omitempty"`
+	ActualMinutes              *int64                 `protobuf:"varint,3,opt,name=actualMinutes,proto3,oneof" json:"actualMinutes,omitempty"`
+	StandardMinutes            *int64                 `protobuf:"varint,4,opt,name=standardMinutes,proto3,oneof" json:"standardMinutes,omitempty"`
+	EntryCount                 *int64                 `protobuf:"varint,5,opt,name=entryCount,proto3,oneof" json:"entryCount,omitempty"`
+	SaturationPercent          *string                `protobuf:"bytes,6,opt,name=saturationPercent,proto3,oneof" json:"saturationPercent,omitempty"`
+	AvailableMinutes           *int64                 `protobuf:"varint,7,opt,name=availableMinutes,proto3,oneof" json:"availableMinutes,omitempty"`
+	AvailableSaturationPercent *string                `protobuf:"bytes,8,opt,name=availableSaturationPercent,proto3,oneof" json:"availableSaturationPercent,omitempty"`
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
 }
 
 func (x *MyWorkTimeDay) Reset() {
@@ -3891,6 +3909,20 @@ func (x *MyWorkTimeDay) GetEntryCount() int64 {
 func (x *MyWorkTimeDay) GetSaturationPercent() string {
 	if x != nil && x.SaturationPercent != nil {
 		return *x.SaturationPercent
+	}
+	return ""
+}
+
+func (x *MyWorkTimeDay) GetAvailableMinutes() int64 {
+	if x != nil && x.AvailableMinutes != nil {
+		return *x.AvailableMinutes
+	}
+	return 0
+}
+
+func (x *MyWorkTimeDay) GetAvailableSaturationPercent() string {
+	if x != nil && x.AvailableSaturationPercent != nil {
+		return *x.AvailableSaturationPercent
 	}
 	return ""
 }
@@ -5659,7 +5691,7 @@ const file_business_planning_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"nextCursor\x18\x02 \x01(\tB\x17\xd2\xf3\x18\x13\"\x11{\"maxLength\":512}H\x00R\n" +
 	"nextCursor\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\r\n" +
-	"\v_nextCursor\"\xda\t\n" +
+	"\v_nextCursor\"\x83\r\n" +
 	"\x12MyWorkTimeOverview\x127\n" +
 	"\tstartDate\x18\x01 \x01(\tB\x14\xd2\xf3\x18\x10\b\x01b\fWorkTimeDateH\x00R\tstartDate\x88\x01\x01\x123\n" +
 	"\aendDate\x18\x02 \x01(\tB\x14\xd2\xf3\x18\x10\b\x02b\fWorkTimeDateH\x01R\aendDate\x88\x01\x01\x12M\n" +
@@ -5677,7 +5709,10 @@ const file_business_planning_v1_models_proto_rawDesc = "" +
 	"\x05items\x18\v \x03(\v2\".aster.planning.v1.MyWorkTimeEntryB\x18\xd2\xf3\x18\x14\b\t\"\x10{\"maxItems\":100}R\x05items\x12J\n" +
 	"\n" +
 	"nextCursor\x18\f \x01(\tB%\xd2\xf3\x18!\"\x1f{\"minLength\":1,\"maxLength\":512}H\tR\n" +
-	"nextCursor\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\f\n" +
+	"nextCursor\x88\x01\x01\x12\x85\x01\n" +
+	"\x15totalAvailableMinutes\x18\r \x01(\x03BJ\xd2\xf3\x18F\x1a$Sum of availableMinutes of all days.\"\x1e{\"format\":\"int64\",\"minimum\":0}H\n" +
+	"R\x15totalAvailableMinutes\x88\x01\x01\x12\xe5\x01\n" +
+	"\x1aavailableSaturationPercent\x18\x0e \x01(\tB\x9f\x01\xd2\xf3\x18\x9a\x01\x1atActual minutes against totalAvailableMinutes, in the format of saturationPercent. Omitted when no time is available.\"\"{\"pattern\":\"^[0-9]+(\\\\.[0-9]+)?$\"}H\vR\x1aavailableSaturationPercent\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\f\n" +
 	"\n" +
 	"_startDateB\n" +
 	"\n" +
@@ -5689,7 +5724,9 @@ const file_business_planning_v1_models_proto_rawDesc = "" +
 	"\x15_totalStandardMinutesB\r\n" +
 	"\v_entryCountB\x14\n" +
 	"\x12_saturationPercentB\r\n" +
-	"\v_nextCursor\"\xd3\x04\n" +
+	"\v_nextCursorB\x18\n" +
+	"\x16_totalAvailableMinutesB\x1d\n" +
+	"\x1b_availableSaturationPercent\"\xe5\b\n" +
 	"\rMyWorkTimeDay\x125\n" +
 	"\bworkDate\x18\x01 \x01(\tB\x14\xd2\xf3\x18\x10\b\x01b\fWorkTimeDateH\x00R\bworkDate\x88\x01\x01\x12%\n" +
 	"\aworking\x18\x02 \x01(\bB\x06\xd2\xf3\x18\x02\b\x02H\x01R\aworking\x88\x01\x01\x12Q\n" +
@@ -5698,14 +5735,18 @@ const file_business_planning_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"entryCount\x18\x05 \x01(\x03B&\xd2\xf3\x18\"\b\x05\"\x1e{\"format\":\"int64\",\"minimum\":0}H\x04R\n" +
 	"entryCount\x88\x01\x01\x12R\n" +
-	"\x11saturationPercent\x18\x06 \x01(\tB\x1f\xd2\xf3\x18\x1bb\x19WorkTimeSaturationPercentH\x05R\x11saturationPercent\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
+	"\x11saturationPercent\x18\x06 \x01(\tB\x1f\xd2\xf3\x18\x1bb\x19WorkTimeSaturationPercentH\x05R\x11saturationPercent\x88\x01\x01\x12\xf8\x01\n" +
+	"\x10availableMinutes\x18\a \x01(\x03B\xc6\x01\xd2\xf3\x18\xc1\x01\x1a\x8f\x01Working time of this member on the day, after personal daily time and absences. The standard applies to a member without personal working time.\"-{\"format\":\"int64\",\"minimum\":0,\"maximum\":1440}H\x06R\x10availableMinutes\x88\x01\x01\x12\xe0\x01\n" +
+	"\x1aavailableSaturationPercent\x18\b \x01(\tB\x9a\x01\xd2\xf3\x18\x95\x01\x1aoActual minutes against availableMinutes, in the format of saturationPercent. Omitted when no time is available.\"\"{\"pattern\":\"^[0-9]+(\\\\.[0-9]+)?$\"}H\aR\x1aavailableSaturationPercent\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
 	"\t_workDateB\n" +
 	"\n" +
 	"\b_workingB\x10\n" +
 	"\x0e_actualMinutesB\x12\n" +
 	"\x10_standardMinutesB\r\n" +
 	"\v_entryCountB\x14\n" +
-	"\x12_saturationPercent\"\xbd\x02\n" +
+	"\x12_saturationPercentB\x13\n" +
+	"\x11_availableMinutesB\x1d\n" +
+	"\x1b_availableSaturationPercent\"\xbd\x02\n" +
 	"\x19WorkTimeSaturationPercent\x12C\n" +
 	"\x05value\x18\x01 \x01(\tB(\xd2\xf3\x18$\"\"{\"pattern\":\"^[0-9]+(\\\\.[0-9]+)?$\"}H\x00R\x05value\x88\x01\x01:\xd0\x01\xca\xf3\x18\xcb\x01\b\x01\x10\x01\"\xc4\x01Actual minutes multiplied by 100 and divided by standard minutes. Finite decimals remain exact. Nonterminating decimals are rounded to 12 fractional digits. Omitted when standard minutes are zero.B\b\n" +
 	"\x06_value\"\x9e\x02\n" +
