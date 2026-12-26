@@ -1876,5 +1876,175 @@
         }
       }
     }
+  },
+  "listRecordPresets": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "List the presets of a project",
+    "description": "Presets hold start values for new work items. They are listed by name, without their values, for the types that the caller can read.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "A page of presets."
+    }
+  },
+  "getRecordPreset": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Read a preset",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The preset."
+    }
+  },
+  "createRecordPreset": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Create a preset",
+    "description": "Stores start values for new items of a type, either given or taken from an item. A preset may be incomplete, so required fields are not checked. A project can have 200 presets; a name that the type already has returns 409 record_preset_name_exists. Needs write access to the project and the right to create items of the type.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
+      "415": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The preset.",
+      "headers": {
+        "X-Request-ID": {
+          "$ref": "#/components/headers/RequestId"
+        }
+      }
+    }
+  },
+  "updateRecordPreset": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Change a preset",
+    "description": "Only its creator and project administrators can change it, with the rights that creating a preset needs. Values that the caller can read but not write stay as they are. Items made from it before do not change. A revision mismatch returns 409 stale_revision.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
+      "415": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The preset with its new revision.",
+      "headers": {
+        "X-Request-ID": {
+          "$ref": "#/components/headers/RequestId"
+        }
+      }
+    }
+  },
+  "deleteRecordPreset": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Delete a preset",
+    "description": "Only its creator and project administrators can delete it. A revision mismatch returns 409 stale_revision.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The preset was deleted.",
+      "headers": {
+        "X-Request-ID": {
+          "$ref": "#/components/headers/RequestId"
+        }
+      }
+    }
   }
 }

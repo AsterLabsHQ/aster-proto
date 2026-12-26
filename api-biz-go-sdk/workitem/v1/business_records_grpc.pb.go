@@ -44,6 +44,11 @@ const (
 	BusinessRecordsAPI_ListRecordRecycleBin_FullMethodName              = "/aster.workitem.v1.RecordsAPI/ListRecordRecycleBin"
 	BusinessRecordsAPI_RestoreRecordFromRecycleBin_FullMethodName       = "/aster.workitem.v1.RecordsAPI/RestoreRecordFromRecycleBin"
 	BusinessRecordsAPI_CopyRecord_FullMethodName                        = "/aster.workitem.v1.RecordsAPI/CopyRecord"
+	BusinessRecordsAPI_ListRecordPresets_FullMethodName                 = "/aster.workitem.v1.RecordsAPI/ListRecordPresets"
+	BusinessRecordsAPI_GetRecordPreset_FullMethodName                   = "/aster.workitem.v1.RecordsAPI/GetRecordPreset"
+	BusinessRecordsAPI_CreateRecordPreset_FullMethodName                = "/aster.workitem.v1.RecordsAPI/CreateRecordPreset"
+	BusinessRecordsAPI_UpdateRecordPreset_FullMethodName                = "/aster.workitem.v1.RecordsAPI/UpdateRecordPreset"
+	BusinessRecordsAPI_DeleteRecordPreset_FullMethodName                = "/aster.workitem.v1.RecordsAPI/DeleteRecordPreset"
 	BusinessRecordsAPI_PreviewRecordTypeChange_FullMethodName           = "/aster.workitem.v1.RecordsAPI/PreviewRecordTypeChange"
 	BusinessRecordsAPI_ChangeRecordType_FullMethodName                  = "/aster.workitem.v1.RecordsAPI/ChangeRecordType"
 	BusinessRecordsAPI_PreviewRecordMove_FullMethodName                 = "/aster.workitem.v1.RecordsAPI/PreviewRecordMove"
@@ -92,6 +97,11 @@ type BusinessRecordsAPIClient interface {
 	ListRecordRecycleBin(ctx context.Context, in *ListRecordRecycleBinRequest, opts ...grpc.CallOption) (*RecordRecycleBinPage, error)
 	RestoreRecordFromRecycleBin(ctx context.Context, in *RestoreRecordFromRecycleBinRequest, opts ...grpc.CallOption) (*RecordRecycleBinEntry, error)
 	CopyRecord(ctx context.Context, in *CopyRecordRequest, opts ...grpc.CallOption) (*CopyRecordResult, error)
+	ListRecordPresets(ctx context.Context, in *ListRecordPresetsRequest, opts ...grpc.CallOption) (*RecordPresetPage, error)
+	GetRecordPreset(ctx context.Context, in *GetRecordPresetRequest, opts ...grpc.CallOption) (*RecordPreset, error)
+	CreateRecordPreset(ctx context.Context, in *CreateRecordPresetRequest, opts ...grpc.CallOption) (*RecordPreset, error)
+	UpdateRecordPreset(ctx context.Context, in *UpdateRecordPresetRequest, opts ...grpc.CallOption) (*RecordPreset, error)
+	DeleteRecordPreset(ctx context.Context, in *DeleteRecordPresetRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	PreviewRecordTypeChange(ctx context.Context, in *PreviewRecordTypeChangeRequest, opts ...grpc.CallOption) (*RecordTypeChangePreview, error)
 	ChangeRecordType(ctx context.Context, in *ChangeRecordTypeRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
 	PreviewRecordMove(ctx context.Context, in *PreviewRecordMoveRequest, opts ...grpc.CallOption) (*RecordMovePreview, error)
@@ -354,6 +364,56 @@ func (c *businessRecordsAPIClient) CopyRecord(ctx context.Context, in *CopyRecor
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CopyRecordResult)
 	err := c.cc.Invoke(ctx, BusinessRecordsAPI_CopyRecord_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) ListRecordPresets(ctx context.Context, in *ListRecordPresetsRequest, opts ...grpc.CallOption) (*RecordPresetPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordPresetPage)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_ListRecordPresets_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) GetRecordPreset(ctx context.Context, in *GetRecordPresetRequest, opts ...grpc.CallOption) (*RecordPreset, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordPreset)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_GetRecordPreset_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) CreateRecordPreset(ctx context.Context, in *CreateRecordPresetRequest, opts ...grpc.CallOption) (*RecordPreset, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordPreset)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_CreateRecordPreset_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) UpdateRecordPreset(ctx context.Context, in *UpdateRecordPresetRequest, opts ...grpc.CallOption) (*RecordPreset, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordPreset)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_UpdateRecordPreset_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) DeleteRecordPreset(ctx context.Context, in *DeleteRecordPresetRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_DeleteRecordPreset_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

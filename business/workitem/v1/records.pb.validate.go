@@ -339,3 +339,43 @@ func (x *MoveRecordRequest) Validate() error {
 func (x *MoveRecordRequest) ValidateAll() error {
 	return sdk.Validate(x, true, true)
 }
+
+func (x *ListRecordPresetsRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *ListRecordPresetsRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *GetRecordPresetRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *GetRecordPresetRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *CreateRecordPresetRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *CreateRecordPresetRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *UpdateRecordPresetRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *UpdateRecordPresetRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *DeleteRecordPresetRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *DeleteRecordPresetRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}

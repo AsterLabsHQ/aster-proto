@@ -421,3 +421,17 @@ func ValidateRecordMoveStaysBehind(x *RecordMoveStaysBehind) error {
 }
 
 func ValidateRecordMovePreview(x *RecordMovePreview) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordPresetSummary(x *RecordPresetSummary) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordPreset(x *RecordPreset) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordPresetPage(x *RecordPresetPage) error { return sdk.Validate(x, false, true) }
+
+func ValidateCreateRecordPresetInput(x *CreateRecordPresetInput) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateUpdateRecordPresetInput(x *UpdateRecordPresetInput) error {
+	return sdk.Validate(x, false, true)
+}

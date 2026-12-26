@@ -7599,6 +7599,7 @@ type CreateRecord struct {
 	OwnerId                                 *string                                                       `protobuf:"bytes,19,opt,name=ownerId,proto3,oneof" json:"ownerId,omitempty"`
 	OwnerNodeId                             *string                                                       `protobuf:"bytes,20,opt,name=ownerNodeId,proto3,oneof" json:"ownerNodeId,omitempty"`
 	AssigneeIds                             []*v1.Id                                                      `protobuf:"bytes,21,rep,name=assigneeIds,proto3" json:"assigneeIds,omitempty"`
+	PresetId                                *string                                                       `protobuf:"bytes,22,opt,name=presetId,proto3,oneof" json:"presetId,omitempty"`
 	unknownFields                           protoimpl.UnknownFields
 	sizeCache                               protoimpl.SizeCache
 }
@@ -7778,6 +7779,13 @@ func (x *CreateRecord) GetAssigneeIds() []*v1.Id {
 		return x.AssigneeIds
 	}
 	return nil
+}
+
+func (x *CreateRecord) GetPresetId() string {
+	if x != nil && x.PresetId != nil {
+		return *x.PresetId
+	}
+	return ""
 }
 
 type CreateRecordInitialLink struct {
@@ -12645,15 +12653,15 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"nextCursor\x18\x02 \x01(\tB\x17\xd2\xf3\x18\x13\"\x11{\"maxLength\":512}H\x00R\n" +
 	"nextCursor\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\r\n" +
-	"\v_nextCursor\"\xda)\n" +
+	"\v_nextCursor\"\xd3,\n" +
 	"\fCreateRecord\x12'\n" +
 	"\x06typeId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x06typeId\x88\x01\x01\x12\xb4\x01\n" +
 	"\x0ebusinessLineId\x18\x02 \x01(\tB\x86\x01\xd2\xf3\x18\x81\x01\x1a{Assign an effectively active business line from the project's space. Omit to apply the configured creation default, if any.b\x02IdH\x01R\x0ebusinessLineId\x88\x01\x01\x12\xbb\x01\n" +
 	"\x17skipBusinessLineDefault\x18\x03 \x01(\bB|\xd2\xf3\x18x\x1avSet true to choose no line on a visible field with a configured default. The policy still enforces required selection.H\x02R\x17skipBusinessLineDefault\x88\x01\x01\x12\xf2\x02\n" +
 	"%expectedBusinessLineDirectoryRevision\x18\x04 \x01(\x03B\x96\x02\xd2\xf3\x18\x91\x02\x1a\xef\x01Require the previewed directory revision for an explicit line or a configured business line form. A changed revision returns 409 stale_business_line_directory_revision. A successful idempotent replay returns the authorized original result.b\x1dBusinessLineDirectoryRevisionH\x03R%expectedBusinessLineDirectoryRevision\x88\x01\x01\x12\xd2\x01\n" +
-	"\x16expectedConfigRevision\x18\x05 \x01(\x03B\x94\x01\xd2\xf3\x18\x8f\x01\x1a\x82\x01Optional form configuration revision required for a new execution. Matching idempotent retries return the prior authorized result.b\bRevisionH\x04R\x16expectedConfigRevision\x88\x01\x01\x12o\n" +
-	"\x05title\x18\x06 \x01(\tBT\xd2\xf3\x18P\b\x02\x1a+Leading and trailing whitespace is trimmed.\"\x1f{\"minLength\":1,\"maxLength\":200}H\x05R\x05title\x88\x01\x01\x12\xa9\x01\n" +
+	"\x16expectedConfigRevision\x18\x05 \x01(\x03B\x94\x01\xd2\xf3\x18\x8f\x01\x1a\x82\x01Optional form configuration revision required for a new execution. Matching idempotent retries return the prior authorized result.b\bRevisionH\x04R\x16expectedConfigRevision\x88\x01\x01\x12\x95\x01\n" +
+	"\x05title\x18\x06 \x01(\tBz\xd2\xf3\x18v\x1aSLeading and trailing whitespace is trimmed. Can be omitted when presetId gives one.\"\x1f{\"minLength\":1,\"maxLength\":200}H\x05R\x05title\x88\x01\x01\x12\xa9\x01\n" +
 	"\x06values\x18\a \x03(\v2+.aster.workitem.v1.CreateRecord.ValuesEntryBd\xd2\xf3\x18`\x1a^Values keyed by field ID. For space-backed records, null suppresses an optional field default.R\x06values\x12\xca\x01\n" +
 	"\n" +
 	"workflowId\x18\b \x01(\tB\xa4\x01\xd2\xf3\x18\x9f\x01\x1a\x98\x01Explicit workflow allowed by the published type. Omit to evaluate creation rules on effective field values and the selected business line's routing key.b\x02IdH\x06R\n" +
@@ -12673,7 +12681,9 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"WorkItemIdH\n" +
 	"R\aownerId\x88\x01\x01\x12\xa4\x01\n" +
 	"\vownerNodeId\x18\x14 \x01(\tB}\xd2\xf3\x18y\x1asOptional human node of the active parent work item. Requires ownerId and authorization to manage that node's tasks.b\x02IdH\vR\vownerNodeId\x88\x01\x01\x12x\n" +
-	"\vassigneeIds\x18\x15 \x03(\v2\x13.aster.common.v1.IdBA\xd2\xf3\x18=\x1a*Project members assigned to the work item.\"\x0f{\"maxItems\":50}R\vassigneeIds\x1a\x98\x01\n" +
+	"\vassigneeIds\x18\x15 \x03(\v2\x13.aster.common.v1.IdBA\xd2\xf3\x18=\x1a*Project members assigned to the work item.\"\x0f{\"maxItems\":50}R\vassigneeIds\x12\x87\x02\n" +
+	"\bpresetId\x18\x16 \x01(\tB\xe5\x01\xd2\xf3\x18\xe0\x01\x1a\xd1\x01Start from this preset of the same type. Values in the request win, then those of the preset, then the defaults. Values that are no longer valid or that the caller may not write are left out. For members only.b\n" +
+	"WorkItemIdH\fR\bpresetId\x88\x01\x01\x1a\x98\x01\n" +
 	"$CrossSpaceFieldValuesEntryValueValue\x12h\n" +
 	"\x05value\x18\x01 \x03(\v2(.aster.workitem.v1.CrossSpaceFieldTargetB(\xd2\xf3\x18$\"\"{\"maxItems\":40,\"uniqueItems\":true}R\x05value:\x06\xca\xf3\x18\x02\x10\x01\x1a^\n" +
 	"\vValuesEntry\x12\x10\n" +
@@ -12681,7 +12691,7 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\v2#.aster.common.v1.NullableFieldValueR\x05value:\x028\x01\x1a\x8e\x01\n" +
 	"\x1aCrossSpaceFieldValuesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12Z\n" +
-	"\x05value\x18\x02 \x01(\v2D.aster.workitem.v1.CreateRecord.CrossSpaceFieldValuesEntryValueValueR\x05value:\x028\x01:\xd7\x02\xca\xf3\x18\xd2\x02\b\x01*\xcd\x02{\"additionalProperties\":false,\"dependentRequired\":{\"ownerNodeId\":[\"ownerId\"],\"crossSpaceRelatedView\":[\"expectedConfigRevision\"]},\"not\":{\"required\":[\"workflowId\",\"expectedWorkflowId\"]},\"if\":{\"required\":[\"skipBusinessLineDefault\"],\"properties\":{\"skipBusinessLineDefault\":{\"const\":true}}},\"then\":{\"not\":{\"required\":[\"businessLineId\"]}}}B\t\n" +
+	"\x05value\x18\x02 \x01(\v2D.aster.workitem.v1.CreateRecord.CrossSpaceFieldValuesEntryValueValueR\x05value:\x028\x01:\x92\x03\xca\xf3\x18\x8d\x03\b\x01*\x88\x03{\"additionalProperties\":false,\"anyOf\":[{\"required\":[\"title\"]},{\"required\":[\"presetId\"]}],\"dependentRequired\":{\"ownerNodeId\":[\"ownerId\"],\"crossSpaceRelatedView\":[\"expectedConfigRevision\"]},\"not\":{\"required\":[\"workflowId\",\"expectedWorkflowId\"]},\"if\":{\"required\":[\"skipBusinessLineDefault\"],\"properties\":{\"skipBusinessLineDefault\":{\"const\":true}}},\"then\":{\"not\":{\"required\":[\"businessLineId\"]}}}B\t\n" +
 	"\a_typeIdB\x11\n" +
 	"\x0f_businessLineIdB\x1a\n" +
 	"\x18_skipBusinessLineDefaultB(\n" +
@@ -12694,7 +12704,8 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"(_expectedCrossSpaceFieldBindingsRevisionB\n" +
 	"\n" +
 	"\b_ownerIdB\x0e\n" +
-	"\f_ownerNodeId\"\xdd\t\n" +
+	"\f_ownerNodeIdB\v\n" +
+	"\t_presetId\"\xdd\t\n" +
 	"\x17CreateRecordInitialLink\x12/\n" +
 	"\n" +
 	"relationId\x18\x01 \x01(\tB\n" +

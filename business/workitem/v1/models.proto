@@ -1912,3 +1912,60 @@ message RecordMovePreview {
   RecordMoveStaysBehind staysBehind = 9 [(aster.common.v1.member) = { required: 7 description: "What only the original keeps." }];
   repeated aster.common.v1.ConfigurationIssue blockers = 10 [(aster.common.v1.member) = { required: 8 description: "Why the move is blocked." }];
 }
+
+message RecordPresetSummary {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string typeId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string name = 3 [(aster.common.v1.member) = { required: 3 description: "Unique among the presets of the type." rules: "{\"minLength\":1,\"maxLength\":100}" }];
+  optional string description = 4 [(aster.common.v1.member) = { rules: "{\"maxLength\":1000}" }];
+  optional string title = 5 [(aster.common.v1.member) = { description: "Title of new items when the request has none." rules: "{\"maxLength\":200}" }];
+  optional int64 revision = 6 [(aster.common.v1.member) = { required: 4 alias: "Revision" }];
+  optional string createdBy = 7 [(aster.common.v1.member) = { required: 5 alias: "Id" }];
+  optional string createdAt = 8 [(aster.common.v1.member) = { required: 6 rules: "{\"format\":\"date-time\"}" }];
+  optional string updatedAt = 9 [(aster.common.v1.member) = { required: 7 rules: "{\"format\":\"date-time\"}" }];
+}
+
+message RecordPreset {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string typeId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string name = 3 [(aster.common.v1.member) = { required: 3 description: "Unique among the presets of the type." rules: "{\"minLength\":1,\"maxLength\":100}" }];
+  optional string description = 4 [(aster.common.v1.member) = { rules: "{\"maxLength\":1000}" }];
+  optional string title = 5 [(aster.common.v1.member) = { description: "Title of new items when the request has none." rules: "{\"maxLength\":200}" }];
+  optional int64 revision = 6 [(aster.common.v1.member) = { required: 4 alias: "Revision" }];
+  optional string createdBy = 7 [(aster.common.v1.member) = { required: 5 alias: "Id" }];
+  optional string createdAt = 8 [(aster.common.v1.member) = { required: 6 rules: "{\"format\":\"date-time\"}" }];
+  optional string updatedAt = 9 [(aster.common.v1.member) = { required: 7 rules: "{\"format\":\"date-time\"}" }];
+  map<string, aster.common.v1.FieldValue> values = 10 [(aster.common.v1.member) = { required: 8 description: "Start values by field ID. Fields that the caller cannot read are left out." rules: "{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
+}
+
+message RecordPresetPage {
+  option (aster.common.v1.model) = { component: true };
+
+  repeated RecordPresetSummary items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":100}" }];
+  optional string nextCursor = 2 [(aster.common.v1.member) = { rules: "{\"maxLength\":1024}" }];
+}
+
+message CreateRecordPresetInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"typeId\"],\"not\":{\"required\":[\"sourceRecordId\"]}},{\"required\":[\"sourceRecordId\"],\"not\":{\"anyOf\":[{\"required\":[\"typeId\"]},{\"required\":[\"title\"]},{\"required\":[\"values\"]}]}}]}" };
+
+  optional string typeId = 1 [(aster.common.v1.member) = { alias: "Id" }];
+  optional string sourceRecordId = 2 [(aster.common.v1.member) = { description: "Take the title and the values from this item, as copyRecord does." alias: "WorkItemId" }];
+  optional string name = 3 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":1,\"maxLength\":100}" }];
+  optional string description = 4 [(aster.common.v1.member) = { rules: "{\"maxLength\":1000}" }];
+  optional string title = 5 [(aster.common.v1.member) = { rules: "{\"maxLength\":200}" }];
+  map<string, aster.common.v1.FieldValue> values = 6 [(aster.common.v1.member) = { description: "Files and formulas cannot be stored." rules: "{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
+}
+
+message UpdateRecordPresetInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"minProperties\":2}" };
+
+  optional int64 revision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
+  optional string name = 2 [(aster.common.v1.member) = { rules: "{\"minLength\":1,\"maxLength\":100}" }];
+  optional string description = 3 [(aster.common.v1.member) = { rules: "{\"maxLength\":1000}" }];
+  optional string title = 4 [(aster.common.v1.member) = { rules: "{\"maxLength\":200}" }];
+  map<string, aster.common.v1.FieldValue> values = 5 [(aster.common.v1.member) = { description: "Replaces all values that the caller can read. Values of other fields stay." rules: "{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
+}

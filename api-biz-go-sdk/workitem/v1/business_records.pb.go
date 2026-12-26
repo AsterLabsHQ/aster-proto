@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/records.proto sha256: e983f555c9fc5e18d109929a3ab8cf0b278b3dc5e5ae74b20111351cd7839e48
+// business/workitem/v1/records.proto sha256: f919572dd2c64fb4a10973c071c3161fba9560ab303e6fcdd85e9612a1fa7308
 // source: api-biz-go-sdk/workitem/v1/business_records.proto
 
 package workitemv1
@@ -85,6 +85,11 @@ type UpdateRecordFieldGroupRequest = v1.UpdateRecordFieldGroupRequest
 type QueryRecordHistoryRequest = v1.QueryRecordHistoryRequest
 type PreviewRecordMoveRequest = v1.PreviewRecordMoveRequest
 type MoveRecordRequest = v1.MoveRecordRequest
+type ListRecordPresetsRequest = v1.ListRecordPresetsRequest
+type GetRecordPresetRequest = v1.GetRecordPresetRequest
+type CreateRecordPresetRequest = v1.CreateRecordPresetRequest
+type UpdateRecordPresetRequest = v1.UpdateRecordPresetRequest
+type DeleteRecordPresetRequest = v1.DeleteRecordPresetRequest
 type ReplaceProjectRoleDefaultBindingsRequest_BodyValue = v1.ReplaceProjectRoleDefaultBindingsRequest_BodyValue
 
 var File_api_biz_go_sdk_workitem_v1_business_records_proto protoreflect.FileDescriptor
