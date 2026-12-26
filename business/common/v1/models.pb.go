@@ -11266,6 +11266,8 @@ type ProjectForm_FieldsItemValue struct {
 	FieldId       *string                  `protobuf:"bytes,1,opt,name=fieldId,proto3,oneof" json:"fieldId,omitempty"`
 	Required      *bool                    `protobuf:"varint,2,opt,name=required,proto3,oneof" json:"required,omitempty"`
 	RequiredWhen  *v1.ProjectFormCondition `protobuf:"bytes,3,opt,name=requiredWhen,proto3" json:"requiredWhen,omitempty"`
+	VisibleWhen   *v1.ProjectFormCondition `protobuf:"bytes,4,opt,name=visibleWhen,proto3" json:"visibleWhen,omitempty"`
+	ReadOnlyWhen  *v1.ProjectFormCondition `protobuf:"bytes,5,opt,name=readOnlyWhen,proto3" json:"readOnlyWhen,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -11317,6 +11319,20 @@ func (x *ProjectForm_FieldsItemValue) GetRequired() bool {
 func (x *ProjectForm_FieldsItemValue) GetRequiredWhen() *v1.ProjectFormCondition {
 	if x != nil {
 		return x.RequiredWhen
+	}
+	return nil
+}
+
+func (x *ProjectForm_FieldsItemValue) GetVisibleWhen() *v1.ProjectFormCondition {
+	if x != nil {
+		return x.VisibleWhen
+	}
+	return nil
+}
+
+func (x *ProjectForm_FieldsItemValue) GetReadOnlyWhen() *v1.ProjectFormCondition {
+	if x != nil {
+		return x.ReadOnlyWhen
 	}
 	return nil
 }
@@ -13434,8 +13450,7 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\x06formId\x18\x04 \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x02R\x06formId\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\a\n" +
 	"\x05_fromB\x05\n" +
 	"\x03_toB\t\n" +
-	"\a_formId\"\xfa\n" +
-	"\n" +
+	"\a_formId\"\xa1\x11\n" +
 	"\vProjectForm\x12\x1f\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x02id\x88\x01\x01\x12!\n" +
@@ -13447,12 +13462,14 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\acontext\x18\x05 \x01(\x0e2(.aster.common.v1.ProjectForm.ContextKindB\x06\xd2\xf3\x18\x02\b\x05H\x04R\acontext\x88\x01\x01\x12\xd0\x01\n" +
 	"\x0frequiredRoleIds\x18\x06 \x03(\v2\x13.aster.common.v1.IdB\x90\x01\xd2\xf3\x18\x8b\x01\x1aeRoles that must have at least one assigned member when creating an item. Supported by creation forms.\"\"{\"maxItems\":80,\"uniqueItems\":true}R\x0frequiredRoleIds\x12]\n" +
 	"\x06fields\x18\a \x03(\v2,.aster.common.v1.ProjectForm.FieldsItemValueB\x17\xd2\xf3\x18\x13\b\x06\"\x0f{\"maxItems\":80}R\x06fields\x12\xf5\x01\n" +
-	"\fdetailLayout\x18\b \x01(\v2$.aster.common.v1.ProjectDetailLayoutB\xaa\x01\xd2\xf3\x18\xa5\x01\x1a\xa2\x01Optional layout for a detail form. Groups reference only the form's fields, and each field occurs exactly once across all tabs. Omit to use the flat field layout.R\fdetailLayout\x1a\x80\x02\n" +
+	"\fdetailLayout\x18\b \x01(\v2$.aster.common.v1.ProjectDetailLayoutB\xaa\x01\xd2\xf3\x18\xa5\x01\x1a\xa2\x01Optional layout for a detail form. Groups reference only the form's fields, and each field occurs exactly once across all tabs. Omit to use the flat field layout.R\fdetailLayout\x1a\xa7\b\n" +
 	"\x0fFieldsItemValue\x12)\n" +
 	"\afieldId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\afieldId\x88\x01\x01\x128\n" +
 	"\brequired\x18\x02 \x01(\bB\x17\xd2\xf3\x18\x13\"\x11{\"default\":false}H\x01R\brequired\x88\x01\x01\x12I\n" +
-	"\frequiredWhen\x18\x03 \x01(\v2%.aster.common.v1.ProjectFormConditionR\frequiredWhen:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\n" +
+	"\frequiredWhen\x18\x03 \x01(\v2%.aster.common.v1.ProjectFormConditionR\frequiredWhen\x12\xdd\x02\n" +
+	"\vvisibleWhen\x18\x04 \x01(\v2%.aster.common.v1.ProjectFormConditionB\x93\x02\xd2\xf3\x18\x8e\x02\x1a\x8b\x02On creation and detail forms, show the field only when this condition matches. A hidden field is never required, even if required by the type. Stored values remain available to authorized readers and reappear when shown. Form visibility does not change access rights.R\vvisibleWhen\x12\xc4\x03\n" +
+	"\freadOnlyWhen\x18\x05 \x01(\v2%.aster.common.v1.ProjectFormConditionB\xf8\x02\xd2\xf3\x18\xf3\x02\x1a\xf0\x02On creation and detail forms, prevent changes when this condition matches. Evaluate field conditions against the values after the proposed edits, including creation defaults. Like requiredWhen, both rules reference another publicly readable Boolean or single-select field bound to this type. The visibleWhen and readOnlyWhen conditions of a form must not form a cycle.R\freadOnlyWhen:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\n" +
 	"\n" +
 	"\b_fieldIdB\v\n" +
 	"\t_required\"\x8e\x01\n" +
@@ -14766,38 +14783,40 @@ var file_business_common_v1_models_proto_depIdxs = []int32{
 	183, // 253: aster.common.v1.ProjectNodeFlow.PlanDraftPermissionsValue.publishRoleIds:type_name -> aster.common.v1.Id
 	155, // 254: aster.common.v1.ProjectNodeEdge.ConditionValue.equals:type_name -> aster.common.v1.ProjectNodeEdge.ConditionValue.EqualsValue
 	196, // 255: aster.common.v1.ProjectForm.FieldsItemValue.requiredWhen:type_name -> aster.common.v1.ProjectFormCondition
-	93,  // 256: aster.common.v1.ProjectDetailRelatedViewRecordFilter.AllValue.all:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter
-	93,  // 257: aster.common.v1.ProjectDetailRelatedViewRecordFilter.AnyValue.any:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter
-	94,  // 258: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AllValue.all:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter
-	94,  // 259: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AnyValue.any:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter
-	24,  // 260: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.FieldKeyValue.fieldKind:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.FieldKeyValue.FieldKindKind
-	222, // 261: aster.common.v1.ProjectDetailMetricChart.QueryValue.panoramaMetricQueryInput:type_name -> aster.common.v1.PanoramaMetricQueryInput
-	33,  // 262: aster.common.v1.ProjectViewScheduleNodeFilter.StatusesItemValue.value:type_name -> aster.common.v1.ProjectViewScheduleNodeFilter.StatusesItemValue.ValueKind
-	119, // 263: aster.common.v1.ProjectPlanDeliverables.Fields2Value.generate:type_name -> aster.common.v1.ProjectPlanDeliverableGeneration
-	119, // 264: aster.common.v1.ProjectReviewElementPlanGeneration.GenerateItemValue.projectPlanDeliverableGeneration:type_name -> aster.common.v1.ProjectPlanDeliverableGeneration
-	121, // 265: aster.common.v1.ProjectReviewElementPlanGeneration.GenerateItemValue.projectReviewElementBinding:type_name -> aster.common.v1.ProjectReviewElementBinding
-	123, // 266: aster.common.v1.ProjectReviewElementBinding.OverridesValue.conditions:type_name -> aster.common.v1.ProjectReviewElementGenerationConditions
-	183, // 267: aster.common.v1.ProjectReviewElementGenerationSettings.ConclusionNodeIdValue.id:type_name -> aster.common.v1.Id
-	204, // 268: aster.common.v1.ProjectReviewElementGenerationSettings.ValuesEntry.value:type_name -> aster.common.v1.FieldValue
-	177, // 269: aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue.equals:type_name -> aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue.EqualsValue
-	180, // 270: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.linkedRoleRevisions:type_name -> aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.LinkedRoleRevisionsEntry
-	40,  // 271: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.state:type_name -> aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.StateKind
-	183, // 272: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.confirmedMemberIds:type_name -> aster.common.v1.Id
-	41,  // 273: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.assigneeMode:type_name -> aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.AssigneeModeKind
-	183, // 274: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.assigneeIds:type_name -> aster.common.v1.Id
-	183, // 275: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.editableAssigneeRoleIds:type_name -> aster.common.v1.Id
-	183, // 276: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.assignableMemberIds:type_name -> aster.common.v1.Id
-	183, // 277: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.returnTargetNodeIds:type_name -> aster.common.v1.Id
-	183, // 278: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.submitFieldIds:type_name -> aster.common.v1.Id
-	78,  // 279: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.conclusion:type_name -> aster.common.v1.RecordNodeConclusion
-	130, // 280: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.submission:type_name -> aster.common.v1.RecordNodeSubmission
-	223, // 281: aster.common.v1.RecordNodeFlowSnapshot.FormsEntry.value:type_name -> aster.common.v1.RecordTransitionForm
-	129, // 282: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.LinkedRoleRevisionsEntry.value:type_name -> aster.common.v1.RecordNodeRevision
-	283, // [283:283] is the sub-list for method output_type
-	283, // [283:283] is the sub-list for method input_type
-	283, // [283:283] is the sub-list for extension type_name
-	283, // [283:283] is the sub-list for extension extendee
-	0,   // [0:283] is the sub-list for field type_name
+	196, // 256: aster.common.v1.ProjectForm.FieldsItemValue.visibleWhen:type_name -> aster.common.v1.ProjectFormCondition
+	196, // 257: aster.common.v1.ProjectForm.FieldsItemValue.readOnlyWhen:type_name -> aster.common.v1.ProjectFormCondition
+	93,  // 258: aster.common.v1.ProjectDetailRelatedViewRecordFilter.AllValue.all:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter
+	93,  // 259: aster.common.v1.ProjectDetailRelatedViewRecordFilter.AnyValue.any:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter
+	94,  // 260: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AllValue.all:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter
+	94,  // 261: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AnyValue.any:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter
+	24,  // 262: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.FieldKeyValue.fieldKind:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.FieldKeyValue.FieldKindKind
+	222, // 263: aster.common.v1.ProjectDetailMetricChart.QueryValue.panoramaMetricQueryInput:type_name -> aster.common.v1.PanoramaMetricQueryInput
+	33,  // 264: aster.common.v1.ProjectViewScheduleNodeFilter.StatusesItemValue.value:type_name -> aster.common.v1.ProjectViewScheduleNodeFilter.StatusesItemValue.ValueKind
+	119, // 265: aster.common.v1.ProjectPlanDeliverables.Fields2Value.generate:type_name -> aster.common.v1.ProjectPlanDeliverableGeneration
+	119, // 266: aster.common.v1.ProjectReviewElementPlanGeneration.GenerateItemValue.projectPlanDeliverableGeneration:type_name -> aster.common.v1.ProjectPlanDeliverableGeneration
+	121, // 267: aster.common.v1.ProjectReviewElementPlanGeneration.GenerateItemValue.projectReviewElementBinding:type_name -> aster.common.v1.ProjectReviewElementBinding
+	123, // 268: aster.common.v1.ProjectReviewElementBinding.OverridesValue.conditions:type_name -> aster.common.v1.ProjectReviewElementGenerationConditions
+	183, // 269: aster.common.v1.ProjectReviewElementGenerationSettings.ConclusionNodeIdValue.id:type_name -> aster.common.v1.Id
+	204, // 270: aster.common.v1.ProjectReviewElementGenerationSettings.ValuesEntry.value:type_name -> aster.common.v1.FieldValue
+	177, // 271: aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue.equals:type_name -> aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue.EqualsValue
+	180, // 272: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.linkedRoleRevisions:type_name -> aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.LinkedRoleRevisionsEntry
+	40,  // 273: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.state:type_name -> aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.StateKind
+	183, // 274: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.confirmedMemberIds:type_name -> aster.common.v1.Id
+	41,  // 275: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.assigneeMode:type_name -> aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.AssigneeModeKind
+	183, // 276: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.assigneeIds:type_name -> aster.common.v1.Id
+	183, // 277: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.editableAssigneeRoleIds:type_name -> aster.common.v1.Id
+	183, // 278: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.assignableMemberIds:type_name -> aster.common.v1.Id
+	183, // 279: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.returnTargetNodeIds:type_name -> aster.common.v1.Id
+	183, // 280: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.submitFieldIds:type_name -> aster.common.v1.Id
+	78,  // 281: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.conclusion:type_name -> aster.common.v1.RecordNodeConclusion
+	130, // 282: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.submission:type_name -> aster.common.v1.RecordNodeSubmission
+	223, // 283: aster.common.v1.RecordNodeFlowSnapshot.FormsEntry.value:type_name -> aster.common.v1.RecordTransitionForm
+	129, // 284: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.LinkedRoleRevisionsEntry.value:type_name -> aster.common.v1.RecordNodeRevision
+	285, // [285:285] is the sub-list for method output_type
+	285, // [285:285] is the sub-list for method input_type
+	285, // [285:285] is the sub-list for extension type_name
+	285, // [285:285] is the sub-list for extension extendee
+	0,   // [0:285] is the sub-list for field type_name
 }
 
 func init() { file_business_common_v1_models_proto_init() }

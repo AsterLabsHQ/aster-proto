@@ -140,6 +140,12 @@ func ValidateRecordBatchRejectionList(x *RecordBatchRejectionList) error {
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateMemberHandoverInput(x *MemberHandoverInput) error { return sdk.Validate(x, false, true) }
+
+func ValidateMemberHandoverPreview(x *MemberHandoverPreview) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateRecordExport(x *RecordExport) error { return sdk.Validate(x, false, true) }
 
 func ValidateRecordExportList(x *RecordExportList) error { return sdk.Validate(x, false, true) }

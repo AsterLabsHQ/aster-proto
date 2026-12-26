@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/records.proto sha256: 499493e33e77d0037cb3ab86f934e293ba4866b34e40732199aeae2a5d33caf9
+// business/workitem/v1/records.proto sha256: 6d1097c9223a69a00f377f6d7c1dda523a84eb368a8f0d707609d68c95a72ece
 // source: api-biz-go-sdk/workitem/v1/business_records.proto
 
 package workitemv1
@@ -60,6 +60,8 @@ type ListRecordBatchesRequest = v1.ListRecordBatchesRequest
 type GetRecordBatchRequest = v1.GetRecordBatchRequest
 type ListRecordBatchRejectionsRequest = v1.ListRecordBatchRejectionsRequest
 type CancelRecordBatchRequest = v1.CancelRecordBatchRequest
+type PreviewMemberHandoverRequest = v1.PreviewMemberHandoverRequest
+type CreateMemberHandoverRequest = v1.CreateMemberHandoverRequest
 type PreviewRecordWorkflowMigrationRequest = v1.PreviewRecordWorkflowMigrationRequest
 type ApplyRecordWorkflowMigrationRequest = v1.ApplyRecordWorkflowMigrationRequest
 type DeleteRecordRequest = v1.DeleteRecordRequest
