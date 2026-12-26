@@ -12363,15 +12363,15 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\b_message:]\xca\xf3\x18Y\b\x01*U{\"if\":{\"properties\":{\"canApply\":{\"const\":true}}},\"then\":{\"required\":[\"previewHash\"]}}B\x11\n" +
 	"\x0f_configRevisionB\v\n" +
 	"\t_canApplyB\x0e\n" +
-	"\f_previewHash\"\xbd\x0e\n" +
+	"\f_previewHash\"\xd9\x0e\n" +
 	"\x11RecordExportInput\x12E\n" +
 	"\x05query\x18\x01 \x01(\v2/.aster.workitem.v1.RecordExportInput.QueryValueR\x05query\x12r\n" +
 	"\trecordIds\x18\x02 \x03(\v2\x1b.aster.common.v1.WorkItemIdB7\xd2\xf3\x183\"1{\"minItems\":1,\"maxItems\":5000,\"uniqueItems\":true}R\trecordIds\x12\xa7\x01\n" +
-	"\x0fomitUnavailable\x18\x03 \x01(\bBx\xd2\xf3\x18t\x1arWith recordIds, omit unavailable or unauthorized items. The default fails if any selected item cannot be exported.H\x00R\x0fomitUnavailable\x88\x01\x01\x12\xc3\x03\n" +
-	"\acolumns\x18\x04 \x03(\v2\x13.aster.common.v1.IdB\x93\x03\xd2\xf3\x18\x8e\x03\x1a\xda\x02Columns in export order. Built-in columns include __id, __code (display code), __title, __type, __status, __parent, __assignees and __schedule. Relation columns use __relation.<relationId> or __relation_reverse.<relationId>. Other columns are custom field IDs. Omit columns for __title only, or for __id, __code and __title in an importable file.\"/{\"minItems\":1,\"maxItems\":84,\"uniqueItems\":true}R\acolumns\x12z\n" +
-	"\x06format\x18\x05 \x01(\x0e2/.aster.workitem.v1.RecordExportInput.FormatKindB,\xd2\xf3\x18(\x1a\x13Export file format.\"\x11{\"default\":\"csv\"}H\x01R\x06format\x88\x01\x01\x12\xa3\x02\n" +
+	"\x0fomitUnavailable\x18\x03 \x01(\bBx\xd2\xf3\x18t\x1arWith recordIds, omit unavailable or unauthorized items. The default fails if any selected item cannot be exported.H\x00R\x0fomitUnavailable\x88\x01\x01\x12\xb9\x03\n" +
+	"\acolumns\x18\x04 \x03(\v2\x13.aster.common.v1.IdB\x89\x03\xd2\xf3\x18\x84\x03\x1a\xd0\x02Columns in export order. Built-in columns include __id, __code (display code), __title, __type, __status, __parent, __assignees and __schedule. Relation columns use __relation.<relationId> or __relation_reverse.<relationId>. Other columns are custom field IDs. Omit columns for __title only. A file for mode update needs __id or __code.\"/{\"minItems\":1,\"maxItems\":84,\"uniqueItems\":true}R\acolumns\x12z\n" +
+	"\x06format\x18\x05 \x01(\x0e2/.aster.workitem.v1.RecordExportInput.FormatKindB,\xd2\xf3\x18(\x1a\x13Export file format.\"\x11{\"default\":\"csv\"}H\x01R\x06format\x88\x01\x01\x12\xc9\x02\n" +
 	"\n" +
-	"importable\x18\x06 \x01(\bB\xfd\x01\xd2\xf3\x18\xf8\x01\x1a\xe2\x01When true, writes row 1 as field IDs, row 2 as display names, and formats multi-values, schedules and date ranges so the exported file can be imported again: as new work items, or with mode update as changes of the same items.\"\x11{\"default\":false}H\x02R\n" +
+	"importable\x18\x06 \x01(\bB\xa3\x02\xd2\xf3\x18\x9e\x02\x1a\x88\x02When true, writes row 1 as field IDs, row 2 as display names, and formats multi-values, schedules and date ranges so the exported file can be imported again: as new work items, or with mode update as changes of the same items when it has the column __id or __code.\"\x11{\"default\":false}H\x02R\n" +
 	"importable\x88\x01\x01\x1a\xc9\x02\n" +
 	"\n" +
 	"QueryValue\x12W\n" +
