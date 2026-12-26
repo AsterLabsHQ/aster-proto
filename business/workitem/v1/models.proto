@@ -1865,6 +1865,22 @@ message SprintReport {
   SprintScopeTotals completed = 5 [(aster.common.v1.member) = { required: 5 }];
   SprintScopeTotals incomplete = 6 [(aster.common.v1.member) = { required: 6 }];
   repeated SprintReportItem items = 7 [(aster.common.v1.member) = { required: 7 rules: "{\"maxItems\":1000}" }];
+  repeated SprintReportDay dailyTrend = 8 [(aster.common.v1.member) = { description: "One entry per local day from the start through today or completion. Empty for a planned sprint. The starting count is committed.itemCount." }];
+  optional string currentThrough = 9 [(aster.common.v1.member) = { description: "Time covered by the status projection, capped at the end of the report. Null before the sprint starts or the initial backfill finishes." nullable: true rules: "{\"format\":\"date-time\"}" }];
+  optional string timeZone = 10 [(aster.common.v1.member) = { description: "Time zone of the space used for dailyTrend." }];
+  optional bool historyComplete = 11 [(aster.common.v1.member) = { description: "False if status history is missing, delayed or inferred." }];
+}
+
+message SprintReportDay {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string date = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"date\"}" }];
+  optional int64 inScope = 2 [(aster.common.v1.member) = { required: 2 description: "Items in the sprint at the end of the day, including terminated items." rules: "{\"minimum\":0}" }];
+  optional int64 done = 3 [(aster.common.v1.member) = { description: "Items in the done category at the snapshot. Reopened items leave this count." rules: "{\"minimum\":0}" }];
+  optional int64 terminated = 4 [(aster.common.v1.member) = { description: "Items terminated at the snapshot. Resumed items leave this count." rules: "{\"minimum\":0}" }];
+  optional int64 remaining = 5 [(aster.common.v1.member) = { description: "Items in scope minus done and terminated items." rules: "{\"minimum\":0}" }];
+  optional int64 added = 6 [(aster.common.v1.member) = { required: 3 description: "Entries after the sprint started, counting every return." rules: "{\"minimum\":0}" }];
+  optional int64 removed = 7 [(aster.common.v1.member) = { required: 4 description: "Exits during the day, including repeated exits." rules: "{\"minimum\":0}" }];
 }
 
 message MoveSprintItemsInput {

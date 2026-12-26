@@ -25,6 +25,12 @@ const (
 	BusinessProjectsAPI_GetProjectLifecycle_FullMethodName          = "/aster.project.v1.ProjectsAPI/GetProjectLifecycle"
 	BusinessProjectsAPI_GetProjectSettings_FullMethodName           = "/aster.project.v1.ProjectsAPI/GetProjectSettings"
 	BusinessProjectsAPI_UpdateProjectSettings_FullMethodName        = "/aster.project.v1.ProjectsAPI/UpdateProjectSettings"
+	BusinessProjectsAPI_ListProjectAccessRequests_FullMethodName    = "/aster.project.v1.ProjectsAPI/ListProjectAccessRequests"
+	BusinessProjectsAPI_SubmitProjectAccessRequest_FullMethodName   = "/aster.project.v1.ProjectsAPI/SubmitProjectAccessRequest"
+	BusinessProjectsAPI_GetProjectAccessAvailability_FullMethodName = "/aster.project.v1.ProjectsAPI/GetProjectAccessAvailability"
+	BusinessProjectsAPI_GetProjectAccessRequest_FullMethodName      = "/aster.project.v1.ProjectsAPI/GetProjectAccessRequest"
+	BusinessProjectsAPI_DecideProjectAccessRequest_FullMethodName   = "/aster.project.v1.ProjectsAPI/DecideProjectAccessRequest"
+	BusinessProjectsAPI_WithdrawProjectAccessRequest_FullMethodName = "/aster.project.v1.ProjectsAPI/WithdrawProjectAccessRequest"
 	BusinessProjectsAPI_ListProjectRecycleBin_FullMethodName        = "/aster.project.v1.ProjectsAPI/ListProjectRecycleBin"
 	BusinessProjectsAPI_RestoreProjectFromRecycleBin_FullMethodName = "/aster.project.v1.ProjectsAPI/RestoreProjectFromRecycleBin"
 	BusinessProjectsAPI_PreviewProjectCreation_FullMethodName       = "/aster.project.v1.ProjectsAPI/PreviewProjectCreation"
@@ -46,6 +52,12 @@ type BusinessProjectsAPIClient interface {
 	GetProjectLifecycle(ctx context.Context, in *GetProjectLifecycleRequest, opts ...grpc.CallOption) (*ProjectRecycleBinEntry, error)
 	GetProjectSettings(ctx context.Context, in *GetProjectSettingsRequest, opts ...grpc.CallOption) (*ProjectSettings, error)
 	UpdateProjectSettings(ctx context.Context, in *UpdateProjectSettingsRequest, opts ...grpc.CallOption) (*ProjectSettings, error)
+	ListProjectAccessRequests(ctx context.Context, in *ListProjectAccessRequestsRequest, opts ...grpc.CallOption) (*ProjectAccessRequestPage, error)
+	SubmitProjectAccessRequest(ctx context.Context, in *SubmitProjectAccessRequestRequest, opts ...grpc.CallOption) (*ProjectAccessRequest, error)
+	GetProjectAccessAvailability(ctx context.Context, in *GetProjectAccessAvailabilityRequest, opts ...grpc.CallOption) (*ProjectAccessAvailability, error)
+	GetProjectAccessRequest(ctx context.Context, in *GetProjectAccessRequestRequest, opts ...grpc.CallOption) (*ProjectAccessRequest, error)
+	DecideProjectAccessRequest(ctx context.Context, in *DecideProjectAccessRequestRequest, opts ...grpc.CallOption) (*ProjectAccessRequest, error)
+	WithdrawProjectAccessRequest(ctx context.Context, in *WithdrawProjectAccessRequestRequest, opts ...grpc.CallOption) (*ProjectAccessRequest, error)
 	ListProjectRecycleBin(ctx context.Context, in *ListProjectRecycleBinRequest, opts ...grpc.CallOption) (*ProjectRecycleBinPage, error)
 	RestoreProjectFromRecycleBin(ctx context.Context, in *RestoreProjectFromRecycleBinRequest, opts ...grpc.CallOption) (*ProjectRecycleBinEntry, error)
 	PreviewProjectCreation(ctx context.Context, in *PreviewProjectCreationRequest, opts ...grpc.CallOption) (*ProjectCreationPreview, error)
@@ -110,6 +122,66 @@ func (c *businessProjectsAPIClient) UpdateProjectSettings(ctx context.Context, i
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ProjectSettings)
 	err := c.cc.Invoke(ctx, BusinessProjectsAPI_UpdateProjectSettings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessProjectsAPIClient) ListProjectAccessRequests(ctx context.Context, in *ListProjectAccessRequestsRequest, opts ...grpc.CallOption) (*ProjectAccessRequestPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProjectAccessRequestPage)
+	err := c.cc.Invoke(ctx, BusinessProjectsAPI_ListProjectAccessRequests_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessProjectsAPIClient) SubmitProjectAccessRequest(ctx context.Context, in *SubmitProjectAccessRequestRequest, opts ...grpc.CallOption) (*ProjectAccessRequest, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProjectAccessRequest)
+	err := c.cc.Invoke(ctx, BusinessProjectsAPI_SubmitProjectAccessRequest_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessProjectsAPIClient) GetProjectAccessAvailability(ctx context.Context, in *GetProjectAccessAvailabilityRequest, opts ...grpc.CallOption) (*ProjectAccessAvailability, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProjectAccessAvailability)
+	err := c.cc.Invoke(ctx, BusinessProjectsAPI_GetProjectAccessAvailability_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessProjectsAPIClient) GetProjectAccessRequest(ctx context.Context, in *GetProjectAccessRequestRequest, opts ...grpc.CallOption) (*ProjectAccessRequest, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProjectAccessRequest)
+	err := c.cc.Invoke(ctx, BusinessProjectsAPI_GetProjectAccessRequest_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessProjectsAPIClient) DecideProjectAccessRequest(ctx context.Context, in *DecideProjectAccessRequestRequest, opts ...grpc.CallOption) (*ProjectAccessRequest, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProjectAccessRequest)
+	err := c.cc.Invoke(ctx, BusinessProjectsAPI_DecideProjectAccessRequest_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessProjectsAPIClient) WithdrawProjectAccessRequest(ctx context.Context, in *WithdrawProjectAccessRequestRequest, opts ...grpc.CallOption) (*ProjectAccessRequest, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProjectAccessRequest)
+	err := c.cc.Invoke(ctx, BusinessProjectsAPI_WithdrawProjectAccessRequest_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

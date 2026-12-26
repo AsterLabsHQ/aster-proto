@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/project/v1/projects.proto sha256: 54a6cd5d3080c8efad3998d3d2da4e50882b97aa33842b996987699faaebb621
+// business/project/v1/projects.proto sha256: 7fddb72aff6164cc51342a883081a4f5e0c35f1f08910a9e711388662bec80a8
 // source: api-biz-go-sdk/project/v1/business_projects.proto
 
 package projectv1
@@ -24,11 +24,26 @@ const (
 
 // Symbols defined in public import of business/project/v1/projects.proto.
 
+type ListProjectAccessRequestsRequest_ViewKind = v1.ListProjectAccessRequestsRequest_ViewKind
+
+const ListProjectAccessRequestsRequest_VIEW_UNSPECIFIED = v1.ListProjectAccessRequestsRequest_VIEW_UNSPECIFIED
+const ListProjectAccessRequestsRequest_VIEW_MINE = v1.ListProjectAccessRequestsRequest_VIEW_MINE
+const ListProjectAccessRequestsRequest_VIEW_REVIEW = v1.ListProjectAccessRequestsRequest_VIEW_REVIEW
+
+var ListProjectAccessRequestsRequest_ViewKind_name = v1.ListProjectAccessRequestsRequest_ViewKind_name
+var ListProjectAccessRequestsRequest_ViewKind_value = v1.ListProjectAccessRequestsRequest_ViewKind_value
+
 type CreateProjectRequest = v1.CreateProjectRequest
 type DeleteProjectRequest = v1.DeleteProjectRequest
 type GetProjectLifecycleRequest = v1.GetProjectLifecycleRequest
 type GetProjectSettingsRequest = v1.GetProjectSettingsRequest
 type UpdateProjectSettingsRequest = v1.UpdateProjectSettingsRequest
+type ListProjectAccessRequestsRequest = v1.ListProjectAccessRequestsRequest
+type SubmitProjectAccessRequestRequest = v1.SubmitProjectAccessRequestRequest
+type GetProjectAccessAvailabilityRequest = v1.GetProjectAccessAvailabilityRequest
+type GetProjectAccessRequestRequest = v1.GetProjectAccessRequestRequest
+type DecideProjectAccessRequestRequest = v1.DecideProjectAccessRequestRequest
+type WithdrawProjectAccessRequestRequest = v1.WithdrawProjectAccessRequestRequest
 type ListProjectRecycleBinRequest = v1.ListProjectRecycleBinRequest
 type RestoreProjectFromRecycleBinRequest = v1.RestoreProjectFromRecycleBinRequest
 type PreviewProjectCreationRequest = v1.PreviewProjectCreationRequest

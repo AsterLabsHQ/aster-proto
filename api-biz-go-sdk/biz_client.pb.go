@@ -5108,6 +5108,102 @@ func (c *Client) UpdateProjectSettings(ctx context.Context, in *project.UpdatePr
 	return out, nil
 }
 
+// ListProjectAccessRequests invokes GET /open/v1/projects/{projectId}/access-requests.
+func (c *Client) ListProjectAccessRequests(ctx context.Context, in *project.ListProjectAccessRequestsRequest, opts ...CallOption) (*project.ProjectAccessRequestPage, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(project.ProjectAccessRequestPage)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: project.OperationBusinessProjectsAPIListProjectAccessRequests, Method: "GET", Path: "/open/v1/projects/{projectId}/access-requests", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// SubmitProjectAccessRequest invokes POST /open/v1/projects/{projectId}/access-requests.
+func (c *Client) SubmitProjectAccessRequest(ctx context.Context, in *project.SubmitProjectAccessRequestRequest, opts ...CallOption) (*project.ProjectAccessRequest, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(project.ProjectAccessRequest)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: project.OperationBusinessProjectsAPISubmitProjectAccessRequest, Method: "POST", Path: "/open/v1/projects/{projectId}/access-requests", Status: 201,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// GetProjectAccessAvailability invokes GET /open/v1/projects/{projectId}/access-availability.
+func (c *Client) GetProjectAccessAvailability(ctx context.Context, in *project.GetProjectAccessAvailabilityRequest, opts ...CallOption) (*project.ProjectAccessAvailability, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(project.ProjectAccessAvailability)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: project.OperationBusinessProjectsAPIGetProjectAccessAvailability, Method: "GET", Path: "/open/v1/projects/{projectId}/access-availability", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// GetProjectAccessRequest invokes GET /open/v1/projects/{projectId}/access-requests/{requestId}.
+func (c *Client) GetProjectAccessRequest(ctx context.Context, in *project.GetProjectAccessRequestRequest, opts ...CallOption) (*project.ProjectAccessRequest, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(project.ProjectAccessRequest)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: project.OperationBusinessProjectsAPIGetProjectAccessRequest, Method: "GET", Path: "/open/v1/projects/{projectId}/access-requests/{requestId}", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// DecideProjectAccessRequest invokes POST /open/v1/projects/{projectId}/access-requests/{requestId}:decide.
+func (c *Client) DecideProjectAccessRequest(ctx context.Context, in *project.DecideProjectAccessRequestRequest, opts ...CallOption) (*project.ProjectAccessRequest, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(project.ProjectAccessRequest)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: project.OperationBusinessProjectsAPIDecideProjectAccessRequest, Method: "POST", Path: "/open/v1/projects/{projectId}/access-requests/{requestId}:decide", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// WithdrawProjectAccessRequest invokes POST /open/v1/projects/{projectId}/access-requests/{requestId}:withdraw.
+func (c *Client) WithdrawProjectAccessRequest(ctx context.Context, in *project.WithdrawProjectAccessRequestRequest, opts ...CallOption) (*project.ProjectAccessRequest, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(project.ProjectAccessRequest)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: project.OperationBusinessProjectsAPIWithdrawProjectAccessRequest, Method: "POST", Path: "/open/v1/projects/{projectId}/access-requests/{requestId}:withdraw", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ListProjectRecycleBin invokes GET /open/v1/projects/recycle-bin.
 func (c *Client) ListProjectRecycleBin(ctx context.Context, in *project.ListProjectRecycleBinRequest, opts ...CallOption) (*project.ProjectRecycleBinPage, error) {
 	if err := in.Validate(); err != nil {

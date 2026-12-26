@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: 144cc7cf7c8ca3b7db0ba3485da607ee0245fdaf1beeea3fb83fbf4e66aa0f3b
+// business/workitem/v1/models.proto sha256: 29881ac54eaefa21a70040c4784930f35cbf5b05aa87001bb674e1290b7db372
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -120,6 +120,18 @@ const CrossSpaceCandidateField_KIND_MULTI_SELECT = v1.CrossSpaceCandidateField_K
 
 var CrossSpaceCandidateField_KindKind_name = v1.CrossSpaceCandidateField_KindKind_name
 var CrossSpaceCandidateField_KindKind_value = v1.CrossSpaceCandidateField_KindKind_value
+
+type MyWorkPage_HandlingStateKind = v1.MyWorkPage_HandlingStateKind
+
+const MyWorkPage_HANDLING_STATE_UNSPECIFIED = v1.MyWorkPage_HANDLING_STATE_UNSPECIFIED
+const MyWorkPage_HANDLING_STATE_WAITING_FOR_ME = v1.MyWorkPage_HANDLING_STATE_WAITING_FOR_ME
+const MyWorkPage_HANDLING_STATE_WAITING_FOR_OTHERS = v1.MyWorkPage_HANDLING_STATE_WAITING_FOR_OTHERS
+const MyWorkPage_HANDLING_STATE_PENDING_EXECUTION = v1.MyWorkPage_HANDLING_STATE_PENDING_EXECUTION
+const MyWorkPage_HANDLING_STATE_FROZEN = v1.MyWorkPage_HANDLING_STATE_FROZEN
+const MyWorkPage_HANDLING_STATE_IN_PROGRESS = v1.MyWorkPage_HANDLING_STATE_IN_PROGRESS
+
+var MyWorkPage_HandlingStateKind_name = v1.MyWorkPage_HandlingStateKind_name
+var MyWorkPage_HandlingStateKind_value = v1.MyWorkPage_HandlingStateKind_value
 
 type MyWorkPage_ReasonsItemValue_KindKind = v1.MyWorkPage_ReasonsItemValue_KindKind
 
@@ -683,6 +695,7 @@ type CrossSpaceCandidateField_OptionsItemValue = v1.CrossSpaceCandidateField_Opt
 type MyWorkPage_ReasonsItemValue = v1.MyWorkPage_ReasonsItemValue
 type MyWorkPage_DueDatesItemValue = v1.MyWorkPage_DueDatesItemValue
 type MyWorkPage_ItemsItemValue = v1.MyWorkPage_ItemsItemValue
+type MyWorkPage_SummaryValue = v1.MyWorkPage_SummaryValue
 type RecordBatchLifecyclePreview_ItemsItemValue = v1.RecordBatchLifecyclePreview_ItemsItemValue
 type WorkItemBatchLifecycleItem_RevisionValue = v1.WorkItemBatchLifecycleItem_RevisionValue
 type RecordNodeFlow_Fields2Value = v1.RecordNodeFlow_Fields2Value

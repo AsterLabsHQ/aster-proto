@@ -44,6 +44,54 @@ func (x *UpdateProjectSettingsRequest) ValidateAll() error {
 	return sdk.Validate(x, true, true)
 }
 
+func (x *ListProjectAccessRequestsRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *ListProjectAccessRequestsRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *SubmitProjectAccessRequestRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *SubmitProjectAccessRequestRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *GetProjectAccessAvailabilityRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *GetProjectAccessAvailabilityRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *GetProjectAccessRequestRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *GetProjectAccessRequestRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *DecideProjectAccessRequestRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *DecideProjectAccessRequestRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *WithdrawProjectAccessRequestRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *WithdrawProjectAccessRequestRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
 func (x *ListProjectRecycleBinRequest) Validate() error {
 	return sdk.Validate(x, false, false)
 }
