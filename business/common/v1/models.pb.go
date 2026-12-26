@@ -2509,6 +2509,64 @@ func (ProjectViewScheduleSettings_LayoutKind) EnumDescriptor() ([]byte, []int) {
 	return file_business_common_v1_models_proto_rawDescGZIP(), []int{63, 0}
 }
 
+type ProjectViewScheduleSettings_ZoomKind int32
+
+const (
+	ProjectViewScheduleSettings_ZOOM_UNSPECIFIED ProjectViewScheduleSettings_ZoomKind = 0
+	ProjectViewScheduleSettings_ZOOM_DAY         ProjectViewScheduleSettings_ZoomKind = 1
+	ProjectViewScheduleSettings_ZOOM_WEEK        ProjectViewScheduleSettings_ZoomKind = 2
+	ProjectViewScheduleSettings_ZOOM_MONTH       ProjectViewScheduleSettings_ZoomKind = 3
+	ProjectViewScheduleSettings_ZOOM_QUARTER     ProjectViewScheduleSettings_ZoomKind = 4
+	ProjectViewScheduleSettings_ZOOM_YEAR        ProjectViewScheduleSettings_ZoomKind = 5
+)
+
+// Enum value maps for ProjectViewScheduleSettings_ZoomKind.
+var (
+	ProjectViewScheduleSettings_ZoomKind_name = map[int32]string{
+		0: "ZOOM_UNSPECIFIED",
+		1: "ZOOM_DAY",
+		2: "ZOOM_WEEK",
+		3: "ZOOM_MONTH",
+		4: "ZOOM_QUARTER",
+		5: "ZOOM_YEAR",
+	}
+	ProjectViewScheduleSettings_ZoomKind_value = map[string]int32{
+		"ZOOM_UNSPECIFIED": 0,
+		"ZOOM_DAY":         1,
+		"ZOOM_WEEK":        2,
+		"ZOOM_MONTH":       3,
+		"ZOOM_QUARTER":     4,
+		"ZOOM_YEAR":        5,
+	}
+)
+
+func (x ProjectViewScheduleSettings_ZoomKind) Enum() *ProjectViewScheduleSettings_ZoomKind {
+	p := new(ProjectViewScheduleSettings_ZoomKind)
+	*p = x
+	return p
+}
+
+func (x ProjectViewScheduleSettings_ZoomKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ProjectViewScheduleSettings_ZoomKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_common_v1_models_proto_enumTypes[33].Descriptor()
+}
+
+func (ProjectViewScheduleSettings_ZoomKind) Type() protoreflect.EnumType {
+	return &file_business_common_v1_models_proto_enumTypes[33]
+}
+
+func (x ProjectViewScheduleSettings_ZoomKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ProjectViewScheduleSettings_ZoomKind.Descriptor instead.
+func (ProjectViewScheduleSettings_ZoomKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{63, 1}
+}
+
 type ProjectViewScheduleNodeFilter_StatusesItemValue_ValueKind int32
 
 const (
@@ -2551,11 +2609,11 @@ func (x ProjectViewScheduleNodeFilter_StatusesItemValue_ValueKind) String() stri
 }
 
 func (ProjectViewScheduleNodeFilter_StatusesItemValue_ValueKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_common_v1_models_proto_enumTypes[33].Descriptor()
+	return file_business_common_v1_models_proto_enumTypes[34].Descriptor()
 }
 
 func (ProjectViewScheduleNodeFilter_StatusesItemValue_ValueKind) Type() protoreflect.EnumType {
-	return &file_business_common_v1_models_proto_enumTypes[33]
+	return &file_business_common_v1_models_proto_enumTypes[34]
 }
 
 func (x ProjectViewScheduleNodeFilter_StatusesItemValue_ValueKind) Number() protoreflect.EnumNumber {
@@ -2606,11 +2664,11 @@ func (x RecordTreeSort_ValueKind) String() string {
 }
 
 func (RecordTreeSort_ValueKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_common_v1_models_proto_enumTypes[34].Descriptor()
+	return file_business_common_v1_models_proto_enumTypes[35].Descriptor()
 }
 
 func (RecordTreeSort_ValueKind) Type() protoreflect.EnumType {
-	return &file_business_common_v1_models_proto_enumTypes[34]
+	return &file_business_common_v1_models_proto_enumTypes[35]
 }
 
 func (x RecordTreeSort_ValueKind) Number() protoreflect.EnumNumber {
@@ -2655,11 +2713,11 @@ func (x ProjectReviewElementGenerationSettings_RequireConclusionKind) String() s
 }
 
 func (ProjectReviewElementGenerationSettings_RequireConclusionKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_common_v1_models_proto_enumTypes[35].Descriptor()
+	return file_business_common_v1_models_proto_enumTypes[36].Descriptor()
 }
 
 func (ProjectReviewElementGenerationSettings_RequireConclusionKind) Type() protoreflect.EnumType {
-	return &file_business_common_v1_models_proto_enumTypes[35]
+	return &file_business_common_v1_models_proto_enumTypes[36]
 }
 
 func (x ProjectReviewElementGenerationSettings_RequireConclusionKind) Number() protoreflect.EnumNumber {
@@ -2704,11 +2762,11 @@ func (x ProjectNodeReviewIssues_BlockCompletionKind) String() string {
 }
 
 func (ProjectNodeReviewIssues_BlockCompletionKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_common_v1_models_proto_enumTypes[36].Descriptor()
+	return file_business_common_v1_models_proto_enumTypes[37].Descriptor()
 }
 
 func (ProjectNodeReviewIssues_BlockCompletionKind) Type() protoreflect.EnumType {
-	return &file_business_common_v1_models_proto_enumTypes[36]
+	return &file_business_common_v1_models_proto_enumTypes[37]
 }
 
 func (x ProjectNodeReviewIssues_BlockCompletionKind) Number() protoreflect.EnumNumber {
@@ -2756,11 +2814,11 @@ func (x RecordNodeSubmission_ActionKind) String() string {
 }
 
 func (RecordNodeSubmission_ActionKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_common_v1_models_proto_enumTypes[37].Descriptor()
+	return file_business_common_v1_models_proto_enumTypes[38].Descriptor()
 }
 
 func (RecordNodeSubmission_ActionKind) Type() protoreflect.EnumType {
-	return &file_business_common_v1_models_proto_enumTypes[37]
+	return &file_business_common_v1_models_proto_enumTypes[38]
 }
 
 func (x RecordNodeSubmission_ActionKind) Number() protoreflect.EnumNumber {
@@ -2808,11 +2866,11 @@ func (x RecordNodeSubmission_StateKind) String() string {
 }
 
 func (RecordNodeSubmission_StateKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_common_v1_models_proto_enumTypes[38].Descriptor()
+	return file_business_common_v1_models_proto_enumTypes[39].Descriptor()
 }
 
 func (RecordNodeSubmission_StateKind) Type() protoreflect.EnumType {
-	return &file_business_common_v1_models_proto_enumTypes[38]
+	return &file_business_common_v1_models_proto_enumTypes[39]
 }
 
 func (x RecordNodeSubmission_StateKind) Number() protoreflect.EnumNumber {
@@ -2857,11 +2915,11 @@ func (x RecordNodeFlowSnapshot_StateKind) String() string {
 }
 
 func (RecordNodeFlowSnapshot_StateKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_common_v1_models_proto_enumTypes[39].Descriptor()
+	return file_business_common_v1_models_proto_enumTypes[40].Descriptor()
 }
 
 func (RecordNodeFlowSnapshot_StateKind) Type() protoreflect.EnumType {
-	return &file_business_common_v1_models_proto_enumTypes[39]
+	return &file_business_common_v1_models_proto_enumTypes[40]
 }
 
 func (x RecordNodeFlowSnapshot_StateKind) Number() protoreflect.EnumNumber {
@@ -2915,11 +2973,11 @@ func (x RecordNodeFlowSnapshot_NodesItemValue_StateKind) String() string {
 }
 
 func (RecordNodeFlowSnapshot_NodesItemValue_StateKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_common_v1_models_proto_enumTypes[40].Descriptor()
+	return file_business_common_v1_models_proto_enumTypes[41].Descriptor()
 }
 
 func (RecordNodeFlowSnapshot_NodesItemValue_StateKind) Type() protoreflect.EnumType {
-	return &file_business_common_v1_models_proto_enumTypes[40]
+	return &file_business_common_v1_models_proto_enumTypes[41]
 }
 
 func (x RecordNodeFlowSnapshot_NodesItemValue_StateKind) Number() protoreflect.EnumNumber {
@@ -2967,11 +3025,11 @@ func (x RecordNodeFlowSnapshot_NodesItemValue_AssigneeModeKind) String() string 
 }
 
 func (RecordNodeFlowSnapshot_NodesItemValue_AssigneeModeKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_common_v1_models_proto_enumTypes[41].Descriptor()
+	return file_business_common_v1_models_proto_enumTypes[42].Descriptor()
 }
 
 func (RecordNodeFlowSnapshot_NodesItemValue_AssigneeModeKind) Type() protoreflect.EnumType {
-	return &file_business_common_v1_models_proto_enumTypes[41]
+	return &file_business_common_v1_models_proto_enumTypes[42]
 }
 
 func (x RecordNodeFlowSnapshot_NodesItemValue_AssigneeModeKind) Number() protoreflect.EnumNumber {
@@ -3019,11 +3077,11 @@ func (x RecordWorkflowMigrationNodeDisposition_ValueKind) String() string {
 }
 
 func (RecordWorkflowMigrationNodeDisposition_ValueKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_common_v1_models_proto_enumTypes[42].Descriptor()
+	return file_business_common_v1_models_proto_enumTypes[43].Descriptor()
 }
 
 func (RecordWorkflowMigrationNodeDisposition_ValueKind) Type() protoreflect.EnumType {
-	return &file_business_common_v1_models_proto_enumTypes[42]
+	return &file_business_common_v1_models_proto_enumTypes[43]
 }
 
 func (x RecordWorkflowMigrationNodeDisposition_ValueKind) Number() protoreflect.EnumNumber {
@@ -3071,11 +3129,11 @@ func (x RecordNodeAttempt_StateKind) String() string {
 }
 
 func (RecordNodeAttempt_StateKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_common_v1_models_proto_enumTypes[43].Descriptor()
+	return file_business_common_v1_models_proto_enumTypes[44].Descriptor()
 }
 
 func (RecordNodeAttempt_StateKind) Type() protoreflect.EnumType {
-	return &file_business_common_v1_models_proto_enumTypes[43]
+	return &file_business_common_v1_models_proto_enumTypes[44]
 }
 
 func (x RecordNodeAttempt_StateKind) Number() protoreflect.EnumNumber {
@@ -3085,6 +3143,58 @@ func (x RecordNodeAttempt_StateKind) Number() protoreflect.EnumNumber {
 // Deprecated: Use RecordNodeAttempt_StateKind.Descriptor instead.
 func (RecordNodeAttempt_StateKind) EnumDescriptor() ([]byte, []int) {
 	return file_business_common_v1_models_proto_rawDescGZIP(), []int{89, 0}
+}
+
+type ViewGroupBy_PropertyKind int32
+
+const (
+	ViewGroupBy_PROPERTY_UNSPECIFIED ViewGroupBy_PropertyKind = 0
+	ViewGroupBy_PROPERTY_STATUS      ViewGroupBy_PropertyKind = 1
+	ViewGroupBy_PROPERTY_TYPE        ViewGroupBy_PropertyKind = 2
+	ViewGroupBy_PROPERTY_ASSIGNEE    ViewGroupBy_PropertyKind = 3
+)
+
+// Enum value maps for ViewGroupBy_PropertyKind.
+var (
+	ViewGroupBy_PropertyKind_name = map[int32]string{
+		0: "PROPERTY_UNSPECIFIED",
+		1: "PROPERTY_STATUS",
+		2: "PROPERTY_TYPE",
+		3: "PROPERTY_ASSIGNEE",
+	}
+	ViewGroupBy_PropertyKind_value = map[string]int32{
+		"PROPERTY_UNSPECIFIED": 0,
+		"PROPERTY_STATUS":      1,
+		"PROPERTY_TYPE":        2,
+		"PROPERTY_ASSIGNEE":    3,
+	}
+)
+
+func (x ViewGroupBy_PropertyKind) Enum() *ViewGroupBy_PropertyKind {
+	p := new(ViewGroupBy_PropertyKind)
+	*p = x
+	return p
+}
+
+func (x ViewGroupBy_PropertyKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ViewGroupBy_PropertyKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_common_v1_models_proto_enumTypes[45].Descriptor()
+}
+
+func (ViewGroupBy_PropertyKind) Type() protoreflect.EnumType {
+	return &file_business_common_v1_models_proto_enumTypes[45]
+}
+
+func (x ViewGroupBy_PropertyKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ViewGroupBy_PropertyKind.Descriptor instead.
+func (ViewGroupBy_PropertyKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{96, 0}
 }
 
 type BoardSwimlaneBy_PropertyKind int32
@@ -3117,11 +3227,11 @@ func (x BoardSwimlaneBy_PropertyKind) String() string {
 }
 
 func (BoardSwimlaneBy_PropertyKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_common_v1_models_proto_enumTypes[44].Descriptor()
+	return file_business_common_v1_models_proto_enumTypes[46].Descriptor()
 }
 
 func (BoardSwimlaneBy_PropertyKind) Type() protoreflect.EnumType {
-	return &file_business_common_v1_models_proto_enumTypes[44]
+	return &file_business_common_v1_models_proto_enumTypes[46]
 }
 
 func (x BoardSwimlaneBy_PropertyKind) Number() protoreflect.EnumNumber {
@@ -3130,7 +3240,7 @@ func (x BoardSwimlaneBy_PropertyKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use BoardSwimlaneBy_PropertyKind.Descriptor instead.
 func (BoardSwimlaneBy_PropertyKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{96, 0}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{97, 0}
 }
 
 type AgentRunId struct {
@@ -8400,6 +8510,8 @@ type ProjectViewScheduleSettings struct {
 	ShowDependencies *bool                                   `protobuf:"varint,5,opt,name=showDependencies,proto3,oneof" json:"showDependencies,omitempty"`
 	Layout           *ProjectViewScheduleSettings_LayoutKind `protobuf:"varint,6,opt,name=layout,proto3,enum=aster.common.v1.ProjectViewScheduleSettings_LayoutKind,oneof" json:"layout,omitempty"`
 	Calendar         *ProjectViewCalendarSettings            `protobuf:"bytes,7,opt,name=calendar,proto3" json:"calendar,omitempty"`
+	Zoom             *ProjectViewScheduleSettings_ZoomKind   `protobuf:"varint,8,opt,name=zoom,proto3,enum=aster.common.v1.ProjectViewScheduleSettings_ZoomKind,oneof" json:"zoom,omitempty"`
+	ColorBy          *ViewGroupBy                            `protobuf:"bytes,9,opt,name=colorBy,proto3" json:"colorBy,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -8479,6 +8591,20 @@ func (x *ProjectViewScheduleSettings) GetLayout() ProjectViewScheduleSettings_La
 func (x *ProjectViewScheduleSettings) GetCalendar() *ProjectViewCalendarSettings {
 	if x != nil {
 		return x.Calendar
+	}
+	return nil
+}
+
+func (x *ProjectViewScheduleSettings) GetZoom() ProjectViewScheduleSettings_ZoomKind {
+	if x != nil && x.Zoom != nil {
+		return *x.Zoom
+	}
+	return ProjectViewScheduleSettings_ZOOM_UNSPECIFIED
+}
+
+func (x *ProjectViewScheduleSettings) GetColorBy() *ViewGroupBy {
+	if x != nil {
+		return x.ColorBy
 	}
 	return nil
 }
@@ -10355,6 +10481,58 @@ func (x *ViewQuickFilter) GetFilter() *v1.RecordQueryFilter {
 	return nil
 }
 
+type ViewGroupBy struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	FieldId       *string                   `protobuf:"bytes,1,opt,name=fieldId,proto3,oneof" json:"fieldId,omitempty"`
+	Property      *ViewGroupBy_PropertyKind `protobuf:"varint,2,opt,name=property,proto3,enum=aster.common.v1.ViewGroupBy_PropertyKind,oneof" json:"property,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ViewGroupBy) Reset() {
+	*x = ViewGroupBy{}
+	mi := &file_business_common_v1_models_proto_msgTypes[96]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ViewGroupBy) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ViewGroupBy) ProtoMessage() {}
+
+func (x *ViewGroupBy) ProtoReflect() protoreflect.Message {
+	mi := &file_business_common_v1_models_proto_msgTypes[96]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ViewGroupBy.ProtoReflect.Descriptor instead.
+func (*ViewGroupBy) Descriptor() ([]byte, []int) {
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{96}
+}
+
+func (x *ViewGroupBy) GetFieldId() string {
+	if x != nil && x.FieldId != nil {
+		return *x.FieldId
+	}
+	return ""
+}
+
+func (x *ViewGroupBy) GetProperty() ViewGroupBy_PropertyKind {
+	if x != nil && x.Property != nil {
+		return *x.Property
+	}
+	return ViewGroupBy_PROPERTY_UNSPECIFIED
+}
+
 type BoardSwimlaneBy struct {
 	state         protoimpl.MessageState        `protogen:"open.v1"`
 	FieldId       *string                       `protobuf:"bytes,1,opt,name=fieldId,proto3,oneof" json:"fieldId,omitempty"`
@@ -10365,7 +10543,7 @@ type BoardSwimlaneBy struct {
 
 func (x *BoardSwimlaneBy) Reset() {
 	*x = BoardSwimlaneBy{}
-	mi := &file_business_common_v1_models_proto_msgTypes[96]
+	mi := &file_business_common_v1_models_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10377,7 +10555,7 @@ func (x *BoardSwimlaneBy) String() string {
 func (*BoardSwimlaneBy) ProtoMessage() {}
 
 func (x *BoardSwimlaneBy) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[96]
+	mi := &file_business_common_v1_models_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10390,7 +10568,7 @@ func (x *BoardSwimlaneBy) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BoardSwimlaneBy.ProtoReflect.Descriptor instead.
 func (*BoardSwimlaneBy) Descriptor() ([]byte, []int) {
-	return file_business_common_v1_models_proto_rawDescGZIP(), []int{96}
+	return file_business_common_v1_models_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *BoardSwimlaneBy) GetFieldId() string {
@@ -10418,7 +10596,7 @@ type TenantPermissionGroup_Fields2Value struct {
 
 func (x *TenantPermissionGroup_Fields2Value) Reset() {
 	*x = TenantPermissionGroup_Fields2Value{}
-	mi := &file_business_common_v1_models_proto_msgTypes[97]
+	mi := &file_business_common_v1_models_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10430,7 +10608,7 @@ func (x *TenantPermissionGroup_Fields2Value) String() string {
 func (*TenantPermissionGroup_Fields2Value) ProtoMessage() {}
 
 func (x *TenantPermissionGroup_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[97]
+	mi := &file_business_common_v1_models_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10476,7 +10654,7 @@ type ProjectDefinition_Fields2Value struct {
 
 func (x *ProjectDefinition_Fields2Value) Reset() {
 	*x = ProjectDefinition_Fields2Value{}
-	mi := &file_business_common_v1_models_proto_msgTypes[98]
+	mi := &file_business_common_v1_models_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10488,7 +10666,7 @@ func (x *ProjectDefinition_Fields2Value) String() string {
 func (*ProjectDefinition_Fields2Value) ProtoMessage() {}
 
 func (x *ProjectDefinition_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[98]
+	mi := &file_business_common_v1_models_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10522,7 +10700,7 @@ type ProjectHierarchyTreeLevel_HierarchyValue struct {
 
 func (x *ProjectHierarchyTreeLevel_HierarchyValue) Reset() {
 	*x = ProjectHierarchyTreeLevel_HierarchyValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[99]
+	mi := &file_business_common_v1_models_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10534,7 +10712,7 @@ func (x *ProjectHierarchyTreeLevel_HierarchyValue) String() string {
 func (*ProjectHierarchyTreeLevel_HierarchyValue) ProtoMessage() {}
 
 func (x *ProjectHierarchyTreeLevel_HierarchyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[99]
+	mi := &file_business_common_v1_models_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10581,7 +10759,7 @@ type ProjectHierarchyTreeLevel_TaskValue struct {
 
 func (x *ProjectHierarchyTreeLevel_TaskValue) Reset() {
 	*x = ProjectHierarchyTreeLevel_TaskValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[100]
+	mi := &file_business_common_v1_models_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10593,7 +10771,7 @@ func (x *ProjectHierarchyTreeLevel_TaskValue) String() string {
 func (*ProjectHierarchyTreeLevel_TaskValue) ProtoMessage() {}
 
 func (x *ProjectHierarchyTreeLevel_TaskValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[100]
+	mi := &file_business_common_v1_models_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10637,7 +10815,7 @@ type ProjectRollup_PathItemValue struct {
 
 func (x *ProjectRollup_PathItemValue) Reset() {
 	*x = ProjectRollup_PathItemValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[101]
+	mi := &file_business_common_v1_models_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10649,7 +10827,7 @@ func (x *ProjectRollup_PathItemValue) String() string {
 func (*ProjectRollup_PathItemValue) ProtoMessage() {}
 
 func (x *ProjectRollup_PathItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[101]
+	mi := &file_business_common_v1_models_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10732,7 +10910,7 @@ type ProjectRollup_PathItemValue_RelationValue struct {
 
 func (x *ProjectRollup_PathItemValue_RelationValue) Reset() {
 	*x = ProjectRollup_PathItemValue_RelationValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[102]
+	mi := &file_business_common_v1_models_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10744,7 +10922,7 @@ func (x *ProjectRollup_PathItemValue_RelationValue) String() string {
 func (*ProjectRollup_PathItemValue_RelationValue) ProtoMessage() {}
 
 func (x *ProjectRollup_PathItemValue_RelationValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[102]
+	mi := &file_business_common_v1_models_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10791,7 +10969,7 @@ type ProjectRollup_PathItemValue_ChildrenValue struct {
 
 func (x *ProjectRollup_PathItemValue_ChildrenValue) Reset() {
 	*x = ProjectRollup_PathItemValue_ChildrenValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[103]
+	mi := &file_business_common_v1_models_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10803,7 +10981,7 @@ func (x *ProjectRollup_PathItemValue_ChildrenValue) String() string {
 func (*ProjectRollup_PathItemValue_ChildrenValue) ProtoMessage() {}
 
 func (x *ProjectRollup_PathItemValue_ChildrenValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[103]
+	mi := &file_business_common_v1_models_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10843,7 +11021,7 @@ type ProjectRollup_PathItemValue_DescendantsValue struct {
 
 func (x *ProjectRollup_PathItemValue_DescendantsValue) Reset() {
 	*x = ProjectRollup_PathItemValue_DescendantsValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[104]
+	mi := &file_business_common_v1_models_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10855,7 +11033,7 @@ func (x *ProjectRollup_PathItemValue_DescendantsValue) String() string {
 func (*ProjectRollup_PathItemValue_DescendantsValue) ProtoMessage() {}
 
 func (x *ProjectRollup_PathItemValue_DescendantsValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[104]
+	mi := &file_business_common_v1_models_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10894,7 +11072,7 @@ type ProjectCrossSpaceFieldDefinition_ContextsItemValue struct {
 
 func (x *ProjectCrossSpaceFieldDefinition_ContextsItemValue) Reset() {
 	*x = ProjectCrossSpaceFieldDefinition_ContextsItemValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[105]
+	mi := &file_business_common_v1_models_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10906,7 +11084,7 @@ func (x *ProjectCrossSpaceFieldDefinition_ContextsItemValue) String() string {
 func (*ProjectCrossSpaceFieldDefinition_ContextsItemValue) ProtoMessage() {}
 
 func (x *ProjectCrossSpaceFieldDefinition_ContextsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[105]
+	mi := &file_business_common_v1_models_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10940,7 +11118,7 @@ type ProjectWorkItemType_DetailFormVariantsItemValue struct {
 
 func (x *ProjectWorkItemType_DetailFormVariantsItemValue) Reset() {
 	*x = ProjectWorkItemType_DetailFormVariantsItemValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[106]
+	mi := &file_business_common_v1_models_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10952,7 +11130,7 @@ func (x *ProjectWorkItemType_DetailFormVariantsItemValue) String() string {
 func (*ProjectWorkItemType_DetailFormVariantsItemValue) ProtoMessage() {}
 
 func (x *ProjectWorkItemType_DetailFormVariantsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[106]
+	mi := &file_business_common_v1_models_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11003,7 +11181,7 @@ type WorkItemVisibilityCondition_ValueValue struct {
 
 func (x *WorkItemVisibilityCondition_ValueValue) Reset() {
 	*x = WorkItemVisibilityCondition_ValueValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[107]
+	mi := &file_business_common_v1_models_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11015,7 +11193,7 @@ func (x *WorkItemVisibilityCondition_ValueValue) String() string {
 func (*WorkItemVisibilityCondition_ValueValue) ProtoMessage() {}
 
 func (x *WorkItemVisibilityCondition_ValueValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[107]
+	mi := &file_business_common_v1_models_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11100,7 +11278,7 @@ type ProjectNodeFlow_PlanDraftPermissionsValue struct {
 
 func (x *ProjectNodeFlow_PlanDraftPermissionsValue) Reset() {
 	*x = ProjectNodeFlow_PlanDraftPermissionsValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[108]
+	mi := &file_business_common_v1_models_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11112,7 +11290,7 @@ func (x *ProjectNodeFlow_PlanDraftPermissionsValue) String() string {
 func (*ProjectNodeFlow_PlanDraftPermissionsValue) ProtoMessage() {}
 
 func (x *ProjectNodeFlow_PlanDraftPermissionsValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[108]
+	mi := &file_business_common_v1_models_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11152,7 +11330,7 @@ type ProjectNodeEdge_ConditionValue struct {
 
 func (x *ProjectNodeEdge_ConditionValue) Reset() {
 	*x = ProjectNodeEdge_ConditionValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[109]
+	mi := &file_business_common_v1_models_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11164,7 +11342,7 @@ func (x *ProjectNodeEdge_ConditionValue) String() string {
 func (*ProjectNodeEdge_ConditionValue) ProtoMessage() {}
 
 func (x *ProjectNodeEdge_ConditionValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[109]
+	mi := &file_business_common_v1_models_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11207,7 +11385,7 @@ type ProjectNodeEdge_ConditionValue_EqualsValue struct {
 
 func (x *ProjectNodeEdge_ConditionValue_EqualsValue) Reset() {
 	*x = ProjectNodeEdge_ConditionValue_EqualsValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[110]
+	mi := &file_business_common_v1_models_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11219,7 +11397,7 @@ func (x *ProjectNodeEdge_ConditionValue_EqualsValue) String() string {
 func (*ProjectNodeEdge_ConditionValue_EqualsValue) ProtoMessage() {}
 
 func (x *ProjectNodeEdge_ConditionValue_EqualsValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[110]
+	mi := &file_business_common_v1_models_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11291,7 +11469,7 @@ type ProjectForm_FieldsItemValue struct {
 
 func (x *ProjectForm_FieldsItemValue) Reset() {
 	*x = ProjectForm_FieldsItemValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[111]
+	mi := &file_business_common_v1_models_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11303,7 +11481,7 @@ func (x *ProjectForm_FieldsItemValue) String() string {
 func (*ProjectForm_FieldsItemValue) ProtoMessage() {}
 
 func (x *ProjectForm_FieldsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[111]
+	mi := &file_business_common_v1_models_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11363,7 +11541,7 @@ type ProjectRelatedViewNamePart_TextValue struct {
 
 func (x *ProjectRelatedViewNamePart_TextValue) Reset() {
 	*x = ProjectRelatedViewNamePart_TextValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[112]
+	mi := &file_business_common_v1_models_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11375,7 +11553,7 @@ func (x *ProjectRelatedViewNamePart_TextValue) String() string {
 func (*ProjectRelatedViewNamePart_TextValue) ProtoMessage() {}
 
 func (x *ProjectRelatedViewNamePart_TextValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[112]
+	mi := &file_business_common_v1_models_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11407,7 +11585,7 @@ type ProjectRelatedViewNamePart_RecordTitleValue struct {
 
 func (x *ProjectRelatedViewNamePart_RecordTitleValue) Reset() {
 	*x = ProjectRelatedViewNamePart_RecordTitleValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[113]
+	mi := &file_business_common_v1_models_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11419,7 +11597,7 @@ func (x *ProjectRelatedViewNamePart_RecordTitleValue) String() string {
 func (*ProjectRelatedViewNamePart_RecordTitleValue) ProtoMessage() {}
 
 func (x *ProjectRelatedViewNamePart_RecordTitleValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[113]
+	mi := &file_business_common_v1_models_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11451,7 +11629,7 @@ type ProjectRelatedViewNamePart_FieldIdValue struct {
 
 func (x *ProjectRelatedViewNamePart_FieldIdValue) Reset() {
 	*x = ProjectRelatedViewNamePart_FieldIdValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[114]
+	mi := &file_business_common_v1_models_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11463,7 +11641,7 @@ func (x *ProjectRelatedViewNamePart_FieldIdValue) String() string {
 func (*ProjectRelatedViewNamePart_FieldIdValue) ProtoMessage() {}
 
 func (x *ProjectRelatedViewNamePart_FieldIdValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[114]
+	mi := &file_business_common_v1_models_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11495,7 +11673,7 @@ type ProjectDetailRelatedViewRecordFilter_AllValue struct {
 
 func (x *ProjectDetailRelatedViewRecordFilter_AllValue) Reset() {
 	*x = ProjectDetailRelatedViewRecordFilter_AllValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[115]
+	mi := &file_business_common_v1_models_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11507,7 +11685,7 @@ func (x *ProjectDetailRelatedViewRecordFilter_AllValue) String() string {
 func (*ProjectDetailRelatedViewRecordFilter_AllValue) ProtoMessage() {}
 
 func (x *ProjectDetailRelatedViewRecordFilter_AllValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[115]
+	mi := &file_business_common_v1_models_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11539,7 +11717,7 @@ type ProjectDetailRelatedViewRecordFilter_AnyValue struct {
 
 func (x *ProjectDetailRelatedViewRecordFilter_AnyValue) Reset() {
 	*x = ProjectDetailRelatedViewRecordFilter_AnyValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[116]
+	mi := &file_business_common_v1_models_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11551,7 +11729,7 @@ func (x *ProjectDetailRelatedViewRecordFilter_AnyValue) String() string {
 func (*ProjectDetailRelatedViewRecordFilter_AnyValue) ProtoMessage() {}
 
 func (x *ProjectDetailRelatedViewRecordFilter_AnyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[116]
+	mi := &file_business_common_v1_models_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11585,7 +11763,7 @@ type ProjectDetailRelatedViewRecordFilter_FieldIdValue struct {
 
 func (x *ProjectDetailRelatedViewRecordFilter_FieldIdValue) Reset() {
 	*x = ProjectDetailRelatedViewRecordFilter_FieldIdValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[117]
+	mi := &file_business_common_v1_models_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11597,7 +11775,7 @@ func (x *ProjectDetailRelatedViewRecordFilter_FieldIdValue) String() string {
 func (*ProjectDetailRelatedViewRecordFilter_FieldIdValue) ProtoMessage() {}
 
 func (x *ProjectDetailRelatedViewRecordFilter_FieldIdValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[117]
+	mi := &file_business_common_v1_models_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11643,7 +11821,7 @@ type ProjectDetailRelatedViewCrossSpaceFilter_AllValue struct {
 
 func (x *ProjectDetailRelatedViewCrossSpaceFilter_AllValue) Reset() {
 	*x = ProjectDetailRelatedViewCrossSpaceFilter_AllValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[118]
+	mi := &file_business_common_v1_models_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11655,7 +11833,7 @@ func (x *ProjectDetailRelatedViewCrossSpaceFilter_AllValue) String() string {
 func (*ProjectDetailRelatedViewCrossSpaceFilter_AllValue) ProtoMessage() {}
 
 func (x *ProjectDetailRelatedViewCrossSpaceFilter_AllValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[118]
+	mi := &file_business_common_v1_models_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11687,7 +11865,7 @@ type ProjectDetailRelatedViewCrossSpaceFilter_AnyValue struct {
 
 func (x *ProjectDetailRelatedViewCrossSpaceFilter_AnyValue) Reset() {
 	*x = ProjectDetailRelatedViewCrossSpaceFilter_AnyValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[119]
+	mi := &file_business_common_v1_models_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11699,7 +11877,7 @@ func (x *ProjectDetailRelatedViewCrossSpaceFilter_AnyValue) String() string {
 func (*ProjectDetailRelatedViewCrossSpaceFilter_AnyValue) ProtoMessage() {}
 
 func (x *ProjectDetailRelatedViewCrossSpaceFilter_AnyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[119]
+	mi := &file_business_common_v1_models_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11734,7 +11912,7 @@ type ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue struct {
 
 func (x *ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue) Reset() {
 	*x = ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[120]
+	mi := &file_business_common_v1_models_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11746,7 +11924,7 @@ func (x *ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue) String() string
 func (*ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue) ProtoMessage() {}
 
 func (x *ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[120]
+	mi := &file_business_common_v1_models_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11799,7 +11977,7 @@ type ProjectDetailMetricChart_QueryValue struct {
 
 func (x *ProjectDetailMetricChart_QueryValue) Reset() {
 	*x = ProjectDetailMetricChart_QueryValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[121]
+	mi := &file_business_common_v1_models_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11811,7 +11989,7 @@ func (x *ProjectDetailMetricChart_QueryValue) String() string {
 func (*ProjectDetailMetricChart_QueryValue) ProtoMessage() {}
 
 func (x *ProjectDetailMetricChart_QueryValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[121]
+	mi := &file_business_common_v1_models_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11843,7 +12021,7 @@ type ProjectViewScheduleNodeFilter_StatusesItemValue struct {
 
 func (x *ProjectViewScheduleNodeFilter_StatusesItemValue) Reset() {
 	*x = ProjectViewScheduleNodeFilter_StatusesItemValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[122]
+	mi := &file_business_common_v1_models_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11855,7 +12033,7 @@ func (x *ProjectViewScheduleNodeFilter_StatusesItemValue) String() string {
 func (*ProjectViewScheduleNodeFilter_StatusesItemValue) ProtoMessage() {}
 
 func (x *ProjectViewScheduleNodeFilter_StatusesItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[122]
+	mi := &file_business_common_v1_models_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11887,7 +12065,7 @@ type RecordQueryItem_Fields2Value struct {
 
 func (x *RecordQueryItem_Fields2Value) Reset() {
 	*x = RecordQueryItem_Fields2Value{}
-	mi := &file_business_common_v1_models_proto_msgTypes[123]
+	mi := &file_business_common_v1_models_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11899,7 +12077,7 @@ func (x *RecordQueryItem_Fields2Value) String() string {
 func (*RecordQueryItem_Fields2Value) ProtoMessage() {}
 
 func (x *RecordQueryItem_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[123]
+	mi := &file_business_common_v1_models_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11931,7 +12109,7 @@ type ProjectPlanDeliverables_Fields2Value struct {
 
 func (x *ProjectPlanDeliverables_Fields2Value) Reset() {
 	*x = ProjectPlanDeliverables_Fields2Value{}
-	mi := &file_business_common_v1_models_proto_msgTypes[124]
+	mi := &file_business_common_v1_models_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11943,7 +12121,7 @@ func (x *ProjectPlanDeliverables_Fields2Value) String() string {
 func (*ProjectPlanDeliverables_Fields2Value) ProtoMessage() {}
 
 func (x *ProjectPlanDeliverables_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[124]
+	mi := &file_business_common_v1_models_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11979,7 +12157,7 @@ type ProjectReviewElementPlanGeneration_GenerateItemValue struct {
 
 func (x *ProjectReviewElementPlanGeneration_GenerateItemValue) Reset() {
 	*x = ProjectReviewElementPlanGeneration_GenerateItemValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[125]
+	mi := &file_business_common_v1_models_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11991,7 +12169,7 @@ func (x *ProjectReviewElementPlanGeneration_GenerateItemValue) String() string {
 func (*ProjectReviewElementPlanGeneration_GenerateItemValue) ProtoMessage() {}
 
 func (x *ProjectReviewElementPlanGeneration_GenerateItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[125]
+	mi := &file_business_common_v1_models_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12059,7 +12237,7 @@ type ProjectPlanDeliverableGeneration_Fields2Value struct {
 
 func (x *ProjectPlanDeliverableGeneration_Fields2Value) Reset() {
 	*x = ProjectPlanDeliverableGeneration_Fields2Value{}
-	mi := &file_business_common_v1_models_proto_msgTypes[126]
+	mi := &file_business_common_v1_models_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12071,7 +12249,7 @@ func (x *ProjectPlanDeliverableGeneration_Fields2Value) String() string {
 func (*ProjectPlanDeliverableGeneration_Fields2Value) ProtoMessage() {}
 
 func (x *ProjectPlanDeliverableGeneration_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[126]
+	mi := &file_business_common_v1_models_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12104,7 +12282,7 @@ type ProjectReviewElementDefinition_Fields2Value struct {
 
 func (x *ProjectReviewElementDefinition_Fields2Value) Reset() {
 	*x = ProjectReviewElementDefinition_Fields2Value{}
-	mi := &file_business_common_v1_models_proto_msgTypes[127]
+	mi := &file_business_common_v1_models_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12116,7 +12294,7 @@ func (x *ProjectReviewElementDefinition_Fields2Value) String() string {
 func (*ProjectReviewElementDefinition_Fields2Value) ProtoMessage() {}
 
 func (x *ProjectReviewElementDefinition_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[127]
+	mi := &file_business_common_v1_models_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12156,7 +12334,7 @@ type ProjectReviewElementBinding_OverridesValue struct {
 
 func (x *ProjectReviewElementBinding_OverridesValue) Reset() {
 	*x = ProjectReviewElementBinding_OverridesValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[128]
+	mi := &file_business_common_v1_models_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12168,7 +12346,7 @@ func (x *ProjectReviewElementBinding_OverridesValue) String() string {
 func (*ProjectReviewElementBinding_OverridesValue) ProtoMessage() {}
 
 func (x *ProjectReviewElementBinding_OverridesValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[128]
+	mi := &file_business_common_v1_models_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12207,7 +12385,7 @@ type ProjectReviewElementGenerationSettings_ConclusionNodeIdValue struct {
 
 func (x *ProjectReviewElementGenerationSettings_ConclusionNodeIdValue) Reset() {
 	*x = ProjectReviewElementGenerationSettings_ConclusionNodeIdValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[129]
+	mi := &file_business_common_v1_models_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12219,7 +12397,7 @@ func (x *ProjectReviewElementGenerationSettings_ConclusionNodeIdValue) String() 
 func (*ProjectReviewElementGenerationSettings_ConclusionNodeIdValue) ProtoMessage() {}
 
 func (x *ProjectReviewElementGenerationSettings_ConclusionNodeIdValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[129]
+	mi := &file_business_common_v1_models_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12252,7 +12430,7 @@ type ProjectReviewElementGenerationConditions_ValueItemValue struct {
 
 func (x *ProjectReviewElementGenerationConditions_ValueItemValue) Reset() {
 	*x = ProjectReviewElementGenerationConditions_ValueItemValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[131]
+	mi := &file_business_common_v1_models_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12264,7 +12442,7 @@ func (x *ProjectReviewElementGenerationConditions_ValueItemValue) String() strin
 func (*ProjectReviewElementGenerationConditions_ValueItemValue) ProtoMessage() {}
 
 func (x *ProjectReviewElementGenerationConditions_ValueItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[131]
+	mi := &file_business_common_v1_models_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12307,7 +12485,7 @@ type ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue struct 
 
 func (x *ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue) Reset() {
 	*x = ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[132]
+	mi := &file_business_common_v1_models_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12319,7 +12497,7 @@ func (x *ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue) St
 func (*ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue) ProtoMessage() {}
 
 func (x *ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[132]
+	mi := &file_business_common_v1_models_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12413,7 +12591,7 @@ type RecordNodeFlowSnapshot_NodesItemValue struct {
 
 func (x *RecordNodeFlowSnapshot_NodesItemValue) Reset() {
 	*x = RecordNodeFlowSnapshot_NodesItemValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[133]
+	mi := &file_business_common_v1_models_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12425,7 +12603,7 @@ func (x *RecordNodeFlowSnapshot_NodesItemValue) String() string {
 func (*RecordNodeFlowSnapshot_NodesItemValue) ProtoMessage() {}
 
 func (x *RecordNodeFlowSnapshot_NodesItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[133]
+	mi := &file_business_common_v1_models_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12643,7 +12821,7 @@ type RecordNodeAttempt_VotesItemValue struct {
 
 func (x *RecordNodeAttempt_VotesItemValue) Reset() {
 	*x = RecordNodeAttempt_VotesItemValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[136]
+	mi := &file_business_common_v1_models_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12655,7 +12833,7 @@ func (x *RecordNodeAttempt_VotesItemValue) String() string {
 func (*RecordNodeAttempt_VotesItemValue) ProtoMessage() {}
 
 func (x *RecordNodeAttempt_VotesItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[136]
+	mi := &file_business_common_v1_models_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12716,7 +12894,7 @@ type RecordNodeAttempt_MigratedFromValue struct {
 
 func (x *RecordNodeAttempt_MigratedFromValue) Reset() {
 	*x = RecordNodeAttempt_MigratedFromValue{}
-	mi := &file_business_common_v1_models_proto_msgTypes[137]
+	mi := &file_business_common_v1_models_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12728,7 +12906,7 @@ func (x *RecordNodeAttempt_MigratedFromValue) String() string {
 func (*RecordNodeAttempt_MigratedFromValue) ProtoMessage() {}
 
 func (x *RecordNodeAttempt_MigratedFromValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_common_v1_models_proto_msgTypes[137]
+	mi := &file_business_common_v1_models_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13863,7 +14041,7 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\x04sort\x18\x03 \x01(\v2\x1f.aster.common.v1.RecordTreeSortB[\xd2\xf3\x18W\x1aUExplicit ordinary ordering for rows at this level. Omit when formulaSort is provided.R\x04sort\x12I\n" +
 	"\vformulaSort\x18\x04 \x01(\v2'.aster.common.v1.RecordQueryFormulaSortR\vformulaSort\x12W\n" +
 	"\acolumns\x18\x05 \x03(\v2\x13.aster.common.v1.IdB(\xd2\xf3\x18$\"\"{\"maxItems\":84,\"uniqueItems\":true}R\acolumns:P\xca\xf3\x18L\b\x01*H{\"additionalProperties\":false,\"not\":{\"required\":[\"sort\",\"formulaSort\"]}}B\b\n" +
-	"\x06_level\"\xeb\v\n" +
+	"\x06_level\"\xb3\x11\n" +
 	"\x1bProjectViewScheduleSettings\x12\xd0\x01\n" +
 	"\acolumns\x18\x01 \x03(\v2\x13.aster.common.v1.IdB\xa0\x01\xd2\xf3\x18\x9b\x01\x1auSchedule-specific display columns. Omission uses the default eligible columns and an empty array displays title only.\"\"{\"maxItems\":84,\"uniqueItems\":true}R\acolumns\x12\xc4\x01\n" +
 	"\x06levels\x18\x02 \x03(\v2).aster.common.v1.ProjectViewScheduleLevelB\x80\x01\xd2\xf3\x18|\x1ajSchedule display columns for unique levels within the configured tree. List views have no level overrides.\"\x0e{\"maxItems\":9}R\x06levels\x12N\n" +
@@ -13873,17 +14051,28 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\tshowTasks\x18\x04 \x01(\bB\x17\xd2\xf3\x18\x13\"\x11{\"default\":false}H\x00R\tshowTasks\x88\x01\x01\x12H\n" +
 	"\x10showDependencies\x18\x05 \x01(\bB\x17\xd2\xf3\x18\x13\"\x11{\"default\":false}H\x01R\x10showDependencies\x88\x01\x01\x12\xf7\x01\n" +
 	"\x06layout\x18\x06 \x01(\x0e27.aster.common.v1.ProjectViewScheduleSettings.LayoutKindB\xa0\x01\xd2\xf3\x18\x9b\x01\x1a\x83\x01Layout that opens first. table shows the list or tree. An update without replaceCriteria keeps the saved layout if this is omitted.\"\x13{\"default\":\"table\"}H\x02R\x06layout\x88\x01\x01\x12\x94\x02\n" +
-	"\bcalendar\x18\a \x01(\v2,.aster.common.v1.ProjectViewCalendarSettingsB\xc9\x01\xd2\xf3\x18\xc4\x01\x1a\xc1\x01Omit to place work items by their schedule dates. An update without replaceCriteria keeps the saved calendar if this is omitted. A response omits it if the caller cannot read one of the fields.R\bcalendar\"\x81\x01\n" +
+	"\bcalendar\x18\a \x01(\v2,.aster.common.v1.ProjectViewCalendarSettingsB\xc9\x01\xd2\xf3\x18\xc4\x01\x1a\xc1\x01Omit to place work items by their schedule dates. An update without replaceCriteria keeps the saved calendar if this is omitted. A response omits it if the caller cannot read one of the fields.R\bcalendar\x12\xe3\x01\n" +
+	"\x04zoom\x18\b \x01(\x0e25.aster.common.v1.ProjectViewScheduleSettings.ZoomKindB\x92\x01\xd2\xf3\x18\x8d\x01\x1a\x8a\x01Time scale that opens first in the gantt and calendar layouts. An update without replaceCriteria keeps the saved scale if this is omitted.H\x03R\x04zoom\x88\x01\x01\x12\xb0\x02\n" +
+	"\acolorBy\x18\t \x01(\v2\x1c.aster.common.v1.ViewGroupByB\xf7\x01\xd2\xf3\x18\xf2\x01\x1a\xef\x01What the color of a bar stands for: a built-in property, or a select field of the view's work item type. An update without replaceCriteria keeps the saved setting if this is omitted. A response omits it if the caller cannot read the field.R\acolorBy\"\x81\x01\n" +
 	"\n" +
 	"LayoutKind\x12\x16\n" +
 	"\x12LAYOUT_UNSPECIFIED\x10\x00\x12\x1b\n" +
 	"\fLAYOUT_TABLE\x10\x01\x1a\t\xda\xf3\x18\x05table\x12\x1b\n" +
 	"\fLAYOUT_GANTT\x10\x02\x1a\t\xda\xf3\x18\x05gantt\x12!\n" +
-	"\x0fLAYOUT_CALENDAR\x10\x03\x1a\f\xda\xf3\x18\bcalendar:\x98\x01\xca\xf3\x18\x93\x01\b\x01\"oEnables the schedule projection for a saved list or tree view. Omission on a replaceCriteria update removes it.*\x1e{\"additionalProperties\":false}B\f\n" +
+	"\x0fLAYOUT_CALENDAR\x10\x03\x1a\f\xda\xf3\x18\bcalendar\"\xa3\x01\n" +
+	"\bZoomKind\x12\x14\n" +
+	"\x10ZOOM_UNSPECIFIED\x10\x00\x12\x15\n" +
+	"\bZOOM_DAY\x10\x01\x1a\a\xda\xf3\x18\x03day\x12\x17\n" +
+	"\tZOOM_WEEK\x10\x02\x1a\b\xda\xf3\x18\x04week\x12\x19\n" +
+	"\n" +
+	"ZOOM_MONTH\x10\x03\x1a\t\xda\xf3\x18\x05month\x12\x1d\n" +
+	"\fZOOM_QUARTER\x10\x04\x1a\v\xda\xf3\x18\aquarter\x12\x17\n" +
+	"\tZOOM_YEAR\x10\x05\x1a\b\xda\xf3\x18\x04year:\x98\x01\xca\xf3\x18\x93\x01\b\x01\"oEnables the schedule projection for a saved list or tree view. Omission on a replaceCriteria update removes it.*\x1e{\"additionalProperties\":false}B\f\n" +
 	"\n" +
 	"_showTasksB\x13\n" +
 	"\x11_showDependenciesB\t\n" +
-	"\a_layout\"\xf3\x03\n" +
+	"\a_layoutB\a\n" +
+	"\x05_zoom\"\xf3\x03\n" +
 	"\x1bProjectViewCalendarSettings\x123\n" +
 	"\fstartFieldId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\fstartFieldId\x88\x01\x01\x12t\n" +
@@ -14292,7 +14481,19 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\x04name\x18\x02 \x01(\tB;\xd2\xf3\x187\b\x02\x1a\x13Unique in the view.\"\x1e{\"minLength\":1,\"maxLength\":60}H\x01R\x04name\x88\x01\x01\x12B\n" +
 	"\x06filter\x18\x03 \x01(\v2\".aster.common.v1.RecordQueryFilterB\x06\xd2\xf3\x18\x02\b\x03R\x06filter:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x05\n" +
 	"\x03_idB\a\n" +
-	"\x05_name\"\xe0\x04\n" +
+	"\x05_name\"\xe4\x03\n" +
+	"\vViewGroupBy\x12'\n" +
+	"\afieldId\x18\x01 \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x00R\afieldId\x88\x01\x01\x12J\n" +
+	"\bproperty\x18\x02 \x01(\x0e2).aster.common.v1.ViewGroupBy.PropertyKindH\x01R\bproperty\x88\x01\x01\"\x8b\x01\n" +
+	"\fPropertyKind\x12\x18\n" +
+	"\x14PROPERTY_UNSPECIFIED\x10\x00\x12\x1f\n" +
+	"\x0fPROPERTY_STATUS\x10\x01\x1a\n" +
+	"\xda\xf3\x18\x06status\x12\x1b\n" +
+	"\rPROPERTY_TYPE\x10\x02\x1a\b\xda\xf3\x18\x04type\x12#\n" +
+	"\x11PROPERTY_ASSIGNEE\x10\x03\x1a\f\xda\xf3\x18\bassignee:\xb8\x01\xca\xf3\x18\xb3\x01\b\x01\"RA custom field or a built-in property. A custom field requires typeId on the view.*[{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]}]}B\n" +
+	"\n" +
+	"\b_fieldIdB\v\n" +
+	"\t_property\"\xe0\x04\n" +
 	"\x0fBoardSwimlaneBy\x12\x8e\x01\n" +
 	"\afieldId\x18\x01 \x01(\tBo\xd2\xf3\x18k\x1aeA single-select field with flat options on one effective work item type. Formula fields are excluded.b\x02IdH\x00R\afieldId\x88\x01\x01\x12\x95\x01\n" +
 	"\bproperty\x18\x02 \x01(\x0e2-.aster.common.v1.BoardSwimlaneBy.PropertyKindBE\xd2\xf3\x18A\x1a?An item with several assignees appears in each assignee's lane.H\x01R\bproperty\x88\x01\x01\"M\n" +
@@ -14315,8 +14516,8 @@ func file_business_common_v1_models_proto_rawDescGZIP() []byte {
 	return file_business_common_v1_models_proto_rawDescData
 }
 
-var file_business_common_v1_models_proto_enumTypes = make([]protoimpl.EnumInfo, 45)
-var file_business_common_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 138)
+var file_business_common_v1_models_proto_enumTypes = make([]protoimpl.EnumInfo, 47)
+var file_business_common_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 139)
 var file_business_common_v1_models_proto_goTypes = []any{
 	(ProjectNodeResource_CompletionKind)(0),                                   // 0: aster.common.v1.ProjectNodeResource.CompletionKind
 	(ProjectRollup_OperationKind)(0),                                          // 1: aster.common.v1.ProjectRollup.OperationKind
@@ -14351,489 +14552,495 @@ var file_business_common_v1_models_proto_goTypes = []any{
 	(ProjectDetailMetricSource_KindKind)(0),                                   // 30: aster.common.v1.ProjectDetailMetricSource.KindKind
 	(ProjectDetailMetricSource_DirectionKind)(0),                              // 31: aster.common.v1.ProjectDetailMetricSource.DirectionKind
 	(ProjectViewScheduleSettings_LayoutKind)(0),                               // 32: aster.common.v1.ProjectViewScheduleSettings.LayoutKind
-	(ProjectViewScheduleNodeFilter_StatusesItemValue_ValueKind)(0),            // 33: aster.common.v1.ProjectViewScheduleNodeFilter.StatusesItemValue.ValueKind
-	(RecordTreeSort_ValueKind)(0),                                             // 34: aster.common.v1.RecordTreeSort.ValueKind
-	(ProjectReviewElementGenerationSettings_RequireConclusionKind)(0),         // 35: aster.common.v1.ProjectReviewElementGenerationSettings.RequireConclusionKind
-	(ProjectNodeReviewIssues_BlockCompletionKind)(0),                          // 36: aster.common.v1.ProjectNodeReviewIssues.BlockCompletionKind
-	(RecordNodeSubmission_ActionKind)(0),                                      // 37: aster.common.v1.RecordNodeSubmission.ActionKind
-	(RecordNodeSubmission_StateKind)(0),                                       // 38: aster.common.v1.RecordNodeSubmission.StateKind
-	(RecordNodeFlowSnapshot_StateKind)(0),                                     // 39: aster.common.v1.RecordNodeFlowSnapshot.StateKind
-	(RecordNodeFlowSnapshot_NodesItemValue_StateKind)(0),                      // 40: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.StateKind
-	(RecordNodeFlowSnapshot_NodesItemValue_AssigneeModeKind)(0),               // 41: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.AssigneeModeKind
-	(RecordWorkflowMigrationNodeDisposition_ValueKind)(0),                     // 42: aster.common.v1.RecordWorkflowMigrationNodeDisposition.ValueKind
-	(RecordNodeAttempt_StateKind)(0),                                          // 43: aster.common.v1.RecordNodeAttempt.StateKind
-	(BoardSwimlaneBy_PropertyKind)(0),                                         // 44: aster.common.v1.BoardSwimlaneBy.PropertyKind
-	(*AgentRunId)(nil),                                                        // 45: aster.common.v1.AgentRunId
-	(*PermissionGroupMemberIds)(nil),                                          // 46: aster.common.v1.PermissionGroupMemberIds
-	(*OrganizationDepartmentId)(nil),                                          // 47: aster.common.v1.OrganizationDepartmentId
-	(*PermissionGroupDepartmentIds)(nil),                                      // 48: aster.common.v1.PermissionGroupDepartmentIds
-	(*TenantPermissionGroupSummary)(nil),                                      // 49: aster.common.v1.TenantPermissionGroupSummary
-	(*PermissionGroupDepartment)(nil),                                         // 50: aster.common.v1.PermissionGroupDepartment
-	(*TenantPermissionGroup)(nil),                                             // 51: aster.common.v1.TenantPermissionGroup
-	(*ProjectDefinition)(nil),                                                 // 52: aster.common.v1.ProjectDefinition
-	(*BusinessDefinitionConfiguration)(nil),                                   // 53: aster.common.v1.BusinessDefinitionConfiguration
-	(*ProjectHierarchyTree)(nil),                                              // 54: aster.common.v1.ProjectHierarchyTree
-	(*ProjectHierarchyTreeLevel)(nil),                                         // 55: aster.common.v1.ProjectHierarchyTreeLevel
-	(*ProjectNodeResource)(nil),                                               // 56: aster.common.v1.ProjectNodeResource
-	(*ProjectTaskResource)(nil),                                               // 57: aster.common.v1.ProjectTaskResource
-	(*ProjectRollup)(nil),                                                     // 58: aster.common.v1.ProjectRollup
-	(*ProjectCrossSpaceFieldDefinition)(nil),                                  // 59: aster.common.v1.ProjectCrossSpaceFieldDefinition
-	(*ProjectWorkItemType)(nil),                                               // 60: aster.common.v1.ProjectWorkItemType
-	(*ProjectBusinessLineForm)(nil),                                           // 61: aster.common.v1.ProjectBusinessLineForm
-	(*WorkItemVisibilityRules)(nil),                                           // 62: aster.common.v1.WorkItemVisibilityRules
-	(*WorkItemVisibilityRule)(nil),                                            // 63: aster.common.v1.WorkItemVisibilityRule
-	(*WorkItemManagerSelector)(nil),                                           // 64: aster.common.v1.WorkItemManagerSelector
-	(*WorkItemRelatedParticipant)(nil),                                        // 65: aster.common.v1.WorkItemRelatedParticipant
-	(*WorkItemVisibilityCondition)(nil),                                       // 66: aster.common.v1.WorkItemVisibilityCondition
-	(*WorkItemActionPolicy)(nil),                                              // 67: aster.common.v1.WorkItemActionPolicy
-	(*WorkItemActionRule)(nil),                                                // 68: aster.common.v1.WorkItemActionRule
-	(*ProjectField)(nil),                                                      // 69: aster.common.v1.ProjectField
-	(*ProjectFieldBinding)(nil),                                               // 70: aster.common.v1.ProjectFieldBinding
-	(*ProjectWorkflow)(nil),                                                   // 71: aster.common.v1.ProjectWorkflow
-	(*ProjectNodeFlow)(nil),                                                   // 72: aster.common.v1.ProjectNodeFlow
-	(*ProjectNodeScheduleRule)(nil),                                           // 73: aster.common.v1.ProjectNodeScheduleRule
-	(*ProjectNodeActivityDependency)(nil),                                     // 74: aster.common.v1.ProjectNodeActivityDependency
-	(*ProjectNodeConclusion)(nil),                                             // 75: aster.common.v1.ProjectNodeConclusion
-	(*ProjectNodeConclusionOption)(nil),                                       // 76: aster.common.v1.ProjectNodeConclusionOption
-	(*ProjectNodeConclusionRule)(nil),                                         // 77: aster.common.v1.ProjectNodeConclusionRule
-	(*RecordNodeConclusion)(nil),                                              // 78: aster.common.v1.RecordNodeConclusion
-	(*ProjectWorkflowNode)(nil),                                               // 79: aster.common.v1.ProjectWorkflowNode
-	(*NodeAssigneeDefaults)(nil),                                              // 80: aster.common.v1.NodeAssigneeDefaults
-	(*NodeAssigneeDefaultSource)(nil),                                         // 81: aster.common.v1.NodeAssigneeDefaultSource
-	(*NodeAssigneeDefaultRule)(nil),                                           // 82: aster.common.v1.NodeAssigneeDefaultRule
-	(*ProjectNodeEdge)(nil),                                                   // 83: aster.common.v1.ProjectNodeEdge
-	(*ProjectWorkflowTransition)(nil),                                         // 84: aster.common.v1.ProjectWorkflowTransition
-	(*ProjectForm)(nil),                                                       // 85: aster.common.v1.ProjectForm
-	(*ProjectDetailLayout)(nil),                                               // 86: aster.common.v1.ProjectDetailLayout
-	(*ProjectDetailLayoutTab)(nil),                                            // 87: aster.common.v1.ProjectDetailLayoutTab
-	(*ProjectDetailRelatedView)(nil),                                          // 88: aster.common.v1.ProjectDetailRelatedView
-	(*ProjectRelatedViewNameTemplate)(nil),                                    // 89: aster.common.v1.ProjectRelatedViewNameTemplate
-	(*ProjectRelatedViewNamePart)(nil),                                        // 90: aster.common.v1.ProjectRelatedViewNamePart
-	(*ProjectRelatedViewCollaborators)(nil),                                   // 91: aster.common.v1.ProjectRelatedViewCollaborators
-	(*ProjectDetailRelatedViewSource)(nil),                                    // 92: aster.common.v1.ProjectDetailRelatedViewSource
-	(*ProjectDetailRelatedViewRecordFilter)(nil),                              // 93: aster.common.v1.ProjectDetailRelatedViewRecordFilter
-	(*ProjectDetailRelatedViewCrossSpaceFilter)(nil),                          // 94: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter
-	(*ProjectAggregateField)(nil),                                             // 95: aster.common.v1.ProjectAggregateField
-	(*ProjectAggregateFieldMapping)(nil),                                      // 96: aster.common.v1.ProjectAggregateFieldMapping
-	(*ProjectRelatedViewColumn)(nil),                                          // 97: aster.common.v1.ProjectRelatedViewColumn
-	(*ProjectRelatedViewColumnMapping)(nil),                                   // 98: aster.common.v1.ProjectRelatedViewColumnMapping
-	(*ProjectCrossSpaceField)(nil),                                            // 99: aster.common.v1.ProjectCrossSpaceField
-	(*ProjectModule)(nil),                                                     // 100: aster.common.v1.ProjectModule
-	(*ProjectRole)(nil),                                                       // 101: aster.common.v1.ProjectRole
-	(*RecordType)(nil),                                                        // 102: aster.common.v1.RecordType
-	(*RecordRelatedViewOperations)(nil),                                       // 103: aster.common.v1.RecordRelatedViewOperations
-	(*ProjectDetailMetricChart)(nil),                                          // 104: aster.common.v1.ProjectDetailMetricChart
-	(*ProjectDetailMetricSource)(nil),                                         // 105: aster.common.v1.ProjectDetailMetricSource
-	(*ProjectTreeViewSettings)(nil),                                           // 106: aster.common.v1.ProjectTreeViewSettings
-	(*ProjectTreeViewLevel)(nil),                                              // 107: aster.common.v1.ProjectTreeViewLevel
-	(*ProjectViewScheduleSettings)(nil),                                       // 108: aster.common.v1.ProjectViewScheduleSettings
-	(*ProjectViewCalendarSettings)(nil),                                       // 109: aster.common.v1.ProjectViewCalendarSettings
-	(*ProjectViewScheduleLevel)(nil),                                          // 110: aster.common.v1.ProjectViewScheduleLevel
-	(*ProjectViewScheduleNodeFilter)(nil),                                     // 111: aster.common.v1.ProjectViewScheduleNodeFilter
-	(*RecordTreeSort)(nil),                                                    // 112: aster.common.v1.RecordTreeSort
-	(*RecordQueryItem)(nil),                                                   // 113: aster.common.v1.RecordQueryItem
-	(*ProjectPlanDeliverables)(nil),                                           // 114: aster.common.v1.ProjectPlanDeliverables
-	(*ProjectPlanDeliverableBindings)(nil),                                    // 115: aster.common.v1.ProjectPlanDeliverableBindings
-	(*ProjectWorkflowNodePlanDeliverables)(nil),                               // 116: aster.common.v1.ProjectWorkflowNodePlanDeliverables
-	(*ProjectNodeResourcePlanDeliverables)(nil),                               // 117: aster.common.v1.ProjectNodeResourcePlanDeliverables
-	(*ProjectReviewElementPlanGeneration)(nil),                                // 118: aster.common.v1.ProjectReviewElementPlanGeneration
-	(*ProjectPlanDeliverableGeneration)(nil),                                  // 119: aster.common.v1.ProjectPlanDeliverableGeneration
-	(*ProjectReviewElementDefinition)(nil),                                    // 120: aster.common.v1.ProjectReviewElementDefinition
-	(*ProjectReviewElementBinding)(nil),                                       // 121: aster.common.v1.ProjectReviewElementBinding
-	(*ProjectReviewElementGenerationSettings)(nil),                            // 122: aster.common.v1.ProjectReviewElementGenerationSettings
-	(*ProjectReviewElementGenerationConditions)(nil),                          // 123: aster.common.v1.ProjectReviewElementGenerationConditions
-	(*ProjectWorkItemBaselinePolicy)(nil),                                     // 124: aster.common.v1.ProjectWorkItemBaselinePolicy
-	(*ProjectCrossProjectDateRuleSlot)(nil),                                   // 125: aster.common.v1.ProjectCrossProjectDateRuleSlot
-	(*ProjectCrossProjectDateRuleBinding)(nil),                                // 126: aster.common.v1.ProjectCrossProjectDateRuleBinding
-	(*ProjectCrossProjectDateRuleBindingList)(nil),                            // 127: aster.common.v1.ProjectCrossProjectDateRuleBindingList
-	(*ProjectNodeReviewIssues)(nil),                                           // 128: aster.common.v1.ProjectNodeReviewIssues
-	(*RecordNodeRevision)(nil),                                                // 129: aster.common.v1.RecordNodeRevision
-	(*RecordNodeSubmission)(nil),                                              // 130: aster.common.v1.RecordNodeSubmission
-	(*RecordNodeFlowSnapshot)(nil),                                            // 131: aster.common.v1.RecordNodeFlowSnapshot
-	(*RecordWorkflowMigrationNodeDisposition)(nil),                            // 132: aster.common.v1.RecordWorkflowMigrationNodeDisposition
-	(*ConfigurationIssue)(nil),                                                // 133: aster.common.v1.ConfigurationIssue
-	(*RecordNodeAttempt)(nil),                                                 // 134: aster.common.v1.RecordNodeAttempt
-	(*RecordCommentId)(nil),                                                   // 135: aster.common.v1.RecordCommentId
-	(*CrossSpaceRelationTransitionBody)(nil),                                  // 136: aster.common.v1.CrossSpaceRelationTransitionBody
-	(*ScopedWorkItemRevisionBody)(nil),                                        // 137: aster.common.v1.ScopedWorkItemRevisionBody
-	(*RecordRevisionBody)(nil),                                                // 138: aster.common.v1.RecordRevisionBody
-	(*PermissionGroupSummariesPayload)(nil),                                   // 139: aster.common.v1.PermissionGroupSummariesPayload
-	(*ViewQuickFilter)(nil),                                                   // 140: aster.common.v1.ViewQuickFilter
-	(*BoardSwimlaneBy)(nil),                                                   // 141: aster.common.v1.BoardSwimlaneBy
-	(*TenantPermissionGroup_Fields2Value)(nil),                                // 142: aster.common.v1.TenantPermissionGroup.Fields2Value
-	(*ProjectDefinition_Fields2Value)(nil),                                    // 143: aster.common.v1.ProjectDefinition.Fields2Value
-	(*ProjectHierarchyTreeLevel_HierarchyValue)(nil),                          // 144: aster.common.v1.ProjectHierarchyTreeLevel.HierarchyValue
-	(*ProjectHierarchyTreeLevel_TaskValue)(nil),                               // 145: aster.common.v1.ProjectHierarchyTreeLevel.TaskValue
-	(*ProjectRollup_PathItemValue)(nil),                                       // 146: aster.common.v1.ProjectRollup.PathItemValue
-	(*ProjectRollup_PathItemValue_RelationValue)(nil),                         // 147: aster.common.v1.ProjectRollup.PathItemValue.RelationValue
-	(*ProjectRollup_PathItemValue_ChildrenValue)(nil),                         // 148: aster.common.v1.ProjectRollup.PathItemValue.ChildrenValue
-	(*ProjectRollup_PathItemValue_DescendantsValue)(nil),                      // 149: aster.common.v1.ProjectRollup.PathItemValue.DescendantsValue
-	(*ProjectCrossSpaceFieldDefinition_ContextsItemValue)(nil),                // 150: aster.common.v1.ProjectCrossSpaceFieldDefinition.ContextsItemValue
-	(*ProjectWorkItemType_DetailFormVariantsItemValue)(nil),                   // 151: aster.common.v1.ProjectWorkItemType.DetailFormVariantsItemValue
-	(*WorkItemVisibilityCondition_ValueValue)(nil),                            // 152: aster.common.v1.WorkItemVisibilityCondition.ValueValue
-	(*ProjectNodeFlow_PlanDraftPermissionsValue)(nil),                         // 153: aster.common.v1.ProjectNodeFlow.PlanDraftPermissionsValue
-	(*ProjectNodeEdge_ConditionValue)(nil),                                    // 154: aster.common.v1.ProjectNodeEdge.ConditionValue
-	(*ProjectNodeEdge_ConditionValue_EqualsValue)(nil),                        // 155: aster.common.v1.ProjectNodeEdge.ConditionValue.EqualsValue
-	(*ProjectForm_FieldsItemValue)(nil),                                       // 156: aster.common.v1.ProjectForm.FieldsItemValue
-	(*ProjectRelatedViewNamePart_TextValue)(nil),                              // 157: aster.common.v1.ProjectRelatedViewNamePart.TextValue
-	(*ProjectRelatedViewNamePart_RecordTitleValue)(nil),                       // 158: aster.common.v1.ProjectRelatedViewNamePart.RecordTitleValue
-	(*ProjectRelatedViewNamePart_FieldIdValue)(nil),                           // 159: aster.common.v1.ProjectRelatedViewNamePart.FieldIdValue
-	(*ProjectDetailRelatedViewRecordFilter_AllValue)(nil),                     // 160: aster.common.v1.ProjectDetailRelatedViewRecordFilter.AllValue
-	(*ProjectDetailRelatedViewRecordFilter_AnyValue)(nil),                     // 161: aster.common.v1.ProjectDetailRelatedViewRecordFilter.AnyValue
-	(*ProjectDetailRelatedViewRecordFilter_FieldIdValue)(nil),                 // 162: aster.common.v1.ProjectDetailRelatedViewRecordFilter.FieldIdValue
-	(*ProjectDetailRelatedViewCrossSpaceFilter_AllValue)(nil),                 // 163: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AllValue
-	(*ProjectDetailRelatedViewCrossSpaceFilter_AnyValue)(nil),                 // 164: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AnyValue
-	(*ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue)(nil),            // 165: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.FieldKeyValue
-	(*ProjectDetailMetricChart_QueryValue)(nil),                               // 166: aster.common.v1.ProjectDetailMetricChart.QueryValue
-	(*ProjectViewScheduleNodeFilter_StatusesItemValue)(nil),                   // 167: aster.common.v1.ProjectViewScheduleNodeFilter.StatusesItemValue
-	(*RecordQueryItem_Fields2Value)(nil),                                      // 168: aster.common.v1.RecordQueryItem.Fields2Value
-	(*ProjectPlanDeliverables_Fields2Value)(nil),                              // 169: aster.common.v1.ProjectPlanDeliverables.Fields2Value
-	(*ProjectReviewElementPlanGeneration_GenerateItemValue)(nil),              // 170: aster.common.v1.ProjectReviewElementPlanGeneration.GenerateItemValue
-	(*ProjectPlanDeliverableGeneration_Fields2Value)(nil),                     // 171: aster.common.v1.ProjectPlanDeliverableGeneration.Fields2Value
-	(*ProjectReviewElementDefinition_Fields2Value)(nil),                       // 172: aster.common.v1.ProjectReviewElementDefinition.Fields2Value
-	(*ProjectReviewElementBinding_OverridesValue)(nil),                        // 173: aster.common.v1.ProjectReviewElementBinding.OverridesValue
-	(*ProjectReviewElementGenerationSettings_ConclusionNodeIdValue)(nil),      // 174: aster.common.v1.ProjectReviewElementGenerationSettings.ConclusionNodeIdValue
-	nil, // 175: aster.common.v1.ProjectReviewElementGenerationSettings.ValuesEntry
-	(*ProjectReviewElementGenerationConditions_ValueItemValue)(nil),             // 176: aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue
-	(*ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue)(nil), // 177: aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue.EqualsValue
-	(*RecordNodeFlowSnapshot_NodesItemValue)(nil),                               // 178: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue
-	nil,                                      // 179: aster.common.v1.RecordNodeFlowSnapshot.FormsEntry
-	nil,                                      // 180: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.LinkedRoleRevisionsEntry
-	(*RecordNodeAttempt_VotesItemValue)(nil), // 181: aster.common.v1.RecordNodeAttempt.VotesItemValue
-	(*RecordNodeAttempt_MigratedFromValue)(nil), // 182: aster.common.v1.RecordNodeAttempt.MigratedFromValue
-	(*v1.Id)(nil),                                // 183: aster.common.v1.Id
-	(*v1.ProjectRoleDefinition)(nil),             // 184: aster.common.v1.ProjectRoleDefinition
-	(*v1.Relation)(nil),                          // 185: aster.common.v1.Relation
-	(*v1.Values)(nil),                            // 186: aster.common.v1.Values
-	(*v1.WorkTimeTrackingMode)(nil),              // 187: aster.common.v1.WorkTimeTrackingMode
-	(*v1.PermissionGroupIds)(nil),                // 188: aster.common.v1.PermissionGroupIds
-	(*v1.WorkItemOverallSchedule)(nil),           // 189: aster.common.v1.WorkItemOverallSchedule
-	(*v1.WorkflowSelectionRules)(nil),            // 190: aster.common.v1.WorkflowSelectionRules
-	(*v1.RoleDefaultRules)(nil),                  // 191: aster.common.v1.RoleDefaultRules
-	(*v1.RoleDefaultBusinessLineModes)(nil),      // 192: aster.common.v1.RoleDefaultBusinessLineModes
-	(*v1.RoleAppearancePolicies)(nil),            // 193: aster.common.v1.RoleAppearancePolicies
-	(*v1.TerminationReason)(nil),                 // 194: aster.common.v1.TerminationReason
-	(*v1.SprintSettings)(nil),                    // 195: aster.common.v1.SprintSettings
-	(*v1.ProjectFormCondition)(nil),              // 196: aster.common.v1.ProjectFormCondition
-	(*v1.FieldHelpLinks)(nil),                    // 197: aster.common.v1.FieldHelpLinks
-	(*v1.FieldKind)(nil),                         // 198: aster.common.v1.FieldKind
-	(*v1.FieldOption)(nil),                       // 199: aster.common.v1.FieldOption
-	(*v1.CompoundFieldChildren)(nil),             // 200: aster.common.v1.CompoundFieldChildren
-	(*v1.CompoundFieldLayout)(nil),               // 201: aster.common.v1.CompoundFieldLayout
-	(*v1.FieldFormula)(nil),                      // 202: aster.common.v1.FieldFormula
-	(*v1.NumberFormat)(nil),                      // 203: aster.common.v1.NumberFormat
-	(*v1.FieldValue)(nil),                        // 204: aster.common.v1.FieldValue
-	(*v1.WorkflowStatus)(nil),                    // 205: aster.common.v1.WorkflowStatus
-	(*v1.ProjectCrossProjectDateRulePreset)(nil), // 206: aster.common.v1.ProjectCrossProjectDateRulePreset
-	(*v1.PlanRuleDateEndpoint)(nil),              // 207: aster.common.v1.PlanRuleDateEndpoint
-	(*v1.NodeScheduleMode)(nil),                  // 208: aster.common.v1.NodeScheduleMode
-	(*v1.ProjectDetailLayoutGroup)(nil),          // 209: aster.common.v1.ProjectDetailLayoutGroup
-	(*v1.RecordQueryFilter)(nil),                 // 210: aster.common.v1.RecordQueryFilter
-	(*v1.CrossSpaceRelatedViewFilter)(nil),       // 211: aster.common.v1.CrossSpaceRelatedViewFilter
-	(*v1.RelatedViewFieldKind)(nil),              // 212: aster.common.v1.RelatedViewFieldKind
-	(*v1.Field)(nil),                             // 213: aster.common.v1.Field
-	(*v1.Workflow)(nil),                          // 214: aster.common.v1.Workflow
-	(*v1.RecordRelatedViewColumnFilter)(nil),     // 215: aster.common.v1.RecordRelatedViewColumnFilter
-	(*v1.MetricChartDisplay)(nil),                // 216: aster.common.v1.MetricChartDisplay
-	(*v1.MetricChartUpdateMode)(nil),             // 217: aster.common.v1.MetricChartUpdateMode
-	(*v1.RecordQueryFormulaSort)(nil),            // 218: aster.common.v1.RecordQueryFormulaSort
-	(*v1.RecordQueryItemFields)(nil),             // 219: aster.common.v1.RecordQueryItemFields
-	(*v1.ProjectPlanDeliverableRelation)(nil),    // 220: aster.common.v1.ProjectPlanDeliverableRelation
-	(*v1.RecordStatus)(nil),                      // 221: aster.common.v1.RecordStatus
-	(*v1.PanoramaMetricQueryInput)(nil),          // 222: aster.common.v1.PanoramaMetricQueryInput
-	(*v1.RecordTransitionForm)(nil),              // 223: aster.common.v1.RecordTransitionForm
+	(ProjectViewScheduleSettings_ZoomKind)(0),                                 // 33: aster.common.v1.ProjectViewScheduleSettings.ZoomKind
+	(ProjectViewScheduleNodeFilter_StatusesItemValue_ValueKind)(0),            // 34: aster.common.v1.ProjectViewScheduleNodeFilter.StatusesItemValue.ValueKind
+	(RecordTreeSort_ValueKind)(0),                                             // 35: aster.common.v1.RecordTreeSort.ValueKind
+	(ProjectReviewElementGenerationSettings_RequireConclusionKind)(0),         // 36: aster.common.v1.ProjectReviewElementGenerationSettings.RequireConclusionKind
+	(ProjectNodeReviewIssues_BlockCompletionKind)(0),                          // 37: aster.common.v1.ProjectNodeReviewIssues.BlockCompletionKind
+	(RecordNodeSubmission_ActionKind)(0),                                      // 38: aster.common.v1.RecordNodeSubmission.ActionKind
+	(RecordNodeSubmission_StateKind)(0),                                       // 39: aster.common.v1.RecordNodeSubmission.StateKind
+	(RecordNodeFlowSnapshot_StateKind)(0),                                     // 40: aster.common.v1.RecordNodeFlowSnapshot.StateKind
+	(RecordNodeFlowSnapshot_NodesItemValue_StateKind)(0),                      // 41: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.StateKind
+	(RecordNodeFlowSnapshot_NodesItemValue_AssigneeModeKind)(0),               // 42: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.AssigneeModeKind
+	(RecordWorkflowMigrationNodeDisposition_ValueKind)(0),                     // 43: aster.common.v1.RecordWorkflowMigrationNodeDisposition.ValueKind
+	(RecordNodeAttempt_StateKind)(0),                                          // 44: aster.common.v1.RecordNodeAttempt.StateKind
+	(ViewGroupBy_PropertyKind)(0),                                             // 45: aster.common.v1.ViewGroupBy.PropertyKind
+	(BoardSwimlaneBy_PropertyKind)(0),                                         // 46: aster.common.v1.BoardSwimlaneBy.PropertyKind
+	(*AgentRunId)(nil),                                                        // 47: aster.common.v1.AgentRunId
+	(*PermissionGroupMemberIds)(nil),                                          // 48: aster.common.v1.PermissionGroupMemberIds
+	(*OrganizationDepartmentId)(nil),                                          // 49: aster.common.v1.OrganizationDepartmentId
+	(*PermissionGroupDepartmentIds)(nil),                                      // 50: aster.common.v1.PermissionGroupDepartmentIds
+	(*TenantPermissionGroupSummary)(nil),                                      // 51: aster.common.v1.TenantPermissionGroupSummary
+	(*PermissionGroupDepartment)(nil),                                         // 52: aster.common.v1.PermissionGroupDepartment
+	(*TenantPermissionGroup)(nil),                                             // 53: aster.common.v1.TenantPermissionGroup
+	(*ProjectDefinition)(nil),                                                 // 54: aster.common.v1.ProjectDefinition
+	(*BusinessDefinitionConfiguration)(nil),                                   // 55: aster.common.v1.BusinessDefinitionConfiguration
+	(*ProjectHierarchyTree)(nil),                                              // 56: aster.common.v1.ProjectHierarchyTree
+	(*ProjectHierarchyTreeLevel)(nil),                                         // 57: aster.common.v1.ProjectHierarchyTreeLevel
+	(*ProjectNodeResource)(nil),                                               // 58: aster.common.v1.ProjectNodeResource
+	(*ProjectTaskResource)(nil),                                               // 59: aster.common.v1.ProjectTaskResource
+	(*ProjectRollup)(nil),                                                     // 60: aster.common.v1.ProjectRollup
+	(*ProjectCrossSpaceFieldDefinition)(nil),                                  // 61: aster.common.v1.ProjectCrossSpaceFieldDefinition
+	(*ProjectWorkItemType)(nil),                                               // 62: aster.common.v1.ProjectWorkItemType
+	(*ProjectBusinessLineForm)(nil),                                           // 63: aster.common.v1.ProjectBusinessLineForm
+	(*WorkItemVisibilityRules)(nil),                                           // 64: aster.common.v1.WorkItemVisibilityRules
+	(*WorkItemVisibilityRule)(nil),                                            // 65: aster.common.v1.WorkItemVisibilityRule
+	(*WorkItemManagerSelector)(nil),                                           // 66: aster.common.v1.WorkItemManagerSelector
+	(*WorkItemRelatedParticipant)(nil),                                        // 67: aster.common.v1.WorkItemRelatedParticipant
+	(*WorkItemVisibilityCondition)(nil),                                       // 68: aster.common.v1.WorkItemVisibilityCondition
+	(*WorkItemActionPolicy)(nil),                                              // 69: aster.common.v1.WorkItemActionPolicy
+	(*WorkItemActionRule)(nil),                                                // 70: aster.common.v1.WorkItemActionRule
+	(*ProjectField)(nil),                                                      // 71: aster.common.v1.ProjectField
+	(*ProjectFieldBinding)(nil),                                               // 72: aster.common.v1.ProjectFieldBinding
+	(*ProjectWorkflow)(nil),                                                   // 73: aster.common.v1.ProjectWorkflow
+	(*ProjectNodeFlow)(nil),                                                   // 74: aster.common.v1.ProjectNodeFlow
+	(*ProjectNodeScheduleRule)(nil),                                           // 75: aster.common.v1.ProjectNodeScheduleRule
+	(*ProjectNodeActivityDependency)(nil),                                     // 76: aster.common.v1.ProjectNodeActivityDependency
+	(*ProjectNodeConclusion)(nil),                                             // 77: aster.common.v1.ProjectNodeConclusion
+	(*ProjectNodeConclusionOption)(nil),                                       // 78: aster.common.v1.ProjectNodeConclusionOption
+	(*ProjectNodeConclusionRule)(nil),                                         // 79: aster.common.v1.ProjectNodeConclusionRule
+	(*RecordNodeConclusion)(nil),                                              // 80: aster.common.v1.RecordNodeConclusion
+	(*ProjectWorkflowNode)(nil),                                               // 81: aster.common.v1.ProjectWorkflowNode
+	(*NodeAssigneeDefaults)(nil),                                              // 82: aster.common.v1.NodeAssigneeDefaults
+	(*NodeAssigneeDefaultSource)(nil),                                         // 83: aster.common.v1.NodeAssigneeDefaultSource
+	(*NodeAssigneeDefaultRule)(nil),                                           // 84: aster.common.v1.NodeAssigneeDefaultRule
+	(*ProjectNodeEdge)(nil),                                                   // 85: aster.common.v1.ProjectNodeEdge
+	(*ProjectWorkflowTransition)(nil),                                         // 86: aster.common.v1.ProjectWorkflowTransition
+	(*ProjectForm)(nil),                                                       // 87: aster.common.v1.ProjectForm
+	(*ProjectDetailLayout)(nil),                                               // 88: aster.common.v1.ProjectDetailLayout
+	(*ProjectDetailLayoutTab)(nil),                                            // 89: aster.common.v1.ProjectDetailLayoutTab
+	(*ProjectDetailRelatedView)(nil),                                          // 90: aster.common.v1.ProjectDetailRelatedView
+	(*ProjectRelatedViewNameTemplate)(nil),                                    // 91: aster.common.v1.ProjectRelatedViewNameTemplate
+	(*ProjectRelatedViewNamePart)(nil),                                        // 92: aster.common.v1.ProjectRelatedViewNamePart
+	(*ProjectRelatedViewCollaborators)(nil),                                   // 93: aster.common.v1.ProjectRelatedViewCollaborators
+	(*ProjectDetailRelatedViewSource)(nil),                                    // 94: aster.common.v1.ProjectDetailRelatedViewSource
+	(*ProjectDetailRelatedViewRecordFilter)(nil),                              // 95: aster.common.v1.ProjectDetailRelatedViewRecordFilter
+	(*ProjectDetailRelatedViewCrossSpaceFilter)(nil),                          // 96: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter
+	(*ProjectAggregateField)(nil),                                             // 97: aster.common.v1.ProjectAggregateField
+	(*ProjectAggregateFieldMapping)(nil),                                      // 98: aster.common.v1.ProjectAggregateFieldMapping
+	(*ProjectRelatedViewColumn)(nil),                                          // 99: aster.common.v1.ProjectRelatedViewColumn
+	(*ProjectRelatedViewColumnMapping)(nil),                                   // 100: aster.common.v1.ProjectRelatedViewColumnMapping
+	(*ProjectCrossSpaceField)(nil),                                            // 101: aster.common.v1.ProjectCrossSpaceField
+	(*ProjectModule)(nil),                                                     // 102: aster.common.v1.ProjectModule
+	(*ProjectRole)(nil),                                                       // 103: aster.common.v1.ProjectRole
+	(*RecordType)(nil),                                                        // 104: aster.common.v1.RecordType
+	(*RecordRelatedViewOperations)(nil),                                       // 105: aster.common.v1.RecordRelatedViewOperations
+	(*ProjectDetailMetricChart)(nil),                                          // 106: aster.common.v1.ProjectDetailMetricChart
+	(*ProjectDetailMetricSource)(nil),                                         // 107: aster.common.v1.ProjectDetailMetricSource
+	(*ProjectTreeViewSettings)(nil),                                           // 108: aster.common.v1.ProjectTreeViewSettings
+	(*ProjectTreeViewLevel)(nil),                                              // 109: aster.common.v1.ProjectTreeViewLevel
+	(*ProjectViewScheduleSettings)(nil),                                       // 110: aster.common.v1.ProjectViewScheduleSettings
+	(*ProjectViewCalendarSettings)(nil),                                       // 111: aster.common.v1.ProjectViewCalendarSettings
+	(*ProjectViewScheduleLevel)(nil),                                          // 112: aster.common.v1.ProjectViewScheduleLevel
+	(*ProjectViewScheduleNodeFilter)(nil),                                     // 113: aster.common.v1.ProjectViewScheduleNodeFilter
+	(*RecordTreeSort)(nil),                                                    // 114: aster.common.v1.RecordTreeSort
+	(*RecordQueryItem)(nil),                                                   // 115: aster.common.v1.RecordQueryItem
+	(*ProjectPlanDeliverables)(nil),                                           // 116: aster.common.v1.ProjectPlanDeliverables
+	(*ProjectPlanDeliverableBindings)(nil),                                    // 117: aster.common.v1.ProjectPlanDeliverableBindings
+	(*ProjectWorkflowNodePlanDeliverables)(nil),                               // 118: aster.common.v1.ProjectWorkflowNodePlanDeliverables
+	(*ProjectNodeResourcePlanDeliverables)(nil),                               // 119: aster.common.v1.ProjectNodeResourcePlanDeliverables
+	(*ProjectReviewElementPlanGeneration)(nil),                                // 120: aster.common.v1.ProjectReviewElementPlanGeneration
+	(*ProjectPlanDeliverableGeneration)(nil),                                  // 121: aster.common.v1.ProjectPlanDeliverableGeneration
+	(*ProjectReviewElementDefinition)(nil),                                    // 122: aster.common.v1.ProjectReviewElementDefinition
+	(*ProjectReviewElementBinding)(nil),                                       // 123: aster.common.v1.ProjectReviewElementBinding
+	(*ProjectReviewElementGenerationSettings)(nil),                            // 124: aster.common.v1.ProjectReviewElementGenerationSettings
+	(*ProjectReviewElementGenerationConditions)(nil),                          // 125: aster.common.v1.ProjectReviewElementGenerationConditions
+	(*ProjectWorkItemBaselinePolicy)(nil),                                     // 126: aster.common.v1.ProjectWorkItemBaselinePolicy
+	(*ProjectCrossProjectDateRuleSlot)(nil),                                   // 127: aster.common.v1.ProjectCrossProjectDateRuleSlot
+	(*ProjectCrossProjectDateRuleBinding)(nil),                                // 128: aster.common.v1.ProjectCrossProjectDateRuleBinding
+	(*ProjectCrossProjectDateRuleBindingList)(nil),                            // 129: aster.common.v1.ProjectCrossProjectDateRuleBindingList
+	(*ProjectNodeReviewIssues)(nil),                                           // 130: aster.common.v1.ProjectNodeReviewIssues
+	(*RecordNodeRevision)(nil),                                                // 131: aster.common.v1.RecordNodeRevision
+	(*RecordNodeSubmission)(nil),                                              // 132: aster.common.v1.RecordNodeSubmission
+	(*RecordNodeFlowSnapshot)(nil),                                            // 133: aster.common.v1.RecordNodeFlowSnapshot
+	(*RecordWorkflowMigrationNodeDisposition)(nil),                            // 134: aster.common.v1.RecordWorkflowMigrationNodeDisposition
+	(*ConfigurationIssue)(nil),                                                // 135: aster.common.v1.ConfigurationIssue
+	(*RecordNodeAttempt)(nil),                                                 // 136: aster.common.v1.RecordNodeAttempt
+	(*RecordCommentId)(nil),                                                   // 137: aster.common.v1.RecordCommentId
+	(*CrossSpaceRelationTransitionBody)(nil),                                  // 138: aster.common.v1.CrossSpaceRelationTransitionBody
+	(*ScopedWorkItemRevisionBody)(nil),                                        // 139: aster.common.v1.ScopedWorkItemRevisionBody
+	(*RecordRevisionBody)(nil),                                                // 140: aster.common.v1.RecordRevisionBody
+	(*PermissionGroupSummariesPayload)(nil),                                   // 141: aster.common.v1.PermissionGroupSummariesPayload
+	(*ViewQuickFilter)(nil),                                                   // 142: aster.common.v1.ViewQuickFilter
+	(*ViewGroupBy)(nil),                                                       // 143: aster.common.v1.ViewGroupBy
+	(*BoardSwimlaneBy)(nil),                                                   // 144: aster.common.v1.BoardSwimlaneBy
+	(*TenantPermissionGroup_Fields2Value)(nil),                                // 145: aster.common.v1.TenantPermissionGroup.Fields2Value
+	(*ProjectDefinition_Fields2Value)(nil),                                    // 146: aster.common.v1.ProjectDefinition.Fields2Value
+	(*ProjectHierarchyTreeLevel_HierarchyValue)(nil),                          // 147: aster.common.v1.ProjectHierarchyTreeLevel.HierarchyValue
+	(*ProjectHierarchyTreeLevel_TaskValue)(nil),                               // 148: aster.common.v1.ProjectHierarchyTreeLevel.TaskValue
+	(*ProjectRollup_PathItemValue)(nil),                                       // 149: aster.common.v1.ProjectRollup.PathItemValue
+	(*ProjectRollup_PathItemValue_RelationValue)(nil),                         // 150: aster.common.v1.ProjectRollup.PathItemValue.RelationValue
+	(*ProjectRollup_PathItemValue_ChildrenValue)(nil),                         // 151: aster.common.v1.ProjectRollup.PathItemValue.ChildrenValue
+	(*ProjectRollup_PathItemValue_DescendantsValue)(nil),                      // 152: aster.common.v1.ProjectRollup.PathItemValue.DescendantsValue
+	(*ProjectCrossSpaceFieldDefinition_ContextsItemValue)(nil),                // 153: aster.common.v1.ProjectCrossSpaceFieldDefinition.ContextsItemValue
+	(*ProjectWorkItemType_DetailFormVariantsItemValue)(nil),                   // 154: aster.common.v1.ProjectWorkItemType.DetailFormVariantsItemValue
+	(*WorkItemVisibilityCondition_ValueValue)(nil),                            // 155: aster.common.v1.WorkItemVisibilityCondition.ValueValue
+	(*ProjectNodeFlow_PlanDraftPermissionsValue)(nil),                         // 156: aster.common.v1.ProjectNodeFlow.PlanDraftPermissionsValue
+	(*ProjectNodeEdge_ConditionValue)(nil),                                    // 157: aster.common.v1.ProjectNodeEdge.ConditionValue
+	(*ProjectNodeEdge_ConditionValue_EqualsValue)(nil),                        // 158: aster.common.v1.ProjectNodeEdge.ConditionValue.EqualsValue
+	(*ProjectForm_FieldsItemValue)(nil),                                       // 159: aster.common.v1.ProjectForm.FieldsItemValue
+	(*ProjectRelatedViewNamePart_TextValue)(nil),                              // 160: aster.common.v1.ProjectRelatedViewNamePart.TextValue
+	(*ProjectRelatedViewNamePart_RecordTitleValue)(nil),                       // 161: aster.common.v1.ProjectRelatedViewNamePart.RecordTitleValue
+	(*ProjectRelatedViewNamePart_FieldIdValue)(nil),                           // 162: aster.common.v1.ProjectRelatedViewNamePart.FieldIdValue
+	(*ProjectDetailRelatedViewRecordFilter_AllValue)(nil),                     // 163: aster.common.v1.ProjectDetailRelatedViewRecordFilter.AllValue
+	(*ProjectDetailRelatedViewRecordFilter_AnyValue)(nil),                     // 164: aster.common.v1.ProjectDetailRelatedViewRecordFilter.AnyValue
+	(*ProjectDetailRelatedViewRecordFilter_FieldIdValue)(nil),                 // 165: aster.common.v1.ProjectDetailRelatedViewRecordFilter.FieldIdValue
+	(*ProjectDetailRelatedViewCrossSpaceFilter_AllValue)(nil),                 // 166: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AllValue
+	(*ProjectDetailRelatedViewCrossSpaceFilter_AnyValue)(nil),                 // 167: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AnyValue
+	(*ProjectDetailRelatedViewCrossSpaceFilter_FieldKeyValue)(nil),            // 168: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.FieldKeyValue
+	(*ProjectDetailMetricChart_QueryValue)(nil),                               // 169: aster.common.v1.ProjectDetailMetricChart.QueryValue
+	(*ProjectViewScheduleNodeFilter_StatusesItemValue)(nil),                   // 170: aster.common.v1.ProjectViewScheduleNodeFilter.StatusesItemValue
+	(*RecordQueryItem_Fields2Value)(nil),                                      // 171: aster.common.v1.RecordQueryItem.Fields2Value
+	(*ProjectPlanDeliverables_Fields2Value)(nil),                              // 172: aster.common.v1.ProjectPlanDeliverables.Fields2Value
+	(*ProjectReviewElementPlanGeneration_GenerateItemValue)(nil),              // 173: aster.common.v1.ProjectReviewElementPlanGeneration.GenerateItemValue
+	(*ProjectPlanDeliverableGeneration_Fields2Value)(nil),                     // 174: aster.common.v1.ProjectPlanDeliverableGeneration.Fields2Value
+	(*ProjectReviewElementDefinition_Fields2Value)(nil),                       // 175: aster.common.v1.ProjectReviewElementDefinition.Fields2Value
+	(*ProjectReviewElementBinding_OverridesValue)(nil),                        // 176: aster.common.v1.ProjectReviewElementBinding.OverridesValue
+	(*ProjectReviewElementGenerationSettings_ConclusionNodeIdValue)(nil),      // 177: aster.common.v1.ProjectReviewElementGenerationSettings.ConclusionNodeIdValue
+	nil, // 178: aster.common.v1.ProjectReviewElementGenerationSettings.ValuesEntry
+	(*ProjectReviewElementGenerationConditions_ValueItemValue)(nil),             // 179: aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue
+	(*ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue)(nil), // 180: aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue.EqualsValue
+	(*RecordNodeFlowSnapshot_NodesItemValue)(nil),                               // 181: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue
+	nil,                                      // 182: aster.common.v1.RecordNodeFlowSnapshot.FormsEntry
+	nil,                                      // 183: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.LinkedRoleRevisionsEntry
+	(*RecordNodeAttempt_VotesItemValue)(nil), // 184: aster.common.v1.RecordNodeAttempt.VotesItemValue
+	(*RecordNodeAttempt_MigratedFromValue)(nil), // 185: aster.common.v1.RecordNodeAttempt.MigratedFromValue
+	(*v1.Id)(nil),                                // 186: aster.common.v1.Id
+	(*v1.ProjectRoleDefinition)(nil),             // 187: aster.common.v1.ProjectRoleDefinition
+	(*v1.Relation)(nil),                          // 188: aster.common.v1.Relation
+	(*v1.Values)(nil),                            // 189: aster.common.v1.Values
+	(*v1.WorkTimeTrackingMode)(nil),              // 190: aster.common.v1.WorkTimeTrackingMode
+	(*v1.PermissionGroupIds)(nil),                // 191: aster.common.v1.PermissionGroupIds
+	(*v1.WorkItemOverallSchedule)(nil),           // 192: aster.common.v1.WorkItemOverallSchedule
+	(*v1.WorkflowSelectionRules)(nil),            // 193: aster.common.v1.WorkflowSelectionRules
+	(*v1.RoleDefaultRules)(nil),                  // 194: aster.common.v1.RoleDefaultRules
+	(*v1.RoleDefaultBusinessLineModes)(nil),      // 195: aster.common.v1.RoleDefaultBusinessLineModes
+	(*v1.RoleAppearancePolicies)(nil),            // 196: aster.common.v1.RoleAppearancePolicies
+	(*v1.TerminationReason)(nil),                 // 197: aster.common.v1.TerminationReason
+	(*v1.SprintSettings)(nil),                    // 198: aster.common.v1.SprintSettings
+	(*v1.ProjectFormCondition)(nil),              // 199: aster.common.v1.ProjectFormCondition
+	(*v1.FieldHelpLinks)(nil),                    // 200: aster.common.v1.FieldHelpLinks
+	(*v1.FieldKind)(nil),                         // 201: aster.common.v1.FieldKind
+	(*v1.FieldOption)(nil),                       // 202: aster.common.v1.FieldOption
+	(*v1.CompoundFieldChildren)(nil),             // 203: aster.common.v1.CompoundFieldChildren
+	(*v1.CompoundFieldLayout)(nil),               // 204: aster.common.v1.CompoundFieldLayout
+	(*v1.FieldFormula)(nil),                      // 205: aster.common.v1.FieldFormula
+	(*v1.NumberFormat)(nil),                      // 206: aster.common.v1.NumberFormat
+	(*v1.FieldValue)(nil),                        // 207: aster.common.v1.FieldValue
+	(*v1.WorkflowStatus)(nil),                    // 208: aster.common.v1.WorkflowStatus
+	(*v1.ProjectCrossProjectDateRulePreset)(nil), // 209: aster.common.v1.ProjectCrossProjectDateRulePreset
+	(*v1.PlanRuleDateEndpoint)(nil),              // 210: aster.common.v1.PlanRuleDateEndpoint
+	(*v1.NodeScheduleMode)(nil),                  // 211: aster.common.v1.NodeScheduleMode
+	(*v1.ProjectDetailLayoutGroup)(nil),          // 212: aster.common.v1.ProjectDetailLayoutGroup
+	(*v1.RecordQueryFilter)(nil),                 // 213: aster.common.v1.RecordQueryFilter
+	(*v1.CrossSpaceRelatedViewFilter)(nil),       // 214: aster.common.v1.CrossSpaceRelatedViewFilter
+	(*v1.RelatedViewFieldKind)(nil),              // 215: aster.common.v1.RelatedViewFieldKind
+	(*v1.Field)(nil),                             // 216: aster.common.v1.Field
+	(*v1.Workflow)(nil),                          // 217: aster.common.v1.Workflow
+	(*v1.RecordRelatedViewColumnFilter)(nil),     // 218: aster.common.v1.RecordRelatedViewColumnFilter
+	(*v1.MetricChartDisplay)(nil),                // 219: aster.common.v1.MetricChartDisplay
+	(*v1.MetricChartUpdateMode)(nil),             // 220: aster.common.v1.MetricChartUpdateMode
+	(*v1.RecordQueryFormulaSort)(nil),            // 221: aster.common.v1.RecordQueryFormulaSort
+	(*v1.RecordQueryItemFields)(nil),             // 222: aster.common.v1.RecordQueryItemFields
+	(*v1.ProjectPlanDeliverableRelation)(nil),    // 223: aster.common.v1.ProjectPlanDeliverableRelation
+	(*v1.RecordStatus)(nil),                      // 224: aster.common.v1.RecordStatus
+	(*v1.PanoramaMetricQueryInput)(nil),          // 225: aster.common.v1.PanoramaMetricQueryInput
+	(*v1.RecordTransitionForm)(nil),              // 226: aster.common.v1.RecordTransitionForm
 }
 var file_business_common_v1_models_proto_depIdxs = []int32{
-	183, // 0: aster.common.v1.PermissionGroupMemberIds.value:type_name -> aster.common.v1.Id
-	47,  // 1: aster.common.v1.PermissionGroupDepartmentIds.value:type_name -> aster.common.v1.OrganizationDepartmentId
-	49,  // 2: aster.common.v1.TenantPermissionGroup.tenantPermissionGroupSummary:type_name -> aster.common.v1.TenantPermissionGroupSummary
-	142, // 3: aster.common.v1.TenantPermissionGroup.fields2:type_name -> aster.common.v1.TenantPermissionGroup.Fields2Value
-	53,  // 4: aster.common.v1.ProjectDefinition.businessDefinitionConfiguration:type_name -> aster.common.v1.BusinessDefinitionConfiguration
-	143, // 5: aster.common.v1.ProjectDefinition.fields2:type_name -> aster.common.v1.ProjectDefinition.Fields2Value
-	60,  // 6: aster.common.v1.BusinessDefinitionConfiguration.types:type_name -> aster.common.v1.ProjectWorkItemType
-	69,  // 7: aster.common.v1.BusinessDefinitionConfiguration.fields:type_name -> aster.common.v1.ProjectField
-	184, // 8: aster.common.v1.BusinessDefinitionConfiguration.roles:type_name -> aster.common.v1.ProjectRoleDefinition
-	185, // 9: aster.common.v1.BusinessDefinitionConfiguration.relations:type_name -> aster.common.v1.Relation
-	71,  // 10: aster.common.v1.BusinessDefinitionConfiguration.workflows:type_name -> aster.common.v1.ProjectWorkflow
-	85,  // 11: aster.common.v1.BusinessDefinitionConfiguration.forms:type_name -> aster.common.v1.ProjectForm
-	58,  // 12: aster.common.v1.BusinessDefinitionConfiguration.rollups:type_name -> aster.common.v1.ProjectRollup
-	54,  // 13: aster.common.v1.BusinessDefinitionConfiguration.hierarchyTrees:type_name -> aster.common.v1.ProjectHierarchyTree
-	95,  // 14: aster.common.v1.BusinessDefinitionConfiguration.aggregateFields:type_name -> aster.common.v1.ProjectAggregateField
-	56,  // 15: aster.common.v1.BusinessDefinitionConfiguration.nodeResources:type_name -> aster.common.v1.ProjectNodeResource
-	57,  // 16: aster.common.v1.BusinessDefinitionConfiguration.taskResources:type_name -> aster.common.v1.ProjectTaskResource
-	120, // 17: aster.common.v1.BusinessDefinitionConfiguration.reviewElements:type_name -> aster.common.v1.ProjectReviewElementDefinition
-	55,  // 18: aster.common.v1.ProjectHierarchyTree.levels:type_name -> aster.common.v1.ProjectHierarchyTreeLevel
-	144, // 19: aster.common.v1.ProjectHierarchyTreeLevel.hierarchy:type_name -> aster.common.v1.ProjectHierarchyTreeLevel.HierarchyValue
-	145, // 20: aster.common.v1.ProjectHierarchyTreeLevel.task:type_name -> aster.common.v1.ProjectHierarchyTreeLevel.TaskValue
+	186, // 0: aster.common.v1.PermissionGroupMemberIds.value:type_name -> aster.common.v1.Id
+	49,  // 1: aster.common.v1.PermissionGroupDepartmentIds.value:type_name -> aster.common.v1.OrganizationDepartmentId
+	51,  // 2: aster.common.v1.TenantPermissionGroup.tenantPermissionGroupSummary:type_name -> aster.common.v1.TenantPermissionGroupSummary
+	145, // 3: aster.common.v1.TenantPermissionGroup.fields2:type_name -> aster.common.v1.TenantPermissionGroup.Fields2Value
+	55,  // 4: aster.common.v1.ProjectDefinition.businessDefinitionConfiguration:type_name -> aster.common.v1.BusinessDefinitionConfiguration
+	146, // 5: aster.common.v1.ProjectDefinition.fields2:type_name -> aster.common.v1.ProjectDefinition.Fields2Value
+	62,  // 6: aster.common.v1.BusinessDefinitionConfiguration.types:type_name -> aster.common.v1.ProjectWorkItemType
+	71,  // 7: aster.common.v1.BusinessDefinitionConfiguration.fields:type_name -> aster.common.v1.ProjectField
+	187, // 8: aster.common.v1.BusinessDefinitionConfiguration.roles:type_name -> aster.common.v1.ProjectRoleDefinition
+	188, // 9: aster.common.v1.BusinessDefinitionConfiguration.relations:type_name -> aster.common.v1.Relation
+	73,  // 10: aster.common.v1.BusinessDefinitionConfiguration.workflows:type_name -> aster.common.v1.ProjectWorkflow
+	87,  // 11: aster.common.v1.BusinessDefinitionConfiguration.forms:type_name -> aster.common.v1.ProjectForm
+	60,  // 12: aster.common.v1.BusinessDefinitionConfiguration.rollups:type_name -> aster.common.v1.ProjectRollup
+	56,  // 13: aster.common.v1.BusinessDefinitionConfiguration.hierarchyTrees:type_name -> aster.common.v1.ProjectHierarchyTree
+	97,  // 14: aster.common.v1.BusinessDefinitionConfiguration.aggregateFields:type_name -> aster.common.v1.ProjectAggregateField
+	58,  // 15: aster.common.v1.BusinessDefinitionConfiguration.nodeResources:type_name -> aster.common.v1.ProjectNodeResource
+	59,  // 16: aster.common.v1.BusinessDefinitionConfiguration.taskResources:type_name -> aster.common.v1.ProjectTaskResource
+	122, // 17: aster.common.v1.BusinessDefinitionConfiguration.reviewElements:type_name -> aster.common.v1.ProjectReviewElementDefinition
+	57,  // 18: aster.common.v1.ProjectHierarchyTree.levels:type_name -> aster.common.v1.ProjectHierarchyTreeLevel
+	147, // 19: aster.common.v1.ProjectHierarchyTreeLevel.hierarchy:type_name -> aster.common.v1.ProjectHierarchyTreeLevel.HierarchyValue
+	148, // 20: aster.common.v1.ProjectHierarchyTreeLevel.task:type_name -> aster.common.v1.ProjectHierarchyTreeLevel.TaskValue
 	0,   // 21: aster.common.v1.ProjectNodeResource.completion:type_name -> aster.common.v1.ProjectNodeResource.CompletionKind
-	183, // 22: aster.common.v1.ProjectNodeResource.roleIds:type_name -> aster.common.v1.Id
-	75,  // 23: aster.common.v1.ProjectNodeResource.conclusion:type_name -> aster.common.v1.ProjectNodeConclusion
-	117, // 24: aster.common.v1.ProjectNodeResource.planDeliverables:type_name -> aster.common.v1.ProjectNodeResourcePlanDeliverables
-	186, // 25: aster.common.v1.ProjectTaskResource.values:type_name -> aster.common.v1.Values
-	183, // 26: aster.common.v1.ProjectTaskResource.inputFieldIds:type_name -> aster.common.v1.Id
-	146, // 27: aster.common.v1.ProjectRollup.path:type_name -> aster.common.v1.ProjectRollup.PathItemValue
+	186, // 22: aster.common.v1.ProjectNodeResource.roleIds:type_name -> aster.common.v1.Id
+	77,  // 23: aster.common.v1.ProjectNodeResource.conclusion:type_name -> aster.common.v1.ProjectNodeConclusion
+	119, // 24: aster.common.v1.ProjectNodeResource.planDeliverables:type_name -> aster.common.v1.ProjectNodeResourcePlanDeliverables
+	189, // 25: aster.common.v1.ProjectTaskResource.values:type_name -> aster.common.v1.Values
+	186, // 26: aster.common.v1.ProjectTaskResource.inputFieldIds:type_name -> aster.common.v1.Id
+	149, // 27: aster.common.v1.ProjectRollup.path:type_name -> aster.common.v1.ProjectRollup.PathItemValue
 	1,   // 28: aster.common.v1.ProjectRollup.operation:type_name -> aster.common.v1.ProjectRollup.OperationKind
-	150, // 29: aster.common.v1.ProjectCrossSpaceFieldDefinition.contexts:type_name -> aster.common.v1.ProjectCrossSpaceFieldDefinition.ContextsItemValue
-	183, // 30: aster.common.v1.ProjectCrossSpaceFieldDefinition.workflowIds:type_name -> aster.common.v1.Id
-	114, // 31: aster.common.v1.ProjectWorkItemType.planDeliverables:type_name -> aster.common.v1.ProjectPlanDeliverables
-	187, // 32: aster.common.v1.ProjectWorkItemType.workTimeTracking:type_name -> aster.common.v1.WorkTimeTrackingMode
+	153, // 29: aster.common.v1.ProjectCrossSpaceFieldDefinition.contexts:type_name -> aster.common.v1.ProjectCrossSpaceFieldDefinition.ContextsItemValue
+	186, // 30: aster.common.v1.ProjectCrossSpaceFieldDefinition.workflowIds:type_name -> aster.common.v1.Id
+	116, // 31: aster.common.v1.ProjectWorkItemType.planDeliverables:type_name -> aster.common.v1.ProjectPlanDeliverables
+	190, // 32: aster.common.v1.ProjectWorkItemType.workTimeTracking:type_name -> aster.common.v1.WorkTimeTrackingMode
 	4,   // 33: aster.common.v1.ProjectWorkItemType.visibility:type_name -> aster.common.v1.ProjectWorkItemType.VisibilityKind
-	188, // 34: aster.common.v1.ProjectWorkItemType.readGroupIds:type_name -> aster.common.v1.PermissionGroupIds
-	62,  // 35: aster.common.v1.ProjectWorkItemType.visibilityRules:type_name -> aster.common.v1.WorkItemVisibilityRules
-	67,  // 36: aster.common.v1.ProjectWorkItemType.actionPolicy:type_name -> aster.common.v1.WorkItemActionPolicy
-	189, // 37: aster.common.v1.ProjectWorkItemType.overallSchedule:type_name -> aster.common.v1.WorkItemOverallSchedule
-	70,  // 38: aster.common.v1.ProjectWorkItemType.fieldBindings:type_name -> aster.common.v1.ProjectFieldBinding
-	183, // 39: aster.common.v1.ProjectWorkItemType.roleIds:type_name -> aster.common.v1.Id
-	183, // 40: aster.common.v1.ProjectWorkItemType.workflowIds:type_name -> aster.common.v1.Id
-	190, // 41: aster.common.v1.ProjectWorkItemType.workflowSelectionRules:type_name -> aster.common.v1.WorkflowSelectionRules
-	191, // 42: aster.common.v1.ProjectWorkItemType.roleDefaultRules:type_name -> aster.common.v1.RoleDefaultRules
-	192, // 43: aster.common.v1.ProjectWorkItemType.roleDefaultBusinessLineModes:type_name -> aster.common.v1.RoleDefaultBusinessLineModes
-	193, // 44: aster.common.v1.ProjectWorkItemType.roleAppearancePolicies:type_name -> aster.common.v1.RoleAppearancePolicies
-	59,  // 45: aster.common.v1.ProjectWorkItemType.crossSpaceFields:type_name -> aster.common.v1.ProjectCrossSpaceFieldDefinition
-	61,  // 46: aster.common.v1.ProjectWorkItemType.businessLineForm:type_name -> aster.common.v1.ProjectBusinessLineForm
-	104, // 47: aster.common.v1.ProjectWorkItemType.detailMetricCharts:type_name -> aster.common.v1.ProjectDetailMetricChart
-	124, // 48: aster.common.v1.ProjectWorkItemType.baseline:type_name -> aster.common.v1.ProjectWorkItemBaselinePolicy
-	151, // 49: aster.common.v1.ProjectWorkItemType.detailFormVariants:type_name -> aster.common.v1.ProjectWorkItemType.DetailFormVariantsItemValue
-	194, // 50: aster.common.v1.ProjectWorkItemType.terminationReasons:type_name -> aster.common.v1.TerminationReason
-	195, // 51: aster.common.v1.ProjectWorkItemType.sprint:type_name -> aster.common.v1.SprintSettings
+	191, // 34: aster.common.v1.ProjectWorkItemType.readGroupIds:type_name -> aster.common.v1.PermissionGroupIds
+	64,  // 35: aster.common.v1.ProjectWorkItemType.visibilityRules:type_name -> aster.common.v1.WorkItemVisibilityRules
+	69,  // 36: aster.common.v1.ProjectWorkItemType.actionPolicy:type_name -> aster.common.v1.WorkItemActionPolicy
+	192, // 37: aster.common.v1.ProjectWorkItemType.overallSchedule:type_name -> aster.common.v1.WorkItemOverallSchedule
+	72,  // 38: aster.common.v1.ProjectWorkItemType.fieldBindings:type_name -> aster.common.v1.ProjectFieldBinding
+	186, // 39: aster.common.v1.ProjectWorkItemType.roleIds:type_name -> aster.common.v1.Id
+	186, // 40: aster.common.v1.ProjectWorkItemType.workflowIds:type_name -> aster.common.v1.Id
+	193, // 41: aster.common.v1.ProjectWorkItemType.workflowSelectionRules:type_name -> aster.common.v1.WorkflowSelectionRules
+	194, // 42: aster.common.v1.ProjectWorkItemType.roleDefaultRules:type_name -> aster.common.v1.RoleDefaultRules
+	195, // 43: aster.common.v1.ProjectWorkItemType.roleDefaultBusinessLineModes:type_name -> aster.common.v1.RoleDefaultBusinessLineModes
+	196, // 44: aster.common.v1.ProjectWorkItemType.roleAppearancePolicies:type_name -> aster.common.v1.RoleAppearancePolicies
+	61,  // 45: aster.common.v1.ProjectWorkItemType.crossSpaceFields:type_name -> aster.common.v1.ProjectCrossSpaceFieldDefinition
+	63,  // 46: aster.common.v1.ProjectWorkItemType.businessLineForm:type_name -> aster.common.v1.ProjectBusinessLineForm
+	106, // 47: aster.common.v1.ProjectWorkItemType.detailMetricCharts:type_name -> aster.common.v1.ProjectDetailMetricChart
+	126, // 48: aster.common.v1.ProjectWorkItemType.baseline:type_name -> aster.common.v1.ProjectWorkItemBaselinePolicy
+	154, // 49: aster.common.v1.ProjectWorkItemType.detailFormVariants:type_name -> aster.common.v1.ProjectWorkItemType.DetailFormVariantsItemValue
+	197, // 50: aster.common.v1.ProjectWorkItemType.terminationReasons:type_name -> aster.common.v1.TerminationReason
+	198, // 51: aster.common.v1.ProjectWorkItemType.sprint:type_name -> aster.common.v1.SprintSettings
 	5,   // 52: aster.common.v1.ProjectBusinessLineForm.createMode:type_name -> aster.common.v1.ProjectBusinessLineForm.CreateModeKind
-	196, // 53: aster.common.v1.ProjectBusinessLineForm.requiredWhen:type_name -> aster.common.v1.ProjectFormCondition
-	63,  // 54: aster.common.v1.WorkItemVisibilityRules.value:type_name -> aster.common.v1.WorkItemVisibilityRule
+	199, // 53: aster.common.v1.ProjectBusinessLineForm.requiredWhen:type_name -> aster.common.v1.ProjectFormCondition
+	65,  // 54: aster.common.v1.WorkItemVisibilityRules.value:type_name -> aster.common.v1.WorkItemVisibilityRule
 	6,   // 55: aster.common.v1.WorkItemVisibilityRule.match:type_name -> aster.common.v1.WorkItemVisibilityRule.MatchKind
-	66,  // 56: aster.common.v1.WorkItemVisibilityRule.conditions:type_name -> aster.common.v1.WorkItemVisibilityCondition
-	188, // 57: aster.common.v1.WorkItemVisibilityRule.groupIds:type_name -> aster.common.v1.PermissionGroupIds
-	65,  // 58: aster.common.v1.WorkItemVisibilityRule.relatedParticipants:type_name -> aster.common.v1.WorkItemRelatedParticipant
-	64,  // 59: aster.common.v1.WorkItemVisibilityRule.managersOf:type_name -> aster.common.v1.WorkItemManagerSelector
+	68,  // 56: aster.common.v1.WorkItemVisibilityRule.conditions:type_name -> aster.common.v1.WorkItemVisibilityCondition
+	191, // 57: aster.common.v1.WorkItemVisibilityRule.groupIds:type_name -> aster.common.v1.PermissionGroupIds
+	67,  // 58: aster.common.v1.WorkItemVisibilityRule.relatedParticipants:type_name -> aster.common.v1.WorkItemRelatedParticipant
+	66,  // 59: aster.common.v1.WorkItemVisibilityRule.managersOf:type_name -> aster.common.v1.WorkItemManagerSelector
 	7,   // 60: aster.common.v1.WorkItemManagerSelector.source:type_name -> aster.common.v1.WorkItemManagerSelector.SourceKind
 	8,   // 61: aster.common.v1.WorkItemManagerSelector.scope:type_name -> aster.common.v1.WorkItemManagerSelector.ScopeKind
 	9,   // 62: aster.common.v1.WorkItemRelatedParticipant.direction:type_name -> aster.common.v1.WorkItemRelatedParticipant.DirectionKind
-	183, // 63: aster.common.v1.WorkItemRelatedParticipant.roleIds:type_name -> aster.common.v1.Id
+	186, // 63: aster.common.v1.WorkItemRelatedParticipant.roleIds:type_name -> aster.common.v1.Id
 	10,  // 64: aster.common.v1.WorkItemVisibilityCondition.operator:type_name -> aster.common.v1.WorkItemVisibilityCondition.OperatorKind
-	152, // 65: aster.common.v1.WorkItemVisibilityCondition.value:type_name -> aster.common.v1.WorkItemVisibilityCondition.ValueValue
-	68,  // 66: aster.common.v1.WorkItemActionPolicy.create:type_name -> aster.common.v1.WorkItemActionRule
-	68,  // 67: aster.common.v1.WorkItemActionPolicy.update:type_name -> aster.common.v1.WorkItemActionRule
-	68,  // 68: aster.common.v1.WorkItemActionPolicy.batchUpdate:type_name -> aster.common.v1.WorkItemActionRule
-	68,  // 69: aster.common.v1.WorkItemActionPolicy.export:type_name -> aster.common.v1.WorkItemActionRule
-	68,  // 70: aster.common.v1.WorkItemActionPolicy.teamWorkTime:type_name -> aster.common.v1.WorkItemActionRule
-	68,  // 71: aster.common.v1.WorkItemActionPolicy.teamWorkload:type_name -> aster.common.v1.WorkItemActionRule
-	68,  // 72: aster.common.v1.WorkItemActionPolicy.transition:type_name -> aster.common.v1.WorkItemActionRule
-	68,  // 73: aster.common.v1.WorkItemActionPolicy.archive:type_name -> aster.common.v1.WorkItemActionRule
-	68,  // 74: aster.common.v1.WorkItemActionPolicy.restore:type_name -> aster.common.v1.WorkItemActionRule
-	68,  // 75: aster.common.v1.WorkItemActionPolicy.delete:type_name -> aster.common.v1.WorkItemActionRule
-	68,  // 76: aster.common.v1.WorkItemActionPolicy.recover:type_name -> aster.common.v1.WorkItemActionRule
-	183, // 77: aster.common.v1.WorkItemActionRule.roleIds:type_name -> aster.common.v1.Id
-	183, // 78: aster.common.v1.WorkItemActionRule.groupIds:type_name -> aster.common.v1.Id
-	197, // 79: aster.common.v1.ProjectField.helpLinks:type_name -> aster.common.v1.FieldHelpLinks
-	198, // 80: aster.common.v1.ProjectField.kind:type_name -> aster.common.v1.FieldKind
-	199, // 81: aster.common.v1.ProjectField.options:type_name -> aster.common.v1.FieldOption
-	200, // 82: aster.common.v1.ProjectField.children:type_name -> aster.common.v1.CompoundFieldChildren
-	201, // 83: aster.common.v1.ProjectField.compoundLayout:type_name -> aster.common.v1.CompoundFieldLayout
-	202, // 84: aster.common.v1.ProjectField.formula:type_name -> aster.common.v1.FieldFormula
-	203, // 85: aster.common.v1.ProjectField.numberFormat:type_name -> aster.common.v1.NumberFormat
-	204, // 86: aster.common.v1.ProjectFieldBinding.defaultValue:type_name -> aster.common.v1.FieldValue
-	183, // 87: aster.common.v1.ProjectFieldBinding.readRoleIds:type_name -> aster.common.v1.Id
-	183, // 88: aster.common.v1.ProjectFieldBinding.writeRoleIds:type_name -> aster.common.v1.Id
-	188, // 89: aster.common.v1.ProjectFieldBinding.readGroupIds:type_name -> aster.common.v1.PermissionGroupIds
-	188, // 90: aster.common.v1.ProjectFieldBinding.writeGroupIds:type_name -> aster.common.v1.PermissionGroupIds
-	205, // 91: aster.common.v1.ProjectWorkflow.statuses:type_name -> aster.common.v1.WorkflowStatus
-	84,  // 92: aster.common.v1.ProjectWorkflow.transitions:type_name -> aster.common.v1.ProjectWorkflowTransition
-	72,  // 93: aster.common.v1.ProjectWorkflow.nodeFlow:type_name -> aster.common.v1.ProjectNodeFlow
-	79,  // 94: aster.common.v1.ProjectNodeFlow.nodes:type_name -> aster.common.v1.ProjectWorkflowNode
-	83,  // 95: aster.common.v1.ProjectNodeFlow.edges:type_name -> aster.common.v1.ProjectNodeEdge
-	74,  // 96: aster.common.v1.ProjectNodeFlow.activityDependencies:type_name -> aster.common.v1.ProjectNodeActivityDependency
-	73,  // 97: aster.common.v1.ProjectNodeFlow.scheduleRules:type_name -> aster.common.v1.ProjectNodeScheduleRule
-	206, // 98: aster.common.v1.ProjectNodeFlow.crossProjectDateRulePresets:type_name -> aster.common.v1.ProjectCrossProjectDateRulePreset
-	153, // 99: aster.common.v1.ProjectNodeFlow.planDraftPermissions:type_name -> aster.common.v1.ProjectNodeFlow.PlanDraftPermissionsValue
-	207, // 100: aster.common.v1.ProjectNodeScheduleRule.sourceDate:type_name -> aster.common.v1.PlanRuleDateEndpoint
-	207, // 101: aster.common.v1.ProjectNodeScheduleRule.targetDate:type_name -> aster.common.v1.PlanRuleDateEndpoint
+	155, // 65: aster.common.v1.WorkItemVisibilityCondition.value:type_name -> aster.common.v1.WorkItemVisibilityCondition.ValueValue
+	70,  // 66: aster.common.v1.WorkItemActionPolicy.create:type_name -> aster.common.v1.WorkItemActionRule
+	70,  // 67: aster.common.v1.WorkItemActionPolicy.update:type_name -> aster.common.v1.WorkItemActionRule
+	70,  // 68: aster.common.v1.WorkItemActionPolicy.batchUpdate:type_name -> aster.common.v1.WorkItemActionRule
+	70,  // 69: aster.common.v1.WorkItemActionPolicy.export:type_name -> aster.common.v1.WorkItemActionRule
+	70,  // 70: aster.common.v1.WorkItemActionPolicy.teamWorkTime:type_name -> aster.common.v1.WorkItemActionRule
+	70,  // 71: aster.common.v1.WorkItemActionPolicy.teamWorkload:type_name -> aster.common.v1.WorkItemActionRule
+	70,  // 72: aster.common.v1.WorkItemActionPolicy.transition:type_name -> aster.common.v1.WorkItemActionRule
+	70,  // 73: aster.common.v1.WorkItemActionPolicy.archive:type_name -> aster.common.v1.WorkItemActionRule
+	70,  // 74: aster.common.v1.WorkItemActionPolicy.restore:type_name -> aster.common.v1.WorkItemActionRule
+	70,  // 75: aster.common.v1.WorkItemActionPolicy.delete:type_name -> aster.common.v1.WorkItemActionRule
+	70,  // 76: aster.common.v1.WorkItemActionPolicy.recover:type_name -> aster.common.v1.WorkItemActionRule
+	186, // 77: aster.common.v1.WorkItemActionRule.roleIds:type_name -> aster.common.v1.Id
+	186, // 78: aster.common.v1.WorkItemActionRule.groupIds:type_name -> aster.common.v1.Id
+	200, // 79: aster.common.v1.ProjectField.helpLinks:type_name -> aster.common.v1.FieldHelpLinks
+	201, // 80: aster.common.v1.ProjectField.kind:type_name -> aster.common.v1.FieldKind
+	202, // 81: aster.common.v1.ProjectField.options:type_name -> aster.common.v1.FieldOption
+	203, // 82: aster.common.v1.ProjectField.children:type_name -> aster.common.v1.CompoundFieldChildren
+	204, // 83: aster.common.v1.ProjectField.compoundLayout:type_name -> aster.common.v1.CompoundFieldLayout
+	205, // 84: aster.common.v1.ProjectField.formula:type_name -> aster.common.v1.FieldFormula
+	206, // 85: aster.common.v1.ProjectField.numberFormat:type_name -> aster.common.v1.NumberFormat
+	207, // 86: aster.common.v1.ProjectFieldBinding.defaultValue:type_name -> aster.common.v1.FieldValue
+	186, // 87: aster.common.v1.ProjectFieldBinding.readRoleIds:type_name -> aster.common.v1.Id
+	186, // 88: aster.common.v1.ProjectFieldBinding.writeRoleIds:type_name -> aster.common.v1.Id
+	191, // 89: aster.common.v1.ProjectFieldBinding.readGroupIds:type_name -> aster.common.v1.PermissionGroupIds
+	191, // 90: aster.common.v1.ProjectFieldBinding.writeGroupIds:type_name -> aster.common.v1.PermissionGroupIds
+	208, // 91: aster.common.v1.ProjectWorkflow.statuses:type_name -> aster.common.v1.WorkflowStatus
+	86,  // 92: aster.common.v1.ProjectWorkflow.transitions:type_name -> aster.common.v1.ProjectWorkflowTransition
+	74,  // 93: aster.common.v1.ProjectWorkflow.nodeFlow:type_name -> aster.common.v1.ProjectNodeFlow
+	81,  // 94: aster.common.v1.ProjectNodeFlow.nodes:type_name -> aster.common.v1.ProjectWorkflowNode
+	85,  // 95: aster.common.v1.ProjectNodeFlow.edges:type_name -> aster.common.v1.ProjectNodeEdge
+	76,  // 96: aster.common.v1.ProjectNodeFlow.activityDependencies:type_name -> aster.common.v1.ProjectNodeActivityDependency
+	75,  // 97: aster.common.v1.ProjectNodeFlow.scheduleRules:type_name -> aster.common.v1.ProjectNodeScheduleRule
+	209, // 98: aster.common.v1.ProjectNodeFlow.crossProjectDateRulePresets:type_name -> aster.common.v1.ProjectCrossProjectDateRulePreset
+	156, // 99: aster.common.v1.ProjectNodeFlow.planDraftPermissions:type_name -> aster.common.v1.ProjectNodeFlow.PlanDraftPermissionsValue
+	210, // 100: aster.common.v1.ProjectNodeScheduleRule.sourceDate:type_name -> aster.common.v1.PlanRuleDateEndpoint
+	210, // 101: aster.common.v1.ProjectNodeScheduleRule.targetDate:type_name -> aster.common.v1.PlanRuleDateEndpoint
 	11,  // 102: aster.common.v1.ProjectNodeActivityDependency.kind:type_name -> aster.common.v1.ProjectNodeActivityDependency.KindKind
-	76,  // 103: aster.common.v1.ProjectNodeConclusion.options:type_name -> aster.common.v1.ProjectNodeConclusionOption
+	78,  // 103: aster.common.v1.ProjectNodeConclusion.options:type_name -> aster.common.v1.ProjectNodeConclusionOption
 	12,  // 104: aster.common.v1.ProjectNodeConclusion.comment:type_name -> aster.common.v1.ProjectNodeConclusion.CommentKind
 	13,  // 105: aster.common.v1.ProjectNodeConclusion.overall:type_name -> aster.common.v1.ProjectNodeConclusion.OverallKind
-	77,  // 106: aster.common.v1.ProjectNodeConclusion.rules:type_name -> aster.common.v1.ProjectNodeConclusionRule
+	79,  // 106: aster.common.v1.ProjectNodeConclusion.rules:type_name -> aster.common.v1.ProjectNodeConclusionRule
 	14,  // 107: aster.common.v1.ProjectNodeConclusionOption.outcome:type_name -> aster.common.v1.ProjectNodeConclusionOption.OutcomeKind
-	183, // 108: aster.common.v1.ProjectNodeConclusionRule.whenOptionIds:type_name -> aster.common.v1.Id
+	186, // 108: aster.common.v1.ProjectNodeConclusionRule.whenOptionIds:type_name -> aster.common.v1.Id
 	15,  // 109: aster.common.v1.ProjectNodeConclusionRule.comparison:type_name -> aster.common.v1.ProjectNodeConclusionRule.ComparisonKind
 	16,  // 110: aster.common.v1.ProjectNodeConclusionRule.source:type_name -> aster.common.v1.ProjectNodeConclusionRule.SourceKind
 	17,  // 111: aster.common.v1.RecordNodeConclusion.outcome:type_name -> aster.common.v1.RecordNodeConclusion.OutcomeKind
 	18,  // 112: aster.common.v1.RecordNodeConclusion.source:type_name -> aster.common.v1.RecordNodeConclusion.SourceKind
-	116, // 113: aster.common.v1.ProjectWorkflowNode.planDeliverables:type_name -> aster.common.v1.ProjectWorkflowNodePlanDeliverables
-	128, // 114: aster.common.v1.ProjectWorkflowNode.issues:type_name -> aster.common.v1.ProjectNodeReviewIssues
-	183, // 115: aster.common.v1.ProjectWorkflowNode.trimRoleIds:type_name -> aster.common.v1.Id
+	118, // 113: aster.common.v1.ProjectWorkflowNode.planDeliverables:type_name -> aster.common.v1.ProjectWorkflowNodePlanDeliverables
+	130, // 114: aster.common.v1.ProjectWorkflowNode.issues:type_name -> aster.common.v1.ProjectNodeReviewIssues
+	186, // 115: aster.common.v1.ProjectWorkflowNode.trimRoleIds:type_name -> aster.common.v1.Id
 	19,  // 116: aster.common.v1.ProjectWorkflowNode.completion:type_name -> aster.common.v1.ProjectWorkflowNode.CompletionKind
 	20,  // 117: aster.common.v1.ProjectWorkflowNode.assigneeMode:type_name -> aster.common.v1.ProjectWorkflowNode.AssigneeModeKind
-	208, // 118: aster.common.v1.ProjectWorkflowNode.defaultScheduleMode:type_name -> aster.common.v1.NodeScheduleMode
-	80,  // 119: aster.common.v1.ProjectWorkflowNode.assigneeDefaults:type_name -> aster.common.v1.NodeAssigneeDefaults
-	183, // 120: aster.common.v1.ProjectWorkflowNode.roleIds:type_name -> aster.common.v1.Id
-	183, // 121: aster.common.v1.ProjectWorkflowNode.returnToNodeIds:type_name -> aster.common.v1.Id
-	75,  // 122: aster.common.v1.ProjectWorkflowNode.conclusion:type_name -> aster.common.v1.ProjectNodeConclusion
+	211, // 118: aster.common.v1.ProjectWorkflowNode.defaultScheduleMode:type_name -> aster.common.v1.NodeScheduleMode
+	82,  // 119: aster.common.v1.ProjectWorkflowNode.assigneeDefaults:type_name -> aster.common.v1.NodeAssigneeDefaults
+	186, // 120: aster.common.v1.ProjectWorkflowNode.roleIds:type_name -> aster.common.v1.Id
+	186, // 121: aster.common.v1.ProjectWorkflowNode.returnToNodeIds:type_name -> aster.common.v1.Id
+	77,  // 122: aster.common.v1.ProjectWorkflowNode.conclusion:type_name -> aster.common.v1.ProjectNodeConclusion
 	21,  // 123: aster.common.v1.NodeAssigneeDefaults.mode:type_name -> aster.common.v1.NodeAssigneeDefaults.ModeKind
-	82,  // 124: aster.common.v1.NodeAssigneeDefaults.rules:type_name -> aster.common.v1.NodeAssigneeDefaultRule
-	81,  // 125: aster.common.v1.NodeAssigneeDefaults.fallback:type_name -> aster.common.v1.NodeAssigneeDefaultSource
-	183, // 126: aster.common.v1.NodeAssigneeDefaultSource.roleIds:type_name -> aster.common.v1.Id
-	196, // 127: aster.common.v1.NodeAssigneeDefaultRule.conditions:type_name -> aster.common.v1.ProjectFormCondition
-	183, // 128: aster.common.v1.NodeAssigneeDefaultRule.roleIds:type_name -> aster.common.v1.Id
-	154, // 129: aster.common.v1.ProjectNodeEdge.condition:type_name -> aster.common.v1.ProjectNodeEdge.ConditionValue
-	183, // 130: aster.common.v1.ProjectNodeEdge.conclusionIds:type_name -> aster.common.v1.Id
-	183, // 131: aster.common.v1.ProjectWorkflowTransition.roleIds:type_name -> aster.common.v1.Id
+	84,  // 124: aster.common.v1.NodeAssigneeDefaults.rules:type_name -> aster.common.v1.NodeAssigneeDefaultRule
+	83,  // 125: aster.common.v1.NodeAssigneeDefaults.fallback:type_name -> aster.common.v1.NodeAssigneeDefaultSource
+	186, // 126: aster.common.v1.NodeAssigneeDefaultSource.roleIds:type_name -> aster.common.v1.Id
+	199, // 127: aster.common.v1.NodeAssigneeDefaultRule.conditions:type_name -> aster.common.v1.ProjectFormCondition
+	186, // 128: aster.common.v1.NodeAssigneeDefaultRule.roleIds:type_name -> aster.common.v1.Id
+	157, // 129: aster.common.v1.ProjectNodeEdge.condition:type_name -> aster.common.v1.ProjectNodeEdge.ConditionValue
+	186, // 130: aster.common.v1.ProjectNodeEdge.conclusionIds:type_name -> aster.common.v1.Id
+	186, // 131: aster.common.v1.ProjectWorkflowTransition.roleIds:type_name -> aster.common.v1.Id
 	22,  // 132: aster.common.v1.ProjectForm.context:type_name -> aster.common.v1.ProjectForm.ContextKind
-	183, // 133: aster.common.v1.ProjectForm.requiredRoleIds:type_name -> aster.common.v1.Id
-	156, // 134: aster.common.v1.ProjectForm.fields:type_name -> aster.common.v1.ProjectForm.FieldsItemValue
-	86,  // 135: aster.common.v1.ProjectForm.detailLayout:type_name -> aster.common.v1.ProjectDetailLayout
-	87,  // 136: aster.common.v1.ProjectDetailLayout.tabs:type_name -> aster.common.v1.ProjectDetailLayoutTab
-	209, // 137: aster.common.v1.ProjectDetailLayoutTab.groups:type_name -> aster.common.v1.ProjectDetailLayoutGroup
-	88,  // 138: aster.common.v1.ProjectDetailLayoutTab.relatedViews:type_name -> aster.common.v1.ProjectDetailRelatedView
-	106, // 139: aster.common.v1.ProjectDetailRelatedView.tree:type_name -> aster.common.v1.ProjectTreeViewSettings
-	89,  // 140: aster.common.v1.ProjectDetailRelatedView.nameTemplate:type_name -> aster.common.v1.ProjectRelatedViewNameTemplate
-	103, // 141: aster.common.v1.ProjectDetailRelatedView.defaultOperations:type_name -> aster.common.v1.RecordRelatedViewOperations
-	91,  // 142: aster.common.v1.ProjectDetailRelatedView.collaborators:type_name -> aster.common.v1.ProjectRelatedViewCollaborators
-	92,  // 143: aster.common.v1.ProjectDetailRelatedView.sources:type_name -> aster.common.v1.ProjectDetailRelatedViewSource
-	97,  // 144: aster.common.v1.ProjectDetailRelatedView.columns:type_name -> aster.common.v1.ProjectRelatedViewColumn
-	90,  // 145: aster.common.v1.ProjectRelatedViewNameTemplate.value:type_name -> aster.common.v1.ProjectRelatedViewNamePart
-	157, // 146: aster.common.v1.ProjectRelatedViewNamePart.text:type_name -> aster.common.v1.ProjectRelatedViewNamePart.TextValue
-	158, // 147: aster.common.v1.ProjectRelatedViewNamePart.recordTitle:type_name -> aster.common.v1.ProjectRelatedViewNamePart.RecordTitleValue
-	159, // 148: aster.common.v1.ProjectRelatedViewNamePart.fieldId:type_name -> aster.common.v1.ProjectRelatedViewNamePart.FieldIdValue
-	183, // 149: aster.common.v1.ProjectRelatedViewCollaborators.roleIds:type_name -> aster.common.v1.Id
+	186, // 133: aster.common.v1.ProjectForm.requiredRoleIds:type_name -> aster.common.v1.Id
+	159, // 134: aster.common.v1.ProjectForm.fields:type_name -> aster.common.v1.ProjectForm.FieldsItemValue
+	88,  // 135: aster.common.v1.ProjectForm.detailLayout:type_name -> aster.common.v1.ProjectDetailLayout
+	89,  // 136: aster.common.v1.ProjectDetailLayout.tabs:type_name -> aster.common.v1.ProjectDetailLayoutTab
+	212, // 137: aster.common.v1.ProjectDetailLayoutTab.groups:type_name -> aster.common.v1.ProjectDetailLayoutGroup
+	90,  // 138: aster.common.v1.ProjectDetailLayoutTab.relatedViews:type_name -> aster.common.v1.ProjectDetailRelatedView
+	108, // 139: aster.common.v1.ProjectDetailRelatedView.tree:type_name -> aster.common.v1.ProjectTreeViewSettings
+	91,  // 140: aster.common.v1.ProjectDetailRelatedView.nameTemplate:type_name -> aster.common.v1.ProjectRelatedViewNameTemplate
+	105, // 141: aster.common.v1.ProjectDetailRelatedView.defaultOperations:type_name -> aster.common.v1.RecordRelatedViewOperations
+	93,  // 142: aster.common.v1.ProjectDetailRelatedView.collaborators:type_name -> aster.common.v1.ProjectRelatedViewCollaborators
+	94,  // 143: aster.common.v1.ProjectDetailRelatedView.sources:type_name -> aster.common.v1.ProjectDetailRelatedViewSource
+	99,  // 144: aster.common.v1.ProjectDetailRelatedView.columns:type_name -> aster.common.v1.ProjectRelatedViewColumn
+	92,  // 145: aster.common.v1.ProjectRelatedViewNameTemplate.value:type_name -> aster.common.v1.ProjectRelatedViewNamePart
+	160, // 146: aster.common.v1.ProjectRelatedViewNamePart.text:type_name -> aster.common.v1.ProjectRelatedViewNamePart.TextValue
+	161, // 147: aster.common.v1.ProjectRelatedViewNamePart.recordTitle:type_name -> aster.common.v1.ProjectRelatedViewNamePart.RecordTitleValue
+	162, // 148: aster.common.v1.ProjectRelatedViewNamePart.fieldId:type_name -> aster.common.v1.ProjectRelatedViewNamePart.FieldIdValue
+	186, // 149: aster.common.v1.ProjectRelatedViewCollaborators.roleIds:type_name -> aster.common.v1.Id
 	23,  // 150: aster.common.v1.ProjectDetailRelatedViewSource.direction:type_name -> aster.common.v1.ProjectDetailRelatedViewSource.DirectionKind
-	183, // 151: aster.common.v1.ProjectDetailRelatedViewSource.workflowIds:type_name -> aster.common.v1.Id
-	93,  // 152: aster.common.v1.ProjectDetailRelatedViewSource.filter:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter
-	94,  // 153: aster.common.v1.ProjectDetailRelatedViewSource.crossSpaceFilter:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter
-	160, // 154: aster.common.v1.ProjectDetailRelatedViewRecordFilter.all:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter.AllValue
-	161, // 155: aster.common.v1.ProjectDetailRelatedViewRecordFilter.any:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter.AnyValue
-	210, // 156: aster.common.v1.ProjectDetailRelatedViewRecordFilter.recordQueryFilter:type_name -> aster.common.v1.RecordQueryFilter
-	162, // 157: aster.common.v1.ProjectDetailRelatedViewRecordFilter.fieldId:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter.FieldIdValue
-	163, // 158: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.all:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AllValue
-	164, // 159: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.any:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AnyValue
-	211, // 160: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.crossSpaceRelatedViewFilter:type_name -> aster.common.v1.CrossSpaceRelatedViewFilter
-	165, // 161: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.fieldKey:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.FieldKeyValue
-	212, // 162: aster.common.v1.ProjectAggregateField.fieldKind:type_name -> aster.common.v1.RelatedViewFieldKind
-	96,  // 163: aster.common.v1.ProjectAggregateField.mappings:type_name -> aster.common.v1.ProjectAggregateFieldMapping
+	186, // 151: aster.common.v1.ProjectDetailRelatedViewSource.workflowIds:type_name -> aster.common.v1.Id
+	95,  // 152: aster.common.v1.ProjectDetailRelatedViewSource.filter:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter
+	96,  // 153: aster.common.v1.ProjectDetailRelatedViewSource.crossSpaceFilter:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter
+	163, // 154: aster.common.v1.ProjectDetailRelatedViewRecordFilter.all:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter.AllValue
+	164, // 155: aster.common.v1.ProjectDetailRelatedViewRecordFilter.any:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter.AnyValue
+	213, // 156: aster.common.v1.ProjectDetailRelatedViewRecordFilter.recordQueryFilter:type_name -> aster.common.v1.RecordQueryFilter
+	165, // 157: aster.common.v1.ProjectDetailRelatedViewRecordFilter.fieldId:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter.FieldIdValue
+	166, // 158: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.all:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AllValue
+	167, // 159: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.any:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AnyValue
+	214, // 160: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.crossSpaceRelatedViewFilter:type_name -> aster.common.v1.CrossSpaceRelatedViewFilter
+	168, // 161: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.fieldKey:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.FieldKeyValue
+	215, // 162: aster.common.v1.ProjectAggregateField.fieldKind:type_name -> aster.common.v1.RelatedViewFieldKind
+	98,  // 163: aster.common.v1.ProjectAggregateField.mappings:type_name -> aster.common.v1.ProjectAggregateFieldMapping
 	25,  // 164: aster.common.v1.ProjectRelatedViewColumn.kind:type_name -> aster.common.v1.ProjectRelatedViewColumn.KindKind
-	212, // 165: aster.common.v1.ProjectRelatedViewColumn.fieldKind:type_name -> aster.common.v1.RelatedViewFieldKind
-	98,  // 166: aster.common.v1.ProjectRelatedViewColumn.mappings:type_name -> aster.common.v1.ProjectRelatedViewColumnMapping
+	215, // 165: aster.common.v1.ProjectRelatedViewColumn.fieldKind:type_name -> aster.common.v1.RelatedViewFieldKind
+	100, // 166: aster.common.v1.ProjectRelatedViewColumn.mappings:type_name -> aster.common.v1.ProjectRelatedViewColumnMapping
 	26,  // 167: aster.common.v1.ProjectModule.icon:type_name -> aster.common.v1.ProjectModule.IconKind
-	188, // 168: aster.common.v1.ProjectModule.visibleGroupIds:type_name -> aster.common.v1.PermissionGroupIds
+	191, // 168: aster.common.v1.ProjectModule.visibleGroupIds:type_name -> aster.common.v1.PermissionGroupIds
 	27,  // 169: aster.common.v1.ProjectRole.value:type_name -> aster.common.v1.ProjectRole.ValueKind
-	187, // 170: aster.common.v1.RecordType.workTimeTracking:type_name -> aster.common.v1.WorkTimeTrackingMode
-	189, // 171: aster.common.v1.RecordType.overallSchedule:type_name -> aster.common.v1.WorkItemOverallSchedule
+	190, // 170: aster.common.v1.RecordType.workTimeTracking:type_name -> aster.common.v1.WorkTimeTrackingMode
+	192, // 171: aster.common.v1.RecordType.overallSchedule:type_name -> aster.common.v1.WorkItemOverallSchedule
 	28,  // 172: aster.common.v1.RecordType.visibility:type_name -> aster.common.v1.RecordType.VisibilityKind
-	188, // 173: aster.common.v1.RecordType.readGroupIds:type_name -> aster.common.v1.PermissionGroupIds
-	62,  // 174: aster.common.v1.RecordType.visibilityRules:type_name -> aster.common.v1.WorkItemVisibilityRules
-	67,  // 175: aster.common.v1.RecordType.actionPolicy:type_name -> aster.common.v1.WorkItemActionPolicy
-	213, // 176: aster.common.v1.RecordType.fields:type_name -> aster.common.v1.Field
-	214, // 177: aster.common.v1.RecordType.workflow:type_name -> aster.common.v1.Workflow
-	215, // 178: aster.common.v1.RecordRelatedViewOperations.filter:type_name -> aster.common.v1.RecordRelatedViewColumnFilter
+	191, // 173: aster.common.v1.RecordType.readGroupIds:type_name -> aster.common.v1.PermissionGroupIds
+	64,  // 174: aster.common.v1.RecordType.visibilityRules:type_name -> aster.common.v1.WorkItemVisibilityRules
+	69,  // 175: aster.common.v1.RecordType.actionPolicy:type_name -> aster.common.v1.WorkItemActionPolicy
+	216, // 176: aster.common.v1.RecordType.fields:type_name -> aster.common.v1.Field
+	217, // 177: aster.common.v1.RecordType.workflow:type_name -> aster.common.v1.Workflow
+	218, // 178: aster.common.v1.RecordRelatedViewOperations.filter:type_name -> aster.common.v1.RecordRelatedViewColumnFilter
 	29,  // 179: aster.common.v1.RecordRelatedViewOperations.sortDirection:type_name -> aster.common.v1.RecordRelatedViewOperations.SortDirectionKind
-	105, // 180: aster.common.v1.ProjectDetailMetricChart.source:type_name -> aster.common.v1.ProjectDetailMetricSource
-	166, // 181: aster.common.v1.ProjectDetailMetricChart.query:type_name -> aster.common.v1.ProjectDetailMetricChart.QueryValue
-	216, // 182: aster.common.v1.ProjectDetailMetricChart.display:type_name -> aster.common.v1.MetricChartDisplay
-	217, // 183: aster.common.v1.ProjectDetailMetricChart.updateMode:type_name -> aster.common.v1.MetricChartUpdateMode
+	107, // 180: aster.common.v1.ProjectDetailMetricChart.source:type_name -> aster.common.v1.ProjectDetailMetricSource
+	169, // 181: aster.common.v1.ProjectDetailMetricChart.query:type_name -> aster.common.v1.ProjectDetailMetricChart.QueryValue
+	219, // 182: aster.common.v1.ProjectDetailMetricChart.display:type_name -> aster.common.v1.MetricChartDisplay
+	220, // 183: aster.common.v1.ProjectDetailMetricChart.updateMode:type_name -> aster.common.v1.MetricChartUpdateMode
 	30,  // 184: aster.common.v1.ProjectDetailMetricSource.kind:type_name -> aster.common.v1.ProjectDetailMetricSource.KindKind
 	31,  // 185: aster.common.v1.ProjectDetailMetricSource.direction:type_name -> aster.common.v1.ProjectDetailMetricSource.DirectionKind
-	112, // 186: aster.common.v1.ProjectTreeViewSettings.rootSort:type_name -> aster.common.v1.RecordTreeSort
-	107, // 187: aster.common.v1.ProjectTreeViewSettings.levels:type_name -> aster.common.v1.ProjectTreeViewLevel
-	210, // 188: aster.common.v1.ProjectTreeViewLevel.filter:type_name -> aster.common.v1.RecordQueryFilter
-	112, // 189: aster.common.v1.ProjectTreeViewLevel.sort:type_name -> aster.common.v1.RecordTreeSort
-	218, // 190: aster.common.v1.ProjectTreeViewLevel.formulaSort:type_name -> aster.common.v1.RecordQueryFormulaSort
-	183, // 191: aster.common.v1.ProjectTreeViewLevel.columns:type_name -> aster.common.v1.Id
-	183, // 192: aster.common.v1.ProjectViewScheduleSettings.columns:type_name -> aster.common.v1.Id
-	110, // 193: aster.common.v1.ProjectViewScheduleSettings.levels:type_name -> aster.common.v1.ProjectViewScheduleLevel
-	111, // 194: aster.common.v1.ProjectViewScheduleSettings.nodeFilter:type_name -> aster.common.v1.ProjectViewScheduleNodeFilter
+	114, // 186: aster.common.v1.ProjectTreeViewSettings.rootSort:type_name -> aster.common.v1.RecordTreeSort
+	109, // 187: aster.common.v1.ProjectTreeViewSettings.levels:type_name -> aster.common.v1.ProjectTreeViewLevel
+	213, // 188: aster.common.v1.ProjectTreeViewLevel.filter:type_name -> aster.common.v1.RecordQueryFilter
+	114, // 189: aster.common.v1.ProjectTreeViewLevel.sort:type_name -> aster.common.v1.RecordTreeSort
+	221, // 190: aster.common.v1.ProjectTreeViewLevel.formulaSort:type_name -> aster.common.v1.RecordQueryFormulaSort
+	186, // 191: aster.common.v1.ProjectTreeViewLevel.columns:type_name -> aster.common.v1.Id
+	186, // 192: aster.common.v1.ProjectViewScheduleSettings.columns:type_name -> aster.common.v1.Id
+	112, // 193: aster.common.v1.ProjectViewScheduleSettings.levels:type_name -> aster.common.v1.ProjectViewScheduleLevel
+	113, // 194: aster.common.v1.ProjectViewScheduleSettings.nodeFilter:type_name -> aster.common.v1.ProjectViewScheduleNodeFilter
 	32,  // 195: aster.common.v1.ProjectViewScheduleSettings.layout:type_name -> aster.common.v1.ProjectViewScheduleSettings.LayoutKind
-	109, // 196: aster.common.v1.ProjectViewScheduleSettings.calendar:type_name -> aster.common.v1.ProjectViewCalendarSettings
-	183, // 197: aster.common.v1.ProjectViewScheduleLevel.columns:type_name -> aster.common.v1.Id
-	167, // 198: aster.common.v1.ProjectViewScheduleNodeFilter.statuses:type_name -> aster.common.v1.ProjectViewScheduleNodeFilter.StatusesItemValue
-	183, // 199: aster.common.v1.ProjectViewScheduleNodeFilter.assigneeIds:type_name -> aster.common.v1.Id
-	34,  // 200: aster.common.v1.RecordTreeSort.value:type_name -> aster.common.v1.RecordTreeSort.ValueKind
-	219, // 201: aster.common.v1.RecordQueryItem.recordQueryItemFields:type_name -> aster.common.v1.RecordQueryItemFields
-	168, // 202: aster.common.v1.RecordQueryItem.fields2:type_name -> aster.common.v1.RecordQueryItem.Fields2Value
-	115, // 203: aster.common.v1.ProjectPlanDeliverables.projectPlanDeliverableBindings:type_name -> aster.common.v1.ProjectPlanDeliverableBindings
-	169, // 204: aster.common.v1.ProjectPlanDeliverables.fields2:type_name -> aster.common.v1.ProjectPlanDeliverables.Fields2Value
-	183, // 205: aster.common.v1.ProjectPlanDeliverableBindings.fieldIds:type_name -> aster.common.v1.Id
-	220, // 206: aster.common.v1.ProjectPlanDeliverableBindings.relations:type_name -> aster.common.v1.ProjectPlanDeliverableRelation
-	115, // 207: aster.common.v1.ProjectWorkflowNodePlanDeliverables.projectPlanDeliverableBindings:type_name -> aster.common.v1.ProjectPlanDeliverableBindings
-	118, // 208: aster.common.v1.ProjectWorkflowNodePlanDeliverables.projectReviewElementPlanGeneration:type_name -> aster.common.v1.ProjectReviewElementPlanGeneration
-	118, // 209: aster.common.v1.ProjectNodeResourcePlanDeliverables.projectReviewElementPlanGeneration:type_name -> aster.common.v1.ProjectReviewElementPlanGeneration
-	170, // 210: aster.common.v1.ProjectReviewElementPlanGeneration.generate:type_name -> aster.common.v1.ProjectReviewElementPlanGeneration.GenerateItemValue
-	122, // 211: aster.common.v1.ProjectPlanDeliverableGeneration.projectReviewElementGenerationSettings:type_name -> aster.common.v1.ProjectReviewElementGenerationSettings
-	171, // 212: aster.common.v1.ProjectPlanDeliverableGeneration.fields2:type_name -> aster.common.v1.ProjectPlanDeliverableGeneration.Fields2Value
-	122, // 213: aster.common.v1.ProjectReviewElementDefinition.projectReviewElementGenerationSettings:type_name -> aster.common.v1.ProjectReviewElementGenerationSettings
-	172, // 214: aster.common.v1.ProjectReviewElementDefinition.fields2:type_name -> aster.common.v1.ProjectReviewElementDefinition.Fields2Value
-	173, // 215: aster.common.v1.ProjectReviewElementBinding.overrides:type_name -> aster.common.v1.ProjectReviewElementBinding.OverridesValue
-	175, // 216: aster.common.v1.ProjectReviewElementGenerationSettings.values:type_name -> aster.common.v1.ProjectReviewElementGenerationSettings.ValuesEntry
-	123, // 217: aster.common.v1.ProjectReviewElementGenerationSettings.conditions:type_name -> aster.common.v1.ProjectReviewElementGenerationConditions
-	174, // 218: aster.common.v1.ProjectReviewElementGenerationSettings.conclusionNodeId:type_name -> aster.common.v1.ProjectReviewElementGenerationSettings.ConclusionNodeIdValue
-	35,  // 219: aster.common.v1.ProjectReviewElementGenerationSettings.requireConclusion:type_name -> aster.common.v1.ProjectReviewElementGenerationSettings.RequireConclusionKind
-	176, // 220: aster.common.v1.ProjectReviewElementGenerationConditions.value:type_name -> aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue
-	183, // 221: aster.common.v1.ProjectWorkItemBaselinePolicy.editorRoleIds:type_name -> aster.common.v1.Id
-	126, // 222: aster.common.v1.ProjectCrossProjectDateRuleBindingList.value:type_name -> aster.common.v1.ProjectCrossProjectDateRuleBinding
-	36,  // 223: aster.common.v1.ProjectNodeReviewIssues.blockCompletion:type_name -> aster.common.v1.ProjectNodeReviewIssues.BlockCompletionKind
-	37,  // 224: aster.common.v1.RecordNodeSubmission.action:type_name -> aster.common.v1.RecordNodeSubmission.ActionKind
-	38,  // 225: aster.common.v1.RecordNodeSubmission.state:type_name -> aster.common.v1.RecordNodeSubmission.StateKind
-	221, // 226: aster.common.v1.RecordNodeFlowSnapshot.status:type_name -> aster.common.v1.RecordStatus
-	39,  // 227: aster.common.v1.RecordNodeFlowSnapshot.state:type_name -> aster.common.v1.RecordNodeFlowSnapshot.StateKind
-	72,  // 228: aster.common.v1.RecordNodeFlowSnapshot.nodeFlow:type_name -> aster.common.v1.ProjectNodeFlow
-	179, // 229: aster.common.v1.RecordNodeFlowSnapshot.forms:type_name -> aster.common.v1.RecordNodeFlowSnapshot.FormsEntry
-	178, // 230: aster.common.v1.RecordNodeFlowSnapshot.nodes:type_name -> aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue
-	134, // 231: aster.common.v1.RecordNodeFlowSnapshot.attempts:type_name -> aster.common.v1.RecordNodeAttempt
-	42,  // 232: aster.common.v1.RecordWorkflowMigrationNodeDisposition.value:type_name -> aster.common.v1.RecordWorkflowMigrationNodeDisposition.ValueKind
-	43,  // 233: aster.common.v1.RecordNodeAttempt.state:type_name -> aster.common.v1.RecordNodeAttempt.StateKind
-	181, // 234: aster.common.v1.RecordNodeAttempt.votes:type_name -> aster.common.v1.RecordNodeAttempt.VotesItemValue
-	78,  // 235: aster.common.v1.RecordNodeAttempt.conclusion:type_name -> aster.common.v1.RecordNodeConclusion
-	183, // 236: aster.common.v1.RecordNodeAttempt.selectedSuccessorIds:type_name -> aster.common.v1.Id
-	132, // 237: aster.common.v1.RecordNodeAttempt.migrationDisposition:type_name -> aster.common.v1.RecordWorkflowMigrationNodeDisposition
-	182, // 238: aster.common.v1.RecordNodeAttempt.migratedFrom:type_name -> aster.common.v1.RecordNodeAttempt.MigratedFromValue
-	49,  // 239: aster.common.v1.PermissionGroupSummariesPayload.items:type_name -> aster.common.v1.TenantPermissionGroupSummary
-	210, // 240: aster.common.v1.ViewQuickFilter.filter:type_name -> aster.common.v1.RecordQueryFilter
-	44,  // 241: aster.common.v1.BoardSwimlaneBy.property:type_name -> aster.common.v1.BoardSwimlaneBy.PropertyKind
-	46,  // 242: aster.common.v1.TenantPermissionGroup.Fields2Value.memberIds:type_name -> aster.common.v1.PermissionGroupMemberIds
-	48,  // 243: aster.common.v1.TenantPermissionGroup.Fields2Value.departmentIds:type_name -> aster.common.v1.PermissionGroupDepartmentIds
-	50,  // 244: aster.common.v1.TenantPermissionGroup.Fields2Value.departments:type_name -> aster.common.v1.PermissionGroupDepartment
-	147, // 245: aster.common.v1.ProjectRollup.PathItemValue.relation:type_name -> aster.common.v1.ProjectRollup.PathItemValue.RelationValue
-	148, // 246: aster.common.v1.ProjectRollup.PathItemValue.children:type_name -> aster.common.v1.ProjectRollup.PathItemValue.ChildrenValue
-	149, // 247: aster.common.v1.ProjectRollup.PathItemValue.descendants:type_name -> aster.common.v1.ProjectRollup.PathItemValue.DescendantsValue
-	2,   // 248: aster.common.v1.ProjectRollup.PathItemValue.RelationValue.direction:type_name -> aster.common.v1.ProjectRollup.PathItemValue.RelationValue.DirectionKind
-	183, // 249: aster.common.v1.ProjectRollup.PathItemValue.DescendantsValue.relationIds:type_name -> aster.common.v1.Id
-	3,   // 250: aster.common.v1.ProjectCrossSpaceFieldDefinition.ContextsItemValue.value:type_name -> aster.common.v1.ProjectCrossSpaceFieldDefinition.ContextsItemValue.ValueKind
-	183, // 251: aster.common.v1.ProjectWorkItemType.DetailFormVariantsItemValue.roleIds:type_name -> aster.common.v1.Id
-	183, // 252: aster.common.v1.ProjectNodeFlow.PlanDraftPermissionsValue.editRoleIds:type_name -> aster.common.v1.Id
-	183, // 253: aster.common.v1.ProjectNodeFlow.PlanDraftPermissionsValue.publishRoleIds:type_name -> aster.common.v1.Id
-	155, // 254: aster.common.v1.ProjectNodeEdge.ConditionValue.equals:type_name -> aster.common.v1.ProjectNodeEdge.ConditionValue.EqualsValue
-	196, // 255: aster.common.v1.ProjectForm.FieldsItemValue.requiredWhen:type_name -> aster.common.v1.ProjectFormCondition
-	196, // 256: aster.common.v1.ProjectForm.FieldsItemValue.visibleWhen:type_name -> aster.common.v1.ProjectFormCondition
-	196, // 257: aster.common.v1.ProjectForm.FieldsItemValue.readOnlyWhen:type_name -> aster.common.v1.ProjectFormCondition
-	93,  // 258: aster.common.v1.ProjectDetailRelatedViewRecordFilter.AllValue.all:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter
-	93,  // 259: aster.common.v1.ProjectDetailRelatedViewRecordFilter.AnyValue.any:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter
-	94,  // 260: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AllValue.all:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter
-	94,  // 261: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AnyValue.any:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter
-	24,  // 262: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.FieldKeyValue.fieldKind:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.FieldKeyValue.FieldKindKind
-	222, // 263: aster.common.v1.ProjectDetailMetricChart.QueryValue.panoramaMetricQueryInput:type_name -> aster.common.v1.PanoramaMetricQueryInput
-	33,  // 264: aster.common.v1.ProjectViewScheduleNodeFilter.StatusesItemValue.value:type_name -> aster.common.v1.ProjectViewScheduleNodeFilter.StatusesItemValue.ValueKind
-	119, // 265: aster.common.v1.ProjectPlanDeliverables.Fields2Value.generate:type_name -> aster.common.v1.ProjectPlanDeliverableGeneration
-	119, // 266: aster.common.v1.ProjectReviewElementPlanGeneration.GenerateItemValue.projectPlanDeliverableGeneration:type_name -> aster.common.v1.ProjectPlanDeliverableGeneration
-	121, // 267: aster.common.v1.ProjectReviewElementPlanGeneration.GenerateItemValue.projectReviewElementBinding:type_name -> aster.common.v1.ProjectReviewElementBinding
-	123, // 268: aster.common.v1.ProjectReviewElementBinding.OverridesValue.conditions:type_name -> aster.common.v1.ProjectReviewElementGenerationConditions
-	183, // 269: aster.common.v1.ProjectReviewElementGenerationSettings.ConclusionNodeIdValue.id:type_name -> aster.common.v1.Id
-	204, // 270: aster.common.v1.ProjectReviewElementGenerationSettings.ValuesEntry.value:type_name -> aster.common.v1.FieldValue
-	177, // 271: aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue.equals:type_name -> aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue.EqualsValue
-	180, // 272: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.linkedRoleRevisions:type_name -> aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.LinkedRoleRevisionsEntry
-	40,  // 273: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.state:type_name -> aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.StateKind
-	183, // 274: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.confirmedMemberIds:type_name -> aster.common.v1.Id
-	41,  // 275: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.assigneeMode:type_name -> aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.AssigneeModeKind
-	183, // 276: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.assigneeIds:type_name -> aster.common.v1.Id
-	183, // 277: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.editableAssigneeRoleIds:type_name -> aster.common.v1.Id
-	183, // 278: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.assignableMemberIds:type_name -> aster.common.v1.Id
-	183, // 279: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.returnTargetNodeIds:type_name -> aster.common.v1.Id
-	183, // 280: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.submitFieldIds:type_name -> aster.common.v1.Id
-	78,  // 281: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.conclusion:type_name -> aster.common.v1.RecordNodeConclusion
-	130, // 282: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.submission:type_name -> aster.common.v1.RecordNodeSubmission
-	223, // 283: aster.common.v1.RecordNodeFlowSnapshot.FormsEntry.value:type_name -> aster.common.v1.RecordTransitionForm
-	129, // 284: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.LinkedRoleRevisionsEntry.value:type_name -> aster.common.v1.RecordNodeRevision
-	285, // [285:285] is the sub-list for method output_type
-	285, // [285:285] is the sub-list for method input_type
-	285, // [285:285] is the sub-list for extension type_name
-	285, // [285:285] is the sub-list for extension extendee
-	0,   // [0:285] is the sub-list for field type_name
+	111, // 196: aster.common.v1.ProjectViewScheduleSettings.calendar:type_name -> aster.common.v1.ProjectViewCalendarSettings
+	33,  // 197: aster.common.v1.ProjectViewScheduleSettings.zoom:type_name -> aster.common.v1.ProjectViewScheduleSettings.ZoomKind
+	143, // 198: aster.common.v1.ProjectViewScheduleSettings.colorBy:type_name -> aster.common.v1.ViewGroupBy
+	186, // 199: aster.common.v1.ProjectViewScheduleLevel.columns:type_name -> aster.common.v1.Id
+	170, // 200: aster.common.v1.ProjectViewScheduleNodeFilter.statuses:type_name -> aster.common.v1.ProjectViewScheduleNodeFilter.StatusesItemValue
+	186, // 201: aster.common.v1.ProjectViewScheduleNodeFilter.assigneeIds:type_name -> aster.common.v1.Id
+	35,  // 202: aster.common.v1.RecordTreeSort.value:type_name -> aster.common.v1.RecordTreeSort.ValueKind
+	222, // 203: aster.common.v1.RecordQueryItem.recordQueryItemFields:type_name -> aster.common.v1.RecordQueryItemFields
+	171, // 204: aster.common.v1.RecordQueryItem.fields2:type_name -> aster.common.v1.RecordQueryItem.Fields2Value
+	117, // 205: aster.common.v1.ProjectPlanDeliverables.projectPlanDeliverableBindings:type_name -> aster.common.v1.ProjectPlanDeliverableBindings
+	172, // 206: aster.common.v1.ProjectPlanDeliverables.fields2:type_name -> aster.common.v1.ProjectPlanDeliverables.Fields2Value
+	186, // 207: aster.common.v1.ProjectPlanDeliverableBindings.fieldIds:type_name -> aster.common.v1.Id
+	223, // 208: aster.common.v1.ProjectPlanDeliverableBindings.relations:type_name -> aster.common.v1.ProjectPlanDeliverableRelation
+	117, // 209: aster.common.v1.ProjectWorkflowNodePlanDeliverables.projectPlanDeliverableBindings:type_name -> aster.common.v1.ProjectPlanDeliverableBindings
+	120, // 210: aster.common.v1.ProjectWorkflowNodePlanDeliverables.projectReviewElementPlanGeneration:type_name -> aster.common.v1.ProjectReviewElementPlanGeneration
+	120, // 211: aster.common.v1.ProjectNodeResourcePlanDeliverables.projectReviewElementPlanGeneration:type_name -> aster.common.v1.ProjectReviewElementPlanGeneration
+	173, // 212: aster.common.v1.ProjectReviewElementPlanGeneration.generate:type_name -> aster.common.v1.ProjectReviewElementPlanGeneration.GenerateItemValue
+	124, // 213: aster.common.v1.ProjectPlanDeliverableGeneration.projectReviewElementGenerationSettings:type_name -> aster.common.v1.ProjectReviewElementGenerationSettings
+	174, // 214: aster.common.v1.ProjectPlanDeliverableGeneration.fields2:type_name -> aster.common.v1.ProjectPlanDeliverableGeneration.Fields2Value
+	124, // 215: aster.common.v1.ProjectReviewElementDefinition.projectReviewElementGenerationSettings:type_name -> aster.common.v1.ProjectReviewElementGenerationSettings
+	175, // 216: aster.common.v1.ProjectReviewElementDefinition.fields2:type_name -> aster.common.v1.ProjectReviewElementDefinition.Fields2Value
+	176, // 217: aster.common.v1.ProjectReviewElementBinding.overrides:type_name -> aster.common.v1.ProjectReviewElementBinding.OverridesValue
+	178, // 218: aster.common.v1.ProjectReviewElementGenerationSettings.values:type_name -> aster.common.v1.ProjectReviewElementGenerationSettings.ValuesEntry
+	125, // 219: aster.common.v1.ProjectReviewElementGenerationSettings.conditions:type_name -> aster.common.v1.ProjectReviewElementGenerationConditions
+	177, // 220: aster.common.v1.ProjectReviewElementGenerationSettings.conclusionNodeId:type_name -> aster.common.v1.ProjectReviewElementGenerationSettings.ConclusionNodeIdValue
+	36,  // 221: aster.common.v1.ProjectReviewElementGenerationSettings.requireConclusion:type_name -> aster.common.v1.ProjectReviewElementGenerationSettings.RequireConclusionKind
+	179, // 222: aster.common.v1.ProjectReviewElementGenerationConditions.value:type_name -> aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue
+	186, // 223: aster.common.v1.ProjectWorkItemBaselinePolicy.editorRoleIds:type_name -> aster.common.v1.Id
+	128, // 224: aster.common.v1.ProjectCrossProjectDateRuleBindingList.value:type_name -> aster.common.v1.ProjectCrossProjectDateRuleBinding
+	37,  // 225: aster.common.v1.ProjectNodeReviewIssues.blockCompletion:type_name -> aster.common.v1.ProjectNodeReviewIssues.BlockCompletionKind
+	38,  // 226: aster.common.v1.RecordNodeSubmission.action:type_name -> aster.common.v1.RecordNodeSubmission.ActionKind
+	39,  // 227: aster.common.v1.RecordNodeSubmission.state:type_name -> aster.common.v1.RecordNodeSubmission.StateKind
+	224, // 228: aster.common.v1.RecordNodeFlowSnapshot.status:type_name -> aster.common.v1.RecordStatus
+	40,  // 229: aster.common.v1.RecordNodeFlowSnapshot.state:type_name -> aster.common.v1.RecordNodeFlowSnapshot.StateKind
+	74,  // 230: aster.common.v1.RecordNodeFlowSnapshot.nodeFlow:type_name -> aster.common.v1.ProjectNodeFlow
+	182, // 231: aster.common.v1.RecordNodeFlowSnapshot.forms:type_name -> aster.common.v1.RecordNodeFlowSnapshot.FormsEntry
+	181, // 232: aster.common.v1.RecordNodeFlowSnapshot.nodes:type_name -> aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue
+	136, // 233: aster.common.v1.RecordNodeFlowSnapshot.attempts:type_name -> aster.common.v1.RecordNodeAttempt
+	43,  // 234: aster.common.v1.RecordWorkflowMigrationNodeDisposition.value:type_name -> aster.common.v1.RecordWorkflowMigrationNodeDisposition.ValueKind
+	44,  // 235: aster.common.v1.RecordNodeAttempt.state:type_name -> aster.common.v1.RecordNodeAttempt.StateKind
+	184, // 236: aster.common.v1.RecordNodeAttempt.votes:type_name -> aster.common.v1.RecordNodeAttempt.VotesItemValue
+	80,  // 237: aster.common.v1.RecordNodeAttempt.conclusion:type_name -> aster.common.v1.RecordNodeConclusion
+	186, // 238: aster.common.v1.RecordNodeAttempt.selectedSuccessorIds:type_name -> aster.common.v1.Id
+	134, // 239: aster.common.v1.RecordNodeAttempt.migrationDisposition:type_name -> aster.common.v1.RecordWorkflowMigrationNodeDisposition
+	185, // 240: aster.common.v1.RecordNodeAttempt.migratedFrom:type_name -> aster.common.v1.RecordNodeAttempt.MigratedFromValue
+	51,  // 241: aster.common.v1.PermissionGroupSummariesPayload.items:type_name -> aster.common.v1.TenantPermissionGroupSummary
+	213, // 242: aster.common.v1.ViewQuickFilter.filter:type_name -> aster.common.v1.RecordQueryFilter
+	45,  // 243: aster.common.v1.ViewGroupBy.property:type_name -> aster.common.v1.ViewGroupBy.PropertyKind
+	46,  // 244: aster.common.v1.BoardSwimlaneBy.property:type_name -> aster.common.v1.BoardSwimlaneBy.PropertyKind
+	48,  // 245: aster.common.v1.TenantPermissionGroup.Fields2Value.memberIds:type_name -> aster.common.v1.PermissionGroupMemberIds
+	50,  // 246: aster.common.v1.TenantPermissionGroup.Fields2Value.departmentIds:type_name -> aster.common.v1.PermissionGroupDepartmentIds
+	52,  // 247: aster.common.v1.TenantPermissionGroup.Fields2Value.departments:type_name -> aster.common.v1.PermissionGroupDepartment
+	150, // 248: aster.common.v1.ProjectRollup.PathItemValue.relation:type_name -> aster.common.v1.ProjectRollup.PathItemValue.RelationValue
+	151, // 249: aster.common.v1.ProjectRollup.PathItemValue.children:type_name -> aster.common.v1.ProjectRollup.PathItemValue.ChildrenValue
+	152, // 250: aster.common.v1.ProjectRollup.PathItemValue.descendants:type_name -> aster.common.v1.ProjectRollup.PathItemValue.DescendantsValue
+	2,   // 251: aster.common.v1.ProjectRollup.PathItemValue.RelationValue.direction:type_name -> aster.common.v1.ProjectRollup.PathItemValue.RelationValue.DirectionKind
+	186, // 252: aster.common.v1.ProjectRollup.PathItemValue.DescendantsValue.relationIds:type_name -> aster.common.v1.Id
+	3,   // 253: aster.common.v1.ProjectCrossSpaceFieldDefinition.ContextsItemValue.value:type_name -> aster.common.v1.ProjectCrossSpaceFieldDefinition.ContextsItemValue.ValueKind
+	186, // 254: aster.common.v1.ProjectWorkItemType.DetailFormVariantsItemValue.roleIds:type_name -> aster.common.v1.Id
+	186, // 255: aster.common.v1.ProjectNodeFlow.PlanDraftPermissionsValue.editRoleIds:type_name -> aster.common.v1.Id
+	186, // 256: aster.common.v1.ProjectNodeFlow.PlanDraftPermissionsValue.publishRoleIds:type_name -> aster.common.v1.Id
+	158, // 257: aster.common.v1.ProjectNodeEdge.ConditionValue.equals:type_name -> aster.common.v1.ProjectNodeEdge.ConditionValue.EqualsValue
+	199, // 258: aster.common.v1.ProjectForm.FieldsItemValue.requiredWhen:type_name -> aster.common.v1.ProjectFormCondition
+	199, // 259: aster.common.v1.ProjectForm.FieldsItemValue.visibleWhen:type_name -> aster.common.v1.ProjectFormCondition
+	199, // 260: aster.common.v1.ProjectForm.FieldsItemValue.readOnlyWhen:type_name -> aster.common.v1.ProjectFormCondition
+	95,  // 261: aster.common.v1.ProjectDetailRelatedViewRecordFilter.AllValue.all:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter
+	95,  // 262: aster.common.v1.ProjectDetailRelatedViewRecordFilter.AnyValue.any:type_name -> aster.common.v1.ProjectDetailRelatedViewRecordFilter
+	96,  // 263: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AllValue.all:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter
+	96,  // 264: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.AnyValue.any:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter
+	24,  // 265: aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.FieldKeyValue.fieldKind:type_name -> aster.common.v1.ProjectDetailRelatedViewCrossSpaceFilter.FieldKeyValue.FieldKindKind
+	225, // 266: aster.common.v1.ProjectDetailMetricChart.QueryValue.panoramaMetricQueryInput:type_name -> aster.common.v1.PanoramaMetricQueryInput
+	34,  // 267: aster.common.v1.ProjectViewScheduleNodeFilter.StatusesItemValue.value:type_name -> aster.common.v1.ProjectViewScheduleNodeFilter.StatusesItemValue.ValueKind
+	121, // 268: aster.common.v1.ProjectPlanDeliverables.Fields2Value.generate:type_name -> aster.common.v1.ProjectPlanDeliverableGeneration
+	121, // 269: aster.common.v1.ProjectReviewElementPlanGeneration.GenerateItemValue.projectPlanDeliverableGeneration:type_name -> aster.common.v1.ProjectPlanDeliverableGeneration
+	123, // 270: aster.common.v1.ProjectReviewElementPlanGeneration.GenerateItemValue.projectReviewElementBinding:type_name -> aster.common.v1.ProjectReviewElementBinding
+	125, // 271: aster.common.v1.ProjectReviewElementBinding.OverridesValue.conditions:type_name -> aster.common.v1.ProjectReviewElementGenerationConditions
+	186, // 272: aster.common.v1.ProjectReviewElementGenerationSettings.ConclusionNodeIdValue.id:type_name -> aster.common.v1.Id
+	207, // 273: aster.common.v1.ProjectReviewElementGenerationSettings.ValuesEntry.value:type_name -> aster.common.v1.FieldValue
+	180, // 274: aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue.equals:type_name -> aster.common.v1.ProjectReviewElementGenerationConditions.ValueItemValue.EqualsValue
+	183, // 275: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.linkedRoleRevisions:type_name -> aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.LinkedRoleRevisionsEntry
+	41,  // 276: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.state:type_name -> aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.StateKind
+	186, // 277: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.confirmedMemberIds:type_name -> aster.common.v1.Id
+	42,  // 278: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.assigneeMode:type_name -> aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.AssigneeModeKind
+	186, // 279: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.assigneeIds:type_name -> aster.common.v1.Id
+	186, // 280: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.editableAssigneeRoleIds:type_name -> aster.common.v1.Id
+	186, // 281: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.assignableMemberIds:type_name -> aster.common.v1.Id
+	186, // 282: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.returnTargetNodeIds:type_name -> aster.common.v1.Id
+	186, // 283: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.submitFieldIds:type_name -> aster.common.v1.Id
+	80,  // 284: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.conclusion:type_name -> aster.common.v1.RecordNodeConclusion
+	132, // 285: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.submission:type_name -> aster.common.v1.RecordNodeSubmission
+	226, // 286: aster.common.v1.RecordNodeFlowSnapshot.FormsEntry.value:type_name -> aster.common.v1.RecordTransitionForm
+	131, // 287: aster.common.v1.RecordNodeFlowSnapshot.NodesItemValue.LinkedRoleRevisionsEntry.value:type_name -> aster.common.v1.RecordNodeRevision
+	288, // [288:288] is the sub-list for method output_type
+	288, // [288:288] is the sub-list for method input_type
+	288, // [288:288] is the sub-list for extension type_name
+	288, // [288:288] is the sub-list for extension extendee
+	0,   // [0:288] is the sub-list for field type_name
 }
 
 func init() { file_business_common_v1_models_proto_init() }
@@ -14936,59 +15143,60 @@ func file_business_common_v1_models_proto_init() {
 	file_business_common_v1_models_proto_msgTypes[93].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[95].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[96].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[98].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[97].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[99].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[100].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[101].OneofWrappers = []any{
+	file_business_common_v1_models_proto_msgTypes[101].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[102].OneofWrappers = []any{
 		(*ProjectRollup_PathItemValue_Relation)(nil),
 		(*ProjectRollup_PathItemValue_Children)(nil),
 		(*ProjectRollup_PathItemValue_Descendants)(nil),
 	}
-	file_business_common_v1_models_proto_msgTypes[102].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[103].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[104].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[105].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[106].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[107].OneofWrappers = []any{
+	file_business_common_v1_models_proto_msgTypes[107].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[108].OneofWrappers = []any{
 		(*WorkItemVisibilityCondition_ValueValue_String_)(nil),
 		(*WorkItemVisibilityCondition_ValueValue_Number)(nil),
 		(*WorkItemVisibilityCondition_ValueValue_Boolean)(nil),
 	}
-	file_business_common_v1_models_proto_msgTypes[109].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[110].OneofWrappers = []any{
+	file_business_common_v1_models_proto_msgTypes[110].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[111].OneofWrappers = []any{
 		(*ProjectNodeEdge_ConditionValue_EqualsValue_String_)(nil),
 		(*ProjectNodeEdge_ConditionValue_EqualsValue_Boolean)(nil),
 	}
-	file_business_common_v1_models_proto_msgTypes[111].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[112].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[113].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[114].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[117].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[120].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[122].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[115].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[118].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[121].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[123].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[125].OneofWrappers = []any{
+	file_business_common_v1_models_proto_msgTypes[124].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[126].OneofWrappers = []any{
 		(*ProjectReviewElementPlanGeneration_GenerateItemValue_ProjectPlanDeliverableGeneration)(nil),
 		(*ProjectReviewElementPlanGeneration_GenerateItemValue_ProjectReviewElementBinding)(nil),
 	}
-	file_business_common_v1_models_proto_msgTypes[126].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[127].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[128].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[131].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[132].OneofWrappers = []any{
+	file_business_common_v1_models_proto_msgTypes[129].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[132].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[133].OneofWrappers = []any{
 		(*ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue_String_)(nil),
 		(*ProjectReviewElementGenerationConditions_ValueItemValue_EqualsValue_Boolean)(nil),
 	}
-	file_business_common_v1_models_proto_msgTypes[133].OneofWrappers = []any{}
-	file_business_common_v1_models_proto_msgTypes[136].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[134].OneofWrappers = []any{}
 	file_business_common_v1_models_proto_msgTypes[137].OneofWrappers = []any{}
+	file_business_common_v1_models_proto_msgTypes[138].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_business_common_v1_models_proto_rawDesc), len(file_business_common_v1_models_proto_rawDesc)),
-			NumEnums:      45,
-			NumMessages:   138,
+			NumEnums:      47,
+			NumMessages:   139,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

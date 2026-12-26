@@ -1095,6 +1095,15 @@ message ProjectViewScheduleSettings {
     LAYOUT_CALENDAR = 3 [(aster.common.v1.spelling) = "calendar"];
   }
 
+  enum ZoomKind {
+    ZOOM_UNSPECIFIED = 0;
+    ZOOM_DAY = 1 [(aster.common.v1.spelling) = "day"];
+    ZOOM_WEEK = 2 [(aster.common.v1.spelling) = "week"];
+    ZOOM_MONTH = 3 [(aster.common.v1.spelling) = "month"];
+    ZOOM_QUARTER = 4 [(aster.common.v1.spelling) = "quarter"];
+    ZOOM_YEAR = 5 [(aster.common.v1.spelling) = "year"];
+  }
+
   repeated Id columns = 1 [(aster.common.v1.member) = { description: "Schedule-specific display columns. Omission uses the default eligible columns and an empty array displays title only." rules: "{\"maxItems\":84,\"uniqueItems\":true}" }];
   repeated ProjectViewScheduleLevel levels = 2 [(aster.common.v1.member) = { description: "Schedule display columns for unique levels within the configured tree. List views have no level overrides." rules: "{\"maxItems\":9}" }];
   ProjectViewScheduleNodeFilter nodeFilter = 3;
@@ -1102,6 +1111,8 @@ message ProjectViewScheduleSettings {
   optional bool showDependencies = 5 [(aster.common.v1.member) = { rules: "{\"default\":false}" }];
   optional LayoutKind layout = 6 [(aster.common.v1.member) = { description: "Layout that opens first. table shows the list or tree. An update without replaceCriteria keeps the saved layout if this is omitted." rules: "{\"default\":\"table\"}" }];
   ProjectViewCalendarSettings calendar = 7 [(aster.common.v1.member) = { description: "Omit to place work items by their schedule dates. An update without replaceCriteria keeps the saved calendar if this is omitted. A response omits it if the caller cannot read one of the fields." }];
+  optional ZoomKind zoom = 8 [(aster.common.v1.member) = { description: "Time scale that opens first in the gantt and calendar layouts. An update without replaceCriteria keeps the saved scale if this is omitted." }];
+  ViewGroupBy colorBy = 9 [(aster.common.v1.member) = { description: "What the color of a bar stands for: a built-in property, or a select field of the view's work item type. An update without replaceCriteria keeps the saved setting if this is omitted. A response omits it if the caller cannot read the field." }];
 }
 
 message ProjectViewCalendarSettings {
@@ -1535,6 +1546,20 @@ message ViewQuickFilter {
   optional string id = 1 [(aster.common.v1.member) = { required: 1 description: "Unique in the view. A new filter gets its ID from the client." alias: "Id" }];
   optional string name = 2 [(aster.common.v1.member) = { required: 2 description: "Unique in the view." rules: "{\"minLength\":1,\"maxLength\":60}" }];
   RecordQueryFilter filter = 3 [(aster.common.v1.member) = { required: 3 }];
+}
+
+message ViewGroupBy {
+  option (aster.common.v1.model) = { component: true description: "A custom field or a built-in property. A custom field requires typeId on the view." rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]}]}" };
+
+  enum PropertyKind {
+    PROPERTY_UNSPECIFIED = 0;
+    PROPERTY_STATUS = 1 [(aster.common.v1.spelling) = "status"];
+    PROPERTY_TYPE = 2 [(aster.common.v1.spelling) = "type"];
+    PROPERTY_ASSIGNEE = 3 [(aster.common.v1.spelling) = "assignee"];
+  }
+
+  optional string fieldId = 1 [(aster.common.v1.member) = { alias: "Id" }];
+  optional PropertyKind property = 2;
 }
 
 message BoardSwimlaneBy {
