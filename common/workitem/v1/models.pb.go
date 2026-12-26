@@ -5889,9 +5889,9 @@ func (x *FileSignedRequest) GetExpiresAt() string {
 	return ""
 }
 
-// Changes one set of work items in a single transaction: either the same
-// changes on every item, or separate changes on each item. The request may not
-// combine the two. Every item changes, or none does.
+// Every item takes the shared edits, or each item supplies its own edits.
+// An empty values map makes no edits. Empty assigneeIds and schedule clear
+// those properties and count as edits. Every item changes, or none does.
 type RecordBatchUpdateInput struct {
 	state                  protoimpl.MessageState            `protogen:"open.v1"`
 	ExpectedConfigRevision *int64                            `protobuf:"varint,1,opt,name=expectedConfigRevision,proto3,oneof" json:"expectedConfigRevision,omitempty"`
@@ -12288,7 +12288,7 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x06\n" +
 	"\x04_urlB\f\n" +
 	"\n" +
-	"_expiresAt\"\xcd\t\n" +
+	"_expiresAt\"\x9c\f\n" +
 	"\x16RecordBatchUpdateInput\x12M\n" +
 	"\x16expectedConfigRevision\x18\x01 \x01(\x03B\x10\xd2\xf3\x18\f\b\x01b\bRevisionH\x00R\x16expectedConfigRevision\x88\x01\x01\x12\x8a\x01\n" +
 	"\x05items\x18\x02 \x03(\v2(.aster.workitem.v1.RecordBatchUpdateItemBJ\xd2\xf3\x18F\b\x02\x1a#Each record ID may occur only once.\"\x1d{\"minItems\":1,\"maxItems\":500}R\x05items\x12\x9e\x02\n" +
@@ -12298,15 +12298,15 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\vpreviewHash\x18\x06 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[0-9a-f]{64}$\"}H\x01R\vpreviewHash\x88\x01\x01\x1a^\n" +
 	"\vValuesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x129\n" +
-	"\x05value\x18\x02 \x01(\v2#.aster.common.v1.NullableFieldValueR\x05value:\x028\x01:\xb8\x01\xca\xf3\x18\xb3\x01\b\x01*\xae\x01{\"additionalProperties\":false,\"anyOf\":[{\"required\":[\"values\"]},{\"required\":[\"assigneeIds\"]},{\"required\":[\"schedule\"]},{\"properties\":{\"items\":{\"items\":{\"minProperties\":3}}}}]}B\x19\n" +
+	"\x05value\x18\x02 \x01(\v2#.aster.common.v1.NullableFieldValueR\x05value:\x028\x01:\x87\x04\xca\xf3\x18\x82\x04\b\x01*\xfd\x03{\"additionalProperties\":false,\"if\":{\"anyOf\":[{\"required\":[\"values\"],\"properties\":{\"values\":{\"minProperties\":1}}},{\"required\":[\"assigneeIds\"]},{\"required\":[\"schedule\"]}]},\"then\":{\"properties\":{\"items\":{\"items\":{\"properties\":{\"title\":false,\"values\":{\"maxProperties\":0},\"assigneeIds\":false,\"schedule\":false}}}}},\"else\":{\"properties\":{\"items\":{\"items\":{\"anyOf\":[{\"required\":[\"title\"]},{\"required\":[\"values\"],\"properties\":{\"values\":{\"minProperties\":1}}},{\"required\":[\"assigneeIds\"]},{\"required\":[\"schedule\"]}]}}}}}B\x19\n" +
 	"\x17_expectedConfigRevisionB\x0e\n" +
-	"\f_previewHash\"\xdb\a\n" +
+	"\f_previewHash\"\xc9\a\n" +
 	"\x15RecordBatchUpdateItem\x12'\n" +
 	"\x02id\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
 	"WorkItemIdH\x00R\x02id\x88\x01\x01\x129\n" +
 	"\brevision\x18\x02 \x01(\tB\x18\xd2\xf3\x18\x14\b\x02b\x10WorkItemRevisionH\x01R\brevision\x88\x01\x01\x12w\n" +
-	"\x05title\x18\x03 \x01(\tB\\\xd2\xf3\x18X\x1aV1 to 200 characters after trimming. The preview reports an invalid title on this item.H\x02R\x05title\x88\x01\x01\x12\xb6\x02\n" +
-	"\x06values\x18\x04 \x03(\v24.aster.workitem.v1.RecordBatchUpdateItem.ValuesEntryB\xe7\x01\xd2\xf3\x18\xe2\x01\x1a\x84\x01Field assignments of this item. A null field value clears an optional field. Attachment updates can only clear existing attachments.\"Y{\"minProperties\":1,\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}R\x06values\x12\x96\x01\n" +
+	"\x05title\x18\x03 \x01(\tB\\\xd2\xf3\x18X\x1aV1 to 200 characters after trimming. The preview reports an invalid title on this item.H\x02R\x05title\x88\x01\x01\x12\xa4\x02\n" +
+	"\x06values\x18\x04 \x03(\v24.aster.workitem.v1.RecordBatchUpdateItem.ValuesEntryB\xd5\x01\xd2\xf3\x18\xd0\x01\x1a\x84\x01Field assignments of this item. A null field value clears an optional field. Attachment updates can only clear existing attachments.\"G{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}R\x06values\x12\x96\x01\n" +
 	"\vassigneeIds\x18\x05 \x03(\v2\x13.aster.common.v1.IdB_\xd2\xf3\x18[\x1aYReplace the assignees. An empty array clears them. Applications may not change assignees.R\vassigneeIds\x12m\n" +
 	"\bschedule\x18\x06 \x01(\v2\x19.aster.common.v1.ScheduleB6\xd2\xf3\x182\x1a0Replace the schedule. An empty object clears it.R\bschedule\x1a^\n" +
 	"\vValuesEntry\x12\x10\n" +
@@ -12363,15 +12363,15 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\b_message:]\xca\xf3\x18Y\b\x01*U{\"if\":{\"properties\":{\"canApply\":{\"const\":true}}},\"then\":{\"required\":[\"previewHash\"]}}B\x11\n" +
 	"\x0f_configRevisionB\v\n" +
 	"\t_canApplyB\x0e\n" +
-	"\f_previewHash\"\xbd\x0e\n" +
+	"\f_previewHash\"\xd9\x0e\n" +
 	"\x11RecordExportInput\x12E\n" +
 	"\x05query\x18\x01 \x01(\v2/.aster.workitem.v1.RecordExportInput.QueryValueR\x05query\x12r\n" +
 	"\trecordIds\x18\x02 \x03(\v2\x1b.aster.common.v1.WorkItemIdB7\xd2\xf3\x183\"1{\"minItems\":1,\"maxItems\":5000,\"uniqueItems\":true}R\trecordIds\x12\xa7\x01\n" +
-	"\x0fomitUnavailable\x18\x03 \x01(\bBx\xd2\xf3\x18t\x1arWith recordIds, omit unavailable or unauthorized items. The default fails if any selected item cannot be exported.H\x00R\x0fomitUnavailable\x88\x01\x01\x12\xc3\x03\n" +
-	"\acolumns\x18\x04 \x03(\v2\x13.aster.common.v1.IdB\x93\x03\xd2\xf3\x18\x8e\x03\x1a\xda\x02Columns in export order. Built-in columns include __id, __code (display code), __title, __type, __status, __parent, __assignees and __schedule. Relation columns use __relation.<relationId> or __relation_reverse.<relationId>. Other columns are custom field IDs. Omit columns for __title only, or for __id, __code and __title in an importable file.\"/{\"minItems\":1,\"maxItems\":84,\"uniqueItems\":true}R\acolumns\x12z\n" +
-	"\x06format\x18\x05 \x01(\x0e2/.aster.workitem.v1.RecordExportInput.FormatKindB,\xd2\xf3\x18(\x1a\x13Export file format.\"\x11{\"default\":\"csv\"}H\x01R\x06format\x88\x01\x01\x12\xa3\x02\n" +
+	"\x0fomitUnavailable\x18\x03 \x01(\bBx\xd2\xf3\x18t\x1arWith recordIds, omit unavailable or unauthorized items. The default fails if any selected item cannot be exported.H\x00R\x0fomitUnavailable\x88\x01\x01\x12\xb9\x03\n" +
+	"\acolumns\x18\x04 \x03(\v2\x13.aster.common.v1.IdB\x89\x03\xd2\xf3\x18\x84\x03\x1a\xd0\x02Columns in export order. Built-in columns include __id, __code (display code), __title, __type, __status, __parent, __assignees and __schedule. Relation columns use __relation.<relationId> or __relation_reverse.<relationId>. Other columns are custom field IDs. Omit columns for __title only. A file for mode update needs __id or __code.\"/{\"minItems\":1,\"maxItems\":84,\"uniqueItems\":true}R\acolumns\x12z\n" +
+	"\x06format\x18\x05 \x01(\x0e2/.aster.workitem.v1.RecordExportInput.FormatKindB,\xd2\xf3\x18(\x1a\x13Export file format.\"\x11{\"default\":\"csv\"}H\x01R\x06format\x88\x01\x01\x12\xc9\x02\n" +
 	"\n" +
-	"importable\x18\x06 \x01(\bB\xfd\x01\xd2\xf3\x18\xf8\x01\x1a\xe2\x01When true, writes row 1 as field IDs, row 2 as display names, and formats multi-values, schedules and date ranges so the exported file can be imported again: as new work items, or with mode update as changes of the same items.\"\x11{\"default\":false}H\x02R\n" +
+	"importable\x18\x06 \x01(\bB\xa3\x02\xd2\xf3\x18\x9e\x02\x1a\x88\x02When true, writes row 1 as field IDs, row 2 as display names, and formats multi-values, schedules and date ranges so the exported file can be imported again: as new work items, or with mode update as changes of the same items when it has the column __id or __code.\"\x11{\"default\":false}H\x02R\n" +
 	"importable\x88\x01\x01\x1a\xc9\x02\n" +
 	"\n" +
 	"QueryValue\x12W\n" +

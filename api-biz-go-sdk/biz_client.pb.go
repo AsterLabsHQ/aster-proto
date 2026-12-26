@@ -6140,7 +6140,7 @@ func (c *Client) CallMemberTools(ctx context.Context, in *workitem.CallMemberToo
 	out := new(workitem.AgentToolResponse)
 	err := c.http.Invoke(ctx, sdk.Operation{
 		RPC: workitem.OperationAgentToolsAPICallMemberTools, Method: "POST", Path: "/open/v1/mcp", Status: 200,
-		Credentials: 4, ContentType: "application/json", Accept: "application/json",
+		Credentials: 4, ContentType: "application/json", Accept: "application/json, text/event-stream",
 	}, in, out, opts...)
 	if err != nil {
 		return nil, err

@@ -48,11 +48,11 @@ reply, err := client.SuggestSearch(ctx,
 
 | 独立类别 | 业务 | 开放 | 用途 |
 | --- | ---: | ---: | --- |
-| `*.pb.go`（排除下方三个带下划线后缀） | 54 | 25 | protoc-gen-go 为各源文件的 public import 视图生成独有文件描述符、消息和枚举别名 |
-| `*.pb.validate.go` | 54 | 25 | 每个顶层消息的类型化校验函数，RPC 请求方法另生成在唯一的原定义包 |
-| `*_client.pb.go` | 1 | 1 | 聚合客户端，直接提供 429 或 109 个方法，调用前执行请求校验 |
-| `*_grpc.pb.go` | 41 | 17 | protoc-gen-go-grpc 的客户端绑定，可配合 grpc.ClientConnInterface 使用 |
-| `*_http.pb.go` | 41 | 17 | protoc-gen-go-http 的 Kratos 客户端接口、实现和 operation 常量 |
+| `*.pb.go`（排除下方三个带下划线后缀） | 55 | 25 | protoc-gen-go 为各源文件的 public import 视图生成独有文件描述符、消息和枚举别名 |
+| `*.pb.validate.go` | 55 | 25 | 每个顶层消息的类型化校验函数，RPC 请求方法另生成在唯一的原定义包 |
+| `*_client.pb.go` | 1 | 1 | 聚合客户端，直接提供 510 或 109 个方法，调用前执行请求校验 |
+| `*_grpc.pb.go` | 42 | 17 | protoc-gen-go-grpc 的客户端绑定，可配合 grpc.ClientConnInterface 使用 |
+| `*_http.pb.go` | 42 | 17 | protoc-gen-go-http 的 Kratos 客户端接口、实现和 operation 常量 |
 
 [生成器](tools/sdk.py) 使用已通过入口、描述符和 OpenAPI 门禁的源文件。两个 SDK 分别含本侧专用和 common。业务管理 Agent 的操作仍归业务侧，13 个 Agent 专用操作和内部 Authenticate RPC 不在任何 SDK 内。相同消息只由原始 Go 包注册一次，别名保留同一类型、反射身份及方法集。合并服务只用于[服务端导出](tools/export.py)，不要将它也链接进客户端进程。
 
@@ -60,7 +60,8 @@ reply, err := client.SuggestSearch(ctx,
 
 ### 聚合客户端的 HTTP 行为
 
-- 复用 Kratos Client.Invoke，按字段注解区分路径、查询、请求头和 body。查询支持枚举拼写、重复键和显式 false。Cookie 由调用方持有，变更请求传 CSRF，显式要求 X-CSRF-Token 的字段仍需填写。每次调用只接受该入口和操作允许的凭据类型，令牌实际身份、权限和 scope 由网关和服务判定。
+- 复用 Kratos Client.Invoke，按字段注解区分路径、查询、请求头和 body。查询支持枚举拼写、重复键和显式 false。每次调用只接受该入口和操作允许的凭据类型，令牌实际身份、权限和 scope 由网关和服务判定。
+- Cookie 由调用方持有。使用成员或账号会话变更数据时传 CSRF，显式要求 X-CSRF-Token 的字段仍需填写。组织登录和验证码验证使用各自的浏览器绑定 Cookie，通过 `biz.Session(cookie, "")` 传入，无需 CSRF。用验证码登录、注册或重置密码时，传入请求验证码时收到的 `__Host-ones_verify`。
 - OAuth 和登录表单使用 form 编码。multipart 导入根据 format 设置文件后缀，文件与下载响应在内存中处理。CSV、Excel、YAML、HTML 返回 HttpBody。204 返回 Empty，303 不跟随重定向，可用 `biz.ResponseHeader(&header)` 读取 Location 和 Set-Cookie。默认超时 30 秒，可在 Config 设置 Timeout 和 Transport。
 - 仅接受契约的成功状态码。用 `errors.As` 读取 `*biz.HTTPError` 或 `*open.HTTPError` 的 Status、Header 和 Detail，令牌交换错误读取 OAuth。错误正文最多解析 1 MiB，无法解析时仍保留状态和头。请勿记录令牌、Cookie、完整响应头或敏感正文。
 - 根据自定义 option 处理 JSON 字段名、数字、枚举、VALUE 包装、显式 NullValue、组合及联合类型。联合响应按常量和匹配字段选择，平分时按声明顺序。普通 optional 标量不能区分未提供与显式 null，空集合也可能丢失存在性。google.protobuf.Value 中数字由双精度承载。要求精确保留这些差异的请求需按契约自行编码。

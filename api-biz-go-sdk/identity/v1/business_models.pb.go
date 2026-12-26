@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/identity/v1/models.proto sha256: dfc8d5d240c1bc8e88483f6f697f48e20cd9b259686f81a3bcdc46bdf61654bd
+// business/identity/v1/models.proto sha256: 6d6f2dae07541c4fa9e2afbcf98d5112ba1bd24cd0a09cd82e2e2c7e1a2eff4e
 // source: api-biz-go-sdk/identity/v1/business_models.proto
 
 package identityv1
@@ -175,6 +175,76 @@ const ApplicationProjectRole_VALUE_EDITOR = v1.ApplicationProjectRole_VALUE_EDIT
 
 var ApplicationProjectRole_ValueKind_name = v1.ApplicationProjectRole_ValueKind_name
 var ApplicationProjectRole_ValueKind_value = v1.ApplicationProjectRole_ValueKind_value
+
+type IdentityConnection_StatusKind = v1.IdentityConnection_StatusKind
+
+const IdentityConnection_STATUS_UNSPECIFIED = v1.IdentityConnection_STATUS_UNSPECIFIED
+const IdentityConnection_STATUS_DRAFT = v1.IdentityConnection_STATUS_DRAFT
+const IdentityConnection_STATUS_ACTIVE = v1.IdentityConnection_STATUS_ACTIVE
+const IdentityConnection_STATUS_DISABLED = v1.IdentityConnection_STATUS_DISABLED
+
+var IdentityConnection_StatusKind_name = v1.IdentityConnection_StatusKind_name
+var IdentityConnection_StatusKind_value = v1.IdentityConnection_StatusKind_value
+
+type SignInPolicy_JoinModeKind = v1.SignInPolicy_JoinModeKind
+
+const SignInPolicy_JOIN_MODE_UNSPECIFIED = v1.SignInPolicy_JOIN_MODE_UNSPECIFIED
+const SignInPolicy_JOIN_MODE_INVITE_ONLY = v1.SignInPolicy_JOIN_MODE_INVITE_ONLY
+const SignInPolicy_JOIN_MODE_SSO = v1.SignInPolicy_JOIN_MODE_SSO
+
+var SignInPolicy_JoinModeKind_name = v1.SignInPolicy_JoinModeKind_name
+var SignInPolicy_JoinModeKind_value = v1.SignInPolicy_JoinModeKind_value
+
+type AccountContact_KindKind = v1.AccountContact_KindKind
+
+const AccountContact_KIND_UNSPECIFIED = v1.AccountContact_KIND_UNSPECIFIED
+const AccountContact_KIND_EMAIL = v1.AccountContact_KIND_EMAIL
+const AccountContact_KIND_PHONE = v1.AccountContact_KIND_PHONE
+
+var AccountContact_KindKind_name = v1.AccountContact_KindKind_name
+var AccountContact_KindKind_value = v1.AccountContact_KindKind_value
+
+type InvitationRoleGrant_RoleKind = v1.InvitationRoleGrant_RoleKind
+
+const InvitationRoleGrant_ROLE_UNSPECIFIED = v1.InvitationRoleGrant_ROLE_UNSPECIFIED
+const InvitationRoleGrant_ROLE_ADMIN = v1.InvitationRoleGrant_ROLE_ADMIN
+const InvitationRoleGrant_ROLE_MEMBER = v1.InvitationRoleGrant_ROLE_MEMBER
+const InvitationRoleGrant_ROLE_EDITOR = v1.InvitationRoleGrant_ROLE_EDITOR
+const InvitationRoleGrant_ROLE_VIEWER = v1.InvitationRoleGrant_ROLE_VIEWER
+
+var InvitationRoleGrant_RoleKind_name = v1.InvitationRoleGrant_RoleKind_name
+var InvitationRoleGrant_RoleKind_value = v1.InvitationRoleGrant_RoleKind_value
+
+type TenantInvitation_StatusKind = v1.TenantInvitation_StatusKind
+
+const TenantInvitation_STATUS_UNSPECIFIED = v1.TenantInvitation_STATUS_UNSPECIFIED
+const TenantInvitation_STATUS_PENDING = v1.TenantInvitation_STATUS_PENDING
+const TenantInvitation_STATUS_EXPIRED = v1.TenantInvitation_STATUS_EXPIRED
+const TenantInvitation_STATUS_ACCEPTED = v1.TenantInvitation_STATUS_ACCEPTED
+const TenantInvitation_STATUS_DECLINED = v1.TenantInvitation_STATUS_DECLINED
+const TenantInvitation_STATUS_REVOKED = v1.TenantInvitation_STATUS_REVOKED
+
+var TenantInvitation_StatusKind_name = v1.TenantInvitation_StatusKind_name
+var TenantInvitation_StatusKind_value = v1.TenantInvitation_StatusKind_value
+
+type PlatformSettings_OrganizationCreationKind = v1.PlatformSettings_OrganizationCreationKind
+
+const PlatformSettings_ORGANIZATION_CREATION_UNSPECIFIED = v1.PlatformSettings_ORGANIZATION_CREATION_UNSPECIFIED
+const PlatformSettings_ORGANIZATION_CREATION_ANY_ACCOUNT = v1.PlatformSettings_ORGANIZATION_CREATION_ANY_ACCOUNT
+const PlatformSettings_ORGANIZATION_CREATION_PLATFORM_ADMIN = v1.PlatformSettings_ORGANIZATION_CREATION_PLATFORM_ADMIN
+
+var PlatformSettings_OrganizationCreationKind_name = v1.PlatformSettings_OrganizationCreationKind_name
+var PlatformSettings_OrganizationCreationKind_value = v1.PlatformSettings_OrganizationCreationKind_value
+
+type PlatformSettings_MethodKind = v1.PlatformSettings_MethodKind
+
+const PlatformSettings_METHOD_UNSPECIFIED = v1.PlatformSettings_METHOD_UNSPECIFIED
+const PlatformSettings_METHOD_PASSWORD = v1.PlatformSettings_METHOD_PASSWORD
+const PlatformSettings_METHOD_CODE = v1.PlatformSettings_METHOD_CODE
+const PlatformSettings_METHOD_SSO = v1.PlatformSettings_METHOD_SSO
+
+var PlatformSettings_MethodKind_name = v1.PlatformSettings_MethodKind_name
+var PlatformSettings_MethodKind_value = v1.PlatformSettings_MethodKind_value
 
 type RuntimeUUID = v1.RuntimeUUID
 type AgentActionReceipt = v1.AgentActionReceipt

@@ -1214,18 +1214,18 @@ const file_common_workitem_v1_files_proto_rawDesc = "" +
 	"\n" +
 	"_projectIdB\t\n" +
 	"\a_typeIdB\t\n" +
-	"\a_format\"\x88\n" +
-	"\n" +
+	"\a_format\"\xa3\f\n" +
 	"\x19CreateRecordImportRequest\x12<\n" +
 	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12J\n" +
-	"\x04body\x18\x02 \x01(\v26.aster.workitem.v1.CreateRecordImportRequest.BodyValueR\x04body\x1a\xd2\b\n" +
+	"\x04body\x18\x02 \x01(\v26.aster.workitem.v1.CreateRecordImportRequest.BodyValueR\x04body\x1a\xed\n" +
+	"\n" +
 	"\tBodyValue\x12'\n" +
 	"\x06typeId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x06typeId\x88\x01\x01\x12^\n" +
 	"\x06format\x18\x02 \x01(\x0e2A.aster.workitem.v1.CreateRecordImportRequest.BodyValue.FormatKindH\x01R\x06format\x88\x01\x01\x12\x91\x02\n" +
 	"\fsourceFormat\x18\x03 \x01(\x0e2G.aster.workitem.v1.CreateRecordImportRequest.BodyValue.SourceFormatKindB\x9e\x01\xd2\xf3\x18\x99\x01\x1a\x82\x01Source format adapter used to match headers and parse cell values. Phase 6 provides only the native ONES template format (`ones`).\"\x12{\"default\":\"ones\"}H\x02R\fsourceFormat\x88\x01\x01\x124\n" +
-	"\x04file\x18\x04 \x01(\fB\x1b\xd2\xf3\x18\x17\b\x02\"\x13{\"format\":\"binary\"}H\x03R\x04file\x88\x01\x01\x12\xad\x02\n" +
-	"\x04mode\x18\x05 \x01(\x0e2?.aster.workitem.v1.CreateRecordImportRequest.BodyValue.ModeKindB\xd2\x01\xd2\xf3\x18\xcd\x01\x1a\xb4\x01create makes a new work item of every row. update changes existing items: each row names one by the column __id or __code, and an empty cell keeps the value. Fixed for the session.\"\x14{\"default\":\"create\"}H\x04R\x04mode\x88\x01\x01\"X\n" +
+	"\x04file\x18\x04 \x01(\fB\x1b\xd2\xf3\x18\x17\b\x02\"\x13{\"format\":\"binary\"}H\x03R\x04file\x88\x01\x01\x12\xc8\x04\n" +
+	"\x04mode\x18\x05 \x01(\x0e2?.aster.workitem.v1.CreateRecordImportRequest.BodyValue.ModeKindB\xed\x03\xd2\xf3\x18\xe8\x03\x1a\xcf\x03create makes a new work item of every row. update changes existing items: each row names one by the column __id or __code, and an empty cell keeps the value. It needs the update and the batch update rights, and an application also the scope work_items:read. A row whose item changed after the preview fails with import_row_changed. A custom field with the ID __code wins over the display code; use __id then. create refuses __id and __code. Fixed for the session.\"\x14{\"default\":\"create\"}H\x04R\x04mode\x88\x01\x01\"X\n" +
 	"\n" +
 	"FormatKind\x12\x16\n" +
 	"\x12FORMAT_UNSPECIFIED\x10\x00\x12\x19\n" +

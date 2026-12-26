@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/identity/v1/sessions.proto sha256: 9bd54a7a15b64a1efb963c0df0b2633e86eeed714b7e79e6bf5608c3b8757f19
+// business/identity/v1/sessions.proto sha256: 9a5f9b15c148190766b1efa3981674894895950bbd5894bf6c05320f0350c759
 // source: api-biz-go-sdk/identity/v1/business_sessions.proto
 
 package identityv1
@@ -23,6 +23,18 @@ const (
 )
 
 // Symbols defined in public import of business/identity/v1/sessions.proto.
+
+type RequestVerificationCodeRequest_BodyValue_PurposeKind = v1.RequestVerificationCodeRequest_BodyValue_PurposeKind
+
+const RequestVerificationCodeRequest_BodyValue_PURPOSE_UNSPECIFIED = v1.RequestVerificationCodeRequest_BodyValue_PURPOSE_UNSPECIFIED
+const RequestVerificationCodeRequest_BodyValue_PURPOSE_SIGN_IN = v1.RequestVerificationCodeRequest_BodyValue_PURPOSE_SIGN_IN
+const RequestVerificationCodeRequest_BodyValue_PURPOSE_RESET_PASSWORD = v1.RequestVerificationCodeRequest_BodyValue_PURPOSE_RESET_PASSWORD
+const RequestVerificationCodeRequest_BodyValue_PURPOSE_ADD_CONTACT = v1.RequestVerificationCodeRequest_BodyValue_PURPOSE_ADD_CONTACT
+const RequestVerificationCodeRequest_BodyValue_PURPOSE_REGISTER = v1.RequestVerificationCodeRequest_BodyValue_PURPOSE_REGISTER
+const RequestVerificationCodeRequest_BodyValue_PURPOSE_EMERGENCY = v1.RequestVerificationCodeRequest_BodyValue_PURPOSE_EMERGENCY
+
+var RequestVerificationCodeRequest_BodyValue_PurposeKind_name = v1.RequestVerificationCodeRequest_BodyValue_PurposeKind_name
+var RequestVerificationCodeRequest_BodyValue_PurposeKind_value = v1.RequestVerificationCodeRequest_BodyValue_PurposeKind_value
 
 type GetAccountCenterRequest = v1.GetAccountCenterRequest
 type GetAccountEnterRequest = v1.GetAccountEnterRequest
