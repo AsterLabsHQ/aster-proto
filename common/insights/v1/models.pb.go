@@ -5894,7 +5894,7 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\rVALUE_COMMENT\x10\x03\x1a\v\xda\xf3\x18\acomment:\b\xca\xf3\x18\x04\b\x01\x10\x01B\b\n" +
 	"\x06_value\"q\n" +
 	"\x0fSearchFilterIds\x12T\n" +
-	"\x05value\x18\x01 \x03(\v2\x13.aster.common.v1.IdB)\xd2\xf3\x18%\"#{\"maxItems\":200,\"uniqueItems\":true}R\x05value:\b\xca\xf3\x18\x04\b\x01\x10\x01\"\xbc\x12\n" +
+	"\x05value\x18\x01 \x03(\v2\x13.aster.common.v1.IdB)\xd2\xf3\x18%\"#{\"maxItems\":200,\"uniqueItems\":true}R\x05value:\b\xca\xf3\x18\x04\b\x01\x10\x01\"\xa5\x13\n" +
 	"\x11GlobalSearchInput\x12B\n" +
 	"\x05query\x18\x01 \x01(\tB'\xd2\xf3\x18#\b\x01\"\x1f{\"minLength\":1,\"maxLength\":200}H\x00R\x05query\x88\x01\x01\x12\xa8\x01\n" +
 	"\n" +
@@ -5913,8 +5913,8 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\tcreatedTo\x18\t \x01(\tBB\xd2\xf3\x18>\x1a$Inclusive creation time upper bound.\"\x16{\"format\":\"date-time\"}H\x02R\tcreatedTo\x88\x01\x01\x12g\n" +
 	"\vupdatedFrom\x18\n" +
 	" \x01(\tB@\xd2\xf3\x18<\x1a\"Inclusive update time lower bound.\"\x16{\"format\":\"date-time\"}H\x03R\vupdatedFrom\x88\x01\x01\x12c\n" +
-	"\tupdatedTo\x18\v \x01(\tB@\xd2\xf3\x18<\x1a\"Inclusive update time upper bound.\"\x16{\"format\":\"date-time\"}H\x04R\tupdatedTo\x88\x01\x01\x12\xd6\x02\n" +
-	"\vmatchScopes\x18\f \x03(\v2#.aster.insights.v1.SearchMatchScopeB\x8e\x02\xd2\xf3\x18\x89\x02\x1a\xe3\x01An omitted or empty selection uses title, description and comment where applicable. The title scope includes work item codes: a keyword such as STORY-42 finds the item with this code first, then items whose codes start with it.\"!{\"maxItems\":3,\"uniqueItems\":true}R\vmatchScopes\x12\x83\x01\n" +
+	"\tupdatedTo\x18\v \x01(\tB@\xd2\xf3\x18<\x1a\"Inclusive update time upper bound.\"\x16{\"format\":\"date-time\"}H\x04R\tupdatedTo\x88\x01\x01\x12\xbf\x03\n" +
+	"\vmatchScopes\x18\f \x03(\v2#.aster.insights.v1.SearchMatchScopeB\xf7\x02\xd2\xf3\x18\xf2\x02\x1a\xcc\x02An omitted or empty selection uses title, description and comment where applicable. The title scope includes work item codes: a keyword such as STORY-42 finds the item with this code first, then items whose codes start with it. The names of attached files belong to the description scope, for files of comments to the comment scope.\"!{\"maxItems\":3,\"uniqueItems\":true}R\vmatchScopes\x12\x83\x01\n" +
 	"\x10includeCompleted\x18\r \x01(\bBR\xd2\xf3\x18N\x1a9Include work items whose pinned status has category done.\"\x11{\"default\":false}H\x05R\x10includeCompleted\x88\x01\x01\x12\xad\x01\n" +
 	"\x0fincludeArchived\x18\x0e \x01(\bB~\xd2\xf3\x18z\x1aeInclude readable archived work items for a member caller. Application searches use active work items.\"\x11{\"default\":false}H\x06R\x0fincludeArchived\x88\x01\x01\x12I\n" +
 	"\x05limit\x18\x0f \x01(\x03B.\xd2\xf3\x18*\"({\"minimum\":1,\"maximum\":100,\"default\":20}H\aR\x05limit\x88\x01\x01\x12\x89\x02\n" +
