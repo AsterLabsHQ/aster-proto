@@ -33,6 +33,30 @@ service BusinessProjectsAPI {
     option (google.api.http) = { put: "/open/v1/projects/{projectId}/settings" body: "body" };
     option (aster.common.v1.operation) = { id: "updateProjectSettings" status: 200 };
   }
+  rpc ListProjectAccessRequests(ListProjectAccessRequestsRequest) returns (ProjectAccessRequestPage) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/access-requests" };
+    option (aster.common.v1.operation) = { id: "listProjectAccessRequests" status: 200 };
+  }
+  rpc SubmitProjectAccessRequest(SubmitProjectAccessRequestRequest) returns (ProjectAccessRequest) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/access-requests" body: "body" };
+    option (aster.common.v1.operation) = { id: "submitProjectAccessRequest" status: 201 };
+  }
+  rpc GetProjectAccessAvailability(GetProjectAccessAvailabilityRequest) returns (ProjectAccessAvailability) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/access-availability" };
+    option (aster.common.v1.operation) = { id: "getProjectAccessAvailability" status: 200 };
+  }
+  rpc GetProjectAccessRequest(GetProjectAccessRequestRequest) returns (ProjectAccessRequest) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/access-requests/{requestId}" };
+    option (aster.common.v1.operation) = { id: "getProjectAccessRequest" status: 200 };
+  }
+  rpc DecideProjectAccessRequest(DecideProjectAccessRequestRequest) returns (ProjectAccessRequest) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/access-requests/{requestId}:decide" body: "body" };
+    option (aster.common.v1.operation) = { id: "decideProjectAccessRequest" status: 200 };
+  }
+  rpc WithdrawProjectAccessRequest(WithdrawProjectAccessRequestRequest) returns (ProjectAccessRequest) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/access-requests/{requestId}:withdraw" body: "body" };
+    option (aster.common.v1.operation) = { id: "withdrawProjectAccessRequest" status: 200 };
+  }
   rpc ListProjectRecycleBin(ListProjectRecycleBinRequest) returns (ProjectRecycleBinPage) {
     option (google.api.http) = { get: "/open/v1/projects/recycle-bin" };
     option (aster.common.v1.operation) = { id: "listProjectRecycleBin" status: 200 };
@@ -102,6 +126,47 @@ message GetProjectSettingsRequest {
 message UpdateProjectSettingsRequest {
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
   UpdateProjectSettings body = 2;
+}
+
+message ListProjectAccessRequestsRequest {
+  enum ViewKind {
+    VIEW_UNSPECIFIED = 0;
+    VIEW_MINE = 1 [(aster.common.v1.spelling) = "mine"];
+    VIEW_REVIEW = 2 [(aster.common.v1.spelling) = "review"];
+  }
+
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional int64 limit = 2 [(aster.common.v1.member) = { parameter: { location: QUERY reference: "RecordPageLimit" } rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
+  optional ViewKind view = 3 [(aster.common.v1.member) = { parameter: { location: QUERY } rules: "{\"default\":\"mine\"}" }];
+  ProjectAccessRequestStatus status = 4 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Defaults to all statuses in mine and pending in review." } }];
+  optional string cursor = 5 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Opaque nextCursor for the same project, viewer and filters." } rules: "{\"minLength\":1,\"maxLength\":512}" }];
+}
+
+message SubmitProjectAccessRequestRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string idempotencyKey = 2 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER required: true } alias: "Id" }];
+  SubmitProjectAccessRequest body = 3;
+}
+
+message GetProjectAccessAvailabilityRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+}
+
+message GetProjectAccessRequestRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string requestId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "Id" }];
+}
+
+message DecideProjectAccessRequestRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string requestId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "Id" }];
+  DecideProjectAccessRequest body = 3;
+}
+
+message WithdrawProjectAccessRequestRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string requestId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "Id" }];
+  WithdrawProjectAccessRequest body = 3;
 }
 
 message ListProjectRecycleBinRequest {

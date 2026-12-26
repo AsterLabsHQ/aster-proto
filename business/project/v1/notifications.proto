@@ -83,6 +83,8 @@ message ListMemberNotificationsRequest {
     KIND_WORK_ITEM_NODE_ASSIGNED = 14 [(aster.common.v1.spelling) = "work_item_node_assigned"];
     KIND_WORK_ITEM_DUE = 15 [(aster.common.v1.spelling) = "work_item_due"];
     KIND_COMMENT_REPLY = 16 [(aster.common.v1.spelling) = "comment_reply"];
+    KIND_PROJECT_ACCESS_REVIEW = 17 [(aster.common.v1.spelling) = "project_access_review"];
+    KIND_PROJECT_ACCESS_RESULT = 18 [(aster.common.v1.spelling) = "project_access_result"];
   }
 
   optional int64 limit = 1 [(aster.common.v1.member) = { parameter: { location: QUERY reference: "RecordPageLimit" } rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
@@ -111,6 +113,8 @@ message CountUnreadMemberNotificationsRequest {
     KIND_WORK_ITEM_NODE_ASSIGNED = 14 [(aster.common.v1.spelling) = "work_item_node_assigned"];
     KIND_WORK_ITEM_DUE = 15 [(aster.common.v1.spelling) = "work_item_due"];
     KIND_COMMENT_REPLY = 16 [(aster.common.v1.spelling) = "comment_reply"];
+    KIND_PROJECT_ACCESS_REVIEW = 17 [(aster.common.v1.spelling) = "project_access_review"];
+    KIND_PROJECT_ACCESS_RESULT = 18 [(aster.common.v1.spelling) = "project_access_result"];
   }
 
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: QUERY reference: "NotificationProjectFilter" description: "Scope notifications to one project." } alias: "Id" }];

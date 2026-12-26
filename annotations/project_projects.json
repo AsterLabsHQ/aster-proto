@@ -167,8 +167,8 @@
     "tags": [
       "Projects"
     ],
-    "summary": "Rename a project",
-    "description": "Requires an administrator of the project or of its space. A name that changed meanwhile gives a conflict.",
+    "summary": "Update project settings",
+    "description": "A project or home-space administrator can rename the project or change whether it accepts new access requests. Omit accessRequestsEnabled to preserve the current setting. Disabling requests leaves pending requests open. A name that changed meanwhile gives a conflict.",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -191,6 +191,195 @@
     },
     "success": {
       "description": "The saved settings."
+    }
+  },
+  "listProjectAccessRequests": {
+    "tags": [
+      "Projects"
+    ],
+    "summary": "List the caller's requests or the project's review queue",
+    "description": "The mine view returns the caller's requests. The review view lists other applicants' requests for current project or home-space administrators and defaults to pending requests.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "A page of visible project access requests."
+    }
+  },
+  "submitProjectAccessRequest": {
+    "tags": [
+      "Projects"
+    ],
+    "summary": "Request access to a project",
+    "description": "An active member of the home space without project access can request the viewer or editor role. Only one request per applicant and project may be pending. Reuse the same Idempotency-Key and content to retrieve the same request. Different content with that key returns 409.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
+      "415": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The submitted request or the current state of the same request on retry."
+    }
+  },
+  "getProjectAccessAvailability": {
+    "tags": [
+      "Projects"
+    ],
+    "summary": "Check whether the caller can request project access",
+    "description": "Returns only the project name and the caller's access and request state. Home-space members can use this link when the project accepts requests and has an eligible reviewer, or when they already have a request on file. Project members and home-space administrators retain access. A hidden project and an unknown project both return 404.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The project name and the caller's options."
+    }
+  },
+  "getProjectAccessRequest": {
+    "tags": [
+      "Projects"
+    ],
+    "summary": "Read one project access request",
+    "description": "The applicant can read the outcome, including a rejection. Current project and home-space administrators can review requests. The applicant's response omits reviewer identity.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The requested access record."
+    }
+  },
+  "decideProjectAccessRequest": {
+    "tags": [
+      "Projects"
+    ],
+    "summary": "Approve or reject a project access request",
+    "description": "A current project or home-space administrator can decide another member's pending request. Approval grants the requested role or the specified viewer or editor role and preserves higher access. Rejection takes no role. The same reviewer can retry the same decision and role with the original revision. A revision conflict returns 409.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
+      "415": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The request with its saved decision."
+    }
+  },
+  "withdrawProjectAccessRequest": {
+    "tags": [
+      "Projects"
+    ],
+    "summary": "Withdraw a project access request",
+    "description": "Only the applicant can withdraw a pending request. Retrying with the original revision returns the withdrawn request. A revision conflict returns 409.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
+      "415": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The withdrawn request."
     }
   },
   "listProjectRecycleBin": {

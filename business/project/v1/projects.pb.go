@@ -32,6 +32,55 @@ type ListProjectsRequest = v1.ListProjectsRequest
 type ListProjectsReply = v1.ListProjectsReply
 type GetProjectBusinessLinesRequest = v1.GetProjectBusinessLinesRequest
 
+type ListProjectAccessRequestsRequest_ViewKind int32
+
+const (
+	ListProjectAccessRequestsRequest_VIEW_UNSPECIFIED ListProjectAccessRequestsRequest_ViewKind = 0
+	ListProjectAccessRequestsRequest_VIEW_MINE        ListProjectAccessRequestsRequest_ViewKind = 1
+	ListProjectAccessRequestsRequest_VIEW_REVIEW      ListProjectAccessRequestsRequest_ViewKind = 2
+)
+
+// Enum value maps for ListProjectAccessRequestsRequest_ViewKind.
+var (
+	ListProjectAccessRequestsRequest_ViewKind_name = map[int32]string{
+		0: "VIEW_UNSPECIFIED",
+		1: "VIEW_MINE",
+		2: "VIEW_REVIEW",
+	}
+	ListProjectAccessRequestsRequest_ViewKind_value = map[string]int32{
+		"VIEW_UNSPECIFIED": 0,
+		"VIEW_MINE":        1,
+		"VIEW_REVIEW":      2,
+	}
+)
+
+func (x ListProjectAccessRequestsRequest_ViewKind) Enum() *ListProjectAccessRequestsRequest_ViewKind {
+	p := new(ListProjectAccessRequestsRequest_ViewKind)
+	*p = x
+	return p
+}
+
+func (x ListProjectAccessRequestsRequest_ViewKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ListProjectAccessRequestsRequest_ViewKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_project_v1_projects_proto_enumTypes[0].Descriptor()
+}
+
+func (ListProjectAccessRequestsRequest_ViewKind) Type() protoreflect.EnumType {
+	return &file_business_project_v1_projects_proto_enumTypes[0]
+}
+
+func (x ListProjectAccessRequestsRequest_ViewKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ListProjectAccessRequestsRequest_ViewKind.Descriptor instead.
+func (ListProjectAccessRequestsRequest_ViewKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{5, 0}
+}
+
 type CreateProjectRequest struct {
 	state          protoimpl.MessageState          `protogen:"open.v1"`
 	IdempotencyKey *string                         `protobuf:"bytes,1,opt,name=idempotencyKey,json=Idempotency-Key,proto3,oneof" json:"idempotencyKey,omitempty"`
@@ -276,6 +325,358 @@ func (x *UpdateProjectSettingsRequest) GetBody() *UpdateProjectSettings {
 	return nil
 }
 
+type ListProjectAccessRequestsRequest struct {
+	state         protoimpl.MessageState                     `protogen:"open.v1"`
+	ProjectId     *string                                    `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
+	Limit         *int64                                     `protobuf:"varint,2,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
+	View          *ListProjectAccessRequestsRequest_ViewKind `protobuf:"varint,3,opt,name=view,proto3,enum=aster.project.v1.ListProjectAccessRequestsRequest_ViewKind,oneof" json:"view,omitempty"`
+	Status        *ProjectAccessRequestStatus                `protobuf:"bytes,4,opt,name=status,proto3" json:"status,omitempty"`
+	Cursor        *string                                    `protobuf:"bytes,5,opt,name=cursor,proto3,oneof" json:"cursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListProjectAccessRequestsRequest) Reset() {
+	*x = ListProjectAccessRequestsRequest{}
+	mi := &file_business_project_v1_projects_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListProjectAccessRequestsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListProjectAccessRequestsRequest) ProtoMessage() {}
+
+func (x *ListProjectAccessRequestsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_project_v1_projects_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListProjectAccessRequestsRequest.ProtoReflect.Descriptor instead.
+func (*ListProjectAccessRequestsRequest) Descriptor() ([]byte, []int) {
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *ListProjectAccessRequestsRequest) GetProjectId() string {
+	if x != nil && x.ProjectId != nil {
+		return *x.ProjectId
+	}
+	return ""
+}
+
+func (x *ListProjectAccessRequestsRequest) GetLimit() int64 {
+	if x != nil && x.Limit != nil {
+		return *x.Limit
+	}
+	return 0
+}
+
+func (x *ListProjectAccessRequestsRequest) GetView() ListProjectAccessRequestsRequest_ViewKind {
+	if x != nil && x.View != nil {
+		return *x.View
+	}
+	return ListProjectAccessRequestsRequest_VIEW_UNSPECIFIED
+}
+
+func (x *ListProjectAccessRequestsRequest) GetStatus() *ProjectAccessRequestStatus {
+	if x != nil {
+		return x.Status
+	}
+	return nil
+}
+
+func (x *ListProjectAccessRequestsRequest) GetCursor() string {
+	if x != nil && x.Cursor != nil {
+		return *x.Cursor
+	}
+	return ""
+}
+
+type SubmitProjectAccessRequestRequest struct {
+	state          protoimpl.MessageState      `protogen:"open.v1"`
+	ProjectId      *string                     `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
+	IdempotencyKey *string                     `protobuf:"bytes,2,opt,name=idempotencyKey,json=Idempotency-Key,proto3,oneof" json:"idempotencyKey,omitempty"`
+	Body           *SubmitProjectAccessRequest `protobuf:"bytes,3,opt,name=body,proto3" json:"body,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *SubmitProjectAccessRequestRequest) Reset() {
+	*x = SubmitProjectAccessRequestRequest{}
+	mi := &file_business_project_v1_projects_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubmitProjectAccessRequestRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubmitProjectAccessRequestRequest) ProtoMessage() {}
+
+func (x *SubmitProjectAccessRequestRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_project_v1_projects_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubmitProjectAccessRequestRequest.ProtoReflect.Descriptor instead.
+func (*SubmitProjectAccessRequestRequest) Descriptor() ([]byte, []int) {
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *SubmitProjectAccessRequestRequest) GetProjectId() string {
+	if x != nil && x.ProjectId != nil {
+		return *x.ProjectId
+	}
+	return ""
+}
+
+func (x *SubmitProjectAccessRequestRequest) GetIdempotencyKey() string {
+	if x != nil && x.IdempotencyKey != nil {
+		return *x.IdempotencyKey
+	}
+	return ""
+}
+
+func (x *SubmitProjectAccessRequestRequest) GetBody() *SubmitProjectAccessRequest {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
+type GetProjectAccessAvailabilityRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProjectId     *string                `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetProjectAccessAvailabilityRequest) Reset() {
+	*x = GetProjectAccessAvailabilityRequest{}
+	mi := &file_business_project_v1_projects_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetProjectAccessAvailabilityRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetProjectAccessAvailabilityRequest) ProtoMessage() {}
+
+func (x *GetProjectAccessAvailabilityRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_project_v1_projects_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetProjectAccessAvailabilityRequest.ProtoReflect.Descriptor instead.
+func (*GetProjectAccessAvailabilityRequest) Descriptor() ([]byte, []int) {
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *GetProjectAccessAvailabilityRequest) GetProjectId() string {
+	if x != nil && x.ProjectId != nil {
+		return *x.ProjectId
+	}
+	return ""
+}
+
+type GetProjectAccessRequestRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProjectId     *string                `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
+	RequestId     *string                `protobuf:"bytes,2,opt,name=requestId,proto3,oneof" json:"requestId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetProjectAccessRequestRequest) Reset() {
+	*x = GetProjectAccessRequestRequest{}
+	mi := &file_business_project_v1_projects_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetProjectAccessRequestRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetProjectAccessRequestRequest) ProtoMessage() {}
+
+func (x *GetProjectAccessRequestRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_project_v1_projects_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetProjectAccessRequestRequest.ProtoReflect.Descriptor instead.
+func (*GetProjectAccessRequestRequest) Descriptor() ([]byte, []int) {
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *GetProjectAccessRequestRequest) GetProjectId() string {
+	if x != nil && x.ProjectId != nil {
+		return *x.ProjectId
+	}
+	return ""
+}
+
+func (x *GetProjectAccessRequestRequest) GetRequestId() string {
+	if x != nil && x.RequestId != nil {
+		return *x.RequestId
+	}
+	return ""
+}
+
+type DecideProjectAccessRequestRequest struct {
+	state         protoimpl.MessageState      `protogen:"open.v1"`
+	ProjectId     *string                     `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
+	RequestId     *string                     `protobuf:"bytes,2,opt,name=requestId,proto3,oneof" json:"requestId,omitempty"`
+	Body          *DecideProjectAccessRequest `protobuf:"bytes,3,opt,name=body,proto3" json:"body,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DecideProjectAccessRequestRequest) Reset() {
+	*x = DecideProjectAccessRequestRequest{}
+	mi := &file_business_project_v1_projects_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DecideProjectAccessRequestRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DecideProjectAccessRequestRequest) ProtoMessage() {}
+
+func (x *DecideProjectAccessRequestRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_project_v1_projects_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DecideProjectAccessRequestRequest.ProtoReflect.Descriptor instead.
+func (*DecideProjectAccessRequestRequest) Descriptor() ([]byte, []int) {
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *DecideProjectAccessRequestRequest) GetProjectId() string {
+	if x != nil && x.ProjectId != nil {
+		return *x.ProjectId
+	}
+	return ""
+}
+
+func (x *DecideProjectAccessRequestRequest) GetRequestId() string {
+	if x != nil && x.RequestId != nil {
+		return *x.RequestId
+	}
+	return ""
+}
+
+func (x *DecideProjectAccessRequestRequest) GetBody() *DecideProjectAccessRequest {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
+type WithdrawProjectAccessRequestRequest struct {
+	state         protoimpl.MessageState        `protogen:"open.v1"`
+	ProjectId     *string                       `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
+	RequestId     *string                       `protobuf:"bytes,2,opt,name=requestId,proto3,oneof" json:"requestId,omitempty"`
+	Body          *WithdrawProjectAccessRequest `protobuf:"bytes,3,opt,name=body,proto3" json:"body,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WithdrawProjectAccessRequestRequest) Reset() {
+	*x = WithdrawProjectAccessRequestRequest{}
+	mi := &file_business_project_v1_projects_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WithdrawProjectAccessRequestRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WithdrawProjectAccessRequestRequest) ProtoMessage() {}
+
+func (x *WithdrawProjectAccessRequestRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_project_v1_projects_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WithdrawProjectAccessRequestRequest.ProtoReflect.Descriptor instead.
+func (*WithdrawProjectAccessRequestRequest) Descriptor() ([]byte, []int) {
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *WithdrawProjectAccessRequestRequest) GetProjectId() string {
+	if x != nil && x.ProjectId != nil {
+		return *x.ProjectId
+	}
+	return ""
+}
+
+func (x *WithdrawProjectAccessRequestRequest) GetRequestId() string {
+	if x != nil && x.RequestId != nil {
+		return *x.RequestId
+	}
+	return ""
+}
+
+func (x *WithdrawProjectAccessRequestRequest) GetBody() *WithdrawProjectAccessRequest {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
 type ListProjectRecycleBinRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Limit         *int64                 `protobuf:"varint,1,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
@@ -286,7 +687,7 @@ type ListProjectRecycleBinRequest struct {
 
 func (x *ListProjectRecycleBinRequest) Reset() {
 	*x = ListProjectRecycleBinRequest{}
-	mi := &file_business_project_v1_projects_proto_msgTypes[5]
+	mi := &file_business_project_v1_projects_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -298,7 +699,7 @@ func (x *ListProjectRecycleBinRequest) String() string {
 func (*ListProjectRecycleBinRequest) ProtoMessage() {}
 
 func (x *ListProjectRecycleBinRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_projects_proto_msgTypes[5]
+	mi := &file_business_project_v1_projects_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -311,7 +712,7 @@ func (x *ListProjectRecycleBinRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListProjectRecycleBinRequest.ProtoReflect.Descriptor instead.
 func (*ListProjectRecycleBinRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{5}
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ListProjectRecycleBinRequest) GetLimit() int64 {
@@ -338,7 +739,7 @@ type RestoreProjectFromRecycleBinRequest struct {
 
 func (x *RestoreProjectFromRecycleBinRequest) Reset() {
 	*x = RestoreProjectFromRecycleBinRequest{}
-	mi := &file_business_project_v1_projects_proto_msgTypes[6]
+	mi := &file_business_project_v1_projects_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -350,7 +751,7 @@ func (x *RestoreProjectFromRecycleBinRequest) String() string {
 func (*RestoreProjectFromRecycleBinRequest) ProtoMessage() {}
 
 func (x *RestoreProjectFromRecycleBinRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_projects_proto_msgTypes[6]
+	mi := &file_business_project_v1_projects_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -363,7 +764,7 @@ func (x *RestoreProjectFromRecycleBinRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use RestoreProjectFromRecycleBinRequest.ProtoReflect.Descriptor instead.
 func (*RestoreProjectFromRecycleBinRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{6}
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *RestoreProjectFromRecycleBinRequest) GetProjectId() string {
@@ -389,7 +790,7 @@ type PreviewProjectCreationRequest struct {
 
 func (x *PreviewProjectCreationRequest) Reset() {
 	*x = PreviewProjectCreationRequest{}
-	mi := &file_business_project_v1_projects_proto_msgTypes[7]
+	mi := &file_business_project_v1_projects_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -401,7 +802,7 @@ func (x *PreviewProjectCreationRequest) String() string {
 func (*PreviewProjectCreationRequest) ProtoMessage() {}
 
 func (x *PreviewProjectCreationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_projects_proto_msgTypes[7]
+	mi := &file_business_project_v1_projects_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -414,7 +815,7 @@ func (x *PreviewProjectCreationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewProjectCreationRequest.ProtoReflect.Descriptor instead.
 func (*PreviewProjectCreationRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{7}
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *PreviewProjectCreationRequest) GetBody() *PreviewProjectCreationRequest_BodyValue {
@@ -436,7 +837,7 @@ type GetProjectWorkflowUpgradeRequest struct {
 
 func (x *GetProjectWorkflowUpgradeRequest) Reset() {
 	*x = GetProjectWorkflowUpgradeRequest{}
-	mi := &file_business_project_v1_projects_proto_msgTypes[8]
+	mi := &file_business_project_v1_projects_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -448,7 +849,7 @@ func (x *GetProjectWorkflowUpgradeRequest) String() string {
 func (*GetProjectWorkflowUpgradeRequest) ProtoMessage() {}
 
 func (x *GetProjectWorkflowUpgradeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_projects_proto_msgTypes[8]
+	mi := &file_business_project_v1_projects_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -461,7 +862,7 @@ func (x *GetProjectWorkflowUpgradeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProjectWorkflowUpgradeRequest.ProtoReflect.Descriptor instead.
 func (*GetProjectWorkflowUpgradeRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{8}
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *GetProjectWorkflowUpgradeRequest) GetProjectId() string {
@@ -502,7 +903,7 @@ type PreviewProjectPermissionsRequest struct {
 
 func (x *PreviewProjectPermissionsRequest) Reset() {
 	*x = PreviewProjectPermissionsRequest{}
-	mi := &file_business_project_v1_projects_proto_msgTypes[9]
+	mi := &file_business_project_v1_projects_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -514,7 +915,7 @@ func (x *PreviewProjectPermissionsRequest) String() string {
 func (*PreviewProjectPermissionsRequest) ProtoMessage() {}
 
 func (x *PreviewProjectPermissionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_projects_proto_msgTypes[9]
+	mi := &file_business_project_v1_projects_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -527,7 +928,7 @@ func (x *PreviewProjectPermissionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewProjectPermissionsRequest.ProtoReflect.Descriptor instead.
 func (*PreviewProjectPermissionsRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{9}
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *PreviewProjectPermissionsRequest) GetProjectId() string {
@@ -553,7 +954,7 @@ type ListProjectPermissionGroupsRequest struct {
 
 func (x *ListProjectPermissionGroupsRequest) Reset() {
 	*x = ListProjectPermissionGroupsRequest{}
-	mi := &file_business_project_v1_projects_proto_msgTypes[10]
+	mi := &file_business_project_v1_projects_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -565,7 +966,7 @@ func (x *ListProjectPermissionGroupsRequest) String() string {
 func (*ListProjectPermissionGroupsRequest) ProtoMessage() {}
 
 func (x *ListProjectPermissionGroupsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_projects_proto_msgTypes[10]
+	mi := &file_business_project_v1_projects_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -578,7 +979,7 @@ func (x *ListProjectPermissionGroupsRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ListProjectPermissionGroupsRequest.ProtoReflect.Descriptor instead.
 func (*ListProjectPermissionGroupsRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{10}
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ListProjectPermissionGroupsRequest) GetProjectId() string {
@@ -597,7 +998,7 @@ type ListProjectPermissionGroupsReply struct {
 
 func (x *ListProjectPermissionGroupsReply) Reset() {
 	*x = ListProjectPermissionGroupsReply{}
-	mi := &file_business_project_v1_projects_proto_msgTypes[11]
+	mi := &file_business_project_v1_projects_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -609,7 +1010,7 @@ func (x *ListProjectPermissionGroupsReply) String() string {
 func (*ListProjectPermissionGroupsReply) ProtoMessage() {}
 
 func (x *ListProjectPermissionGroupsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_projects_proto_msgTypes[11]
+	mi := &file_business_project_v1_projects_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -622,7 +1023,7 @@ func (x *ListProjectPermissionGroupsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListProjectPermissionGroupsReply.ProtoReflect.Descriptor instead.
 func (*ListProjectPermissionGroupsReply) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{11}
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ListProjectPermissionGroupsReply) GetItems() []*v11.TenantPermissionGroupSummary {
@@ -641,7 +1042,7 @@ type ListProjectMembersRequest struct {
 
 func (x *ListProjectMembersRequest) Reset() {
 	*x = ListProjectMembersRequest{}
-	mi := &file_business_project_v1_projects_proto_msgTypes[12]
+	mi := &file_business_project_v1_projects_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -653,7 +1054,7 @@ func (x *ListProjectMembersRequest) String() string {
 func (*ListProjectMembersRequest) ProtoMessage() {}
 
 func (x *ListProjectMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_projects_proto_msgTypes[12]
+	mi := &file_business_project_v1_projects_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -666,7 +1067,7 @@ func (x *ListProjectMembersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListProjectMembersRequest.ProtoReflect.Descriptor instead.
 func (*ListProjectMembersRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{12}
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ListProjectMembersRequest) GetProjectId() string {
@@ -685,7 +1086,7 @@ type ListProjectMembersReply struct {
 
 func (x *ListProjectMembersReply) Reset() {
 	*x = ListProjectMembersReply{}
-	mi := &file_business_project_v1_projects_proto_msgTypes[13]
+	mi := &file_business_project_v1_projects_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -697,7 +1098,7 @@ func (x *ListProjectMembersReply) String() string {
 func (*ListProjectMembersReply) ProtoMessage() {}
 
 func (x *ListProjectMembersReply) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_projects_proto_msgTypes[13]
+	mi := &file_business_project_v1_projects_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -710,7 +1111,7 @@ func (x *ListProjectMembersReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListProjectMembersReply.ProtoReflect.Descriptor instead.
 func (*ListProjectMembersReply) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{13}
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ListProjectMembersReply) GetItems() []*ProjectMember {
@@ -729,7 +1130,7 @@ type ListProjectMemberCandidatesRequest struct {
 
 func (x *ListProjectMemberCandidatesRequest) Reset() {
 	*x = ListProjectMemberCandidatesRequest{}
-	mi := &file_business_project_v1_projects_proto_msgTypes[14]
+	mi := &file_business_project_v1_projects_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -741,7 +1142,7 @@ func (x *ListProjectMemberCandidatesRequest) String() string {
 func (*ListProjectMemberCandidatesRequest) ProtoMessage() {}
 
 func (x *ListProjectMemberCandidatesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_projects_proto_msgTypes[14]
+	mi := &file_business_project_v1_projects_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -754,7 +1155,7 @@ func (x *ListProjectMemberCandidatesRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ListProjectMemberCandidatesRequest.ProtoReflect.Descriptor instead.
 func (*ListProjectMemberCandidatesRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{14}
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ListProjectMemberCandidatesRequest) GetProjectId() string {
@@ -773,7 +1174,7 @@ type ListProjectMemberCandidatesReply struct {
 
 func (x *ListProjectMemberCandidatesReply) Reset() {
 	*x = ListProjectMemberCandidatesReply{}
-	mi := &file_business_project_v1_projects_proto_msgTypes[15]
+	mi := &file_business_project_v1_projects_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -785,7 +1186,7 @@ func (x *ListProjectMemberCandidatesReply) String() string {
 func (*ListProjectMemberCandidatesReply) ProtoMessage() {}
 
 func (x *ListProjectMemberCandidatesReply) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_projects_proto_msgTypes[15]
+	mi := &file_business_project_v1_projects_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -798,7 +1199,7 @@ func (x *ListProjectMemberCandidatesReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListProjectMemberCandidatesReply.ProtoReflect.Descriptor instead.
 func (*ListProjectMemberCandidatesReply) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{15}
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ListProjectMemberCandidatesReply) GetItems() []*v12.Member {
@@ -819,7 +1220,7 @@ type SetProjectMemberRequest struct {
 
 func (x *SetProjectMemberRequest) Reset() {
 	*x = SetProjectMemberRequest{}
-	mi := &file_business_project_v1_projects_proto_msgTypes[16]
+	mi := &file_business_project_v1_projects_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -831,7 +1232,7 @@ func (x *SetProjectMemberRequest) String() string {
 func (*SetProjectMemberRequest) ProtoMessage() {}
 
 func (x *SetProjectMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_projects_proto_msgTypes[16]
+	mi := &file_business_project_v1_projects_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -844,7 +1245,7 @@ func (x *SetProjectMemberRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetProjectMemberRequest.ProtoReflect.Descriptor instead.
 func (*SetProjectMemberRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{16}
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *SetProjectMemberRequest) GetProjectId() string {
@@ -878,7 +1279,7 @@ type RemoveProjectMemberRequest struct {
 
 func (x *RemoveProjectMemberRequest) Reset() {
 	*x = RemoveProjectMemberRequest{}
-	mi := &file_business_project_v1_projects_proto_msgTypes[17]
+	mi := &file_business_project_v1_projects_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -890,7 +1291,7 @@ func (x *RemoveProjectMemberRequest) String() string {
 func (*RemoveProjectMemberRequest) ProtoMessage() {}
 
 func (x *RemoveProjectMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_projects_proto_msgTypes[17]
+	mi := &file_business_project_v1_projects_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -903,7 +1304,7 @@ func (x *RemoveProjectMemberRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveProjectMemberRequest.ProtoReflect.Descriptor instead.
 func (*RemoveProjectMemberRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{17}
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *RemoveProjectMemberRequest) GetProjectId() string {
@@ -929,7 +1330,7 @@ type CreateProjectRequest_BodyValue struct {
 
 func (x *CreateProjectRequest_BodyValue) Reset() {
 	*x = CreateProjectRequest_BodyValue{}
-	mi := &file_business_project_v1_projects_proto_msgTypes[18]
+	mi := &file_business_project_v1_projects_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -941,7 +1342,7 @@ func (x *CreateProjectRequest_BodyValue) String() string {
 func (*CreateProjectRequest_BodyValue) ProtoMessage() {}
 
 func (x *CreateProjectRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_projects_proto_msgTypes[18]
+	mi := &file_business_project_v1_projects_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -973,7 +1374,7 @@ type RestoreProjectFromRecycleBinRequest_BodyValue struct {
 
 func (x *RestoreProjectFromRecycleBinRequest_BodyValue) Reset() {
 	*x = RestoreProjectFromRecycleBinRequest_BodyValue{}
-	mi := &file_business_project_v1_projects_proto_msgTypes[19]
+	mi := &file_business_project_v1_projects_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -985,7 +1386,7 @@ func (x *RestoreProjectFromRecycleBinRequest_BodyValue) String() string {
 func (*RestoreProjectFromRecycleBinRequest_BodyValue) ProtoMessage() {}
 
 func (x *RestoreProjectFromRecycleBinRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_projects_proto_msgTypes[19]
+	mi := &file_business_project_v1_projects_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -998,7 +1399,7 @@ func (x *RestoreProjectFromRecycleBinRequest_BodyValue) ProtoReflect() protorefl
 
 // Deprecated: Use RestoreProjectFromRecycleBinRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*RestoreProjectFromRecycleBinRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{6, 0}
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{12, 0}
 }
 
 func (x *RestoreProjectFromRecycleBinRequest_BodyValue) GetRevision() *RestoreProjectFromRecycleBinRequest_BodyValue_RevisionValue {
@@ -1017,7 +1418,7 @@ type RestoreProjectFromRecycleBinRequest_BodyValue_RevisionValue struct {
 
 func (x *RestoreProjectFromRecycleBinRequest_BodyValue_RevisionValue) Reset() {
 	*x = RestoreProjectFromRecycleBinRequest_BodyValue_RevisionValue{}
-	mi := &file_business_project_v1_projects_proto_msgTypes[20]
+	mi := &file_business_project_v1_projects_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1029,7 +1430,7 @@ func (x *RestoreProjectFromRecycleBinRequest_BodyValue_RevisionValue) String() s
 func (*RestoreProjectFromRecycleBinRequest_BodyValue_RevisionValue) ProtoMessage() {}
 
 func (x *RestoreProjectFromRecycleBinRequest_BodyValue_RevisionValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_projects_proto_msgTypes[20]
+	mi := &file_business_project_v1_projects_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1042,7 +1443,7 @@ func (x *RestoreProjectFromRecycleBinRequest_BodyValue_RevisionValue) ProtoRefle
 
 // Deprecated: Use RestoreProjectFromRecycleBinRequest_BodyValue_RevisionValue.ProtoReflect.Descriptor instead.
 func (*RestoreProjectFromRecycleBinRequest_BodyValue_RevisionValue) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{6, 0, 0}
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{12, 0, 0}
 }
 
 func (x *RestoreProjectFromRecycleBinRequest_BodyValue_RevisionValue) GetRevision() *v12.Revision {
@@ -1061,7 +1462,7 @@ type PreviewProjectCreationRequest_BodyValue struct {
 
 func (x *PreviewProjectCreationRequest_BodyValue) Reset() {
 	*x = PreviewProjectCreationRequest_BodyValue{}
-	mi := &file_business_project_v1_projects_proto_msgTypes[21]
+	mi := &file_business_project_v1_projects_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1073,7 +1474,7 @@ func (x *PreviewProjectCreationRequest_BodyValue) String() string {
 func (*PreviewProjectCreationRequest_BodyValue) ProtoMessage() {}
 
 func (x *PreviewProjectCreationRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_projects_proto_msgTypes[21]
+	mi := &file_business_project_v1_projects_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1086,7 +1487,7 @@ func (x *PreviewProjectCreationRequest_BodyValue) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use PreviewProjectCreationRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*PreviewProjectCreationRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{7, 0}
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{13, 0}
 }
 
 func (x *PreviewProjectCreationRequest_BodyValue) GetCreateProject() *CreateProject {
@@ -1105,7 +1506,7 @@ type SetProjectMemberRequest_BodyValue struct {
 
 func (x *SetProjectMemberRequest_BodyValue) Reset() {
 	*x = SetProjectMemberRequest_BodyValue{}
-	mi := &file_business_project_v1_projects_proto_msgTypes[22]
+	mi := &file_business_project_v1_projects_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1117,7 +1518,7 @@ func (x *SetProjectMemberRequest_BodyValue) String() string {
 func (*SetProjectMemberRequest_BodyValue) ProtoMessage() {}
 
 func (x *SetProjectMemberRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_projects_proto_msgTypes[22]
+	mi := &file_business_project_v1_projects_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1130,7 +1531,7 @@ func (x *SetProjectMemberRequest_BodyValue) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use SetProjectMemberRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*SetProjectMemberRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{16, 0}
+	return file_business_project_v1_projects_proto_rawDescGZIP(), []int{22, 0}
 }
 
 func (x *SetProjectMemberRequest_BodyValue) GetRole() *v11.ProjectRole {
@@ -1169,7 +1570,61 @@ const file_business_project_v1_projects_proto_rawDesc = "" +
 	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12;\n" +
 	"\x04body\x18\x02 \x01(\v2'.aster.project.v1.UpdateProjectSettingsR\x04bodyB\f\n" +
 	"\n" +
-	"_projectId\"\xaf\x01\n" +
+	"_projectId\"\xc8\x05\n" +
+	" ListProjectAccessRequestsRequest\x12<\n" +
+	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12^\n" +
+	"\x05limit\x18\x02 \x01(\x03BC\xd2\xf3\x18?\"({\"minimum\":1,\"maximum\":100,\"default\":50}:\x13\b\x01\x12\x0fRecordPageLimitH\x01R\x05limit\x88\x01\x01\x12r\n" +
+	"\x04view\x18\x03 \x01(\x0e2;.aster.project.v1.ListProjectAccessRequestsRequest.ViewKindB\x1c\xd2\xf3\x18\x18\"\x12{\"default\":\"mine\"}:\x02\b\x01H\x02R\x04view\x88\x01\x01\x12\x87\x01\n" +
+	"\x06status\x18\x04 \x01(\v2,.aster.project.v1.ProjectAccessRequestStatusBA\xd2\xf3\x18=:;\b\x01*7Defaults to all statuses in mine and pending in review.R\x06status\x12\x83\x01\n" +
+	"\x06cursor\x18\x05 \x01(\tBf\xd2\xf3\x18b\"\x1f{\"minLength\":1,\"maxLength\":512}:?\b\x01*;Opaque nextCursor for the same project, viewer and filters.H\x03R\x06cursor\x88\x01\x01\"V\n" +
+	"\bViewKind\x12\x14\n" +
+	"\x10VIEW_UNSPECIFIED\x10\x00\x12\x17\n" +
+	"\tVIEW_MINE\x10\x01\x1a\b\xda\xf3\x18\x04mine\x12\x1b\n" +
+	"\vVIEW_REVIEW\x10\x02\x1a\n" +
+	"\xda\xf3\x18\x06reviewB\f\n" +
+	"\n" +
+	"_projectIdB\b\n" +
+	"\x06_limitB\a\n" +
+	"\x05_viewB\t\n" +
+	"\a_cursor\"\x82\x02\n" +
+	"!SubmitProjectAccessRequestRequest\x12<\n" +
+	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12<\n" +
+	"\x0eidempotencyKey\x18\x02 \x01(\tB\x0e\xd2\xf3\x18\n" +
+	":\x04\b\x02 \x01b\x02IdH\x01R\x0fIdempotency-Key\x88\x01\x01\x12@\n" +
+	"\x04body\x18\x03 \x01(\v2,.aster.project.v1.SubmitProjectAccessRequestR\x04bodyB\f\n" +
+	"\n" +
+	"_projectIdB\x11\n" +
+	"\x0f_idempotencyKey\"q\n" +
+	"#GetProjectAccessAvailabilityRequest\x12<\n" +
+	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01B\f\n" +
+	"\n" +
+	"_projectId\"\xad\x01\n" +
+	"\x1eGetProjectAccessRequestRequest\x12<\n" +
+	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x121\n" +
+	"\trequestId\x18\x02 \x01(\tB\x0e\xd2\xf3\x18\n" +
+	":\x04\x18\x01 \x01b\x02IdH\x01R\trequestId\x88\x01\x01B\f\n" +
+	"\n" +
+	"_projectIdB\f\n" +
+	"\n" +
+	"_requestId\"\xf2\x01\n" +
+	"!DecideProjectAccessRequestRequest\x12<\n" +
+	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x121\n" +
+	"\trequestId\x18\x02 \x01(\tB\x0e\xd2\xf3\x18\n" +
+	":\x04\x18\x01 \x01b\x02IdH\x01R\trequestId\x88\x01\x01\x12@\n" +
+	"\x04body\x18\x03 \x01(\v2,.aster.project.v1.DecideProjectAccessRequestR\x04bodyB\f\n" +
+	"\n" +
+	"_projectIdB\f\n" +
+	"\n" +
+	"_requestId\"\xf6\x01\n" +
+	"#WithdrawProjectAccessRequestRequest\x12<\n" +
+	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x121\n" +
+	"\trequestId\x18\x02 \x01(\tB\x0e\xd2\xf3\x18\n" +
+	":\x04\x18\x01 \x01b\x02IdH\x01R\trequestId\x88\x01\x01\x12B\n" +
+	"\x04body\x18\x03 \x01(\v2..aster.project.v1.WithdrawProjectAccessRequestR\x04bodyB\f\n" +
+	"\n" +
+	"_projectIdB\f\n" +
+	"\n" +
+	"_requestId\"\xaf\x01\n" +
 	"\x1cListProjectRecycleBinRequest\x12@\n" +
 	"\x05limit\x18\x01 \x01(\x03B%\xd2\xf3\x18!\"\x1b{\"minimum\":1,\"maximum\":100}:\x02\b\x01H\x00R\x05limit\x88\x01\x01\x128\n" +
 	"\x06cursor\x18\x02 \x01(\tB\x1b\xd2\xf3\x18\x17\"\x11{\"maxLength\":512}:\x02\b\x01H\x01R\x06cursor\x88\x01\x01B\b\n" +
@@ -1237,7 +1692,7 @@ const file_business_project_v1_projects_proto_rawDesc = "" +
 	":\x04\x18\x01 \x01b\x02IdH\x01R\bmemberId\x88\x01\x01B\f\n" +
 	"\n" +
 	"_projectIdB\v\n" +
-	"\t_memberId2\xab\x17\n" +
+	"\t_memberId2\x82\"\n" +
 	"\x13BusinessProjectsAPI\x12\x88\x01\n" +
 	"\rCreateProject\x12&.aster.project.v1.CreateProjectRequest\x1a\x18.aster.common.v1.Project\"5\xe2\xf3\x18\x12\n" +
 	"\rcreateProject\x10\xc9\x01\x82\xd3\xe4\x93\x02\x19:\x04body\"\x11/open/v1/projects\x12\x9e\x01\n" +
@@ -1248,7 +1703,19 @@ const file_business_project_v1_projects_proto_rawDesc = "" +
 	"\x12GetProjectSettings\x12+.aster.project.v1.GetProjectSettingsRequest\x1a!.aster.project.v1.ProjectSettings\"I\xe2\xf3\x18\x17\n" +
 	"\x12getProjectSettings\x10\xc8\x01\x82\xd3\xe4\x93\x02(\x12&/open/v1/projects/{projectId}/settings\x12\xbe\x01\n" +
 	"\x15UpdateProjectSettings\x12..aster.project.v1.UpdateProjectSettingsRequest\x1a!.aster.project.v1.ProjectSettings\"R\xe2\xf3\x18\x1a\n" +
-	"\x15updateProjectSettings\x10\xc8\x01\x82\xd3\xe4\x93\x02.:\x04body\x1a&/open/v1/projects/{projectId}/settings\x12\xb5\x01\n" +
+	"\x15updateProjectSettings\x10\xc8\x01\x82\xd3\xe4\x93\x02.:\x04body\x1a&/open/v1/projects/{projectId}/settings\x12\xd4\x01\n" +
+	"\x19ListProjectAccessRequests\x122.aster.project.v1.ListProjectAccessRequestsRequest\x1a*.aster.project.v1.ProjectAccessRequestPage\"W\xe2\xf3\x18\x1e\n" +
+	"\x19listProjectAccessRequests\x10\xc8\x01\x82\xd3\xe4\x93\x02/\x12-/open/v1/projects/{projectId}/access-requests\x12\xd9\x01\n" +
+	"\x1aSubmitProjectAccessRequest\x123.aster.project.v1.SubmitProjectAccessRequestRequest\x1a&.aster.project.v1.ProjectAccessRequest\"^\xe2\xf3\x18\x1f\n" +
+	"\x1asubmitProjectAccessRequest\x10\xc9\x01\x82\xd3\xe4\x93\x025:\x04body\"-/open/v1/projects/{projectId}/access-requests\x12\xe2\x01\n" +
+	"\x1cGetProjectAccessAvailability\x125.aster.project.v1.GetProjectAccessAvailabilityRequest\x1a+.aster.project.v1.ProjectAccessAvailability\"^\xe2\xf3\x18!\n" +
+	"\x1cgetProjectAccessAvailability\x10\xc8\x01\x82\xd3\xe4\x93\x023\x121/open/v1/projects/{projectId}/access-availability\x12\xd6\x01\n" +
+	"\x17GetProjectAccessRequest\x120.aster.project.v1.GetProjectAccessRequestRequest\x1a&.aster.project.v1.ProjectAccessRequest\"a\xe2\xf3\x18\x1c\n" +
+	"\x17getProjectAccessRequest\x10\xc8\x01\x82\xd3\xe4\x93\x02;\x129/open/v1/projects/{projectId}/access-requests/{requestId}\x12\xec\x01\n" +
+	"\x1aDecideProjectAccessRequest\x123.aster.project.v1.DecideProjectAccessRequestRequest\x1a&.aster.project.v1.ProjectAccessRequest\"q\xe2\xf3\x18\x1f\n" +
+	"\x1adecideProjectAccessRequest\x10\xc8\x01\x82\xd3\xe4\x93\x02H:\x04body\"@/open/v1/projects/{projectId}/access-requests/{requestId}:decide\x12\xf4\x01\n" +
+	"\x1cWithdrawProjectAccessRequest\x125.aster.project.v1.WithdrawProjectAccessRequestRequest\x1a&.aster.project.v1.ProjectAccessRequest\"u\xe2\xf3\x18!\n" +
+	"\x1cwithdrawProjectAccessRequest\x10\xc8\x01\x82\xd3\xe4\x93\x02J:\x04body\"B/open/v1/projects/{projectId}/access-requests/{requestId}:withdraw\x12\xb5\x01\n" +
 	"\x15ListProjectRecycleBin\x12..aster.project.v1.ListProjectRecycleBinRequest\x1a'.aster.project.v1.ProjectRecycleBinPage\"C\xe2\xf3\x18\x1a\n" +
 	"\x15listProjectRecycleBin\x10\xc8\x01\x82\xd3\xe4\x93\x02\x1f\x12\x1d/open/v1/projects/recycle-bin\x12\xe5\x01\n" +
 	"\x1cRestoreProjectFromRecycleBin\x125.aster.project.v1.RestoreProjectFromRecycleBinRequest\x1a(.aster.project.v1.ProjectRecycleBinEntry\"d\xe2\xf3\x18!\n" +
@@ -1282,98 +1749,130 @@ func file_business_project_v1_projects_proto_rawDescGZIP() []byte {
 	return file_business_project_v1_projects_proto_rawDescData
 }
 
-var file_business_project_v1_projects_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
+var file_business_project_v1_projects_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_business_project_v1_projects_proto_msgTypes = make([]protoimpl.MessageInfo, 29)
 var file_business_project_v1_projects_proto_goTypes = []any{
-	(*CreateProjectRequest)(nil),                                        // 0: aster.project.v1.CreateProjectRequest
-	(*DeleteProjectRequest)(nil),                                        // 1: aster.project.v1.DeleteProjectRequest
-	(*GetProjectLifecycleRequest)(nil),                                  // 2: aster.project.v1.GetProjectLifecycleRequest
-	(*GetProjectSettingsRequest)(nil),                                   // 3: aster.project.v1.GetProjectSettingsRequest
-	(*UpdateProjectSettingsRequest)(nil),                                // 4: aster.project.v1.UpdateProjectSettingsRequest
-	(*ListProjectRecycleBinRequest)(nil),                                // 5: aster.project.v1.ListProjectRecycleBinRequest
-	(*RestoreProjectFromRecycleBinRequest)(nil),                         // 6: aster.project.v1.RestoreProjectFromRecycleBinRequest
-	(*PreviewProjectCreationRequest)(nil),                               // 7: aster.project.v1.PreviewProjectCreationRequest
-	(*GetProjectWorkflowUpgradeRequest)(nil),                            // 8: aster.project.v1.GetProjectWorkflowUpgradeRequest
-	(*PreviewProjectPermissionsRequest)(nil),                            // 9: aster.project.v1.PreviewProjectPermissionsRequest
-	(*ListProjectPermissionGroupsRequest)(nil),                          // 10: aster.project.v1.ListProjectPermissionGroupsRequest
-	(*ListProjectPermissionGroupsReply)(nil),                            // 11: aster.project.v1.ListProjectPermissionGroupsReply
-	(*ListProjectMembersRequest)(nil),                                   // 12: aster.project.v1.ListProjectMembersRequest
-	(*ListProjectMembersReply)(nil),                                     // 13: aster.project.v1.ListProjectMembersReply
-	(*ListProjectMemberCandidatesRequest)(nil),                          // 14: aster.project.v1.ListProjectMemberCandidatesRequest
-	(*ListProjectMemberCandidatesReply)(nil),                            // 15: aster.project.v1.ListProjectMemberCandidatesReply
-	(*SetProjectMemberRequest)(nil),                                     // 16: aster.project.v1.SetProjectMemberRequest
-	(*RemoveProjectMemberRequest)(nil),                                  // 17: aster.project.v1.RemoveProjectMemberRequest
-	(*CreateProjectRequest_BodyValue)(nil),                              // 18: aster.project.v1.CreateProjectRequest.BodyValue
-	(*RestoreProjectFromRecycleBinRequest_BodyValue)(nil),               // 19: aster.project.v1.RestoreProjectFromRecycleBinRequest.BodyValue
-	(*RestoreProjectFromRecycleBinRequest_BodyValue_RevisionValue)(nil), // 20: aster.project.v1.RestoreProjectFromRecycleBinRequest.BodyValue.RevisionValue
-	(*PreviewProjectCreationRequest_BodyValue)(nil),                     // 21: aster.project.v1.PreviewProjectCreationRequest.BodyValue
-	(*SetProjectMemberRequest_BodyValue)(nil),                           // 22: aster.project.v1.SetProjectMemberRequest.BodyValue
-	(*UpdateProjectSettings)(nil),                                       // 23: aster.project.v1.UpdateProjectSettings
-	(*ProjectPermissionPreviewInput)(nil),                               // 24: aster.project.v1.ProjectPermissionPreviewInput
-	(*v11.TenantPermissionGroupSummary)(nil),                            // 25: aster.common.v1.TenantPermissionGroupSummary
-	(*ProjectMember)(nil),                                               // 26: aster.project.v1.ProjectMember
-	(*v12.Member)(nil),                                                  // 27: aster.common.v1.Member
-	(*CreateProject)(nil),                                               // 28: aster.project.v1.CreateProject
-	(*v12.Revision)(nil),                                                // 29: aster.common.v1.Revision
-	(*v11.ProjectRole)(nil),                                             // 30: aster.common.v1.ProjectRole
-	(*v12.Project)(nil),                                                 // 31: aster.common.v1.Project
-	(*ProjectRecycleBinEntry)(nil),                                      // 32: aster.project.v1.ProjectRecycleBinEntry
-	(*ProjectSettings)(nil),                                             // 33: aster.project.v1.ProjectSettings
-	(*ProjectRecycleBinPage)(nil),                                       // 34: aster.project.v1.ProjectRecycleBinPage
-	(*ProjectCreationPreview)(nil),                                      // 35: aster.project.v1.ProjectCreationPreview
-	(*ProjectWorkflowUpgradeStatus)(nil),                                // 36: aster.project.v1.ProjectWorkflowUpgradeStatus
-	(*ProjectPermissionPreview)(nil),                                    // 37: aster.project.v1.ProjectPermissionPreview
-	(*emptypb.Empty)(nil),                                               // 38: google.protobuf.Empty
+	(ListProjectAccessRequestsRequest_ViewKind)(0),                      // 0: aster.project.v1.ListProjectAccessRequestsRequest.ViewKind
+	(*CreateProjectRequest)(nil),                                        // 1: aster.project.v1.CreateProjectRequest
+	(*DeleteProjectRequest)(nil),                                        // 2: aster.project.v1.DeleteProjectRequest
+	(*GetProjectLifecycleRequest)(nil),                                  // 3: aster.project.v1.GetProjectLifecycleRequest
+	(*GetProjectSettingsRequest)(nil),                                   // 4: aster.project.v1.GetProjectSettingsRequest
+	(*UpdateProjectSettingsRequest)(nil),                                // 5: aster.project.v1.UpdateProjectSettingsRequest
+	(*ListProjectAccessRequestsRequest)(nil),                            // 6: aster.project.v1.ListProjectAccessRequestsRequest
+	(*SubmitProjectAccessRequestRequest)(nil),                           // 7: aster.project.v1.SubmitProjectAccessRequestRequest
+	(*GetProjectAccessAvailabilityRequest)(nil),                         // 8: aster.project.v1.GetProjectAccessAvailabilityRequest
+	(*GetProjectAccessRequestRequest)(nil),                              // 9: aster.project.v1.GetProjectAccessRequestRequest
+	(*DecideProjectAccessRequestRequest)(nil),                           // 10: aster.project.v1.DecideProjectAccessRequestRequest
+	(*WithdrawProjectAccessRequestRequest)(nil),                         // 11: aster.project.v1.WithdrawProjectAccessRequestRequest
+	(*ListProjectRecycleBinRequest)(nil),                                // 12: aster.project.v1.ListProjectRecycleBinRequest
+	(*RestoreProjectFromRecycleBinRequest)(nil),                         // 13: aster.project.v1.RestoreProjectFromRecycleBinRequest
+	(*PreviewProjectCreationRequest)(nil),                               // 14: aster.project.v1.PreviewProjectCreationRequest
+	(*GetProjectWorkflowUpgradeRequest)(nil),                            // 15: aster.project.v1.GetProjectWorkflowUpgradeRequest
+	(*PreviewProjectPermissionsRequest)(nil),                            // 16: aster.project.v1.PreviewProjectPermissionsRequest
+	(*ListProjectPermissionGroupsRequest)(nil),                          // 17: aster.project.v1.ListProjectPermissionGroupsRequest
+	(*ListProjectPermissionGroupsReply)(nil),                            // 18: aster.project.v1.ListProjectPermissionGroupsReply
+	(*ListProjectMembersRequest)(nil),                                   // 19: aster.project.v1.ListProjectMembersRequest
+	(*ListProjectMembersReply)(nil),                                     // 20: aster.project.v1.ListProjectMembersReply
+	(*ListProjectMemberCandidatesRequest)(nil),                          // 21: aster.project.v1.ListProjectMemberCandidatesRequest
+	(*ListProjectMemberCandidatesReply)(nil),                            // 22: aster.project.v1.ListProjectMemberCandidatesReply
+	(*SetProjectMemberRequest)(nil),                                     // 23: aster.project.v1.SetProjectMemberRequest
+	(*RemoveProjectMemberRequest)(nil),                                  // 24: aster.project.v1.RemoveProjectMemberRequest
+	(*CreateProjectRequest_BodyValue)(nil),                              // 25: aster.project.v1.CreateProjectRequest.BodyValue
+	(*RestoreProjectFromRecycleBinRequest_BodyValue)(nil),               // 26: aster.project.v1.RestoreProjectFromRecycleBinRequest.BodyValue
+	(*RestoreProjectFromRecycleBinRequest_BodyValue_RevisionValue)(nil), // 27: aster.project.v1.RestoreProjectFromRecycleBinRequest.BodyValue.RevisionValue
+	(*PreviewProjectCreationRequest_BodyValue)(nil),                     // 28: aster.project.v1.PreviewProjectCreationRequest.BodyValue
+	(*SetProjectMemberRequest_BodyValue)(nil),                           // 29: aster.project.v1.SetProjectMemberRequest.BodyValue
+	(*UpdateProjectSettings)(nil),                                       // 30: aster.project.v1.UpdateProjectSettings
+	(*ProjectAccessRequestStatus)(nil),                                  // 31: aster.project.v1.ProjectAccessRequestStatus
+	(*SubmitProjectAccessRequest)(nil),                                  // 32: aster.project.v1.SubmitProjectAccessRequest
+	(*DecideProjectAccessRequest)(nil),                                  // 33: aster.project.v1.DecideProjectAccessRequest
+	(*WithdrawProjectAccessRequest)(nil),                                // 34: aster.project.v1.WithdrawProjectAccessRequest
+	(*ProjectPermissionPreviewInput)(nil),                               // 35: aster.project.v1.ProjectPermissionPreviewInput
+	(*v11.TenantPermissionGroupSummary)(nil),                            // 36: aster.common.v1.TenantPermissionGroupSummary
+	(*ProjectMember)(nil),                                               // 37: aster.project.v1.ProjectMember
+	(*v12.Member)(nil),                                                  // 38: aster.common.v1.Member
+	(*CreateProject)(nil),                                               // 39: aster.project.v1.CreateProject
+	(*v12.Revision)(nil),                                                // 40: aster.common.v1.Revision
+	(*v11.ProjectRole)(nil),                                             // 41: aster.common.v1.ProjectRole
+	(*v12.Project)(nil),                                                 // 42: aster.common.v1.Project
+	(*ProjectRecycleBinEntry)(nil),                                      // 43: aster.project.v1.ProjectRecycleBinEntry
+	(*ProjectSettings)(nil),                                             // 44: aster.project.v1.ProjectSettings
+	(*ProjectAccessRequestPage)(nil),                                    // 45: aster.project.v1.ProjectAccessRequestPage
+	(*ProjectAccessRequest)(nil),                                        // 46: aster.project.v1.ProjectAccessRequest
+	(*ProjectAccessAvailability)(nil),                                   // 47: aster.project.v1.ProjectAccessAvailability
+	(*ProjectRecycleBinPage)(nil),                                       // 48: aster.project.v1.ProjectRecycleBinPage
+	(*ProjectCreationPreview)(nil),                                      // 49: aster.project.v1.ProjectCreationPreview
+	(*ProjectWorkflowUpgradeStatus)(nil),                                // 50: aster.project.v1.ProjectWorkflowUpgradeStatus
+	(*ProjectPermissionPreview)(nil),                                    // 51: aster.project.v1.ProjectPermissionPreview
+	(*emptypb.Empty)(nil),                                               // 52: google.protobuf.Empty
 }
 var file_business_project_v1_projects_proto_depIdxs = []int32{
-	18, // 0: aster.project.v1.CreateProjectRequest.body:type_name -> aster.project.v1.CreateProjectRequest.BodyValue
-	23, // 1: aster.project.v1.UpdateProjectSettingsRequest.body:type_name -> aster.project.v1.UpdateProjectSettings
-	19, // 2: aster.project.v1.RestoreProjectFromRecycleBinRequest.body:type_name -> aster.project.v1.RestoreProjectFromRecycleBinRequest.BodyValue
-	21, // 3: aster.project.v1.PreviewProjectCreationRequest.body:type_name -> aster.project.v1.PreviewProjectCreationRequest.BodyValue
-	24, // 4: aster.project.v1.PreviewProjectPermissionsRequest.body:type_name -> aster.project.v1.ProjectPermissionPreviewInput
-	25, // 5: aster.project.v1.ListProjectPermissionGroupsReply.items:type_name -> aster.common.v1.TenantPermissionGroupSummary
-	26, // 6: aster.project.v1.ListProjectMembersReply.items:type_name -> aster.project.v1.ProjectMember
-	27, // 7: aster.project.v1.ListProjectMemberCandidatesReply.items:type_name -> aster.common.v1.Member
-	22, // 8: aster.project.v1.SetProjectMemberRequest.body:type_name -> aster.project.v1.SetProjectMemberRequest.BodyValue
-	28, // 9: aster.project.v1.CreateProjectRequest.BodyValue.createProject:type_name -> aster.project.v1.CreateProject
-	20, // 10: aster.project.v1.RestoreProjectFromRecycleBinRequest.BodyValue.revision:type_name -> aster.project.v1.RestoreProjectFromRecycleBinRequest.BodyValue.RevisionValue
-	29, // 11: aster.project.v1.RestoreProjectFromRecycleBinRequest.BodyValue.RevisionValue.revision:type_name -> aster.common.v1.Revision
-	28, // 12: aster.project.v1.PreviewProjectCreationRequest.BodyValue.createProject:type_name -> aster.project.v1.CreateProject
-	30, // 13: aster.project.v1.SetProjectMemberRequest.BodyValue.role:type_name -> aster.common.v1.ProjectRole
-	0,  // 14: aster.project.v1.BusinessProjectsAPI.CreateProject:input_type -> aster.project.v1.CreateProjectRequest
-	1,  // 15: aster.project.v1.BusinessProjectsAPI.DeleteProject:input_type -> aster.project.v1.DeleteProjectRequest
-	2,  // 16: aster.project.v1.BusinessProjectsAPI.GetProjectLifecycle:input_type -> aster.project.v1.GetProjectLifecycleRequest
-	3,  // 17: aster.project.v1.BusinessProjectsAPI.GetProjectSettings:input_type -> aster.project.v1.GetProjectSettingsRequest
-	4,  // 18: aster.project.v1.BusinessProjectsAPI.UpdateProjectSettings:input_type -> aster.project.v1.UpdateProjectSettingsRequest
-	5,  // 19: aster.project.v1.BusinessProjectsAPI.ListProjectRecycleBin:input_type -> aster.project.v1.ListProjectRecycleBinRequest
-	6,  // 20: aster.project.v1.BusinessProjectsAPI.RestoreProjectFromRecycleBin:input_type -> aster.project.v1.RestoreProjectFromRecycleBinRequest
-	7,  // 21: aster.project.v1.BusinessProjectsAPI.PreviewProjectCreation:input_type -> aster.project.v1.PreviewProjectCreationRequest
-	8,  // 22: aster.project.v1.BusinessProjectsAPI.GetProjectWorkflowUpgrade:input_type -> aster.project.v1.GetProjectWorkflowUpgradeRequest
-	9,  // 23: aster.project.v1.BusinessProjectsAPI.PreviewProjectPermissions:input_type -> aster.project.v1.PreviewProjectPermissionsRequest
-	10, // 24: aster.project.v1.BusinessProjectsAPI.ListProjectPermissionGroups:input_type -> aster.project.v1.ListProjectPermissionGroupsRequest
-	12, // 25: aster.project.v1.BusinessProjectsAPI.ListProjectMembers:input_type -> aster.project.v1.ListProjectMembersRequest
-	14, // 26: aster.project.v1.BusinessProjectsAPI.ListProjectMemberCandidates:input_type -> aster.project.v1.ListProjectMemberCandidatesRequest
-	16, // 27: aster.project.v1.BusinessProjectsAPI.SetProjectMember:input_type -> aster.project.v1.SetProjectMemberRequest
-	17, // 28: aster.project.v1.BusinessProjectsAPI.RemoveProjectMember:input_type -> aster.project.v1.RemoveProjectMemberRequest
-	31, // 29: aster.project.v1.BusinessProjectsAPI.CreateProject:output_type -> aster.common.v1.Project
-	32, // 30: aster.project.v1.BusinessProjectsAPI.DeleteProject:output_type -> aster.project.v1.ProjectRecycleBinEntry
-	32, // 31: aster.project.v1.BusinessProjectsAPI.GetProjectLifecycle:output_type -> aster.project.v1.ProjectRecycleBinEntry
-	33, // 32: aster.project.v1.BusinessProjectsAPI.GetProjectSettings:output_type -> aster.project.v1.ProjectSettings
-	33, // 33: aster.project.v1.BusinessProjectsAPI.UpdateProjectSettings:output_type -> aster.project.v1.ProjectSettings
-	34, // 34: aster.project.v1.BusinessProjectsAPI.ListProjectRecycleBin:output_type -> aster.project.v1.ProjectRecycleBinPage
-	32, // 35: aster.project.v1.BusinessProjectsAPI.RestoreProjectFromRecycleBin:output_type -> aster.project.v1.ProjectRecycleBinEntry
-	35, // 36: aster.project.v1.BusinessProjectsAPI.PreviewProjectCreation:output_type -> aster.project.v1.ProjectCreationPreview
-	36, // 37: aster.project.v1.BusinessProjectsAPI.GetProjectWorkflowUpgrade:output_type -> aster.project.v1.ProjectWorkflowUpgradeStatus
-	37, // 38: aster.project.v1.BusinessProjectsAPI.PreviewProjectPermissions:output_type -> aster.project.v1.ProjectPermissionPreview
-	11, // 39: aster.project.v1.BusinessProjectsAPI.ListProjectPermissionGroups:output_type -> aster.project.v1.ListProjectPermissionGroupsReply
-	13, // 40: aster.project.v1.BusinessProjectsAPI.ListProjectMembers:output_type -> aster.project.v1.ListProjectMembersReply
-	15, // 41: aster.project.v1.BusinessProjectsAPI.ListProjectMemberCandidates:output_type -> aster.project.v1.ListProjectMemberCandidatesReply
-	26, // 42: aster.project.v1.BusinessProjectsAPI.SetProjectMember:output_type -> aster.project.v1.ProjectMember
-	38, // 43: aster.project.v1.BusinessProjectsAPI.RemoveProjectMember:output_type -> google.protobuf.Empty
-	29, // [29:44] is the sub-list for method output_type
-	14, // [14:29] is the sub-list for method input_type
-	14, // [14:14] is the sub-list for extension type_name
-	14, // [14:14] is the sub-list for extension extendee
-	0,  // [0:14] is the sub-list for field type_name
+	25, // 0: aster.project.v1.CreateProjectRequest.body:type_name -> aster.project.v1.CreateProjectRequest.BodyValue
+	30, // 1: aster.project.v1.UpdateProjectSettingsRequest.body:type_name -> aster.project.v1.UpdateProjectSettings
+	0,  // 2: aster.project.v1.ListProjectAccessRequestsRequest.view:type_name -> aster.project.v1.ListProjectAccessRequestsRequest.ViewKind
+	31, // 3: aster.project.v1.ListProjectAccessRequestsRequest.status:type_name -> aster.project.v1.ProjectAccessRequestStatus
+	32, // 4: aster.project.v1.SubmitProjectAccessRequestRequest.body:type_name -> aster.project.v1.SubmitProjectAccessRequest
+	33, // 5: aster.project.v1.DecideProjectAccessRequestRequest.body:type_name -> aster.project.v1.DecideProjectAccessRequest
+	34, // 6: aster.project.v1.WithdrawProjectAccessRequestRequest.body:type_name -> aster.project.v1.WithdrawProjectAccessRequest
+	26, // 7: aster.project.v1.RestoreProjectFromRecycleBinRequest.body:type_name -> aster.project.v1.RestoreProjectFromRecycleBinRequest.BodyValue
+	28, // 8: aster.project.v1.PreviewProjectCreationRequest.body:type_name -> aster.project.v1.PreviewProjectCreationRequest.BodyValue
+	35, // 9: aster.project.v1.PreviewProjectPermissionsRequest.body:type_name -> aster.project.v1.ProjectPermissionPreviewInput
+	36, // 10: aster.project.v1.ListProjectPermissionGroupsReply.items:type_name -> aster.common.v1.TenantPermissionGroupSummary
+	37, // 11: aster.project.v1.ListProjectMembersReply.items:type_name -> aster.project.v1.ProjectMember
+	38, // 12: aster.project.v1.ListProjectMemberCandidatesReply.items:type_name -> aster.common.v1.Member
+	29, // 13: aster.project.v1.SetProjectMemberRequest.body:type_name -> aster.project.v1.SetProjectMemberRequest.BodyValue
+	39, // 14: aster.project.v1.CreateProjectRequest.BodyValue.createProject:type_name -> aster.project.v1.CreateProject
+	27, // 15: aster.project.v1.RestoreProjectFromRecycleBinRequest.BodyValue.revision:type_name -> aster.project.v1.RestoreProjectFromRecycleBinRequest.BodyValue.RevisionValue
+	40, // 16: aster.project.v1.RestoreProjectFromRecycleBinRequest.BodyValue.RevisionValue.revision:type_name -> aster.common.v1.Revision
+	39, // 17: aster.project.v1.PreviewProjectCreationRequest.BodyValue.createProject:type_name -> aster.project.v1.CreateProject
+	41, // 18: aster.project.v1.SetProjectMemberRequest.BodyValue.role:type_name -> aster.common.v1.ProjectRole
+	1,  // 19: aster.project.v1.BusinessProjectsAPI.CreateProject:input_type -> aster.project.v1.CreateProjectRequest
+	2,  // 20: aster.project.v1.BusinessProjectsAPI.DeleteProject:input_type -> aster.project.v1.DeleteProjectRequest
+	3,  // 21: aster.project.v1.BusinessProjectsAPI.GetProjectLifecycle:input_type -> aster.project.v1.GetProjectLifecycleRequest
+	4,  // 22: aster.project.v1.BusinessProjectsAPI.GetProjectSettings:input_type -> aster.project.v1.GetProjectSettingsRequest
+	5,  // 23: aster.project.v1.BusinessProjectsAPI.UpdateProjectSettings:input_type -> aster.project.v1.UpdateProjectSettingsRequest
+	6,  // 24: aster.project.v1.BusinessProjectsAPI.ListProjectAccessRequests:input_type -> aster.project.v1.ListProjectAccessRequestsRequest
+	7,  // 25: aster.project.v1.BusinessProjectsAPI.SubmitProjectAccessRequest:input_type -> aster.project.v1.SubmitProjectAccessRequestRequest
+	8,  // 26: aster.project.v1.BusinessProjectsAPI.GetProjectAccessAvailability:input_type -> aster.project.v1.GetProjectAccessAvailabilityRequest
+	9,  // 27: aster.project.v1.BusinessProjectsAPI.GetProjectAccessRequest:input_type -> aster.project.v1.GetProjectAccessRequestRequest
+	10, // 28: aster.project.v1.BusinessProjectsAPI.DecideProjectAccessRequest:input_type -> aster.project.v1.DecideProjectAccessRequestRequest
+	11, // 29: aster.project.v1.BusinessProjectsAPI.WithdrawProjectAccessRequest:input_type -> aster.project.v1.WithdrawProjectAccessRequestRequest
+	12, // 30: aster.project.v1.BusinessProjectsAPI.ListProjectRecycleBin:input_type -> aster.project.v1.ListProjectRecycleBinRequest
+	13, // 31: aster.project.v1.BusinessProjectsAPI.RestoreProjectFromRecycleBin:input_type -> aster.project.v1.RestoreProjectFromRecycleBinRequest
+	14, // 32: aster.project.v1.BusinessProjectsAPI.PreviewProjectCreation:input_type -> aster.project.v1.PreviewProjectCreationRequest
+	15, // 33: aster.project.v1.BusinessProjectsAPI.GetProjectWorkflowUpgrade:input_type -> aster.project.v1.GetProjectWorkflowUpgradeRequest
+	16, // 34: aster.project.v1.BusinessProjectsAPI.PreviewProjectPermissions:input_type -> aster.project.v1.PreviewProjectPermissionsRequest
+	17, // 35: aster.project.v1.BusinessProjectsAPI.ListProjectPermissionGroups:input_type -> aster.project.v1.ListProjectPermissionGroupsRequest
+	19, // 36: aster.project.v1.BusinessProjectsAPI.ListProjectMembers:input_type -> aster.project.v1.ListProjectMembersRequest
+	21, // 37: aster.project.v1.BusinessProjectsAPI.ListProjectMemberCandidates:input_type -> aster.project.v1.ListProjectMemberCandidatesRequest
+	23, // 38: aster.project.v1.BusinessProjectsAPI.SetProjectMember:input_type -> aster.project.v1.SetProjectMemberRequest
+	24, // 39: aster.project.v1.BusinessProjectsAPI.RemoveProjectMember:input_type -> aster.project.v1.RemoveProjectMemberRequest
+	42, // 40: aster.project.v1.BusinessProjectsAPI.CreateProject:output_type -> aster.common.v1.Project
+	43, // 41: aster.project.v1.BusinessProjectsAPI.DeleteProject:output_type -> aster.project.v1.ProjectRecycleBinEntry
+	43, // 42: aster.project.v1.BusinessProjectsAPI.GetProjectLifecycle:output_type -> aster.project.v1.ProjectRecycleBinEntry
+	44, // 43: aster.project.v1.BusinessProjectsAPI.GetProjectSettings:output_type -> aster.project.v1.ProjectSettings
+	44, // 44: aster.project.v1.BusinessProjectsAPI.UpdateProjectSettings:output_type -> aster.project.v1.ProjectSettings
+	45, // 45: aster.project.v1.BusinessProjectsAPI.ListProjectAccessRequests:output_type -> aster.project.v1.ProjectAccessRequestPage
+	46, // 46: aster.project.v1.BusinessProjectsAPI.SubmitProjectAccessRequest:output_type -> aster.project.v1.ProjectAccessRequest
+	47, // 47: aster.project.v1.BusinessProjectsAPI.GetProjectAccessAvailability:output_type -> aster.project.v1.ProjectAccessAvailability
+	46, // 48: aster.project.v1.BusinessProjectsAPI.GetProjectAccessRequest:output_type -> aster.project.v1.ProjectAccessRequest
+	46, // 49: aster.project.v1.BusinessProjectsAPI.DecideProjectAccessRequest:output_type -> aster.project.v1.ProjectAccessRequest
+	46, // 50: aster.project.v1.BusinessProjectsAPI.WithdrawProjectAccessRequest:output_type -> aster.project.v1.ProjectAccessRequest
+	48, // 51: aster.project.v1.BusinessProjectsAPI.ListProjectRecycleBin:output_type -> aster.project.v1.ProjectRecycleBinPage
+	43, // 52: aster.project.v1.BusinessProjectsAPI.RestoreProjectFromRecycleBin:output_type -> aster.project.v1.ProjectRecycleBinEntry
+	49, // 53: aster.project.v1.BusinessProjectsAPI.PreviewProjectCreation:output_type -> aster.project.v1.ProjectCreationPreview
+	50, // 54: aster.project.v1.BusinessProjectsAPI.GetProjectWorkflowUpgrade:output_type -> aster.project.v1.ProjectWorkflowUpgradeStatus
+	51, // 55: aster.project.v1.BusinessProjectsAPI.PreviewProjectPermissions:output_type -> aster.project.v1.ProjectPermissionPreview
+	18, // 56: aster.project.v1.BusinessProjectsAPI.ListProjectPermissionGroups:output_type -> aster.project.v1.ListProjectPermissionGroupsReply
+	20, // 57: aster.project.v1.BusinessProjectsAPI.ListProjectMembers:output_type -> aster.project.v1.ListProjectMembersReply
+	22, // 58: aster.project.v1.BusinessProjectsAPI.ListProjectMemberCandidates:output_type -> aster.project.v1.ListProjectMemberCandidatesReply
+	37, // 59: aster.project.v1.BusinessProjectsAPI.SetProjectMember:output_type -> aster.project.v1.ProjectMember
+	52, // 60: aster.project.v1.BusinessProjectsAPI.RemoveProjectMember:output_type -> google.protobuf.Empty
+	40, // [40:61] is the sub-list for method output_type
+	19, // [19:40] is the sub-list for method input_type
+	19, // [19:19] is the sub-list for extension type_name
+	19, // [19:19] is the sub-list for extension extendee
+	0,  // [0:19] is the sub-list for field type_name
 }
 
 func init() { file_business_project_v1_projects_proto_init() }
@@ -1389,25 +1888,32 @@ func file_business_project_v1_projects_proto_init() {
 	file_business_project_v1_projects_proto_msgTypes[4].OneofWrappers = []any{}
 	file_business_project_v1_projects_proto_msgTypes[5].OneofWrappers = []any{}
 	file_business_project_v1_projects_proto_msgTypes[6].OneofWrappers = []any{}
+	file_business_project_v1_projects_proto_msgTypes[7].OneofWrappers = []any{}
 	file_business_project_v1_projects_proto_msgTypes[8].OneofWrappers = []any{}
 	file_business_project_v1_projects_proto_msgTypes[9].OneofWrappers = []any{}
 	file_business_project_v1_projects_proto_msgTypes[10].OneofWrappers = []any{}
+	file_business_project_v1_projects_proto_msgTypes[11].OneofWrappers = []any{}
 	file_business_project_v1_projects_proto_msgTypes[12].OneofWrappers = []any{}
 	file_business_project_v1_projects_proto_msgTypes[14].OneofWrappers = []any{}
+	file_business_project_v1_projects_proto_msgTypes[15].OneofWrappers = []any{}
 	file_business_project_v1_projects_proto_msgTypes[16].OneofWrappers = []any{}
-	file_business_project_v1_projects_proto_msgTypes[17].OneofWrappers = []any{}
+	file_business_project_v1_projects_proto_msgTypes[18].OneofWrappers = []any{}
+	file_business_project_v1_projects_proto_msgTypes[20].OneofWrappers = []any{}
+	file_business_project_v1_projects_proto_msgTypes[22].OneofWrappers = []any{}
+	file_business_project_v1_projects_proto_msgTypes[23].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_business_project_v1_projects_proto_rawDesc), len(file_business_project_v1_projects_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   23,
+			NumEnums:      1,
+			NumMessages:   29,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_business_project_v1_projects_proto_goTypes,
 		DependencyIndexes: file_business_project_v1_projects_proto_depIdxs,
+		EnumInfos:         file_business_project_v1_projects_proto_enumTypes,
 		MessageInfos:      file_business_project_v1_projects_proto_msgTypes,
 	}.Build()
 	File_business_project_v1_projects_proto = out.File
