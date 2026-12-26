@@ -1500,6 +1500,55 @@ func (RecordImportSession_StatusKind) EnumDescriptor() ([]byte, []int) {
 	return file_common_workitem_v1_models_proto_rawDescGZIP(), []int{84, 3}
 }
 
+type RecordImportSession_ModeKind int32
+
+const (
+	RecordImportSession_MODE_UNSPECIFIED RecordImportSession_ModeKind = 0
+	RecordImportSession_MODE_CREATE      RecordImportSession_ModeKind = 1
+	RecordImportSession_MODE_UPDATE      RecordImportSession_ModeKind = 2
+)
+
+// Enum value maps for RecordImportSession_ModeKind.
+var (
+	RecordImportSession_ModeKind_name = map[int32]string{
+		0: "MODE_UNSPECIFIED",
+		1: "MODE_CREATE",
+		2: "MODE_UPDATE",
+	}
+	RecordImportSession_ModeKind_value = map[string]int32{
+		"MODE_UNSPECIFIED": 0,
+		"MODE_CREATE":      1,
+		"MODE_UPDATE":      2,
+	}
+)
+
+func (x RecordImportSession_ModeKind) Enum() *RecordImportSession_ModeKind {
+	p := new(RecordImportSession_ModeKind)
+	*p = x
+	return p
+}
+
+func (x RecordImportSession_ModeKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RecordImportSession_ModeKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_common_workitem_v1_models_proto_enumTypes[28].Descriptor()
+}
+
+func (RecordImportSession_ModeKind) Type() protoreflect.EnumType {
+	return &file_common_workitem_v1_models_proto_enumTypes[28]
+}
+
+func (x RecordImportSession_ModeKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RecordImportSession_ModeKind.Descriptor instead.
+func (RecordImportSession_ModeKind) EnumDescriptor() ([]byte, []int) {
+	return file_common_workitem_v1_models_proto_rawDescGZIP(), []int{84, 4}
+}
+
 type CrossSpaceFieldBindingsRevision struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Value         *int64                 `protobuf:"varint,1,opt,name=value,proto3,oneof" json:"value,omitempty"`
@@ -8290,6 +8339,9 @@ type RecordImportSession struct {
 	CreatedAt              *string                               `protobuf:"bytes,27,opt,name=createdAt,proto3,oneof" json:"createdAt,omitempty"`
 	UpdatedAt              *string                               `protobuf:"bytes,28,opt,name=updatedAt,proto3,oneof" json:"updatedAt,omitempty"`
 	ExpiresAt              *string                               `protobuf:"bytes,29,opt,name=expiresAt,proto3,oneof" json:"expiresAt,omitempty"`
+	Mode                   *RecordImportSession_ModeKind         `protobuf:"varint,30,opt,name=mode,proto3,enum=aster.workitem.v1.RecordImportSession_ModeKind,oneof" json:"mode,omitempty"`
+	UpdatedRows            *int64                                `protobuf:"varint,31,opt,name=updatedRows,proto3,oneof" json:"updatedRows,omitempty"`
+	UnchangedRows          *int64                                `protobuf:"varint,32,opt,name=unchangedRows,proto3,oneof" json:"unchangedRows,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -8527,6 +8579,27 @@ func (x *RecordImportSession) GetExpiresAt() string {
 	return ""
 }
 
+func (x *RecordImportSession) GetMode() RecordImportSession_ModeKind {
+	if x != nil && x.Mode != nil {
+		return *x.Mode
+	}
+	return RecordImportSession_MODE_UNSPECIFIED
+}
+
+func (x *RecordImportSession) GetUpdatedRows() int64 {
+	if x != nil && x.UpdatedRows != nil {
+		return *x.UpdatedRows
+	}
+	return 0
+}
+
+func (x *RecordImportSession) GetUnchangedRows() int64 {
+	if x != nil && x.UnchangedRows != nil {
+		return *x.UnchangedRows
+	}
+	return 0
+}
+
 type RecordImportPreviewResult struct {
 	state           protoimpl.MessageState  `protogen:"open.v1"`
 	ImportId        *string                 `protobuf:"bytes,1,opt,name=importId,proto3,oneof" json:"importId,omitempty"`
@@ -8539,6 +8612,8 @@ type RecordImportPreviewResult struct {
 	ColumnErrors    []*RecordImportColumn   `protobuf:"bytes,8,rep,name=columnErrors,proto3" json:"columnErrors,omitempty"`
 	RowErrors       []*RecordImportRowError `protobuf:"bytes,9,rep,name=rowErrors,proto3" json:"rowErrors,omitempty"`
 	PreviewHash     *string                 `protobuf:"bytes,10,opt,name=previewHash,proto3,oneof" json:"previewHash,omitempty"`
+	UpdatableRows   *int64                  `protobuf:"varint,11,opt,name=updatableRows,proto3,oneof" json:"updatableRows,omitempty"`
+	UnchangedRows   *int64                  `protobuf:"varint,12,opt,name=unchangedRows,proto3,oneof" json:"unchangedRows,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -8641,6 +8716,20 @@ func (x *RecordImportPreviewResult) GetPreviewHash() string {
 		return *x.PreviewHash
 	}
 	return ""
+}
+
+func (x *RecordImportPreviewResult) GetUpdatableRows() int64 {
+	if x != nil && x.UpdatableRows != nil {
+		return *x.UpdatableRows
+	}
+	return 0
+}
+
+func (x *RecordImportPreviewResult) GetUnchangedRows() int64 {
+	if x != nil && x.UnchangedRows != nil {
+		return *x.UnchangedRows
+	}
+	return 0
 }
 
 type ApplyRecordImportInput struct {
@@ -12274,15 +12363,15 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\b_message:]\xca\xf3\x18Y\b\x01*U{\"if\":{\"properties\":{\"canApply\":{\"const\":true}}},\"then\":{\"required\":[\"previewHash\"]}}B\x11\n" +
 	"\x0f_configRevisionB\v\n" +
 	"\t_canApplyB\x0e\n" +
-	"\f_previewHash\"\xc2\r\n" +
+	"\f_previewHash\"\xd9\x0e\n" +
 	"\x11RecordExportInput\x12E\n" +
 	"\x05query\x18\x01 \x01(\v2/.aster.workitem.v1.RecordExportInput.QueryValueR\x05query\x12r\n" +
 	"\trecordIds\x18\x02 \x03(\v2\x1b.aster.common.v1.WorkItemIdB7\xd2\xf3\x183\"1{\"minItems\":1,\"maxItems\":5000,\"uniqueItems\":true}R\trecordIds\x12\xa7\x01\n" +
-	"\x0fomitUnavailable\x18\x03 \x01(\bBx\xd2\xf3\x18t\x1arWith recordIds, omit unavailable or unauthorized items. The default fails if any selected item cannot be exported.H\x00R\x0fomitUnavailable\x88\x01\x01\x12\xf5\x02\n" +
-	"\acolumns\x18\x04 \x03(\v2\x13.aster.common.v1.IdB\xc5\x02\xd2\xf3\x18\xc0\x02\x1a\x8c\x02Columns in export order. Built-in columns include __id, __title, __type, __status, __parent, __assignees and __schedule. Relation columns use __relation.<relationId> or __relation_reverse.<relationId>. Other columns are custom field IDs. Omit columns for __title only.\"/{\"minItems\":1,\"maxItems\":84,\"uniqueItems\":true}R\acolumns\x12z\n" +
-	"\x06format\x18\x05 \x01(\x0e2/.aster.workitem.v1.RecordExportInput.FormatKindB,\xd2\xf3\x18(\x1a\x13Export file format.\"\x11{\"default\":\"csv\"}H\x01R\x06format\x88\x01\x01\x12\xf6\x01\n" +
+	"\x0fomitUnavailable\x18\x03 \x01(\bBx\xd2\xf3\x18t\x1arWith recordIds, omit unavailable or unauthorized items. The default fails if any selected item cannot be exported.H\x00R\x0fomitUnavailable\x88\x01\x01\x12\xb9\x03\n" +
+	"\acolumns\x18\x04 \x03(\v2\x13.aster.common.v1.IdB\x89\x03\xd2\xf3\x18\x84\x03\x1a\xd0\x02Columns in export order. Built-in columns include __id, __code (display code), __title, __type, __status, __parent, __assignees and __schedule. Relation columns use __relation.<relationId> or __relation_reverse.<relationId>. Other columns are custom field IDs. Omit columns for __title only. A file for mode update needs __id or __code.\"/{\"minItems\":1,\"maxItems\":84,\"uniqueItems\":true}R\acolumns\x12z\n" +
+	"\x06format\x18\x05 \x01(\x0e2/.aster.workitem.v1.RecordExportInput.FormatKindB,\xd2\xf3\x18(\x1a\x13Export file format.\"\x11{\"default\":\"csv\"}H\x01R\x06format\x88\x01\x01\x12\xc9\x02\n" +
 	"\n" +
-	"importable\x18\x06 \x01(\bB\xd0\x01\xd2\xf3\x18\xcb\x01\x1a\xb5\x01When true, writes row 1 as field IDs, row 2 as display names, and formats multi-values, schedules and date ranges so the exported file can be re-imported directly as new work items.\"\x11{\"default\":false}H\x02R\n" +
+	"importable\x18\x06 \x01(\bB\xa3\x02\xd2\xf3\x18\x9e\x02\x1a\x88\x02When true, writes row 1 as field IDs, row 2 as display names, and formats multi-values, schedules and date ranges so the exported file can be imported again: as new work items, or with mode update as changes of the same items when it has the column __id or __code.\"\x11{\"default\":false}H\x02R\n" +
 	"importable\x88\x01\x01\x1a\xc9\x02\n" +
 	"\n" +
 	"QueryValue\x12W\n" +
@@ -12719,7 +12808,7 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\a_columnB\a\n" +
 	"\x05_codeB\n" +
 	"\n" +
-	"\b_message\"\xbf\x18\n" +
+	"\b_message\"\xed\x1b\n" +
 	"\x13RecordImportSession\x12'\n" +
 	"\x02id\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
 	"WorkItemIdH\x00R\x02id\x88\x01\x01\x12-\n" +
@@ -12769,7 +12858,10 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\terrorCode\x18\x1a \x01(\tH\x18R\terrorCode\x88\x01\x01\x12A\n" +
 	"\tcreatedAt\x18\x1b \x01(\tB\x1e\xd2\xf3\x18\x1a\b\x12\"\x16{\"format\":\"date-time\"}H\x19R\tcreatedAt\x88\x01\x01\x12A\n" +
 	"\tupdatedAt\x18\x1c \x01(\tB\x1e\xd2\xf3\x18\x1a\b\x13\"\x16{\"format\":\"date-time\"}H\x1aR\tupdatedAt\x88\x01\x01\x12A\n" +
-	"\texpiresAt\x18\x1d \x01(\tB\x1e\xd2\xf3\x18\x1a\b\x14\"\x16{\"format\":\"date-time\"}H\x1bR\texpiresAt\x88\x01\x01\"S\n" +
+	"\texpiresAt\x18\x1d \x01(\tB\x1e\xd2\xf3\x18\x1a\b\x14\"\x16{\"format\":\"date-time\"}H\x1bR\texpiresAt\x88\x01\x01\x12P\n" +
+	"\x04mode\x18\x1e \x01(\x0e2/.aster.workitem.v1.RecordImportSession.ModeKindB\x06\xd2\xf3\x18\x02\b\x15H\x1cR\x04mode\x88\x01\x01\x12K\n" +
+	"\vupdatedRows\x18\x1f \x01(\x03B$\xd2\xf3\x18 \b\x16\"\x1c{\"minimum\":0,\"maximum\":5000}H\x1dR\vupdatedRows\x88\x01\x01\x12\x85\x01\n" +
+	"\runchangedRows\x18  \x01(\x03BZ\xd2\xf3\x18V\b\x17\x1a4Rows of an update whose values the item had already.\"\x1c{\"minimum\":0,\"maximum\":5000}H\x1eR\runchangedRows\x88\x01\x01\"S\n" +
 	"\x10SourceFormatKind\x12\x1d\n" +
 	"\x19SOURCE_FORMAT_UNSPECIFIED\x10\x00\x12 \n" +
 	"\x12SOURCE_FORMAT_ONES\x10\x01\x1a\b\xda\xf3\x18\x04ones\"k\n" +
@@ -12790,7 +12882,13 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\x1aSTATUS_PARTIALLY_SUCCEEDED\x10\x04\x1a\x17\xda\xf3\x18\x13partially_succeeded\x12\x1d\n" +
 	"\rSTATUS_FAILED\x10\x05\x1a\n" +
 	"\xda\xf3\x18\x06failed\x12!\n" +
-	"\x0fSTATUS_CANCELED\x10\x06\x1a\f\xda\xf3\x18\bcanceled:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x05\n" +
+	"\x0fSTATUS_CANCELED\x10\x06\x1a\f\xda\xf3\x18\bcanceled\"Z\n" +
+	"\bModeKind\x12\x14\n" +
+	"\x10MODE_UNSPECIFIED\x10\x00\x12\x1b\n" +
+	"\vMODE_CREATE\x10\x01\x1a\n" +
+	"\xda\xf3\x18\x06create\x12\x1b\n" +
+	"\vMODE_UPDATE\x10\x02\x1a\n" +
+	"\xda\xf3\x18\x06update:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x05\n" +
 	"\x03_idB\f\n" +
 	"\n" +
 	"_projectIdB\t\n" +
@@ -12827,7 +12925,10 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"_updatedAtB\f\n" +
 	"\n" +
-	"_expiresAt\"\xdf\x06\n" +
+	"_expiresAtB\a\n" +
+	"\x05_modeB\x0e\n" +
+	"\f_updatedRowsB\x10\n" +
+	"\x0e_unchangedRows\"\xf1\b\n" +
 	"\x19RecordImportPreviewResult\x123\n" +
 	"\bimportId\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
 	"WorkItemIdH\x00R\bimportId\x88\x01\x01\x12=\n" +
@@ -12840,7 +12941,10 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\fcolumnErrors\x18\b \x03(\v2%.aster.workitem.v1.RecordImportColumnB\x06\xd2\xf3\x18\x02\b\bR\fcolumnErrors\x12M\n" +
 	"\trowErrors\x18\t \x03(\v2'.aster.workitem.v1.RecordImportRowErrorB\x06\xd2\xf3\x18\x02\b\tR\trowErrors\x12%\n" +
 	"\vpreviewHash\x18\n" +
-	" \x01(\tH\x06R\vpreviewHash\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
+	" \x01(\tH\x06R\vpreviewHash\x88\x01\x01\x12s\n" +
+	"\rupdatableRows\x18\v \x01(\x03BH\xd2\xf3\x18D\b\n" +
+	"\x1a\"Rows that change an existing item.\"\x1c{\"minimum\":0,\"maximum\":5000}H\aR\rupdatableRows\x88\x01\x01\x12w\n" +
+	"\runchangedRows\x18\f \x01(\x03BL\xd2\xf3\x18H\b\v\x1a&Rows of an update that change nothing.\"\x1c{\"minimum\":0,\"maximum\":5000}H\bR\runchangedRows\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
 	"\t_importIdB\x11\n" +
 	"\x0f_configRevisionB\x12\n" +
 	"\x10_mappingRevisionB\f\n" +
@@ -12849,7 +12953,9 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\x0e_creatableRowsB\f\n" +
 	"\n" +
 	"_errorRowsB\x0e\n" +
-	"\f_previewHash\"\xbb\x01\n" +
+	"\f_previewHashB\x10\n" +
+	"\x0e_updatableRowsB\x10\n" +
+	"\x0e_unchangedRows\"\xbb\x01\n" +
 	"\x16ApplyRecordImportInput\x12i\n" +
 	"\vpreviewHash\x18\x01 \x01(\tBB\xd2\xf3\x18>\b\x01\":{\"minLength\":64,\"maxLength\":64,\"pattern\":\"^[0-9a-f]{64}$\"}H\x00R\vpreviewHash\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x0e\n" +
 	"\f_previewHashBBZ@github.com/AsterLabsHQ/aster-proto/common/workitem/v1;workitemv1b\x06proto3"
@@ -12866,7 +12972,7 @@ func file_common_workitem_v1_models_proto_rawDescGZIP() []byte {
 	return file_common_workitem_v1_models_proto_rawDescData
 }
 
-var file_common_workitem_v1_models_proto_enumTypes = make([]protoimpl.EnumInfo, 28)
+var file_common_workitem_v1_models_proto_enumTypes = make([]protoimpl.EnumInfo, 29)
 var file_common_workitem_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 138)
 var file_common_workitem_v1_models_proto_goTypes = []any{
 	(CrossSpaceRelation_StateKind)(0),                         // 0: aster.workitem.v1.CrossSpaceRelation.StateKind
@@ -12897,421 +13003,423 @@ var file_common_workitem_v1_models_proto_goTypes = []any{
 	(RecordImportSession_FileFormatKind)(0),                   // 25: aster.workitem.v1.RecordImportSession.FileFormatKind
 	(RecordImportSession_HeaderModeKind)(0),                   // 26: aster.workitem.v1.RecordImportSession.HeaderModeKind
 	(RecordImportSession_StatusKind)(0),                       // 27: aster.workitem.v1.RecordImportSession.StatusKind
-	(*CrossSpaceFieldBindingsRevision)(nil),                   // 28: aster.workitem.v1.CrossSpaceFieldBindingsRevision
-	(*FileUploadId)(nil),                                      // 29: aster.workitem.v1.FileUploadId
-	(*FileSHA256)(nil),                                        // 30: aster.workitem.v1.FileSHA256
-	(*CrossSpaceRelationEndpoint)(nil),                        // 31: aster.workitem.v1.CrossSpaceRelationEndpoint
-	(*CrossSpaceRelationFields)(nil),                          // 32: aster.workitem.v1.CrossSpaceRelationFields
-	(*CrossSpaceRelation)(nil),                                // 33: aster.workitem.v1.CrossSpaceRelation
-	(*CrossSpaceRecordEndpoint)(nil),                          // 34: aster.workitem.v1.CrossSpaceRecordEndpoint
-	(*CrossSpaceRecordLink)(nil),                              // 35: aster.workitem.v1.CrossSpaceRecordLink
-	(*CrossSpaceLinkPage)(nil),                                // 36: aster.workitem.v1.CrossSpaceLinkPage
-	(*CrossSpaceCandidatePage)(nil),                           // 37: aster.workitem.v1.CrossSpaceCandidatePage
-	(*RecordRollups)(nil),                                     // 38: aster.workitem.v1.RecordRollups
-	(*ProjectRoleDefaultBinding)(nil),                         // 39: aster.workitem.v1.ProjectRoleDefaultBinding
-	(*CrossSpaceFieldLinkGuard)(nil),                          // 40: aster.workitem.v1.CrossSpaceFieldLinkGuard
-	(*CrossSpaceRelatedViewGuard)(nil),                        // 41: aster.workitem.v1.CrossSpaceRelatedViewGuard
-	(*CrossSpaceFieldTarget)(nil),                             // 42: aster.workitem.v1.CrossSpaceFieldTarget
-	(*CrossSpaceRelatedViewCreateOptions)(nil),                // 43: aster.workitem.v1.CrossSpaceRelatedViewCreateOptions
-	(*CrossSpaceRelatedViewCreateOption)(nil),                 // 44: aster.workitem.v1.CrossSpaceRelatedViewCreateOption
-	(*CreateRecordCrossSpaceRelatedView)(nil),                 // 45: aster.workitem.v1.CreateRecordCrossSpaceRelatedView
-	(*RecordCrossSpaceField)(nil),                             // 46: aster.workitem.v1.RecordCrossSpaceField
-	(*RecordForm)(nil),                                        // 47: aster.workitem.v1.RecordForm
-	(*RecordDetailLayout)(nil),                                // 48: aster.workitem.v1.RecordDetailLayout
-	(*RecordDetailRelatedView)(nil),                           // 49: aster.workitem.v1.RecordDetailRelatedView
-	(*RecordDetailRelatedViewSource)(nil),                     // 50: aster.workitem.v1.RecordDetailRelatedViewSource
-	(*RecordBusinessLineCreateForm)(nil),                      // 51: aster.workitem.v1.RecordBusinessLineCreateForm
-	(*CreateRecordTaskTemplate)(nil),                          // 52: aster.workitem.v1.CreateRecordTaskTemplate
-	(*ProjectRecordSchema)(nil),                               // 53: aster.workitem.v1.ProjectRecordSchema
-	(*RecordSchemaType)(nil),                                  // 54: aster.workitem.v1.RecordSchemaType
-	(*RecordSchemaField)(nil),                                 // 55: aster.workitem.v1.RecordSchemaField
-	(*RecordSchemaWorkflow)(nil),                              // 56: aster.workitem.v1.RecordSchemaWorkflow
-	(*Link)(nil),                                              // 57: aster.workitem.v1.Link
-	(*ReplaceLink)(nil),                                       // 58: aster.workitem.v1.ReplaceLink
-	(*RecordRelatedViewQuery)(nil),                            // 59: aster.workitem.v1.RecordRelatedViewQuery
-	(*RecordRelatedViewColumn)(nil),                           // 60: aster.workitem.v1.RecordRelatedViewColumn
-	(*RecordRelatedViewPage)(nil),                             // 61: aster.workitem.v1.RecordRelatedViewPage
-	(*RecordRelatedViewPageFields)(nil),                       // 62: aster.workitem.v1.RecordRelatedViewPageFields
-	(*QueriedRecordRelatedViewPage)(nil),                      // 63: aster.workitem.v1.QueriedRecordRelatedViewPage
-	(*RecordRelatedTreeViewPage)(nil),                         // 64: aster.workitem.v1.RecordRelatedTreeViewPage
-	(*RecordRelatedViewItem)(nil),                             // 65: aster.workitem.v1.RecordRelatedViewItem
-	(*RecordRelatedViewAttachTarget)(nil),                     // 66: aster.workitem.v1.RecordRelatedViewAttachTarget
-	(*RecordLinkViewCreateOptions)(nil),                       // 67: aster.workitem.v1.RecordLinkViewCreateOptions
-	(*RecordRelatedViewAttachInput)(nil),                      // 68: aster.workitem.v1.RecordRelatedViewAttachInput
-	(*RecordRelatedViewAttachPreview)(nil),                    // 69: aster.workitem.v1.RecordRelatedViewAttachPreview
-	(*RecordRelatedViewAttachments)(nil),                      // 70: aster.workitem.v1.RecordRelatedViewAttachments
-	(*RecordLinkCandidatePage)(nil),                           // 71: aster.workitem.v1.RecordLinkCandidatePage
-	(*RecordLinkPage)(nil),                                    // 72: aster.workitem.v1.RecordLinkPage
-	(*RecordLinkItem)(nil),                                    // 73: aster.workitem.v1.RecordLinkItem
-	(*FileUploadInput)(nil),                                   // 74: aster.workitem.v1.FileUploadInput
-	(*FileUpload)(nil),                                        // 75: aster.workitem.v1.FileUpload
-	(*FileUploadBatchInput)(nil),                              // 76: aster.workitem.v1.FileUploadBatchInput
-	(*FileUploadBatchResult)(nil),                             // 77: aster.workitem.v1.FileUploadBatchResult
-	(*FilePartSigningInput)(nil),                              // 78: aster.workitem.v1.FilePartSigningInput
-	(*SignedFileParts)(nil),                                   // 79: aster.workitem.v1.SignedFileParts
-	(*FileCompletionInput)(nil),                               // 80: aster.workitem.v1.FileCompletionInput
-	(*WorkItemAttachmentDownload)(nil),                        // 81: aster.workitem.v1.WorkItemAttachmentDownload
-	(*FileSignedRequest)(nil),                                 // 82: aster.workitem.v1.FileSignedRequest
-	(*RecordBatchUpdateInput)(nil),                            // 83: aster.workitem.v1.RecordBatchUpdateInput
-	(*RecordBatchUpdateItem)(nil),                             // 84: aster.workitem.v1.RecordBatchUpdateItem
-	(*WorkItemBatchItem)(nil),                                 // 85: aster.workitem.v1.WorkItemBatchItem
-	(*WorkItemBatchResult)(nil),                               // 86: aster.workitem.v1.WorkItemBatchResult
-	(*RecordBatchFieldError)(nil),                             // 87: aster.workitem.v1.RecordBatchFieldError
-	(*RecordBatchUpdatePreview)(nil),                          // 88: aster.workitem.v1.RecordBatchUpdatePreview
-	(*RecordExportInput)(nil),                                 // 89: aster.workitem.v1.RecordExportInput
-	(*RecordQueryInput)(nil),                                  // 90: aster.workitem.v1.RecordQueryInput
-	(*CrossProjectRecordQueryInput)(nil),                      // 91: aster.workitem.v1.CrossProjectRecordQueryInput
-	(*CrossProjectRecordSort)(nil),                            // 92: aster.workitem.v1.CrossProjectRecordSort
-	(*CrossProjectRecordSharedCriteria)(nil),                  // 93: aster.workitem.v1.CrossProjectRecordSharedCriteria
-	(*CrossRecordProjectQuery)(nil),                           // 94: aster.workitem.v1.CrossRecordProjectQuery
-	(*CrossProjectRecordTypeQuery)(nil),                       // 95: aster.workitem.v1.CrossProjectRecordTypeQuery
-	(*CrossProjectRecordTypeMapping)(nil),                     // 96: aster.workitem.v1.CrossProjectRecordTypeMapping
-	(*CrossProjectRecordFieldMapping)(nil),                    // 97: aster.workitem.v1.CrossProjectRecordFieldMapping
-	(*CrossProjectRecordOptionMapping)(nil),                   // 98: aster.workitem.v1.CrossProjectRecordOptionMapping
-	(*CrossRecordProjectCriteria)(nil),                        // 99: aster.workitem.v1.CrossRecordProjectCriteria
-	(*CrossProjectRecordQueryPage)(nil),                       // 100: aster.workitem.v1.CrossProjectRecordQueryPage
-	(*RecordQueryPage)(nil),                                   // 101: aster.workitem.v1.RecordQueryPage
-	(*WorkItemSnapshot)(nil),                                  // 102: aster.workitem.v1.WorkItemSnapshot
-	(*RecordReviewIssue)(nil),                                 // 103: aster.workitem.v1.RecordReviewIssue
-	(*RecordReviewIssuePage)(nil),                             // 104: aster.workitem.v1.RecordReviewIssuePage
-	(*CreateRecord)(nil),                                      // 105: aster.workitem.v1.CreateRecord
-	(*CreateRecordInitialLink)(nil),                           // 106: aster.workitem.v1.CreateRecordInitialLink
-	(*UpdateRecord)(nil),                                      // 107: aster.workitem.v1.UpdateRecord
-	(*RecordImportColumn)(nil),                                // 108: aster.workitem.v1.RecordImportColumn
-	(*RecordImportColumnMappingInput)(nil),                    // 109: aster.workitem.v1.RecordImportColumnMappingInput
-	(*UpdateRecordImportMappingInput)(nil),                    // 110: aster.workitem.v1.UpdateRecordImportMappingInput
-	(*RecordImportRowError)(nil),                              // 111: aster.workitem.v1.RecordImportRowError
-	(*RecordImportSession)(nil),                               // 112: aster.workitem.v1.RecordImportSession
-	(*RecordImportPreviewResult)(nil),                         // 113: aster.workitem.v1.RecordImportPreviewResult
-	(*ApplyRecordImportInput)(nil),                            // 114: aster.workitem.v1.ApplyRecordImportInput
-	(*CrossSpaceLinkPage_ViewColumnsItemValue)(nil),           // 115: aster.workitem.v1.CrossSpaceLinkPage.ViewColumnsItemValue
-	(*RecordRollups_ItemsItemValue)(nil),                      // 116: aster.workitem.v1.RecordRollups.ItemsItemValue
-	(*RecordRollups_ItemsItemValue_ValueValue)(nil),           // 117: aster.workitem.v1.RecordRollups.ItemsItemValue.ValueValue
-	(*RecordRollups_ItemsItemValue_ValueValue_TodoValue)(nil), // 118: aster.workitem.v1.RecordRollups.ItemsItemValue.ValueValue.TodoValue
-	(*RecordForm_WorkflowsItemValue)(nil),                     // 119: aster.workitem.v1.RecordForm.WorkflowsItemValue
-	(*RecordForm_ConditionValuesEntryValueValue)(nil),         // 120: aster.workitem.v1.RecordForm.ConditionValuesEntryValueValue
-	(*RecordForm_RoleAppearanceOptionsItemValue)(nil),         // 121: aster.workitem.v1.RecordForm.RoleAppearanceOptionsItemValue
-	(*RecordForm_FieldsItemValue)(nil),                        // 122: aster.workitem.v1.RecordForm.FieldsItemValue
-	nil,                                                       // 123: aster.workitem.v1.RecordForm.ConditionValuesEntry
-	(*RecordForm_FieldsItemValue_Fields2Value)(nil),           // 124: aster.workitem.v1.RecordForm.FieldsItemValue.Fields2Value
-	(*RecordDetailLayout_TabsItemValue)(nil),                  // 125: aster.workitem.v1.RecordDetailLayout.TabsItemValue
-	(*RecordDetailRelatedView_ColumnsItemValue)(nil),          // 126: aster.workitem.v1.RecordDetailRelatedView.ColumnsItemValue
-	(*CreateRecordTaskTemplate_ExpectedTemplateIdValue)(nil),  // 127: aster.workitem.v1.CreateRecordTaskTemplate.ExpectedTemplateIdValue
-	(*QueriedRecordRelatedViewPage_Fields2Value)(nil),         // 128: aster.workitem.v1.QueriedRecordRelatedViewPage.Fields2Value
-	(*RecordRelatedTreeViewPage_Fields2Value)(nil),            // 129: aster.workitem.v1.RecordRelatedTreeViewPage.Fields2Value
-	nil, // 130: aster.workitem.v1.RecordRelatedViewItem.ValuesEntry
-	nil, // 131: aster.workitem.v1.RecordRelatedViewItem.DisplayValuesEntry
-	(*RecordLinkViewCreateOptions_WorkflowsItemValue)(nil),                 // 132: aster.workitem.v1.RecordLinkViewCreateOptions.WorkflowsItemValue
-	(*RecordLinkViewCreateOptions_InitialLinkValue)(nil),                   // 133: aster.workitem.v1.RecordLinkViewCreateOptions.InitialLinkValue
-	(*RecordRelatedViewAttachInput_LocalGuardValue)(nil),                   // 134: aster.workitem.v1.RecordRelatedViewAttachInput.LocalGuardValue
-	(*RecordRelatedViewAttachInput_CrossSpaceGuardValue)(nil),              // 135: aster.workitem.v1.RecordRelatedViewAttachInput.CrossSpaceGuardValue
-	(*RecordRelatedViewAttachPreview_ItemsItemValue)(nil),                  // 136: aster.workitem.v1.RecordRelatedViewAttachPreview.ItemsItemValue
-	(*RecordRelatedViewAttachPreview_ItemsItemValue_ChangesItemValue)(nil), // 137: aster.workitem.v1.RecordRelatedViewAttachPreview.ItemsItemValue.ChangesItemValue
-	(*RecordRelatedViewAttachments_ItemsItemValue)(nil),                    // 138: aster.workitem.v1.RecordRelatedViewAttachments.ItemsItemValue
-	(*RecordLinkCandidatePage_ItemsItemValue)(nil),                         // 139: aster.workitem.v1.RecordLinkCandidatePage.ItemsItemValue
-	(*RecordLinkPage_ViewColumnsItemValue)(nil),                            // 140: aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue
-	(*RecordLinkPage_ViewColumnsItemValue_FieldValue)(nil),                 // 141: aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.FieldValue
-	(*RecordLinkItem_RecordValue)(nil),                                     // 142: aster.workitem.v1.RecordLinkItem.RecordValue
-	nil,                                                                    // 143: aster.workitem.v1.RecordLinkItem.RecordValue.ValuesEntry
-	(*FileUpload_PartsItemValue)(nil),                                      // 144: aster.workitem.v1.FileUpload.PartsItemValue
-	(*FileUploadBatchInput_ItemsItemValue)(nil),                            // 145: aster.workitem.v1.FileUploadBatchInput.ItemsItemValue
-	(*FileUploadBatchResult_ItemsItemValue)(nil),                           // 146: aster.workitem.v1.FileUploadBatchResult.ItemsItemValue
-	(*FilePartSigningInput_PartsItemValue)(nil),                            // 147: aster.workitem.v1.FilePartSigningInput.PartsItemValue
-	(*SignedFileParts_PartsItemValue)(nil),                                 // 148: aster.workitem.v1.SignedFileParts.PartsItemValue
-	(*FileCompletionInput_PartsItemValue)(nil),                             // 149: aster.workitem.v1.FileCompletionInput.PartsItemValue
-	nil, // 150: aster.workitem.v1.FileSignedRequest.HeadersEntry
-	nil, // 151: aster.workitem.v1.RecordBatchUpdateInput.ValuesEntry
-	nil, // 152: aster.workitem.v1.RecordBatchUpdateItem.ValuesEntry
-	(*RecordBatchUpdatePreview_ItemsItemValue)(nil),                 // 153: aster.workitem.v1.RecordBatchUpdatePreview.ItemsItemValue
-	(*RecordExportInput_QueryValue)(nil),                            // 154: aster.workitem.v1.RecordExportInput.QueryValue
-	(*CrossProjectRecordTypeQuery_QueryValue)(nil),                  // 155: aster.workitem.v1.CrossProjectRecordTypeQuery.QueryValue
-	(*CrossProjectRecordQueryPage_ItemsItemValue)(nil),              // 156: aster.workitem.v1.CrossProjectRecordQueryPage.ItemsItemValue
-	(*CrossProjectRecordQueryPage_ProjectRevisionsItemValue)(nil),   // 157: aster.workitem.v1.CrossProjectRecordQueryPage.ProjectRevisionsItemValue
-	(*CrossProjectRecordQueryPage_ItemsItemValue_Fields2Value)(nil), // 158: aster.workitem.v1.CrossProjectRecordQueryPage.ItemsItemValue.Fields2Value
-	(*WorkItemSnapshot_Fields2Value)(nil),                           // 159: aster.workitem.v1.WorkItemSnapshot.Fields2Value
-	(*CreateRecord_CrossSpaceFieldValuesEntryValueValue)(nil),       // 160: aster.workitem.v1.CreateRecord.CrossSpaceFieldValuesEntryValueValue
-	nil,                                      // 161: aster.workitem.v1.CreateRecord.ValuesEntry
-	nil,                                      // 162: aster.workitem.v1.CreateRecord.CrossSpaceFieldValuesEntry
-	(*UpdateRecord_BusinessLineIdValue)(nil), // 163: aster.workitem.v1.UpdateRecord.BusinessLineIdValue
-	nil,                                      // 164: aster.workitem.v1.UpdateRecord.TransitionValuesEntry
-	nil,                                      // 165: aster.workitem.v1.UpdateRecord.ValuesEntry
-	(*v1.Id)(nil),                            // 166: aster.common.v1.Id
-	(*v1.WorkflowSelectionRules)(nil),        // 167: aster.common.v1.WorkflowSelectionRules
-	(*v1.RoleDefaultRules)(nil),              // 168: aster.common.v1.RoleDefaultRules
-	(*v1.RoleDefaultBusinessLineModes)(nil),  // 169: aster.common.v1.RoleDefaultBusinessLineModes
-	(*v1.RoleAppearancePolicies)(nil),        // 170: aster.common.v1.RoleAppearancePolicies
-	(*v1.ProjectRoleDefinition)(nil),         // 171: aster.common.v1.ProjectRoleDefinition
-	(*v1.ProjectFormCondition)(nil),          // 172: aster.common.v1.ProjectFormCondition
-	(*v1.BusinessLine)(nil),                  // 173: aster.common.v1.BusinessLine
-	(*v1.TaskScheduleDirection)(nil),         // 174: aster.common.v1.TaskScheduleDirection
-	(*v1.TaskTemplateItemAssignments)(nil),   // 175: aster.common.v1.TaskTemplateItemAssignments
-	(*v1.TaskTemplateItemValues)(nil),        // 176: aster.common.v1.TaskTemplateItemValues
-	(*v1.Relation)(nil),                      // 177: aster.common.v1.Relation
-	(*v1.WorkTimeTrackingMode)(nil),          // 178: aster.common.v1.WorkTimeTrackingMode
-	(*v1.WorkItemOverallSchedule)(nil),       // 179: aster.common.v1.WorkItemOverallSchedule
-	(*v1.TerminationReason)(nil),             // 180: aster.common.v1.TerminationReason
-	(*v1.SprintSettings)(nil),                // 181: aster.common.v1.SprintSettings
-	(*v1.FieldHelpLinks)(nil),                // 182: aster.common.v1.FieldHelpLinks
-	(*v1.FieldKind)(nil),                     // 183: aster.common.v1.FieldKind
-	(*v1.FieldOption)(nil),                   // 184: aster.common.v1.FieldOption
-	(*v1.CompoundFieldChildren)(nil),         // 185: aster.common.v1.CompoundFieldChildren
-	(*v1.CompoundFieldLayout)(nil),           // 186: aster.common.v1.CompoundFieldLayout
-	(*v1.FieldFormula)(nil),                  // 187: aster.common.v1.FieldFormula
-	(*v1.NumberFormat)(nil),                  // 188: aster.common.v1.NumberFormat
-	(*v1.WorkflowStatus)(nil),                // 189: aster.common.v1.WorkflowStatus
-	(*v1.RecordRelatedViewColumnFilter)(nil), // 190: aster.common.v1.RecordRelatedViewColumnFilter
-	(*v1.Schedule)(nil),                      // 191: aster.common.v1.Schedule
-	(*v1.WorkItemId)(nil),                    // 192: aster.common.v1.WorkItemId
-	(*v1.BusinessLineFilter)(nil),            // 193: aster.common.v1.BusinessLineFilter
-	(*v1.RecordQueryFilter)(nil),             // 194: aster.common.v1.RecordQueryFilter
-	(*v1.RecordQuerySort)(nil),               // 195: aster.common.v1.RecordQuerySort
-	(*v1.RecordQueryFormulaSort)(nil),        // 196: aster.common.v1.RecordQueryFormulaSort
-	(*v1.RecordQueryFieldSort)(nil),          // 197: aster.common.v1.RecordQueryFieldSort
-	(*v1.CrossSpaceRelatedViewFilter)(nil),   // 198: aster.common.v1.CrossSpaceRelatedViewFilter
-	(*v1.WorkItemQuerySnapshot)(nil),         // 199: aster.common.v1.WorkItemQuerySnapshot
-	(*v1.RecordFields)(nil),                  // 200: aster.common.v1.RecordFields
-	(*v1.RecordStatus)(nil),                  // 201: aster.common.v1.RecordStatus
-	(*v1.RecordRoleAssignments)(nil),         // 202: aster.common.v1.RecordRoleAssignments
-	(*v1.RoleAppearanceOverrides)(nil),       // 203: aster.common.v1.RoleAppearanceOverrides
-	(structpb.NullValue)(0),                  // 204: google.protobuf.NullValue
-	(*v1.Field)(nil),                         // 205: aster.common.v1.Field
-	(*v1.FieldValue)(nil),                    // 206: aster.common.v1.FieldValue
-	(*v1.ProjectDetailLayoutGroup)(nil),      // 207: aster.common.v1.ProjectDetailLayoutGroup
-	(*v1.RecordTreePage)(nil),                // 208: aster.common.v1.RecordTreePage
-	(*structpb.Value)(nil),                   // 209: google.protobuf.Value
-	(*v1.NullableFieldValue)(nil),            // 210: aster.common.v1.NullableFieldValue
-	(*v1.Error)(nil),                         // 211: aster.common.v1.Error
+	(RecordImportSession_ModeKind)(0),                         // 28: aster.workitem.v1.RecordImportSession.ModeKind
+	(*CrossSpaceFieldBindingsRevision)(nil),                   // 29: aster.workitem.v1.CrossSpaceFieldBindingsRevision
+	(*FileUploadId)(nil),                                      // 30: aster.workitem.v1.FileUploadId
+	(*FileSHA256)(nil),                                        // 31: aster.workitem.v1.FileSHA256
+	(*CrossSpaceRelationEndpoint)(nil),                        // 32: aster.workitem.v1.CrossSpaceRelationEndpoint
+	(*CrossSpaceRelationFields)(nil),                          // 33: aster.workitem.v1.CrossSpaceRelationFields
+	(*CrossSpaceRelation)(nil),                                // 34: aster.workitem.v1.CrossSpaceRelation
+	(*CrossSpaceRecordEndpoint)(nil),                          // 35: aster.workitem.v1.CrossSpaceRecordEndpoint
+	(*CrossSpaceRecordLink)(nil),                              // 36: aster.workitem.v1.CrossSpaceRecordLink
+	(*CrossSpaceLinkPage)(nil),                                // 37: aster.workitem.v1.CrossSpaceLinkPage
+	(*CrossSpaceCandidatePage)(nil),                           // 38: aster.workitem.v1.CrossSpaceCandidatePage
+	(*RecordRollups)(nil),                                     // 39: aster.workitem.v1.RecordRollups
+	(*ProjectRoleDefaultBinding)(nil),                         // 40: aster.workitem.v1.ProjectRoleDefaultBinding
+	(*CrossSpaceFieldLinkGuard)(nil),                          // 41: aster.workitem.v1.CrossSpaceFieldLinkGuard
+	(*CrossSpaceRelatedViewGuard)(nil),                        // 42: aster.workitem.v1.CrossSpaceRelatedViewGuard
+	(*CrossSpaceFieldTarget)(nil),                             // 43: aster.workitem.v1.CrossSpaceFieldTarget
+	(*CrossSpaceRelatedViewCreateOptions)(nil),                // 44: aster.workitem.v1.CrossSpaceRelatedViewCreateOptions
+	(*CrossSpaceRelatedViewCreateOption)(nil),                 // 45: aster.workitem.v1.CrossSpaceRelatedViewCreateOption
+	(*CreateRecordCrossSpaceRelatedView)(nil),                 // 46: aster.workitem.v1.CreateRecordCrossSpaceRelatedView
+	(*RecordCrossSpaceField)(nil),                             // 47: aster.workitem.v1.RecordCrossSpaceField
+	(*RecordForm)(nil),                                        // 48: aster.workitem.v1.RecordForm
+	(*RecordDetailLayout)(nil),                                // 49: aster.workitem.v1.RecordDetailLayout
+	(*RecordDetailRelatedView)(nil),                           // 50: aster.workitem.v1.RecordDetailRelatedView
+	(*RecordDetailRelatedViewSource)(nil),                     // 51: aster.workitem.v1.RecordDetailRelatedViewSource
+	(*RecordBusinessLineCreateForm)(nil),                      // 52: aster.workitem.v1.RecordBusinessLineCreateForm
+	(*CreateRecordTaskTemplate)(nil),                          // 53: aster.workitem.v1.CreateRecordTaskTemplate
+	(*ProjectRecordSchema)(nil),                               // 54: aster.workitem.v1.ProjectRecordSchema
+	(*RecordSchemaType)(nil),                                  // 55: aster.workitem.v1.RecordSchemaType
+	(*RecordSchemaField)(nil),                                 // 56: aster.workitem.v1.RecordSchemaField
+	(*RecordSchemaWorkflow)(nil),                              // 57: aster.workitem.v1.RecordSchemaWorkflow
+	(*Link)(nil),                                              // 58: aster.workitem.v1.Link
+	(*ReplaceLink)(nil),                                       // 59: aster.workitem.v1.ReplaceLink
+	(*RecordRelatedViewQuery)(nil),                            // 60: aster.workitem.v1.RecordRelatedViewQuery
+	(*RecordRelatedViewColumn)(nil),                           // 61: aster.workitem.v1.RecordRelatedViewColumn
+	(*RecordRelatedViewPage)(nil),                             // 62: aster.workitem.v1.RecordRelatedViewPage
+	(*RecordRelatedViewPageFields)(nil),                       // 63: aster.workitem.v1.RecordRelatedViewPageFields
+	(*QueriedRecordRelatedViewPage)(nil),                      // 64: aster.workitem.v1.QueriedRecordRelatedViewPage
+	(*RecordRelatedTreeViewPage)(nil),                         // 65: aster.workitem.v1.RecordRelatedTreeViewPage
+	(*RecordRelatedViewItem)(nil),                             // 66: aster.workitem.v1.RecordRelatedViewItem
+	(*RecordRelatedViewAttachTarget)(nil),                     // 67: aster.workitem.v1.RecordRelatedViewAttachTarget
+	(*RecordLinkViewCreateOptions)(nil),                       // 68: aster.workitem.v1.RecordLinkViewCreateOptions
+	(*RecordRelatedViewAttachInput)(nil),                      // 69: aster.workitem.v1.RecordRelatedViewAttachInput
+	(*RecordRelatedViewAttachPreview)(nil),                    // 70: aster.workitem.v1.RecordRelatedViewAttachPreview
+	(*RecordRelatedViewAttachments)(nil),                      // 71: aster.workitem.v1.RecordRelatedViewAttachments
+	(*RecordLinkCandidatePage)(nil),                           // 72: aster.workitem.v1.RecordLinkCandidatePage
+	(*RecordLinkPage)(nil),                                    // 73: aster.workitem.v1.RecordLinkPage
+	(*RecordLinkItem)(nil),                                    // 74: aster.workitem.v1.RecordLinkItem
+	(*FileUploadInput)(nil),                                   // 75: aster.workitem.v1.FileUploadInput
+	(*FileUpload)(nil),                                        // 76: aster.workitem.v1.FileUpload
+	(*FileUploadBatchInput)(nil),                              // 77: aster.workitem.v1.FileUploadBatchInput
+	(*FileUploadBatchResult)(nil),                             // 78: aster.workitem.v1.FileUploadBatchResult
+	(*FilePartSigningInput)(nil),                              // 79: aster.workitem.v1.FilePartSigningInput
+	(*SignedFileParts)(nil),                                   // 80: aster.workitem.v1.SignedFileParts
+	(*FileCompletionInput)(nil),                               // 81: aster.workitem.v1.FileCompletionInput
+	(*WorkItemAttachmentDownload)(nil),                        // 82: aster.workitem.v1.WorkItemAttachmentDownload
+	(*FileSignedRequest)(nil),                                 // 83: aster.workitem.v1.FileSignedRequest
+	(*RecordBatchUpdateInput)(nil),                            // 84: aster.workitem.v1.RecordBatchUpdateInput
+	(*RecordBatchUpdateItem)(nil),                             // 85: aster.workitem.v1.RecordBatchUpdateItem
+	(*WorkItemBatchItem)(nil),                                 // 86: aster.workitem.v1.WorkItemBatchItem
+	(*WorkItemBatchResult)(nil),                               // 87: aster.workitem.v1.WorkItemBatchResult
+	(*RecordBatchFieldError)(nil),                             // 88: aster.workitem.v1.RecordBatchFieldError
+	(*RecordBatchUpdatePreview)(nil),                          // 89: aster.workitem.v1.RecordBatchUpdatePreview
+	(*RecordExportInput)(nil),                                 // 90: aster.workitem.v1.RecordExportInput
+	(*RecordQueryInput)(nil),                                  // 91: aster.workitem.v1.RecordQueryInput
+	(*CrossProjectRecordQueryInput)(nil),                      // 92: aster.workitem.v1.CrossProjectRecordQueryInput
+	(*CrossProjectRecordSort)(nil),                            // 93: aster.workitem.v1.CrossProjectRecordSort
+	(*CrossProjectRecordSharedCriteria)(nil),                  // 94: aster.workitem.v1.CrossProjectRecordSharedCriteria
+	(*CrossRecordProjectQuery)(nil),                           // 95: aster.workitem.v1.CrossRecordProjectQuery
+	(*CrossProjectRecordTypeQuery)(nil),                       // 96: aster.workitem.v1.CrossProjectRecordTypeQuery
+	(*CrossProjectRecordTypeMapping)(nil),                     // 97: aster.workitem.v1.CrossProjectRecordTypeMapping
+	(*CrossProjectRecordFieldMapping)(nil),                    // 98: aster.workitem.v1.CrossProjectRecordFieldMapping
+	(*CrossProjectRecordOptionMapping)(nil),                   // 99: aster.workitem.v1.CrossProjectRecordOptionMapping
+	(*CrossRecordProjectCriteria)(nil),                        // 100: aster.workitem.v1.CrossRecordProjectCriteria
+	(*CrossProjectRecordQueryPage)(nil),                       // 101: aster.workitem.v1.CrossProjectRecordQueryPage
+	(*RecordQueryPage)(nil),                                   // 102: aster.workitem.v1.RecordQueryPage
+	(*WorkItemSnapshot)(nil),                                  // 103: aster.workitem.v1.WorkItemSnapshot
+	(*RecordReviewIssue)(nil),                                 // 104: aster.workitem.v1.RecordReviewIssue
+	(*RecordReviewIssuePage)(nil),                             // 105: aster.workitem.v1.RecordReviewIssuePage
+	(*CreateRecord)(nil),                                      // 106: aster.workitem.v1.CreateRecord
+	(*CreateRecordInitialLink)(nil),                           // 107: aster.workitem.v1.CreateRecordInitialLink
+	(*UpdateRecord)(nil),                                      // 108: aster.workitem.v1.UpdateRecord
+	(*RecordImportColumn)(nil),                                // 109: aster.workitem.v1.RecordImportColumn
+	(*RecordImportColumnMappingInput)(nil),                    // 110: aster.workitem.v1.RecordImportColumnMappingInput
+	(*UpdateRecordImportMappingInput)(nil),                    // 111: aster.workitem.v1.UpdateRecordImportMappingInput
+	(*RecordImportRowError)(nil),                              // 112: aster.workitem.v1.RecordImportRowError
+	(*RecordImportSession)(nil),                               // 113: aster.workitem.v1.RecordImportSession
+	(*RecordImportPreviewResult)(nil),                         // 114: aster.workitem.v1.RecordImportPreviewResult
+	(*ApplyRecordImportInput)(nil),                            // 115: aster.workitem.v1.ApplyRecordImportInput
+	(*CrossSpaceLinkPage_ViewColumnsItemValue)(nil),           // 116: aster.workitem.v1.CrossSpaceLinkPage.ViewColumnsItemValue
+	(*RecordRollups_ItemsItemValue)(nil),                      // 117: aster.workitem.v1.RecordRollups.ItemsItemValue
+	(*RecordRollups_ItemsItemValue_ValueValue)(nil),           // 118: aster.workitem.v1.RecordRollups.ItemsItemValue.ValueValue
+	(*RecordRollups_ItemsItemValue_ValueValue_TodoValue)(nil), // 119: aster.workitem.v1.RecordRollups.ItemsItemValue.ValueValue.TodoValue
+	(*RecordForm_WorkflowsItemValue)(nil),                     // 120: aster.workitem.v1.RecordForm.WorkflowsItemValue
+	(*RecordForm_ConditionValuesEntryValueValue)(nil),         // 121: aster.workitem.v1.RecordForm.ConditionValuesEntryValueValue
+	(*RecordForm_RoleAppearanceOptionsItemValue)(nil),         // 122: aster.workitem.v1.RecordForm.RoleAppearanceOptionsItemValue
+	(*RecordForm_FieldsItemValue)(nil),                        // 123: aster.workitem.v1.RecordForm.FieldsItemValue
+	nil,                                                       // 124: aster.workitem.v1.RecordForm.ConditionValuesEntry
+	(*RecordForm_FieldsItemValue_Fields2Value)(nil),           // 125: aster.workitem.v1.RecordForm.FieldsItemValue.Fields2Value
+	(*RecordDetailLayout_TabsItemValue)(nil),                  // 126: aster.workitem.v1.RecordDetailLayout.TabsItemValue
+	(*RecordDetailRelatedView_ColumnsItemValue)(nil),          // 127: aster.workitem.v1.RecordDetailRelatedView.ColumnsItemValue
+	(*CreateRecordTaskTemplate_ExpectedTemplateIdValue)(nil),  // 128: aster.workitem.v1.CreateRecordTaskTemplate.ExpectedTemplateIdValue
+	(*QueriedRecordRelatedViewPage_Fields2Value)(nil),         // 129: aster.workitem.v1.QueriedRecordRelatedViewPage.Fields2Value
+	(*RecordRelatedTreeViewPage_Fields2Value)(nil),            // 130: aster.workitem.v1.RecordRelatedTreeViewPage.Fields2Value
+	nil, // 131: aster.workitem.v1.RecordRelatedViewItem.ValuesEntry
+	nil, // 132: aster.workitem.v1.RecordRelatedViewItem.DisplayValuesEntry
+	(*RecordLinkViewCreateOptions_WorkflowsItemValue)(nil),                 // 133: aster.workitem.v1.RecordLinkViewCreateOptions.WorkflowsItemValue
+	(*RecordLinkViewCreateOptions_InitialLinkValue)(nil),                   // 134: aster.workitem.v1.RecordLinkViewCreateOptions.InitialLinkValue
+	(*RecordRelatedViewAttachInput_LocalGuardValue)(nil),                   // 135: aster.workitem.v1.RecordRelatedViewAttachInput.LocalGuardValue
+	(*RecordRelatedViewAttachInput_CrossSpaceGuardValue)(nil),              // 136: aster.workitem.v1.RecordRelatedViewAttachInput.CrossSpaceGuardValue
+	(*RecordRelatedViewAttachPreview_ItemsItemValue)(nil),                  // 137: aster.workitem.v1.RecordRelatedViewAttachPreview.ItemsItemValue
+	(*RecordRelatedViewAttachPreview_ItemsItemValue_ChangesItemValue)(nil), // 138: aster.workitem.v1.RecordRelatedViewAttachPreview.ItemsItemValue.ChangesItemValue
+	(*RecordRelatedViewAttachments_ItemsItemValue)(nil),                    // 139: aster.workitem.v1.RecordRelatedViewAttachments.ItemsItemValue
+	(*RecordLinkCandidatePage_ItemsItemValue)(nil),                         // 140: aster.workitem.v1.RecordLinkCandidatePage.ItemsItemValue
+	(*RecordLinkPage_ViewColumnsItemValue)(nil),                            // 141: aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue
+	(*RecordLinkPage_ViewColumnsItemValue_FieldValue)(nil),                 // 142: aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.FieldValue
+	(*RecordLinkItem_RecordValue)(nil),                                     // 143: aster.workitem.v1.RecordLinkItem.RecordValue
+	nil,                                                                    // 144: aster.workitem.v1.RecordLinkItem.RecordValue.ValuesEntry
+	(*FileUpload_PartsItemValue)(nil),                                      // 145: aster.workitem.v1.FileUpload.PartsItemValue
+	(*FileUploadBatchInput_ItemsItemValue)(nil),                            // 146: aster.workitem.v1.FileUploadBatchInput.ItemsItemValue
+	(*FileUploadBatchResult_ItemsItemValue)(nil),                           // 147: aster.workitem.v1.FileUploadBatchResult.ItemsItemValue
+	(*FilePartSigningInput_PartsItemValue)(nil),                            // 148: aster.workitem.v1.FilePartSigningInput.PartsItemValue
+	(*SignedFileParts_PartsItemValue)(nil),                                 // 149: aster.workitem.v1.SignedFileParts.PartsItemValue
+	(*FileCompletionInput_PartsItemValue)(nil),                             // 150: aster.workitem.v1.FileCompletionInput.PartsItemValue
+	nil, // 151: aster.workitem.v1.FileSignedRequest.HeadersEntry
+	nil, // 152: aster.workitem.v1.RecordBatchUpdateInput.ValuesEntry
+	nil, // 153: aster.workitem.v1.RecordBatchUpdateItem.ValuesEntry
+	(*RecordBatchUpdatePreview_ItemsItemValue)(nil),                 // 154: aster.workitem.v1.RecordBatchUpdatePreview.ItemsItemValue
+	(*RecordExportInput_QueryValue)(nil),                            // 155: aster.workitem.v1.RecordExportInput.QueryValue
+	(*CrossProjectRecordTypeQuery_QueryValue)(nil),                  // 156: aster.workitem.v1.CrossProjectRecordTypeQuery.QueryValue
+	(*CrossProjectRecordQueryPage_ItemsItemValue)(nil),              // 157: aster.workitem.v1.CrossProjectRecordQueryPage.ItemsItemValue
+	(*CrossProjectRecordQueryPage_ProjectRevisionsItemValue)(nil),   // 158: aster.workitem.v1.CrossProjectRecordQueryPage.ProjectRevisionsItemValue
+	(*CrossProjectRecordQueryPage_ItemsItemValue_Fields2Value)(nil), // 159: aster.workitem.v1.CrossProjectRecordQueryPage.ItemsItemValue.Fields2Value
+	(*WorkItemSnapshot_Fields2Value)(nil),                           // 160: aster.workitem.v1.WorkItemSnapshot.Fields2Value
+	(*CreateRecord_CrossSpaceFieldValuesEntryValueValue)(nil),       // 161: aster.workitem.v1.CreateRecord.CrossSpaceFieldValuesEntryValueValue
+	nil,                                      // 162: aster.workitem.v1.CreateRecord.ValuesEntry
+	nil,                                      // 163: aster.workitem.v1.CreateRecord.CrossSpaceFieldValuesEntry
+	(*UpdateRecord_BusinessLineIdValue)(nil), // 164: aster.workitem.v1.UpdateRecord.BusinessLineIdValue
+	nil,                                      // 165: aster.workitem.v1.UpdateRecord.TransitionValuesEntry
+	nil,                                      // 166: aster.workitem.v1.UpdateRecord.ValuesEntry
+	(*v1.Id)(nil),                            // 167: aster.common.v1.Id
+	(*v1.WorkflowSelectionRules)(nil),        // 168: aster.common.v1.WorkflowSelectionRules
+	(*v1.RoleDefaultRules)(nil),              // 169: aster.common.v1.RoleDefaultRules
+	(*v1.RoleDefaultBusinessLineModes)(nil),  // 170: aster.common.v1.RoleDefaultBusinessLineModes
+	(*v1.RoleAppearancePolicies)(nil),        // 171: aster.common.v1.RoleAppearancePolicies
+	(*v1.ProjectRoleDefinition)(nil),         // 172: aster.common.v1.ProjectRoleDefinition
+	(*v1.ProjectFormCondition)(nil),          // 173: aster.common.v1.ProjectFormCondition
+	(*v1.BusinessLine)(nil),                  // 174: aster.common.v1.BusinessLine
+	(*v1.TaskScheduleDirection)(nil),         // 175: aster.common.v1.TaskScheduleDirection
+	(*v1.TaskTemplateItemAssignments)(nil),   // 176: aster.common.v1.TaskTemplateItemAssignments
+	(*v1.TaskTemplateItemValues)(nil),        // 177: aster.common.v1.TaskTemplateItemValues
+	(*v1.Relation)(nil),                      // 178: aster.common.v1.Relation
+	(*v1.WorkTimeTrackingMode)(nil),          // 179: aster.common.v1.WorkTimeTrackingMode
+	(*v1.WorkItemOverallSchedule)(nil),       // 180: aster.common.v1.WorkItemOverallSchedule
+	(*v1.TerminationReason)(nil),             // 181: aster.common.v1.TerminationReason
+	(*v1.SprintSettings)(nil),                // 182: aster.common.v1.SprintSettings
+	(*v1.FieldHelpLinks)(nil),                // 183: aster.common.v1.FieldHelpLinks
+	(*v1.FieldKind)(nil),                     // 184: aster.common.v1.FieldKind
+	(*v1.FieldOption)(nil),                   // 185: aster.common.v1.FieldOption
+	(*v1.CompoundFieldChildren)(nil),         // 186: aster.common.v1.CompoundFieldChildren
+	(*v1.CompoundFieldLayout)(nil),           // 187: aster.common.v1.CompoundFieldLayout
+	(*v1.FieldFormula)(nil),                  // 188: aster.common.v1.FieldFormula
+	(*v1.NumberFormat)(nil),                  // 189: aster.common.v1.NumberFormat
+	(*v1.WorkflowStatus)(nil),                // 190: aster.common.v1.WorkflowStatus
+	(*v1.RecordRelatedViewColumnFilter)(nil), // 191: aster.common.v1.RecordRelatedViewColumnFilter
+	(*v1.Schedule)(nil),                      // 192: aster.common.v1.Schedule
+	(*v1.WorkItemId)(nil),                    // 193: aster.common.v1.WorkItemId
+	(*v1.BusinessLineFilter)(nil),            // 194: aster.common.v1.BusinessLineFilter
+	(*v1.RecordQueryFilter)(nil),             // 195: aster.common.v1.RecordQueryFilter
+	(*v1.RecordQuerySort)(nil),               // 196: aster.common.v1.RecordQuerySort
+	(*v1.RecordQueryFormulaSort)(nil),        // 197: aster.common.v1.RecordQueryFormulaSort
+	(*v1.RecordQueryFieldSort)(nil),          // 198: aster.common.v1.RecordQueryFieldSort
+	(*v1.CrossSpaceRelatedViewFilter)(nil),   // 199: aster.common.v1.CrossSpaceRelatedViewFilter
+	(*v1.WorkItemQuerySnapshot)(nil),         // 200: aster.common.v1.WorkItemQuerySnapshot
+	(*v1.RecordFields)(nil),                  // 201: aster.common.v1.RecordFields
+	(*v1.RecordStatus)(nil),                  // 202: aster.common.v1.RecordStatus
+	(*v1.RecordRoleAssignments)(nil),         // 203: aster.common.v1.RecordRoleAssignments
+	(*v1.RoleAppearanceOverrides)(nil),       // 204: aster.common.v1.RoleAppearanceOverrides
+	(structpb.NullValue)(0),                  // 205: google.protobuf.NullValue
+	(*v1.Field)(nil),                         // 206: aster.common.v1.Field
+	(*v1.FieldValue)(nil),                    // 207: aster.common.v1.FieldValue
+	(*v1.ProjectDetailLayoutGroup)(nil),      // 208: aster.common.v1.ProjectDetailLayoutGroup
+	(*v1.RecordTreePage)(nil),                // 209: aster.common.v1.RecordTreePage
+	(*structpb.Value)(nil),                   // 210: google.protobuf.Value
+	(*v1.NullableFieldValue)(nil),            // 211: aster.common.v1.NullableFieldValue
+	(*v1.Error)(nil),                         // 212: aster.common.v1.Error
 }
 var file_common_workitem_v1_models_proto_depIdxs = []int32{
-	166, // 0: aster.workitem.v1.CrossSpaceRelationEndpoint.workflowIds:type_name -> aster.common.v1.Id
-	31,  // 1: aster.workitem.v1.CrossSpaceRelationFields.source:type_name -> aster.workitem.v1.CrossSpaceRelationEndpoint
-	31,  // 2: aster.workitem.v1.CrossSpaceRelationFields.target:type_name -> aster.workitem.v1.CrossSpaceRelationEndpoint
-	32,  // 3: aster.workitem.v1.CrossSpaceRelation.crossSpaceRelationFields:type_name -> aster.workitem.v1.CrossSpaceRelationFields
+	167, // 0: aster.workitem.v1.CrossSpaceRelationEndpoint.workflowIds:type_name -> aster.common.v1.Id
+	32,  // 1: aster.workitem.v1.CrossSpaceRelationFields.source:type_name -> aster.workitem.v1.CrossSpaceRelationEndpoint
+	32,  // 2: aster.workitem.v1.CrossSpaceRelationFields.target:type_name -> aster.workitem.v1.CrossSpaceRelationEndpoint
+	33,  // 3: aster.workitem.v1.CrossSpaceRelation.crossSpaceRelationFields:type_name -> aster.workitem.v1.CrossSpaceRelationFields
 	0,   // 4: aster.workitem.v1.CrossSpaceRelation.state:type_name -> aster.workitem.v1.CrossSpaceRelation.StateKind
-	166, // 5: aster.workitem.v1.CrossSpaceRecordEndpoint.pathSourceRelationIds:type_name -> aster.common.v1.Id
+	167, // 5: aster.workitem.v1.CrossSpaceRecordEndpoint.pathSourceRelationIds:type_name -> aster.common.v1.Id
 	1,   // 6: aster.workitem.v1.CrossSpaceRecordLink.direction:type_name -> aster.workitem.v1.CrossSpaceRecordLink.DirectionKind
-	34,  // 7: aster.workitem.v1.CrossSpaceRecordLink.record:type_name -> aster.workitem.v1.CrossSpaceRecordEndpoint
-	35,  // 8: aster.workitem.v1.CrossSpaceLinkPage.items:type_name -> aster.workitem.v1.CrossSpaceRecordLink
-	33,  // 9: aster.workitem.v1.CrossSpaceLinkPage.relations:type_name -> aster.workitem.v1.CrossSpaceRelation
-	115, // 10: aster.workitem.v1.CrossSpaceLinkPage.viewColumns:type_name -> aster.workitem.v1.CrossSpaceLinkPage.ViewColumnsItemValue
-	34,  // 11: aster.workitem.v1.CrossSpaceCandidatePage.items:type_name -> aster.workitem.v1.CrossSpaceRecordEndpoint
-	41,  // 12: aster.workitem.v1.CrossSpaceCandidatePage.viewGuard:type_name -> aster.workitem.v1.CrossSpaceRelatedViewGuard
-	116, // 13: aster.workitem.v1.RecordRollups.items:type_name -> aster.workitem.v1.RecordRollups.ItemsItemValue
-	166, // 14: aster.workitem.v1.ProjectRoleDefaultBinding.memberIds:type_name -> aster.common.v1.Id
-	44,  // 15: aster.workitem.v1.CrossSpaceRelatedViewCreateOptions.items:type_name -> aster.workitem.v1.CrossSpaceRelatedViewCreateOption
-	41,  // 16: aster.workitem.v1.CrossSpaceRelatedViewCreateOptions.guard:type_name -> aster.workitem.v1.CrossSpaceRelatedViewGuard
-	166, // 17: aster.workitem.v1.CrossSpaceRelatedViewCreateOption.workflowIds:type_name -> aster.common.v1.Id
-	166, // 18: aster.workitem.v1.CrossSpaceRelatedViewCreateOption.linkedFieldIds:type_name -> aster.common.v1.Id
-	166, // 19: aster.workitem.v1.CrossSpaceRelatedViewCreateOption.implicitFieldIds:type_name -> aster.common.v1.Id
-	166, // 20: aster.workitem.v1.RecordCrossSpaceField.workflowIds:type_name -> aster.common.v1.Id
+	35,  // 7: aster.workitem.v1.CrossSpaceRecordLink.record:type_name -> aster.workitem.v1.CrossSpaceRecordEndpoint
+	36,  // 8: aster.workitem.v1.CrossSpaceLinkPage.items:type_name -> aster.workitem.v1.CrossSpaceRecordLink
+	34,  // 9: aster.workitem.v1.CrossSpaceLinkPage.relations:type_name -> aster.workitem.v1.CrossSpaceRelation
+	116, // 10: aster.workitem.v1.CrossSpaceLinkPage.viewColumns:type_name -> aster.workitem.v1.CrossSpaceLinkPage.ViewColumnsItemValue
+	35,  // 11: aster.workitem.v1.CrossSpaceCandidatePage.items:type_name -> aster.workitem.v1.CrossSpaceRecordEndpoint
+	42,  // 12: aster.workitem.v1.CrossSpaceCandidatePage.viewGuard:type_name -> aster.workitem.v1.CrossSpaceRelatedViewGuard
+	117, // 13: aster.workitem.v1.RecordRollups.items:type_name -> aster.workitem.v1.RecordRollups.ItemsItemValue
+	167, // 14: aster.workitem.v1.ProjectRoleDefaultBinding.memberIds:type_name -> aster.common.v1.Id
+	45,  // 15: aster.workitem.v1.CrossSpaceRelatedViewCreateOptions.items:type_name -> aster.workitem.v1.CrossSpaceRelatedViewCreateOption
+	42,  // 16: aster.workitem.v1.CrossSpaceRelatedViewCreateOptions.guard:type_name -> aster.workitem.v1.CrossSpaceRelatedViewGuard
+	167, // 17: aster.workitem.v1.CrossSpaceRelatedViewCreateOption.workflowIds:type_name -> aster.common.v1.Id
+	167, // 18: aster.workitem.v1.CrossSpaceRelatedViewCreateOption.linkedFieldIds:type_name -> aster.common.v1.Id
+	167, // 19: aster.workitem.v1.CrossSpaceRelatedViewCreateOption.implicitFieldIds:type_name -> aster.common.v1.Id
+	167, // 20: aster.workitem.v1.RecordCrossSpaceField.workflowIds:type_name -> aster.common.v1.Id
 	5,   // 21: aster.workitem.v1.RecordForm.context:type_name -> aster.workitem.v1.RecordForm.ContextKind
-	119, // 22: aster.workitem.v1.RecordForm.workflows:type_name -> aster.workitem.v1.RecordForm.WorkflowsItemValue
-	167, // 23: aster.workitem.v1.RecordForm.workflowSelectionRules:type_name -> aster.common.v1.WorkflowSelectionRules
-	168, // 24: aster.workitem.v1.RecordForm.roleDefaultRules:type_name -> aster.common.v1.RoleDefaultRules
-	169, // 25: aster.workitem.v1.RecordForm.roleDefaultBusinessLineModes:type_name -> aster.common.v1.RoleDefaultBusinessLineModes
-	170, // 26: aster.workitem.v1.RecordForm.roleAppearancePolicies:type_name -> aster.common.v1.RoleAppearancePolicies
-	39,  // 27: aster.workitem.v1.RecordForm.roleDefaultBindings:type_name -> aster.workitem.v1.ProjectRoleDefaultBinding
-	46,  // 28: aster.workitem.v1.RecordForm.crossSpaceFields:type_name -> aster.workitem.v1.RecordCrossSpaceField
-	51,  // 29: aster.workitem.v1.RecordForm.businessLine:type_name -> aster.workitem.v1.RecordBusinessLineCreateForm
-	123, // 30: aster.workitem.v1.RecordForm.conditionValues:type_name -> aster.workitem.v1.RecordForm.ConditionValuesEntry
-	166, // 31: aster.workitem.v1.RecordForm.requiredRoleIds:type_name -> aster.common.v1.Id
-	171, // 32: aster.workitem.v1.RecordForm.roleDefinitions:type_name -> aster.common.v1.ProjectRoleDefinition
-	121, // 33: aster.workitem.v1.RecordForm.roleAppearanceOptions:type_name -> aster.workitem.v1.RecordForm.RoleAppearanceOptionsItemValue
-	48,  // 34: aster.workitem.v1.RecordForm.detailLayout:type_name -> aster.workitem.v1.RecordDetailLayout
-	122, // 35: aster.workitem.v1.RecordForm.fields:type_name -> aster.workitem.v1.RecordForm.FieldsItemValue
+	120, // 22: aster.workitem.v1.RecordForm.workflows:type_name -> aster.workitem.v1.RecordForm.WorkflowsItemValue
+	168, // 23: aster.workitem.v1.RecordForm.workflowSelectionRules:type_name -> aster.common.v1.WorkflowSelectionRules
+	169, // 24: aster.workitem.v1.RecordForm.roleDefaultRules:type_name -> aster.common.v1.RoleDefaultRules
+	170, // 25: aster.workitem.v1.RecordForm.roleDefaultBusinessLineModes:type_name -> aster.common.v1.RoleDefaultBusinessLineModes
+	171, // 26: aster.workitem.v1.RecordForm.roleAppearancePolicies:type_name -> aster.common.v1.RoleAppearancePolicies
+	40,  // 27: aster.workitem.v1.RecordForm.roleDefaultBindings:type_name -> aster.workitem.v1.ProjectRoleDefaultBinding
+	47,  // 28: aster.workitem.v1.RecordForm.crossSpaceFields:type_name -> aster.workitem.v1.RecordCrossSpaceField
+	52,  // 29: aster.workitem.v1.RecordForm.businessLine:type_name -> aster.workitem.v1.RecordBusinessLineCreateForm
+	124, // 30: aster.workitem.v1.RecordForm.conditionValues:type_name -> aster.workitem.v1.RecordForm.ConditionValuesEntry
+	167, // 31: aster.workitem.v1.RecordForm.requiredRoleIds:type_name -> aster.common.v1.Id
+	172, // 32: aster.workitem.v1.RecordForm.roleDefinitions:type_name -> aster.common.v1.ProjectRoleDefinition
+	122, // 33: aster.workitem.v1.RecordForm.roleAppearanceOptions:type_name -> aster.workitem.v1.RecordForm.RoleAppearanceOptionsItemValue
+	49,  // 34: aster.workitem.v1.RecordForm.detailLayout:type_name -> aster.workitem.v1.RecordDetailLayout
+	123, // 35: aster.workitem.v1.RecordForm.fields:type_name -> aster.workitem.v1.RecordForm.FieldsItemValue
 	4,   // 36: aster.workitem.v1.RecordForm.lifecycleActions:type_name -> aster.workitem.v1.RecordForm.LifecycleActionKind
-	125, // 37: aster.workitem.v1.RecordDetailLayout.tabs:type_name -> aster.workitem.v1.RecordDetailLayout.TabsItemValue
-	50,  // 38: aster.workitem.v1.RecordDetailRelatedView.sources:type_name -> aster.workitem.v1.RecordDetailRelatedViewSource
-	126, // 39: aster.workitem.v1.RecordDetailRelatedView.columns:type_name -> aster.workitem.v1.RecordDetailRelatedView.ColumnsItemValue
+	126, // 37: aster.workitem.v1.RecordDetailLayout.tabs:type_name -> aster.workitem.v1.RecordDetailLayout.TabsItemValue
+	51,  // 38: aster.workitem.v1.RecordDetailRelatedView.sources:type_name -> aster.workitem.v1.RecordDetailRelatedViewSource
+	127, // 39: aster.workitem.v1.RecordDetailRelatedView.columns:type_name -> aster.workitem.v1.RecordDetailRelatedView.ColumnsItemValue
 	7,   // 40: aster.workitem.v1.RecordDetailRelatedViewSource.direction:type_name -> aster.workitem.v1.RecordDetailRelatedViewSource.DirectionKind
 	8,   // 41: aster.workitem.v1.RecordBusinessLineCreateForm.createMode:type_name -> aster.workitem.v1.RecordBusinessLineCreateForm.CreateModeKind
-	172, // 42: aster.workitem.v1.RecordBusinessLineCreateForm.requiredWhen:type_name -> aster.common.v1.ProjectFormCondition
-	173, // 43: aster.workitem.v1.RecordBusinessLineCreateForm.options:type_name -> aster.common.v1.BusinessLine
-	166, // 44: aster.workitem.v1.RecordBusinessLineCreateForm.effectiveDefaultAncestorRoutingKeys:type_name -> aster.common.v1.Id
+	173, // 42: aster.workitem.v1.RecordBusinessLineCreateForm.requiredWhen:type_name -> aster.common.v1.ProjectFormCondition
+	174, // 43: aster.workitem.v1.RecordBusinessLineCreateForm.options:type_name -> aster.common.v1.BusinessLine
+	167, // 44: aster.workitem.v1.RecordBusinessLineCreateForm.effectiveDefaultAncestorRoutingKeys:type_name -> aster.common.v1.Id
 	9,   // 45: aster.workitem.v1.RecordBusinessLineCreateForm.defaultIssue:type_name -> aster.workitem.v1.RecordBusinessLineCreateForm.DefaultIssueKind
-	127, // 46: aster.workitem.v1.CreateRecordTaskTemplate.expectedTemplateId:type_name -> aster.workitem.v1.CreateRecordTaskTemplate.ExpectedTemplateIdValue
-	174, // 47: aster.workitem.v1.CreateRecordTaskTemplate.scheduleDirection:type_name -> aster.common.v1.TaskScheduleDirection
-	166, // 48: aster.workitem.v1.CreateRecordTaskTemplate.assigneeIds:type_name -> aster.common.v1.Id
-	175, // 49: aster.workitem.v1.CreateRecordTaskTemplate.itemAssignments:type_name -> aster.common.v1.TaskTemplateItemAssignments
-	176, // 50: aster.workitem.v1.CreateRecordTaskTemplate.itemValues:type_name -> aster.common.v1.TaskTemplateItemValues
-	54,  // 51: aster.workitem.v1.ProjectRecordSchema.types:type_name -> aster.workitem.v1.RecordSchemaType
-	177, // 52: aster.workitem.v1.ProjectRecordSchema.relations:type_name -> aster.common.v1.Relation
-	178, // 53: aster.workitem.v1.RecordSchemaType.workTimeTracking:type_name -> aster.common.v1.WorkTimeTrackingMode
-	179, // 54: aster.workitem.v1.RecordSchemaType.overallSchedule:type_name -> aster.common.v1.WorkItemOverallSchedule
+	128, // 46: aster.workitem.v1.CreateRecordTaskTemplate.expectedTemplateId:type_name -> aster.workitem.v1.CreateRecordTaskTemplate.ExpectedTemplateIdValue
+	175, // 47: aster.workitem.v1.CreateRecordTaskTemplate.scheduleDirection:type_name -> aster.common.v1.TaskScheduleDirection
+	167, // 48: aster.workitem.v1.CreateRecordTaskTemplate.assigneeIds:type_name -> aster.common.v1.Id
+	176, // 49: aster.workitem.v1.CreateRecordTaskTemplate.itemAssignments:type_name -> aster.common.v1.TaskTemplateItemAssignments
+	177, // 50: aster.workitem.v1.CreateRecordTaskTemplate.itemValues:type_name -> aster.common.v1.TaskTemplateItemValues
+	55,  // 51: aster.workitem.v1.ProjectRecordSchema.types:type_name -> aster.workitem.v1.RecordSchemaType
+	178, // 52: aster.workitem.v1.ProjectRecordSchema.relations:type_name -> aster.common.v1.Relation
+	179, // 53: aster.workitem.v1.RecordSchemaType.workTimeTracking:type_name -> aster.common.v1.WorkTimeTrackingMode
+	180, // 54: aster.workitem.v1.RecordSchemaType.overallSchedule:type_name -> aster.common.v1.WorkItemOverallSchedule
 	10,  // 55: aster.workitem.v1.RecordSchemaType.visibility:type_name -> aster.workitem.v1.RecordSchemaType.VisibilityKind
-	55,  // 56: aster.workitem.v1.RecordSchemaType.fields:type_name -> aster.workitem.v1.RecordSchemaField
-	166, // 57: aster.workitem.v1.RecordSchemaType.publicFilterFieldIds:type_name -> aster.common.v1.Id
-	56,  // 58: aster.workitem.v1.RecordSchemaType.workflows:type_name -> aster.workitem.v1.RecordSchemaWorkflow
-	167, // 59: aster.workitem.v1.RecordSchemaType.workflowSelectionRules:type_name -> aster.common.v1.WorkflowSelectionRules
-	180, // 60: aster.workitem.v1.RecordSchemaType.terminationReasons:type_name -> aster.common.v1.TerminationReason
-	181, // 61: aster.workitem.v1.RecordSchemaType.sprint:type_name -> aster.common.v1.SprintSettings
-	182, // 62: aster.workitem.v1.RecordSchemaField.helpLinks:type_name -> aster.common.v1.FieldHelpLinks
-	183, // 63: aster.workitem.v1.RecordSchemaField.kind:type_name -> aster.common.v1.FieldKind
-	184, // 64: aster.workitem.v1.RecordSchemaField.options:type_name -> aster.common.v1.FieldOption
-	185, // 65: aster.workitem.v1.RecordSchemaField.children:type_name -> aster.common.v1.CompoundFieldChildren
-	186, // 66: aster.workitem.v1.RecordSchemaField.compoundLayout:type_name -> aster.common.v1.CompoundFieldLayout
-	187, // 67: aster.workitem.v1.RecordSchemaField.formula:type_name -> aster.common.v1.FieldFormula
-	188, // 68: aster.workitem.v1.RecordSchemaField.numberFormat:type_name -> aster.common.v1.NumberFormat
-	189, // 69: aster.workitem.v1.RecordSchemaWorkflow.statuses:type_name -> aster.common.v1.WorkflowStatus
+	56,  // 56: aster.workitem.v1.RecordSchemaType.fields:type_name -> aster.workitem.v1.RecordSchemaField
+	167, // 57: aster.workitem.v1.RecordSchemaType.publicFilterFieldIds:type_name -> aster.common.v1.Id
+	57,  // 58: aster.workitem.v1.RecordSchemaType.workflows:type_name -> aster.workitem.v1.RecordSchemaWorkflow
+	168, // 59: aster.workitem.v1.RecordSchemaType.workflowSelectionRules:type_name -> aster.common.v1.WorkflowSelectionRules
+	181, // 60: aster.workitem.v1.RecordSchemaType.terminationReasons:type_name -> aster.common.v1.TerminationReason
+	182, // 61: aster.workitem.v1.RecordSchemaType.sprint:type_name -> aster.common.v1.SprintSettings
+	183, // 62: aster.workitem.v1.RecordSchemaField.helpLinks:type_name -> aster.common.v1.FieldHelpLinks
+	184, // 63: aster.workitem.v1.RecordSchemaField.kind:type_name -> aster.common.v1.FieldKind
+	185, // 64: aster.workitem.v1.RecordSchemaField.options:type_name -> aster.common.v1.FieldOption
+	186, // 65: aster.workitem.v1.RecordSchemaField.children:type_name -> aster.common.v1.CompoundFieldChildren
+	187, // 66: aster.workitem.v1.RecordSchemaField.compoundLayout:type_name -> aster.common.v1.CompoundFieldLayout
+	188, // 67: aster.workitem.v1.RecordSchemaField.formula:type_name -> aster.common.v1.FieldFormula
+	189, // 68: aster.workitem.v1.RecordSchemaField.numberFormat:type_name -> aster.common.v1.NumberFormat
+	190, // 69: aster.workitem.v1.RecordSchemaWorkflow.statuses:type_name -> aster.common.v1.WorkflowStatus
 	11,  // 70: aster.workitem.v1.ReplaceLink.direction:type_name -> aster.workitem.v1.ReplaceLink.DirectionKind
-	190, // 71: aster.workitem.v1.RecordRelatedViewQuery.filter:type_name -> aster.common.v1.RecordRelatedViewColumnFilter
+	191, // 71: aster.workitem.v1.RecordRelatedViewQuery.filter:type_name -> aster.common.v1.RecordRelatedViewColumnFilter
 	12,  // 72: aster.workitem.v1.RecordRelatedViewQuery.sortDirection:type_name -> aster.workitem.v1.RecordRelatedViewQuery.SortDirectionKind
 	13,  // 73: aster.workitem.v1.RecordRelatedViewColumn.kind:type_name -> aster.workitem.v1.RecordRelatedViewColumn.KindKind
-	62,  // 74: aster.workitem.v1.RecordRelatedViewPage.recordRelatedViewPageFields:type_name -> aster.workitem.v1.RecordRelatedViewPageFields
-	65,  // 75: aster.workitem.v1.RecordRelatedViewPageFields.items:type_name -> aster.workitem.v1.RecordRelatedViewItem
-	60,  // 76: aster.workitem.v1.RecordRelatedViewPageFields.columns:type_name -> aster.workitem.v1.RecordRelatedViewColumn
-	61,  // 77: aster.workitem.v1.QueriedRecordRelatedViewPage.recordRelatedViewPage:type_name -> aster.workitem.v1.RecordRelatedViewPage
-	128, // 78: aster.workitem.v1.QueriedRecordRelatedViewPage.fields2:type_name -> aster.workitem.v1.QueriedRecordRelatedViewPage.Fields2Value
-	62,  // 79: aster.workitem.v1.RecordRelatedTreeViewPage.recordRelatedViewPageFields:type_name -> aster.workitem.v1.RecordRelatedViewPageFields
-	129, // 80: aster.workitem.v1.RecordRelatedTreeViewPage.fields2:type_name -> aster.workitem.v1.RecordRelatedTreeViewPage.Fields2Value
-	166, // 81: aster.workitem.v1.RecordRelatedViewItem.sourceIds:type_name -> aster.common.v1.Id
-	130, // 82: aster.workitem.v1.RecordRelatedViewItem.values:type_name -> aster.workitem.v1.RecordRelatedViewItem.ValuesEntry
-	131, // 83: aster.workitem.v1.RecordRelatedViewItem.displayValues:type_name -> aster.workitem.v1.RecordRelatedViewItem.DisplayValuesEntry
-	132, // 84: aster.workitem.v1.RecordLinkViewCreateOptions.workflows:type_name -> aster.workitem.v1.RecordLinkViewCreateOptions.WorkflowsItemValue
-	133, // 85: aster.workitem.v1.RecordLinkViewCreateOptions.initialLink:type_name -> aster.workitem.v1.RecordLinkViewCreateOptions.InitialLinkValue
-	66,  // 86: aster.workitem.v1.RecordRelatedViewAttachInput.items:type_name -> aster.workitem.v1.RecordRelatedViewAttachTarget
-	134, // 87: aster.workitem.v1.RecordRelatedViewAttachInput.localGuard:type_name -> aster.workitem.v1.RecordRelatedViewAttachInput.LocalGuardValue
-	135, // 88: aster.workitem.v1.RecordRelatedViewAttachInput.crossSpaceGuard:type_name -> aster.workitem.v1.RecordRelatedViewAttachInput.CrossSpaceGuardValue
-	136, // 89: aster.workitem.v1.RecordRelatedViewAttachPreview.items:type_name -> aster.workitem.v1.RecordRelatedViewAttachPreview.ItemsItemValue
-	138, // 90: aster.workitem.v1.RecordRelatedViewAttachments.items:type_name -> aster.workitem.v1.RecordRelatedViewAttachments.ItemsItemValue
-	139, // 91: aster.workitem.v1.RecordLinkCandidatePage.items:type_name -> aster.workitem.v1.RecordLinkCandidatePage.ItemsItemValue
-	73,  // 92: aster.workitem.v1.RecordLinkPage.items:type_name -> aster.workitem.v1.RecordLinkItem
-	140, // 93: aster.workitem.v1.RecordLinkPage.viewColumns:type_name -> aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue
+	63,  // 74: aster.workitem.v1.RecordRelatedViewPage.recordRelatedViewPageFields:type_name -> aster.workitem.v1.RecordRelatedViewPageFields
+	66,  // 75: aster.workitem.v1.RecordRelatedViewPageFields.items:type_name -> aster.workitem.v1.RecordRelatedViewItem
+	61,  // 76: aster.workitem.v1.RecordRelatedViewPageFields.columns:type_name -> aster.workitem.v1.RecordRelatedViewColumn
+	62,  // 77: aster.workitem.v1.QueriedRecordRelatedViewPage.recordRelatedViewPage:type_name -> aster.workitem.v1.RecordRelatedViewPage
+	129, // 78: aster.workitem.v1.QueriedRecordRelatedViewPage.fields2:type_name -> aster.workitem.v1.QueriedRecordRelatedViewPage.Fields2Value
+	63,  // 79: aster.workitem.v1.RecordRelatedTreeViewPage.recordRelatedViewPageFields:type_name -> aster.workitem.v1.RecordRelatedViewPageFields
+	130, // 80: aster.workitem.v1.RecordRelatedTreeViewPage.fields2:type_name -> aster.workitem.v1.RecordRelatedTreeViewPage.Fields2Value
+	167, // 81: aster.workitem.v1.RecordRelatedViewItem.sourceIds:type_name -> aster.common.v1.Id
+	131, // 82: aster.workitem.v1.RecordRelatedViewItem.values:type_name -> aster.workitem.v1.RecordRelatedViewItem.ValuesEntry
+	132, // 83: aster.workitem.v1.RecordRelatedViewItem.displayValues:type_name -> aster.workitem.v1.RecordRelatedViewItem.DisplayValuesEntry
+	133, // 84: aster.workitem.v1.RecordLinkViewCreateOptions.workflows:type_name -> aster.workitem.v1.RecordLinkViewCreateOptions.WorkflowsItemValue
+	134, // 85: aster.workitem.v1.RecordLinkViewCreateOptions.initialLink:type_name -> aster.workitem.v1.RecordLinkViewCreateOptions.InitialLinkValue
+	67,  // 86: aster.workitem.v1.RecordRelatedViewAttachInput.items:type_name -> aster.workitem.v1.RecordRelatedViewAttachTarget
+	135, // 87: aster.workitem.v1.RecordRelatedViewAttachInput.localGuard:type_name -> aster.workitem.v1.RecordRelatedViewAttachInput.LocalGuardValue
+	136, // 88: aster.workitem.v1.RecordRelatedViewAttachInput.crossSpaceGuard:type_name -> aster.workitem.v1.RecordRelatedViewAttachInput.CrossSpaceGuardValue
+	137, // 89: aster.workitem.v1.RecordRelatedViewAttachPreview.items:type_name -> aster.workitem.v1.RecordRelatedViewAttachPreview.ItemsItemValue
+	139, // 90: aster.workitem.v1.RecordRelatedViewAttachments.items:type_name -> aster.workitem.v1.RecordRelatedViewAttachments.ItemsItemValue
+	140, // 91: aster.workitem.v1.RecordLinkCandidatePage.items:type_name -> aster.workitem.v1.RecordLinkCandidatePage.ItemsItemValue
+	74,  // 92: aster.workitem.v1.RecordLinkPage.items:type_name -> aster.workitem.v1.RecordLinkItem
+	141, // 93: aster.workitem.v1.RecordLinkPage.viewColumns:type_name -> aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue
 	15,  // 94: aster.workitem.v1.RecordLinkItem.direction:type_name -> aster.workitem.v1.RecordLinkItem.DirectionKind
-	142, // 95: aster.workitem.v1.RecordLinkItem.record:type_name -> aster.workitem.v1.RecordLinkItem.RecordValue
+	143, // 95: aster.workitem.v1.RecordLinkItem.record:type_name -> aster.workitem.v1.RecordLinkItem.RecordValue
 	16,  // 96: aster.workitem.v1.FileUpload.state:type_name -> aster.workitem.v1.FileUpload.StateKind
-	144, // 97: aster.workitem.v1.FileUpload.parts:type_name -> aster.workitem.v1.FileUpload.PartsItemValue
-	145, // 98: aster.workitem.v1.FileUploadBatchInput.items:type_name -> aster.workitem.v1.FileUploadBatchInput.ItemsItemValue
-	146, // 99: aster.workitem.v1.FileUploadBatchResult.items:type_name -> aster.workitem.v1.FileUploadBatchResult.ItemsItemValue
-	147, // 100: aster.workitem.v1.FilePartSigningInput.parts:type_name -> aster.workitem.v1.FilePartSigningInput.PartsItemValue
-	148, // 101: aster.workitem.v1.SignedFileParts.parts:type_name -> aster.workitem.v1.SignedFileParts.PartsItemValue
-	149, // 102: aster.workitem.v1.FileCompletionInput.parts:type_name -> aster.workitem.v1.FileCompletionInput.PartsItemValue
-	82,  // 103: aster.workitem.v1.WorkItemAttachmentDownload.download:type_name -> aster.workitem.v1.FileSignedRequest
-	150, // 104: aster.workitem.v1.FileSignedRequest.headers:type_name -> aster.workitem.v1.FileSignedRequest.HeadersEntry
-	84,  // 105: aster.workitem.v1.RecordBatchUpdateInput.items:type_name -> aster.workitem.v1.RecordBatchUpdateItem
-	151, // 106: aster.workitem.v1.RecordBatchUpdateInput.values:type_name -> aster.workitem.v1.RecordBatchUpdateInput.ValuesEntry
-	166, // 107: aster.workitem.v1.RecordBatchUpdateInput.assigneeIds:type_name -> aster.common.v1.Id
-	191, // 108: aster.workitem.v1.RecordBatchUpdateInput.schedule:type_name -> aster.common.v1.Schedule
-	152, // 109: aster.workitem.v1.RecordBatchUpdateItem.values:type_name -> aster.workitem.v1.RecordBatchUpdateItem.ValuesEntry
-	166, // 110: aster.workitem.v1.RecordBatchUpdateItem.assigneeIds:type_name -> aster.common.v1.Id
-	191, // 111: aster.workitem.v1.RecordBatchUpdateItem.schedule:type_name -> aster.common.v1.Schedule
-	85,  // 112: aster.workitem.v1.WorkItemBatchResult.items:type_name -> aster.workitem.v1.WorkItemBatchItem
+	145, // 97: aster.workitem.v1.FileUpload.parts:type_name -> aster.workitem.v1.FileUpload.PartsItemValue
+	146, // 98: aster.workitem.v1.FileUploadBatchInput.items:type_name -> aster.workitem.v1.FileUploadBatchInput.ItemsItemValue
+	147, // 99: aster.workitem.v1.FileUploadBatchResult.items:type_name -> aster.workitem.v1.FileUploadBatchResult.ItemsItemValue
+	148, // 100: aster.workitem.v1.FilePartSigningInput.parts:type_name -> aster.workitem.v1.FilePartSigningInput.PartsItemValue
+	149, // 101: aster.workitem.v1.SignedFileParts.parts:type_name -> aster.workitem.v1.SignedFileParts.PartsItemValue
+	150, // 102: aster.workitem.v1.FileCompletionInput.parts:type_name -> aster.workitem.v1.FileCompletionInput.PartsItemValue
+	83,  // 103: aster.workitem.v1.WorkItemAttachmentDownload.download:type_name -> aster.workitem.v1.FileSignedRequest
+	151, // 104: aster.workitem.v1.FileSignedRequest.headers:type_name -> aster.workitem.v1.FileSignedRequest.HeadersEntry
+	85,  // 105: aster.workitem.v1.RecordBatchUpdateInput.items:type_name -> aster.workitem.v1.RecordBatchUpdateItem
+	152, // 106: aster.workitem.v1.RecordBatchUpdateInput.values:type_name -> aster.workitem.v1.RecordBatchUpdateInput.ValuesEntry
+	167, // 107: aster.workitem.v1.RecordBatchUpdateInput.assigneeIds:type_name -> aster.common.v1.Id
+	192, // 108: aster.workitem.v1.RecordBatchUpdateInput.schedule:type_name -> aster.common.v1.Schedule
+	153, // 109: aster.workitem.v1.RecordBatchUpdateItem.values:type_name -> aster.workitem.v1.RecordBatchUpdateItem.ValuesEntry
+	167, // 110: aster.workitem.v1.RecordBatchUpdateItem.assigneeIds:type_name -> aster.common.v1.Id
+	192, // 111: aster.workitem.v1.RecordBatchUpdateItem.schedule:type_name -> aster.common.v1.Schedule
+	86,  // 112: aster.workitem.v1.WorkItemBatchResult.items:type_name -> aster.workitem.v1.WorkItemBatchItem
 	17,  // 113: aster.workitem.v1.RecordBatchFieldError.property:type_name -> aster.workitem.v1.RecordBatchFieldError.PropertyKind
-	153, // 114: aster.workitem.v1.RecordBatchUpdatePreview.items:type_name -> aster.workitem.v1.RecordBatchUpdatePreview.ItemsItemValue
-	154, // 115: aster.workitem.v1.RecordExportInput.query:type_name -> aster.workitem.v1.RecordExportInput.QueryValue
-	192, // 116: aster.workitem.v1.RecordExportInput.recordIds:type_name -> aster.common.v1.WorkItemId
-	166, // 117: aster.workitem.v1.RecordExportInput.columns:type_name -> aster.common.v1.Id
+	154, // 114: aster.workitem.v1.RecordBatchUpdatePreview.items:type_name -> aster.workitem.v1.RecordBatchUpdatePreview.ItemsItemValue
+	155, // 115: aster.workitem.v1.RecordExportInput.query:type_name -> aster.workitem.v1.RecordExportInput.QueryValue
+	193, // 116: aster.workitem.v1.RecordExportInput.recordIds:type_name -> aster.common.v1.WorkItemId
+	167, // 117: aster.workitem.v1.RecordExportInput.columns:type_name -> aster.common.v1.Id
 	18,  // 118: aster.workitem.v1.RecordExportInput.format:type_name -> aster.workitem.v1.RecordExportInput.FormatKind
-	166, // 119: aster.workitem.v1.RecordQueryInput.typeIds:type_name -> aster.common.v1.Id
-	166, // 120: aster.workitem.v1.RecordQueryInput.statusIds:type_name -> aster.common.v1.Id
-	193, // 121: aster.workitem.v1.RecordQueryInput.businessLineFilter:type_name -> aster.common.v1.BusinessLineFilter
-	194, // 122: aster.workitem.v1.RecordQueryInput.filter:type_name -> aster.common.v1.RecordQueryFilter
-	166, // 123: aster.workitem.v1.RecordQueryInput.fieldIds:type_name -> aster.common.v1.Id
-	195, // 124: aster.workitem.v1.RecordQueryInput.sort:type_name -> aster.common.v1.RecordQuerySort
-	196, // 125: aster.workitem.v1.RecordQueryInput.formulaSort:type_name -> aster.common.v1.RecordQueryFormulaSort
-	197, // 126: aster.workitem.v1.RecordQueryInput.fieldSorts:type_name -> aster.common.v1.RecordQueryFieldSort
-	166, // 127: aster.workitem.v1.RecordQueryInput.quickFilterIds:type_name -> aster.common.v1.Id
-	94,  // 128: aster.workitem.v1.CrossProjectRecordQueryInput.projects:type_name -> aster.workitem.v1.CrossRecordProjectQuery
-	93,  // 129: aster.workitem.v1.CrossProjectRecordQueryInput.shared:type_name -> aster.workitem.v1.CrossProjectRecordSharedCriteria
-	92,  // 130: aster.workitem.v1.CrossProjectRecordQueryInput.sort:type_name -> aster.workitem.v1.CrossProjectRecordSort
+	167, // 119: aster.workitem.v1.RecordQueryInput.typeIds:type_name -> aster.common.v1.Id
+	167, // 120: aster.workitem.v1.RecordQueryInput.statusIds:type_name -> aster.common.v1.Id
+	194, // 121: aster.workitem.v1.RecordQueryInput.businessLineFilter:type_name -> aster.common.v1.BusinessLineFilter
+	195, // 122: aster.workitem.v1.RecordQueryInput.filter:type_name -> aster.common.v1.RecordQueryFilter
+	167, // 123: aster.workitem.v1.RecordQueryInput.fieldIds:type_name -> aster.common.v1.Id
+	196, // 124: aster.workitem.v1.RecordQueryInput.sort:type_name -> aster.common.v1.RecordQuerySort
+	197, // 125: aster.workitem.v1.RecordQueryInput.formulaSort:type_name -> aster.common.v1.RecordQueryFormulaSort
+	198, // 126: aster.workitem.v1.RecordQueryInput.fieldSorts:type_name -> aster.common.v1.RecordQueryFieldSort
+	167, // 127: aster.workitem.v1.RecordQueryInput.quickFilterIds:type_name -> aster.common.v1.Id
+	95,  // 128: aster.workitem.v1.CrossProjectRecordQueryInput.projects:type_name -> aster.workitem.v1.CrossRecordProjectQuery
+	94,  // 129: aster.workitem.v1.CrossProjectRecordQueryInput.shared:type_name -> aster.workitem.v1.CrossProjectRecordSharedCriteria
+	93,  // 130: aster.workitem.v1.CrossProjectRecordQueryInput.sort:type_name -> aster.workitem.v1.CrossProjectRecordSort
 	19,  // 131: aster.workitem.v1.CrossProjectRecordSort.fieldKind:type_name -> aster.workitem.v1.CrossProjectRecordSort.FieldKindKind
 	20,  // 132: aster.workitem.v1.CrossProjectRecordSort.direction:type_name -> aster.workitem.v1.CrossProjectRecordSort.DirectionKind
-	166, // 133: aster.workitem.v1.CrossProjectRecordSharedCriteria.typeKeys:type_name -> aster.common.v1.Id
-	198, // 134: aster.workitem.v1.CrossProjectRecordSharedCriteria.filter:type_name -> aster.common.v1.CrossSpaceRelatedViewFilter
-	99,  // 135: aster.workitem.v1.CrossRecordProjectQuery.query:type_name -> aster.workitem.v1.CrossRecordProjectCriteria
-	95,  // 136: aster.workitem.v1.CrossRecordProjectQuery.typeQueries:type_name -> aster.workitem.v1.CrossProjectRecordTypeQuery
-	96,  // 137: aster.workitem.v1.CrossRecordProjectQuery.typeMappings:type_name -> aster.workitem.v1.CrossProjectRecordTypeMapping
-	97,  // 138: aster.workitem.v1.CrossRecordProjectQuery.fieldMappings:type_name -> aster.workitem.v1.CrossProjectRecordFieldMapping
-	155, // 139: aster.workitem.v1.CrossProjectRecordTypeQuery.query:type_name -> aster.workitem.v1.CrossProjectRecordTypeQuery.QueryValue
-	98,  // 140: aster.workitem.v1.CrossProjectRecordFieldMapping.optionMappings:type_name -> aster.workitem.v1.CrossProjectRecordOptionMapping
-	166, // 141: aster.workitem.v1.CrossRecordProjectCriteria.typeIds:type_name -> aster.common.v1.Id
-	166, // 142: aster.workitem.v1.CrossRecordProjectCriteria.statusIds:type_name -> aster.common.v1.Id
-	193, // 143: aster.workitem.v1.CrossRecordProjectCriteria.businessLineFilter:type_name -> aster.common.v1.BusinessLineFilter
-	194, // 144: aster.workitem.v1.CrossRecordProjectCriteria.filter:type_name -> aster.common.v1.RecordQueryFilter
-	166, // 145: aster.workitem.v1.CrossRecordProjectCriteria.fieldIds:type_name -> aster.common.v1.Id
-	156, // 146: aster.workitem.v1.CrossProjectRecordQueryPage.items:type_name -> aster.workitem.v1.CrossProjectRecordQueryPage.ItemsItemValue
-	157, // 147: aster.workitem.v1.CrossProjectRecordQueryPage.projectRevisions:type_name -> aster.workitem.v1.CrossProjectRecordQueryPage.ProjectRevisionsItemValue
-	199, // 148: aster.workitem.v1.RecordQueryPage.items:type_name -> aster.common.v1.WorkItemQuerySnapshot
-	200, // 149: aster.workitem.v1.WorkItemSnapshot.recordFields:type_name -> aster.common.v1.RecordFields
-	159, // 150: aster.workitem.v1.WorkItemSnapshot.fields2:type_name -> aster.workitem.v1.WorkItemSnapshot.Fields2Value
-	201, // 151: aster.workitem.v1.RecordReviewIssue.status:type_name -> aster.common.v1.RecordStatus
+	167, // 133: aster.workitem.v1.CrossProjectRecordSharedCriteria.typeKeys:type_name -> aster.common.v1.Id
+	199, // 134: aster.workitem.v1.CrossProjectRecordSharedCriteria.filter:type_name -> aster.common.v1.CrossSpaceRelatedViewFilter
+	100, // 135: aster.workitem.v1.CrossRecordProjectQuery.query:type_name -> aster.workitem.v1.CrossRecordProjectCriteria
+	96,  // 136: aster.workitem.v1.CrossRecordProjectQuery.typeQueries:type_name -> aster.workitem.v1.CrossProjectRecordTypeQuery
+	97,  // 137: aster.workitem.v1.CrossRecordProjectQuery.typeMappings:type_name -> aster.workitem.v1.CrossProjectRecordTypeMapping
+	98,  // 138: aster.workitem.v1.CrossRecordProjectQuery.fieldMappings:type_name -> aster.workitem.v1.CrossProjectRecordFieldMapping
+	156, // 139: aster.workitem.v1.CrossProjectRecordTypeQuery.query:type_name -> aster.workitem.v1.CrossProjectRecordTypeQuery.QueryValue
+	99,  // 140: aster.workitem.v1.CrossProjectRecordFieldMapping.optionMappings:type_name -> aster.workitem.v1.CrossProjectRecordOptionMapping
+	167, // 141: aster.workitem.v1.CrossRecordProjectCriteria.typeIds:type_name -> aster.common.v1.Id
+	167, // 142: aster.workitem.v1.CrossRecordProjectCriteria.statusIds:type_name -> aster.common.v1.Id
+	194, // 143: aster.workitem.v1.CrossRecordProjectCriteria.businessLineFilter:type_name -> aster.common.v1.BusinessLineFilter
+	195, // 144: aster.workitem.v1.CrossRecordProjectCriteria.filter:type_name -> aster.common.v1.RecordQueryFilter
+	167, // 145: aster.workitem.v1.CrossRecordProjectCriteria.fieldIds:type_name -> aster.common.v1.Id
+	157, // 146: aster.workitem.v1.CrossProjectRecordQueryPage.items:type_name -> aster.workitem.v1.CrossProjectRecordQueryPage.ItemsItemValue
+	158, // 147: aster.workitem.v1.CrossProjectRecordQueryPage.projectRevisions:type_name -> aster.workitem.v1.CrossProjectRecordQueryPage.ProjectRevisionsItemValue
+	200, // 148: aster.workitem.v1.RecordQueryPage.items:type_name -> aster.common.v1.WorkItemQuerySnapshot
+	201, // 149: aster.workitem.v1.WorkItemSnapshot.recordFields:type_name -> aster.common.v1.RecordFields
+	160, // 150: aster.workitem.v1.WorkItemSnapshot.fields2:type_name -> aster.workitem.v1.WorkItemSnapshot.Fields2Value
+	202, // 151: aster.workitem.v1.RecordReviewIssue.status:type_name -> aster.common.v1.RecordStatus
 	21,  // 152: aster.workitem.v1.RecordReviewIssue.statusCategory:type_name -> aster.workitem.v1.RecordReviewIssue.StatusCategoryKind
-	166, // 153: aster.workitem.v1.RecordReviewIssue.assigneeIds:type_name -> aster.common.v1.Id
-	103, // 154: aster.workitem.v1.RecordReviewIssuePage.items:type_name -> aster.workitem.v1.RecordReviewIssue
-	161, // 155: aster.workitem.v1.CreateRecord.values:type_name -> aster.workitem.v1.CreateRecord.ValuesEntry
-	45,  // 156: aster.workitem.v1.CreateRecord.crossSpaceRelatedView:type_name -> aster.workitem.v1.CreateRecordCrossSpaceRelatedView
-	162, // 157: aster.workitem.v1.CreateRecord.crossSpaceFieldValues:type_name -> aster.workitem.v1.CreateRecord.CrossSpaceFieldValuesEntry
-	202, // 158: aster.workitem.v1.CreateRecord.roleAssignments:type_name -> aster.common.v1.RecordRoleAssignments
-	203, // 159: aster.workitem.v1.CreateRecord.roleAppearanceOverrides:type_name -> aster.common.v1.RoleAppearanceOverrides
-	191, // 160: aster.workitem.v1.CreateRecord.schedule:type_name -> aster.common.v1.Schedule
-	52,  // 161: aster.workitem.v1.CreateRecord.taskTemplate:type_name -> aster.workitem.v1.CreateRecordTaskTemplate
-	106, // 162: aster.workitem.v1.CreateRecord.initialLinks:type_name -> aster.workitem.v1.CreateRecordInitialLink
-	166, // 163: aster.workitem.v1.CreateRecord.assigneeIds:type_name -> aster.common.v1.Id
+	167, // 153: aster.workitem.v1.RecordReviewIssue.assigneeIds:type_name -> aster.common.v1.Id
+	104, // 154: aster.workitem.v1.RecordReviewIssuePage.items:type_name -> aster.workitem.v1.RecordReviewIssue
+	162, // 155: aster.workitem.v1.CreateRecord.values:type_name -> aster.workitem.v1.CreateRecord.ValuesEntry
+	46,  // 156: aster.workitem.v1.CreateRecord.crossSpaceRelatedView:type_name -> aster.workitem.v1.CreateRecordCrossSpaceRelatedView
+	163, // 157: aster.workitem.v1.CreateRecord.crossSpaceFieldValues:type_name -> aster.workitem.v1.CreateRecord.CrossSpaceFieldValuesEntry
+	203, // 158: aster.workitem.v1.CreateRecord.roleAssignments:type_name -> aster.common.v1.RecordRoleAssignments
+	204, // 159: aster.workitem.v1.CreateRecord.roleAppearanceOverrides:type_name -> aster.common.v1.RoleAppearanceOverrides
+	192, // 160: aster.workitem.v1.CreateRecord.schedule:type_name -> aster.common.v1.Schedule
+	53,  // 161: aster.workitem.v1.CreateRecord.taskTemplate:type_name -> aster.workitem.v1.CreateRecordTaskTemplate
+	107, // 162: aster.workitem.v1.CreateRecord.initialLinks:type_name -> aster.workitem.v1.CreateRecordInitialLink
+	167, // 163: aster.workitem.v1.CreateRecord.assigneeIds:type_name -> aster.common.v1.Id
 	22,  // 164: aster.workitem.v1.CreateRecordInitialLink.direction:type_name -> aster.workitem.v1.CreateRecordInitialLink.DirectionKind
-	163, // 165: aster.workitem.v1.UpdateRecord.businessLineId:type_name -> aster.workitem.v1.UpdateRecord.BusinessLineIdValue
-	201, // 166: aster.workitem.v1.UpdateRecord.status:type_name -> aster.common.v1.RecordStatus
-	202, // 167: aster.workitem.v1.UpdateRecord.roleAssignments:type_name -> aster.common.v1.RecordRoleAssignments
-	203, // 168: aster.workitem.v1.UpdateRecord.roleAppearanceOverrides:type_name -> aster.common.v1.RoleAppearanceOverrides
-	164, // 169: aster.workitem.v1.UpdateRecord.transitionValues:type_name -> aster.workitem.v1.UpdateRecord.TransitionValuesEntry
-	191, // 170: aster.workitem.v1.UpdateRecord.schedule:type_name -> aster.common.v1.Schedule
-	165, // 171: aster.workitem.v1.UpdateRecord.values:type_name -> aster.workitem.v1.UpdateRecord.ValuesEntry
-	166, // 172: aster.workitem.v1.UpdateRecord.assigneeIds:type_name -> aster.common.v1.Id
+	164, // 165: aster.workitem.v1.UpdateRecord.businessLineId:type_name -> aster.workitem.v1.UpdateRecord.BusinessLineIdValue
+	202, // 166: aster.workitem.v1.UpdateRecord.status:type_name -> aster.common.v1.RecordStatus
+	203, // 167: aster.workitem.v1.UpdateRecord.roleAssignments:type_name -> aster.common.v1.RecordRoleAssignments
+	204, // 168: aster.workitem.v1.UpdateRecord.roleAppearanceOverrides:type_name -> aster.common.v1.RoleAppearanceOverrides
+	165, // 169: aster.workitem.v1.UpdateRecord.transitionValues:type_name -> aster.workitem.v1.UpdateRecord.TransitionValuesEntry
+	192, // 170: aster.workitem.v1.UpdateRecord.schedule:type_name -> aster.common.v1.Schedule
+	166, // 171: aster.workitem.v1.UpdateRecord.values:type_name -> aster.workitem.v1.UpdateRecord.ValuesEntry
+	167, // 172: aster.workitem.v1.UpdateRecord.assigneeIds:type_name -> aster.common.v1.Id
 	23,  // 173: aster.workitem.v1.RecordImportColumn.status:type_name -> aster.workitem.v1.RecordImportColumn.StatusKind
-	109, // 174: aster.workitem.v1.UpdateRecordImportMappingInput.columns:type_name -> aster.workitem.v1.RecordImportColumnMappingInput
+	110, // 174: aster.workitem.v1.UpdateRecordImportMappingInput.columns:type_name -> aster.workitem.v1.RecordImportColumnMappingInput
 	24,  // 175: aster.workitem.v1.RecordImportSession.sourceFormat:type_name -> aster.workitem.v1.RecordImportSession.SourceFormatKind
 	25,  // 176: aster.workitem.v1.RecordImportSession.fileFormat:type_name -> aster.workitem.v1.RecordImportSession.FileFormatKind
 	26,  // 177: aster.workitem.v1.RecordImportSession.headerMode:type_name -> aster.workitem.v1.RecordImportSession.HeaderModeKind
-	108, // 178: aster.workitem.v1.RecordImportSession.columns:type_name -> aster.workitem.v1.RecordImportColumn
+	109, // 178: aster.workitem.v1.RecordImportSession.columns:type_name -> aster.workitem.v1.RecordImportColumn
 	27,  // 179: aster.workitem.v1.RecordImportSession.status:type_name -> aster.workitem.v1.RecordImportSession.StatusKind
-	108, // 180: aster.workitem.v1.RecordImportPreviewResult.columns:type_name -> aster.workitem.v1.RecordImportColumn
-	108, // 181: aster.workitem.v1.RecordImportPreviewResult.columnErrors:type_name -> aster.workitem.v1.RecordImportColumn
-	111, // 182: aster.workitem.v1.RecordImportPreviewResult.rowErrors:type_name -> aster.workitem.v1.RecordImportRowError
-	2,   // 183: aster.workitem.v1.CrossSpaceLinkPage.ViewColumnsItemValue.kind:type_name -> aster.workitem.v1.CrossSpaceLinkPage.ViewColumnsItemValue.KindKind
-	3,   // 184: aster.workitem.v1.RecordRollups.ItemsItemValue.operation:type_name -> aster.workitem.v1.RecordRollups.ItemsItemValue.OperationKind
-	117, // 185: aster.workitem.v1.RecordRollups.ItemsItemValue.value:type_name -> aster.workitem.v1.RecordRollups.ItemsItemValue.ValueValue
-	204, // 186: aster.workitem.v1.RecordRollups.ItemsItemValue.ValueValue.null:type_name -> google.protobuf.NullValue
-	118, // 187: aster.workitem.v1.RecordRollups.ItemsItemValue.ValueValue.todo:type_name -> aster.workitem.v1.RecordRollups.ItemsItemValue.ValueValue.TodoValue
-	205, // 188: aster.workitem.v1.RecordForm.FieldsItemValue.field:type_name -> aster.common.v1.Field
-	124, // 189: aster.workitem.v1.RecordForm.FieldsItemValue.fields2:type_name -> aster.workitem.v1.RecordForm.FieldsItemValue.Fields2Value
-	120, // 190: aster.workitem.v1.RecordForm.ConditionValuesEntry.value:type_name -> aster.workitem.v1.RecordForm.ConditionValuesEntryValueValue
-	206, // 191: aster.workitem.v1.RecordForm.FieldsItemValue.Fields2Value.defaultValue:type_name -> aster.common.v1.FieldValue
-	172, // 192: aster.workitem.v1.RecordForm.FieldsItemValue.Fields2Value.requiredWhen:type_name -> aster.common.v1.ProjectFormCondition
-	207, // 193: aster.workitem.v1.RecordDetailLayout.TabsItemValue.groups:type_name -> aster.common.v1.ProjectDetailLayoutGroup
-	49,  // 194: aster.workitem.v1.RecordDetailLayout.TabsItemValue.relatedViews:type_name -> aster.workitem.v1.RecordDetailRelatedView
-	6,   // 195: aster.workitem.v1.RecordDetailRelatedView.ColumnsItemValue.kind:type_name -> aster.workitem.v1.RecordDetailRelatedView.ColumnsItemValue.KindKind
-	60,  // 196: aster.workitem.v1.QueriedRecordRelatedViewPage.Fields2Value.operationColumns:type_name -> aster.workitem.v1.RecordRelatedViewColumn
-	208, // 197: aster.workitem.v1.RecordRelatedTreeViewPage.Fields2Value.tree:type_name -> aster.common.v1.RecordTreePage
-	209, // 198: aster.workitem.v1.RecordRelatedViewItem.ValuesEntry.value:type_name -> google.protobuf.Value
-	106, // 199: aster.workitem.v1.RecordLinkViewCreateOptions.InitialLinkValue.createRecordInitialLink:type_name -> aster.workitem.v1.CreateRecordInitialLink
-	137, // 200: aster.workitem.v1.RecordRelatedViewAttachPreview.ItemsItemValue.changes:type_name -> aster.workitem.v1.RecordRelatedViewAttachPreview.ItemsItemValue.ChangesItemValue
-	210, // 201: aster.workitem.v1.RecordRelatedViewAttachPreview.ItemsItemValue.ChangesItemValue.before:type_name -> aster.common.v1.NullableFieldValue
-	210, // 202: aster.workitem.v1.RecordRelatedViewAttachPreview.ItemsItemValue.ChangesItemValue.after:type_name -> aster.common.v1.NullableFieldValue
-	14,  // 203: aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.kind:type_name -> aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.KindKind
-	141, // 204: aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.field:type_name -> aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.FieldValue
-	183, // 205: aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.FieldValue.kind:type_name -> aster.common.v1.FieldKind
-	184, // 206: aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.FieldValue.options:type_name -> aster.common.v1.FieldOption
-	143, // 207: aster.workitem.v1.RecordLinkItem.RecordValue.values:type_name -> aster.workitem.v1.RecordLinkItem.RecordValue.ValuesEntry
-	206, // 208: aster.workitem.v1.RecordLinkItem.RecordValue.ValuesEntry.value:type_name -> aster.common.v1.FieldValue
-	75,  // 209: aster.workitem.v1.FileUploadBatchResult.ItemsItemValue.upload:type_name -> aster.workitem.v1.FileUpload
-	211, // 210: aster.workitem.v1.FileUploadBatchResult.ItemsItemValue.error:type_name -> aster.common.v1.Error
-	82,  // 211: aster.workitem.v1.SignedFileParts.PartsItemValue.upload:type_name -> aster.workitem.v1.FileSignedRequest
-	210, // 212: aster.workitem.v1.RecordBatchUpdateInput.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
-	210, // 213: aster.workitem.v1.RecordBatchUpdateItem.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
-	87,  // 214: aster.workitem.v1.RecordBatchUpdatePreview.ItemsItemValue.fieldErrors:type_name -> aster.workitem.v1.RecordBatchFieldError
-	90,  // 215: aster.workitem.v1.RecordExportInput.QueryValue.recordQueryInput:type_name -> aster.workitem.v1.RecordQueryInput
-	99,  // 216: aster.workitem.v1.CrossProjectRecordTypeQuery.QueryValue.crossRecordProjectCriteria:type_name -> aster.workitem.v1.CrossRecordProjectCriteria
-	199, // 217: aster.workitem.v1.CrossProjectRecordQueryPage.ItemsItemValue.workItemQuerySnapshot:type_name -> aster.common.v1.WorkItemQuerySnapshot
-	158, // 218: aster.workitem.v1.CrossProjectRecordQueryPage.ItemsItemValue.fields2:type_name -> aster.workitem.v1.CrossProjectRecordQueryPage.ItemsItemValue.Fields2Value
-	42,  // 219: aster.workitem.v1.CreateRecord.CrossSpaceFieldValuesEntryValueValue.value:type_name -> aster.workitem.v1.CrossSpaceFieldTarget
-	210, // 220: aster.workitem.v1.CreateRecord.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
-	160, // 221: aster.workitem.v1.CreateRecord.CrossSpaceFieldValuesEntry.value:type_name -> aster.workitem.v1.CreateRecord.CrossSpaceFieldValuesEntryValueValue
-	210, // 222: aster.workitem.v1.UpdateRecord.TransitionValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
-	210, // 223: aster.workitem.v1.UpdateRecord.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
-	224, // [224:224] is the sub-list for method output_type
-	224, // [224:224] is the sub-list for method input_type
-	224, // [224:224] is the sub-list for extension type_name
-	224, // [224:224] is the sub-list for extension extendee
-	0,   // [0:224] is the sub-list for field type_name
+	28,  // 180: aster.workitem.v1.RecordImportSession.mode:type_name -> aster.workitem.v1.RecordImportSession.ModeKind
+	109, // 181: aster.workitem.v1.RecordImportPreviewResult.columns:type_name -> aster.workitem.v1.RecordImportColumn
+	109, // 182: aster.workitem.v1.RecordImportPreviewResult.columnErrors:type_name -> aster.workitem.v1.RecordImportColumn
+	112, // 183: aster.workitem.v1.RecordImportPreviewResult.rowErrors:type_name -> aster.workitem.v1.RecordImportRowError
+	2,   // 184: aster.workitem.v1.CrossSpaceLinkPage.ViewColumnsItemValue.kind:type_name -> aster.workitem.v1.CrossSpaceLinkPage.ViewColumnsItemValue.KindKind
+	3,   // 185: aster.workitem.v1.RecordRollups.ItemsItemValue.operation:type_name -> aster.workitem.v1.RecordRollups.ItemsItemValue.OperationKind
+	118, // 186: aster.workitem.v1.RecordRollups.ItemsItemValue.value:type_name -> aster.workitem.v1.RecordRollups.ItemsItemValue.ValueValue
+	205, // 187: aster.workitem.v1.RecordRollups.ItemsItemValue.ValueValue.null:type_name -> google.protobuf.NullValue
+	119, // 188: aster.workitem.v1.RecordRollups.ItemsItemValue.ValueValue.todo:type_name -> aster.workitem.v1.RecordRollups.ItemsItemValue.ValueValue.TodoValue
+	206, // 189: aster.workitem.v1.RecordForm.FieldsItemValue.field:type_name -> aster.common.v1.Field
+	125, // 190: aster.workitem.v1.RecordForm.FieldsItemValue.fields2:type_name -> aster.workitem.v1.RecordForm.FieldsItemValue.Fields2Value
+	121, // 191: aster.workitem.v1.RecordForm.ConditionValuesEntry.value:type_name -> aster.workitem.v1.RecordForm.ConditionValuesEntryValueValue
+	207, // 192: aster.workitem.v1.RecordForm.FieldsItemValue.Fields2Value.defaultValue:type_name -> aster.common.v1.FieldValue
+	173, // 193: aster.workitem.v1.RecordForm.FieldsItemValue.Fields2Value.requiredWhen:type_name -> aster.common.v1.ProjectFormCondition
+	208, // 194: aster.workitem.v1.RecordDetailLayout.TabsItemValue.groups:type_name -> aster.common.v1.ProjectDetailLayoutGroup
+	50,  // 195: aster.workitem.v1.RecordDetailLayout.TabsItemValue.relatedViews:type_name -> aster.workitem.v1.RecordDetailRelatedView
+	6,   // 196: aster.workitem.v1.RecordDetailRelatedView.ColumnsItemValue.kind:type_name -> aster.workitem.v1.RecordDetailRelatedView.ColumnsItemValue.KindKind
+	61,  // 197: aster.workitem.v1.QueriedRecordRelatedViewPage.Fields2Value.operationColumns:type_name -> aster.workitem.v1.RecordRelatedViewColumn
+	209, // 198: aster.workitem.v1.RecordRelatedTreeViewPage.Fields2Value.tree:type_name -> aster.common.v1.RecordTreePage
+	210, // 199: aster.workitem.v1.RecordRelatedViewItem.ValuesEntry.value:type_name -> google.protobuf.Value
+	107, // 200: aster.workitem.v1.RecordLinkViewCreateOptions.InitialLinkValue.createRecordInitialLink:type_name -> aster.workitem.v1.CreateRecordInitialLink
+	138, // 201: aster.workitem.v1.RecordRelatedViewAttachPreview.ItemsItemValue.changes:type_name -> aster.workitem.v1.RecordRelatedViewAttachPreview.ItemsItemValue.ChangesItemValue
+	211, // 202: aster.workitem.v1.RecordRelatedViewAttachPreview.ItemsItemValue.ChangesItemValue.before:type_name -> aster.common.v1.NullableFieldValue
+	211, // 203: aster.workitem.v1.RecordRelatedViewAttachPreview.ItemsItemValue.ChangesItemValue.after:type_name -> aster.common.v1.NullableFieldValue
+	14,  // 204: aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.kind:type_name -> aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.KindKind
+	142, // 205: aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.field:type_name -> aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.FieldValue
+	184, // 206: aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.FieldValue.kind:type_name -> aster.common.v1.FieldKind
+	185, // 207: aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.FieldValue.options:type_name -> aster.common.v1.FieldOption
+	144, // 208: aster.workitem.v1.RecordLinkItem.RecordValue.values:type_name -> aster.workitem.v1.RecordLinkItem.RecordValue.ValuesEntry
+	207, // 209: aster.workitem.v1.RecordLinkItem.RecordValue.ValuesEntry.value:type_name -> aster.common.v1.FieldValue
+	76,  // 210: aster.workitem.v1.FileUploadBatchResult.ItemsItemValue.upload:type_name -> aster.workitem.v1.FileUpload
+	212, // 211: aster.workitem.v1.FileUploadBatchResult.ItemsItemValue.error:type_name -> aster.common.v1.Error
+	83,  // 212: aster.workitem.v1.SignedFileParts.PartsItemValue.upload:type_name -> aster.workitem.v1.FileSignedRequest
+	211, // 213: aster.workitem.v1.RecordBatchUpdateInput.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
+	211, // 214: aster.workitem.v1.RecordBatchUpdateItem.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
+	88,  // 215: aster.workitem.v1.RecordBatchUpdatePreview.ItemsItemValue.fieldErrors:type_name -> aster.workitem.v1.RecordBatchFieldError
+	91,  // 216: aster.workitem.v1.RecordExportInput.QueryValue.recordQueryInput:type_name -> aster.workitem.v1.RecordQueryInput
+	100, // 217: aster.workitem.v1.CrossProjectRecordTypeQuery.QueryValue.crossRecordProjectCriteria:type_name -> aster.workitem.v1.CrossRecordProjectCriteria
+	200, // 218: aster.workitem.v1.CrossProjectRecordQueryPage.ItemsItemValue.workItemQuerySnapshot:type_name -> aster.common.v1.WorkItemQuerySnapshot
+	159, // 219: aster.workitem.v1.CrossProjectRecordQueryPage.ItemsItemValue.fields2:type_name -> aster.workitem.v1.CrossProjectRecordQueryPage.ItemsItemValue.Fields2Value
+	43,  // 220: aster.workitem.v1.CreateRecord.CrossSpaceFieldValuesEntryValueValue.value:type_name -> aster.workitem.v1.CrossSpaceFieldTarget
+	211, // 221: aster.workitem.v1.CreateRecord.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
+	161, // 222: aster.workitem.v1.CreateRecord.CrossSpaceFieldValuesEntry.value:type_name -> aster.workitem.v1.CreateRecord.CrossSpaceFieldValuesEntryValueValue
+	211, // 223: aster.workitem.v1.UpdateRecord.TransitionValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
+	211, // 224: aster.workitem.v1.UpdateRecord.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
+	225, // [225:225] is the sub-list for method output_type
+	225, // [225:225] is the sub-list for method input_type
+	225, // [225:225] is the sub-list for extension type_name
+	225, // [225:225] is the sub-list for extension extendee
+	0,   // [0:225] is the sub-list for field type_name
 }
 
 func init() { file_common_workitem_v1_models_proto_init() }
@@ -13446,7 +13554,7 @@ func file_common_workitem_v1_models_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_common_workitem_v1_models_proto_rawDesc), len(file_common_workitem_v1_models_proto_rawDesc)),
-			NumEnums:      28,
+			NumEnums:      29,
 			NumMessages:   138,
 			NumExtensions: 0,
 			NumServices:   0,

@@ -54,7 +54,7 @@
       "Records"
     ],
     "summary": "Upload a CSV or XLSX file to create a work item batch import session",
-    "description": "Streams and parses a UTF-8 CSV or XLSX file (up to 10 MB, 5000 data rows, 200 columns) into row records for the specified creatable work item type without retaining the raw uploaded file. Matches headers by readable field ID (optional 2-row template header) or unique readable field name. Sessions expire after 7 days.",
+    "description": "Streams and parses a UTF-8 CSV or XLSX file (up to 10 MB, 5000 data rows, 200 columns) into row records for the specified creatable work item type without retaining the raw uploaded file. Matches headers by readable field ID (optional 2-row template header) or unique readable field name. Sessions expire after 7 days. With mode update, the rows change existing items instead: map exactly one of the columns __id and __code. missing_identifier_column and conflicting_identifier_mapping report a wrong mapping, duplicate_import_record a second row for the same item. The status of an item is not changed by an import.",
     "security": [
       {
         "bearerAuth": []

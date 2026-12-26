@@ -314,6 +314,15 @@ const RecordImportSession_STATUS_CANCELED = v1.RecordImportSession_STATUS_CANCEL
 var RecordImportSession_StatusKind_name = v1.RecordImportSession_StatusKind_name
 var RecordImportSession_StatusKind_value = v1.RecordImportSession_StatusKind_value
 
+type RecordImportSession_ModeKind = v1.RecordImportSession_ModeKind
+
+const RecordImportSession_MODE_UNSPECIFIED = v1.RecordImportSession_MODE_UNSPECIFIED
+const RecordImportSession_MODE_CREATE = v1.RecordImportSession_MODE_CREATE
+const RecordImportSession_MODE_UPDATE = v1.RecordImportSession_MODE_UPDATE
+
+var RecordImportSession_ModeKind_name = v1.RecordImportSession_ModeKind_name
+var RecordImportSession_ModeKind_value = v1.RecordImportSession_ModeKind_value
+
 type CrossSpaceFieldBindingsRevision = v1.CrossSpaceFieldBindingsRevision
 type FileUploadId = v1.FileUploadId
 type FileSHA256 = v1.FileSHA256
