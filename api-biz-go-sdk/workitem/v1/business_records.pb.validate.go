@@ -44,6 +44,14 @@ func ValidateListRecordBatchRejectionsRequest(x *ListRecordBatchRejectionsReques
 
 func ValidateCancelRecordBatchRequest(x *CancelRecordBatchRequest) error { return x.ValidateAll() }
 
+func ValidatePreviewMemberHandoverRequest(x *PreviewMemberHandoverRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateCreateMemberHandoverRequest(x *CreateMemberHandoverRequest) error {
+	return x.ValidateAll()
+}
+
 func ValidatePreviewRecordWorkflowMigrationRequest(x *PreviewRecordWorkflowMigrationRequest) error {
 	return x.ValidateAll()
 }

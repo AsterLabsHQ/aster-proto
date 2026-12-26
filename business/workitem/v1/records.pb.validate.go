@@ -140,6 +140,22 @@ func (x *CancelRecordBatchRequest) ValidateAll() error {
 	return sdk.Validate(x, false, true)
 }
 
+func (x *PreviewMemberHandoverRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *PreviewMemberHandoverRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *CreateMemberHandoverRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *CreateMemberHandoverRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
 func (x *PreviewRecordWorkflowMigrationRequest) Validate() error {
 	return sdk.Validate(x, true, false)
 }

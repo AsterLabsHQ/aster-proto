@@ -37,6 +37,8 @@ const (
 	BusinessRecordsAPI_GetRecordBatch_FullMethodName                    = "/aster.workitem.v1.RecordsAPI/GetRecordBatch"
 	BusinessRecordsAPI_ListRecordBatchRejections_FullMethodName         = "/aster.workitem.v1.RecordsAPI/ListRecordBatchRejections"
 	BusinessRecordsAPI_CancelRecordBatch_FullMethodName                 = "/aster.workitem.v1.RecordsAPI/CancelRecordBatch"
+	BusinessRecordsAPI_PreviewMemberHandover_FullMethodName             = "/aster.workitem.v1.RecordsAPI/PreviewMemberHandover"
+	BusinessRecordsAPI_CreateMemberHandover_FullMethodName              = "/aster.workitem.v1.RecordsAPI/CreateMemberHandover"
 	BusinessRecordsAPI_PreviewRecordWorkflowMigration_FullMethodName    = "/aster.workitem.v1.RecordsAPI/PreviewRecordWorkflowMigration"
 	BusinessRecordsAPI_ApplyRecordWorkflowMigration_FullMethodName      = "/aster.workitem.v1.RecordsAPI/ApplyRecordWorkflowMigration"
 	BusinessRecordsAPI_DeleteRecord_FullMethodName                      = "/aster.workitem.v1.RecordsAPI/DeleteRecord"
@@ -90,6 +92,8 @@ type BusinessRecordsAPIClient interface {
 	GetRecordBatch(ctx context.Context, in *GetRecordBatchRequest, opts ...grpc.CallOption) (*RecordBatch, error)
 	ListRecordBatchRejections(ctx context.Context, in *ListRecordBatchRejectionsRequest, opts ...grpc.CallOption) (*RecordBatchRejectionList, error)
 	CancelRecordBatch(ctx context.Context, in *CancelRecordBatchRequest, opts ...grpc.CallOption) (*RecordBatch, error)
+	PreviewMemberHandover(ctx context.Context, in *PreviewMemberHandoverRequest, opts ...grpc.CallOption) (*MemberHandoverPreview, error)
+	CreateMemberHandover(ctx context.Context, in *CreateMemberHandoverRequest, opts ...grpc.CallOption) (*RecordBatch, error)
 	PreviewRecordWorkflowMigration(ctx context.Context, in *PreviewRecordWorkflowMigrationRequest, opts ...grpc.CallOption) (*RecordWorkflowMigrationPreview, error)
 	ApplyRecordWorkflowMigration(ctx context.Context, in *ApplyRecordWorkflowMigrationRequest, opts ...grpc.CallOption) (*RecordWorkflowMigrationResult, error)
 	DeleteRecord(ctx context.Context, in *DeleteRecordRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
@@ -294,6 +298,26 @@ func (c *businessRecordsAPIClient) CancelRecordBatch(ctx context.Context, in *Ca
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RecordBatch)
 	err := c.cc.Invoke(ctx, BusinessRecordsAPI_CancelRecordBatch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) PreviewMemberHandover(ctx context.Context, in *PreviewMemberHandoverRequest, opts ...grpc.CallOption) (*MemberHandoverPreview, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MemberHandoverPreview)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_PreviewMemberHandover_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) CreateMemberHandover(ctx context.Context, in *CreateMemberHandoverRequest, opts ...grpc.CallOption) (*RecordBatch, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordBatch)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_CreateMemberHandover_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

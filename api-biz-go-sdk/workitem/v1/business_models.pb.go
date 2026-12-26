@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: 6acbf789b31e469b8633d577e1c78de52850c86025c1ef38faea938b59f8a751
+// business/workitem/v1/models.proto sha256: 89b72a39803b9a566b33e7aa5b3df04b7b7e0b0f0a66f9a51f09a0c043ca9d68
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -202,6 +202,16 @@ const RecordBatch_STATUS_CANCELED = v1.RecordBatch_STATUS_CANCELED
 
 var RecordBatch_StatusKind_name = v1.RecordBatch_StatusKind_name
 var RecordBatch_StatusKind_value = v1.RecordBatch_StatusKind_value
+
+type MemberHandoverInput_Kind = v1.MemberHandoverInput_Kind
+
+const MemberHandoverInput_KIND_UNSPECIFIED = v1.MemberHandoverInput_KIND_UNSPECIFIED
+const MemberHandoverInput_KIND_ASSIGNEE = v1.MemberHandoverInput_KIND_ASSIGNEE
+const MemberHandoverInput_KIND_ROLES = v1.MemberHandoverInput_KIND_ROLES
+const MemberHandoverInput_KIND_NODE_OWNERS = v1.MemberHandoverInput_KIND_NODE_OWNERS
+
+var MemberHandoverInput_Kind_name = v1.MemberHandoverInput_Kind_name
+var MemberHandoverInput_Kind_value = v1.MemberHandoverInput_Kind_value
 
 type RecordExport_StatusKind = v1.RecordExport_StatusKind
 
@@ -570,6 +580,8 @@ type RecordBatch = v1.RecordBatch
 type RecordBatchList = v1.RecordBatchList
 type RecordBatchRejection = v1.RecordBatchRejection
 type RecordBatchRejectionList = v1.RecordBatchRejectionList
+type MemberHandoverInput = v1.MemberHandoverInput
+type MemberHandoverPreview = v1.MemberHandoverPreview
 type RecordExport = v1.RecordExport
 type RecordExportList = v1.RecordExportList
 type RecordExportDownload = v1.RecordExportDownload
