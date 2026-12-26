@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/common/v1/models.proto sha256: 91ba6ef9229fee158d27915953d23b39acb9a9ae75298db80df4fe1e5b0013a4
+// business/common/v1/models.proto sha256: c86d2ea218889018408545fbfa68484167f9855206e85e5a14cf5da6d6745fad
 // source: api-biz-go-sdk/common/v1/business_models.proto
 
 package commonv1
@@ -353,6 +353,18 @@ const ProjectViewScheduleSettings_LAYOUT_CALENDAR = v1.ProjectViewScheduleSettin
 var ProjectViewScheduleSettings_LayoutKind_name = v1.ProjectViewScheduleSettings_LayoutKind_name
 var ProjectViewScheduleSettings_LayoutKind_value = v1.ProjectViewScheduleSettings_LayoutKind_value
 
+type ProjectViewScheduleSettings_ZoomKind = v1.ProjectViewScheduleSettings_ZoomKind
+
+const ProjectViewScheduleSettings_ZOOM_UNSPECIFIED = v1.ProjectViewScheduleSettings_ZOOM_UNSPECIFIED
+const ProjectViewScheduleSettings_ZOOM_DAY = v1.ProjectViewScheduleSettings_ZOOM_DAY
+const ProjectViewScheduleSettings_ZOOM_WEEK = v1.ProjectViewScheduleSettings_ZOOM_WEEK
+const ProjectViewScheduleSettings_ZOOM_MONTH = v1.ProjectViewScheduleSettings_ZOOM_MONTH
+const ProjectViewScheduleSettings_ZOOM_QUARTER = v1.ProjectViewScheduleSettings_ZOOM_QUARTER
+const ProjectViewScheduleSettings_ZOOM_YEAR = v1.ProjectViewScheduleSettings_ZOOM_YEAR
+
+var ProjectViewScheduleSettings_ZoomKind_name = v1.ProjectViewScheduleSettings_ZoomKind_name
+var ProjectViewScheduleSettings_ZoomKind_value = v1.ProjectViewScheduleSettings_ZoomKind_value
+
 type ProjectViewScheduleNodeFilter_StatusesItemValue_ValueKind = v1.ProjectViewScheduleNodeFilter_StatusesItemValue_ValueKind
 
 const ProjectViewScheduleNodeFilter_StatusesItemValue_VALUE_UNSPECIFIED = v1.ProjectViewScheduleNodeFilter_StatusesItemValue_VALUE_UNSPECIFIED
@@ -464,6 +476,16 @@ const RecordNodeAttempt_STATE_SKIPPED = v1.RecordNodeAttempt_STATE_SKIPPED
 
 var RecordNodeAttempt_StateKind_name = v1.RecordNodeAttempt_StateKind_name
 var RecordNodeAttempt_StateKind_value = v1.RecordNodeAttempt_StateKind_value
+
+type ViewGroupBy_PropertyKind = v1.ViewGroupBy_PropertyKind
+
+const ViewGroupBy_PROPERTY_UNSPECIFIED = v1.ViewGroupBy_PROPERTY_UNSPECIFIED
+const ViewGroupBy_PROPERTY_STATUS = v1.ViewGroupBy_PROPERTY_STATUS
+const ViewGroupBy_PROPERTY_TYPE = v1.ViewGroupBy_PROPERTY_TYPE
+const ViewGroupBy_PROPERTY_ASSIGNEE = v1.ViewGroupBy_PROPERTY_ASSIGNEE
+
+var ViewGroupBy_PropertyKind_name = v1.ViewGroupBy_PropertyKind_name
+var ViewGroupBy_PropertyKind_value = v1.ViewGroupBy_PropertyKind_value
 
 type BoardSwimlaneBy_PropertyKind = v1.BoardSwimlaneBy_PropertyKind
 
@@ -582,6 +604,7 @@ type ScopedWorkItemRevisionBody = v1.ScopedWorkItemRevisionBody
 type RecordRevisionBody = v1.RecordRevisionBody
 type PermissionGroupSummariesPayload = v1.PermissionGroupSummariesPayload
 type ViewQuickFilter = v1.ViewQuickFilter
+type ViewGroupBy = v1.ViewGroupBy
 type BoardSwimlaneBy = v1.BoardSwimlaneBy
 type TenantPermissionGroup_Fields2Value = v1.TenantPermissionGroup_Fields2Value
 type ProjectDefinition_Fields2Value = v1.ProjectDefinition_Fields2Value
