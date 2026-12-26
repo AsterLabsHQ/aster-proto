@@ -46,7 +46,9 @@ const OperationBusinessRecordsAPIListRecordChanges = "/aster.workitem.v1.Records
 const OperationBusinessRecordsAPIListRecordExports = "/aster.workitem.v1.RecordsAPI/ListRecordExports"
 const OperationBusinessRecordsAPIListRecordHistory = "/aster.workitem.v1.RecordsAPI/ListRecordHistory"
 const OperationBusinessRecordsAPIListRecordRecycleBin = "/aster.workitem.v1.RecordsAPI/ListRecordRecycleBin"
+const OperationBusinessRecordsAPIMoveRecord = "/aster.workitem.v1.RecordsAPI/MoveRecord"
 const OperationBusinessRecordsAPIMoveSprintItems = "/aster.workitem.v1.RecordsAPI/MoveSprintItems"
+const OperationBusinessRecordsAPIPreviewRecordMove = "/aster.workitem.v1.RecordsAPI/PreviewRecordMove"
 const OperationBusinessRecordsAPIPreviewRecordTypeChange = "/aster.workitem.v1.RecordsAPI/PreviewRecordTypeChange"
 const OperationBusinessRecordsAPIPreviewRecordWorkflowMigration = "/aster.workitem.v1.RecordsAPI/PreviewRecordWorkflowMigration"
 const OperationBusinessRecordsAPIQueryRecordHistory = "/aster.workitem.v1.RecordsAPI/QueryRecordHistory"
@@ -88,7 +90,9 @@ type BusinessRecordsAPIHTTPServer interface {
 	ListRecordExports(context.Context, *ListRecordExportsRequest) (*RecordExportList, error)
 	ListRecordHistory(context.Context, *ListRecordHistoryRequest) (*RecordHistoryPage, error)
 	ListRecordRecycleBin(context.Context, *ListRecordRecycleBinRequest) (*RecordRecycleBinPage, error)
+	MoveRecord(context.Context, *MoveRecordRequest) (*v1.WorkItemSnapshot, error)
 	MoveSprintItems(context.Context, *MoveSprintItemsRequest) (*MoveSprintItemsResult, error)
+	PreviewRecordMove(context.Context, *PreviewRecordMoveRequest) (*RecordMovePreview, error)
 	PreviewRecordTypeChange(context.Context, *PreviewRecordTypeChangeRequest) (*RecordTypeChangePreview, error)
 	PreviewRecordWorkflowMigration(context.Context, *PreviewRecordWorkflowMigrationRequest) (*RecordWorkflowMigrationPreview, error)
 	QueryRecordHistory(context.Context, *QueryRecordHistoryRequest) (*RecordHistoryQueryPage, error)
@@ -131,6 +135,8 @@ func RegisterBusinessRecordsAPIHTTPServer(s *http.Server, srv BusinessRecordsAPI
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:copy", _BusinessRecordsAPI_CopyRecord0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:preview-type-change", _BusinessRecordsAPI_PreviewRecordTypeChange0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:change-type", _BusinessRecordsAPI_ChangeRecordType0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:preview-move", _BusinessRecordsAPI_PreviewRecordMove0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:move", _BusinessRecordsAPI_MoveRecord0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:terminate", _BusinessRecordsAPI_TerminateRecord0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:resume", _BusinessRecordsAPI_ResumeRecord0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/records/{recordId}:freeze", _BusinessRecordsAPI_FreezeRecord0_HTTP_Handler(srv))
@@ -752,6 +758,56 @@ func _BusinessRecordsAPI_ChangeRecordType0_HTTP_Handler(srv BusinessRecordsAPIHT
 	}
 }
 
+func _BusinessRecordsAPI_PreviewRecordMove0_HTTP_Handler(srv BusinessRecordsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewRecordMoveRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessRecordsAPIPreviewRecordMove)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewRecordMove(ctx, req.(*PreviewRecordMoveRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*RecordMovePreview)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BusinessRecordsAPI_MoveRecord0_HTTP_Handler(srv BusinessRecordsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MoveRecordRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessRecordsAPIMoveRecord)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MoveRecord(ctx, req.(*MoveRecordRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.WorkItemSnapshot)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BusinessRecordsAPI_TerminateRecord0_HTTP_Handler(srv BusinessRecordsAPIHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in TerminateRecordRequest
@@ -1115,7 +1171,9 @@ type BusinessRecordsAPIHTTPClient interface {
 	ListRecordExports(ctx context.Context, req *ListRecordExportsRequest, opts ...http.CallOption) (rsp *RecordExportList, err error)
 	ListRecordHistory(ctx context.Context, req *ListRecordHistoryRequest, opts ...http.CallOption) (rsp *RecordHistoryPage, err error)
 	ListRecordRecycleBin(ctx context.Context, req *ListRecordRecycleBinRequest, opts ...http.CallOption) (rsp *RecordRecycleBinPage, err error)
+	MoveRecord(ctx context.Context, req *MoveRecordRequest, opts ...http.CallOption) (rsp *v1.WorkItemSnapshot, err error)
 	MoveSprintItems(ctx context.Context, req *MoveSprintItemsRequest, opts ...http.CallOption) (rsp *MoveSprintItemsResult, err error)
+	PreviewRecordMove(ctx context.Context, req *PreviewRecordMoveRequest, opts ...http.CallOption) (rsp *RecordMovePreview, err error)
 	PreviewRecordTypeChange(ctx context.Context, req *PreviewRecordTypeChangeRequest, opts ...http.CallOption) (rsp *RecordTypeChangePreview, err error)
 	PreviewRecordWorkflowMigration(ctx context.Context, req *PreviewRecordWorkflowMigrationRequest, opts ...http.CallOption) (rsp *RecordWorkflowMigrationPreview, err error)
 	QueryRecordHistory(ctx context.Context, req *QueryRecordHistoryRequest, opts ...http.CallOption) (rsp *RecordHistoryQueryPage, err error)
@@ -1579,6 +1637,23 @@ func (c *BusinessRecordsAPIHTTPClientImpl) ListRecordRecycleBin(ctx context.Cont
 	return &out, nil
 }
 
+func (c *BusinessRecordsAPIHTTPClientImpl) MoveRecord(ctx context.Context, in *MoveRecordRequest, opts ...http.CallOption) (*v1.WorkItemSnapshot, error) {
+	var out v1.WorkItemSnapshot
+	pattern := "/open/v1/projects/{projectId}/records/{recordId}:move"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPIMoveRecord),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *BusinessRecordsAPIHTTPClientImpl) MoveSprintItems(ctx context.Context, in *MoveSprintItemsRequest, opts ...http.CallOption) (*MoveSprintItemsResult, error) {
 	var out MoveSprintItemsResult
 	pattern := "/open/v1/projects/{projectId}/records/{recordId}:move-sprint-items"
@@ -1587,6 +1662,23 @@ func (c *BusinessRecordsAPIHTTPClientImpl) MoveSprintItems(ctx context.Context, 
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBusinessRecordsAPIMoveSprintItems),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessRecordsAPIHTTPClientImpl) PreviewRecordMove(ctx context.Context, in *PreviewRecordMoveRequest, opts ...http.CallOption) (*RecordMovePreview, error) {
+	var out RecordMovePreview
+	pattern := "/open/v1/projects/{projectId}/records/{recordId}:preview-move"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessRecordsAPIPreviewRecordMove),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)

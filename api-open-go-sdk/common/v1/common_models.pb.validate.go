@@ -266,6 +266,8 @@ func ValidateRecordQueryItemFields(x *RecordQueryItemFields) error {
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateRecordMoveReference(x *RecordMoveReference) error { return sdk.Validate(x, false, true) }
+
 func ValidateRecordHierarchyParent(x *RecordHierarchyParent) error {
 	return sdk.Validate(x, false, true)
 }

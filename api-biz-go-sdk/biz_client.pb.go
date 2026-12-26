@@ -7652,6 +7652,38 @@ func (c *Client) ChangeRecordType(ctx context.Context, in *workitem.ChangeRecord
 	return out, nil
 }
 
+// PreviewRecordMove invokes POST /open/v1/projects/{projectId}/records/{recordId}:preview-move.
+func (c *Client) PreviewRecordMove(ctx context.Context, in *workitem.PreviewRecordMoveRequest, opts ...CallOption) (*workitem.RecordMovePreview, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordMovePreview)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIPreviewRecordMove, Method: "POST", Path: "/open/v1/projects/{projectId}/records/{recordId}:preview-move", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// MoveRecord invokes POST /open/v1/projects/{projectId}/records/{recordId}:move.
+func (c *Client) MoveRecord(ctx context.Context, in *workitem.MoveRecordRequest, opts ...CallOption) (*workitem.WorkItemSnapshot, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.WorkItemSnapshot)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIMoveRecord, Method: "POST", Path: "/open/v1/projects/{projectId}/records/{recordId}:move", Status: 201,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // TerminateRecord invokes POST /open/v1/projects/{projectId}/records/{recordId}:terminate.
 func (c *Client) TerminateRecord(ctx context.Context, in *workitem.TerminateRecordRequest, opts ...CallOption) (*workitem.WorkItemSnapshot, error) {
 	if err := in.Validate(); err != nil {

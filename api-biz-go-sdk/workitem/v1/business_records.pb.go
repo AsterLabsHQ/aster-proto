@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/records.proto sha256: 34d4fa529416786f6e43703a73daa736d865d312dcf1719baa694ef2946fee09
+// business/workitem/v1/records.proto sha256: e983f555c9fc5e18d109929a3ab8cf0b278b3dc5e5ae74b20111351cd7839e48
 // source: api-biz-go-sdk/workitem/v1/business_records.proto
 
 package workitemv1
@@ -83,6 +83,8 @@ type GetSprintReportRequest = v1.GetSprintReportRequest
 type MoveSprintItemsRequest = v1.MoveSprintItemsRequest
 type UpdateRecordFieldGroupRequest = v1.UpdateRecordFieldGroupRequest
 type QueryRecordHistoryRequest = v1.QueryRecordHistoryRequest
+type PreviewRecordMoveRequest = v1.PreviewRecordMoveRequest
+type MoveRecordRequest = v1.MoveRecordRequest
 type ReplaceProjectRoleDefaultBindingsRequest_BodyValue = v1.ReplaceProjectRoleDefaultBindingsRequest_BodyValue
 
 var File_api_biz_go_sdk_workitem_v1_business_records_proto protoreflect.FileDescriptor

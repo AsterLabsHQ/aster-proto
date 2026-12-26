@@ -323,3 +323,19 @@ func (x *QueryRecordHistoryRequest) Validate() error {
 func (x *QueryRecordHistoryRequest) ValidateAll() error {
 	return sdk.Validate(x, true, true)
 }
+
+func (x *PreviewRecordMoveRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *PreviewRecordMoveRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *MoveRecordRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *MoveRecordRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}

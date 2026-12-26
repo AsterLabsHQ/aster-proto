@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/v1/models.proto sha256: a80c8914969f34ccfa6332aea9f2974fab2b2fbaf183692ccfeeb289bd4a87c6
+// common/v1/models.proto sha256: 79cddd4290d73cac896e04efee7646b42b9a8c554a688187309f48357ff69fff
 // source: api-open-go-sdk/common/v1/common_models.proto
 
 package commonv1
@@ -725,6 +725,7 @@ type RecordTreePageFields = v1.RecordTreePageFields
 type RecordTreeRow = v1.RecordTreeRow
 type WorkItemQuerySnapshot = v1.WorkItemQuerySnapshot
 type RecordQueryItemFields = v1.RecordQueryItemFields
+type RecordMoveReference = v1.RecordMoveReference
 type RecordHierarchyParent = v1.RecordHierarchyParent
 type RecordStatus = v1.RecordStatus
 type NodeScheduleMode = v1.NodeScheduleMode

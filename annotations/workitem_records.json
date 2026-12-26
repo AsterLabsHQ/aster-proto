@@ -1794,5 +1794,87 @@
     "success": {
       "description": "A page of changes."
     }
+  },
+  "previewRecordMove": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Preview a move to another project",
+    "description": "Shows what a move would carry over and what stays behind. Nothing is changed. The caller needs write access to both projects, the right to archive the source and to create items of the target type; a project that the caller cannot open returns 404 project_not_found.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
+      "415": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The preview.",
+      "headers": {
+        "X-Request-ID": {
+          "$ref": "#/components/headers/RequestId"
+        }
+      }
+    }
+  },
+  "moveRecord": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Move a work item to another project",
+    "description": "Creates a new item in the target project with the mapped title, values, assignees and comments, with the rules, defaults and events of createRecord, and terminates the original in the same transaction. The new item has its own identifier and display code; movedFrom and movedTo link the two. Relations, work time, files, the plan and the history stay with the original, which cannot be resumed (409 record_was_moved). A changed item or configuration returns 409 stale_record_move_preview.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
+      "415": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The new item in the target project.",
+      "headers": {
+        "X-Request-ID": {
+          "$ref": "#/components/headers/RequestId"
+        }
+      }
+    }
   }
 }

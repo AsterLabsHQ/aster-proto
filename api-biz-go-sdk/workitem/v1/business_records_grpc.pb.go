@@ -46,6 +46,8 @@ const (
 	BusinessRecordsAPI_CopyRecord_FullMethodName                        = "/aster.workitem.v1.RecordsAPI/CopyRecord"
 	BusinessRecordsAPI_PreviewRecordTypeChange_FullMethodName           = "/aster.workitem.v1.RecordsAPI/PreviewRecordTypeChange"
 	BusinessRecordsAPI_ChangeRecordType_FullMethodName                  = "/aster.workitem.v1.RecordsAPI/ChangeRecordType"
+	BusinessRecordsAPI_PreviewRecordMove_FullMethodName                 = "/aster.workitem.v1.RecordsAPI/PreviewRecordMove"
+	BusinessRecordsAPI_MoveRecord_FullMethodName                        = "/aster.workitem.v1.RecordsAPI/MoveRecord"
 	BusinessRecordsAPI_TerminateRecord_FullMethodName                   = "/aster.workitem.v1.RecordsAPI/TerminateRecord"
 	BusinessRecordsAPI_ResumeRecord_FullMethodName                      = "/aster.workitem.v1.RecordsAPI/ResumeRecord"
 	BusinessRecordsAPI_FreezeRecord_FullMethodName                      = "/aster.workitem.v1.RecordsAPI/FreezeRecord"
@@ -92,6 +94,8 @@ type BusinessRecordsAPIClient interface {
 	CopyRecord(ctx context.Context, in *CopyRecordRequest, opts ...grpc.CallOption) (*CopyRecordResult, error)
 	PreviewRecordTypeChange(ctx context.Context, in *PreviewRecordTypeChangeRequest, opts ...grpc.CallOption) (*RecordTypeChangePreview, error)
 	ChangeRecordType(ctx context.Context, in *ChangeRecordTypeRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
+	PreviewRecordMove(ctx context.Context, in *PreviewRecordMoveRequest, opts ...grpc.CallOption) (*RecordMovePreview, error)
+	MoveRecord(ctx context.Context, in *MoveRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
 	TerminateRecord(ctx context.Context, in *TerminateRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
 	ResumeRecord(ctx context.Context, in *ResumeRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
 	FreezeRecord(ctx context.Context, in *FreezeRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
@@ -370,6 +374,26 @@ func (c *businessRecordsAPIClient) ChangeRecordType(ctx context.Context, in *Cha
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.WorkItemSnapshot)
 	err := c.cc.Invoke(ctx, BusinessRecordsAPI_ChangeRecordType_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) PreviewRecordMove(ctx context.Context, in *PreviewRecordMoveRequest, opts ...grpc.CallOption) (*RecordMovePreview, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordMovePreview)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_PreviewRecordMove_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) MoveRecord(ctx context.Context, in *MoveRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.WorkItemSnapshot)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_MoveRecord_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

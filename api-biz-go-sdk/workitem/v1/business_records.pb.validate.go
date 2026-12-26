@@ -101,3 +101,7 @@ func ValidateUpdateRecordFieldGroupRequest(x *UpdateRecordFieldGroupRequest) err
 }
 
 func ValidateQueryRecordHistoryRequest(x *QueryRecordHistoryRequest) error { return x.ValidateAll() }
+
+func ValidatePreviewRecordMoveRequest(x *PreviewRecordMoveRequest) error { return x.ValidateAll() }
+
+func ValidateMoveRecordRequest(x *MoveRecordRequest) error { return x.ValidateAll() }

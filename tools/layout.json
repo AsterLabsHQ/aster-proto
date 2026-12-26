@@ -164,6 +164,7 @@
       "RecordQueryItem",
       "WorkItemQuerySnapshot",
       "RecordQueryItemFields",
+      "RecordMoveReference",
       "RecordHierarchyParent",
       "RecordDisplayCode",
       "RecordStatus",
@@ -2157,7 +2158,14 @@
       "UpdateRecordFieldGroupInput",
       "RecordHistoryQueryInput",
       "RecordHistoryQueryEntry",
-      "RecordHistoryQueryPage"
+      "RecordHistoryQueryPage",
+      "RecordMoveOptionMapping",
+      "RecordMoveInput",
+      "RecordMoveCommit",
+      "RecordMoveTargetType",
+      "RecordMoveDroppedOption",
+      "RecordMoveStaysBehind",
+      "RecordMovePreview"
     ]
   },
   "api/workitem/v1/agent_tools.proto": {
@@ -2399,6 +2407,8 @@
       "CopyRecord",
       "PreviewRecordTypeChange",
       "ChangeRecordType",
+      "PreviewRecordMove",
+      "MoveRecord",
       "TerminateRecord",
       "ResumeRecord",
       "FreezeRecord",
@@ -2465,7 +2475,9 @@
       "GetSprintReportRequest",
       "MoveSprintItemsRequest",
       "UpdateRecordFieldGroupRequest",
-      "QueryRecordHistoryRequest"
+      "QueryRecordHistoryRequest",
+      "PreviewRecordMoveRequest",
+      "MoveRecordRequest"
     ]
   },
   "api/workitem/v1/relations.proto": {

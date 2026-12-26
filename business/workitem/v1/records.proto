@@ -117,6 +117,14 @@ service BusinessRecordsAPI {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:change-type" body: "body" };
     option (aster.common.v1.operation) = { id: "changeRecordType" status: 200 response_component: "WorkItemResult" };
   }
+  rpc PreviewRecordMove(PreviewRecordMoveRequest) returns (RecordMovePreview) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:preview-move" body: "body" };
+    option (aster.common.v1.operation) = { id: "previewRecordMove" status: 200 };
+  }
+  rpc MoveRecord(MoveRecordRequest) returns (WorkItemSnapshot) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:move" body: "body" };
+    option (aster.common.v1.operation) = { id: "moveRecord" status: 201 response_component: "WorkItemResult" };
+  }
   rpc TerminateRecord(TerminateRecordRequest) returns (WorkItemSnapshot) {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:terminate" body: "body" };
     option (aster.common.v1.operation) = { id: "terminateRecord" status: 200 response_component: "WorkItemResult" };
@@ -415,4 +423,17 @@ message UpdateRecordFieldGroupRequest {
 message QueryRecordHistoryRequest {
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
   RecordHistoryQueryInput body = 2;
+}
+
+message PreviewRecordMoveRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  RecordMoveInput body = 3;
+}
+
+message MoveRecordRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  optional string idempotencyKey = 3 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER description: "Retry identifier scoped to the acting member and the project. Reuse the same payload for retries." } alias: "Id" }];
+  RecordMoveCommit body = 4;
 }
