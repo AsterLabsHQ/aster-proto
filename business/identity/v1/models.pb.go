@@ -4870,12 +4870,13 @@ func (x *ApplicationProjectRole) GetValue() ApplicationProjectRole_ValueKind {
 }
 
 type ApplicationProjectGrant struct {
-	state          protoimpl.MessageState  `protogen:"open.v1"`
-	InstallationId *string                 `protobuf:"bytes,1,opt,name=installationId,proto3,oneof" json:"installationId,omitempty"`
-	ProjectId      *string                 `protobuf:"bytes,2,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
-	Role           *ApplicationProjectRole `protobuf:"bytes,3,opt,name=role,proto3" json:"role,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state            protoimpl.MessageState  `protogen:"open.v1"`
+	InstallationId   *string                 `protobuf:"bytes,1,opt,name=installationId,proto3,oneof" json:"installationId,omitempty"`
+	ProjectId        *string                 `protobuf:"bytes,2,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
+	Role             *ApplicationProjectRole `protobuf:"bytes,3,opt,name=role,proto3" json:"role,omitempty"`
+	AutomationAssign *bool                   `protobuf:"varint,4,opt,name=automationAssign,proto3,oneof" json:"automationAssign,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *ApplicationProjectGrant) Reset() {
@@ -4927,6 +4928,13 @@ func (x *ApplicationProjectGrant) GetRole() *ApplicationProjectRole {
 		return x.Role
 	}
 	return nil
+}
+
+func (x *ApplicationProjectGrant) GetAutomationAssign() bool {
+	if x != nil && x.AutomationAssign != nil {
+		return *x.AutomationAssign
+	}
+	return false
 }
 
 type SignInConnection struct {
@@ -7420,16 +7428,18 @@ const file_business_identity_v1_models_proto_rawDesc = "" +
 	"\xda\xf3\x18\x06viewer\x12\x1c\n" +
 	"\fVALUE_EDITOR\x10\x02\x1a\n" +
 	"\xda\xf3\x18\x06editor:\b\xca\xf3\x18\x04\b\x01\x10\x01B\b\n" +
-	"\x06_value\"\xf1\x01\n" +
+	"\x06_value\"\xb5\x03\n" +
 	"\x17ApplicationProjectGrant\x127\n" +
 	"\x0einstallationId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x0einstallationId\x88\x01\x01\x12-\n" +
 	"\tprojectId\x18\x02 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x02b\x02IdH\x01R\tprojectId\x88\x01\x01\x12E\n" +
-	"\x04role\x18\x03 \x01(\v2).aster.identity.v1.ApplicationProjectRoleB\x06\xd2\xf3\x18\x02\b\x03R\x04role:\x06\xca\xf3\x18\x02\b\x01B\x11\n" +
+	"\x04role\x18\x03 \x01(\v2).aster.identity.v1.ApplicationProjectRoleB\x06\xd2\xf3\x18\x02\b\x03R\x04role\x12\xac\x01\n" +
+	"\x10automationAssign\x18\x04 \x01(\bB{\xd2\xf3\x18w\x1auWhether project rules can use this installation for set_assignees. Direct application writes cannot change assignees.H\x02R\x10automationAssign\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\x11\n" +
 	"\x0f_installationIdB\f\n" +
 	"\n" +
-	"_projectId\"{\n" +
+	"_projectIdB\x13\n" +
+	"\x11_automationAssign\"{\n" +
 	"\x10SignInConnection\x12.\n" +
 	"\x02id\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15\b\x01\"\x11{\"format\":\"uuid\"}H\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\x04name\x18\x02 \x01(\tB\x06\xd2\xf3\x18\x02\b\x02H\x01R\x04name\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\x05\n" +

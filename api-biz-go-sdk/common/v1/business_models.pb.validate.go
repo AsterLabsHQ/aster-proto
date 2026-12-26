@@ -323,3 +323,5 @@ func ValidatePermissionGroupSummariesPayload(x *PermissionGroupSummariesPayload)
 }
 
 func ValidateViewQuickFilter(x *ViewQuickFilter) error { return sdk.Validate(x, false, true) }
+
+func ValidateBoardSwimlaneBy(x *BoardSwimlaneBy) error { return sdk.Validate(x, false, true) }

@@ -376,6 +376,8 @@ func ValidateAutomationConditions(x *AutomationConditions) error { return sdk.Va
 
 func ValidateAutomationAction(x *AutomationAction) error { return sdk.Validate(x, false, true) }
 
+func ValidateAutomationAssignees(x *AutomationAssignees) error { return sdk.Validate(x, false, true) }
+
 func ValidateNotificationTemplate(x *NotificationTemplate) error { return sdk.Validate(x, false, true) }
 
 func ValidateAutomationNotificationRecipient(x *AutomationNotificationRecipient) error {
@@ -403,6 +405,10 @@ func ValidateAutomationPreviewStep(x *AutomationPreviewStep) error {
 func ValidateAutomationPreview(x *AutomationPreview) error { return sdk.Validate(x, false, true) }
 
 func ValidateAutomationNotificationRecipientResolution(x *AutomationNotificationRecipientResolution) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateAutomationAssigneeResult(x *AutomationAssigneeResult) error {
 	return sdk.Validate(x, false, true)
 }
 
