@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: c65bad92c7c0c494faaa43f4038bf529752c369e34baf993589ab221abe7b553
+// business/workitem/v1/models.proto sha256: 7febadac41c028f14aa3314ca960f7aaf98c35d15653d14f2918819fd4d098ba
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -733,6 +733,7 @@ type RecordWorkflowMigrationPreview_ItemsItemValue = v1.RecordWorkflowMigrationP
 type RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue = v1.RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue
 type RecordWorkflowMigrationPreview_ItemsItemValue_RoleChangesItemValue = v1.RecordWorkflowMigrationPreview_ItemsItemValue_RoleChangesItemValue
 type ArchivedRecordPage_ItemsItemValue = v1.ArchivedRecordPage_ItemsItemValue
+type ArchivedRecordPage_ItemsItemValue_Fields2Value = v1.ArchivedRecordPage_ItemsItemValue_Fields2Value
 type RecordRecycleBinEntry_RevisionValue = v1.RecordRecycleBinEntry_RevisionValue
 type RecordHistoryChange_PreviousOpinion = v1.RecordHistoryChange_PreviousOpinion
 type RecordHistoryChange_PreviousOpinion_Opinion = v1.RecordHistoryChange_PreviousOpinion_Opinion

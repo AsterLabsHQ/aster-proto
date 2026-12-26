@@ -1398,7 +1398,12 @@ message ArchivedRecordPage {
   message ItemsItemValue {
     option (aster.common.v1.model) = { implicit_object: true rules: "{\"allOf\":[{\"required\":[\"archivedAt\"]}]}" };
 
+    message Fields2Value {
+      optional string archivedByMemberId = 1 [(aster.common.v1.member) = { description: "The member who archived the work item. Omitted when an automation rule or an application archived it." alias: "Id" }];
+    }
+
     WorkItemSnapshot workItemSnapshot = 1 [(aster.common.v1.member) = { all_of: 1 }];
+    Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
   }
 
   repeated ItemsItemValue items = 1 [(aster.common.v1.member) = { required: 1 }];
