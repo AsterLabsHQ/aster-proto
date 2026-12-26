@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/workitem/v1/relations.proto sha256: 3b5816320cc20c89baca426470b337d7e600c2a2d141b47af4ca4db01e0e885a
+// common/workitem/v1/relations.proto sha256: e69da7000520f687adf5a645f985bf38c5e96964c7745b5f8217b4167c8d8ec5
 // source: api-biz-go-sdk/workitem/v1/common_relations.proto
 
 package workitemv1
@@ -48,6 +48,9 @@ type ListRecordLinkCandidatesRequest = v1.ListRecordLinkCandidatesRequest
 type CreateLinkRequest = v1.CreateLinkRequest
 type ReplaceLinkRequest = v1.ReplaceLinkRequest
 type DeleteLinkRequest = v1.DeleteLinkRequest
+type ListDevelopmentLinksRequest = v1.ListDevelopmentLinksRequest
+type ReportDevelopmentLinkRequest = v1.ReportDevelopmentLinkRequest
+type DeleteDevelopmentLinkRequest = v1.DeleteDevelopmentLinkRequest
 type CreateRecordLinkFromViewRequest_BodyValue = v1.CreateRecordLinkFromViewRequest_BodyValue
 type PreviewRecordRelatedViewAttachRequest_BodyValue = v1.PreviewRecordRelatedViewAttachRequest_BodyValue
 

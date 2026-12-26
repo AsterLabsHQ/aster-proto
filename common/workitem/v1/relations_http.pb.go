@@ -21,7 +21,9 @@ const _ = http.SupportPackageIsVersion3
 const OperationRelationsAPIAttachRecordRelatedViewItems = "/aster.workitem.v1.RelationsAPI/AttachRecordRelatedViewItems"
 const OperationRelationsAPICreateLink = "/aster.workitem.v1.RelationsAPI/CreateLink"
 const OperationRelationsAPICreateRecordLinkFromView = "/aster.workitem.v1.RelationsAPI/CreateRecordLinkFromView"
+const OperationRelationsAPIDeleteDevelopmentLink = "/aster.workitem.v1.RelationsAPI/DeleteDevelopmentLink"
 const OperationRelationsAPIDeleteLink = "/aster.workitem.v1.RelationsAPI/DeleteLink"
+const OperationRelationsAPIListDevelopmentLinks = "/aster.workitem.v1.RelationsAPI/ListDevelopmentLinks"
 const OperationRelationsAPIListRecordLinkCandidates = "/aster.workitem.v1.RelationsAPI/ListRecordLinkCandidates"
 const OperationRelationsAPIListRecordLinks = "/aster.workitem.v1.RelationsAPI/ListRecordLinks"
 const OperationRelationsAPILocalRelatedViewCreateOptions = "/aster.workitem.v1.RelationsAPI/LocalRelatedViewCreateOptions"
@@ -29,12 +31,15 @@ const OperationRelationsAPIPreviewRecordRelatedViewAttach = "/aster.workitem.v1.
 const OperationRelationsAPIQueryRecordRelatedView = "/aster.workitem.v1.RelationsAPI/QueryRecordRelatedView"
 const OperationRelationsAPIReadRecordRelatedView = "/aster.workitem.v1.RelationsAPI/ReadRecordRelatedView"
 const OperationRelationsAPIReplaceLink = "/aster.workitem.v1.RelationsAPI/ReplaceLink"
+const OperationRelationsAPIReportDevelopmentLink = "/aster.workitem.v1.RelationsAPI/ReportDevelopmentLink"
 
 type RelationsAPIHTTPServer interface {
 	AttachRecordRelatedViewItems(context.Context, *AttachRecordRelatedViewItemsRequest) (*RecordRelatedViewAttachments, error)
 	CreateLink(context.Context, *CreateLinkRequest) (*Link, error)
 	CreateRecordLinkFromView(context.Context, *CreateRecordLinkFromViewRequest) (*Link, error)
+	DeleteDevelopmentLink(context.Context, *DeleteDevelopmentLinkRequest) (*emptypb.Empty, error)
 	DeleteLink(context.Context, *DeleteLinkRequest) (*emptypb.Empty, error)
+	ListDevelopmentLinks(context.Context, *ListDevelopmentLinksRequest) (*DevelopmentLinkList, error)
 	ListRecordLinkCandidates(context.Context, *ListRecordLinkCandidatesRequest) (*RecordLinkCandidatePage, error)
 	ListRecordLinks(context.Context, *ListRecordLinksRequest) (*RecordLinkPage, error)
 	LocalRelatedViewCreateOptions(context.Context, *LocalRelatedViewCreateOptionsRequest) (*RecordLinkViewCreateOptions, error)
@@ -42,6 +47,7 @@ type RelationsAPIHTTPServer interface {
 	QueryRecordRelatedView(context.Context, *QueryRecordRelatedViewRequest) (*QueryRecordRelatedViewReply, error)
 	ReadRecordRelatedView(context.Context, *ReadRecordRelatedViewRequest) (*RecordRelatedViewPage, error)
 	ReplaceLink(context.Context, *ReplaceLinkRequest) (*Link, error)
+	ReportDevelopmentLink(context.Context, *ReportDevelopmentLinkRequest) (*DevelopmentLinkReport, error)
 }
 
 func RegisterRelationsAPIHTTPServer(s *http.Server, srv RelationsAPIHTTPServer) {
@@ -57,6 +63,9 @@ func RegisterRelationsAPIHTTPServer(s *http.Server, srv RelationsAPIHTTPServer) 
 	r.Handle("POST", "/open/v1/projects/{projectId}/links", _RelationsAPI_CreateLink0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/projects/{projectId}/links/{relationId}:replace", _RelationsAPI_ReplaceLink0_HTTP_Handler(srv))
 	r.Handle("DELETE", "/open/v1/projects/{projectId}/links/{relationId}/{sourceId}/{targetId}", _RelationsAPI_DeleteLink0_HTTP_Handler(srv))
+	r.Handle("GET", "/open/v1/projects/{projectId}/records/{recordId}/development-links", _RelationsAPI_ListDevelopmentLinks0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/projects/{projectId}/development-links:report", _RelationsAPI_ReportDevelopmentLink0_HTTP_Handler(srv))
+	r.Handle("DELETE", "/open/v1/projects/{projectId}/records/{recordId}/development-links/{linkId}", _RelationsAPI_DeleteDevelopmentLink0_HTTP_Handler(srv))
 }
 
 func _RelationsAPI_ListRecordLinks0_HTTP_Handler(srv RelationsAPIHTTPServer) func(ctx http.Context) error {
@@ -319,11 +328,82 @@ func _RelationsAPI_DeleteLink0_HTTP_Handler(srv RelationsAPIHTTPServer) func(ctx
 	}
 }
 
+func _RelationsAPI_ListDevelopmentLinks0_HTTP_Handler(srv RelationsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListDevelopmentLinksRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationRelationsAPIListDevelopmentLinks)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListDevelopmentLinks(ctx, req.(*ListDevelopmentLinksRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DevelopmentLinkList)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _RelationsAPI_ReportDevelopmentLink0_HTTP_Handler(srv RelationsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ReportDevelopmentLinkRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationRelationsAPIReportDevelopmentLink)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReportDevelopmentLink(ctx, req.(*ReportDevelopmentLinkRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DevelopmentLinkReport)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _RelationsAPI_DeleteDevelopmentLink0_HTTP_Handler(srv RelationsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DeleteDevelopmentLinkRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationRelationsAPIDeleteDevelopmentLink)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeleteDevelopmentLink(ctx, req.(*DeleteDevelopmentLinkRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*emptypb.Empty)
+		return ctx.Result(200, reply)
+	}
+}
+
 type RelationsAPIHTTPClient interface {
 	AttachRecordRelatedViewItems(ctx context.Context, req *AttachRecordRelatedViewItemsRequest, opts ...http.CallOption) (rsp *RecordRelatedViewAttachments, err error)
 	CreateLink(ctx context.Context, req *CreateLinkRequest, opts ...http.CallOption) (rsp *Link, err error)
 	CreateRecordLinkFromView(ctx context.Context, req *CreateRecordLinkFromViewRequest, opts ...http.CallOption) (rsp *Link, err error)
+	DeleteDevelopmentLink(ctx context.Context, req *DeleteDevelopmentLinkRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	DeleteLink(ctx context.Context, req *DeleteLinkRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	ListDevelopmentLinks(ctx context.Context, req *ListDevelopmentLinksRequest, opts ...http.CallOption) (rsp *DevelopmentLinkList, err error)
 	ListRecordLinkCandidates(ctx context.Context, req *ListRecordLinkCandidatesRequest, opts ...http.CallOption) (rsp *RecordLinkCandidatePage, err error)
 	ListRecordLinks(ctx context.Context, req *ListRecordLinksRequest, opts ...http.CallOption) (rsp *RecordLinkPage, err error)
 	LocalRelatedViewCreateOptions(ctx context.Context, req *LocalRelatedViewCreateOptionsRequest, opts ...http.CallOption) (rsp *RecordLinkViewCreateOptions, err error)
@@ -331,6 +411,7 @@ type RelationsAPIHTTPClient interface {
 	QueryRecordRelatedView(ctx context.Context, req *QueryRecordRelatedViewRequest, opts ...http.CallOption) (rsp *QueryRecordRelatedViewReply, err error)
 	ReadRecordRelatedView(ctx context.Context, req *ReadRecordRelatedViewRequest, opts ...http.CallOption) (rsp *RecordRelatedViewPage, err error)
 	ReplaceLink(ctx context.Context, req *ReplaceLinkRequest, opts ...http.CallOption) (rsp *Link, err error)
+	ReportDevelopmentLink(ctx context.Context, req *ReportDevelopmentLinkRequest, opts ...http.CallOption) (rsp *DevelopmentLinkReport, err error)
 }
 
 type RelationsAPIHTTPClientImpl struct {
@@ -392,6 +473,22 @@ func (c *RelationsAPIHTTPClientImpl) CreateRecordLinkFromView(ctx context.Contex
 	return &out, nil
 }
 
+func (c *RelationsAPIHTTPClientImpl) DeleteDevelopmentLink(ctx context.Context, in *DeleteDevelopmentLinkRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+	var out emptypb.Empty
+	pattern := "/open/v1/projects/{projectId}/records/{recordId}/development-links/{linkId}"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationRelationsAPIDeleteDevelopmentLink),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "DELETE", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *RelationsAPIHTTPClientImpl) DeleteLink(ctx context.Context, in *DeleteLinkRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
 	pattern := "/open/v1/projects/{projectId}/links/{relationId}/{sourceId}/{targetId}"
@@ -402,6 +499,22 @@ func (c *RelationsAPIHTTPClientImpl) DeleteLink(ctx context.Context, in *DeleteL
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "DELETE", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *RelationsAPIHTTPClientImpl) ListDevelopmentLinks(ctx context.Context, in *ListDevelopmentLinksRequest, opts ...http.CallOption) (*DevelopmentLinkList, error) {
+	var out DevelopmentLinkList
+	pattern := "/open/v1/projects/{projectId}/records/{recordId}/development-links"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationRelationsAPIListDevelopmentLinks),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -514,6 +627,23 @@ func (c *RelationsAPIHTTPClientImpl) ReplaceLink(ctx context.Context, in *Replac
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationRelationsAPIReplaceLink),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *RelationsAPIHTTPClientImpl) ReportDevelopmentLink(ctx context.Context, in *ReportDevelopmentLinkRequest, opts ...http.CallOption) (*DevelopmentLinkReport, error) {
+	var out DevelopmentLinkReport
+	pattern := "/open/v1/projects/{projectId}/development-links:report"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationRelationsAPIReportDevelopmentLink),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)

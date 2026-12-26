@@ -43,3 +43,15 @@ func ValidateCreateLinkRequest(x *CreateLinkRequest) error { return x.ValidateAl
 func ValidateReplaceLinkRequest(x *ReplaceLinkRequest) error { return x.ValidateAll() }
 
 func ValidateDeleteLinkRequest(x *DeleteLinkRequest) error { return x.ValidateAll() }
+
+func ValidateListDevelopmentLinksRequest(x *ListDevelopmentLinksRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateReportDevelopmentLinkRequest(x *ReportDevelopmentLinkRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateDeleteDevelopmentLinkRequest(x *DeleteDevelopmentLinkRequest) error {
+	return x.ValidateAll()
+}
