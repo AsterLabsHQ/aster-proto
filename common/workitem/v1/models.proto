@@ -1040,9 +1040,9 @@ message RecordExportInput {
   QueryValue query = 1;
   repeated aster.common.v1.WorkItemId recordIds = 2 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":5000,\"uniqueItems\":true}" }];
   optional bool omitUnavailable = 3 [(aster.common.v1.member) = { description: "With recordIds, omit unavailable or unauthorized items. The default fails if any selected item cannot be exported." }];
-  repeated aster.common.v1.Id columns = 4 [(aster.common.v1.member) = { description: "Columns in export order. Built-in columns include __id, __title, __type, __status, __parent, __assignees and __schedule. Relation columns use __relation.<relationId> or __relation_reverse.<relationId>. Other columns are custom field IDs. Omit columns for __title only." rules: "{\"minItems\":1,\"maxItems\":84,\"uniqueItems\":true}" }];
+  repeated aster.common.v1.Id columns = 4 [(aster.common.v1.member) = { description: "Columns in export order. Built-in columns include __id, __code (display code), __title, __type, __status, __parent, __assignees and __schedule. Relation columns use __relation.<relationId> or __relation_reverse.<relationId>. Other columns are custom field IDs. Omit columns for __title only, or for __id, __code and __title in an importable file." rules: "{\"minItems\":1,\"maxItems\":84,\"uniqueItems\":true}" }];
   optional FormatKind format = 5 [(aster.common.v1.member) = { description: "Export file format." rules: "{\"default\":\"csv\"}" }];
-  optional bool importable = 6 [(aster.common.v1.member) = { description: "When true, writes row 1 as field IDs, row 2 as display names, and formats multi-values, schedules and date ranges so the exported file can be re-imported directly as new work items." rules: "{\"default\":false}" }];
+  optional bool importable = 6 [(aster.common.v1.member) = { description: "When true, writes row 1 as field IDs, row 2 as display names, and formats multi-values, schedules and date ranges so the exported file can be imported again: as new work items, or with mode update as changes of the same items." rules: "{\"default\":false}" }];
 }
 
 message RecordQueryInput {
@@ -1403,6 +1403,12 @@ message RecordImportSession {
     STATUS_CANCELED = 6 [(aster.common.v1.spelling) = "canceled"];
   }
 
+  enum ModeKind {
+    MODE_UNSPECIFIED = 0;
+    MODE_CREATE = 1 [(aster.common.v1.spelling) = "create"];
+    MODE_UPDATE = 2 [(aster.common.v1.spelling) = "update"];
+  }
+
   optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
   optional string projectId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
   optional string typeId = 3 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
@@ -1432,6 +1438,9 @@ message RecordImportSession {
   optional string createdAt = 27 [(aster.common.v1.member) = { required: 18 rules: "{\"format\":\"date-time\"}" }];
   optional string updatedAt = 28 [(aster.common.v1.member) = { required: 19 rules: "{\"format\":\"date-time\"}" }];
   optional string expiresAt = 29 [(aster.common.v1.member) = { required: 20 rules: "{\"format\":\"date-time\"}" }];
+  optional ModeKind mode = 30 [(aster.common.v1.member) = { required: 21 }];
+  optional int64 updatedRows = 31 [(aster.common.v1.member) = { required: 22 rules: "{\"minimum\":0,\"maximum\":5000}" }];
+  optional int64 unchangedRows = 32 [(aster.common.v1.member) = { required: 23 description: "Rows of an update whose values the item had already." rules: "{\"minimum\":0,\"maximum\":5000}" }];
 }
 
 message RecordImportPreviewResult {
@@ -1447,6 +1456,8 @@ message RecordImportPreviewResult {
   repeated RecordImportColumn columnErrors = 8 [(aster.common.v1.member) = { required: 8 }];
   repeated RecordImportRowError rowErrors = 9 [(aster.common.v1.member) = { required: 9 }];
   optional string previewHash = 10;
+  optional int64 updatableRows = 11 [(aster.common.v1.member) = { required: 10 description: "Rows that change an existing item." rules: "{\"minimum\":0,\"maximum\":5000}" }];
+  optional int64 unchangedRows = 12 [(aster.common.v1.member) = { required: 11 description: "Rows of an update that change nothing." rules: "{\"minimum\":0,\"maximum\":5000}" }];
 }
 
 message ApplyRecordImportInput {

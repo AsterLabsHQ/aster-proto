@@ -527,6 +527,8 @@ message NotificationImportResult {
   optional int64 createdRows = 3 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":0}" }];
   optional int64 failedRows = 4 [(aster.common.v1.member) = { required: 3 rules: "{\"minimum\":0}" }];
   optional int64 skippedRows = 5 [(aster.common.v1.member) = { required: 4 rules: "{\"minimum\":0}" }];
+  optional int64 updatedRows = 6 [(aster.common.v1.member) = { description: "Present for an import that updates items." rules: "{\"minimum\":0}" }];
+  optional int64 unchangedRows = 7 [(aster.common.v1.member) = { description: "Present for an import that updates items." rules: "{\"minimum\":0}" }];
 }
 
 message NotificationMetricDigest {

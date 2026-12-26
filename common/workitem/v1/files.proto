@@ -98,10 +98,17 @@ message CreateRecordImportRequest {
       SOURCE_FORMAT_ONES = 1 [(aster.common.v1.spelling) = "ones"];
     }
 
+    enum ModeKind {
+      MODE_UNSPECIFIED = 0;
+      MODE_CREATE = 1 [(aster.common.v1.spelling) = "create"];
+      MODE_UPDATE = 2 [(aster.common.v1.spelling) = "update"];
+    }
+
     optional string typeId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
     optional FormatKind format = 2;
     optional SourceFormatKind sourceFormat = 3 [(aster.common.v1.member) = { description: "Source format adapter used to match headers and parse cell values. Phase 6 provides only the native ONES template format (`ones`)." rules: "{\"default\":\"ones\"}" }];
     optional bytes file = 4 [(aster.common.v1.member) = { required: 2 rules: "{\"format\":\"binary\"}" }];
+    optional ModeKind mode = 5 [(aster.common.v1.member) = { description: "create makes a new work item of every row. update changes existing items: each row names one by the column __id or __code, and an empty cell keeps the value. Fixed for the session." rules: "{\"default\":\"create\"}" }];
   }
 
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
