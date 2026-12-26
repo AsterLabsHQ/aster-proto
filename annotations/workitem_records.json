@@ -1883,19 +1883,6 @@
     ],
     "summary": "List the presets of a project",
     "description": "Presets hold start values for new work items. They are listed by name, without their values, for the types that the caller can read.",
-    "security": [
-      {
-        "bearerAuth": []
-      },
-      {
-        "memberSessionCookie": []
-      },
-      {
-        "applicationOAuth": [
-          "work_items:read"
-        ]
-      }
-    ],
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -1922,19 +1909,6 @@
       "Records"
     ],
     "summary": "Read a preset",
-    "security": [
-      {
-        "bearerAuth": []
-      },
-      {
-        "memberSessionCookie": []
-      },
-      {
-        "applicationOAuth": [
-          "work_items:read"
-        ]
-      }
-    ],
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -2002,7 +1976,7 @@
       "Records"
     ],
     "summary": "Change a preset",
-    "description": "Only its creator and project administrators can change it. Items made from it before do not change. A revision mismatch returns 409 stale_revision.",
+    "description": "Only its creator and project administrators can change it, with the rights that creating a preset needs. Values that the caller can read but not write stay as they are. Items made from it before do not change. A revision mismatch returns 409 stale_revision.",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
