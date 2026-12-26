@@ -715,7 +715,7 @@ message ProjectForm {
     optional bool required = 2 [(aster.common.v1.member) = { rules: "{\"default\":false}" }];
     ProjectFormCondition requiredWhen = 3;
     ProjectFormCondition visibleWhen = 4 [(aster.common.v1.member) = { description: "On creation and detail forms, show the field only when this condition matches. A hidden field is never required, even if required by the type. Stored values remain available to authorized readers and reappear when shown. Form visibility does not change access rights." }];
-    ProjectFormCondition readOnlyWhen = 5 [(aster.common.v1.member) = { description: "On creation and detail forms, prevent changes when this condition matches. Evaluate field conditions against the values after the proposed edits, including creation defaults. Like requiredWhen, both rules reference another publicly readable Boolean or single-select field bound to this type. Conditions on the same form must be acyclic." }];
+    ProjectFormCondition readOnlyWhen = 5 [(aster.common.v1.member) = { description: "On creation and detail forms, prevent changes when this condition matches. Evaluate field conditions against the values after the proposed edits, including creation defaults. Like requiredWhen, both rules reference another publicly readable Boolean or single-select field bound to this type. The visibleWhen and readOnlyWhen conditions of a form must not form a cycle." }];
   }
 
   optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];

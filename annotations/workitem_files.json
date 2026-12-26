@@ -192,7 +192,7 @@
       "Records"
     ],
     "summary": "Validate all rows of a pending import session without creating work items",
-    "description": "Re-evaluates column write permissions against the current configuration and validates field types, parent references, relations and shared CreateRecord rules.\nChecking a relation limit on an existing endpoint requires complete authority for that endpoint.\nConfigured hierarchy parents, including file row references, require project administration. Task owner references use the same rules as task creation.\nReturns previewHash when there are no column errors and at least one creatable row.\n",
+    "description": "Re-evaluates column write permissions against the current configuration and validates field types, parent references, relations and shared CreateRecord or update rules, including form visibleWhen and readOnlyWhen conditions (hidden fields are not required; changing a hidden or locked field reports form_field_hidden or form_field_read_only).\nChecking a relation limit on an existing endpoint requires complete authority for that endpoint.\nConfigured hierarchy parents, including file row references, require project administration. Task owner references use the same rules as task creation.\nReturns previewHash when there are no column errors and at least one creatable row.\n",
     "security": [
       {
         "bearerAuth": []

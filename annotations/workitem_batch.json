@@ -4,7 +4,7 @@
       "Records"
     ],
     "summary": "Preflight edits to selected work items",
-    "description": "A read-only check of revisions, visibility, the ordinary edit and batch edit grants, and the requested data. All items take the same changes, or each item brings its own. A blocked item prevents the batch from being confirmed and names the changes that fail on their own.",
+    "description": "A read-only check of revisions, visibility, the ordinary edit and batch edit grants, and the requested data. All items take the same changes, or each item brings its own. Each item evaluates the caller's selected detail form visibleWhen and readOnlyWhen rules against the values after the item's changes; changing a hidden or locked field reports form_field_hidden or form_field_read_only. A blocked item prevents the batch from being confirmed and names the changes that fail on their own.",
     "security": [
       {
         "bearerAuth": []
@@ -62,7 +62,7 @@
       "Records"
     ],
     "summary": "Preview status transitions for selected work items",
-    "description": "Checks each item against the project's current configuration and the original state of the work items and their dependencies. Each item requires visibility, BatchUpdate permission, and permission for the requested transition on its pinned status workflow. Each transition must change the item's status through a configured edge. Node workflows use their own node commands. The preview checks any transition form and upload references, including archive-on-enter permissions and dependencies where applicable. A transition into an automatic archive status also needs the archive permission. One upload cannot be used on multiple items in the same request. The preview makes no changes, claims no uploads, and returns no form answers. The confirmation hash is available when every item passes. Browser session requests require the current CSRF token.\n",
+    "description": "Checks each item against the project's current configuration and the original state of the work items and their dependencies. Each item requires visibility, BatchUpdate permission, and permission for the requested transition on its pinned status workflow. Each transition must change the item's status through a configured edge. Node workflows use their own node commands. The preview checks any transition form and upload references, including archive-on-enter permissions and dependencies where applicable, and evaluates the caller's selected detail form visibleWhen and readOnlyWhen rules against the proposed values (fields hidden by visibleWhen are not required; changing a hidden or locked field reports form_field_hidden or form_field_read_only). A transition into an automatic archive status also needs the archive permission. One upload cannot be used on multiple items in the same request. The preview makes no changes, claims no uploads, and returns no form answers. The confirmation hash is available when every item passes. Browser session requests require the current CSRF token.\n",
     "security": [
       {
         "bearerAuth": []
