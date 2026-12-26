@@ -1,7 +1,7 @@
 {
   "listMyWork": {
     "summary": "List work items assigned to the caller across accessible projects",
-    "description": "Includes ordinary work item assignments and records where the caller owns an active node in the current pinned workflow. Work item visibility still applies and each work item appears once.",
+    "description": "Includes ordinary assignments and active nodes the caller handles in the pinned workflow. Each visible work item appears once with its matching reasons. State and date filters apply to the same reason. The earliest matching due date determines the item's date, its position in due date order and its bucket in dueDates. The first page includes summary counts for all states before applying handlingStates. Repeat a list parameter for each value. Use a cursor only for the same member, tenant, filters and sort order.",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
