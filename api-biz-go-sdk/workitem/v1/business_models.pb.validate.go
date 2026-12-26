@@ -392,6 +392,8 @@ func ValidateSprintReportItem(x *SprintReportItem) error { return sdk.Validate(x
 
 func ValidateSprintReport(x *SprintReport) error { return sdk.Validate(x, false, true) }
 
+func ValidateSprintReportDay(x *SprintReportDay) error { return sdk.Validate(x, false, true) }
+
 func ValidateMoveSprintItemsInput(x *MoveSprintItemsInput) error { return sdk.Validate(x, false, true) }
 
 func ValidateMoveSprintItemsSkipped(x *MoveSprintItemsSkipped) error {
