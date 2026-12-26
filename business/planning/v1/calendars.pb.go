@@ -1130,12 +1130,12 @@ const file_business_planning_v1_calendars_proto_rawDesc = "" +
 	"\x19UpdatePlanningTeamRequest\x129\n" +
 	"\x06teamId\x18\x01 \x01(\tB\x1c\xd2\xf3\x18\x18:\x04\x18\x01 \x01b\x10PlanningTeamUUIDH\x00R\x06teamId\x88\x01\x01\x12b\n" +
 	"\x04body\x18\x02 \x01(\v2$.aster.planning.v1.PlanningTeamInputB(\xd2\xf3\x18$\"\"{\"required\":[\"revision\",\"active\"]}R\x04bodyB\t\n" +
-	"\a_teamId\"R\n" +
-	"\x18GetMemberWorkTimeRequest\x12)\n" +
-	"\bmemberId\x18\x01 \x01(\tB\b\xd2\xf3\x18\x04:\x02 \x01H\x00R\bmemberId\x88\x01\x01B\v\n" +
-	"\t_memberId\"\xb0\x05\n" +
-	"\x1cReplaceMemberWorkTimeRequest\x12)\n" +
-	"\bmemberId\x18\x01 \x01(\tB\b\xd2\xf3\x18\x04:\x02 \x01H\x00R\bmemberId\x88\x01\x01\x12M\n" +
+	"\a_teamId\"V\n" +
+	"\x18GetMemberWorkTimeRequest\x12-\n" +
+	"\bmemberId\x18\x01 \x01(\tB\f\xd2\xf3\x18\b:\x02 \x01b\x02IdH\x00R\bmemberId\x88\x01\x01B\v\n" +
+	"\t_memberId\"\xb4\x05\n" +
+	"\x1cReplaceMemberWorkTimeRequest\x12-\n" +
+	"\bmemberId\x18\x01 \x01(\tB\f\xd2\xf3\x18\b:\x02 \x01b\x02IdH\x00R\bmemberId\x88\x01\x01\x12M\n" +
 	"\x04body\x18\x02 \x01(\v29.aster.planning.v1.ReplaceMemberWorkTimeRequest.BodyValueR\x04body\x1a\x88\x04\n" +
 	"\tBodyValue\x12F\n" +
 	"\x10expectedRevision\x18\x01 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x01\"\r{\"minimum\":0}H\x00R\x10expectedRevision\x88\x01\x01\x12\xb0\x01\n" +

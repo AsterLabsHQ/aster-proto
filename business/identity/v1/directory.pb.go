@@ -1833,15 +1833,15 @@ const file_business_identity_v1_directory_proto_rawDesc = "" +
 	"\bmemberId\x18\x01 \x01(\tB\x1e\xd2\xf3\x18\x1a:\x14\x12\x0eTenantMemberId\x18\x01 \x01b\x02IdH\x00R\bmemberId\x88\x01\x01B\v\n" +
 	"\t_memberId\"a\n" +
 	"\x1bListMemberAccessTokensReply\x12B\n" +
-	"\x05items\x18\x01 \x03(\v2$.aster.identity.v1.MemberAccessTokenB\x06\xd2\xf3\x18\x02\b\x01R\x05items\"\x88\x05\n" +
+	"\x05items\x18\x01 \x03(\v2$.aster.identity.v1.MemberAccessTokenB\x06\xd2\xf3\x18\x02\b\x01R\x05items\"\xf0\x05\n" +
 	"\x1dIssueMemberAccessTokenRequest\x12?\n" +
 	"\bmemberId\x18\x01 \x01(\tB\x1e\xd2\xf3\x18\x1a:\x14\x12\x0eTenantMemberId\x18\x01 \x01b\x02IdH\x00R\bmemberId\x88\x01\x01\x12\xa8\x01\n" +
 	"\n" +
 	"xCSRFToken\x18\x02 \x01(\tB\x80\x01\xd2\xf3\x18|\"\x0f{\"minLength\":1}:i\b\x02\x12\vSessionCSRF \x01*VCurrent CSRF token returned by GET /open/v1/auth/session for the same browser session.H\x01R\fX-CSRF-Token\x88\x01\x01\x12N\n" +
-	"\x04body\x18\x03 \x01(\v2:.aster.identity.v1.IssueMemberAccessTokenRequest.BodyValueR\x04body\x1a\x8e\x02\n" +
+	"\x04body\x18\x03 \x01(\v2:.aster.identity.v1.IssueMemberAccessTokenRequest.BodyValueR\x04body\x1a\xf6\x02\n" +
 	"\tBodyValue\x12?\n" +
-	"\x04name\x18\x01 \x01(\tB&\xd2\xf3\x18\"\b\x01\"\x1e{\"minLength\":1,\"maxLength\":80}H\x00R\x04name\x88\x01\x01\x12\x7f\n" +
-	"\rexpiresInDays\x18\x02 \x01(\x03BT\xd2\xf3\x18P\x1a1Omit to issue a token without an expiration date.\"\x1b{\"minimum\":1,\"maximum\":366}H\x01R\rexpiresInDays\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\a\n" +
+	"\x04name\x18\x01 \x01(\tB&\xd2\xf3\x18\"\b\x01\"\x1e{\"minLength\":1,\"maxLength\":80}H\x00R\x04name\x88\x01\x01\x12\xe6\x01\n" +
+	"\rexpiresInDays\x18\x02 \x01(\x03B\xba\x01\xd2\xf3\x18\xb5\x01\x1a\x95\x01When the sign-in policy sets tokenMaxDays, supply a lifetime no greater than that limit. Otherwise, omit to issue a token without an expiration date.\"\x1b{\"minimum\":1,\"maximum\":366}H\x01R\rexpiresInDays\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\a\n" +
 	"\x05_nameB\x10\n" +
 	"\x0e_expiresInDaysB\v\n" +
 	"\t_memberIdB\r\n" +

@@ -916,6 +916,14 @@ message PanoramaMetricActualDateRange {
 message PanoramaMetricDimension {
   option (aster.common.v1.model) = { component: true description: "Optional grouping by source project, by one readable column of the selected object kind, or by a built-in date of work items. Periods without items have no bucket." layout: ONE_OF };
 
+  enum GranularityKind {
+    GRANULARITY_UNSPECIFIED = 0;
+    GRANULARITY_DAY = 1 [(aster.common.v1.spelling) = "day"];
+    GRANULARITY_WEEK = 2 [(aster.common.v1.spelling) = "week"];
+    GRANULARITY_MONTH = 3 [(aster.common.v1.spelling) = "month"];
+    GRANULARITY_QUARTER = 4 [(aster.common.v1.spelling) = "quarter"];
+  }
+
   message ProjectValue {
     option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
 
@@ -927,15 +935,23 @@ message PanoramaMetricDimension {
 
     optional string kind = 1 [(aster.common.v1.member) = { required: 1 implicit_type: true rules: "{\"const\":\"column\"}" }];
     optional string columnId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
-    optional string granularity = 3 [(aster.common.v1.member) = { description: "Groups dates by period. The key of a bucket is its first day, and weeks start on Monday. Only for dates." rules: "{\"enum\":[\"day\",\"week\",\"month\",\"quarter\"]}" }];
+    optional GranularityKind granularity = 3 [(aster.common.v1.member) = { description: "Groups dates by period. The key of a bucket is its first day, and weeks start on Monday. Only for dates." }];
   }
 
   message PropertyValue {
     option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
 
+    enum PropertyKind {
+      PROPERTY_UNSPECIFIED = 0;
+      PROPERTY_CREATED_AT = 1 [(aster.common.v1.spelling) = "created_at"];
+      PROPERTY_UPDATED_AT = 2 [(aster.common.v1.spelling) = "updated_at"];
+      PROPERTY_START_DATE = 3 [(aster.common.v1.spelling) = "start_date"];
+      PROPERTY_DUE_DATE = 4 [(aster.common.v1.spelling) = "due_date"];
+    }
+
     optional string kind = 1 [(aster.common.v1.member) = { required: 1 implicit_type: true rules: "{\"const\":\"property\"}" }];
-    optional string property = 2 [(aster.common.v1.member) = { required: 2 description: "A built-in date of work items. Points in time use the time zone of the space that holds the view or board." rules: "{\"enum\":[\"created_at\",\"updated_at\",\"start_date\",\"due_date\"]}" }];
-    optional string granularity = 3 [(aster.common.v1.member) = { description: "Groups dates by period. The key of a bucket is its first day, and weeks start on Monday. The default is day." rules: "{\"enum\":[\"day\",\"week\",\"month\",\"quarter\"]}" }];
+    optional PropertyKind property = 2 [(aster.common.v1.member) = { required: 2 description: "A built-in date of work items. Points in time use the time zone of the space that holds the view or board." }];
+    optional GranularityKind granularity = 3 [(aster.common.v1.member) = { description: "Groups dates by period. The key of a bucket is its first day, and weeks start on Monday. The default is day." }];
   }
 
   oneof variant {

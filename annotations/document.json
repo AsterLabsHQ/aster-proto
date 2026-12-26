@@ -3,7 +3,7 @@
   "info": {
     "title": "Ones Project API",
     "version": "0.2.0",
-    "description": "Credentials determine the caller's tenant and identity. Member operations use an\nactive tenant membership and the applicable project permissions. Human members\ncan authenticate with a browser session or a personal access token. Agent\nmembers authenticate with a read-only member access token issued by a tenant administrator.\nExisting and newly issued agent tokens can only perform approved reads within the\nmember's permissions, including project lists, record details, search and record queries.\nOther member bearer operations return 403 agent_token_read_only, including writes,\napprovals, administrative operations and batch actions. The HTTP method alone does\nnot determine whether an operation is read-only.\nFor cookie-authenticated mutations, send X-CSRF-Token from GET /open/v1/auth/session.\nApplication operations also require the current installation, a token scope, and\na project grant.\n"
+    "description": "Credentials determine the caller's tenant and identity. Member operations use an\nactive tenant membership and the applicable project permissions. Human members\ncan authenticate with a browser session or a personal access token. Agent\nmembers authenticate with a read-only member access token issued by a tenant administrator.\nExisting and newly issued agent tokens can only perform approved reads within the\nmember's permissions, including project lists, record details, search and record queries.\nOther member bearer operations return 403 agent_token_read_only, including writes,\napprovals, administrative operations and batch actions. The HTTP method alone does\nnot determine whether an operation is read-only.\nFor mutations using a session cookie, send X-CSRF-Token from GET /open/v1/auth/session\nfor member sessions or GET /open/v1/account/session for account sessions.\nApplication operations also require the current installation, a token scope, and\na project grant.\n"
   },
   "servers": [
     {
@@ -100,6 +100,12 @@
         "in": "cookie",
         "name": "__Host-ones_sign_in",
         "description": "Browser binding for one organization sign-in transaction."
+      },
+      "verificationBrowserCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "__Host-ones_verify",
+        "description": "Browser binding set by requestVerificationCode. Send it with the challenge ID and code from the same browser. Plain-HTTP loopback development uses ones_verify."
       },
       "applicationClientSecret": {
         "type": "http",

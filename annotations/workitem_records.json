@@ -394,7 +394,7 @@
       "Records"
     ],
     "summary": "Export work items to a file in the background",
-    "description": "Takes the same body as the direct export and answers at once with a queued export. The file is written later from one read snapshot of the project, with the member's permissions at that moment: work item visibility, export grants and field read permissions apply. Up to 50000 work items and 50 MiB; a larger result ends the export as failed with record_export_limit. The number of work items that a formula filter can read stays the same as in a query. A member can have up to 3 exports of a project that are queued or running; one more returns 409 record_export_busy. An export and its file are deleted after 24 hours. The service must have file storage, else 503 file_storage_unavailable. Members only: applications use the direct export. When using a member session cookie, send its CSRF header.",
+    "description": "Takes the same body as the direct export and returns a queued export immediately. The service writes the file from one project snapshot using the member's work item visibility, export grants and field read permissions at that time. It checks those permissions again before issuing a download link. If the member can no longer read every exported work item and field, the download request returns 409 record_export_outdated. The limit is 50000 work items and 50 MiB. Larger exports fail with record_export_limit. Formula filters have the same work item limit as in a query. A member can have up to 3 queued or running exports per project. Another request returns 409 record_export_busy. The service deletes the export and its file after 24 hours. Without file storage it returns 503 file_storage_unavailable. Only members can use background exports. Applications use the direct export. When using a member session cookie, send its CSRF header.",
     "security": [
       {
         "bearerAuth": []
@@ -486,7 +486,7 @@
       "Records"
     ],
     "summary": "Get a download address for a finished export",
-    "description": "Returns a short-lived signed address of the file. The permissions are checked again before: if the member lost access to one of the exported work items or fields after the file was written, the call returns 409 record_export_outdated and a new export is needed. Without access to the project it returns 404. An archived or deleted work item does not make the file outdated. An export that is not ready returns 409 record_export_not_ready. Each call is written to the audit log. When using a member session cookie, send its CSRF header.",
+    "description": "Returns a short-lived signed download link only if the member still has the required export grants and can read every exported work item and field, including the fields used by formulas. If any of these checks fails, the call returns 409 record_export_outdated. Request a new export. Without access to the project the call returns 404. An export that is not ready returns 409 record_export_not_ready. The service records each successful download request in the audit log. When using a member session cookie, send its CSRF header.",
     "security": [
       {
         "bearerAuth": []
