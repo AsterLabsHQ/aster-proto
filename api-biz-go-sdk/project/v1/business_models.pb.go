@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/project/v1/models.proto sha256: 7b2da22a0f1507e0d781d14693b1b35a80833b6bcbc764ecbecc69b1b9f1272b
+// business/project/v1/models.proto sha256: 26811871edf0da545c7da2156ccff6bee9cc78f12ff27c4313b920f972f998ba
 // source: api-biz-go-sdk/project/v1/business_models.proto
 
 package projectv1
@@ -225,6 +225,7 @@ const MutableNotificationKind_VALUE_WORK_ITEM_ASSIGNED = v1.MutableNotificationK
 const MutableNotificationKind_VALUE_WORK_ITEM_NODE_ASSIGNED = v1.MutableNotificationKind_VALUE_WORK_ITEM_NODE_ASSIGNED
 const MutableNotificationKind_VALUE_WORK_ITEM_DUE = v1.MutableNotificationKind_VALUE_WORK_ITEM_DUE
 const MutableNotificationKind_VALUE_PROJECT_ACCESS_RESULT = v1.MutableNotificationKind_VALUE_PROJECT_ACCESS_RESULT
+const MutableNotificationKind_VALUE_COMMENT_REPLY = v1.MutableNotificationKind_VALUE_COMMENT_REPLY
 
 var MutableNotificationKind_ValueKind_name = v1.MutableNotificationKind_ValueKind_name
 var MutableNotificationKind_ValueKind_value = v1.MutableNotificationKind_ValueKind_value
