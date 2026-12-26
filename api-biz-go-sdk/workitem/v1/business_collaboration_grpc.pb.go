@@ -19,13 +19,15 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	CollaborationAPI_ListFollowedWorkItems_FullMethodName = "/aster.workitem.v1.CollaborationAPI/ListFollowedWorkItems"
-	CollaborationAPI_ListRecordFollowers_FullMethodName   = "/aster.workitem.v1.CollaborationAPI/ListRecordFollowers"
-	CollaborationAPI_ListRecordComments_FullMethodName    = "/aster.workitem.v1.CollaborationAPI/ListRecordComments"
-	CollaborationAPI_CreateRecordComment_FullMethodName   = "/aster.workitem.v1.CollaborationAPI/CreateRecordComment"
-	CollaborationAPI_GetRecordComment_FullMethodName      = "/aster.workitem.v1.CollaborationAPI/GetRecordComment"
-	CollaborationAPI_UpdateRecordComment_FullMethodName   = "/aster.workitem.v1.CollaborationAPI/UpdateRecordComment"
-	CollaborationAPI_DeleteRecordComment_FullMethodName   = "/aster.workitem.v1.CollaborationAPI/DeleteRecordComment"
+	CollaborationAPI_ListFollowedWorkItems_FullMethodName       = "/aster.workitem.v1.CollaborationAPI/ListFollowedWorkItems"
+	CollaborationAPI_ListRecordFollowers_FullMethodName         = "/aster.workitem.v1.CollaborationAPI/ListRecordFollowers"
+	CollaborationAPI_ListRecordComments_FullMethodName          = "/aster.workitem.v1.CollaborationAPI/ListRecordComments"
+	CollaborationAPI_CreateRecordComment_FullMethodName         = "/aster.workitem.v1.CollaborationAPI/CreateRecordComment"
+	CollaborationAPI_GetRecordComment_FullMethodName            = "/aster.workitem.v1.CollaborationAPI/GetRecordComment"
+	CollaborationAPI_UpdateRecordComment_FullMethodName         = "/aster.workitem.v1.CollaborationAPI/UpdateRecordComment"
+	CollaborationAPI_DeleteRecordComment_FullMethodName         = "/aster.workitem.v1.CollaborationAPI/DeleteRecordComment"
+	CollaborationAPI_AddRecordCommentReaction_FullMethodName    = "/aster.workitem.v1.CollaborationAPI/AddRecordCommentReaction"
+	CollaborationAPI_RemoveRecordCommentReaction_FullMethodName = "/aster.workitem.v1.CollaborationAPI/RemoveRecordCommentReaction"
 )
 
 // CollaborationAPIClient is the client API for CollaborationAPI service.
@@ -39,6 +41,8 @@ type CollaborationAPIClient interface {
 	GetRecordComment(ctx context.Context, in *GetRecordCommentRequest, opts ...grpc.CallOption) (*RecordComment, error)
 	UpdateRecordComment(ctx context.Context, in *UpdateRecordCommentRequest, opts ...grpc.CallOption) (*RecordComment, error)
 	DeleteRecordComment(ctx context.Context, in *DeleteRecordCommentRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	AddRecordCommentReaction(ctx context.Context, in *AddRecordCommentReactionRequest, opts ...grpc.CallOption) (*RecordCommentReactions, error)
+	RemoveRecordCommentReaction(ctx context.Context, in *RemoveRecordCommentReactionRequest, opts ...grpc.CallOption) (*RecordCommentReactions, error)
 }
 
 type collaborationAPIClient struct {
@@ -113,6 +117,26 @@ func (c *collaborationAPIClient) DeleteRecordComment(ctx context.Context, in *De
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(emptypb.Empty)
 	err := c.cc.Invoke(ctx, CollaborationAPI_DeleteRecordComment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *collaborationAPIClient) AddRecordCommentReaction(ctx context.Context, in *AddRecordCommentReactionRequest, opts ...grpc.CallOption) (*RecordCommentReactions, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordCommentReactions)
+	err := c.cc.Invoke(ctx, CollaborationAPI_AddRecordCommentReaction_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *collaborationAPIClient) RemoveRecordCommentReaction(ctx context.Context, in *RemoveRecordCommentReactionRequest, opts ...grpc.CallOption) (*RecordCommentReactions, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordCommentReactions)
+	err := c.cc.Invoke(ctx, CollaborationAPI_RemoveRecordCommentReaction_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

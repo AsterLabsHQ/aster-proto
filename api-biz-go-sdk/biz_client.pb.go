@@ -6452,6 +6452,38 @@ func (c *Client) DeleteRecordComment(ctx context.Context, in *workitem.DeleteRec
 	return out, nil
 }
 
+// AddRecordCommentReaction invokes PUT /open/v1/projects/{projectId}/records/{recordId}/comments/{commentId}/reactions/{key}.
+func (c *Client) AddRecordCommentReaction(ctx context.Context, in *workitem.AddRecordCommentReactionRequest, opts ...CallOption) (*workitem.RecordCommentReactions, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordCommentReactions)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationCollaborationAPIAddRecordCommentReaction, Method: "PUT", Path: "/open/v1/projects/{projectId}/records/{recordId}/comments/{commentId}/reactions/{key}", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// RemoveRecordCommentReaction invokes DELETE /open/v1/projects/{projectId}/records/{recordId}/comments/{commentId}/reactions/{key}.
+func (c *Client) RemoveRecordCommentReaction(ctx context.Context, in *workitem.RemoveRecordCommentReactionRequest, opts ...CallOption) (*workitem.RecordCommentReactions, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordCommentReactions)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationCollaborationAPIRemoveRecordCommentReaction, Method: "DELETE", Path: "/open/v1/projects/{projectId}/records/{recordId}/comments/{commentId}/reactions/{key}", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ListCrossSpaceFieldCandidates invokes GET /open/v1/projects/{projectId}/record-types/{typeId}/cross-space-fields/{fieldId}/candidates.
 func (c *Client) ListCrossSpaceFieldCandidates(ctx context.Context, in *workitem.ListCrossSpaceFieldCandidatesRequest, opts ...CallOption) (*workitem.CrossSpaceCandidatePage, error) {
 	if err := in.Validate(); err != nil {

@@ -18,21 +18,25 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationCollaborationAPIAddRecordCommentReaction = "/aster.workitem.v1.CollaborationAPI/AddRecordCommentReaction"
 const OperationCollaborationAPICreateRecordComment = "/aster.workitem.v1.CollaborationAPI/CreateRecordComment"
 const OperationCollaborationAPIDeleteRecordComment = "/aster.workitem.v1.CollaborationAPI/DeleteRecordComment"
 const OperationCollaborationAPIGetRecordComment = "/aster.workitem.v1.CollaborationAPI/GetRecordComment"
 const OperationCollaborationAPIListFollowedWorkItems = "/aster.workitem.v1.CollaborationAPI/ListFollowedWorkItems"
 const OperationCollaborationAPIListRecordComments = "/aster.workitem.v1.CollaborationAPI/ListRecordComments"
 const OperationCollaborationAPIListRecordFollowers = "/aster.workitem.v1.CollaborationAPI/ListRecordFollowers"
+const OperationCollaborationAPIRemoveRecordCommentReaction = "/aster.workitem.v1.CollaborationAPI/RemoveRecordCommentReaction"
 const OperationCollaborationAPIUpdateRecordComment = "/aster.workitem.v1.CollaborationAPI/UpdateRecordComment"
 
 type CollaborationAPIHTTPClient interface {
+	AddRecordCommentReaction(ctx context.Context, req *AddRecordCommentReactionRequest, opts ...http.CallOption) (rsp *RecordCommentReactions, err error)
 	CreateRecordComment(ctx context.Context, req *CreateRecordCommentRequest, opts ...http.CallOption) (rsp *RecordComment, err error)
 	DeleteRecordComment(ctx context.Context, req *DeleteRecordCommentRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	GetRecordComment(ctx context.Context, req *GetRecordCommentRequest, opts ...http.CallOption) (rsp *RecordComment, err error)
 	ListFollowedWorkItems(ctx context.Context, req *ListFollowedWorkItemsRequest, opts ...http.CallOption) (rsp *FollowedRecordPage, err error)
 	ListRecordComments(ctx context.Context, req *ListRecordCommentsRequest, opts ...http.CallOption) (rsp *RecordCommentPage, err error)
 	ListRecordFollowers(ctx context.Context, req *ListRecordFollowersRequest, opts ...http.CallOption) (rsp *RecordFollowerPage, err error)
+	RemoveRecordCommentReaction(ctx context.Context, req *RemoveRecordCommentReactionRequest, opts ...http.CallOption) (rsp *RecordCommentReactions, err error)
 	UpdateRecordComment(ctx context.Context, req *UpdateRecordCommentRequest, opts ...http.CallOption) (rsp *RecordComment, err error)
 }
 
@@ -42,6 +46,22 @@ type CollaborationAPIHTTPClientImpl struct {
 
 func NewCollaborationAPIHTTPClient(client *http.Client) CollaborationAPIHTTPClient {
 	return &CollaborationAPIHTTPClientImpl{client}
+}
+
+func (c *CollaborationAPIHTTPClientImpl) AddRecordCommentReaction(ctx context.Context, in *AddRecordCommentReactionRequest, opts ...http.CallOption) (*RecordCommentReactions, error) {
+	var out RecordCommentReactions
+	pattern := "/open/v1/projects/{projectId}/records/{recordId}/comments/{commentId}/reactions/{key}"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationCollaborationAPIAddRecordCommentReaction),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "PUT", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 func (c *CollaborationAPIHTTPClientImpl) CreateRecordComment(ctx context.Context, in *CreateRecordCommentRequest, opts ...http.CallOption) (*RecordComment, error) {
@@ -135,6 +155,22 @@ func (c *CollaborationAPIHTTPClientImpl) ListRecordFollowers(ctx context.Context
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *CollaborationAPIHTTPClientImpl) RemoveRecordCommentReaction(ctx context.Context, in *RemoveRecordCommentReactionRequest, opts ...http.CallOption) (*RecordCommentReactions, error) {
+	var out RecordCommentReactions
+	pattern := "/open/v1/projects/{projectId}/records/{recordId}/comments/{commentId}/reactions/{key}"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationCollaborationAPIRemoveRecordCommentReaction),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "DELETE", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

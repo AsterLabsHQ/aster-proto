@@ -43,6 +43,7 @@ const (
 	ListMemberNotificationsRequest_KIND_WORK_ITEM_ASSIGNED      ListMemberNotificationsRequest_KindKind = 13
 	ListMemberNotificationsRequest_KIND_WORK_ITEM_NODE_ASSIGNED ListMemberNotificationsRequest_KindKind = 14
 	ListMemberNotificationsRequest_KIND_WORK_ITEM_DUE           ListMemberNotificationsRequest_KindKind = 15
+	ListMemberNotificationsRequest_KIND_COMMENT_REPLY           ListMemberNotificationsRequest_KindKind = 16
 )
 
 // Enum value maps for ListMemberNotificationsRequest_KindKind.
@@ -64,6 +65,7 @@ var (
 		13: "KIND_WORK_ITEM_ASSIGNED",
 		14: "KIND_WORK_ITEM_NODE_ASSIGNED",
 		15: "KIND_WORK_ITEM_DUE",
+		16: "KIND_COMMENT_REPLY",
 	}
 	ListMemberNotificationsRequest_KindKind_value = map[string]int32{
 		"KIND_UNSPECIFIED":             0,
@@ -82,6 +84,7 @@ var (
 		"KIND_WORK_ITEM_ASSIGNED":      13,
 		"KIND_WORK_ITEM_NODE_ASSIGNED": 14,
 		"KIND_WORK_ITEM_DUE":           15,
+		"KIND_COMMENT_REPLY":           16,
 	}
 )
 
@@ -131,6 +134,7 @@ const (
 	CountUnreadMemberNotificationsRequest_KIND_WORK_ITEM_ASSIGNED      CountUnreadMemberNotificationsRequest_KindKind = 13
 	CountUnreadMemberNotificationsRequest_KIND_WORK_ITEM_NODE_ASSIGNED CountUnreadMemberNotificationsRequest_KindKind = 14
 	CountUnreadMemberNotificationsRequest_KIND_WORK_ITEM_DUE           CountUnreadMemberNotificationsRequest_KindKind = 15
+	CountUnreadMemberNotificationsRequest_KIND_COMMENT_REPLY           CountUnreadMemberNotificationsRequest_KindKind = 16
 )
 
 // Enum value maps for CountUnreadMemberNotificationsRequest_KindKind.
@@ -152,6 +156,7 @@ var (
 		13: "KIND_WORK_ITEM_ASSIGNED",
 		14: "KIND_WORK_ITEM_NODE_ASSIGNED",
 		15: "KIND_WORK_ITEM_DUE",
+		16: "KIND_COMMENT_REPLY",
 	}
 	CountUnreadMemberNotificationsRequest_KindKind_value = map[string]int32{
 		"KIND_UNSPECIFIED":             0,
@@ -170,6 +175,7 @@ var (
 		"KIND_WORK_ITEM_ASSIGNED":      13,
 		"KIND_WORK_ITEM_NODE_ASSIGNED": 14,
 		"KIND_WORK_ITEM_DUE":           15,
+		"KIND_COMMENT_REPLY":           16,
 	}
 )
 
@@ -1144,7 +1150,7 @@ var File_business_project_v1_notifications_proto protoreflect.FileDescriptor
 
 const file_business_project_v1_notifications_proto_rawDesc = "" +
 	"\n" +
-	"'business/project/v1/notifications.proto\x12\x10aster.project.v1\x1a business/project/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x17common/v1/options.proto\"\xbc\v\n" +
+	"'business/project/v1/notifications.proto\x12\x10aster.project.v1\x1a business/project/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x17common/v1/options.proto\"\xe7\v\n" +
 	"\x1eListMemberNotificationsRequest\x12^\n" +
 	"\x05limit\x18\x01 \x01(\x03BC\xd2\xf3\x18?\"({\"minimum\":1,\"maximum\":100,\"default\":50}:\x13\b\x01\x12\x0fRecordPageLimitH\x00R\x05limit\x88\x01\x01\x12o\n" +
 	"\tprojectId\x18\x02 \x01(\tBL\xd2\xf3\x18H:B\b\x01\x12\x19NotificationProjectFilter*#Scope notifications to one project.b\x02IdH\x01R\tprojectId\x88\x01\x01\x12\x96\x01\n" +
@@ -1152,7 +1158,7 @@ const file_business_project_v1_notifications_proto_rawDesc = "" +
 	"\n" +
 	"unreadOnly\x18\x04 \x01(\bB\x1b\xd2\xf3\x18\x17\"\x11{\"default\":false}:\x02\b\x01H\x03R\n" +
 	"unreadOnly\x88\x01\x01\x12\x94\x01\n" +
-	"\x06cursor\x18\x05 \x01(\tBw\xd2\xf3\x18s\"\x1f{\"minLength\":1,\"maxLength\":512}:P\b\x01*LOpaque nextCursor for the same member, project, kind, and unreadOnly filter.H\x04R\x06cursor\x88\x01\x01\"\x9b\x06\n" +
+	"\x06cursor\x18\x05 \x01(\tBw\xd2\xf3\x18s\"\x1f{\"minLength\":1,\"maxLength\":512}:P\b\x01*LOpaque nextCursor for the same member, project, kind, and unreadOnly filter.H\x04R\x06cursor\x88\x01\x01\"\xc6\x06\n" +
 	"\bKindKind\x12\x14\n" +
 	"\x10KIND_UNSPECIFIED\x10\x00\x125\n" +
 	"\x18KIND_SPACE_ACCESS_REVIEW\x10\x01\x1a\x17\xda\xf3\x18\x13space_access_review\x125\n" +
@@ -1170,16 +1176,17 @@ const file_business_project_v1_notifications_proto_rawDesc = "" +
 	"\x11KIND_AGENT_FAILED\x10\f\x1a\x10\xda\xf3\x18\fagent_failed\x123\n" +
 	"\x17KIND_WORK_ITEM_ASSIGNED\x10\r\x1a\x16\xda\xf3\x18\x12work_item_assigned\x12=\n" +
 	"\x1cKIND_WORK_ITEM_NODE_ASSIGNED\x10\x0e\x1a\x1b\xda\xf3\x18\x17work_item_node_assigned\x12)\n" +
-	"\x12KIND_WORK_ITEM_DUE\x10\x0f\x1a\x11\xda\xf3\x18\rwork_item_dueB\b\n" +
+	"\x12KIND_WORK_ITEM_DUE\x10\x0f\x1a\x11\xda\xf3\x18\rwork_item_due\x12)\n" +
+	"\x12KIND_COMMENT_REPLY\x10\x10\x1a\x11\xda\xf3\x18\rcomment_replyB\b\n" +
 	"\x06_limitB\f\n" +
 	"\n" +
 	"_projectIdB\a\n" +
 	"\x05_kindB\r\n" +
 	"\v_unreadOnlyB\t\n" +
-	"\a_cursor\"\xed\b\n" +
+	"\a_cursor\"\x98\t\n" +
 	"%CountUnreadMemberNotificationsRequest\x12o\n" +
 	"\tprojectId\x18\x01 \x01(\tBL\xd2\xf3\x18H:B\b\x01\x12\x19NotificationProjectFilter*#Scope notifications to one project.b\x02IdH\x00R\tprojectId\x88\x01\x01\x12\x9d\x01\n" +
-	"\x04kind\x18\x02 \x01(\x0e2@.aster.project.v1.CountUnreadMemberNotificationsRequest.KindKindBB\xd2\xf3\x18>:<\b\x01\x12\x16NotificationKindFilter* Scope notifications to one kind.H\x01R\x04kind\x88\x01\x01\"\x9b\x06\n" +
+	"\x04kind\x18\x02 \x01(\x0e2@.aster.project.v1.CountUnreadMemberNotificationsRequest.KindKindBB\xd2\xf3\x18>:<\b\x01\x12\x16NotificationKindFilter* Scope notifications to one kind.H\x01R\x04kind\x88\x01\x01\"\xc6\x06\n" +
 	"\bKindKind\x12\x14\n" +
 	"\x10KIND_UNSPECIFIED\x10\x00\x125\n" +
 	"\x18KIND_SPACE_ACCESS_REVIEW\x10\x01\x1a\x17\xda\xf3\x18\x13space_access_review\x125\n" +
@@ -1197,7 +1204,8 @@ const file_business_project_v1_notifications_proto_rawDesc = "" +
 	"\x11KIND_AGENT_FAILED\x10\f\x1a\x10\xda\xf3\x18\fagent_failed\x123\n" +
 	"\x17KIND_WORK_ITEM_ASSIGNED\x10\r\x1a\x16\xda\xf3\x18\x12work_item_assigned\x12=\n" +
 	"\x1cKIND_WORK_ITEM_NODE_ASSIGNED\x10\x0e\x1a\x1b\xda\xf3\x18\x17work_item_node_assigned\x12)\n" +
-	"\x12KIND_WORK_ITEM_DUE\x10\x0f\x1a\x11\xda\xf3\x18\rwork_item_dueB\f\n" +
+	"\x12KIND_WORK_ITEM_DUE\x10\x0f\x1a\x11\xda\xf3\x18\rwork_item_due\x12)\n" +
+	"\x12KIND_COMMENT_REPLY\x10\x10\x1a\x11\xda\xf3\x18\rcomment_replyB\f\n" +
 	"\n" +
 	"_projectIdB\a\n" +
 	"\x05_kind\"\xaa\x01\n" +

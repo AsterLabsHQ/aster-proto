@@ -292,6 +292,8 @@ func ValidateRecordCommentMentionMemberIds(x *RecordCommentMentionMemberIds) err
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateRecordCommentFileIds(x *RecordCommentFileIds) error { return sdk.Validate(x, false, true) }
+
 func ValidateCreateRecordCommentInput(x *CreateRecordCommentInput) error {
 	return sdk.Validate(x, false, true)
 }
@@ -307,6 +309,20 @@ func ValidateRecordFollowerPage(x *RecordFollowerPage) error { return sdk.Valida
 func ValidateFollowedRecord(x *FollowedRecord) error { return sdk.Validate(x, false, true) }
 
 func ValidateFollowedRecordPage(x *FollowedRecordPage) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordCommentFile(x *RecordCommentFile) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordCommentReactionKey(x *RecordCommentReactionKey) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordCommentReaction(x *RecordCommentReaction) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordCommentReactions(x *RecordCommentReactions) error {
+	return sdk.Validate(x, false, true)
+}
 
 func ValidateRecordComment(x *RecordComment) error { return sdk.Validate(x, false, true) }
 

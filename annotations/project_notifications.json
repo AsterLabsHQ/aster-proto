@@ -4,7 +4,7 @@
       "Member Identity"
     ],
     "summary": "List the current member's inbox notifications",
-    "description": "Requires an active member identity in the current tenant. Includes space\naccess review and decision notices, automated work item reminders,\nchanges to followed work items, comment mentions and scheduled metric digests under current access permissions.\nFor event notifications, the audience at the time of the event is an upper bound.\nDelivery, retries and inbox reads apply current access checks within that audience.\nLater grants or follows cannot add recipients, even if notification fan-out runs asynchronously.\nMetric digests include a link to fetch their charts under the recipient's current permissions.\nResults are ordered by latest activity with newest first. The unread count\ncovers visible notifications matching the project and kind filters independent of pagination.\nCustomer event APIs are separate.\n",
+    "description": "Requires an active member identity in the current tenant. Includes space\naccess review and decision notices, automated work item reminders,\nchanges to followed work items, comment mentions, replies and scheduled metric digests under current access permissions.\nA new reply can notify the authors of the live root and live replies in that thread, excluding the sender.\nAn explicit mention takes precedence over comment_reply, which takes precedence over followed_work_item.\nEditing a reply cannot notify the same recipient twice for that reply.\nFor event notifications, the audience at the time of the event is an upper bound.\nDelivery, retries and inbox reads apply current access checks within that audience.\nLater grants or follows cannot add recipients, even if notification fan-out runs asynchronously.\nMetric digests include a link to fetch their charts under the recipient's current permissions.\nResults are ordered by latest activity with newest first. The unread count\ncovers visible notifications matching the project and kind filters independent of pagination.\nCustomer event APIs are separate.\n",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -28,7 +28,7 @@
       "Member Identity"
     ],
     "summary": "Count the current member's visible unread notifications",
-    "description": "Requires an active member identity. The count applies the same project, kind, and visibility filters as the inbox.",
+    "description": "Requires an active member identity. The count applies the same project, kind and visibility filters as the inbox. Use kind=comment_reply to count unread reply notices.",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -76,7 +76,7 @@
       "Member Identity"
     ],
     "summary": "Replace the current member's notification preferences",
-    "description": "Mutes later inbox notifications. Earlier ones stay in the inbox. Mentions, space access reviews and questions of agents are always delivered. A muted notification sends no mail either. A mail is sent only while the member can still read the notification, at most 100 a day.",
+    "description": "Mutes apply to future inbox notifications and mail. Comment mentions and replies, space access reviews and agent questions bypass project mutes. Including any of these in mutedKinds returns 400 invalid_notification_preferences. A revision mismatch returns 409 stale_notification_preferences.\nEmail defaults to off. With email enabled, an empty email.kinds includes every eligible kind. To receive replies with an explicit list, include comment_reply. Send up to 50 distinct kinds. The server checks the limit before sorting and removing duplicates. The member must still be able to read the notification when mail is sent. The daily limit is 100 messages.",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -90,9 +90,18 @@
       "409": {
         "$ref": "#/components/responses/Error"
       },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
+      "415": {
+        "$ref": "#/components/responses/Error"
+      },
       "default": {
         "$ref": "#/components/responses/Error"
       }
+    },
+    "requestBody": {
+      "description": "One JSON object, up to 64 KiB."
     },
     "success": {
       "description": "The saved preferences with their new revision."
@@ -103,7 +112,7 @@
       "Member Identity"
     ],
     "summary": "Mark one inbox notification as read",
-    "description": "Requires an active member identity in the current tenant and current access\nto the notification's source. Send the mergeCount returned by the inbox.\nA newer merged version stays unread when the supplied version is stale.\nA repeated mark of the same version preserves the original read time.\n",
+    "description": "Requires an active member identity in the current tenant and current access\nto the notification's source. Send the mergeCount returned by the inbox.\nFor comment_reply this is always 1. A missing or inaccessible notice returns 404 member_notification_not_found.\nA newer merged version stays unread when the supplied version is stale.\nA repeated mark of the same version preserves the original read time.\n",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -117,12 +126,18 @@
       "404": {
         "$ref": "#/components/responses/Error"
       },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
       "415": {
         "$ref": "#/components/responses/Error"
       },
       "default": {
         "$ref": "#/components/responses/Error"
       }
+    },
+    "requestBody": {
+      "description": "One JSON object, up to 64 KiB. An invalid merge count returns 400 invalid_notification_read_snapshot."
     },
     "success": {
       "description": "The current notification with its read time, if marked."
@@ -161,7 +176,7 @@
       "Member Identity"
     ],
     "summary": "Mark received versions of inbox notifications as read",
-    "description": "Requires an active member identity. Supply each notification ID once,\nwith the mergeCount returned by the inbox. Only visible notifications\nwhose current version matches the supplied version are marked. Supply\nprojectId to restrict the operation to that project's notifications.\n",
+    "description": "Requires an active member identity. Supply each notification ID once,\nwith the mergeCount returned by the inbox. A duplicate ID or invalid merge count returns 400 invalid_notification_read_snapshot.\nOnly visible notifications whose current version matches the supplied version are marked, including replies with mergeCount 1.\nSupply projectId to restrict the operation to that project's notifications.\n",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -172,12 +187,18 @@
       "403": {
         "$ref": "#/components/responses/Error"
       },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
       "415": {
         "$ref": "#/components/responses/Error"
       },
       "default": {
         "$ref": "#/components/responses/Error"
       }
+    },
+    "requestBody": {
+      "description": "One JSON object, up to 64 KiB."
     },
     "success": {
       "description": "Number of newly marked notifications."

@@ -50,6 +50,10 @@ func ValidateMemberCommentMentionNotification(x *MemberCommentMentionNotificatio
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateMemberCommentReplyNotification(x *MemberCommentReplyNotification) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateMemberReviewIssueNotification(x *MemberReviewIssueNotification) error {
 	return sdk.Validate(x, false, true)
 }
