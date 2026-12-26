@@ -11,7 +11,7 @@ option go_package = "github.com/AsterLabsHQ/aster-proto/business/workitem/v1;wor
 service AgentToolsAPI {
   rpc CallMemberTools(CallMemberToolsRequest) returns (AgentToolResponse) {
     option (google.api.http) = { post: "/open/v1/mcp" body: "body" };
-    option (aster.common.v1.operation) = { id: "callMemberTools" status: 200 };
+    option (aster.common.v1.operation) = { id: "callMemberTools" status: 200 response_media: { media_type: "application/json" } response_media: { media_type: "text/event-stream" } };
   }
 }
 

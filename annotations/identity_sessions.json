@@ -125,7 +125,7 @@
     "description": "401 invalid_sign_in_ticket means that the handoff is expired, used or for an organization without an active membership. Start the sign-in again. 403 sso_required means that the organization accepts only its sign-in service. 403 emergency_code_required answers an emergency owner who signed in with a password in the last 15 minutes: request a code with the purpose emergency and send challengeId and code. The session lasts one hour and cannot be renewed, and all owners get a mail."
   },
   "changeAccountPassword": {
-    "summary": "Change a personal account password with recent authentication",
+    "summary": "Change a personal account password with the current password",
     "security": [
       {
         "accountSessionCookie": []
@@ -139,7 +139,7 @@
     "success": {
       "description": "Password changed and session rotated"
     },
-    "description": "400 invalid_password means that the new password does not have 10 to 256 characters. A wrong current password returns 403 invalid_current_password, and 429 login_temporarily_locked after repeated failures. 403 recent_authentication_required means that the last password sign-in is more than 15 minutes ago."
+    "description": "Supply the current password with any active account session. The password check takes the place of a recent sign-in. A successful change revokes the old account and member sessions and issues a new account session.\nThe server returns 400 invalid_password if the new password has fewer than 10 characters or exceeds 256 UTF-8 bytes. A wrong current password returns 403 invalid_current_password, and 429 login_temporarily_locked after repeated failures."
   },
   "inspectAccountPasswordSetup": {
     "summary": "Inspect the operator-issued personal password setup",
@@ -171,7 +171,7 @@
     "success": {
       "description": "Password set and new account session issued"
     },
-    "description": "404 invalid_password_setup means that the invitation is unknown, used, replaced or expired. 400 invalid_password means that the password does not have 10 to 256 characters. Too many attempts return 429 rate_limit_exceeded or auth_busy."
+    "description": "404 invalid_password_setup means that the invitation is unknown, used, replaced or expired. The server returns 400 invalid_password if the password has fewer than 10 characters or exceeds 256 UTF-8 bytes. Too many attempts return 429 rate_limit_exceeded or auth_busy."
   },
   "startOrganizationSignIn": {
     "summary": "Bind a browser to this organization before account-center handoff",
@@ -352,7 +352,7 @@
       "Member Identity"
     ],
     "summary": "Use an invitation to set the password and sign in",
-    "description": "A successful request consumes the invitation and revokes earlier browser sessions for the account.\n404 invalid_password_setup means that the invitation is unknown, used, replaced or expired. 400 invalid_password means that the password does not have 10 to 256 characters. Too many attempts return 429 rate_limit_exceeded or auth_busy.",
+    "description": "A successful request consumes the invitation and revokes earlier browser sessions for the account.\n404 invalid_password_setup means that the invitation is unknown, used, replaced or expired. The server returns 400 invalid_password if the password has fewer than 10 characters or exceeds 256 UTF-8 bytes. Too many attempts return 429 rate_limit_exceeded or auth_busy.",
     "security": [],
     "responses": {
       "400": {
@@ -419,7 +419,7 @@
       "Member Identity"
     ],
     "summary": "Change the signed-in account's local password",
-    "description": "Supply the current password. A successful change revokes the account's other browser sessions and retains the current session.\n400 invalid_password means that the new password does not have 10 to 256 characters. A wrong current password returns 403 invalid_current_password, and 429 login_temporarily_locked after repeated failures. 403 recent_authentication_required means that the last password sign-in is more than 15 minutes ago. 403 account_password_required means that the person changes this password in the account center.",
+    "description": "Supply the current password with an active member session. The password check takes the place of a recent sign-in. A successful change revokes the old account and member sessions and issues a new member session.\nThe server returns 400 invalid_password if the new password has fewer than 10 characters or exceeds 256 UTF-8 bytes. A wrong current password returns 403 invalid_current_password, and 429 login_temporarily_locked after repeated failures. Personal accounts must change their password in the account center or receive 403 account_password_required.",
     "security": [
       {
         "memberSessionCookie": []
@@ -998,7 +998,11 @@
   "createAccountSessionByCode": {
     "summary": "Sign in to the account center with a verification code",
     "description": "Single-address deployments may also establish a member session. 401 invalid_verification_code covers a wrong, used and expired code, five wrong attempts, and another browser.",
-    "security": [],
+    "security": [
+      {
+        "verificationBrowserCookie": []
+      }
+    ],
     "responses": {
       "401": {
         "$ref": "#/components/responses/Unauthorized"
@@ -1019,8 +1023,12 @@
   },
   "resetAccountPassword": {
     "summary": "Set a new account password with a verification code",
-    "description": "Ends the older account and member sessions, and opens a new account session. It also sets the first password of an account. 401 invalid_verification_code covers a wrong, used and expired code, five wrong attempts, and another browser. 400 invalid_password means that the password does not have 10 to 256 characters.",
-    "security": [],
+    "description": "Ends the older account and member sessions, and opens a new account session. It also sets the first password of an account. 401 invalid_verification_code covers a wrong, used and expired code, five wrong attempts, and another browser. The server returns 400 invalid_password if the new password has fewer than 10 characters or exceeds 256 UTF-8 bytes.",
+    "security": [
+      {
+        "verificationBrowserCookie": []
+      }
+    ],
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -1255,8 +1263,12 @@
   },
   "registerAccount": {
     "summary": "Create a personal account",
-    "description": "The code comes from a request with the purpose register. 401 invalid_verification_code covers a wrong, used and expired code, five wrong attempts, and another browser. 409 contact_taken means that an account already has the address. 403 registration_closed means that registration is closed and no open invitation exists for the address.",
-    "security": [],
+    "description": "The code comes from a request with the purpose register. The password is optional. If provided, it must have at least 10 characters and fit in 256 UTF-8 bytes. A violation returns 400 invalid_password. 401 invalid_verification_code covers a wrong, used and expired code, five wrong attempts, and another browser. 409 contact_taken means that an account already has the address. 403 registration_closed means that registration is closed and no open invitation exists for the address.",
+    "security": [
+      {
+        "verificationBrowserCookie": []
+      }
+    ],
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"

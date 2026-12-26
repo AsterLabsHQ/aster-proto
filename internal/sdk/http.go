@@ -81,12 +81,25 @@ func Basic(id, secret string) CallOption {
 		return nil
 	}
 }
+
+const (
+	signInBrowser       = 32
+	verificationBrowser = 2048
+)
+
 func Session(cookie *http.Cookie, csrf string) CallOption {
 	return func(c *call, r *http.Request) error {
 		if cookie == nil || cookie.Valid() != nil || cookie.Value == "" {
 			return errors.New("invalid cookie")
 		}
-		bit := map[string]int{"__Host-ones_session": 2, "ones_session": 2, "__Host-ones_sign_in": 32, "__Host-ones_account_session": 64}[cookie.Name]
+		bit := map[string]int{
+			"__Host-ones_session":         2,
+			"ones_session":                2,
+			"__Host-ones_sign_in":         signInBrowser,
+			"__Host-ones_account_session": 64,
+			"__Host-ones_verify":          verificationBrowser,
+			"ones_verify":                 verificationBrowser,
+		}[cookie.Name]
 		if err := c.authorize(bit); err != nil {
 			return err
 		}
@@ -273,7 +286,8 @@ func (c *Client) Invoke(ctx context.Context, op Operation, in, out proto.Message
 	if len(query) > 0 {
 		path += "?" + query.Encode()
 	}
-	if call.cookie != nil && call.auth != 32 && op.Method != "GET" {
+	// Sign-in tickets and verification codes bind a browser before a session exists.
+	if call.cookie != nil && call.auth != signInBrowser && call.auth != verificationBrowser && op.Method != "GET" {
 		if call.csrf != "" {
 			req.Header.Set("X-CSRF-Token", call.csrf)
 		}

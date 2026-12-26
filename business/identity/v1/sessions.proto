@@ -3,6 +3,7 @@ syntax = "proto3";
 package aster.identity.v1;
 
 import "business/identity/v1/models.proto";
+import "common/v1/models.proto";
 import "google/api/annotations.proto";
 import "google/api/httpbody.proto";
 import "google/protobuf/empty.proto";
@@ -323,7 +324,7 @@ message ChangeAccountPasswordRequest {
   message BodyValue {
     option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
 
-    optional string currentPassword = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"password\",\"writeOnly\":true}" }];
+    optional string currentPassword = 1 [(aster.common.v1.member) = { required: 1 description: "The account's current password, at most 256 bytes in UTF-8. It is the proof for the change, so the session may be old." rules: "{\"format\":\"password\",\"writeOnly\":true}" }];
     optional string newPassword = 2 [(aster.common.v1.member) = { required: 2 alias: "NewMemberPassword" }];
   }
 
@@ -567,11 +568,11 @@ message UpdateSignInPolicyRequest {
     option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
 
     optional bool passwordEnabled = 1 [(aster.common.v1.member) = { required: 1 }];
-    optional string joinMode = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"enum\":[\"invite_only\",\"sso\"]}" }];
+    optional SignInPolicy.JoinModeKind joinMode = 2 [(aster.common.v1.member) = { required: 2 }];
     optional int64 sessionHours = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minimum\":1,\"maximum\":720}" }];
     optional int64 expectedRevision = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"minimum\":0}" }];
     optional bool ssoRequired = 5 [(aster.common.v1.member) = { required: 5 }];
-    repeated string emergencyMemberIds = 6 [(aster.common.v1.member) = { required: 6 rules: "{\"maxItems\":100,\"uniqueItems\":true}" alias: "Id" }];
+    repeated aster.common.v1.Id emergencyMemberIds = 6 [(aster.common.v1.member) = { required: 6 rules: "{\"maxItems\":100,\"uniqueItems\":true}" }];
     optional int64 tokenMaxDays = 7 [(aster.common.v1.member) = { required: 7 nullable: true rules: "{\"minimum\":1,\"maximum\":365}" }];
   }
 
@@ -583,8 +584,17 @@ message RequestVerificationCodeRequest {
   message BodyValue {
     option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
 
-    optional string purpose = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"enum\":[\"sign_in\",\"reset_password\",\"add_contact\",\"register\",\"emergency\"]}" }];
-    optional string kind = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"enum\":[\"email\"]}" }];
+    enum PurposeKind {
+      PURPOSE_UNSPECIFIED = 0;
+      PURPOSE_SIGN_IN = 1 [(aster.common.v1.spelling) = "sign_in"];
+      PURPOSE_RESET_PASSWORD = 2 [(aster.common.v1.spelling) = "reset_password"];
+      PURPOSE_ADD_CONTACT = 3 [(aster.common.v1.spelling) = "add_contact"];
+      PURPOSE_REGISTER = 4 [(aster.common.v1.spelling) = "register"];
+      PURPOSE_EMERGENCY = 5 [(aster.common.v1.spelling) = "emergency"];
+    }
+
+    optional PurposeKind purpose = 1 [(aster.common.v1.member) = { required: 1 }];
+    optional string kind = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"const\":\"email\"}" }];
     optional string target = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minLength\":3,\"maxLength\":254}" }];
   }
 
@@ -609,7 +619,7 @@ message ResetAccountPasswordRequest {
 
     optional string challengeId = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
     optional string code = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"pattern\":\"^[0-9]{6}$\"}" }];
-    optional string newPassword = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"password\",\"writeOnly\":true,\"minLength\":10,\"maxLength\":256}" }];
+    optional string newPassword = 3 [(aster.common.v1.member) = { required: 3 alias: "NewMemberPassword" }];
   }
 
   BodyValue body = 1;
@@ -634,7 +644,7 @@ message AddAccountContactRequest {
 }
 
 message DeleteAccountContactRequest {
-  optional string kind = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"enum\":[\"email\",\"phone\"]}" }];
+  optional AccountContact.KindKind kind = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } }];
   optional string value = 2 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"minLength\":1,\"maxLength\":254}" }];
   optional string xCSRFToken = 3 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "AccountSessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/account/session." } rules: "{\"minLength\":1}" }];
 }
@@ -698,7 +708,7 @@ message RegisterAccountRequest {
     optional string challengeId = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
     optional string code = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"pattern\":\"^[0-9]{6}$\"}" }];
     optional string name = 3 [(aster.common.v1.member) = { required: 3 description: "Name of the person." rules: "{\"minLength\":1,\"maxLength\":120}" }];
-    optional string password = 4 [(aster.common.v1.member) = { description: "10 to 256 characters. Without a password the person signs in with codes." rules: "{\"minLength\":10,\"maxLength\":256}" }];
+    optional string password = 4 [(aster.common.v1.member) = { alias: "NewMemberPassword" description: "Omit to sign in with verification codes." }];
   }
 
   BodyValue body = 1;
