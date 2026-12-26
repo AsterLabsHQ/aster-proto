@@ -12456,17 +12456,17 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"_updatedAt\"\x95\x01\n" +
 	"\x13DevelopmentLinkList\x12v\n" +
-	"\x05items\x18\x01 \x03(\v2\".aster.workitem.v1.DevelopmentLinkB<\xd2\xf3\x188\b\x01\x1a\"The last updated link comes first.\"\x10{\"maxItems\":100}R\x05items:\x06\xca\xf3\x18\x02\b\x01\"\xd4\x05\n" +
+	"\x05items\x18\x01 \x03(\v2\".aster.workitem.v1.DevelopmentLinkB<\xd2\xf3\x188\b\x01\x1a\"The last updated link comes first.\"\x10{\"maxItems\":100}R\x05items:\x06\xca\xf3\x18\x02\b\x01\"\xcd\x05\n" +
 	"\x15DevelopmentLinkReport\x12s\n" +
 	"\x05items\x18\x01 \x03(\v2\".aster.workitem.v1.DevelopmentLinkB9\xd2\xf3\x185\b\x01\x1a One link for each accepted item.\"\x0f{\"maxItems\":20}R\x05items\x12u\n" +
 	"\n" +
 	"rejections\x18\x02 \x03(\v2<.aster.workitem.v1.DevelopmentLinkReport.RejectionsItemValueB\x17\xd2\xf3\x18\x13\b\x02\"\x0f{\"maxItems\":20}R\n" +
-	"rejections\x1a\xc6\x03\n" +
+	"rejections\x1a\xbf\x03\n" +
 	"\x13RejectionsItemValue\x12a\n" +
 	"\vdisplayCode\x18\x01 \x01(\tB:\xd2\xf3\x186\x1a4Present when the request named the item by its code.H\x00R\vdisplayCode\x88\x01\x01\x12e\n" +
 	"\brecordId\x18\x02 \x01(\tBD\xd2\xf3\x18@\x1a2Present when the request named the item by its ID.b\n" +
-	"WorkItemIdH\x01R\brecordId\x88\x01\x01\x12\xbe\x01\n" +
-	"\x04code\x18\x03 \x01(\tB\xa4\x01\xd2\xf3\x18\x9f\x01\b\x01\x1a\x9a\x01record_not_found for an item that is missing, archived or not visible to the caller. Otherwise record_terminated, record_frozen or development_link_limit.H\x02R\x04code\x88\x01\x01B\x0e\n" +
+	"WorkItemIdH\x01R\brecordId\x88\x01\x01\x12\xb7\x01\n" +
+	"\x04code\x18\x03 \x01(\tB\x9d\x01\xd2\xf3\x18\x98\x01\b\x01\x1a\x93\x01record_not_found for an item that is missing, archived or not visible to the caller. development_link_limit for an item that already has 100 links.H\x02R\x04code\x88\x01\x01B\x0e\n" +
 	"\f_displayCodeB\v\n" +
 	"\t_recordIdB\a\n" +
 	"\x05_code:\x06\xca\xf3\x18\x02\b\x01\"\x9a\n" +
