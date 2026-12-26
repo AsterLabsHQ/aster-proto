@@ -124,8 +124,6 @@ func ValidateRecordSelectionInput(x *RecordSelectionInput) error { return sdk.Va
 
 func ValidateRecordSelection(x *RecordSelection) error { return sdk.Validate(x, false, true) }
 
-func ValidateRecordSelectionItem(x *RecordSelectionItem) error { return sdk.Validate(x, false, true) }
-
 func ValidateRecordChangeInput(x *RecordChangeInput) error { return sdk.Validate(x, false, true) }
 
 func ValidateRecordChangePage(x *RecordChangePage) error { return sdk.Validate(x, false, true) }

@@ -5840,9 +5840,9 @@ func (x *FileSignedRequest) GetExpiresAt() string {
 	return ""
 }
 
-// Changes one set of work items in a single transaction: either the same
-// changes on every item, or separate changes on each item. The request may not
-// combine the two. Every item changes, or none does.
+// Every item takes the shared edits, or each item supplies its own edits.
+// An empty values map makes no edits. Empty assigneeIds and schedule clear
+// those properties and count as edits. Every item changes, or none does.
 type RecordBatchUpdateInput struct {
 	state                  protoimpl.MessageState            `protogen:"open.v1"`
 	ExpectedConfigRevision *int64                            `protobuf:"varint,1,opt,name=expectedConfigRevision,proto3,oneof" json:"expectedConfigRevision,omitempty"`
@@ -12199,7 +12199,7 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x06\n" +
 	"\x04_urlB\f\n" +
 	"\n" +
-	"_expiresAt\"\xcd\t\n" +
+	"_expiresAt\"\x9c\f\n" +
 	"\x16RecordBatchUpdateInput\x12M\n" +
 	"\x16expectedConfigRevision\x18\x01 \x01(\x03B\x10\xd2\xf3\x18\f\b\x01b\bRevisionH\x00R\x16expectedConfigRevision\x88\x01\x01\x12\x8a\x01\n" +
 	"\x05items\x18\x02 \x03(\v2(.aster.workitem.v1.RecordBatchUpdateItemBJ\xd2\xf3\x18F\b\x02\x1a#Each record ID may occur only once.\"\x1d{\"minItems\":1,\"maxItems\":500}R\x05items\x12\x9e\x02\n" +
@@ -12209,15 +12209,15 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\vpreviewHash\x18\x06 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[0-9a-f]{64}$\"}H\x01R\vpreviewHash\x88\x01\x01\x1a^\n" +
 	"\vValuesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x129\n" +
-	"\x05value\x18\x02 \x01(\v2#.aster.common.v1.NullableFieldValueR\x05value:\x028\x01:\xb8\x01\xca\xf3\x18\xb3\x01\b\x01*\xae\x01{\"additionalProperties\":false,\"anyOf\":[{\"required\":[\"values\"]},{\"required\":[\"assigneeIds\"]},{\"required\":[\"schedule\"]},{\"properties\":{\"items\":{\"items\":{\"minProperties\":3}}}}]}B\x19\n" +
+	"\x05value\x18\x02 \x01(\v2#.aster.common.v1.NullableFieldValueR\x05value:\x028\x01:\x87\x04\xca\xf3\x18\x82\x04\b\x01*\xfd\x03{\"additionalProperties\":false,\"if\":{\"anyOf\":[{\"required\":[\"values\"],\"properties\":{\"values\":{\"minProperties\":1}}},{\"required\":[\"assigneeIds\"]},{\"required\":[\"schedule\"]}]},\"then\":{\"properties\":{\"items\":{\"items\":{\"properties\":{\"title\":false,\"values\":{\"maxProperties\":0},\"assigneeIds\":false,\"schedule\":false}}}}},\"else\":{\"properties\":{\"items\":{\"items\":{\"anyOf\":[{\"required\":[\"title\"]},{\"required\":[\"values\"],\"properties\":{\"values\":{\"minProperties\":1}}},{\"required\":[\"assigneeIds\"]},{\"required\":[\"schedule\"]}]}}}}}B\x19\n" +
 	"\x17_expectedConfigRevisionB\x0e\n" +
-	"\f_previewHash\"\xdb\a\n" +
+	"\f_previewHash\"\xc9\a\n" +
 	"\x15RecordBatchUpdateItem\x12'\n" +
 	"\x02id\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
 	"WorkItemIdH\x00R\x02id\x88\x01\x01\x129\n" +
 	"\brevision\x18\x02 \x01(\tB\x18\xd2\xf3\x18\x14\b\x02b\x10WorkItemRevisionH\x01R\brevision\x88\x01\x01\x12w\n" +
-	"\x05title\x18\x03 \x01(\tB\\\xd2\xf3\x18X\x1aV1 to 200 characters after trimming. The preview reports an invalid title on this item.H\x02R\x05title\x88\x01\x01\x12\xb6\x02\n" +
-	"\x06values\x18\x04 \x03(\v24.aster.workitem.v1.RecordBatchUpdateItem.ValuesEntryB\xe7\x01\xd2\xf3\x18\xe2\x01\x1a\x84\x01Field assignments of this item. A null field value clears an optional field. Attachment updates can only clear existing attachments.\"Y{\"minProperties\":1,\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}R\x06values\x12\x96\x01\n" +
+	"\x05title\x18\x03 \x01(\tB\\\xd2\xf3\x18X\x1aV1 to 200 characters after trimming. The preview reports an invalid title on this item.H\x02R\x05title\x88\x01\x01\x12\xa4\x02\n" +
+	"\x06values\x18\x04 \x03(\v24.aster.workitem.v1.RecordBatchUpdateItem.ValuesEntryB\xd5\x01\xd2\xf3\x18\xd0\x01\x1a\x84\x01Field assignments of this item. A null field value clears an optional field. Attachment updates can only clear existing attachments.\"G{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}R\x06values\x12\x96\x01\n" +
 	"\vassigneeIds\x18\x05 \x03(\v2\x13.aster.common.v1.IdB_\xd2\xf3\x18[\x1aYReplace the assignees. An empty array clears them. Applications may not change assignees.R\vassigneeIds\x12m\n" +
 	"\bschedule\x18\x06 \x01(\v2\x19.aster.common.v1.ScheduleB6\xd2\xf3\x182\x1a0Replace the schedule. An empty object clears it.R\bschedule\x1a^\n" +
 	"\vValuesEntry\x12\x10\n" +
@@ -12295,7 +12295,7 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\vFORMAT_XLSX\x10\x02\x1a\b\xda\xf3\x18\x04xlsx:\x86\x01\xca\xf3\x18\x81\x01\b\x01*}{\"additionalProperties\":false,\"not\":{\"required\":[\"query\",\"recordIds\"]},\"dependentRequired\":{\"omitUnavailable\":[\"recordIds\"]}}B\x12\n" +
 	"\x10_omitUnavailableB\t\n" +
 	"\a_formatB\r\n" +
-	"\v_importable\"\x8e\"\n" +
+	"\v_importable\"\xe9!\n" +
 	"\x10RecordQueryInput\x12D\n" +
 	"\atypeIds\x18\x01 \x03(\v2\x13.aster.common.v1.IdB\x15\xd2\xf3\x18\x11\"\x0f{\"maxItems\":80}R\atypeIds\x12H\n" +
 	"\tstatusIds\x18\x02 \x03(\v2\x13.aster.common.v1.IdB\x15\xd2\xf3\x18\x11\"\x0f{\"maxItems\":80}R\tstatusIds\x124\n" +
@@ -12327,8 +12327,8 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"positionOf\x88\x01\x01\x12]\n" +
 	"\n" +
 	"unassigned\x18\x14 \x01(\bB8\xd2\xf3\x184\x1a\"Only work items without assignees.\"\x0e{\"const\":true}H\vR\n" +
-	"unassigned\x88\x01\x01\x12\x99\x02\n" +
-	"\x0equickFilterIds\x18\x15 \x03(\v2\x13.aster.common.v1.IdB\xdb\x01\xd2\xf3\x18\xd6\x01\x1a\xaf\x01Quick filters of the view in viewId to switch on. An item has to match all of them. An unknown ID, or one that the caller cannot read, returns 400 view_quick_filter_not_found.\"\"{\"maxItems\":10,\"uniqueItems\":true}R\x0equickFilterIds:\x93\x06\xca\xf3\x18\x8e\x06\b\x01\"\xf6\x03Formula predicates and formulaSort require a single effective type, which\n" +
+	"unassigned\x88\x01\x01\x12\xf4\x01\n" +
+	"\x0equickFilterIds\x18\x15 \x03(\v2\x13.aster.common.v1.IdB\xb6\x01\xd2\xf3\x18\xb1\x01\x1a\x8a\x01Quick filters of the view in viewId to switch on. An item has to match all of them. An unknown ID returns 400 view_quick_filter_not_found.\"\"{\"maxItems\":10,\"uniqueItems\":true}R\x0equickFilterIds:\x93\x06\xca\xf3\x18\x8e\x06\b\x01\"\xf6\x03Formula predicates and formulaSort require a single effective type, which\n" +
 	"can come from the query or the selected saved view. When using a formula\n" +
 	"predicate or formulaSort, the service computes values for at most 2000\n" +
 	"visible candidates after applying eligible stored-field filters. Encoded\n" +

@@ -73,10 +73,12 @@ const file_business_workitem_v1_agent_tools_proto_rawDesc = "" +
 	"\n" +
 	"&business/workitem/v1/agent_tools.proto\x12\x11aster.workitem.v1\x1a!business/workitem/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x17common/v1/options.proto\"Q\n" +
 	"\x16CallMemberToolsRequest\x127\n" +
-	"\x04body\x18\x01 \x01(\v2#.aster.workitem.v1.AgentToolRequestR\x04body2\xa8\x01\n" +
-	"\rAgentToolsAPI\x12\x96\x01\n" +
-	"\x0fCallMemberTools\x12).aster.workitem.v1.CallMemberToolsRequest\x1a$.aster.workitem.v1.AgentToolResponse\"2\xe2\xf3\x18\x14\n" +
-	"\x0fcallMemberTools\x10\xc8\x01\x82\xd3\xe4\x93\x02\x14:\x04body\"\f/open/v1/mcpBDZBgithub.com/AsterLabsHQ/aster-proto/business/workitem/v1;workitemv1b\x06proto3"
+	"\x04body\x18\x01 \x01(\v2#.aster.workitem.v1.AgentToolRequestR\x04body2\xd1\x01\n" +
+	"\rAgentToolsAPI\x12\xbf\x01\n" +
+	"\x0fCallMemberTools\x12).aster.workitem.v1.CallMemberToolsRequest\x1a$.aster.workitem.v1.AgentToolResponse\"[\xe2\xf3\x18=\n" +
+	"\x0fcallMemberTools\x10\xc8\x01B\x12\n" +
+	"\x10application/jsonB\x13\n" +
+	"\x11text/event-stream\x82\xd3\xe4\x93\x02\x14:\x04body\"\f/open/v1/mcpBDZBgithub.com/AsterLabsHQ/aster-proto/business/workitem/v1;workitemv1b\x06proto3"
 
 var (
 	file_business_workitem_v1_agent_tools_proto_rawDescOnce sync.Once
