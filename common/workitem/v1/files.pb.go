@@ -169,6 +169,55 @@ func (CreateRecordImportRequest_BodyValue_SourceFormatKind) EnumDescriptor() ([]
 	return file_common_workitem_v1_files_proto_rawDescGZIP(), []int{1, 0, 1}
 }
 
+type CreateRecordImportRequest_BodyValue_ModeKind int32
+
+const (
+	CreateRecordImportRequest_BodyValue_MODE_UNSPECIFIED CreateRecordImportRequest_BodyValue_ModeKind = 0
+	CreateRecordImportRequest_BodyValue_MODE_CREATE      CreateRecordImportRequest_BodyValue_ModeKind = 1
+	CreateRecordImportRequest_BodyValue_MODE_UPDATE      CreateRecordImportRequest_BodyValue_ModeKind = 2
+)
+
+// Enum value maps for CreateRecordImportRequest_BodyValue_ModeKind.
+var (
+	CreateRecordImportRequest_BodyValue_ModeKind_name = map[int32]string{
+		0: "MODE_UNSPECIFIED",
+		1: "MODE_CREATE",
+		2: "MODE_UPDATE",
+	}
+	CreateRecordImportRequest_BodyValue_ModeKind_value = map[string]int32{
+		"MODE_UNSPECIFIED": 0,
+		"MODE_CREATE":      1,
+		"MODE_UPDATE":      2,
+	}
+)
+
+func (x CreateRecordImportRequest_BodyValue_ModeKind) Enum() *CreateRecordImportRequest_BodyValue_ModeKind {
+	p := new(CreateRecordImportRequest_BodyValue_ModeKind)
+	*p = x
+	return p
+}
+
+func (x CreateRecordImportRequest_BodyValue_ModeKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CreateRecordImportRequest_BodyValue_ModeKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_common_workitem_v1_files_proto_enumTypes[3].Descriptor()
+}
+
+func (CreateRecordImportRequest_BodyValue_ModeKind) Type() protoreflect.EnumType {
+	return &file_common_workitem_v1_files_proto_enumTypes[3]
+}
+
+func (x CreateRecordImportRequest_BodyValue_ModeKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CreateRecordImportRequest_BodyValue_ModeKind.Descriptor instead.
+func (CreateRecordImportRequest_BodyValue_ModeKind) EnumDescriptor() ([]byte, []int) {
+	return file_common_workitem_v1_files_proto_rawDescGZIP(), []int{1, 0, 2}
+}
+
 type DownloadRecordImportErrorsRequest_FormatKind int32
 
 const (
@@ -202,11 +251,11 @@ func (x DownloadRecordImportErrorsRequest_FormatKind) String() string {
 }
 
 func (DownloadRecordImportErrorsRequest_FormatKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_common_workitem_v1_files_proto_enumTypes[3].Descriptor()
+	return file_common_workitem_v1_files_proto_enumTypes[4].Descriptor()
 }
 
 func (DownloadRecordImportErrorsRequest_FormatKind) Type() protoreflect.EnumType {
-	return &file_common_workitem_v1_files_proto_enumTypes[3]
+	return &file_common_workitem_v1_files_proto_enumTypes[4]
 }
 
 func (x DownloadRecordImportErrorsRequest_FormatKind) Number() protoreflect.EnumNumber {
@@ -1076,6 +1125,7 @@ type CreateRecordImportRequest_BodyValue struct {
 	Format        *CreateRecordImportRequest_BodyValue_FormatKind       `protobuf:"varint,2,opt,name=format,proto3,enum=aster.workitem.v1.CreateRecordImportRequest_BodyValue_FormatKind,oneof" json:"format,omitempty"`
 	SourceFormat  *CreateRecordImportRequest_BodyValue_SourceFormatKind `protobuf:"varint,3,opt,name=sourceFormat,proto3,enum=aster.workitem.v1.CreateRecordImportRequest_BodyValue_SourceFormatKind,oneof" json:"sourceFormat,omitempty"`
 	File          []byte                                                `protobuf:"bytes,4,opt,name=file,proto3,oneof" json:"file,omitempty"`
+	Mode          *CreateRecordImportRequest_BodyValue_ModeKind         `protobuf:"varint,5,opt,name=mode,proto3,enum=aster.workitem.v1.CreateRecordImportRequest_BodyValue_ModeKind,oneof" json:"mode,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1138,6 +1188,13 @@ func (x *CreateRecordImportRequest_BodyValue) GetFile() []byte {
 	return nil
 }
 
+func (x *CreateRecordImportRequest_BodyValue) GetMode() CreateRecordImportRequest_BodyValue_ModeKind {
+	if x != nil && x.Mode != nil {
+		return *x.Mode
+	}
+	return CreateRecordImportRequest_BodyValue_MODE_UNSPECIFIED
+}
+
 var File_common_workitem_v1_files_proto protoreflect.FileDescriptor
 
 const file_common_workitem_v1_files_proto_rawDesc = "" +
@@ -1157,16 +1214,18 @@ const file_common_workitem_v1_files_proto_rawDesc = "" +
 	"\n" +
 	"_projectIdB\t\n" +
 	"\a_typeIdB\t\n" +
-	"\a_format\"\xf3\x06\n" +
+	"\a_format\"\x88\n" +
+	"\n" +
 	"\x19CreateRecordImportRequest\x12<\n" +
 	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12J\n" +
-	"\x04body\x18\x02 \x01(\v26.aster.workitem.v1.CreateRecordImportRequest.BodyValueR\x04body\x1a\xbd\x05\n" +
+	"\x04body\x18\x02 \x01(\v26.aster.workitem.v1.CreateRecordImportRequest.BodyValueR\x04body\x1a\xd2\b\n" +
 	"\tBodyValue\x12'\n" +
 	"\x06typeId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x06typeId\x88\x01\x01\x12^\n" +
 	"\x06format\x18\x02 \x01(\x0e2A.aster.workitem.v1.CreateRecordImportRequest.BodyValue.FormatKindH\x01R\x06format\x88\x01\x01\x12\x91\x02\n" +
 	"\fsourceFormat\x18\x03 \x01(\x0e2G.aster.workitem.v1.CreateRecordImportRequest.BodyValue.SourceFormatKindB\x9e\x01\xd2\xf3\x18\x99\x01\x1a\x82\x01Source format adapter used to match headers and parse cell values. Phase 6 provides only the native ONES template format (`ones`).\"\x12{\"default\":\"ones\"}H\x02R\fsourceFormat\x88\x01\x01\x124\n" +
-	"\x04file\x18\x04 \x01(\fB\x1b\xd2\xf3\x18\x17\b\x02\"\x13{\"format\":\"binary\"}H\x03R\x04file\x88\x01\x01\"X\n" +
+	"\x04file\x18\x04 \x01(\fB\x1b\xd2\xf3\x18\x17\b\x02\"\x13{\"format\":\"binary\"}H\x03R\x04file\x88\x01\x01\x12\xad\x02\n" +
+	"\x04mode\x18\x05 \x01(\x0e2?.aster.workitem.v1.CreateRecordImportRequest.BodyValue.ModeKindB\xd2\x01\xd2\xf3\x18\xcd\x01\x1a\xb4\x01create makes a new work item of every row. update changes existing items: each row names one by the column __id or __code, and an empty cell keeps the value. Fixed for the session.\"\x14{\"default\":\"create\"}H\x04R\x04mode\x88\x01\x01\"X\n" +
 	"\n" +
 	"FormatKind\x12\x16\n" +
 	"\x12FORMAT_UNSPECIFIED\x10\x00\x12\x19\n" +
@@ -1175,11 +1234,18 @@ const file_common_workitem_v1_files_proto_rawDesc = "" +
 	"FORMAT_CSV\x10\x02\x1a\a\xda\xf3\x18\x03csv\"S\n" +
 	"\x10SourceFormatKind\x12\x1d\n" +
 	"\x19SOURCE_FORMAT_UNSPECIFIED\x10\x00\x12 \n" +
-	"\x12SOURCE_FORMAT_ONES\x10\x01\x1a\b\xda\xf3\x18\x04onesB\t\n" +
+	"\x12SOURCE_FORMAT_ONES\x10\x01\x1a\b\xda\xf3\x18\x04ones\"Z\n" +
+	"\bModeKind\x12\x14\n" +
+	"\x10MODE_UNSPECIFIED\x10\x00\x12\x1b\n" +
+	"\vMODE_CREATE\x10\x01\x1a\n" +
+	"\xda\xf3\x18\x06create\x12\x1b\n" +
+	"\vMODE_UPDATE\x10\x02\x1a\n" +
+	"\xda\xf3\x18\x06updateB\t\n" +
 	"\a_typeIdB\t\n" +
 	"\a_formatB\x0f\n" +
 	"\r_sourceFormatB\a\n" +
-	"\x05_fileB\f\n" +
+	"\x05_fileB\a\n" +
+	"\x05_modeB\f\n" +
 	"\n" +
 	"_projectId\"\xaa\x01\n" +
 	"\x16GetRecordImportRequest\x12<\n" +
@@ -1332,91 +1398,93 @@ func file_common_workitem_v1_files_proto_rawDescGZIP() []byte {
 	return file_common_workitem_v1_files_proto_rawDescData
 }
 
-var file_common_workitem_v1_files_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
+var file_common_workitem_v1_files_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
 var file_common_workitem_v1_files_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_common_workitem_v1_files_proto_goTypes = []any{
 	(DownloadRecordImportTemplateRequest_FormatKind)(0),       // 0: aster.workitem.v1.DownloadRecordImportTemplateRequest.FormatKind
 	(CreateRecordImportRequest_BodyValue_FormatKind)(0),       // 1: aster.workitem.v1.CreateRecordImportRequest.BodyValue.FormatKind
 	(CreateRecordImportRequest_BodyValue_SourceFormatKind)(0), // 2: aster.workitem.v1.CreateRecordImportRequest.BodyValue.SourceFormatKind
-	(DownloadRecordImportErrorsRequest_FormatKind)(0),         // 3: aster.workitem.v1.DownloadRecordImportErrorsRequest.FormatKind
-	(*DownloadRecordImportTemplateRequest)(nil),               // 4: aster.workitem.v1.DownloadRecordImportTemplateRequest
-	(*CreateRecordImportRequest)(nil),                         // 5: aster.workitem.v1.CreateRecordImportRequest
-	(*GetRecordImportRequest)(nil),                            // 6: aster.workitem.v1.GetRecordImportRequest
-	(*UpdateRecordImportMappingRequest)(nil),                  // 7: aster.workitem.v1.UpdateRecordImportMappingRequest
-	(*PreviewRecordImportRequest)(nil),                        // 8: aster.workitem.v1.PreviewRecordImportRequest
-	(*ApplyRecordImportRequest)(nil),                          // 9: aster.workitem.v1.ApplyRecordImportRequest
-	(*CancelRecordImportRequest)(nil),                         // 10: aster.workitem.v1.CancelRecordImportRequest
-	(*DownloadRecordImportErrorsRequest)(nil),                 // 11: aster.workitem.v1.DownloadRecordImportErrorsRequest
-	(*CreateFileUploadRequest)(nil),                           // 12: aster.workitem.v1.CreateFileUploadRequest
-	(*CreateFileUploadBatchRequest)(nil),                      // 13: aster.workitem.v1.CreateFileUploadBatchRequest
-	(*GetFileUploadRequest)(nil),                              // 14: aster.workitem.v1.GetFileUploadRequest
-	(*CancelFileUploadRequest)(nil),                           // 15: aster.workitem.v1.CancelFileUploadRequest
-	(*SignFileUploadPartsRequest)(nil),                        // 16: aster.workitem.v1.SignFileUploadPartsRequest
-	(*CompleteFileUploadRequest)(nil),                         // 17: aster.workitem.v1.CompleteFileUploadRequest
-	(*GetWorkItemAttachmentDownloadRequest)(nil),              // 18: aster.workitem.v1.GetWorkItemAttachmentDownloadRequest
-	(*CreateRecordImportRequest_BodyValue)(nil),               // 19: aster.workitem.v1.CreateRecordImportRequest.BodyValue
-	(*UpdateRecordImportMappingInput)(nil),                    // 20: aster.workitem.v1.UpdateRecordImportMappingInput
-	(*ApplyRecordImportInput)(nil),                            // 21: aster.workitem.v1.ApplyRecordImportInput
-	(*FileUploadInput)(nil),                                   // 22: aster.workitem.v1.FileUploadInput
-	(*FileUploadBatchInput)(nil),                              // 23: aster.workitem.v1.FileUploadBatchInput
-	(*FilePartSigningInput)(nil),                              // 24: aster.workitem.v1.FilePartSigningInput
-	(*FileCompletionInput)(nil),                               // 25: aster.workitem.v1.FileCompletionInput
-	(*httpbody.HttpBody)(nil),                                 // 26: google.api.HttpBody
-	(*RecordImportSession)(nil),                               // 27: aster.workitem.v1.RecordImportSession
-	(*RecordImportPreviewResult)(nil),                         // 28: aster.workitem.v1.RecordImportPreviewResult
-	(*FileUpload)(nil),                                        // 29: aster.workitem.v1.FileUpload
-	(*FileUploadBatchResult)(nil),                             // 30: aster.workitem.v1.FileUploadBatchResult
-	(*emptypb.Empty)(nil),                                     // 31: google.protobuf.Empty
-	(*SignedFileParts)(nil),                                   // 32: aster.workitem.v1.SignedFileParts
-	(*WorkItemAttachmentDownload)(nil),                        // 33: aster.workitem.v1.WorkItemAttachmentDownload
+	(CreateRecordImportRequest_BodyValue_ModeKind)(0),         // 3: aster.workitem.v1.CreateRecordImportRequest.BodyValue.ModeKind
+	(DownloadRecordImportErrorsRequest_FormatKind)(0),         // 4: aster.workitem.v1.DownloadRecordImportErrorsRequest.FormatKind
+	(*DownloadRecordImportTemplateRequest)(nil),               // 5: aster.workitem.v1.DownloadRecordImportTemplateRequest
+	(*CreateRecordImportRequest)(nil),                         // 6: aster.workitem.v1.CreateRecordImportRequest
+	(*GetRecordImportRequest)(nil),                            // 7: aster.workitem.v1.GetRecordImportRequest
+	(*UpdateRecordImportMappingRequest)(nil),                  // 8: aster.workitem.v1.UpdateRecordImportMappingRequest
+	(*PreviewRecordImportRequest)(nil),                        // 9: aster.workitem.v1.PreviewRecordImportRequest
+	(*ApplyRecordImportRequest)(nil),                          // 10: aster.workitem.v1.ApplyRecordImportRequest
+	(*CancelRecordImportRequest)(nil),                         // 11: aster.workitem.v1.CancelRecordImportRequest
+	(*DownloadRecordImportErrorsRequest)(nil),                 // 12: aster.workitem.v1.DownloadRecordImportErrorsRequest
+	(*CreateFileUploadRequest)(nil),                           // 13: aster.workitem.v1.CreateFileUploadRequest
+	(*CreateFileUploadBatchRequest)(nil),                      // 14: aster.workitem.v1.CreateFileUploadBatchRequest
+	(*GetFileUploadRequest)(nil),                              // 15: aster.workitem.v1.GetFileUploadRequest
+	(*CancelFileUploadRequest)(nil),                           // 16: aster.workitem.v1.CancelFileUploadRequest
+	(*SignFileUploadPartsRequest)(nil),                        // 17: aster.workitem.v1.SignFileUploadPartsRequest
+	(*CompleteFileUploadRequest)(nil),                         // 18: aster.workitem.v1.CompleteFileUploadRequest
+	(*GetWorkItemAttachmentDownloadRequest)(nil),              // 19: aster.workitem.v1.GetWorkItemAttachmentDownloadRequest
+	(*CreateRecordImportRequest_BodyValue)(nil),               // 20: aster.workitem.v1.CreateRecordImportRequest.BodyValue
+	(*UpdateRecordImportMappingInput)(nil),                    // 21: aster.workitem.v1.UpdateRecordImportMappingInput
+	(*ApplyRecordImportInput)(nil),                            // 22: aster.workitem.v1.ApplyRecordImportInput
+	(*FileUploadInput)(nil),                                   // 23: aster.workitem.v1.FileUploadInput
+	(*FileUploadBatchInput)(nil),                              // 24: aster.workitem.v1.FileUploadBatchInput
+	(*FilePartSigningInput)(nil),                              // 25: aster.workitem.v1.FilePartSigningInput
+	(*FileCompletionInput)(nil),                               // 26: aster.workitem.v1.FileCompletionInput
+	(*httpbody.HttpBody)(nil),                                 // 27: google.api.HttpBody
+	(*RecordImportSession)(nil),                               // 28: aster.workitem.v1.RecordImportSession
+	(*RecordImportPreviewResult)(nil),                         // 29: aster.workitem.v1.RecordImportPreviewResult
+	(*FileUpload)(nil),                                        // 30: aster.workitem.v1.FileUpload
+	(*FileUploadBatchResult)(nil),                             // 31: aster.workitem.v1.FileUploadBatchResult
+	(*emptypb.Empty)(nil),                                     // 32: google.protobuf.Empty
+	(*SignedFileParts)(nil),                                   // 33: aster.workitem.v1.SignedFileParts
+	(*WorkItemAttachmentDownload)(nil),                        // 34: aster.workitem.v1.WorkItemAttachmentDownload
 }
 var file_common_workitem_v1_files_proto_depIdxs = []int32{
 	0,  // 0: aster.workitem.v1.DownloadRecordImportTemplateRequest.format:type_name -> aster.workitem.v1.DownloadRecordImportTemplateRequest.FormatKind
-	19, // 1: aster.workitem.v1.CreateRecordImportRequest.body:type_name -> aster.workitem.v1.CreateRecordImportRequest.BodyValue
-	20, // 2: aster.workitem.v1.UpdateRecordImportMappingRequest.body:type_name -> aster.workitem.v1.UpdateRecordImportMappingInput
-	21, // 3: aster.workitem.v1.ApplyRecordImportRequest.body:type_name -> aster.workitem.v1.ApplyRecordImportInput
-	3,  // 4: aster.workitem.v1.DownloadRecordImportErrorsRequest.format:type_name -> aster.workitem.v1.DownloadRecordImportErrorsRequest.FormatKind
-	22, // 5: aster.workitem.v1.CreateFileUploadRequest.body:type_name -> aster.workitem.v1.FileUploadInput
-	23, // 6: aster.workitem.v1.CreateFileUploadBatchRequest.body:type_name -> aster.workitem.v1.FileUploadBatchInput
-	24, // 7: aster.workitem.v1.SignFileUploadPartsRequest.body:type_name -> aster.workitem.v1.FilePartSigningInput
-	25, // 8: aster.workitem.v1.CompleteFileUploadRequest.body:type_name -> aster.workitem.v1.FileCompletionInput
+	20, // 1: aster.workitem.v1.CreateRecordImportRequest.body:type_name -> aster.workitem.v1.CreateRecordImportRequest.BodyValue
+	21, // 2: aster.workitem.v1.UpdateRecordImportMappingRequest.body:type_name -> aster.workitem.v1.UpdateRecordImportMappingInput
+	22, // 3: aster.workitem.v1.ApplyRecordImportRequest.body:type_name -> aster.workitem.v1.ApplyRecordImportInput
+	4,  // 4: aster.workitem.v1.DownloadRecordImportErrorsRequest.format:type_name -> aster.workitem.v1.DownloadRecordImportErrorsRequest.FormatKind
+	23, // 5: aster.workitem.v1.CreateFileUploadRequest.body:type_name -> aster.workitem.v1.FileUploadInput
+	24, // 6: aster.workitem.v1.CreateFileUploadBatchRequest.body:type_name -> aster.workitem.v1.FileUploadBatchInput
+	25, // 7: aster.workitem.v1.SignFileUploadPartsRequest.body:type_name -> aster.workitem.v1.FilePartSigningInput
+	26, // 8: aster.workitem.v1.CompleteFileUploadRequest.body:type_name -> aster.workitem.v1.FileCompletionInput
 	1,  // 9: aster.workitem.v1.CreateRecordImportRequest.BodyValue.format:type_name -> aster.workitem.v1.CreateRecordImportRequest.BodyValue.FormatKind
 	2,  // 10: aster.workitem.v1.CreateRecordImportRequest.BodyValue.sourceFormat:type_name -> aster.workitem.v1.CreateRecordImportRequest.BodyValue.SourceFormatKind
-	4,  // 11: aster.workitem.v1.FilesAPI.DownloadRecordImportTemplate:input_type -> aster.workitem.v1.DownloadRecordImportTemplateRequest
-	5,  // 12: aster.workitem.v1.FilesAPI.CreateRecordImport:input_type -> aster.workitem.v1.CreateRecordImportRequest
-	6,  // 13: aster.workitem.v1.FilesAPI.GetRecordImport:input_type -> aster.workitem.v1.GetRecordImportRequest
-	7,  // 14: aster.workitem.v1.FilesAPI.UpdateRecordImportMapping:input_type -> aster.workitem.v1.UpdateRecordImportMappingRequest
-	8,  // 15: aster.workitem.v1.FilesAPI.PreviewRecordImport:input_type -> aster.workitem.v1.PreviewRecordImportRequest
-	9,  // 16: aster.workitem.v1.FilesAPI.ApplyRecordImport:input_type -> aster.workitem.v1.ApplyRecordImportRequest
-	10, // 17: aster.workitem.v1.FilesAPI.CancelRecordImport:input_type -> aster.workitem.v1.CancelRecordImportRequest
-	11, // 18: aster.workitem.v1.FilesAPI.DownloadRecordImportErrors:input_type -> aster.workitem.v1.DownloadRecordImportErrorsRequest
-	12, // 19: aster.workitem.v1.FilesAPI.CreateFileUpload:input_type -> aster.workitem.v1.CreateFileUploadRequest
-	13, // 20: aster.workitem.v1.FilesAPI.CreateFileUploadBatch:input_type -> aster.workitem.v1.CreateFileUploadBatchRequest
-	14, // 21: aster.workitem.v1.FilesAPI.GetFileUpload:input_type -> aster.workitem.v1.GetFileUploadRequest
-	15, // 22: aster.workitem.v1.FilesAPI.CancelFileUpload:input_type -> aster.workitem.v1.CancelFileUploadRequest
-	16, // 23: aster.workitem.v1.FilesAPI.SignFileUploadParts:input_type -> aster.workitem.v1.SignFileUploadPartsRequest
-	17, // 24: aster.workitem.v1.FilesAPI.CompleteFileUpload:input_type -> aster.workitem.v1.CompleteFileUploadRequest
-	18, // 25: aster.workitem.v1.FilesAPI.GetWorkItemAttachmentDownload:input_type -> aster.workitem.v1.GetWorkItemAttachmentDownloadRequest
-	26, // 26: aster.workitem.v1.FilesAPI.DownloadRecordImportTemplate:output_type -> google.api.HttpBody
-	27, // 27: aster.workitem.v1.FilesAPI.CreateRecordImport:output_type -> aster.workitem.v1.RecordImportSession
-	27, // 28: aster.workitem.v1.FilesAPI.GetRecordImport:output_type -> aster.workitem.v1.RecordImportSession
-	27, // 29: aster.workitem.v1.FilesAPI.UpdateRecordImportMapping:output_type -> aster.workitem.v1.RecordImportSession
-	28, // 30: aster.workitem.v1.FilesAPI.PreviewRecordImport:output_type -> aster.workitem.v1.RecordImportPreviewResult
-	27, // 31: aster.workitem.v1.FilesAPI.ApplyRecordImport:output_type -> aster.workitem.v1.RecordImportSession
-	27, // 32: aster.workitem.v1.FilesAPI.CancelRecordImport:output_type -> aster.workitem.v1.RecordImportSession
-	26, // 33: aster.workitem.v1.FilesAPI.DownloadRecordImportErrors:output_type -> google.api.HttpBody
-	29, // 34: aster.workitem.v1.FilesAPI.CreateFileUpload:output_type -> aster.workitem.v1.FileUpload
-	30, // 35: aster.workitem.v1.FilesAPI.CreateFileUploadBatch:output_type -> aster.workitem.v1.FileUploadBatchResult
-	29, // 36: aster.workitem.v1.FilesAPI.GetFileUpload:output_type -> aster.workitem.v1.FileUpload
-	31, // 37: aster.workitem.v1.FilesAPI.CancelFileUpload:output_type -> google.protobuf.Empty
-	32, // 38: aster.workitem.v1.FilesAPI.SignFileUploadParts:output_type -> aster.workitem.v1.SignedFileParts
-	29, // 39: aster.workitem.v1.FilesAPI.CompleteFileUpload:output_type -> aster.workitem.v1.FileUpload
-	33, // 40: aster.workitem.v1.FilesAPI.GetWorkItemAttachmentDownload:output_type -> aster.workitem.v1.WorkItemAttachmentDownload
-	26, // [26:41] is the sub-list for method output_type
-	11, // [11:26] is the sub-list for method input_type
-	11, // [11:11] is the sub-list for extension type_name
-	11, // [11:11] is the sub-list for extension extendee
-	0,  // [0:11] is the sub-list for field type_name
+	3,  // 11: aster.workitem.v1.CreateRecordImportRequest.BodyValue.mode:type_name -> aster.workitem.v1.CreateRecordImportRequest.BodyValue.ModeKind
+	5,  // 12: aster.workitem.v1.FilesAPI.DownloadRecordImportTemplate:input_type -> aster.workitem.v1.DownloadRecordImportTemplateRequest
+	6,  // 13: aster.workitem.v1.FilesAPI.CreateRecordImport:input_type -> aster.workitem.v1.CreateRecordImportRequest
+	7,  // 14: aster.workitem.v1.FilesAPI.GetRecordImport:input_type -> aster.workitem.v1.GetRecordImportRequest
+	8,  // 15: aster.workitem.v1.FilesAPI.UpdateRecordImportMapping:input_type -> aster.workitem.v1.UpdateRecordImportMappingRequest
+	9,  // 16: aster.workitem.v1.FilesAPI.PreviewRecordImport:input_type -> aster.workitem.v1.PreviewRecordImportRequest
+	10, // 17: aster.workitem.v1.FilesAPI.ApplyRecordImport:input_type -> aster.workitem.v1.ApplyRecordImportRequest
+	11, // 18: aster.workitem.v1.FilesAPI.CancelRecordImport:input_type -> aster.workitem.v1.CancelRecordImportRequest
+	12, // 19: aster.workitem.v1.FilesAPI.DownloadRecordImportErrors:input_type -> aster.workitem.v1.DownloadRecordImportErrorsRequest
+	13, // 20: aster.workitem.v1.FilesAPI.CreateFileUpload:input_type -> aster.workitem.v1.CreateFileUploadRequest
+	14, // 21: aster.workitem.v1.FilesAPI.CreateFileUploadBatch:input_type -> aster.workitem.v1.CreateFileUploadBatchRequest
+	15, // 22: aster.workitem.v1.FilesAPI.GetFileUpload:input_type -> aster.workitem.v1.GetFileUploadRequest
+	16, // 23: aster.workitem.v1.FilesAPI.CancelFileUpload:input_type -> aster.workitem.v1.CancelFileUploadRequest
+	17, // 24: aster.workitem.v1.FilesAPI.SignFileUploadParts:input_type -> aster.workitem.v1.SignFileUploadPartsRequest
+	18, // 25: aster.workitem.v1.FilesAPI.CompleteFileUpload:input_type -> aster.workitem.v1.CompleteFileUploadRequest
+	19, // 26: aster.workitem.v1.FilesAPI.GetWorkItemAttachmentDownload:input_type -> aster.workitem.v1.GetWorkItemAttachmentDownloadRequest
+	27, // 27: aster.workitem.v1.FilesAPI.DownloadRecordImportTemplate:output_type -> google.api.HttpBody
+	28, // 28: aster.workitem.v1.FilesAPI.CreateRecordImport:output_type -> aster.workitem.v1.RecordImportSession
+	28, // 29: aster.workitem.v1.FilesAPI.GetRecordImport:output_type -> aster.workitem.v1.RecordImportSession
+	28, // 30: aster.workitem.v1.FilesAPI.UpdateRecordImportMapping:output_type -> aster.workitem.v1.RecordImportSession
+	29, // 31: aster.workitem.v1.FilesAPI.PreviewRecordImport:output_type -> aster.workitem.v1.RecordImportPreviewResult
+	28, // 32: aster.workitem.v1.FilesAPI.ApplyRecordImport:output_type -> aster.workitem.v1.RecordImportSession
+	28, // 33: aster.workitem.v1.FilesAPI.CancelRecordImport:output_type -> aster.workitem.v1.RecordImportSession
+	27, // 34: aster.workitem.v1.FilesAPI.DownloadRecordImportErrors:output_type -> google.api.HttpBody
+	30, // 35: aster.workitem.v1.FilesAPI.CreateFileUpload:output_type -> aster.workitem.v1.FileUpload
+	31, // 36: aster.workitem.v1.FilesAPI.CreateFileUploadBatch:output_type -> aster.workitem.v1.FileUploadBatchResult
+	30, // 37: aster.workitem.v1.FilesAPI.GetFileUpload:output_type -> aster.workitem.v1.FileUpload
+	32, // 38: aster.workitem.v1.FilesAPI.CancelFileUpload:output_type -> google.protobuf.Empty
+	33, // 39: aster.workitem.v1.FilesAPI.SignFileUploadParts:output_type -> aster.workitem.v1.SignedFileParts
+	30, // 40: aster.workitem.v1.FilesAPI.CompleteFileUpload:output_type -> aster.workitem.v1.FileUpload
+	34, // 41: aster.workitem.v1.FilesAPI.GetWorkItemAttachmentDownload:output_type -> aster.workitem.v1.WorkItemAttachmentDownload
+	27, // [27:42] is the sub-list for method output_type
+	12, // [12:27] is the sub-list for method input_type
+	12, // [12:12] is the sub-list for extension type_name
+	12, // [12:12] is the sub-list for extension extendee
+	0,  // [0:12] is the sub-list for field type_name
 }
 
 func init() { file_common_workitem_v1_files_proto_init() }
@@ -1446,7 +1514,7 @@ func file_common_workitem_v1_files_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_common_workitem_v1_files_proto_rawDesc), len(file_common_workitem_v1_files_proto_rawDesc)),
-			NumEnums:      4,
+			NumEnums:      5,
 			NumMessages:   16,
 			NumExtensions: 0,
 			NumServices:   1,

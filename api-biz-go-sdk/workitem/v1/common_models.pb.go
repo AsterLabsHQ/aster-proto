@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/workitem/v1/models.proto sha256: ba23289cf9274631b8c3a4ecc981632eea43f71734fdb1425e0545bae0f229b6
+// common/workitem/v1/models.proto sha256: 2ba7c2e2c941ee7228fe73e77cc5f2b5b0cf99baca406ad1a43b436a62d10a29
 // source: api-biz-go-sdk/workitem/v1/common_models.proto
 
 package workitemv1
@@ -310,6 +310,15 @@ const RecordImportSession_STATUS_CANCELED = v1.RecordImportSession_STATUS_CANCEL
 
 var RecordImportSession_StatusKind_name = v1.RecordImportSession_StatusKind_name
 var RecordImportSession_StatusKind_value = v1.RecordImportSession_StatusKind_value
+
+type RecordImportSession_ModeKind = v1.RecordImportSession_ModeKind
+
+const RecordImportSession_MODE_UNSPECIFIED = v1.RecordImportSession_MODE_UNSPECIFIED
+const RecordImportSession_MODE_CREATE = v1.RecordImportSession_MODE_CREATE
+const RecordImportSession_MODE_UPDATE = v1.RecordImportSession_MODE_UPDATE
+
+var RecordImportSession_ModeKind_name = v1.RecordImportSession_ModeKind_name
+var RecordImportSession_ModeKind_value = v1.RecordImportSession_ModeKind_value
 
 type CrossSpaceFieldBindingsRevision = v1.CrossSpaceFieldBindingsRevision
 type FileUploadId = v1.FileUploadId

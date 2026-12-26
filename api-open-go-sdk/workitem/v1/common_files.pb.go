@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/workitem/v1/files.proto sha256: f0a4013081480eddb6cb62a76cb46bd1b7b5f78ef34b7a9474db91d2ef2659ca
+// common/workitem/v1/files.proto sha256: 5f53cc0b2ac0a18895ed581cf115a1d132298d4eb2511f18e6d18d61766bb9c6
 // source: api-open-go-sdk/workitem/v1/common_files.proto
 
 package workitemv1
@@ -49,6 +49,15 @@ const CreateRecordImportRequest_BodyValue_SOURCE_FORMAT_ONES = v1.CreateRecordIm
 
 var CreateRecordImportRequest_BodyValue_SourceFormatKind_name = v1.CreateRecordImportRequest_BodyValue_SourceFormatKind_name
 var CreateRecordImportRequest_BodyValue_SourceFormatKind_value = v1.CreateRecordImportRequest_BodyValue_SourceFormatKind_value
+
+type CreateRecordImportRequest_BodyValue_ModeKind = v1.CreateRecordImportRequest_BodyValue_ModeKind
+
+const CreateRecordImportRequest_BodyValue_MODE_UNSPECIFIED = v1.CreateRecordImportRequest_BodyValue_MODE_UNSPECIFIED
+const CreateRecordImportRequest_BodyValue_MODE_CREATE = v1.CreateRecordImportRequest_BodyValue_MODE_CREATE
+const CreateRecordImportRequest_BodyValue_MODE_UPDATE = v1.CreateRecordImportRequest_BodyValue_MODE_UPDATE
+
+var CreateRecordImportRequest_BodyValue_ModeKind_name = v1.CreateRecordImportRequest_BodyValue_ModeKind_name
+var CreateRecordImportRequest_BodyValue_ModeKind_value = v1.CreateRecordImportRequest_BodyValue_ModeKind_value
 
 type DownloadRecordImportErrorsRequest_FormatKind = v1.DownloadRecordImportErrorsRequest_FormatKind
 

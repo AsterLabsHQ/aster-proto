@@ -7520,6 +7520,8 @@ type NotificationImportResult struct {
 	CreatedRows   *int64                 `protobuf:"varint,3,opt,name=createdRows,proto3,oneof" json:"createdRows,omitempty"`
 	FailedRows    *int64                 `protobuf:"varint,4,opt,name=failedRows,proto3,oneof" json:"failedRows,omitempty"`
 	SkippedRows   *int64                 `protobuf:"varint,5,opt,name=skippedRows,proto3,oneof" json:"skippedRows,omitempty"`
+	UpdatedRows   *int64                 `protobuf:"varint,6,opt,name=updatedRows,proto3,oneof" json:"updatedRows,omitempty"`
+	UnchangedRows *int64                 `protobuf:"varint,7,opt,name=unchangedRows,proto3,oneof" json:"unchangedRows,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -7585,6 +7587,20 @@ func (x *NotificationImportResult) GetFailedRows() int64 {
 func (x *NotificationImportResult) GetSkippedRows() int64 {
 	if x != nil && x.SkippedRows != nil {
 		return *x.SkippedRows
+	}
+	return 0
+}
+
+func (x *NotificationImportResult) GetUpdatedRows() int64 {
+	if x != nil && x.UpdatedRows != nil {
+		return *x.UpdatedRows
+	}
+	return 0
+}
+
+func (x *NotificationImportResult) GetUnchangedRows() int64 {
+	if x != nil && x.UnchangedRows != nil {
+		return *x.UnchangedRows
 	}
 	return 0
 }
@@ -23966,7 +23982,7 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"statusName\x18\x04 \x01(\tH\x01R\n" +
 	"statusName\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x15\n" +
 	"\x13_previousStatusNameB\r\n" +
-	"\v_statusName\"\x9f\x03\n" +
+	"\v_statusName\"\x93\x05\n" +
 	"\x18NotificationImportResult\x12\x1f\n" +
 	"\bfileName\x18\x01 \x01(\tH\x00R\bfileName\x88\x01\x01\x128\n" +
 	"\ttotalRows\x18\x02 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x01\"\r{\"minimum\":0}H\x01R\ttotalRows\x88\x01\x01\x12<\n" +
@@ -23974,13 +23990,17 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"failedRows\x18\x04 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x03\"\r{\"minimum\":0}H\x03R\n" +
 	"failedRows\x88\x01\x01\x12<\n" +
-	"\vskippedRows\x18\x05 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x04\"\r{\"minimum\":0}H\x04R\vskippedRows\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
+	"\vskippedRows\x18\x05 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x04\"\r{\"minimum\":0}H\x04R\vskippedRows\x88\x01\x01\x12e\n" +
+	"\vupdatedRows\x18\x06 \x01(\x03B>\xd2\xf3\x18:\x1a)Present for an import that updates items.\"\r{\"minimum\":0}H\x05R\vupdatedRows\x88\x01\x01\x12i\n" +
+	"\runchangedRows\x18\a \x01(\x03B>\xd2\xf3\x18:\x1a)Present for an import that updates items.\"\r{\"minimum\":0}H\x06R\runchangedRows\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
 	"\t_fileNameB\f\n" +
 	"\n" +
 	"_totalRowsB\x0e\n" +
 	"\f_createdRowsB\r\n" +
 	"\v_failedRowsB\x0e\n" +
-	"\f_skippedRows\"\x8b\x02\n" +
+	"\f_skippedRowsB\x0e\n" +
+	"\f_updatedRowsB\x10\n" +
+	"\x0e_unchangedRows\"\x8b\x02\n" +
 	"\x18NotificationMetricDigest\x12G\n" +
 	"\fscheduledFor\x18\x01 \x01(\tB\x1e\xd2\xf3\x18\x1a\b\x01\"\x16{\"format\":\"date-time\"}H\x00R\fscheduledFor\x88\x01\x01\x12m\n" +
 	"\x06charts\x18\x02 \x03(\v2/.aster.project.v1.NotificationMetricDigestChartB$\xd2\xf3\x18 \b\x02\"\x1c{\"minItems\":1,\"maxItems\":10}R\x06charts:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x0f\n" +
