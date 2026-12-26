@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/v1/models.proto sha256: 5028e84e7163da4e6e916ff9bf9cfdb5a156efc41cc6d2e30523dcefcfe3da62
+// common/v1/models.proto sha256: a80c8914969f34ccfa6332aea9f2974fab2b2fbaf183692ccfeeb289bd4a87c6
 // source: api-open-go-sdk/common/v1/common_models.proto
 
 package commonv1
@@ -336,6 +336,28 @@ const PanoramaMetricQueryInput_OBJECT_WORK_ITEM_TEAM_WORKLOAD = v1.PanoramaMetri
 
 var PanoramaMetricQueryInput_ObjectKind_name = v1.PanoramaMetricQueryInput_ObjectKind_name
 var PanoramaMetricQueryInput_ObjectKind_value = v1.PanoramaMetricQueryInput_ObjectKind_value
+
+type PanoramaMetricDimension_GranularityKind = v1.PanoramaMetricDimension_GranularityKind
+
+const PanoramaMetricDimension_GRANULARITY_UNSPECIFIED = v1.PanoramaMetricDimension_GRANULARITY_UNSPECIFIED
+const PanoramaMetricDimension_GRANULARITY_DAY = v1.PanoramaMetricDimension_GRANULARITY_DAY
+const PanoramaMetricDimension_GRANULARITY_WEEK = v1.PanoramaMetricDimension_GRANULARITY_WEEK
+const PanoramaMetricDimension_GRANULARITY_MONTH = v1.PanoramaMetricDimension_GRANULARITY_MONTH
+const PanoramaMetricDimension_GRANULARITY_QUARTER = v1.PanoramaMetricDimension_GRANULARITY_QUARTER
+
+var PanoramaMetricDimension_GranularityKind_name = v1.PanoramaMetricDimension_GranularityKind_name
+var PanoramaMetricDimension_GranularityKind_value = v1.PanoramaMetricDimension_GranularityKind_value
+
+type PanoramaMetricDimension_PropertyValue_PropertyKind = v1.PanoramaMetricDimension_PropertyValue_PropertyKind
+
+const PanoramaMetricDimension_PropertyValue_PROPERTY_UNSPECIFIED = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_UNSPECIFIED
+const PanoramaMetricDimension_PropertyValue_PROPERTY_CREATED_AT = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_CREATED_AT
+const PanoramaMetricDimension_PropertyValue_PROPERTY_UPDATED_AT = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_UPDATED_AT
+const PanoramaMetricDimension_PropertyValue_PROPERTY_START_DATE = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_START_DATE
+const PanoramaMetricDimension_PropertyValue_PROPERTY_DUE_DATE = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_DUE_DATE
+
+var PanoramaMetricDimension_PropertyValue_PropertyKind_name = v1.PanoramaMetricDimension_PropertyValue_PropertyKind_name
+var PanoramaMetricDimension_PropertyValue_PropertyKind_value = v1.PanoramaMetricDimension_PropertyValue_PropertyKind_value
 
 type PanoramaMetricMeasure_Id2Value_OperationKind = v1.PanoramaMetricMeasure_Id2Value_OperationKind
 
@@ -703,7 +725,6 @@ type RecordTreePageFields = v1.RecordTreePageFields
 type RecordTreeRow = v1.RecordTreeRow
 type WorkItemQuerySnapshot = v1.WorkItemQuerySnapshot
 type RecordQueryItemFields = v1.RecordQueryItemFields
-type RecordMoveReference = v1.RecordMoveReference
 type RecordHierarchyParent = v1.RecordHierarchyParent
 type RecordStatus = v1.RecordStatus
 type NodeScheduleMode = v1.NodeScheduleMode

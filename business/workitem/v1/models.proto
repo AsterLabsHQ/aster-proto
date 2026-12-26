@@ -582,14 +582,7 @@ message RecordSelection {
   optional int64 configRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
   optional string viewRevision = 2 [(aster.common.v1.member) = { alias: "ProjectViewReadRevision" }];
   optional int64 total = 3 [(aster.common.v1.member) = { required: 2 description: "The number of items that match the query, which can be more than were selected." rules: "{\"minimum\":0}" }];
-  repeated RecordSelectionItem items = 4 [(aster.common.v1.member) = { required: 3 description: "The selected items in query order." rules: "{\"maxItems\":5000}" }];
-}
-
-message RecordSelectionItem {
-  option (aster.common.v1.model) = { component: true };
-
-  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
-  optional string revision = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemRevision" }];
+  repeated WorkItemBatchItem items = 4 [(aster.common.v1.member) = { required: 3 description: "The selected items in query order." rules: "{\"maxItems\":5000}" }];
 }
 
 message RecordChangeInput {
@@ -605,7 +598,7 @@ message RecordChangePage {
   optional string cursor = 1 [(aster.common.v1.member) = { required: 1 description: "Where the next call continues." }];
   optional bool hasMore = 2 [(aster.common.v1.member) = { required: 2 description: "There are more changes already. Call again without waiting." }];
   optional int64 configRevision = 3 [(aster.common.v1.member) = { required: 3 alias: "Revision" description: "The current definition of the project. Read the definition again when it differs from the one in use." }];
-  repeated RecordSelectionItem items = 4 [(aster.common.v1.member) = { required: 4 description: "The active items that the caller can read and that changed, each once, in the order of the last change. An unchanged revision means that something other than the fields, status or people changed, such as a comment, a link or the plan." }];
+  repeated WorkItemBatchItem items = 4 [(aster.common.v1.member) = { required: 4 description: "The active items that the caller can read and that changed, each once, in the order of the last change. An unchanged revision means that something other than the fields, status or people changed, such as a comment, a link or the plan." }];
   repeated aster.common.v1.WorkItemId unavailableIds = 5 [(aster.common.v1.member) = { required: 5 description: "Those of the submitted recordIds that are archived, deleted or not readable. The answer does not tell which." rules: "{\"maxItems\":500}" }];
 }
 
@@ -868,7 +861,7 @@ message RecordCapabilityItem {
   optional string code = 2 [(aster.common.v1.member) = { description: "Present as record_not_found when the item does not exist or is not visible." }];
   optional string message = 3;
   repeated ActionKind actions = 4 [(aster.common.v1.member) = { required: 2 description: "What the caller may do with the item. An item with a node workflow never lists transition, because node commands move it." rules: "{\"uniqueItems\":true}" }];
-  repeated string writableFieldIds = 5 [(aster.common.v1.member) = { required: 3 description: "Custom fields that the caller may change on this item, in the order of its type. Empty when update is not listed." }];
+  repeated aster.common.v1.Id writableFieldIds = 5 [(aster.common.v1.member) = { required: 3 description: "Custom fields that the caller may change on this item, in the order of its type. Empty when update is not listed." }];
 }
 
 message RecordTransitionTargetsInput {
@@ -1715,7 +1708,7 @@ message RecordTypeChangeDroppedLink {
 }
 
 message RecordTypeChangePreview {
-  option (aster.common.v1.model) = { component: true };
+  option (aster.common.v1.model) = { component: true rules: "{\"if\":{\"properties\":{\"action\":{\"const\":\"change\"}}},\"then\":{\"required\":[\"previewHash\"]},\"else\":{\"not\":{\"required\":[\"previewHash\"]}}}" };
 
   enum ActionKind {
     ACTION_UNSPECIFIED = 0;
@@ -1723,16 +1716,16 @@ message RecordTypeChangePreview {
     ACTION_BLOCKED = 2 [(aster.common.v1.spelling) = "blocked"];
   }
 
-  optional string previewHash = 1 [(aster.common.v1.member) = { required: 1 description: "Empty when the change is blocked." }];
-  optional ActionKind action = 2 [(aster.common.v1.member) = { required: 2 }];
-  optional string targetWorkflowId = 3 [(aster.common.v1.member) = { required: 3 }];
-  optional string targetStatusId = 4 [(aster.common.v1.member) = { required: 4 }];
-  repeated RecordWorkflowMigrationOption availableWorkflows = 5 [(aster.common.v1.member) = { required: 5 }];
-  repeated aster.common.v1.WorkflowStatus availableStatuses = 6 [(aster.common.v1.member) = { required: 6 }];
-  repeated RecordTypeChangeFieldResult fields = 7 [(aster.common.v1.member) = { required: 7 description: "The custom fields of the item that have a value." }];
-  repeated string missingFieldIds = 8 [(aster.common.v1.member) = { required: 8 description: "Required fields of the target type without a value." alias: "Id" }];
-  repeated RecordTypeChangeDroppedLink droppedLinks = 9 [(aster.common.v1.member) = { required: 9 description: "Links that the target type has no equivalent relation for." }];
-  repeated aster.common.v1.ConfigurationIssue issues = 10 [(aster.common.v1.member) = { required: 10 description: "Why the change is blocked." }];
+  optional string previewHash = 1 [(aster.common.v1.member) = { description: "Required to commit the change. Absent when the change is blocked." rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
+  optional ActionKind action = 2 [(aster.common.v1.member) = { required: 1 }];
+  optional string targetWorkflowId = 3 [(aster.common.v1.member) = { required: 2 }];
+  optional string targetStatusId = 4 [(aster.common.v1.member) = { required: 3 }];
+  repeated RecordWorkflowMigrationOption availableWorkflows = 5 [(aster.common.v1.member) = { required: 4 }];
+  repeated aster.common.v1.WorkflowStatus availableStatuses = 6 [(aster.common.v1.member) = { required: 5 }];
+  repeated RecordTypeChangeFieldResult fields = 7 [(aster.common.v1.member) = { required: 6 description: "The custom fields of the item that have a value." }];
+  repeated aster.common.v1.Id missingFieldIds = 8 [(aster.common.v1.member) = { required: 7 description: "Required fields of the target type without a value." }];
+  repeated RecordTypeChangeDroppedLink droppedLinks = 9 [(aster.common.v1.member) = { required: 8 description: "Links that the target type has no equivalent relation for." }];
+  repeated aster.common.v1.ConfigurationIssue issues = 10 [(aster.common.v1.member) = { required: 9 description: "Why the change is blocked." }];
 }
 
 message RecordTerminationInput {
@@ -1962,18 +1955,18 @@ message RecordMoveStaysBehind {
 }
 
 message RecordMovePreview {
-  option (aster.common.v1.model) = { component: true };
+  option (aster.common.v1.model) = { component: true rules: "{\"if\":{\"properties\":{\"canMove\":{\"const\":true}}},\"then\":{\"required\":[\"previewHash\"]},\"else\":{\"not\":{\"required\":[\"previewHash\"]}}}" };
 
-  optional string previewHash = 1 [(aster.common.v1.member) = { required: 1 description: "Digest of the preview, including selected comments and counts. Check canMove before using it." }];
-  optional bool canMove = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string previewHash = 1 [(aster.common.v1.member) = { description: "Required to move the item. Absent when the move is blocked." rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
+  optional bool canMove = 2 [(aster.common.v1.member) = { required: 1 }];
   RecordMoveTargetType targetType = 3 [(aster.common.v1.member) = { description: "Absent when no type fits." }];
-  repeated RecordTypeChangeFieldResult mappedFields = 4 [(aster.common.v1.member) = { required: 3 description: "The custom fields of the item that have a value." }];
-  repeated string droppedFieldIds = 5 [(aster.common.v1.member) = { required: 4 description: "Source fields whose value is not carried over." alias: "Id" }];
-  repeated RecordMoveDroppedOption droppedOptions = 6 [(aster.common.v1.member) = { required: 5 description: "Selected options without an equivalent." }];
-  repeated string missingFieldIds = 7 [(aster.common.v1.member) = { required: 6 description: "Required target fields without a value. The move is blocked until they are mapped." alias: "Id" }];
-  repeated string droppedMemberIds = 8 [(aster.common.v1.member) = { required: 7 description: "Members in values who are not in the target project." alias: "Id" }];
-  RecordMoveStaysBehind staysBehind = 9 [(aster.common.v1.member) = { required: 8 description: "What only the original keeps." }];
-  repeated aster.common.v1.ConfigurationIssue blockers = 10 [(aster.common.v1.member) = { required: 9 description: "Why the move is blocked." }];
+  repeated RecordTypeChangeFieldResult mappedFields = 4 [(aster.common.v1.member) = { required: 2 description: "The custom fields of the item that have a value." }];
+  repeated string droppedFieldIds = 5 [(aster.common.v1.member) = { required: 3 description: "Source fields whose value is not carried over." alias: "Id" }];
+  repeated RecordMoveDroppedOption droppedOptions = 6 [(aster.common.v1.member) = { required: 4 description: "Selected options without an equivalent." }];
+  repeated string missingFieldIds = 7 [(aster.common.v1.member) = { required: 5 description: "Required target fields without a value. The move is blocked until they are mapped." alias: "Id" }];
+  repeated string droppedMemberIds = 8 [(aster.common.v1.member) = { required: 6 description: "Members in values who are not in the target project." alias: "Id" }];
+  RecordMoveStaysBehind staysBehind = 9 [(aster.common.v1.member) = { required: 7 description: "What only the original keeps." }];
+  repeated aster.common.v1.ConfigurationIssue blockers = 10 [(aster.common.v1.member) = { required: 8 description: "Why the move is blocked." }];
 }
 
 message RecordPresetSummary {

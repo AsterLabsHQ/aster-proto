@@ -694,12 +694,19 @@ message SignInConnection {
 message IdentityConnection {
   option (aster.common.v1.model) = { component: true };
 
+  enum StatusKind {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_DRAFT = 1 [(aster.common.v1.spelling) = "draft"];
+    STATUS_ACTIVE = 2 [(aster.common.v1.spelling) = "active"];
+    STATUS_DISABLED = 3 [(aster.common.v1.spelling) = "disabled"];
+  }
+
   optional string id = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
   optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
   optional string issuer = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"uri\"}" }];
   optional string clientId = 4 [(aster.common.v1.member) = { required: 4 }];
   optional bool hasSecret = 5 [(aster.common.v1.member) = { required: 5 }];
-  optional string status = 6 [(aster.common.v1.member) = { required: 6 rules: "{\"enum\":[\"draft\",\"active\",\"disabled\"]}" }];
+  optional StatusKind status = 6 [(aster.common.v1.member) = { required: 6 }];
   optional bool tested = 7 [(aster.common.v1.member) = { required: 7 description: "Whether an owner signed in with the present configuration." }];
   optional int64 revision = 8 [(aster.common.v1.member) = { required: 8 rules: "{\"minimum\":1}" }];
   optional string createdAt = 9 [(aster.common.v1.member) = { required: 9 rules: "{\"format\":\"date-time\"}" }];
@@ -710,13 +717,19 @@ message IdentityConnection {
 message SignInPolicy {
   option (aster.common.v1.model) = { component: true };
 
+  enum JoinModeKind {
+    JOIN_MODE_UNSPECIFIED = 0;
+    JOIN_MODE_INVITE_ONLY = 1 [(aster.common.v1.spelling) = "invite_only"];
+    JOIN_MODE_SSO = 2 [(aster.common.v1.spelling) = "sso"];
+  }
+
   optional bool passwordEnabled = 1 [(aster.common.v1.member) = { required: 1 description: "Whether members can sign in with a password. Owners always can, unless ssoRequired is true." }];
-  optional string joinMode = 2 [(aster.common.v1.member) = { required: 2 description: "sso creates a member for a person who is new to the organization. invite_only refuses them." rules: "{\"enum\":[\"invite_only\",\"sso\"]}" }];
+  optional JoinModeKind joinMode = 2 [(aster.common.v1.member) = { required: 2 description: "sso creates a member for a person who is new to the organization. invite_only refuses them." }];
   optional int64 sessionHours = 3 [(aster.common.v1.member) = { required: 3 description: "The hours after which a member has to sign in again. A change applies to open sessions at their next renewal." rules: "{\"minimum\":1,\"maximum\":720}" }];
   optional int64 revision = 4 [(aster.common.v1.member) = { required: 4 description: "0 until the policy was saved for the first time." rules: "{\"minimum\":0}" }];
   optional bool ssoRequired = 5 [(aster.common.v1.member) = { required: 5 description: "Members can only enter through a sign-in service of the organization. Turning it on ends all other sessions." }];
-  repeated string emergencyMemberIds = 6 [(aster.common.v1.member) = { required: 6 description: "Owners with a personal account who can still enter with their password and an e-mail code." rules: "{\"maxItems\":100,\"uniqueItems\":true}" alias: "Id" }];
-  optional int64 tokenMaxDays = 7 [(aster.common.v1.member) = { required: 7 description: "Longest life of a personal access token in days, also for present tokens. null means no limit." nullable: true rules: "{\"minimum\":1,\"maximum\":365}" }];
+  repeated aster.common.v1.Id emergencyMemberIds = 6 [(aster.common.v1.member) = { required: 6 description: "Owners with a personal account who can still enter with their password and an e-mail code." rules: "{\"maxItems\":100,\"uniqueItems\":true}" }];
+  optional int64 tokenMaxDays = 7 [(aster.common.v1.member) = { required: 7 description: "Maximum age in days of personal and agent access tokens, measured from creation. The current limit applies at each use, including to existing tokens with no expiration date. null removes this limit. A token's own expiration still applies." nullable: true rules: "{\"minimum\":1,\"maximum\":365}" }];
 }
 
 message ConnectionStart {
@@ -737,7 +750,13 @@ message VerificationChallenge {
 message AccountContact {
   option (aster.common.v1.model) = { component: true };
 
-  optional string kind = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"enum\":[\"email\",\"phone\"]}" }];
+  enum KindKind {
+    KIND_UNSPECIFIED = 0;
+    KIND_EMAIL = 1 [(aster.common.v1.spelling) = "email"];
+    KIND_PHONE = 2 [(aster.common.v1.spelling) = "phone"];
+  }
+
+  optional KindKind kind = 1 [(aster.common.v1.member) = { required: 1 }];
   optional string value = 2 [(aster.common.v1.member) = { required: 2 }];
   optional string verifiedAt = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"date-time\"}" }];
 }
@@ -745,13 +764,30 @@ message AccountContact {
 message InvitationRoleGrant {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"spaceId\"]},{\"required\":[\"projectId\"]}]}" };
 
+  enum RoleKind {
+    ROLE_UNSPECIFIED = 0;
+    ROLE_ADMIN = 1 [(aster.common.v1.spelling) = "admin"];
+    ROLE_MEMBER = 2 [(aster.common.v1.spelling) = "member"];
+    ROLE_EDITOR = 3 [(aster.common.v1.spelling) = "editor"];
+    ROLE_VIEWER = 4 [(aster.common.v1.spelling) = "viewer"];
+  }
+
   optional string spaceId = 1 [(aster.common.v1.member) = { alias: "Id" }];
   optional string projectId = 2 [(aster.common.v1.member) = { alias: "Id" }];
-  optional string role = 3 [(aster.common.v1.member) = { required: 1 description: "admin or member in a space; admin, editor or viewer in a project." rules: "{\"enum\":[\"admin\",\"member\",\"editor\",\"viewer\"]}" }];
+  optional RoleKind role = 3 [(aster.common.v1.member) = { required: 1 description: "Spaces allow admin or member. Projects allow admin, editor or viewer." }];
 }
 
 message TenantInvitation {
   option (aster.common.v1.model) = { component: true };
+
+  enum StatusKind {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_PENDING = 1 [(aster.common.v1.spelling) = "pending"];
+    STATUS_EXPIRED = 2 [(aster.common.v1.spelling) = "expired"];
+    STATUS_ACCEPTED = 3 [(aster.common.v1.spelling) = "accepted"];
+    STATUS_DECLINED = 4 [(aster.common.v1.spelling) = "declined"];
+    STATUS_REVOKED = 5 [(aster.common.v1.spelling) = "revoked"];
+  }
 
   message InvitedByValue {
     optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
@@ -762,7 +798,7 @@ message TenantInvitation {
   optional string target = 2 [(aster.common.v1.member) = { required: 2 }];
   repeated InvitationRoleGrant roleGrants = 3 [(aster.common.v1.member) = { required: 3 }];
   InvitedByValue invitedBy = 4 [(aster.common.v1.member) = { required: 4 }];
-  optional string status = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"enum\":[\"pending\",\"expired\",\"accepted\",\"declined\",\"revoked\"]}" }];
+  optional StatusKind status = 5 [(aster.common.v1.member) = { required: 5 }];
   optional string createdAt = 6 [(aster.common.v1.member) = { required: 6 rules: "{\"format\":\"date-time\"}" }];
   optional string expiresAt = 7 [(aster.common.v1.member) = { required: 7 rules: "{\"format\":\"date-time\"}" }];
 }
@@ -803,9 +839,22 @@ message AcceptedInvitation {
 message PlatformSettings {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
 
+  enum OrganizationCreationKind {
+    ORGANIZATION_CREATION_UNSPECIFIED = 0;
+    ORGANIZATION_CREATION_ANY_ACCOUNT = 1 [(aster.common.v1.spelling) = "any_account"];
+    ORGANIZATION_CREATION_PLATFORM_ADMIN = 2 [(aster.common.v1.spelling) = "platform_admin"];
+  }
+
+  enum MethodKind {
+    METHOD_UNSPECIFIED = 0;
+    METHOD_PASSWORD = 1 [(aster.common.v1.spelling) = "password"];
+    METHOD_CODE = 2 [(aster.common.v1.spelling) = "code"];
+    METHOD_SSO = 3 [(aster.common.v1.spelling) = "sso"];
+  }
+
   optional bool registrationOpen = 1 [(aster.common.v1.member) = { required: 1 description: "Whether anyone can register. People with an open invitation always can." }];
-  optional string organizationCreation = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"enum\":[\"any_account\",\"platform_admin\"]}" }];
-  repeated string allowedMethods = 3 [(aster.common.v1.member) = { required: 3 description: "password, code or both must stay, so that the account center can be reached." rules: "{\"minItems\":1,\"maxItems\":3,\"uniqueItems\":true}" item_rules: "{\"enum\":[\"password\",\"code\",\"sso\"]}" }];
+  optional OrganizationCreationKind organizationCreation = 2 [(aster.common.v1.member) = { required: 2 }];
+  repeated MethodKind allowedMethods = 3 [(aster.common.v1.member) = { required: 3 description: "password, code or both must stay, so that the account center can be reached." rules: "{\"minItems\":1,\"maxItems\":3,\"uniqueItems\":true}" }];
   optional int64 revision = 4 [(aster.common.v1.member) = { required: 4 description: "0 stands for the defaults of the deployment. An update names the revision that it replaces." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
 }
 

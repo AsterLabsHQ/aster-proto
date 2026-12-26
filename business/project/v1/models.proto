@@ -700,7 +700,7 @@ message MemberNotificationPreferences {
 
   optional int64 revision = 1 [(aster.common.v1.member) = { required: 1 description: "0 before the first change." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
   repeated MutableNotificationKind mutedKinds = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"uniqueItems\":true}" }];
-  repeated string mutedProjectIds = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"maxItems\":200,\"uniqueItems\":true}" alias: "Id" }];
+  repeated aster.common.v1.Id mutedProjectIds = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"maxItems\":200,\"uniqueItems\":true}" }];
   optional EmailNotificationPreferences email = 4 [(aster.common.v1.member) = { required: 4 }];
 }
 
@@ -709,7 +709,7 @@ message UpdateMemberNotificationPreferences {
 
   optional int64 expectedRevision = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
   repeated MutableNotificationKind mutedKinds = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"uniqueItems\":true}" }];
-  repeated string mutedProjectIds = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"maxItems\":200,\"uniqueItems\":true}" alias: "Id" }];
+  repeated aster.common.v1.Id mutedProjectIds = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"maxItems\":200,\"uniqueItems\":true}" }];
   optional UpdateEmailNotificationPreferences email = 4 [(aster.common.v1.member) = { description: "An absent object keeps the stored settings." }];
 }
 
@@ -1164,82 +1164,11 @@ message SpaceAuditPage {
   optional string nextCursor = 2 [(aster.common.v1.member) = { rules: "{\"minLength\":1,\"maxLength\":512}" }];
 }
 
-message SpaceAuditDetails {
-  option (aster.common.v1.model) = { component: true description: "What the event of this type recorded. Older and unknown events can have no properties. Later versions can add some." };
-
-  enum ActionKind {
-    ACTION_UNSPECIFIED = 0;
-    ACTION_ADDED = 1 [(aster.common.v1.spelling) = "added"];
-    ACTION_REMOVED = 2 [(aster.common.v1.spelling) = "removed"];
-    ACTION_ROLE_CHANGED = 3 [(aster.common.v1.spelling) = "role_changed"];
-  }
-
-  enum RoleKind {
-    ROLE_UNSPECIFIED = 0;
-    ROLE_ADMIN = 1 [(aster.common.v1.spelling) = "admin"];
-    ROLE_MEMBER = 2 [(aster.common.v1.spelling) = "member"];
-  }
-
-  enum StatusKind {
-    STATUS_UNSPECIFIED = 0;
-    STATUS_PENDING = 1 [(aster.common.v1.spelling) = "pending"];
-    STATUS_SUPERSEDED = 2 [(aster.common.v1.spelling) = "superseded"];
-    STATUS_APPROVED = 3 [(aster.common.v1.spelling) = "approved"];
-    STATUS_REJECTED = 4 [(aster.common.v1.spelling) = "rejected"];
-  }
-
-  enum OwnerKindKind {
-    OWNER_KIND_UNSPECIFIED = 0;
-    OWNER_KIND_PANORAMA_VIEW = 1 [(aster.common.v1.spelling) = "panorama_view"];
-    OWNER_KIND_METRIC_BOARD = 2 [(aster.common.v1.spelling) = "metric_board"];
-  }
-
-  SpaceAuditSnapshot before = 1 [(aster.common.v1.member) = { description: "space.settings_updated, space.user_group_updated, space.system_department_grants_updated and space.access_policy_updated." }];
-  SpaceAuditSnapshot after = 2 [(aster.common.v1.member) = { description: "Like before, and also space.user_group_created." }];
-  repeated string changedFields = 3 [(aster.common.v1.member) = { description: "space.settings_updated: name, iconKey, baseTimeZone or showLateNodes." }];
-  optional string memberId = 4 [(aster.common.v1.member) = { description: "space.membership_updated." alias: "Id" }];
-  optional ActionKind action = 5 [(aster.common.v1.member) = { description: "space.membership_updated." }];
-  optional RoleKind role = 6 [(aster.common.v1.member) = { description: "space.membership_updated. Missing when the member was removed." }];
-  optional RoleKind previousRole = 7 [(aster.common.v1.member) = { description: "space.membership_updated. Missing when the member was added." }];
-  optional StatusKind status = 8 [(aster.common.v1.member) = { description: "space.access_request_submitted, space.access_request_superseded and space.access_request_decided." }];
-  optional string spaceId = 9 [(aster.common.v1.member) = { description: "space.deleted and space.restored." alias: "Id" }];
-  optional string projectId = 10 [(aster.common.v1.member) = { description: "space.project_deleted and space.project_restored." alias: "Id" }];
-  optional string templateId = 11 [(aster.common.v1.member) = { description: "Events of project templates." alias: "Id" }];
-  optional int64 templateRevision = 12 [(aster.common.v1.member) = { description: "space.project_template_published." }];
-  optional int64 draftRevision = 13 [(aster.common.v1.member) = { description: "space.project_template_draft_derived, space.project_template_published and space.project_template_components_imported." }];
-  optional int64 lifecycleRevision = 14 [(aster.common.v1.member) = { description: "Events that delete or restore something with a recycle bin of its own." }];
-  optional string viewId = 15 [(aster.common.v1.member) = { description: "Events of panorama views." alias: "Id" }];
-  optional string boardId = 16 [(aster.common.v1.member) = { description: "Events of metric boards." alias: "Id" }];
-  optional string chartId = 17 [(aster.common.v1.member) = { description: "Events of metric charts." alias: "Id" }];
-  optional OwnerKindKind ownerKind = 18 [(aster.common.v1.member) = { description: "Events of metric charts: where the chart is." }];
-  optional string ownerId = 19 [(aster.common.v1.member) = { description: "The view or board of ownerKind." alias: "Id" }];
-  optional int64 revision = 20 [(aster.common.v1.member) = { description: "The revision after the event." }];
-  optional bool enabled = 21 [(aster.common.v1.member) = { description: "Events of notification channels." }];
-}
-
-message SpaceAuditSnapshot {
-  option (aster.common.v1.model) = { component: true description: "The settings, user group, department grants or access policy, with the properties of that resource." };
-
-  optional string id = 1 [(aster.common.v1.member) = { description: "User group." alias: "Id" }];
-  optional string spaceId = 2 [(aster.common.v1.member) = { description: "Settings and user group." alias: "Id" }];
-  optional string name = 3 [(aster.common.v1.member) = { description: "Settings and user group." }];
-  optional string iconKey = 4 [(aster.common.v1.member) = { description: "Settings. Empty for the default icon." }];
-  optional string baseTimeZone = 5 [(aster.common.v1.member) = { description: "Settings." }];
-  optional bool showLateNodes = 6 [(aster.common.v1.member) = { description: "Settings." }];
-  optional bool active = 7 [(aster.common.v1.member) = { description: "User group." }];
-  optional int64 revision = 8;
-  repeated string memberIds = 9 [(aster.common.v1.member) = { description: "User group." }];
-  repeated string departmentIds = 10 [(aster.common.v1.member) = { description: "User group." }];
-  repeated string adminDepartmentIds = 11 [(aster.common.v1.member) = { description: "Department grants." }];
-  repeated string memberDepartmentIds = 12 [(aster.common.v1.member) = { description: "Department grants." }];
-  repeated string approverMemberIds = 13 [(aster.common.v1.member) = { description: "Access policy." }];
-}
-
 message SpaceAuditDetail {
   option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"unevaluatedProperties\":false}" };
 
   message Fields2Value {
-    SpaceAuditDetails details = 1 [(aster.common.v1.member) = { required: 1 }];
+    map<string, google.protobuf.Value> details = 1 [(aster.common.v1.member) = { required: 1 description: "Approved metadata varies by event. Older or unknown events may return an empty object. Settings changes list changedFields. The before and after snapshots can include revision and settings (spaceId, name, iconKey, baseTimeZone, showLateNodes), user group fields (id, spaceId, name, active, memberIds, departmentIds), department grants (adminDepartmentIds, memberDepartmentIds) or access policy (approverMemberIds). Grants and policy changes also report revision. Membership changes report memberId, action, previousRole and role when applicable. Access requests report status. Template events can include templateId, draftRevision and templateRevision. Deletion and restoration of a space, project or template report lifecycleRevision and the corresponding spaceId, projectId or templateId. Panorama views, metric boards and charts report revision with viewId, boardId or chartId. Charts also identify ownerKind and ownerId. Notification channels report enabled." open_object: true rules: "{\"additionalProperties\":true}" }];
   }
 
   SpaceAuditEntry spaceAuditEntry = 1 [(aster.common.v1.member) = { all_of: 1 }];
@@ -1500,68 +1429,68 @@ message AutomationConditionMatch {
   optional ValueKind value = 1;
 }
 
-message AutomationCondition {
-  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]}],\"not\":{\"required\":[\"equals\",\"value\"]},\"if\":{\"required\":[\"operator\"],\"properties\":{\"operator\":{\"enum\":[\"is_empty\",\"is_set\"]}}},\"then\":{\"properties\":{\"equals\":false,\"value\":false}},\"else\":{\"anyOf\":[{\"required\":[\"equals\"]},{\"required\":[\"value\"]}]}}" };
-
-  enum PropertyKind {
-    PROPERTY_UNSPECIFIED = 0;
-    PROPERTY_STATUS = 1 [(aster.common.v1.spelling) = "status"];
-    PROPERTY_ASSIGNEE = 2 [(aster.common.v1.spelling) = "assignee"];
-    PROPERTY_TYPE = 3 [(aster.common.v1.spelling) = "type"];
-    PROPERTY_DUE_DATE = 4 [(aster.common.v1.spelling) = "due_date"];
-  }
-
-  enum OperatorKind {
-    OPERATOR_UNSPECIFIED = 0;
-    OPERATOR_EQ = 1 [(aster.common.v1.spelling) = "eq"];
-    OPERATOR_NE = 2 [(aster.common.v1.spelling) = "ne"];
-    OPERATOR_GT = 3 [(aster.common.v1.spelling) = "gt"];
-    OPERATOR_LT = 4 [(aster.common.v1.spelling) = "lt"];
-    OPERATOR_CONTAINS = 5 [(aster.common.v1.spelling) = "contains"];
-    OPERATOR_ANY_OF = 6 [(aster.common.v1.spelling) = "any_of"];
-    OPERATOR_NONE_OF = 7 [(aster.common.v1.spelling) = "none_of"];
-    OPERATOR_IS_EMPTY = 8 [(aster.common.v1.spelling) = "is_empty"];
-    OPERATOR_IS_SET = 9 [(aster.common.v1.spelling) = "is_set"];
-  }
-
-  message EqualsValue {
-    option (aster.common.v1.model) = { layout: TYPE_SET };
-
-    oneof variant {
-      bool boolean = 1;
-      double number = 2;
-      string string = 3;
-    }
-  }
-
-  message ValueValue {
-    option (aster.common.v1.model) = { layout: ONE_OF };
-
-    message ArrayValue {
-      option (aster.common.v1.model) = { layout: VALUE };
-
-      repeated string value = 1 [(aster.common.v1.member) = { item_rules: "{\"minLength\":1,\"maxLength\":128}" rules: "{\"minItems\":1,\"maxItems\":50}" }];
-    }
-
-    oneof variant {
-      string string = 1 [(aster.common.v1.member) = { rules: "{\"maxLength\":1000}" }];
-      bool boolean = 2;
-      double number = 3;
-      ArrayValue array = 4;
-    }
-  }
-
-  optional string fieldId = 1 [(aster.common.v1.member) = { alias: "Id" }];
-  optional PropertyKind property = 2 [(aster.common.v1.member) = { description: "A built-in property in place of fieldId. Values are status IDs, member IDs, type IDs and a calendar date. assignee supports any_of, none_of, is_empty and is_set." }];
-  optional OperatorKind operator = 3 [(aster.common.v1.member) = { description: "Named as in RecordQueryFilter. gt and lt compare numbers, percentages and calendar dates. contains searches a text without regard to case. any_of and none_of take a list of IDs. Missing values match neither eq nor ne, and they match none_of." rules: "{\"default\":\"eq\"}" }];
-  EqualsValue equals = 4 [(aster.common.v1.member) = { description: "The value for eq. Responses always use it for eq." }];
-  ValueValue value = 5 [(aster.common.v1.member) = { description: "The value for the other operators. Accepted for eq as well." }];
-}
-
 message AutomationConditions {
   option (aster.common.v1.model) = { component: true description: "Compared with the work item values at execution time. All conditions must match unless conditionMatch is any." layout: VALUE };
 
-  repeated AutomationCondition value = 1 [(aster.common.v1.member) = { rules: "{\"maxItems\":20}" }];
+  message ValueItemValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]}],\"not\":{\"required\":[\"equals\",\"value\"]},\"if\":{\"required\":[\"operator\"],\"properties\":{\"operator\":{\"enum\":[\"is_empty\",\"is_set\"]}}},\"then\":{\"properties\":{\"equals\":false,\"value\":false}},\"else\":{\"anyOf\":[{\"required\":[\"equals\"]},{\"required\":[\"value\"]}]}}" };
+
+    enum PropertyKind {
+      PROPERTY_UNSPECIFIED = 0;
+      PROPERTY_STATUS = 1 [(aster.common.v1.spelling) = "status"];
+      PROPERTY_ASSIGNEE = 2 [(aster.common.v1.spelling) = "assignee"];
+      PROPERTY_TYPE = 3 [(aster.common.v1.spelling) = "type"];
+      PROPERTY_DUE_DATE = 4 [(aster.common.v1.spelling) = "due_date"];
+    }
+
+    enum OperatorKind {
+      OPERATOR_UNSPECIFIED = 0;
+      OPERATOR_EQ = 1 [(aster.common.v1.spelling) = "eq"];
+      OPERATOR_NE = 2 [(aster.common.v1.spelling) = "ne"];
+      OPERATOR_GT = 3 [(aster.common.v1.spelling) = "gt"];
+      OPERATOR_LT = 4 [(aster.common.v1.spelling) = "lt"];
+      OPERATOR_CONTAINS = 5 [(aster.common.v1.spelling) = "contains"];
+      OPERATOR_ANY_OF = 6 [(aster.common.v1.spelling) = "any_of"];
+      OPERATOR_NONE_OF = 7 [(aster.common.v1.spelling) = "none_of"];
+      OPERATOR_IS_EMPTY = 8 [(aster.common.v1.spelling) = "is_empty"];
+      OPERATOR_IS_SET = 9 [(aster.common.v1.spelling) = "is_set"];
+    }
+
+    message EqualsValue {
+      option (aster.common.v1.model) = { layout: TYPE_SET };
+
+      oneof variant {
+        bool boolean = 1;
+        double number = 2;
+        string string = 3;
+      }
+    }
+
+    message ValueValue {
+      option (aster.common.v1.model) = { layout: ONE_OF };
+
+      message ArrayValue {
+        option (aster.common.v1.model) = { layout: VALUE };
+
+        repeated string value = 1 [(aster.common.v1.member) = { item_rules: "{\"minLength\":1,\"maxLength\":128}" rules: "{\"minItems\":1,\"maxItems\":50}" }];
+      }
+
+      oneof variant {
+        string string = 1 [(aster.common.v1.member) = { rules: "{\"maxLength\":1000}" }];
+        bool boolean = 2;
+        double number = 3;
+        ArrayValue array = 4;
+      }
+    }
+
+    optional string fieldId = 1 [(aster.common.v1.member) = { alias: "Id" }];
+    EqualsValue equals = 2 [(aster.common.v1.member) = { description: "The value for eq. Responses always use it for eq." }];
+    optional OperatorKind operator = 3 [(aster.common.v1.member) = { description: "Named as in RecordQueryFilter. gt and lt compare numbers, percentages and calendar dates. contains searches a text without regard to case. any_of and none_of take a list of IDs or, for tags, up to 20 tag labels. Missing values match neither eq nor ne, and they match none_of." rules: "{\"default\":\"eq\"}" }];
+    optional PropertyKind property = 4 [(aster.common.v1.member) = { description: "A built-in property in place of fieldId. Values are status IDs, member IDs, type IDs and a calendar date. assignee supports any_of, none_of, is_empty and is_set." }];
+    ValueValue value = 5 [(aster.common.v1.member) = { description: "The value for the other operators. Accepted for eq as well." }];
+  }
+
+  repeated ValueItemValue value = 1 [(aster.common.v1.member) = { rules: "{\"maxItems\":20}" }];
 }
 
 message AutomationAction {
