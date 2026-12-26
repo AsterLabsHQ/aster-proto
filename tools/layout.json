@@ -214,7 +214,8 @@
       "PermissionGroupSummariesPayload",
       "OAuthErrorPayload",
       "ViewQuickFilter",
-      "BoardSwimlaneBy"
+      "BoardSwimlaneBy",
+      "ViewGroupBy"
     ]
   },
   "api/identity/v1/models.proto": {

@@ -123,6 +123,7 @@ message SavedViewWritableFields {
   repeated aster.common.v1.RecordQueryFieldSort fieldSorts = 18 [(aster.common.v1.member) = { description: "Saved ordering for list and board views, not combined with formulaSort. An explicit sort, formulaSort or fieldSorts in a query or query export takes precedence. Tree and schedule queries keep their own order." rules: "{\"minItems\":1,\"maxItems\":3}" }];
   repeated aster.common.v1.ViewQuickFilter quickFilters = 19 [(aster.common.v1.member) = { description: "Named filters that readers of the view switch on and off. A filter on fields that the caller cannot read is left out." rules: "{\"maxItems\":10}" }];
   ProjectBoardViewSettings board = 20 [(aster.common.v1.member) = { description: "Omission on update preserves the saved settings, even with replaceCriteria. Supply the complete object to replace them or {} to clear them. Changing a shared board requires a direct project administrator. Set replaceCriteria to true for an administrator-only audience or when editing your own private board as a non-administrator." }];
+  aster.common.v1.ViewGroupBy groupBy = 21 [(aster.common.v1.member) = { description: "What the client groups by when the view opens, for list and board views. Pass it to groupRecords. A field has the kind select, multi_select, member, multi_member, boolean or tags. Not combined with groupFieldId. A board with lanes or limits groups by status only. Omission on update follows the rules of groupFieldId." }];
 }
 
 message ProjectBoardViewSettings {
@@ -276,6 +277,7 @@ message SavedViewMetadata {
   repeated aster.common.v1.RecordQueryFieldSort fieldSorts = 25;
   repeated aster.common.v1.ViewQuickFilter quickFilters = 26 [(aster.common.v1.member) = { description: "Named filters available to this reader. Conditions on unreadable fields, types or sprints are removed. Filters with no remaining conditions are omitted. Pass the IDs of the selected filters in quickFilterIds." rules: "{\"maxItems\":10}" }];
   ProjectBoardViewSettings board = 27 [(aster.common.v1.member) = { description: "A lane based on an unreadable field is omitted. For an all-types board, non-administrators only see limits for statuses in their visible workflows. Pass board.swimlaneBy to groupRecords to request the lanes and query.viewId to get the column warnings." }];
+  aster.common.v1.ViewGroupBy groupBy = 28 [(aster.common.v1.member) = { description: "Omitted if the caller cannot read the field." }];
 }
 
 message ViewAccessMode {

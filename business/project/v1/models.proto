@@ -2741,6 +2741,7 @@ message ProjectTemplateSharedView {
   aster.common.v1.BusinessLineFilter businessLineFilter = 17 [(aster.common.v1.member) = { description: "Portable condition evaluated in the destination project's space. Source line IDs cannot be carried in a template." rules: "{\"not\":{\"required\":[\"lineIds\"],\"properties\":{\"lineIds\":{\"minItems\":1}}}}" }];
   repeated aster.common.v1.RecordQueryFieldSort fieldSorts = 18 [(aster.common.v1.member) = { description: "Shared ordering for list and board views, not combined with formulaSort." rules: "{\"minItems\":1,\"maxItems\":3}" }];
   repeated aster.common.v1.ViewQuickFilter quickFilters = 19 [(aster.common.v1.member) = { description: "Named filters that readers of the view switch on and off." rules: "{\"maxItems\":10}" }];
+  aster.common.v1.ViewGroupBy groupBy = 20;
 }
 
 message SaveProjectTemplateDraft {
