@@ -150,7 +150,7 @@ message OrganizationDepartmentOption {
 }
 
 message MemberNotification {
-  option (aster.common.v1.model) = { component: true layout: ONE_OF rules: "{\"discriminator\":{\"propertyName\":\"kind\",\"mapping\":{\"space_access_review\":\"#/components/schemas/MemberSpaceAccessNotification\",\"space_access_result\":\"#/components/schemas/MemberSpaceAccessNotification\",\"automation_work_item\":\"#/components/schemas/MemberAutomationWorkItemNotification\",\"followed_work_item\":\"#/components/schemas/MemberFollowedWorkItemNotification\",\"comment_mention\":\"#/components/schemas/MemberCommentMentionNotification\",\"comment_reply\":\"#/components/schemas/MemberCommentReplyNotification\",\"review_issue\":\"#/components/schemas/MemberReviewIssueNotification\",\"metric_digest\":\"#/components/schemas/MemberMetricDigestNotification\",\"record_import_completed\":\"#/components/schemas/MemberRecordImportNotification\",\"node_consent_revoked\":\"#/components/schemas/MemberNodeConsentRevokedNotification\",\"agent_question\":\"#/components/schemas/MemberAgentNotification\",\"agent_completed\":\"#/components/schemas/MemberAgentNotification\",\"agent_failed\":\"#/components/schemas/MemberAgentNotification\",\"work_item_assigned\":\"#/components/schemas/MemberWorkItemAssignedNotification\",\"work_item_node_assigned\":\"#/components/schemas/MemberWorkItemNodeAssignedNotification\",\"work_item_due\":\"#/components/schemas/MemberWorkItemDueNotification\"}}}" };
+  option (aster.common.v1.model) = { component: true layout: ONE_OF rules: "{\"discriminator\":{\"propertyName\":\"kind\",\"mapping\":{\"space_access_review\":\"#/components/schemas/MemberSpaceAccessNotification\",\"space_access_result\":\"#/components/schemas/MemberSpaceAccessNotification\",\"project_access_review\":\"#/components/schemas/MemberProjectAccessNotification\",\"project_access_result\":\"#/components/schemas/MemberProjectAccessNotification\",\"automation_work_item\":\"#/components/schemas/MemberAutomationWorkItemNotification\",\"followed_work_item\":\"#/components/schemas/MemberFollowedWorkItemNotification\",\"comment_mention\":\"#/components/schemas/MemberCommentMentionNotification\",\"comment_reply\":\"#/components/schemas/MemberCommentReplyNotification\",\"review_issue\":\"#/components/schemas/MemberReviewIssueNotification\",\"metric_digest\":\"#/components/schemas/MemberMetricDigestNotification\",\"record_import_completed\":\"#/components/schemas/MemberRecordImportNotification\",\"node_consent_revoked\":\"#/components/schemas/MemberNodeConsentRevokedNotification\",\"agent_question\":\"#/components/schemas/MemberAgentNotification\",\"agent_completed\":\"#/components/schemas/MemberAgentNotification\",\"agent_failed\":\"#/components/schemas/MemberAgentNotification\",\"work_item_assigned\":\"#/components/schemas/MemberWorkItemAssignedNotification\",\"work_item_node_assigned\":\"#/components/schemas/MemberWorkItemNodeAssignedNotification\",\"work_item_due\":\"#/components/schemas/MemberWorkItemDueNotification\"}}}" };
 
   oneof variant {
     MemberSpaceAccessNotification memberSpaceAccessNotification = 1;
@@ -166,6 +166,7 @@ message MemberNotification {
     MemberWorkItemNodeAssignedNotification memberWorkItemNodeAssignedNotification = 11;
     MemberWorkItemDueNotification memberWorkItemDueNotification = 12;
     MemberCommentReplyNotification memberCommentReplyNotification = 13;
+    MemberProjectAccessNotification memberProjectAccessNotification = 14;
   }
 }
 
@@ -188,6 +189,28 @@ message MemberSpaceAccessNotification {
   optional string latestAt = 8 [(aster.common.v1.member) = { required: 8 rules: "{\"format\":\"date-time\"}" }];
   optional int64 mergeCount = 9 [(aster.common.v1.member) = { required: 9 rules: "{\"minimum\":1}" }];
   MemberNotificationActor triggerActor = 10;
+  optional string readAt = 11 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+}
+
+message MemberProjectAccessNotification {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum KindKind {
+    KIND_UNSPECIFIED = 0;
+    KIND_PROJECT_ACCESS_REVIEW = 1 [(aster.common.v1.spelling) = "project_access_review"];
+    KIND_PROJECT_ACCESS_RESULT = 2 [(aster.common.v1.spelling) = "project_access_result"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional KindKind kind = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string projectId = 3 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
+  optional string requestId = 4 [(aster.common.v1.member) = { required: 4 alias: "Id" }];
+  ProjectAccessRequestStatus status = 5 [(aster.common.v1.member) = { required: 5 }];
+  optional bool actionable = 6 [(aster.common.v1.member) = { required: 6 description: "Whether the caller may still decide the pending request." }];
+  optional string createdAt = 7 [(aster.common.v1.member) = { required: 7 rules: "{\"format\":\"date-time\"}" }];
+  optional string latestAt = 8 [(aster.common.v1.member) = { required: 8 rules: "{\"format\":\"date-time\"}" }];
+  optional int64 mergeCount = 9 [(aster.common.v1.member) = { required: 9 rules: "{\"const\":1}" }];
+  MemberNotificationActor triggerActor = 10 [(aster.common.v1.member) = { description: "The applicant, visible only on review notifications." }];
   optional string readAt = 11 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
 }
 
@@ -612,8 +635,7 @@ message NotificationLink {
   optional bool recycleBin = 7 [(aster.common.v1.member) = { description: "The work item link targets the recycle bin." rules: "{\"const\":true}" }];
 }
 
-// Members cannot mute comment_mention, comment_reply, space_access_review
-// or agent_question. These kinds also bypass project mutes.
+// Keep direct questions and requests for action visible on muted projects.
 message MutableNotificationKind {
   option (aster.common.v1.model) = { component: true layout: VALUE };
 
@@ -631,6 +653,7 @@ message MutableNotificationKind {
     VALUE_WORK_ITEM_ASSIGNED = 10 [(aster.common.v1.spelling) = "work_item_assigned"];
     VALUE_WORK_ITEM_NODE_ASSIGNED = 11 [(aster.common.v1.spelling) = "work_item_node_assigned"];
     VALUE_WORK_ITEM_DUE = 12 [(aster.common.v1.spelling) = "work_item_due"];
+    VALUE_PROJECT_ACCESS_RESULT = 13 [(aster.common.v1.spelling) = "project_access_result"];
   }
 
   optional ValueKind value = 1;
@@ -657,6 +680,8 @@ message EmailNotificationKind {
     VALUE_WORK_ITEM_NODE_ASSIGNED = 14 [(aster.common.v1.spelling) = "work_item_node_assigned"];
     VALUE_WORK_ITEM_DUE = 15 [(aster.common.v1.spelling) = "work_item_due"];
     VALUE_COMMENT_REPLY = 16 [(aster.common.v1.spelling) = "comment_reply"];
+    VALUE_PROJECT_ACCESS_REVIEW = 17 [(aster.common.v1.spelling) = "project_access_review"];
+    VALUE_PROJECT_ACCESS_RESULT = 18 [(aster.common.v1.spelling) = "project_access_result"];
   }
 
   optional ValueKind value = 1;
@@ -898,6 +923,93 @@ message DecideSpaceAccessRequest {
   optional DecisionKind decision = 1 [(aster.common.v1.member) = { required: 1 }];
 }
 
+message ProjectAccessRequestStatus {
+  option (aster.common.v1.model) = { component: true description: "A pending request closes without a decision if the applicant joins another way or the project becomes inactive." layout: VALUE };
+
+  enum ValueKind {
+    VALUE_UNSPECIFIED = 0;
+    VALUE_PENDING = 1 [(aster.common.v1.spelling) = "pending"];
+    VALUE_APPROVED = 2 [(aster.common.v1.spelling) = "approved"];
+    VALUE_REJECTED = 3 [(aster.common.v1.spelling) = "rejected"];
+    VALUE_WITHDRAWN = 4 [(aster.common.v1.spelling) = "withdrawn"];
+    VALUE_CLOSED = 5 [(aster.common.v1.spelling) = "closed"];
+  }
+
+  optional ValueKind value = 1;
+}
+
+message ProjectAccessRequestRole {
+  option (aster.common.v1.model) = { component: true layout: VALUE };
+
+  enum ValueKind {
+    VALUE_UNSPECIFIED = 0;
+    VALUE_VIEWER = 1 [(aster.common.v1.spelling) = "viewer"];
+    VALUE_EDITOR = 2 [(aster.common.v1.spelling) = "editor"];
+  }
+
+  optional ValueKind value = 1;
+}
+
+message ProjectAccessRequest {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string applicantMemberId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string applicantName = 3 [(aster.common.v1.member) = { required: 3 }];
+  ProjectAccessRequestRole requestedRole = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional string reason = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"maxLength\":500}" }];
+  ProjectAccessRequestStatus status = 6 [(aster.common.v1.member) = { required: 6 }];
+  optional int64 revision = 7 [(aster.common.v1.member) = { required: 7 alias: "Revision" }];
+  optional string createdAt = 8 [(aster.common.v1.member) = { required: 8 rules: "{\"format\":\"date-time\"}" }];
+  ProjectAccessRequestRole grantedRole = 9 [(aster.common.v1.member) = { description: "Role chosen on approval." }];
+  optional string decidedByMemberId = 10 [(aster.common.v1.member) = { description: "Visible only to reviewers." alias: "Id" }];
+  optional string decidedByName = 11 [(aster.common.v1.member) = { description: "Visible only to reviewers." }];
+  optional string decidedAt = 12 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+}
+
+message ProjectAccessAvailability {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string projectName = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional bool member = 2 [(aster.common.v1.member) = { required: 2 description: "Whether the caller already has project access." }];
+  optional bool canRequest = 3 [(aster.common.v1.member) = { required: 3 description: "Whether the caller can submit a new request now." }];
+  optional string pendingRequestId = 4 [(aster.common.v1.member) = { description: "The caller's pending request." alias: "Id" }];
+}
+
+message ProjectAccessRequestPage {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated ProjectAccessRequest items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":100}" }];
+  optional string nextCursor = 2 [(aster.common.v1.member) = { rules: "{\"minLength\":1,\"maxLength\":512}" }];
+}
+
+message SubmitProjectAccessRequest {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  ProjectAccessRequestRole requestedRole = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional string reason = 2 [(aster.common.v1.member) = { description: "Up to 500 characters after trimming leading and trailing whitespace." }];
+}
+
+message DecideProjectAccessRequest {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"if\":{\"properties\":{\"decision\":{\"const\":\"reject\"}}},\"then\":{\"properties\":{\"grantedRole\":false}}}" };
+
+  enum DecisionKind {
+    DECISION_UNSPECIFIED = 0;
+    DECISION_APPROVE = 1 [(aster.common.v1.spelling) = "approve"];
+    DECISION_REJECT = 2 [(aster.common.v1.spelling) = "reject"];
+  }
+
+  optional DecisionKind decision = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional int64 expectedRevision = 2 [(aster.common.v1.member) = { required: 2 alias: "Revision" }];
+  ProjectAccessRequestRole grantedRole = 3 [(aster.common.v1.member) = { description: "Only on approval. Defaults to the requested role." }];
+}
+
+message WithdrawProjectAccessRequest {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional int64 expectedRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
+}
+
 message SpaceDepartmentGrants {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
 
@@ -1029,6 +1141,7 @@ message ProjectSettings {
 
   optional string projectId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
   optional string name = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minLength\":1,\"maxLength\":120}" }];
+  optional bool accessRequestsEnabled = 3 [(aster.common.v1.member) = { required: 3 description: "Whether eligible members of the home space can request project access." }];
 }
 
 message UpdateProjectSettings {
@@ -1036,6 +1149,7 @@ message UpdateProjectSettings {
 
   optional string name = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":1,\"maxLength\":120}" }];
   optional string expectedName = 2 [(aster.common.v1.member) = { required: 2 description: "The name that the caller has read." rules: "{\"minLength\":1,\"maxLength\":120}" }];
+  optional bool accessRequestsEnabled = 3 [(aster.common.v1.member) = { description: "Omit to keep the current access request setting." }];
 }
 
 message ReplaceBusinessLineDirectory {
