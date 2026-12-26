@@ -532,6 +532,7 @@
   },
   "api/identity/v1/sessions.proto": {
     "imports": [
+      "api/common/v1/models.proto",
       "api/common/v1/options.proto",
       "api/identity/v1/models.proto",
       "google/api/annotations.proto",
@@ -1491,8 +1492,6 @@
       "SpaceAuditResource",
       "SpaceAuditEntry",
       "SpaceAuditPage",
-      "SpaceAuditDetails",
-      "SpaceAuditSnapshot",
       "SpaceAuditDetail",
       "ProjectConfigurationAuditActor",
       "ProjectConfigurationAuditEntry",
@@ -1508,7 +1507,6 @@
       "AutomationDeadlineRecurrence",
       "AutomationDwell",
       "AutomationConditionMatch",
-      "AutomationCondition",
       "AutomationConditions",
       "AutomationAction",
       "NotificationTemplate",
@@ -2064,7 +2062,6 @@
       "RecordSetQuery",
       "RecordSelectionInput",
       "RecordSelection",
-      "RecordSelectionItem",
       "RecordChangeInput",
       "RecordChangePage",
       "RecordBatchInput",

@@ -152,7 +152,7 @@ message UpdatePlanningTeamRequest {
 }
 
 message GetMemberWorkTimeRequest {
-  optional string memberId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } }];
+  optional string memberId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } alias: "Id" }];
 }
 
 message ReplaceMemberWorkTimeRequest {
@@ -164,6 +164,6 @@ message ReplaceMemberWorkTimeRequest {
     repeated MemberWorkTimeAbsence absences = 3 [(aster.common.v1.member) = { required: 2 description: "Periods with other working time, such as leave, in date order. They do not overlap." rules: "{\"maxItems\":200}" }];
   }
 
-  optional string memberId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } }];
+  optional string memberId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } alias: "Id" }];
   BodyValue body = 2;
 }

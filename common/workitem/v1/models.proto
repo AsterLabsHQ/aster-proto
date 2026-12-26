@@ -945,11 +945,11 @@ message FileSignedRequest {
   optional string expiresAt = 3 [(aster.common.v1.member) = { required: 2 rules: "{\"format\":\"date-time\"}" }];
 }
 
-// Changes one set of work items in a single transaction: either the same
-// changes on every item, or separate changes on each item. The request may not
-// combine the two. Every item changes, or none does.
+// Every item takes the shared edits, or each item supplies its own edits.
+// An empty values map makes no edits. Empty assigneeIds and schedule clear
+// those properties and count as edits. Every item changes, or none does.
 message RecordBatchUpdateInput {
-  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"anyOf\":[{\"required\":[\"values\"]},{\"required\":[\"assigneeIds\"]},{\"required\":[\"schedule\"]},{\"properties\":{\"items\":{\"items\":{\"minProperties\":3}}}}]}" };
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"if\":{\"anyOf\":[{\"required\":[\"values\"],\"properties\":{\"values\":{\"minProperties\":1}}},{\"required\":[\"assigneeIds\"]},{\"required\":[\"schedule\"]}]},\"then\":{\"properties\":{\"items\":{\"items\":{\"properties\":{\"title\":false,\"values\":{\"maxProperties\":0},\"assigneeIds\":false,\"schedule\":false}}}}},\"else\":{\"properties\":{\"items\":{\"items\":{\"anyOf\":[{\"required\":[\"title\"]},{\"required\":[\"values\"],\"properties\":{\"values\":{\"minProperties\":1}}},{\"required\":[\"assigneeIds\"]},{\"required\":[\"schedule\"]}]}}}}}" };
 
   optional int64 expectedConfigRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
   repeated RecordBatchUpdateItem items = 2 [(aster.common.v1.member) = { required: 2 description: "Each record ID may occur only once." rules: "{\"minItems\":1,\"maxItems\":500}" }];
@@ -968,7 +968,7 @@ message RecordBatchUpdateItem {
   optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
   optional string revision = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemRevision" }];
   optional string title = 3 [(aster.common.v1.member) = { description: "1 to 200 characters after trimming. The preview reports an invalid title on this item." }];
-  map<string, aster.common.v1.NullableFieldValue> values = 4 [(aster.common.v1.member) = { description: "Field assignments of this item. A null field value clears an optional field. Attachment updates can only clear existing attachments." rules: "{\"minProperties\":1,\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
+  map<string, aster.common.v1.NullableFieldValue> values = 4 [(aster.common.v1.member) = { description: "Field assignments of this item. A null field value clears an optional field. Attachment updates can only clear existing attachments." rules: "{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
   repeated aster.common.v1.Id assigneeIds = 5 [(aster.common.v1.member) = { description: "Replace the assignees. An empty array clears them. Applications may not change assignees." }];
   aster.common.v1.Schedule schedule = 6 [(aster.common.v1.member) = { description: "Replace the schedule. An empty object clears it." }];
 }
