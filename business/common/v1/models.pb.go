@@ -600,6 +600,23 @@ const PlanRuleDateEndpoint_VALUE_FINISH = v1.PlanRuleDateEndpoint_VALUE_FINISH
 var PlanRuleDateEndpoint_ValueKind_name = v1.PlanRuleDateEndpoint_ValueKind_name
 var PlanRuleDateEndpoint_ValueKind_value = v1.PlanRuleDateEndpoint_ValueKind_value
 
+type RecordFields_StatusColorKind = v1.RecordFields_StatusColorKind
+
+const RecordFields_STATUS_COLOR_UNSPECIFIED = v1.RecordFields_STATUS_COLOR_UNSPECIFIED
+const RecordFields_STATUS_COLOR_GRAY = v1.RecordFields_STATUS_COLOR_GRAY
+const RecordFields_STATUS_COLOR_RED = v1.RecordFields_STATUS_COLOR_RED
+const RecordFields_STATUS_COLOR_ORANGE = v1.RecordFields_STATUS_COLOR_ORANGE
+const RecordFields_STATUS_COLOR_YELLOW = v1.RecordFields_STATUS_COLOR_YELLOW
+const RecordFields_STATUS_COLOR_GREEN = v1.RecordFields_STATUS_COLOR_GREEN
+const RecordFields_STATUS_COLOR_TEAL = v1.RecordFields_STATUS_COLOR_TEAL
+const RecordFields_STATUS_COLOR_BLUE = v1.RecordFields_STATUS_COLOR_BLUE
+const RecordFields_STATUS_COLOR_PURPLE = v1.RecordFields_STATUS_COLOR_PURPLE
+const RecordFields_STATUS_COLOR_PINK = v1.RecordFields_STATUS_COLOR_PINK
+const RecordFields_STATUS_COLOR_BROWN = v1.RecordFields_STATUS_COLOR_BROWN
+
+var RecordFields_StatusColorKind_name = v1.RecordFields_StatusColorKind_name
+var RecordFields_StatusColorKind_value = v1.RecordFields_StatusColorKind_value
+
 type WorkTimeTrackingMode_ValueKind = v1.WorkTimeTrackingMode_ValueKind
 
 const WorkTimeTrackingMode_VALUE_UNSPECIFIED = v1.WorkTimeTrackingMode_VALUE_UNSPECIFIED

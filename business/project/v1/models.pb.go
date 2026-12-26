@@ -948,6 +948,7 @@ const (
 	MutableNotificationKind_VALUE_WORK_ITEM_NODE_ASSIGNED MutableNotificationKind_ValueKind = 11
 	MutableNotificationKind_VALUE_WORK_ITEM_DUE           MutableNotificationKind_ValueKind = 12
 	MutableNotificationKind_VALUE_PROJECT_ACCESS_RESULT   MutableNotificationKind_ValueKind = 13
+	MutableNotificationKind_VALUE_COMMENT_REPLY           MutableNotificationKind_ValueKind = 14
 )
 
 // Enum value maps for MutableNotificationKind_ValueKind.
@@ -967,6 +968,7 @@ var (
 		11: "VALUE_WORK_ITEM_NODE_ASSIGNED",
 		12: "VALUE_WORK_ITEM_DUE",
 		13: "VALUE_PROJECT_ACCESS_RESULT",
+		14: "VALUE_COMMENT_REPLY",
 	}
 	MutableNotificationKind_ValueKind_value = map[string]int32{
 		"VALUE_UNSPECIFIED":             0,
@@ -983,6 +985,7 @@ var (
 		"VALUE_WORK_ITEM_NODE_ASSIGNED": 11,
 		"VALUE_WORK_ITEM_DUE":           12,
 		"VALUE_PROJECT_ACCESS_RESULT":   13,
+		"VALUE_COMMENT_REPLY":           14,
 	}
 )
 
@@ -24905,9 +24908,9 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"_commentIdB\v\n" +
 	"\t_archivedB\r\n" +
-	"\v_recycleBin\"\xd2\x06\n" +
+	"\v_recycleBin\"\xfe\x06\n" +
 	"\x17MutableNotificationKind\x12N\n" +
-	"\x05value\x18\x01 \x01(\x0e23.aster.project.v1.MutableNotificationKind.ValueKindH\x00R\x05value\x88\x01\x01\"\xd2\x05\n" +
+	"\x05value\x18\x01 \x01(\x0e23.aster.project.v1.MutableNotificationKind.ValueKindH\x00R\x05value\x88\x01\x01\"\xfe\x05\n" +
 	"\tValueKind\x12\x15\n" +
 	"\x11VALUE_UNSPECIFIED\x10\x00\x126\n" +
 	"\x19VALUE_SPACE_ACCESS_RESULT\x10\x01\x1a\x17\xda\xf3\x18\x13space_access_result\x128\n" +
@@ -24923,7 +24926,8 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\x1a\x16\xda\xf3\x18\x12work_item_assigned\x12>\n" +
 	"\x1dVALUE_WORK_ITEM_NODE_ASSIGNED\x10\v\x1a\x1b\xda\xf3\x18\x17work_item_node_assigned\x12*\n" +
 	"\x13VALUE_WORK_ITEM_DUE\x10\f\x1a\x11\xda\xf3\x18\rwork_item_due\x12:\n" +
-	"\x1bVALUE_PROJECT_ACCESS_RESULT\x10\r\x1a\x19\xda\xf3\x18\x15project_access_result:\b\xca\xf3\x18\x04\b\x01\x10\x01B\b\n" +
+	"\x1bVALUE_PROJECT_ACCESS_RESULT\x10\r\x1a\x19\xda\xf3\x18\x15project_access_result\x12*\n" +
+	"\x13VALUE_COMMENT_REPLY\x10\x0e\x1a\x11\xda\xf3\x18\rcomment_reply:\b\xca\xf3\x18\x04\b\x01\x10\x01B\b\n" +
 	"\x06_value\"\xcc\b\n" +
 	"\x15EmailNotificationKind\x12L\n" +
 	"\x05value\x18\x01 \x01(\x0e21.aster.project.v1.EmailNotificationKind.ValueKindH\x00R\x05value\x88\x01\x01\"\xd0\a\n" +
