@@ -501,7 +501,7 @@ message FieldOption {
   }
 
   optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
-  optional string label = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string label = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minLength\":1,\"maxLength\":120}" }];
   optional ColorKind color = 3 [(aster.common.v1.member) = { description: "A named color, so that every client can pick shades that fit its theme. Absent when no color was chosen." }];
   optional bool disabled = 4 [(aster.common.v1.member) = { description: "Cannot be chosen any more. Work items that have the option keep it. The options below a disabled one are disabled too." rules: "{\"default\":false}" }];
   optional string parentId = 5 [(aster.common.v1.member) = { description: "Another option of the same field, at most 5 levels. An option that has others below it cannot be chosen, and a filter by it includes them." alias: "Id" }];
@@ -1518,6 +1518,20 @@ message SprintSettings {
 message RecordFields {
   option (aster.common.v1.model) = { component: true };
 
+  enum StatusColorKind {
+    STATUS_COLOR_UNSPECIFIED = 0;
+    STATUS_COLOR_GRAY = 1 [(aster.common.v1.spelling) = "gray"];
+    STATUS_COLOR_RED = 2 [(aster.common.v1.spelling) = "red"];
+    STATUS_COLOR_ORANGE = 3 [(aster.common.v1.spelling) = "orange"];
+    STATUS_COLOR_YELLOW = 4 [(aster.common.v1.spelling) = "yellow"];
+    STATUS_COLOR_GREEN = 5 [(aster.common.v1.spelling) = "green"];
+    STATUS_COLOR_TEAL = 6 [(aster.common.v1.spelling) = "teal"];
+    STATUS_COLOR_BLUE = 7 [(aster.common.v1.spelling) = "blue"];
+    STATUS_COLOR_PURPLE = 8 [(aster.common.v1.spelling) = "purple"];
+    STATUS_COLOR_PINK = 9 [(aster.common.v1.spelling) = "pink"];
+    STATUS_COLOR_BROWN = 10 [(aster.common.v1.spelling) = "brown"];
+  }
+
   message TaskTemplateApplicationValue {
     option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
 
@@ -1551,6 +1565,7 @@ message RecordFields {
   RecordFreeze freeze = 24 [(aster.common.v1.member) = { description: "Present while the work item is frozen. It cannot be changed until it is unfrozen." }];
   optional string sprintId = 25 [(aster.common.v1.member) = { description: "The sprint that the work item is in. Absent when there is none or the caller cannot read it. Filled in item details and in lists, not in the answers of changes." alias: "WorkItemId" }];
   RecordMoveReference movedFrom = 26 [(aster.common.v1.member) = { description: "The original in another project that this item was moved from. Present in item details when the caller can read it." }];
+  optional StatusColorKind statusColor = 28 [(aster.common.v1.member) = { description: "Named color of the status in the published workflow, like in lists. Present in item details. Absent when no color was chosen." }];
   RecordMoveReference movedTo = 27 [(aster.common.v1.member) = { description: "The item in another project that continues this one. Present in item details when the caller can read it." }];
 }
 

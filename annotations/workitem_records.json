@@ -919,8 +919,8 @@
     "tags": [
       "Records"
     ],
-    "summary": "Read one active work item in the accessible project",
-    "description": "A work item outside the caller's visibility is treated as missing. Field values and work item references use the caller's current permissions. Form visibleWhen rules do not change access rights; stored values for form-hidden fields are still returned to authorized readers.",
+    "summary": "Read one work item in the accessible project",
+    "description": "Members can also read an archived item, which carries archivedAt and can only be restored or deleted. Applications read active items only. A work item outside the caller's visibility is treated as missing. Field values and work item references use the caller's current permissions. Form visibleWhen rules do not change access rights; stored values for form-hidden fields are still returned to authorized readers.",
     "security": [
       {
         "bearerAuth": []
