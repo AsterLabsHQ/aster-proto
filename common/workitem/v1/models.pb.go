@@ -9318,6 +9318,8 @@ type RecordForm_FieldsItemValue_Fields2Value struct {
 	ReadOnly      *bool                    `protobuf:"varint,1,opt,name=readOnly,proto3,oneof" json:"readOnly,omitempty"`
 	DefaultValue  *v1.FieldValue           `protobuf:"bytes,2,opt,name=defaultValue,proto3" json:"defaultValue,omitempty"`
 	RequiredWhen  *v1.ProjectFormCondition `protobuf:"bytes,3,opt,name=requiredWhen,proto3" json:"requiredWhen,omitempty"`
+	VisibleWhen   *v1.ProjectFormCondition `protobuf:"bytes,4,opt,name=visibleWhen,proto3" json:"visibleWhen,omitempty"`
+	ReadOnlyWhen  *v1.ProjectFormCondition `protobuf:"bytes,5,opt,name=readOnlyWhen,proto3" json:"readOnlyWhen,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -9369,6 +9371,20 @@ func (x *RecordForm_FieldsItemValue_Fields2Value) GetDefaultValue() *v1.FieldVal
 func (x *RecordForm_FieldsItemValue_Fields2Value) GetRequiredWhen() *v1.ProjectFormCondition {
 	if x != nil {
 		return x.RequiredWhen
+	}
+	return nil
+}
+
+func (x *RecordForm_FieldsItemValue_Fields2Value) GetVisibleWhen() *v1.ProjectFormCondition {
+	if x != nil {
+		return x.VisibleWhen
+	}
+	return nil
+}
+
+func (x *RecordForm_FieldsItemValue_Fields2Value) GetReadOnlyWhen() *v1.ProjectFormCondition {
+	if x != nil {
+		return x.ReadOnlyWhen
 	}
 	return nil
 }
@@ -11532,7 +11548,7 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\t_readOnlyB\r\n" +
 	"\v_relationIdB\x06\n" +
 	"\x04_maxB\x14\n" +
-	"\x12_pathSourceFieldId\"\xbc-\n" +
+	"\x12_pathSourceFieldId\"\x903\n" +
 	"\n" +
 	"RecordForm\x12\x1d\n" +
 	"\x02id\x18\x01 \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x00R\x02id\x88\x01\x01\x12'\n" +
@@ -11583,14 +11599,16 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\x06active\x18\x03 \x01(\bB\x06\xd2\xf3\x18\x02\b\x03H\x02R\x06active\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\t\n" +
 	"\a_roleIdB\a\n" +
 	"\x05_nameB\t\n" +
-	"\a_active\x1a\xb5\x03\n" +
+	"\a_active\x1a\x89\t\n" +
 	"\x0fFieldsItemValue\x124\n" +
 	"\x05field\x18\x01 \x01(\v2\x16.aster.common.v1.FieldB\x06\xd2\xf3\x18\x02(\x01R\x05field\x12\\\n" +
-	"\afields2\x18\x02 \x01(\v2:.aster.workitem.v1.RecordForm.FieldsItemValue.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1a\x85\x02\n" +
+	"\afields2\x18\x02 \x01(\v2:.aster.workitem.v1.RecordForm.FieldsItemValue.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1a\xd9\a\n" +
 	"\fFields2Value\x12'\n" +
 	"\breadOnly\x18\x01 \x01(\bB\x06\xd2\xf3\x18\x02\b\x01H\x00R\breadOnly\x88\x01\x01\x12t\n" +
 	"\fdefaultValue\x18\x02 \x01(\v2\x1b.aster.common.v1.FieldValueB3\xd2\xf3\x18/\x1a-A readable default for a creation form field.R\fdefaultValue\x12I\n" +
-	"\frequiredWhen\x18\x03 \x01(\v2%.aster.common.v1.ProjectFormConditionR\frequiredWhenB\v\n" +
+	"\frequiredWhen\x18\x03 \x01(\v2%.aster.common.v1.ProjectFormConditionR\frequiredWhen\x12\xa9\x02\n" +
+	"\vvisibleWhen\x18\x04 \x01(\v2%.aster.common.v1.ProjectFormConditionB\xdf\x01\xd2\xf3\x18\xda\x01\x1a\xd7\x01Show the field only on a match. While hidden, ignore required and requiredWhen. This is a form rule. The value stays stored, remains readable with the usual permissions and reappears when the field is visible again.R\vvisibleWhen\x12\xa5\x03\n" +
+	"\freadOnlyWhen\x18\x05 \x01(\v2%.aster.common.v1.ProjectFormConditionB\xd9\x02\xd2\xf3\x18\xd4\x02\x1a\xd1\x02Lock the field on a match. A true readOnly always takes precedence. Start with conditionValues and reevaluate conditions after applying all proposed changes together. Changing a hidden or locked field returns form_field_hidden or form_field_read_only respectively. Resubmitting an unchanged value is allowed subject to field permissions.R\freadOnlyWhenB\v\n" +
 	"\t_readOnly:\x06\xca\xf3\x18\x02\x18\x01\x1a\x80\x01\n" +
 	"\x14ConditionValuesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12R\n" +
@@ -13395,42 +13413,44 @@ var file_common_workitem_v1_models_proto_depIdxs = []int32{
 	121, // 191: aster.workitem.v1.RecordForm.ConditionValuesEntry.value:type_name -> aster.workitem.v1.RecordForm.ConditionValuesEntryValueValue
 	207, // 192: aster.workitem.v1.RecordForm.FieldsItemValue.Fields2Value.defaultValue:type_name -> aster.common.v1.FieldValue
 	173, // 193: aster.workitem.v1.RecordForm.FieldsItemValue.Fields2Value.requiredWhen:type_name -> aster.common.v1.ProjectFormCondition
-	208, // 194: aster.workitem.v1.RecordDetailLayout.TabsItemValue.groups:type_name -> aster.common.v1.ProjectDetailLayoutGroup
-	50,  // 195: aster.workitem.v1.RecordDetailLayout.TabsItemValue.relatedViews:type_name -> aster.workitem.v1.RecordDetailRelatedView
-	6,   // 196: aster.workitem.v1.RecordDetailRelatedView.ColumnsItemValue.kind:type_name -> aster.workitem.v1.RecordDetailRelatedView.ColumnsItemValue.KindKind
-	61,  // 197: aster.workitem.v1.QueriedRecordRelatedViewPage.Fields2Value.operationColumns:type_name -> aster.workitem.v1.RecordRelatedViewColumn
-	209, // 198: aster.workitem.v1.RecordRelatedTreeViewPage.Fields2Value.tree:type_name -> aster.common.v1.RecordTreePage
-	210, // 199: aster.workitem.v1.RecordRelatedViewItem.ValuesEntry.value:type_name -> google.protobuf.Value
-	107, // 200: aster.workitem.v1.RecordLinkViewCreateOptions.InitialLinkValue.createRecordInitialLink:type_name -> aster.workitem.v1.CreateRecordInitialLink
-	138, // 201: aster.workitem.v1.RecordRelatedViewAttachPreview.ItemsItemValue.changes:type_name -> aster.workitem.v1.RecordRelatedViewAttachPreview.ItemsItemValue.ChangesItemValue
-	211, // 202: aster.workitem.v1.RecordRelatedViewAttachPreview.ItemsItemValue.ChangesItemValue.before:type_name -> aster.common.v1.NullableFieldValue
-	211, // 203: aster.workitem.v1.RecordRelatedViewAttachPreview.ItemsItemValue.ChangesItemValue.after:type_name -> aster.common.v1.NullableFieldValue
-	14,  // 204: aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.kind:type_name -> aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.KindKind
-	142, // 205: aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.field:type_name -> aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.FieldValue
-	184, // 206: aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.FieldValue.kind:type_name -> aster.common.v1.FieldKind
-	185, // 207: aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.FieldValue.options:type_name -> aster.common.v1.FieldOption
-	144, // 208: aster.workitem.v1.RecordLinkItem.RecordValue.values:type_name -> aster.workitem.v1.RecordLinkItem.RecordValue.ValuesEntry
-	207, // 209: aster.workitem.v1.RecordLinkItem.RecordValue.ValuesEntry.value:type_name -> aster.common.v1.FieldValue
-	76,  // 210: aster.workitem.v1.FileUploadBatchResult.ItemsItemValue.upload:type_name -> aster.workitem.v1.FileUpload
-	212, // 211: aster.workitem.v1.FileUploadBatchResult.ItemsItemValue.error:type_name -> aster.common.v1.Error
-	83,  // 212: aster.workitem.v1.SignedFileParts.PartsItemValue.upload:type_name -> aster.workitem.v1.FileSignedRequest
-	211, // 213: aster.workitem.v1.RecordBatchUpdateInput.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
-	211, // 214: aster.workitem.v1.RecordBatchUpdateItem.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
-	88,  // 215: aster.workitem.v1.RecordBatchUpdatePreview.ItemsItemValue.fieldErrors:type_name -> aster.workitem.v1.RecordBatchFieldError
-	91,  // 216: aster.workitem.v1.RecordExportInput.QueryValue.recordQueryInput:type_name -> aster.workitem.v1.RecordQueryInput
-	100, // 217: aster.workitem.v1.CrossProjectRecordTypeQuery.QueryValue.crossRecordProjectCriteria:type_name -> aster.workitem.v1.CrossRecordProjectCriteria
-	200, // 218: aster.workitem.v1.CrossProjectRecordQueryPage.ItemsItemValue.workItemQuerySnapshot:type_name -> aster.common.v1.WorkItemQuerySnapshot
-	159, // 219: aster.workitem.v1.CrossProjectRecordQueryPage.ItemsItemValue.fields2:type_name -> aster.workitem.v1.CrossProjectRecordQueryPage.ItemsItemValue.Fields2Value
-	43,  // 220: aster.workitem.v1.CreateRecord.CrossSpaceFieldValuesEntryValueValue.value:type_name -> aster.workitem.v1.CrossSpaceFieldTarget
-	211, // 221: aster.workitem.v1.CreateRecord.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
-	161, // 222: aster.workitem.v1.CreateRecord.CrossSpaceFieldValuesEntry.value:type_name -> aster.workitem.v1.CreateRecord.CrossSpaceFieldValuesEntryValueValue
-	211, // 223: aster.workitem.v1.UpdateRecord.TransitionValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
-	211, // 224: aster.workitem.v1.UpdateRecord.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
-	225, // [225:225] is the sub-list for method output_type
-	225, // [225:225] is the sub-list for method input_type
-	225, // [225:225] is the sub-list for extension type_name
-	225, // [225:225] is the sub-list for extension extendee
-	0,   // [0:225] is the sub-list for field type_name
+	173, // 194: aster.workitem.v1.RecordForm.FieldsItemValue.Fields2Value.visibleWhen:type_name -> aster.common.v1.ProjectFormCondition
+	173, // 195: aster.workitem.v1.RecordForm.FieldsItemValue.Fields2Value.readOnlyWhen:type_name -> aster.common.v1.ProjectFormCondition
+	208, // 196: aster.workitem.v1.RecordDetailLayout.TabsItemValue.groups:type_name -> aster.common.v1.ProjectDetailLayoutGroup
+	50,  // 197: aster.workitem.v1.RecordDetailLayout.TabsItemValue.relatedViews:type_name -> aster.workitem.v1.RecordDetailRelatedView
+	6,   // 198: aster.workitem.v1.RecordDetailRelatedView.ColumnsItemValue.kind:type_name -> aster.workitem.v1.RecordDetailRelatedView.ColumnsItemValue.KindKind
+	61,  // 199: aster.workitem.v1.QueriedRecordRelatedViewPage.Fields2Value.operationColumns:type_name -> aster.workitem.v1.RecordRelatedViewColumn
+	209, // 200: aster.workitem.v1.RecordRelatedTreeViewPage.Fields2Value.tree:type_name -> aster.common.v1.RecordTreePage
+	210, // 201: aster.workitem.v1.RecordRelatedViewItem.ValuesEntry.value:type_name -> google.protobuf.Value
+	107, // 202: aster.workitem.v1.RecordLinkViewCreateOptions.InitialLinkValue.createRecordInitialLink:type_name -> aster.workitem.v1.CreateRecordInitialLink
+	138, // 203: aster.workitem.v1.RecordRelatedViewAttachPreview.ItemsItemValue.changes:type_name -> aster.workitem.v1.RecordRelatedViewAttachPreview.ItemsItemValue.ChangesItemValue
+	211, // 204: aster.workitem.v1.RecordRelatedViewAttachPreview.ItemsItemValue.ChangesItemValue.before:type_name -> aster.common.v1.NullableFieldValue
+	211, // 205: aster.workitem.v1.RecordRelatedViewAttachPreview.ItemsItemValue.ChangesItemValue.after:type_name -> aster.common.v1.NullableFieldValue
+	14,  // 206: aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.kind:type_name -> aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.KindKind
+	142, // 207: aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.field:type_name -> aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.FieldValue
+	184, // 208: aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.FieldValue.kind:type_name -> aster.common.v1.FieldKind
+	185, // 209: aster.workitem.v1.RecordLinkPage.ViewColumnsItemValue.FieldValue.options:type_name -> aster.common.v1.FieldOption
+	144, // 210: aster.workitem.v1.RecordLinkItem.RecordValue.values:type_name -> aster.workitem.v1.RecordLinkItem.RecordValue.ValuesEntry
+	207, // 211: aster.workitem.v1.RecordLinkItem.RecordValue.ValuesEntry.value:type_name -> aster.common.v1.FieldValue
+	76,  // 212: aster.workitem.v1.FileUploadBatchResult.ItemsItemValue.upload:type_name -> aster.workitem.v1.FileUpload
+	212, // 213: aster.workitem.v1.FileUploadBatchResult.ItemsItemValue.error:type_name -> aster.common.v1.Error
+	83,  // 214: aster.workitem.v1.SignedFileParts.PartsItemValue.upload:type_name -> aster.workitem.v1.FileSignedRequest
+	211, // 215: aster.workitem.v1.RecordBatchUpdateInput.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
+	211, // 216: aster.workitem.v1.RecordBatchUpdateItem.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
+	88,  // 217: aster.workitem.v1.RecordBatchUpdatePreview.ItemsItemValue.fieldErrors:type_name -> aster.workitem.v1.RecordBatchFieldError
+	91,  // 218: aster.workitem.v1.RecordExportInput.QueryValue.recordQueryInput:type_name -> aster.workitem.v1.RecordQueryInput
+	100, // 219: aster.workitem.v1.CrossProjectRecordTypeQuery.QueryValue.crossRecordProjectCriteria:type_name -> aster.workitem.v1.CrossRecordProjectCriteria
+	200, // 220: aster.workitem.v1.CrossProjectRecordQueryPage.ItemsItemValue.workItemQuerySnapshot:type_name -> aster.common.v1.WorkItemQuerySnapshot
+	159, // 221: aster.workitem.v1.CrossProjectRecordQueryPage.ItemsItemValue.fields2:type_name -> aster.workitem.v1.CrossProjectRecordQueryPage.ItemsItemValue.Fields2Value
+	43,  // 222: aster.workitem.v1.CreateRecord.CrossSpaceFieldValuesEntryValueValue.value:type_name -> aster.workitem.v1.CrossSpaceFieldTarget
+	211, // 223: aster.workitem.v1.CreateRecord.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
+	161, // 224: aster.workitem.v1.CreateRecord.CrossSpaceFieldValuesEntry.value:type_name -> aster.workitem.v1.CreateRecord.CrossSpaceFieldValuesEntryValueValue
+	211, // 225: aster.workitem.v1.UpdateRecord.TransitionValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
+	211, // 226: aster.workitem.v1.UpdateRecord.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
+	227, // [227:227] is the sub-list for method output_type
+	227, // [227:227] is the sub-list for method input_type
+	227, // [227:227] is the sub-list for extension type_name
+	227, // [227:227] is the sub-list for extension extendee
+	0,   // [0:227] is the sub-list for field type_name
 }
 
 func init() { file_common_workitem_v1_models_proto_init() }

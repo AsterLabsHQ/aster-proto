@@ -13214,7 +13214,7 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"\t_memberIdB\a\n" +
 	"\x05_note\"\xc6\x02\n" +
 	"\x0eSprintSettings\x12\x8b\x02\n" +
-	"\x0fitemRelationIds\x18\x01 \x03(\v2\x13.aster.common.v1.IdB\xcb\x01\xd2\xf3\x18\xc6\x01\b\x01\x1a\x90\x01Relations that put work items into a sprint of this type. Each connects the sprint type with another type and allows an item at most one sprint.\"/{\"minItems\":1,\"maxItems\":10,\"uniqueItems\":true}R\x0fitemRelationIds:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xb2\x1e\n" +
+	"\x0fitemRelationIds\x18\x01 \x03(\v2\x13.aster.common.v1.IdB\xcb\x01\xd2\xf3\x18\xc6\x01\b\x01\x1a\x90\x01Relations that put work items into a sprint of this type. Each connects the sprint type with another type and allows an item at most one sprint.\"/{\"minItems\":1,\"maxItems\":10,\"uniqueItems\":true}R\x0fitemRelationIds:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xa4\x1f\n" +
 	"\fRecordFields\x12'\n" +
 	"\x02id\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
 	"WorkItemIdH\x00R\x02id\x88\x01\x01\x12\xbd\x01\n" +
@@ -13223,8 +13223,8 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"\xd2\xf3\x18\x06\b\x02b\x02IdH\x02R\x06typeId\x88\x01\x01\x12B\n" +
 	"\x05title\x18\x04 \x01(\tB'\xd2\xf3\x18#\b\x03\"\x1f{\"minLength\":1,\"maxLength\":200}H\x03R\x05title\x88\x01\x01\x12=\n" +
 	"\x06status\x18\x05 \x01(\v2\x1d.aster.common.v1.RecordStatusB\x06\xd2\xf3\x18\x02\b\x04R\x06status\x12_\n" +
-	"\x0ebusinessLineId\x18\x06 \x01(\tB2\xd2\xf3\x18.\x1a(Assigned business line ID, when present.b\x02IdH\x04R\x0ebusinessLineId\x88\x01\x01\x12\x88\x01\n" +
-	"\x06values\x18\a \x01(\v2\x17.aster.common.v1.ValuesBW\xd2\xf3\x18S\b\x05\x1aOCustom field values visible to the current caller. Restricted keys are omitted.R\x06values\x125\n" +
+	"\x0ebusinessLineId\x18\x06 \x01(\tB2\xd2\xf3\x18.\x1a(Assigned business line ID, when present.b\x02IdH\x04R\x0ebusinessLineId\x88\x01\x01\x12\xfa\x01\n" +
+	"\x06values\x18\a \x01(\v2\x17.aster.common.v1.ValuesB\xc8\x01\xd2\xf3\x18\xc3\x01\b\x05\x1a\xbe\x01Custom field values visible to the current caller. Restricted keys are omitted. Form visibleWhen rules do not change access rights, so stored values of form-hidden fields are still returned.R\x06values\x125\n" +
 	"\bschedule\x18\b \x01(\v2\x19.aster.common.v1.ScheduleR\bschedule\x12k\n" +
 	"\n" +
 	"archivedAt\x18\t \x01(\tBF\xd2\xf3\x18B\x1a(Present while the work item is archived.\"\x16{\"format\":\"date-time\"}H\x05R\n" +
