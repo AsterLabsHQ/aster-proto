@@ -1578,7 +1578,13 @@ message RecordCommentReactions {
 }
 
 message RecordComment {
-  option (aster.common.v1.model) = { component: true rules: "{\"if\":{\"required\":[\"parentCommentId\"]},\"then\":{\"properties\":{\"replyCount\":false,\"deleted\":false}},\"else\":{\"required\":[\"replyCount\"]},\"allOf\":[{\"if\":{\"required\":[\"deleted\"]},\"then\":{\"properties\":{\"body\":{\"const\":\"\"},\"authorMemberId\":false,\"replyCount\":{\"minimum\":1},\"mentionMemberIds\":{\"maxItems\":0},\"files\":{\"maxItems\":0},\"reactions\":{\"maxItems\":0}}},\"else\":{\"properties\":{\"body\":{\"$ref\":\"#/components/schemas/RecordCommentBody\"}}}}]}" };
+  option (aster.common.v1.model) = { component: true rules: "{\"if\":{\"required\":[\"parentCommentId\"]},\"then\":{\"properties\":{\"replyCount\":false,\"deleted\":false,\"latestReplies\":false}},\"else\":{\"required\":[\"replyCount\"]},\"allOf\":[{\"if\":{\"required\":[\"deleted\"]},\"then\":{\"properties\":{\"body\":{\"const\":\"\"},\"authorMemberId\":false,\"replyCount\":{\"minimum\":1},\"mentionMemberIds\":{\"maxItems\":0},\"files\":{\"maxItems\":0},\"reactions\":{\"maxItems\":0}}},\"else\":{\"properties\":{\"body\":{\"$ref\":\"#/components/schemas/RecordCommentBody\"}}}}]}" };
+
+  enum ActionKind {
+    ACTION_UNSPECIFIED = 0;
+    ACTION_UPDATE = 1 [(aster.common.v1.spelling) = "update"];
+    ACTION_DELETE = 2 [(aster.common.v1.spelling) = "delete"];
+  }
 
   optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "RecordCommentId" }];
   optional string recordId = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemId" }];
@@ -1593,6 +1599,8 @@ message RecordComment {
   optional bool deleted = 11 [(aster.common.v1.member) = { description: "Present only in lists for a deleted root with live replies. The author is omitted and the body, mentions, files and reactions are empty." rules: "{\"const\":true}" }];
   repeated RecordCommentFile files = 12 [(aster.common.v1.member) = { required: 8 description: "Files in binding order. Field values and listRecordAttachments exclude comment files." rules: "{\"maxItems\":10}" }];
   repeated RecordCommentReaction reactions = 13 [(aster.common.v1.member) = { required: 9 description: "One entry per nonempty key in ascending key order." rules: "{\"maxItems\":8}" }];
+  repeated ActionKind actions = 14 [(aster.common.v1.member) = { description: "What the caller may do with this comment. Present in reads. Absent when nothing is allowed, for instance on an archived work item." rules: "{\"uniqueItems\":true}" }];
+  repeated RecordComment latestReplies = 15 [(aster.common.v1.member) = { description: "With topLevel=true, up to three newest live replies of the root, oldest first. Use parentId to read all." rules: "{\"maxItems\":3}" }];
 }
 
 message RecordCommentPage {

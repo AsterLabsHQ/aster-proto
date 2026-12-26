@@ -438,12 +438,22 @@
       "409": {
         "$ref": "#/components/responses/Error"
       },
+      "429": {
+        "$ref": "#/components/responses/Error"
+      },
       "default": {
         "$ref": "#/components/responses/Error"
       }
     },
     "success": {
-      "description": "The password was changed."
+      "description": "The password was changed.",
+      "headers": {
+        "Set-Cookie": {
+          "schema": {
+            "type": "string"
+          }
+        }
+      }
     }
   },
   "listOwnSessions": {

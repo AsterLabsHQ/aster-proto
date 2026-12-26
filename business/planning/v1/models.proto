@@ -562,6 +562,8 @@ message MyWorkTimeOverview {
   repeated MyWorkTimeDay days = 10 [(aster.common.v1.member) = { required: 8 rules: "{\"minItems\":1,\"maxItems\":366}" }];
   repeated MyWorkTimeEntry items = 11 [(aster.common.v1.member) = { required: 9 rules: "{\"maxItems\":100}" }];
   optional string nextCursor = 12 [(aster.common.v1.member) = { rules: "{\"minLength\":1,\"maxLength\":512}" }];
+  optional int64 totalAvailableMinutes = 13 [(aster.common.v1.member) = { description: "Sum of availableMinutes of all days." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  optional string availableSaturationPercent = 14 [(aster.common.v1.member) = { description: "Actual minutes against totalAvailableMinutes, in the format of saturationPercent. Omitted when no time is available." rules: "{\"pattern\":\"^[0-9]+(\\\\.[0-9]+)?$\"}" }];
 }
 
 message MyWorkTimeDay {
@@ -573,6 +575,8 @@ message MyWorkTimeDay {
   optional int64 standardMinutes = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"format\":\"int64\",\"minimum\":0,\"maximum\":1440}" }];
   optional int64 entryCount = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
   optional string saturationPercent = 6 [(aster.common.v1.member) = { alias: "WorkTimeSaturationPercent" }];
+  optional int64 availableMinutes = 7 [(aster.common.v1.member) = { description: "Working time of this member on the day, after personal daily time and absences. The standard applies to a member without personal working time." rules: "{\"format\":\"int64\",\"minimum\":0,\"maximum\":1440}" }];
+  optional string availableSaturationPercent = 8 [(aster.common.v1.member) = { description: "Actual minutes against availableMinutes, in the format of saturationPercent. Omitted when no time is available." rules: "{\"pattern\":\"^[0-9]+(\\\\.[0-9]+)?$\"}" }];
 }
 
 message WorkTimeSaturationPercent {

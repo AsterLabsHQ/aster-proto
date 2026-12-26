@@ -654,6 +654,7 @@ message MutableNotificationKind {
     VALUE_WORK_ITEM_NODE_ASSIGNED = 11 [(aster.common.v1.spelling) = "work_item_node_assigned"];
     VALUE_WORK_ITEM_DUE = 12 [(aster.common.v1.spelling) = "work_item_due"];
     VALUE_PROJECT_ACCESS_RESULT = 13 [(aster.common.v1.spelling) = "project_access_result"];
+    VALUE_COMMENT_REPLY = 14 [(aster.common.v1.spelling) = "comment_reply"];
   }
 
   optional ValueKind value = 1;
