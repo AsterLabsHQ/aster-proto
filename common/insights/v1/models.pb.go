@@ -353,6 +353,79 @@ func (MetricSourceRecord_StatusCategoryKind) EnumDescriptor() ([]byte, []int) {
 	return file_common_insights_v1_models_proto_rawDescGZIP(), []int{13, 0}
 }
 
+type MetricSourceRecord_StatusColorKind int32
+
+const (
+	MetricSourceRecord_STATUS_COLOR_UNSPECIFIED MetricSourceRecord_StatusColorKind = 0
+	MetricSourceRecord_STATUS_COLOR_GRAY        MetricSourceRecord_StatusColorKind = 1
+	MetricSourceRecord_STATUS_COLOR_RED         MetricSourceRecord_StatusColorKind = 2
+	MetricSourceRecord_STATUS_COLOR_ORANGE      MetricSourceRecord_StatusColorKind = 3
+	MetricSourceRecord_STATUS_COLOR_YELLOW      MetricSourceRecord_StatusColorKind = 4
+	MetricSourceRecord_STATUS_COLOR_GREEN       MetricSourceRecord_StatusColorKind = 5
+	MetricSourceRecord_STATUS_COLOR_TEAL        MetricSourceRecord_StatusColorKind = 6
+	MetricSourceRecord_STATUS_COLOR_BLUE        MetricSourceRecord_StatusColorKind = 7
+	MetricSourceRecord_STATUS_COLOR_PURPLE      MetricSourceRecord_StatusColorKind = 8
+	MetricSourceRecord_STATUS_COLOR_PINK        MetricSourceRecord_StatusColorKind = 9
+	MetricSourceRecord_STATUS_COLOR_BROWN       MetricSourceRecord_StatusColorKind = 10
+)
+
+// Enum value maps for MetricSourceRecord_StatusColorKind.
+var (
+	MetricSourceRecord_StatusColorKind_name = map[int32]string{
+		0:  "STATUS_COLOR_UNSPECIFIED",
+		1:  "STATUS_COLOR_GRAY",
+		2:  "STATUS_COLOR_RED",
+		3:  "STATUS_COLOR_ORANGE",
+		4:  "STATUS_COLOR_YELLOW",
+		5:  "STATUS_COLOR_GREEN",
+		6:  "STATUS_COLOR_TEAL",
+		7:  "STATUS_COLOR_BLUE",
+		8:  "STATUS_COLOR_PURPLE",
+		9:  "STATUS_COLOR_PINK",
+		10: "STATUS_COLOR_BROWN",
+	}
+	MetricSourceRecord_StatusColorKind_value = map[string]int32{
+		"STATUS_COLOR_UNSPECIFIED": 0,
+		"STATUS_COLOR_GRAY":        1,
+		"STATUS_COLOR_RED":         2,
+		"STATUS_COLOR_ORANGE":      3,
+		"STATUS_COLOR_YELLOW":      4,
+		"STATUS_COLOR_GREEN":       5,
+		"STATUS_COLOR_TEAL":        6,
+		"STATUS_COLOR_BLUE":        7,
+		"STATUS_COLOR_PURPLE":      8,
+		"STATUS_COLOR_PINK":        9,
+		"STATUS_COLOR_BROWN":       10,
+	}
+)
+
+func (x MetricSourceRecord_StatusColorKind) Enum() *MetricSourceRecord_StatusColorKind {
+	p := new(MetricSourceRecord_StatusColorKind)
+	*p = x
+	return p
+}
+
+func (x MetricSourceRecord_StatusColorKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (MetricSourceRecord_StatusColorKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_common_insights_v1_models_proto_enumTypes[6].Descriptor()
+}
+
+func (MetricSourceRecord_StatusColorKind) Type() protoreflect.EnumType {
+	return &file_common_insights_v1_models_proto_enumTypes[6]
+}
+
+func (x MetricSourceRecord_StatusColorKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use MetricSourceRecord_StatusColorKind.Descriptor instead.
+func (MetricSourceRecord_StatusColorKind) EnumDescriptor() ([]byte, []int) {
+	return file_common_insights_v1_models_proto_rawDescGZIP(), []int{13, 1}
+}
+
 type PanoramaMetricDrilldownObject_KindKind int32
 
 const (
@@ -407,11 +480,11 @@ func (x PanoramaMetricDrilldownObject_KindKind) String() string {
 }
 
 func (PanoramaMetricDrilldownObject_KindKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_common_insights_v1_models_proto_enumTypes[6].Descriptor()
+	return file_common_insights_v1_models_proto_enumTypes[7].Descriptor()
 }
 
 func (PanoramaMetricDrilldownObject_KindKind) Type() protoreflect.EnumType {
-	return &file_common_insights_v1_models_proto_enumTypes[6]
+	return &file_common_insights_v1_models_proto_enumTypes[7]
 }
 
 func (x PanoramaMetricDrilldownObject_KindKind) Number() protoreflect.EnumNumber {
@@ -459,11 +532,11 @@ func (x MetricBoard_AccessModeKind) String() string {
 }
 
 func (MetricBoard_AccessModeKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_common_insights_v1_models_proto_enumTypes[7].Descriptor()
+	return file_common_insights_v1_models_proto_enumTypes[8].Descriptor()
 }
 
 func (MetricBoard_AccessModeKind) Type() protoreflect.EnumType {
-	return &file_common_insights_v1_models_proto_enumTypes[7]
+	return &file_common_insights_v1_models_proto_enumTypes[8]
 }
 
 func (x MetricBoard_AccessModeKind) Number() protoreflect.EnumNumber {
@@ -514,11 +587,11 @@ func (x MetricBoardChartSource_KindKind) String() string {
 }
 
 func (MetricBoardChartSource_KindKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_common_insights_v1_models_proto_enumTypes[8].Descriptor()
+	return file_common_insights_v1_models_proto_enumTypes[9].Descriptor()
 }
 
 func (MetricBoardChartSource_KindKind) Type() protoreflect.EnumType {
-	return &file_common_insights_v1_models_proto_enumTypes[8]
+	return &file_common_insights_v1_models_proto_enumTypes[9]
 }
 
 func (x MetricBoardChartSource_KindKind) Number() protoreflect.EnumNumber {
@@ -569,11 +642,11 @@ func (x MetricChartOwner_KindKind) String() string {
 }
 
 func (MetricChartOwner_KindKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_common_insights_v1_models_proto_enumTypes[9].Descriptor()
+	return file_common_insights_v1_models_proto_enumTypes[10].Descriptor()
 }
 
 func (MetricChartOwner_KindKind) Type() protoreflect.EnumType {
-	return &file_common_insights_v1_models_proto_enumTypes[9]
+	return &file_common_insights_v1_models_proto_enumTypes[10]
 }
 
 func (x MetricChartOwner_KindKind) Number() protoreflect.EnumNumber {
@@ -621,11 +694,11 @@ func (x RecordScheduleBar_KindKind) String() string {
 }
 
 func (RecordScheduleBar_KindKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_common_insights_v1_models_proto_enumTypes[10].Descriptor()
+	return file_common_insights_v1_models_proto_enumTypes[11].Descriptor()
 }
 
 func (RecordScheduleBar_KindKind) Type() protoreflect.EnumType {
-	return &file_common_insights_v1_models_proto_enumTypes[10]
+	return &file_common_insights_v1_models_proto_enumTypes[11]
 }
 
 func (x RecordScheduleBar_KindKind) Number() protoreflect.EnumNumber {
@@ -673,11 +746,11 @@ func (x RecordScheduleDependency_KindKind) String() string {
 }
 
 func (RecordScheduleDependency_KindKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_common_insights_v1_models_proto_enumTypes[11].Descriptor()
+	return file_common_insights_v1_models_proto_enumTypes[12].Descriptor()
 }
 
 func (RecordScheduleDependency_KindKind) Type() protoreflect.EnumType {
-	return &file_common_insights_v1_models_proto_enumTypes[11]
+	return &file_common_insights_v1_models_proto_enumTypes[12]
 }
 
 func (x RecordScheduleDependency_KindKind) Number() protoreflect.EnumNumber {
@@ -722,11 +795,11 @@ func (x RecordScheduleDependency_SourceKind) String() string {
 }
 
 func (RecordScheduleDependency_SourceKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_common_insights_v1_models_proto_enumTypes[12].Descriptor()
+	return file_common_insights_v1_models_proto_enumTypes[13].Descriptor()
 }
 
 func (RecordScheduleDependency_SourceKind) Type() protoreflect.EnumType {
-	return &file_common_insights_v1_models_proto_enumTypes[12]
+	return &file_common_insights_v1_models_proto_enumTypes[13]
 }
 
 func (x RecordScheduleDependency_SourceKind) Number() protoreflect.EnumNumber {
@@ -1312,6 +1385,7 @@ type SearchItemFields struct {
 	UpdatedAt      *string                        `protobuf:"bytes,14,opt,name=updatedAt,proto3,oneof" json:"updatedAt,omitempty"`
 	MatchedScopes  []*SearchMatchScope            `protobuf:"bytes,15,rep,name=matchedScopes,proto3" json:"matchedScopes,omitempty"`
 	Snippet        *SearchItemFields_SnippetValue `protobuf:"bytes,16,opt,name=snippet,proto3" json:"snippet,omitempty"`
+	DisplayCode    *string                        `protobuf:"bytes,17,opt,name=displayCode,proto3,oneof" json:"displayCode,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -1456,6 +1530,13 @@ func (x *SearchItemFields) GetSnippet() *SearchItemFields_SnippetValue {
 		return x.Snippet
 	}
 	return nil
+}
+
+func (x *SearchItemFields) GetDisplayCode() string {
+	if x != nil && x.DisplayCode != nil {
+		return *x.DisplayCode
+	}
+	return ""
 }
 
 type RecentSearchItem struct {
@@ -1662,6 +1743,7 @@ type MetricSourceRecord struct {
 	TypeName       *string                                `protobuf:"bytes,4,opt,name=typeName,proto3,oneof" json:"typeName,omitempty"`
 	StatusName     *string                                `protobuf:"bytes,5,opt,name=statusName,proto3,oneof" json:"statusName,omitempty"`
 	StatusCategory *MetricSourceRecord_StatusCategoryKind `protobuf:"varint,6,opt,name=statusCategory,proto3,enum=aster.insights.v1.MetricSourceRecord_StatusCategoryKind,oneof" json:"statusCategory,omitempty"`
+	StatusColor    *MetricSourceRecord_StatusColorKind    `protobuf:"varint,10,opt,name=statusColor,proto3,enum=aster.insights.v1.MetricSourceRecord_StatusColorKind,oneof" json:"statusColor,omitempty"`
 	DisplayValues  map[string]string                      `protobuf:"bytes,7,rep,name=displayValues,proto3" json:"displayValues,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	GroupValue     *string                                `protobuf:"bytes,8,opt,name=groupValue,proto3,oneof" json:"groupValue,omitempty"`
 	Record         *v1.WorkItemQuerySnapshot              `protobuf:"bytes,9,opt,name=record,proto3" json:"record,omitempty"`
@@ -1739,6 +1821,13 @@ func (x *MetricSourceRecord) GetStatusCategory() MetricSourceRecord_StatusCatego
 		return *x.StatusCategory
 	}
 	return MetricSourceRecord_STATUS_CATEGORY_UNSPECIFIED
+}
+
+func (x *MetricSourceRecord) GetStatusColor() MetricSourceRecord_StatusColorKind {
+	if x != nil && x.StatusColor != nil {
+		return *x.StatusColor
+	}
+	return MetricSourceRecord_STATUS_COLOR_UNSPECIFIED
 }
 
 func (x *MetricSourceRecord) GetDisplayValues() map[string]string {
@@ -4259,15 +4348,19 @@ func (x *RecordTreeQuery) GetRecordTreeQueryFields() *RecordTreeQueryFields {
 }
 
 type RecordTreeQueryFields struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Limit         *int64                 `protobuf:"varint,1,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
-	Cursor        *string                `protobuf:"bytes,2,opt,name=cursor,proto3,oneof" json:"cursor,omitempty"`
-	ParentId      *string                `protobuf:"bytes,3,opt,name=parentId,proto3,oneof" json:"parentId,omitempty"`
-	ParentLevel   *int64                 `protobuf:"varint,4,opt,name=parentLevel,proto3,oneof" json:"parentLevel,omitempty"`
-	ExpandDepth   *int64                 `protobuf:"varint,5,opt,name=expandDepth,proto3,oneof" json:"expandDepth,omitempty"`
-	Search        *string                `protobuf:"bytes,6,opt,name=search,proto3,oneof" json:"search,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Limit          *int64                 `protobuf:"varint,1,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
+	Cursor         *string                `protobuf:"bytes,2,opt,name=cursor,proto3,oneof" json:"cursor,omitempty"`
+	ParentId       *string                `protobuf:"bytes,3,opt,name=parentId,proto3,oneof" json:"parentId,omitempty"`
+	ParentLevel    *int64                 `protobuf:"varint,4,opt,name=parentLevel,proto3,oneof" json:"parentLevel,omitempty"`
+	ExpandDepth    *int64                 `protobuf:"varint,5,opt,name=expandDepth,proto3,oneof" json:"expandDepth,omitempty"`
+	Search         *string                `protobuf:"bytes,6,opt,name=search,proto3,oneof" json:"search,omitempty"`
+	Offset         *int64                 `protobuf:"varint,7,opt,name=offset,proto3,oneof" json:"offset,omitempty"`
+	PositionOf     *string                `protobuf:"bytes,8,opt,name=positionOf,proto3,oneof" json:"positionOf,omitempty"`
+	ToggledIds     []*v1.WorkItemId       `protobuf:"bytes,9,rep,name=toggledIds,proto3" json:"toggledIds,omitempty"`
+	QuickFilterIds []*v1.Id               `protobuf:"bytes,10,rep,name=quickFilterIds,proto3" json:"quickFilterIds,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *RecordTreeQueryFields) Reset() {
@@ -4340,6 +4433,34 @@ func (x *RecordTreeQueryFields) GetSearch() string {
 		return *x.Search
 	}
 	return ""
+}
+
+func (x *RecordTreeQueryFields) GetOffset() int64 {
+	if x != nil && x.Offset != nil {
+		return *x.Offset
+	}
+	return 0
+}
+
+func (x *RecordTreeQueryFields) GetPositionOf() string {
+	if x != nil && x.PositionOf != nil {
+		return *x.PositionOf
+	}
+	return ""
+}
+
+func (x *RecordTreeQueryFields) GetToggledIds() []*v1.WorkItemId {
+	if x != nil {
+		return x.ToggledIds
+	}
+	return nil
+}
+
+func (x *RecordTreeQueryFields) GetQuickFilterIds() []*v1.Id {
+	if x != nil {
+		return x.QuickFilterIds
+	}
+	return nil
 }
 
 type RecordScheduleQuery struct {
@@ -4734,6 +4855,8 @@ type RecordScheduleDependency struct {
 	Source         *RecordScheduleDependency_SourceKind `protobuf:"varint,4,opt,name=source,proto3,enum=aster.insights.v1.RecordScheduleDependency_SourceKind,oneof" json:"source,omitempty"`
 	OffsetWorkdays *int64                               `protobuf:"varint,5,opt,name=offsetWorkdays,proto3,oneof" json:"offsetWorkdays,omitempty"`
 	ScheduleLinked *bool                                `protobuf:"varint,6,opt,name=scheduleLinked,proto3,oneof" json:"scheduleLinked,omitempty"`
+	Violated       *bool                                `protobuf:"varint,7,opt,name=violated,proto3,oneof" json:"violated,omitempty"`
+	Critical       *bool                                `protobuf:"varint,8,opt,name=critical,proto3,oneof" json:"critical,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -4806,6 +4929,20 @@ func (x *RecordScheduleDependency) GetOffsetWorkdays() int64 {
 func (x *RecordScheduleDependency) GetScheduleLinked() bool {
 	if x != nil && x.ScheduleLinked != nil {
 		return *x.ScheduleLinked
+	}
+	return false
+}
+
+func (x *RecordScheduleDependency) GetViolated() bool {
+	if x != nil && x.Violated != nil {
+		return *x.Violated
+	}
+	return false
+}
+
+func (x *RecordScheduleDependency) GetCritical() bool {
+	if x != nil && x.Critical != nil {
+		return *x.Critical
 	}
 	return false
 }
@@ -5757,7 +5894,7 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\rVALUE_COMMENT\x10\x03\x1a\v\xda\xf3\x18\acomment:\b\xca\xf3\x18\x04\b\x01\x10\x01B\b\n" +
 	"\x06_value\"q\n" +
 	"\x0fSearchFilterIds\x12T\n" +
-	"\x05value\x18\x01 \x03(\v2\x13.aster.common.v1.IdB)\xd2\xf3\x18%\"#{\"maxItems\":200,\"uniqueItems\":true}R\x05value:\b\xca\xf3\x18\x04\b\x01\x10\x01\"\xa9\x11\n" +
+	"\x05value\x18\x01 \x03(\v2\x13.aster.common.v1.IdB)\xd2\xf3\x18%\"#{\"maxItems\":200,\"uniqueItems\":true}R\x05value:\b\xca\xf3\x18\x04\b\x01\x10\x01\"\xbc\x12\n" +
 	"\x11GlobalSearchInput\x12B\n" +
 	"\x05query\x18\x01 \x01(\tB'\xd2\xf3\x18#\b\x01\"\x1f{\"minLength\":1,\"maxLength\":200}H\x00R\x05query\x88\x01\x01\x12\xa8\x01\n" +
 	"\n" +
@@ -5776,8 +5913,8 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\tcreatedTo\x18\t \x01(\tBB\xd2\xf3\x18>\x1a$Inclusive creation time upper bound.\"\x16{\"format\":\"date-time\"}H\x02R\tcreatedTo\x88\x01\x01\x12g\n" +
 	"\vupdatedFrom\x18\n" +
 	" \x01(\tB@\xd2\xf3\x18<\x1a\"Inclusive update time lower bound.\"\x16{\"format\":\"date-time\"}H\x03R\vupdatedFrom\x88\x01\x01\x12c\n" +
-	"\tupdatedTo\x18\v \x01(\tB@\xd2\xf3\x18<\x1a\"Inclusive update time upper bound.\"\x16{\"format\":\"date-time\"}H\x04R\tupdatedTo\x88\x01\x01\x12\xc3\x01\n" +
-	"\vmatchScopes\x18\f \x03(\v2#.aster.insights.v1.SearchMatchScopeB|\xd2\xf3\x18x\x1aSAn omitted or empty selection uses title, description and comment where applicable.\"!{\"maxItems\":3,\"uniqueItems\":true}R\vmatchScopes\x12\x83\x01\n" +
+	"\tupdatedTo\x18\v \x01(\tB@\xd2\xf3\x18<\x1a\"Inclusive update time upper bound.\"\x16{\"format\":\"date-time\"}H\x04R\tupdatedTo\x88\x01\x01\x12\xd6\x02\n" +
+	"\vmatchScopes\x18\f \x03(\v2#.aster.insights.v1.SearchMatchScopeB\x8e\x02\xd2\xf3\x18\x89\x02\x1a\xe3\x01An omitted or empty selection uses title, description and comment where applicable. The title scope includes work item codes: a keyword such as STORY-42 finds the item with this code first, then items whose codes start with it.\"!{\"maxItems\":3,\"uniqueItems\":true}R\vmatchScopes\x12\x83\x01\n" +
 	"\x10includeCompleted\x18\r \x01(\bBR\xd2\xf3\x18N\x1a9Include work items whose pinned status has category done.\"\x11{\"default\":false}H\x05R\x10includeCompleted\x88\x01\x01\x12\xad\x01\n" +
 	"\x0fincludeArchived\x18\x0e \x01(\bB~\xd2\xf3\x18z\x1aeInclude readable archived work items for a member caller. Application searches use active work items.\"\x11{\"default\":false}H\x06R\x0fincludeArchived\x88\x01\x01\x12I\n" +
 	"\x05limit\x18\x0f \x01(\x03B.\xd2\xf3\x18*\"({\"minimum\":1,\"maximum\":100,\"default\":20}H\aR\x05limit\x88\x01\x01\x12\x89\x02\n" +
@@ -5811,7 +5948,7 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\v_nextCursor\"\x90\x01\n" +
 	"\n" +
 	"SearchItem\x12W\n" +
-	"\x10searchItemFields\x18\x01 \x01(\v2#.aster.insights.v1.SearchItemFieldsB\x06\xd2\xf3\x18\x02(\x01R\x10searchItemFields:)\xca\xf3\x18%\b\x01\x18\x01*\x1f{\"unevaluatedProperties\":false}\"\xd9\x12\n" +
+	"\x10searchItemFields\x18\x01 \x01(\v2#.aster.insights.v1.SearchItemFieldsB\x06\xd2\xf3\x18\x02(\x01R\x10searchItemFields:)\xca\xf3\x18%\b\x01\x18\x01*\x1f{\"unevaluatedProperties\":false}\"\xe0\x14\n" +
 	"\x10SearchItemFields\x12\x1f\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x02id\x88\x01\x01\x12M\n" +
@@ -5838,9 +5975,10 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"or the creation time if those details have stayed the same.\n" +
 	"\"\x16{\"format\":\"date-time\"}H\rR\tupdatedAt\x88\x01\x01\x12Q\n" +
 	"\rmatchedScopes\x18\x0f \x03(\v2#.aster.insights.v1.SearchMatchScopeB\x06\xd2\xf3\x18\x02\b\bR\rmatchedScopes\x12R\n" +
-	"\asnippet\x18\x10 \x01(\v20.aster.insights.v1.SearchItemFields.SnippetValueB\x06\xd2\xf3\x18\x02\b\tR\asnippet\x1a\x85\x04\n" +
-	"\fSnippetValue\x12a\n" +
-	"\x04text\x18\x01 \x01(\tBH\xd2\xf3\x18D\b\x01\x1a@A normalized plain-text excerpt of a readable matching fragment.H\x00R\x04text\x88\x01\x01\x12\xb2\x01\n" +
+	"\asnippet\x18\x10 \x01(\v20.aster.insights.v1.SearchItemFields.SnippetValueB\x06\xd2\xf3\x18\x02\b\tR\asnippet\x12\x91\x01\n" +
+	"\vdisplayCode\x18\x11 \x01(\tBj\xd2\xf3\x18f\x1adCode of a work item, such as STORY-42. Omitted for a work item without a number and for other kinds.H\x0eR\vdisplayCode\x88\x01\x01\x1a\xe8\x04\n" +
+	"\fSnippetValue\x12\xc3\x01\n" +
+	"\x04text\x18\x01 \x01(\tB\xa9\x01\xd2\xf3\x18\xa4\x01\b\x01\x1a\x9f\x01A plain-text excerpt of a readable matching fragment, in its original letters and with single spaces. Contains the title when a work item is found by its code.H\x00R\x04text\x88\x01\x01\x12\xb2\x01\n" +
 	"\n" +
 	"highlights\x18\x02 \x03(\v2D.aster.insights.v1.SearchItemFields.SnippetValue.HighlightsItemValueBL\xd2\xf3\x18H\b\x02\x1aDZero-based Unicode code point ranges in text, with an exclusive end.R\n" +
 	"highlights\x1a\xad\x01\n" +
@@ -5878,7 +6016,8 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"_createdAtB\f\n" +
 	"\n" +
-	"_updatedAt\"\xad\x04\n" +
+	"_updatedAtB\x0e\n" +
+	"\f_displayCode\"\xad\x04\n" +
 	"\x10RecentSearchItem\x12W\n" +
 	"\x10searchItemFields\x18\x01 \x01(\v2#.aster.insights.v1.SearchItemFieldsB\x06\xd2\xf3\x18\x02(\x01R\x10searchItemFields\x12R\n" +
 	"\afields2\x18\x02 \x01(\v20.aster.insights.v1.RecentSearchItem.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1a\xc0\x02\n" +
@@ -5937,7 +6076,7 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\x0e\n" +
 	"\f_unavailableB\x11\n" +
-	"\x0f_operationsKind\"\xc2\f\n" +
+	"\x0f_operationsKind\"\xa8\x12\n" +
 	"\x12MetricSourceRecord\x122\n" +
 	"\aproject\x18\x01 \x01(\v2\x18.aster.common.v1.ProjectR\aproject\x12\x81\x01\n" +
 	"\tprojectId\x18\x02 \x01(\tB^\xd2\xf3\x18Z\x1aTOnly the source project ID is returned to application identities in chart drilldown.b\x02IdH\x00R\tprojectId\x88\x01\x01\x12{\n" +
@@ -5946,10 +6085,12 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"statusName\x18\x05 \x01(\tBC\xd2\xf3\x18?\x1a=Status caption resolved from the work item's pinned workflow.H\x03R\n" +
 	"statusName\x88\x01\x01\x12e\n" +
-	"\x0estatusCategory\x18\x06 \x01(\x0e28.aster.insights.v1.MetricSourceRecord.StatusCategoryKindH\x04R\x0estatusCategory\x88\x01\x01\x12\xe7\x01\n" +
+	"\x0estatusCategory\x18\x06 \x01(\x0e28.aster.insights.v1.MetricSourceRecord.StatusCategoryKindH\x04R\x0estatusCategory\x88\x01\x01\x12\xc9\x02\n" +
+	"\vstatusColor\x18\n" +
+	" \x01(\x0e25.aster.insights.v1.MetricSourceRecord.StatusColorKindB\xea\x01\xd2\xf3\x18\xe5\x01\x1a\xe2\x01Named color of the status in the published workflow, so that a new color appears on all work items at once. The version that the work item uses decides for a status that is no longer published. Absent when no color was chosen.H\x05R\vstatusColor\x88\x01\x01\x12\xe7\x01\n" +
 	"\rdisplayValues\x18\a \x03(\v28.aster.insights.v1.MetricSourceRecord.DisplayValuesEntryB\x86\x01\xd2\xf3\x18\x81\x01\x1a\x7fDisplay labels for visible mapped choice fields and exact decimal text for visible numeric fields, keyed by panorama column ID.R\rdisplayValues\x12\xd8\x01\n" +
 	"\n" +
-	"groupValue\x18\b \x01(\tB\xb2\x01\xd2\xf3\x18\xad\x01\x1a\xaa\x01A grouping value when grouped, including a normalized decimal for number and percentage or the option label for a choice. Omitted for missing values or ungrouped queries.H\x05R\n" +
+	"groupValue\x18\b \x01(\tB\xb2\x01\xd2\xf3\x18\xad\x01\x1a\xaa\x01A grouping value when grouped, including a normalized decimal for number and percentage or the option label for a choice. Omitted for missing values or ungrouped queries.H\x06R\n" +
 	"groupValue\x88\x01\x01\x12\xa0\x01\n" +
 	"\x06record\x18\t \x01(\v2&.aster.common.v1.WorkItemQuerySnapshotB`\xd2\xf3\x18\\\b\x03\x1aXVisible record summary. Values use panorama column IDs. Open the source project to edit.R\x06record\x1a@\n" +
 	"\x12DisplayValuesEntry\x12\x10\n" +
@@ -5959,14 +6100,31 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\x1bSTATUS_CATEGORY_UNSPECIFIED\x10\x00\x12\"\n" +
 	"\x14STATUS_CATEGORY_TODO\x10\x01\x1a\b\xda\xf3\x18\x04todo\x120\n" +
 	"\x1bSTATUS_CATEGORY_IN_PROGRESS\x10\x02\x1a\x0f\xda\xf3\x18\vin_progress\x12\"\n" +
-	"\x14STATUS_CATEGORY_DONE\x10\x03\x1a\b\xda\xf3\x18\x04done:G\xca\xf3\x18C\b\x01*?{\"oneOf\":[{\"required\":[\"project\"]},{\"required\":[\"projectId\"]}]}B\f\n" +
+	"\x14STATUS_CATEGORY_DONE\x10\x03\x1a\b\xda\xf3\x18\x04done\"\x87\x03\n" +
+	"\x0fStatusColorKind\x12\x1c\n" +
+	"\x18STATUS_COLOR_UNSPECIFIED\x10\x00\x12\x1f\n" +
+	"\x11STATUS_COLOR_GRAY\x10\x01\x1a\b\xda\xf3\x18\x04gray\x12\x1d\n" +
+	"\x10STATUS_COLOR_RED\x10\x02\x1a\a\xda\xf3\x18\x03red\x12#\n" +
+	"\x13STATUS_COLOR_ORANGE\x10\x03\x1a\n" +
+	"\xda\xf3\x18\x06orange\x12#\n" +
+	"\x13STATUS_COLOR_YELLOW\x10\x04\x1a\n" +
+	"\xda\xf3\x18\x06yellow\x12!\n" +
+	"\x12STATUS_COLOR_GREEN\x10\x05\x1a\t\xda\xf3\x18\x05green\x12\x1f\n" +
+	"\x11STATUS_COLOR_TEAL\x10\x06\x1a\b\xda\xf3\x18\x04teal\x12\x1f\n" +
+	"\x11STATUS_COLOR_BLUE\x10\a\x1a\b\xda\xf3\x18\x04blue\x12#\n" +
+	"\x13STATUS_COLOR_PURPLE\x10\b\x1a\n" +
+	"\xda\xf3\x18\x06purple\x12\x1f\n" +
+	"\x11STATUS_COLOR_PINK\x10\t\x1a\b\xda\xf3\x18\x04pink\x12!\n" +
+	"\x12STATUS_COLOR_BROWN\x10\n" +
+	"\x1a\t\xda\xf3\x18\x05brown:G\xca\xf3\x18C\b\x01*?{\"oneOf\":[{\"required\":[\"project\"]},{\"required\":[\"projectId\"]}]}B\f\n" +
 	"\n" +
 	"_projectIdB\f\n" +
 	"\n" +
 	"_spaceNameB\v\n" +
 	"\t_typeNameB\r\n" +
 	"\v_statusNameB\x11\n" +
-	"\x0f_statusCategoryB\r\n" +
+	"\x0f_statusCategoryB\x0e\n" +
+	"\f_statusColorB\r\n" +
 	"\v_groupValue\"\xe8\x06\n" +
 	"\x14PanoramaMetricResult\x12E\n" +
 	"\fviewRevision\x18\x01 \x01(\tB\x1c\xd2\xf3\x18\x18\b\x01b\x14PanoramaReadRevisionH\x00R\fviewRevision\x88\x01\x01\x12e\n" +
@@ -6394,33 +6552,45 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\a_columnB\v\n" +
 	"\t_rowCount\"\xa2\x01\n" +
 	"\x0fRecordTreeQuery\x12f\n" +
-	"\x15recordTreeQueryFields\x18\x01 \x01(\v2(.aster.insights.v1.RecordTreeQueryFieldsB\x06\xd2\xf3\x18\x02(\x01R\x15recordTreeQueryFields:'\xca\xf3\x18#\b\x01*\x1f{\"unevaluatedProperties\":false}\"\xa9\b\n" +
-	"\x15RecordTreeQueryFields\x12\xa7\x01\n" +
-	"\x05limit\x18\x01 \x01(\x03B\x8b\x01\xd2\xf3\x18\x86\x01\x1aZSibling count at the requested page level. The expansion has a separate overall row limit.\"({\"minimum\":1,\"maximum\":100,\"default\":50}H\x00R\x05limit\x88\x01\x01\x12\xb4\x01\n" +
+	"\x15recordTreeQueryFields\x18\x01 \x01(\v2(.aster.insights.v1.RecordTreeQueryFieldsB\x06\xd2\xf3\x18\x02(\x01R\x15recordTreeQueryFields:'\xca\xf3\x18#\b\x01*\x1f{\"unevaluatedProperties\":false}\"\xd8\x12\n" +
+	"\x15RecordTreeQueryFields\x12\xee\x01\n" +
+	"\x05limit\x18\x01 \x01(\x03B\xd2\x01\xd2\xf3\x18\xcd\x01\x1a\xa0\x01Sibling count at the requested page level. The expansion has a separate overall row limit. With offset or positionOf, the number of displayed rows of any level.\"({\"minimum\":1,\"maximum\":100,\"default\":50}H\x00R\x05limit\x88\x01\x01\x12\xb4\x01\n" +
 	"\x06cursor\x18\x02 \x01(\tB\x96\x01\xd2\xf3\x18\x91\x01\x1a{Continuation bound to the caller, authorized view, search, and parent coordinate. Page size and expansion depth can change.\"\x12{\"maxLength\":2048}H\x01R\x06cursor\x88\x01\x01\x121\n" +
 	"\bparentId\x18\x03 \x01(\tB\x10\xd2\xf3\x18\fb\n" +
 	"WorkItemIdH\x02R\bparentId\x88\x01\x01\x12\x9f\x01\n" +
 	"\vparentLevel\x18\x04 \x01(\x03Bx\xd2\xf3\x18t\x1aWDisplayed level of the parent. It must be strictly less than the configured tree depth.\"\x19{\"minimum\":1,\"maximum\":9}H\x03R\vparentLevel\x88\x01\x01\x12\xbd\x01\n" +
 	"\vexpandDepth\x18\x05 \x01(\x03B\x95\x01\xd2\xf3\x18\x90\x01\x1afLevels to return including the requested sibling level. Expansion stops at the configured final level.\"&{\"minimum\":1,\"maximum\":10,\"default\":1}H\x04R\vexpandDepth\x88\x01\x01\x12v\n" +
-	"\x06search\x18\x06 \x01(\tBY\xd2\xf3\x18U\x1a@Additional search applied to the readable fields of every level.\"\x11{\"maxLength\":200}H\x05R\x06search\x88\x01\x01:U\xca\xf3\x18Q\b\x01*M{\"dependentRequired\":{\"parentId\":[\"parentLevel\"],\"parentLevel\":[\"parentId\"]}}B\b\n" +
+	"\x06search\x18\x06 \x01(\tBY\xd2\xf3\x18U\x1a@Additional search applied to the readable fields of every level.\"\x11{\"maxLength\":200}H\x05R\x06search\x88\x01\x01\x12\xcd\x02\n" +
+	"\x06offset\x18\a \x01(\x03B\xaf\x02\xd2\xf3\x18\xaa\x02\x1a\x86\x02Number of the first row to return, counted from 0 over the displayed rows from top to bottom. The answer has the rows of all levels in display order, without cursors. At most 20000 rows can be displayed at once; collapse branches or narrow the query beyond that.\"\x1f{\"minimum\":0,\"maximum\":1000000}H\x06R\x06offset\x88\x01\x01\x12\x8f\x01\n" +
+	"\n" +
+	"positionOf\x18\b \x01(\tBj\xd2\xf3\x18f\x1aXAlso return the row number of this work item. Without offset, the rows start at the top.b\n" +
+	"WorkItemIdH\aR\n" +
+	"positionOf\x88\x01\x01\x12\xbc\x02\n" +
+	"\n" +
+	"toggledIds\x18\t \x03(\v2\x1b.aster.common.v1.WorkItemIdB\xfe\x01\xd2\xf3\x18\xf9\x01\x1a\xd0\x01Items whose expansion differs from expandDepth: closed ones at the levels that expandDepth opens, open ones below. Only together with offset or positionOf. A list schedule has a single level and ignores them.\"${\"maxItems\":1000,\"uniqueItems\":true}R\n" +
+	"toggledIds\x12\xea\x01\n" +
+	"\x0equickFilterIds\x18\n" +
+	" \x03(\v2\x13.aster.common.v1.IdB\xac\x01\xd2\xf3\x18\xa7\x01\x1a\x80\x01Quick filters of the view to switch on. An item has to match all of them. An unknown ID returns 400 view_quick_filter_not_found.\"\"{\"maxItems\":10,\"uniqueItems\":true}R\x0equickFilterIds:\x94\x02\xca\xf3\x18\x8f\x02\b\x01*\x8a\x02{\"dependentRequired\":{\"parentId\":[\"parentLevel\"],\"parentLevel\":[\"parentId\"]},\"if\":{\"anyOf\":[{\"required\":[\"offset\"]},{\"required\":[\"positionOf\"]}]},\"then\":{\"not\":{\"anyOf\":[{\"required\":[\"cursor\"]},{\"required\":[\"parentId\"]}]}},\"else\":{\"not\":{\"required\":[\"toggledIds\"]}}}B\b\n" +
 	"\x06_limitB\t\n" +
 	"\a_cursorB\v\n" +
 	"\t_parentIdB\x0e\n" +
 	"\f_parentLevelB\x0e\n" +
 	"\f_expandDepthB\t\n" +
-	"\a_search\"\xf3\x02\n" +
+	"\a_searchB\t\n" +
+	"\a_offsetB\r\n" +
+	"\v_positionOf\"\xf5\x02\n" +
 	"\x13RecordScheduleQuery\x12f\n" +
 	"\x15recordTreeQueryFields\x18\x01 \x01(\v2(.aster.insights.v1.RecordTreeQueryFieldsB\x06\xd2\xf3\x18\x02(\x01R\x15recordTreeQueryFields\x12<\n" +
-	"\tstartDate\x18\x02 \x01(\tB\x19\xd2\xf3\x18\x15\b\x01\"\x11{\"format\":\"date\"}H\x00R\tstartDate\x88\x01\x01\x12s\n" +
-	"\aendDate\x18\x03 \x01(\tBT\xd2\xf3\x18P\b\x02\x1a9Inclusive end date within 366 calendar days of startDate.\"\x11{\"format\":\"date\"}H\x01R\aendDate\x88\x01\x01:'\xca\xf3\x18#\b\x01*\x1f{\"unevaluatedProperties\":false}B\f\n" +
+	"\tstartDate\x18\x02 \x01(\tB\x19\xd2\xf3\x18\x15\b\x01\"\x11{\"format\":\"date\"}H\x00R\tstartDate\x88\x01\x01\x12u\n" +
+	"\aendDate\x18\x03 \x01(\tBV\xd2\xf3\x18R\b\x02\x1a;Inclusive end date. The window can span 3660 calendar days.\"\x11{\"format\":\"date\"}H\x01R\aendDate\x88\x01\x01:'\xca\xf3\x18#\b\x01*\x1f{\"unevaluatedProperties\":false}B\f\n" +
 	"\n" +
 	"_startDateB\n" +
 	"\n" +
-	"\b_endDate\"\xb3\x05\n" +
+	"\b_endDate\"\xcf\x06\n" +
 	"\x12RecordSchedulePage\x12a\n" +
 	"\x14recordTreePageFields\x18\x01 \x01(\v2%.aster.common.v1.RecordTreePageFieldsB\x06\xd2\xf3\x18\x02(\x01R\x14recordTreePageFields\x12S\n" +
-	"\x04bars\x18\x02 \x03(\v2$.aster.insights.v1.RecordScheduleBarB\x19\xd2\xf3\x18\x15\b\x01\"\x11{\"maxItems\":2000}R\x04bars\x12\xf2\x01\n" +
-	"\bpeerBars\x18\x03 \x03(\v2$.aster.insights.v1.RecordScheduleBarB\xaf\x01\xd2\xf3\x18\xaa\x01\b\x02\x1a\x92\x01Readable in-window bars directly connected to this page. Each peer activity counts toward the overall limit of 2000 displayed rows and activities.\"\x11{\"maxItems\":2000}R\bpeerBars\x12W\n" +
+	"\x04bars\x18\x02 \x03(\v2$.aster.insights.v1.RecordScheduleBarB\x19\xd2\xf3\x18\x15\b\x01\"\x11{\"maxItems\":2000}R\x04bars\x12\x8e\x03\n" +
+	"\bpeerBars\x18\x03 \x03(\v2$.aster.insights.v1.RecordScheduleBarB\xcb\x02\xd2\xf3\x18\xc6\x02\b\x02\x1a\xae\x02Readable bars at the other end of a dependency of this page: in-window activities of other projects, and activities of the page's own plans that lie outside the window or belong to a row that is not on this page. Each peer activity counts toward the overall limit of 2000 displayed rows and activities.\"\x11{\"maxItems\":2000}R\bpeerBars\x12W\n" +
 	"\fdependencies\x18\x04 \x03(\v2+.aster.insights.v1.RecordScheduleDependencyB\x06\xd2\xf3\x18\x02\b\x03R\fdependencies\x12n\n" +
 	"\rcriticalPaths\x18\x05 \x03(\v2-.aster.insights.v1.RecordScheduleCriticalPathB\x19\xd2\xf3\x18\x15\b\x04\"\x11{\"maxItems\":2000}R\rcriticalPaths:'\xca\xf3\x18#\b\x01*\x1f{\"unevaluatedProperties\":false}\"\x9e\f\n" +
 	"\x11RecordScheduleBar\x12-\n" +
@@ -6492,14 +6662,16 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"_projectIdB\r\n" +
 	"\v_planRootIdB\r\n" +
-	"\v_activityId\"\xeb\x06\n" +
+	"\v_activityId\"\x94\r\n" +
 	"\x18RecordScheduleDependency\x12S\n" +
 	"\vpredecessor\x18\x01 \x01(\v2).aster.insights.v1.RecordScheduleEndpointB\x06\xd2\xf3\x18\x02\b\x01R\vpredecessor\x12I\n" +
-	"\x06target\x18\x02 \x01(\v2).aster.insights.v1.RecordScheduleEndpointB\x06\xd2\xf3\x18\x02\b\x02R\x06target\x12U\n" +
-	"\x04kind\x18\x03 \x01(\x0e24.aster.insights.v1.RecordScheduleDependency.KindKindB\x06\xd2\xf3\x18\x02\b\x03H\x00R\x04kind\x88\x01\x01\x12[\n" +
-	"\x06source\x18\x04 \x01(\x0e26.aster.insights.v1.RecordScheduleDependency.SourceKindB\x06\xd2\xf3\x18\x02\b\x04H\x01R\x06source\x88\x01\x01\x12H\n" +
-	"\x0eoffsetWorkdays\x18\x05 \x01(\x03B\x1b\xd2\xf3\x18\x17b\x15PlanRuleWorkdayOffsetH\x02R\x0eoffsetWorkdays\x88\x01\x01\x12+\n" +
-	"\x0escheduleLinked\x18\x06 \x01(\bH\x03R\x0escheduleLinked\x88\x01\x01\"\xaf\x01\n" +
+	"\x06target\x18\x02 \x01(\v2).aster.insights.v1.RecordScheduleEndpointB\x06\xd2\xf3\x18\x02\b\x02R\x06target\x12\xde\x01\n" +
+	"\x04kind\x18\x03 \x01(\x0e24.aster.insights.v1.RecordScheduleDependency.KindKindB\x8e\x01\xd2\xf3\x18\x89\x01\b\x03\x1a\x84\x01A dependency is finish_to_start or finish_to_finish, the two kinds that can be written. start_to_finish occurs only for a date rule.H\x00R\x04kind\x88\x01\x01\x12\xf3\x01\n" +
+	"\x06source\x18\x04 \x01(\x0e26.aster.insights.v1.RecordScheduleDependency.SourceKindB\x9d\x01\xd2\xf3\x18\x98\x01\b\x04\x1a\x93\x01dependency is a task or activity dependency. date_rule is a date rule between projects from a start to a finish; other date rules are not returned.H\x01R\x06source\x88\x01\x01\x12\x89\x01\n" +
+	"\x0eoffsetWorkdays\x18\x05 \x01(\x03B\\\xd2\xf3\x18X\x1a?Distance that a date rule requires. A dependency has no offset.b\x15PlanRuleWorkdayOffsetH\x02R\x0eoffsetWorkdays\x88\x01\x01\x12+\n" +
+	"\x0escheduleLinked\x18\x06 \x01(\bH\x03R\x0escheduleLinked\x88\x01\x01\x12~\n" +
+	"\bviolated\x18\a \x01(\bB]\xd2\xf3\x18Y\b\x05\x1aUThe dates of the two bars break the link, counted in workdays of the tenant calendar.H\x04R\bviolated\x88\x01\x01\x12\xc5\x01\n" +
+	"\bcritical\x18\b \x01(\bB\xa3\x01\xd2\xf3\x18\x9e\x01\b\x06\x1a\x99\x01Both bars are on the critical path and the link leaves no slack between them. Always false for a date rule and for a dependency that does not move dates.H\x05R\bcritical\x88\x01\x01\"\xaf\x01\n" +
 	"\bKindKind\x12\x14\n" +
 	"\x10KIND_UNSPECIFIED\x10\x00\x12-\n" +
 	"\x14KIND_FINISH_TO_START\x10\x01\x1a\x13\xda\xf3\x18\x0ffinish_to_start\x12/\n" +
@@ -6510,11 +6682,13 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\x12SOURCE_UNSPECIFIED\x10\x00\x12%\n" +
 	"\x11SOURCE_DEPENDENCY\x10\x01\x1a\x0e\xda\xf3\x18\n" +
 	"dependency\x12#\n" +
-	"\x10SOURCE_DATE_RULE\x10\x02\x1a\r\xda\xf3\x18\tdate_rule:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\a\n" +
+	"\x10SOURCE_DATE_RULE\x10\x02\x1a\r\xda\xf3\x18\tdate_rule:\x87\x01\xca\xf3\x18\x82\x01\b\x01\"^One link between two returned bars. Predecessor, target, kind and source together identify it.*\x1e{\"additionalProperties\":false}B\a\n" +
 	"\x05_kindB\t\n" +
 	"\a_sourceB\x11\n" +
 	"\x0f_offsetWorkdaysB\x11\n" +
-	"\x0f_scheduleLinked\"\xd8\x02\n" +
+	"\x0f_scheduleLinkedB\v\n" +
+	"\t_violatedB\v\n" +
+	"\t_critical\"\xd8\x02\n" +
 	"\x1aRecordScheduleCriticalPath\x12-\n" +
 	"\tprojectId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x127\n" +
@@ -6541,7 +6715,7 @@ func file_common_insights_v1_models_proto_rawDescGZIP() []byte {
 	return file_common_insights_v1_models_proto_rawDescData
 }
 
-var file_common_insights_v1_models_proto_enumTypes = make([]protoimpl.EnumInfo, 13)
+var file_common_insights_v1_models_proto_enumTypes = make([]protoimpl.EnumInfo, 14)
 var file_common_insights_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 79)
 var file_common_insights_v1_models_proto_goTypes = []any{
 	(SearchCategory_ValueKind)(0),                             // 0: aster.insights.v1.SearchCategory.ValueKind
@@ -6550,226 +6724,231 @@ var file_common_insights_v1_models_proto_goTypes = []any{
 	(RecentSearchItem_Fields2Value_KindKind)(0),               // 3: aster.insights.v1.RecentSearchItem.Fields2Value.KindKind
 	(PanoramaViewColumn_OperationsKindKind)(0),                // 4: aster.insights.v1.PanoramaViewColumn.OperationsKindKind
 	(MetricSourceRecord_StatusCategoryKind)(0),                // 5: aster.insights.v1.MetricSourceRecord.StatusCategoryKind
-	(PanoramaMetricDrilldownObject_KindKind)(0),               // 6: aster.insights.v1.PanoramaMetricDrilldownObject.KindKind
-	(MetricBoard_AccessModeKind)(0),                           // 7: aster.insights.v1.MetricBoard.AccessModeKind
-	(MetricBoardChartSource_KindKind)(0),                      // 8: aster.insights.v1.MetricBoardChartSource.KindKind
-	(MetricChartOwner_KindKind)(0),                            // 9: aster.insights.v1.MetricChartOwner.KindKind
-	(RecordScheduleBar_KindKind)(0),                           // 10: aster.insights.v1.RecordScheduleBar.KindKind
-	(RecordScheduleDependency_KindKind)(0),                    // 11: aster.insights.v1.RecordScheduleDependency.KindKind
-	(RecordScheduleDependency_SourceKind)(0),                  // 12: aster.insights.v1.RecordScheduleDependency.SourceKind
-	(*PanoramaReadRevision)(nil),                              // 13: aster.insights.v1.PanoramaReadRevision
-	(*MetricBoardChartSourceRevision)(nil),                    // 14: aster.insights.v1.MetricBoardChartSourceRevision
-	(*SearchCategory)(nil),                                    // 15: aster.insights.v1.SearchCategory
-	(*SearchMatchScope)(nil),                                  // 16: aster.insights.v1.SearchMatchScope
-	(*SearchFilterIds)(nil),                                   // 17: aster.insights.v1.SearchFilterIds
-	(*GlobalSearchInput)(nil),                                 // 18: aster.insights.v1.GlobalSearchInput
-	(*GlobalSearchResult)(nil),                                // 19: aster.insights.v1.GlobalSearchResult
-	(*SearchGroup)(nil),                                       // 20: aster.insights.v1.SearchGroup
-	(*SearchItem)(nil),                                        // 21: aster.insights.v1.SearchItem
-	(*SearchItemFields)(nil),                                  // 22: aster.insights.v1.SearchItemFields
-	(*RecentSearchItem)(nil),                                  // 23: aster.insights.v1.RecentSearchItem
-	(*PanoramaViewSource)(nil),                                // 24: aster.insights.v1.PanoramaViewSource
-	(*PanoramaViewColumn)(nil),                                // 25: aster.insights.v1.PanoramaViewColumn
-	(*MetricSourceRecord)(nil),                                // 26: aster.insights.v1.MetricSourceRecord
-	(*PanoramaMetricResult)(nil),                              // 27: aster.insights.v1.PanoramaMetricResult
-	(*ProjectViewMetricResult)(nil),                           // 28: aster.insights.v1.ProjectViewMetricResult
-	(*PanoramaMetricBucket)(nil),                              // 29: aster.insights.v1.PanoramaMetricBucket
-	(*PanoramaMetricDrilldownInput)(nil),                      // 30: aster.insights.v1.PanoramaMetricDrilldownInput
-	(*ProjectViewMetricDrilldownInput)(nil),                   // 31: aster.insights.v1.ProjectViewMetricDrilldownInput
-	(*PanoramaMetricDrilldownPage)(nil),                       // 32: aster.insights.v1.PanoramaMetricDrilldownPage
-	(*ProjectViewMetricDrilldownPage)(nil),                    // 33: aster.insights.v1.ProjectViewMetricDrilldownPage
-	(*MetricChartDrilldownItem)(nil),                          // 34: aster.insights.v1.MetricChartDrilldownItem
-	(*PanoramaMetricDrilldownObject)(nil),                     // 35: aster.insights.v1.PanoramaMetricDrilldownObject
-	(*MetricBoardFilters)(nil),                                // 36: aster.insights.v1.MetricBoardFilters
-	(*MetricBoard)(nil),                                       // 37: aster.insights.v1.MetricBoard
-	(*MetricBoardList)(nil),                                   // 38: aster.insights.v1.MetricBoardList
-	(*MetricBoardChartSource)(nil),                            // 39: aster.insights.v1.MetricBoardChartSource
-	(*MetricBoardChartLayout)(nil),                            // 40: aster.insights.v1.MetricBoardChartLayout
-	(*MetricBoardChart)(nil),                                  // 41: aster.insights.v1.MetricBoardChart
-	(*MetricBoardChartList)(nil),                              // 42: aster.insights.v1.MetricBoardChartList
-	(*MetricBoardChartResult)(nil),                            // 43: aster.insights.v1.MetricBoardChartResult
-	(*MetricBoardChartDrilldownInput)(nil),                    // 44: aster.insights.v1.MetricBoardChartDrilldownInput
-	(*MetricBoardChartDrilldownPage)(nil),                     // 45: aster.insights.v1.MetricBoardChartDrilldownPage
-	(*RecordDetailMetricChart)(nil),                           // 46: aster.insights.v1.RecordDetailMetricChart
-	(*RecordDetailMetricChartResult)(nil),                     // 47: aster.insights.v1.RecordDetailMetricChartResult
-	(*RecordDetailMetricChartDrilldownInput)(nil),             // 48: aster.insights.v1.RecordDetailMetricChartDrilldownInput
-	(*RecordDetailMetricChartDrilldownPage)(nil),              // 49: aster.insights.v1.RecordDetailMetricChartDrilldownPage
-	(*MetricChartOwner)(nil),                                  // 50: aster.insights.v1.MetricChartOwner
-	(*MetricChart)(nil),                                       // 51: aster.insights.v1.MetricChart
-	(*MetricChartExportInput)(nil),                            // 52: aster.insights.v1.MetricChartExportInput
-	(*MetricChartSnapshotHistoryInput)(nil),                   // 53: aster.insights.v1.MetricChartSnapshotHistoryInput
-	(*MetricChartSnapshotResult)(nil),                         // 54: aster.insights.v1.MetricChartSnapshotResult
-	(*MetricChartSnapshot)(nil),                               // 55: aster.insights.v1.MetricChartSnapshot
-	(*MetricChartSnapshotHistory)(nil),                        // 56: aster.insights.v1.MetricChartSnapshotHistory
-	(*MetricChartPivotResult)(nil),                            // 57: aster.insights.v1.MetricChartPivotResult
-	(*MetricChartPivotKeys)(nil),                              // 58: aster.insights.v1.MetricChartPivotKeys
-	(*MetricChartPivotCell)(nil),                              // 59: aster.insights.v1.MetricChartPivotCell
-	(*RecordTreeQuery)(nil),                                   // 60: aster.insights.v1.RecordTreeQuery
-	(*RecordTreeQueryFields)(nil),                             // 61: aster.insights.v1.RecordTreeQueryFields
-	(*RecordScheduleQuery)(nil),                               // 62: aster.insights.v1.RecordScheduleQuery
-	(*RecordSchedulePage)(nil),                                // 63: aster.insights.v1.RecordSchedulePage
-	(*RecordScheduleBar)(nil),                                 // 64: aster.insights.v1.RecordScheduleBar
-	(*RecordScheduleEndpoint)(nil),                            // 65: aster.insights.v1.RecordScheduleEndpoint
-	(*RecordScheduleDependency)(nil),                          // 66: aster.insights.v1.RecordScheduleDependency
-	(*RecordScheduleCriticalPath)(nil),                        // 67: aster.insights.v1.RecordScheduleCriticalPath
-	nil,                                                       // 68: aster.insights.v1.GlobalSearchInput.CursorsEntry
-	(*SearchItemFields_SnippetValue)(nil),                     // 69: aster.insights.v1.SearchItemFields.SnippetValue
-	(*SearchItemFields_SnippetValue_HighlightsItemValue)(nil), // 70: aster.insights.v1.SearchItemFields.SnippetValue.HighlightsItemValue
-	(*RecentSearchItem_Fields2Value)(nil),                     // 71: aster.insights.v1.RecentSearchItem.Fields2Value
-	(*PanoramaViewColumn_MappingsItemValue)(nil),              // 72: aster.insights.v1.PanoramaViewColumn.MappingsItemValue
-	nil, // 73: aster.insights.v1.MetricSourceRecord.DisplayValuesEntry
-	(*PanoramaMetricBucket_KeysItemValue)(nil),         // 74: aster.insights.v1.PanoramaMetricBucket.KeysItemValue
-	(*PanoramaMetricBucket_ValuesEntryValueValue)(nil), // 75: aster.insights.v1.PanoramaMetricBucket.ValuesEntryValueValue
-	nil, // 76: aster.insights.v1.PanoramaMetricBucket.ValuesEntry
-	(*PanoramaMetricDrilldownInput_KeysItemValue)(nil),    // 77: aster.insights.v1.PanoramaMetricDrilldownInput.KeysItemValue
-	(*ProjectViewMetricDrilldownInput_KeysItemValue)(nil), // 78: aster.insights.v1.ProjectViewMetricDrilldownInput.KeysItemValue
-	(*MetricChartDrilldownItem_Fields2Value)(nil),         // 79: aster.insights.v1.MetricChartDrilldownItem.Fields2Value
-	nil, // 80: aster.insights.v1.MetricChartDrilldownItem.Fields2Value.ContributionsEntry
-	(*MetricBoardFilters_WorkItemTypesItemValue)(nil), // 81: aster.insights.v1.MetricBoardFilters.WorkItemTypesItemValue
-	(*MetricBoardChartSource_ColumnsItemValue)(nil),   // 82: aster.insights.v1.MetricBoardChartSource.ColumnsItemValue
-	nil,                                 // 83: aster.insights.v1.MetricBoardChartLayout.ValueEntry
-	(*MetricBoardChart_OwnerValue)(nil), // 84: aster.insights.v1.MetricBoardChart.OwnerValue
-	(*MetricBoardChartDrilldownInput_KeysItemValue)(nil),        // 85: aster.insights.v1.MetricBoardChartDrilldownInput.KeysItemValue
-	(*RecordDetailMetricChartDrilldownInput_KeysItemValue)(nil), // 86: aster.insights.v1.RecordDetailMetricChartDrilldownInput.KeysItemValue
-	(*RecordDetailMetricChartDrilldownPage_ItemsItemValue)(nil), // 87: aster.insights.v1.RecordDetailMetricChartDrilldownPage.ItemsItemValue
-	(*MetricChartSnapshotHistory_ItemsItemValue)(nil),           // 88: aster.insights.v1.MetricChartSnapshotHistory.ItemsItemValue
-	(*MetricChartPivotKeys_ValueItemValue)(nil),                 // 89: aster.insights.v1.MetricChartPivotKeys.ValueItemValue
-	(*MetricChartPivotCell_ValuesEntryValueValue)(nil),          // 90: aster.insights.v1.MetricChartPivotCell.ValuesEntryValueValue
-	nil,                                   // 91: aster.insights.v1.MetricChartPivotCell.ValuesEntry
-	(*v1.Id)(nil),                         // 92: aster.common.v1.Id
-	(*v1.RecordQueryFilter)(nil),          // 93: aster.common.v1.RecordQueryFilter
-	(*v1.Project)(nil),                    // 94: aster.common.v1.Project
-	(*v1.WorkItemQuerySnapshot)(nil),      // 95: aster.common.v1.WorkItemQuerySnapshot
-	(*v1.MetricChartSnapshotSummary)(nil), // 96: aster.common.v1.MetricChartSnapshotSummary
-	(*v1.PanoramaMetricQueryInput)(nil),   // 97: aster.common.v1.PanoramaMetricQueryInput
-	(*v1.MetricChartDisplay)(nil),         // 98: aster.common.v1.MetricChartDisplay
-	(*v1.MetricChartUpdateMode)(nil),      // 99: aster.common.v1.MetricChartUpdateMode
-	(*v1.MetricChartRef)(nil),             // 100: aster.common.v1.MetricChartRef
-	(*v1.RecordTreePageFields)(nil),       // 101: aster.common.v1.RecordTreePageFields
-	(*v1.RecordPlanRowCriticalPath)(nil),  // 102: aster.common.v1.RecordPlanRowCriticalPath
-	(*structpb.Value)(nil),                // 103: google.protobuf.Value
+	(MetricSourceRecord_StatusColorKind)(0),                   // 6: aster.insights.v1.MetricSourceRecord.StatusColorKind
+	(PanoramaMetricDrilldownObject_KindKind)(0),               // 7: aster.insights.v1.PanoramaMetricDrilldownObject.KindKind
+	(MetricBoard_AccessModeKind)(0),                           // 8: aster.insights.v1.MetricBoard.AccessModeKind
+	(MetricBoardChartSource_KindKind)(0),                      // 9: aster.insights.v1.MetricBoardChartSource.KindKind
+	(MetricChartOwner_KindKind)(0),                            // 10: aster.insights.v1.MetricChartOwner.KindKind
+	(RecordScheduleBar_KindKind)(0),                           // 11: aster.insights.v1.RecordScheduleBar.KindKind
+	(RecordScheduleDependency_KindKind)(0),                    // 12: aster.insights.v1.RecordScheduleDependency.KindKind
+	(RecordScheduleDependency_SourceKind)(0),                  // 13: aster.insights.v1.RecordScheduleDependency.SourceKind
+	(*PanoramaReadRevision)(nil),                              // 14: aster.insights.v1.PanoramaReadRevision
+	(*MetricBoardChartSourceRevision)(nil),                    // 15: aster.insights.v1.MetricBoardChartSourceRevision
+	(*SearchCategory)(nil),                                    // 16: aster.insights.v1.SearchCategory
+	(*SearchMatchScope)(nil),                                  // 17: aster.insights.v1.SearchMatchScope
+	(*SearchFilterIds)(nil),                                   // 18: aster.insights.v1.SearchFilterIds
+	(*GlobalSearchInput)(nil),                                 // 19: aster.insights.v1.GlobalSearchInput
+	(*GlobalSearchResult)(nil),                                // 20: aster.insights.v1.GlobalSearchResult
+	(*SearchGroup)(nil),                                       // 21: aster.insights.v1.SearchGroup
+	(*SearchItem)(nil),                                        // 22: aster.insights.v1.SearchItem
+	(*SearchItemFields)(nil),                                  // 23: aster.insights.v1.SearchItemFields
+	(*RecentSearchItem)(nil),                                  // 24: aster.insights.v1.RecentSearchItem
+	(*PanoramaViewSource)(nil),                                // 25: aster.insights.v1.PanoramaViewSource
+	(*PanoramaViewColumn)(nil),                                // 26: aster.insights.v1.PanoramaViewColumn
+	(*MetricSourceRecord)(nil),                                // 27: aster.insights.v1.MetricSourceRecord
+	(*PanoramaMetricResult)(nil),                              // 28: aster.insights.v1.PanoramaMetricResult
+	(*ProjectViewMetricResult)(nil),                           // 29: aster.insights.v1.ProjectViewMetricResult
+	(*PanoramaMetricBucket)(nil),                              // 30: aster.insights.v1.PanoramaMetricBucket
+	(*PanoramaMetricDrilldownInput)(nil),                      // 31: aster.insights.v1.PanoramaMetricDrilldownInput
+	(*ProjectViewMetricDrilldownInput)(nil),                   // 32: aster.insights.v1.ProjectViewMetricDrilldownInput
+	(*PanoramaMetricDrilldownPage)(nil),                       // 33: aster.insights.v1.PanoramaMetricDrilldownPage
+	(*ProjectViewMetricDrilldownPage)(nil),                    // 34: aster.insights.v1.ProjectViewMetricDrilldownPage
+	(*MetricChartDrilldownItem)(nil),                          // 35: aster.insights.v1.MetricChartDrilldownItem
+	(*PanoramaMetricDrilldownObject)(nil),                     // 36: aster.insights.v1.PanoramaMetricDrilldownObject
+	(*MetricBoardFilters)(nil),                                // 37: aster.insights.v1.MetricBoardFilters
+	(*MetricBoard)(nil),                                       // 38: aster.insights.v1.MetricBoard
+	(*MetricBoardList)(nil),                                   // 39: aster.insights.v1.MetricBoardList
+	(*MetricBoardChartSource)(nil),                            // 40: aster.insights.v1.MetricBoardChartSource
+	(*MetricBoardChartLayout)(nil),                            // 41: aster.insights.v1.MetricBoardChartLayout
+	(*MetricBoardChart)(nil),                                  // 42: aster.insights.v1.MetricBoardChart
+	(*MetricBoardChartList)(nil),                              // 43: aster.insights.v1.MetricBoardChartList
+	(*MetricBoardChartResult)(nil),                            // 44: aster.insights.v1.MetricBoardChartResult
+	(*MetricBoardChartDrilldownInput)(nil),                    // 45: aster.insights.v1.MetricBoardChartDrilldownInput
+	(*MetricBoardChartDrilldownPage)(nil),                     // 46: aster.insights.v1.MetricBoardChartDrilldownPage
+	(*RecordDetailMetricChart)(nil),                           // 47: aster.insights.v1.RecordDetailMetricChart
+	(*RecordDetailMetricChartResult)(nil),                     // 48: aster.insights.v1.RecordDetailMetricChartResult
+	(*RecordDetailMetricChartDrilldownInput)(nil),             // 49: aster.insights.v1.RecordDetailMetricChartDrilldownInput
+	(*RecordDetailMetricChartDrilldownPage)(nil),              // 50: aster.insights.v1.RecordDetailMetricChartDrilldownPage
+	(*MetricChartOwner)(nil),                                  // 51: aster.insights.v1.MetricChartOwner
+	(*MetricChart)(nil),                                       // 52: aster.insights.v1.MetricChart
+	(*MetricChartExportInput)(nil),                            // 53: aster.insights.v1.MetricChartExportInput
+	(*MetricChartSnapshotHistoryInput)(nil),                   // 54: aster.insights.v1.MetricChartSnapshotHistoryInput
+	(*MetricChartSnapshotResult)(nil),                         // 55: aster.insights.v1.MetricChartSnapshotResult
+	(*MetricChartSnapshot)(nil),                               // 56: aster.insights.v1.MetricChartSnapshot
+	(*MetricChartSnapshotHistory)(nil),                        // 57: aster.insights.v1.MetricChartSnapshotHistory
+	(*MetricChartPivotResult)(nil),                            // 58: aster.insights.v1.MetricChartPivotResult
+	(*MetricChartPivotKeys)(nil),                              // 59: aster.insights.v1.MetricChartPivotKeys
+	(*MetricChartPivotCell)(nil),                              // 60: aster.insights.v1.MetricChartPivotCell
+	(*RecordTreeQuery)(nil),                                   // 61: aster.insights.v1.RecordTreeQuery
+	(*RecordTreeQueryFields)(nil),                             // 62: aster.insights.v1.RecordTreeQueryFields
+	(*RecordScheduleQuery)(nil),                               // 63: aster.insights.v1.RecordScheduleQuery
+	(*RecordSchedulePage)(nil),                                // 64: aster.insights.v1.RecordSchedulePage
+	(*RecordScheduleBar)(nil),                                 // 65: aster.insights.v1.RecordScheduleBar
+	(*RecordScheduleEndpoint)(nil),                            // 66: aster.insights.v1.RecordScheduleEndpoint
+	(*RecordScheduleDependency)(nil),                          // 67: aster.insights.v1.RecordScheduleDependency
+	(*RecordScheduleCriticalPath)(nil),                        // 68: aster.insights.v1.RecordScheduleCriticalPath
+	nil,                                                       // 69: aster.insights.v1.GlobalSearchInput.CursorsEntry
+	(*SearchItemFields_SnippetValue)(nil),                     // 70: aster.insights.v1.SearchItemFields.SnippetValue
+	(*SearchItemFields_SnippetValue_HighlightsItemValue)(nil), // 71: aster.insights.v1.SearchItemFields.SnippetValue.HighlightsItemValue
+	(*RecentSearchItem_Fields2Value)(nil),                     // 72: aster.insights.v1.RecentSearchItem.Fields2Value
+	(*PanoramaViewColumn_MappingsItemValue)(nil),              // 73: aster.insights.v1.PanoramaViewColumn.MappingsItemValue
+	nil, // 74: aster.insights.v1.MetricSourceRecord.DisplayValuesEntry
+	(*PanoramaMetricBucket_KeysItemValue)(nil),         // 75: aster.insights.v1.PanoramaMetricBucket.KeysItemValue
+	(*PanoramaMetricBucket_ValuesEntryValueValue)(nil), // 76: aster.insights.v1.PanoramaMetricBucket.ValuesEntryValueValue
+	nil, // 77: aster.insights.v1.PanoramaMetricBucket.ValuesEntry
+	(*PanoramaMetricDrilldownInput_KeysItemValue)(nil),    // 78: aster.insights.v1.PanoramaMetricDrilldownInput.KeysItemValue
+	(*ProjectViewMetricDrilldownInput_KeysItemValue)(nil), // 79: aster.insights.v1.ProjectViewMetricDrilldownInput.KeysItemValue
+	(*MetricChartDrilldownItem_Fields2Value)(nil),         // 80: aster.insights.v1.MetricChartDrilldownItem.Fields2Value
+	nil, // 81: aster.insights.v1.MetricChartDrilldownItem.Fields2Value.ContributionsEntry
+	(*MetricBoardFilters_WorkItemTypesItemValue)(nil), // 82: aster.insights.v1.MetricBoardFilters.WorkItemTypesItemValue
+	(*MetricBoardChartSource_ColumnsItemValue)(nil),   // 83: aster.insights.v1.MetricBoardChartSource.ColumnsItemValue
+	nil,                                 // 84: aster.insights.v1.MetricBoardChartLayout.ValueEntry
+	(*MetricBoardChart_OwnerValue)(nil), // 85: aster.insights.v1.MetricBoardChart.OwnerValue
+	(*MetricBoardChartDrilldownInput_KeysItemValue)(nil),        // 86: aster.insights.v1.MetricBoardChartDrilldownInput.KeysItemValue
+	(*RecordDetailMetricChartDrilldownInput_KeysItemValue)(nil), // 87: aster.insights.v1.RecordDetailMetricChartDrilldownInput.KeysItemValue
+	(*RecordDetailMetricChartDrilldownPage_ItemsItemValue)(nil), // 88: aster.insights.v1.RecordDetailMetricChartDrilldownPage.ItemsItemValue
+	(*MetricChartSnapshotHistory_ItemsItemValue)(nil),           // 89: aster.insights.v1.MetricChartSnapshotHistory.ItemsItemValue
+	(*MetricChartPivotKeys_ValueItemValue)(nil),                 // 90: aster.insights.v1.MetricChartPivotKeys.ValueItemValue
+	(*MetricChartPivotCell_ValuesEntryValueValue)(nil),          // 91: aster.insights.v1.MetricChartPivotCell.ValuesEntryValueValue
+	nil,                                   // 92: aster.insights.v1.MetricChartPivotCell.ValuesEntry
+	(*v1.Id)(nil),                         // 93: aster.common.v1.Id
+	(*v1.RecordQueryFilter)(nil),          // 94: aster.common.v1.RecordQueryFilter
+	(*v1.Project)(nil),                    // 95: aster.common.v1.Project
+	(*v1.WorkItemQuerySnapshot)(nil),      // 96: aster.common.v1.WorkItemQuerySnapshot
+	(*v1.MetricChartSnapshotSummary)(nil), // 97: aster.common.v1.MetricChartSnapshotSummary
+	(*v1.PanoramaMetricQueryInput)(nil),   // 98: aster.common.v1.PanoramaMetricQueryInput
+	(*v1.MetricChartDisplay)(nil),         // 99: aster.common.v1.MetricChartDisplay
+	(*v1.MetricChartUpdateMode)(nil),      // 100: aster.common.v1.MetricChartUpdateMode
+	(*v1.MetricChartRef)(nil),             // 101: aster.common.v1.MetricChartRef
+	(*v1.WorkItemId)(nil),                 // 102: aster.common.v1.WorkItemId
+	(*v1.RecordTreePageFields)(nil),       // 103: aster.common.v1.RecordTreePageFields
+	(*v1.RecordPlanRowCriticalPath)(nil),  // 104: aster.common.v1.RecordPlanRowCriticalPath
+	(*structpb.Value)(nil),                // 105: google.protobuf.Value
 }
 var file_common_insights_v1_models_proto_depIdxs = []int32{
 	0,   // 0: aster.insights.v1.SearchCategory.value:type_name -> aster.insights.v1.SearchCategory.ValueKind
 	1,   // 1: aster.insights.v1.SearchMatchScope.value:type_name -> aster.insights.v1.SearchMatchScope.ValueKind
-	92,  // 2: aster.insights.v1.SearchFilterIds.value:type_name -> aster.common.v1.Id
-	15,  // 3: aster.insights.v1.GlobalSearchInput.categories:type_name -> aster.insights.v1.SearchCategory
-	17,  // 4: aster.insights.v1.GlobalSearchInput.spaceIds:type_name -> aster.insights.v1.SearchFilterIds
-	17,  // 5: aster.insights.v1.GlobalSearchInput.projectIds:type_name -> aster.insights.v1.SearchFilterIds
-	17,  // 6: aster.insights.v1.GlobalSearchInput.typeIds:type_name -> aster.insights.v1.SearchFilterIds
-	17,  // 7: aster.insights.v1.GlobalSearchInput.creatorIds:type_name -> aster.insights.v1.SearchFilterIds
-	17,  // 8: aster.insights.v1.GlobalSearchInput.participantIds:type_name -> aster.insights.v1.SearchFilterIds
-	16,  // 9: aster.insights.v1.GlobalSearchInput.matchScopes:type_name -> aster.insights.v1.SearchMatchScope
-	68,  // 10: aster.insights.v1.GlobalSearchInput.cursors:type_name -> aster.insights.v1.GlobalSearchInput.CursorsEntry
-	20,  // 11: aster.insights.v1.GlobalSearchResult.groups:type_name -> aster.insights.v1.SearchGroup
-	23,  // 12: aster.insights.v1.GlobalSearchResult.recentItems:type_name -> aster.insights.v1.RecentSearchItem
-	15,  // 13: aster.insights.v1.SearchGroup.category:type_name -> aster.insights.v1.SearchCategory
-	21,  // 14: aster.insights.v1.SearchGroup.items:type_name -> aster.insights.v1.SearchItem
-	22,  // 15: aster.insights.v1.SearchItem.searchItemFields:type_name -> aster.insights.v1.SearchItemFields
+	93,  // 2: aster.insights.v1.SearchFilterIds.value:type_name -> aster.common.v1.Id
+	16,  // 3: aster.insights.v1.GlobalSearchInput.categories:type_name -> aster.insights.v1.SearchCategory
+	18,  // 4: aster.insights.v1.GlobalSearchInput.spaceIds:type_name -> aster.insights.v1.SearchFilterIds
+	18,  // 5: aster.insights.v1.GlobalSearchInput.projectIds:type_name -> aster.insights.v1.SearchFilterIds
+	18,  // 6: aster.insights.v1.GlobalSearchInput.typeIds:type_name -> aster.insights.v1.SearchFilterIds
+	18,  // 7: aster.insights.v1.GlobalSearchInput.creatorIds:type_name -> aster.insights.v1.SearchFilterIds
+	18,  // 8: aster.insights.v1.GlobalSearchInput.participantIds:type_name -> aster.insights.v1.SearchFilterIds
+	17,  // 9: aster.insights.v1.GlobalSearchInput.matchScopes:type_name -> aster.insights.v1.SearchMatchScope
+	69,  // 10: aster.insights.v1.GlobalSearchInput.cursors:type_name -> aster.insights.v1.GlobalSearchInput.CursorsEntry
+	21,  // 11: aster.insights.v1.GlobalSearchResult.groups:type_name -> aster.insights.v1.SearchGroup
+	24,  // 12: aster.insights.v1.GlobalSearchResult.recentItems:type_name -> aster.insights.v1.RecentSearchItem
+	16,  // 13: aster.insights.v1.SearchGroup.category:type_name -> aster.insights.v1.SearchCategory
+	22,  // 14: aster.insights.v1.SearchGroup.items:type_name -> aster.insights.v1.SearchItem
+	23,  // 15: aster.insights.v1.SearchItem.searchItemFields:type_name -> aster.insights.v1.SearchItemFields
 	2,   // 16: aster.insights.v1.SearchItemFields.kind:type_name -> aster.insights.v1.SearchItemFields.KindKind
-	16,  // 17: aster.insights.v1.SearchItemFields.matchedScopes:type_name -> aster.insights.v1.SearchMatchScope
-	69,  // 18: aster.insights.v1.SearchItemFields.snippet:type_name -> aster.insights.v1.SearchItemFields.SnippetValue
-	22,  // 19: aster.insights.v1.RecentSearchItem.searchItemFields:type_name -> aster.insights.v1.SearchItemFields
-	71,  // 20: aster.insights.v1.RecentSearchItem.fields2:type_name -> aster.insights.v1.RecentSearchItem.Fields2Value
-	93,  // 21: aster.insights.v1.PanoramaViewSource.filter:type_name -> aster.common.v1.RecordQueryFilter
+	17,  // 17: aster.insights.v1.SearchItemFields.matchedScopes:type_name -> aster.insights.v1.SearchMatchScope
+	70,  // 18: aster.insights.v1.SearchItemFields.snippet:type_name -> aster.insights.v1.SearchItemFields.SnippetValue
+	23,  // 19: aster.insights.v1.RecentSearchItem.searchItemFields:type_name -> aster.insights.v1.SearchItemFields
+	72,  // 20: aster.insights.v1.RecentSearchItem.fields2:type_name -> aster.insights.v1.RecentSearchItem.Fields2Value
+	94,  // 21: aster.insights.v1.PanoramaViewSource.filter:type_name -> aster.common.v1.RecordQueryFilter
 	4,   // 22: aster.insights.v1.PanoramaViewColumn.operationsKind:type_name -> aster.insights.v1.PanoramaViewColumn.OperationsKindKind
-	72,  // 23: aster.insights.v1.PanoramaViewColumn.mappings:type_name -> aster.insights.v1.PanoramaViewColumn.MappingsItemValue
-	94,  // 24: aster.insights.v1.MetricSourceRecord.project:type_name -> aster.common.v1.Project
+	73,  // 23: aster.insights.v1.PanoramaViewColumn.mappings:type_name -> aster.insights.v1.PanoramaViewColumn.MappingsItemValue
+	95,  // 24: aster.insights.v1.MetricSourceRecord.project:type_name -> aster.common.v1.Project
 	5,   // 25: aster.insights.v1.MetricSourceRecord.statusCategory:type_name -> aster.insights.v1.MetricSourceRecord.StatusCategoryKind
-	73,  // 26: aster.insights.v1.MetricSourceRecord.displayValues:type_name -> aster.insights.v1.MetricSourceRecord.DisplayValuesEntry
-	95,  // 27: aster.insights.v1.MetricSourceRecord.record:type_name -> aster.common.v1.WorkItemQuerySnapshot
-	29,  // 28: aster.insights.v1.PanoramaMetricResult.buckets:type_name -> aster.insights.v1.PanoramaMetricBucket
-	57,  // 29: aster.insights.v1.PanoramaMetricResult.pivot:type_name -> aster.insights.v1.MetricChartPivotResult
-	96,  // 30: aster.insights.v1.PanoramaMetricResult.snapshot:type_name -> aster.common.v1.MetricChartSnapshotSummary
-	29,  // 31: aster.insights.v1.ProjectViewMetricResult.buckets:type_name -> aster.insights.v1.PanoramaMetricBucket
-	57,  // 32: aster.insights.v1.ProjectViewMetricResult.pivot:type_name -> aster.insights.v1.MetricChartPivotResult
-	96,  // 33: aster.insights.v1.ProjectViewMetricResult.snapshot:type_name -> aster.common.v1.MetricChartSnapshotSummary
-	74,  // 34: aster.insights.v1.PanoramaMetricBucket.keys:type_name -> aster.insights.v1.PanoramaMetricBucket.KeysItemValue
-	76,  // 35: aster.insights.v1.PanoramaMetricBucket.values:type_name -> aster.insights.v1.PanoramaMetricBucket.ValuesEntry
-	97,  // 36: aster.insights.v1.PanoramaMetricDrilldownInput.query:type_name -> aster.common.v1.PanoramaMetricQueryInput
-	77,  // 37: aster.insights.v1.PanoramaMetricDrilldownInput.keys:type_name -> aster.insights.v1.PanoramaMetricDrilldownInput.KeysItemValue
-	97,  // 38: aster.insights.v1.ProjectViewMetricDrilldownInput.query:type_name -> aster.common.v1.PanoramaMetricQueryInput
-	78,  // 39: aster.insights.v1.ProjectViewMetricDrilldownInput.keys:type_name -> aster.insights.v1.ProjectViewMetricDrilldownInput.KeysItemValue
-	34,  // 40: aster.insights.v1.PanoramaMetricDrilldownPage.items:type_name -> aster.insights.v1.MetricChartDrilldownItem
-	34,  // 41: aster.insights.v1.ProjectViewMetricDrilldownPage.items:type_name -> aster.insights.v1.MetricChartDrilldownItem
-	26,  // 42: aster.insights.v1.MetricChartDrilldownItem.metricSourceRecord:type_name -> aster.insights.v1.MetricSourceRecord
-	79,  // 43: aster.insights.v1.MetricChartDrilldownItem.fields2:type_name -> aster.insights.v1.MetricChartDrilldownItem.Fields2Value
-	6,   // 44: aster.insights.v1.PanoramaMetricDrilldownObject.kind:type_name -> aster.insights.v1.PanoramaMetricDrilldownObject.KindKind
-	92,  // 45: aster.insights.v1.MetricBoardFilters.assigneeMemberIds:type_name -> aster.common.v1.Id
-	81,  // 46: aster.insights.v1.MetricBoardFilters.workItemTypes:type_name -> aster.insights.v1.MetricBoardFilters.WorkItemTypesItemValue
-	36,  // 47: aster.insights.v1.MetricBoard.filters:type_name -> aster.insights.v1.MetricBoardFilters
-	7,   // 48: aster.insights.v1.MetricBoard.accessMode:type_name -> aster.insights.v1.MetricBoard.AccessModeKind
-	37,  // 49: aster.insights.v1.MetricBoardList.items:type_name -> aster.insights.v1.MetricBoard
-	8,   // 50: aster.insights.v1.MetricBoardChartSource.kind:type_name -> aster.insights.v1.MetricBoardChartSource.KindKind
-	24,  // 51: aster.insights.v1.MetricBoardChartSource.sources:type_name -> aster.insights.v1.PanoramaViewSource
-	82,  // 52: aster.insights.v1.MetricBoardChartSource.columns:type_name -> aster.insights.v1.MetricBoardChartSource.ColumnsItemValue
-	83,  // 53: aster.insights.v1.MetricBoardChartLayout.value:type_name -> aster.insights.v1.MetricBoardChartLayout.ValueEntry
-	84,  // 54: aster.insights.v1.MetricBoardChart.owner:type_name -> aster.insights.v1.MetricBoardChart.OwnerValue
-	39,  // 55: aster.insights.v1.MetricBoardChart.source:type_name -> aster.insights.v1.MetricBoardChartSource
-	97,  // 56: aster.insights.v1.MetricBoardChart.query:type_name -> aster.common.v1.PanoramaMetricQueryInput
-	98,  // 57: aster.insights.v1.MetricBoardChart.display:type_name -> aster.common.v1.MetricChartDisplay
-	40,  // 58: aster.insights.v1.MetricBoardChart.layout:type_name -> aster.insights.v1.MetricBoardChartLayout
-	99,  // 59: aster.insights.v1.MetricBoardChart.updateMode:type_name -> aster.common.v1.MetricChartUpdateMode
-	41,  // 60: aster.insights.v1.MetricBoardChartList.items:type_name -> aster.insights.v1.MetricBoardChart
-	29,  // 61: aster.insights.v1.MetricBoardChartResult.buckets:type_name -> aster.insights.v1.PanoramaMetricBucket
-	57,  // 62: aster.insights.v1.MetricBoardChartResult.pivot:type_name -> aster.insights.v1.MetricChartPivotResult
-	96,  // 63: aster.insights.v1.MetricBoardChartResult.snapshot:type_name -> aster.common.v1.MetricChartSnapshotSummary
-	85,  // 64: aster.insights.v1.MetricBoardChartDrilldownInput.keys:type_name -> aster.insights.v1.MetricBoardChartDrilldownInput.KeysItemValue
-	34,  // 65: aster.insights.v1.MetricBoardChartDrilldownPage.items:type_name -> aster.insights.v1.MetricChartDrilldownItem
-	51,  // 66: aster.insights.v1.RecordDetailMetricChart.metricChart:type_name -> aster.insights.v1.MetricChart
-	29,  // 67: aster.insights.v1.RecordDetailMetricChartResult.buckets:type_name -> aster.insights.v1.PanoramaMetricBucket
-	57,  // 68: aster.insights.v1.RecordDetailMetricChartResult.pivot:type_name -> aster.insights.v1.MetricChartPivotResult
-	96,  // 69: aster.insights.v1.RecordDetailMetricChartResult.snapshot:type_name -> aster.common.v1.MetricChartSnapshotSummary
-	86,  // 70: aster.insights.v1.RecordDetailMetricChartDrilldownInput.keys:type_name -> aster.insights.v1.RecordDetailMetricChartDrilldownInput.KeysItemValue
-	87,  // 71: aster.insights.v1.RecordDetailMetricChartDrilldownPage.items:type_name -> aster.insights.v1.RecordDetailMetricChartDrilldownPage.ItemsItemValue
-	9,   // 72: aster.insights.v1.MetricChartOwner.kind:type_name -> aster.insights.v1.MetricChartOwner.KindKind
-	50,  // 73: aster.insights.v1.MetricChart.owner:type_name -> aster.insights.v1.MetricChartOwner
-	99,  // 74: aster.insights.v1.MetricChart.updateMode:type_name -> aster.common.v1.MetricChartUpdateMode
-	97,  // 75: aster.insights.v1.MetricChart.query:type_name -> aster.common.v1.PanoramaMetricQueryInput
-	98,  // 76: aster.insights.v1.MetricChart.display:type_name -> aster.common.v1.MetricChartDisplay
-	100, // 77: aster.insights.v1.MetricChartExportInput.chart:type_name -> aster.common.v1.MetricChartRef
-	100, // 78: aster.insights.v1.MetricChartSnapshotHistoryInput.chart:type_name -> aster.common.v1.MetricChartRef
-	29,  // 79: aster.insights.v1.MetricChartSnapshotResult.buckets:type_name -> aster.insights.v1.PanoramaMetricBucket
-	57,  // 80: aster.insights.v1.MetricChartSnapshotResult.pivot:type_name -> aster.insights.v1.MetricChartPivotResult
-	98,  // 81: aster.insights.v1.MetricChartSnapshotResult.display:type_name -> aster.common.v1.MetricChartDisplay
-	100, // 82: aster.insights.v1.MetricChartSnapshot.chart:type_name -> aster.common.v1.MetricChartRef
-	54,  // 83: aster.insights.v1.MetricChartSnapshot.result:type_name -> aster.insights.v1.MetricChartSnapshotResult
-	88,  // 84: aster.insights.v1.MetricChartSnapshotHistory.items:type_name -> aster.insights.v1.MetricChartSnapshotHistory.ItemsItemValue
-	58,  // 85: aster.insights.v1.MetricChartPivotResult.rows:type_name -> aster.insights.v1.MetricChartPivotKeys
-	58,  // 86: aster.insights.v1.MetricChartPivotResult.columns:type_name -> aster.insights.v1.MetricChartPivotKeys
-	59,  // 87: aster.insights.v1.MetricChartPivotResult.cells:type_name -> aster.insights.v1.MetricChartPivotCell
-	89,  // 88: aster.insights.v1.MetricChartPivotKeys.value:type_name -> aster.insights.v1.MetricChartPivotKeys.ValueItemValue
-	91,  // 89: aster.insights.v1.MetricChartPivotCell.values:type_name -> aster.insights.v1.MetricChartPivotCell.ValuesEntry
-	61,  // 90: aster.insights.v1.RecordTreeQuery.recordTreeQueryFields:type_name -> aster.insights.v1.RecordTreeQueryFields
-	61,  // 91: aster.insights.v1.RecordScheduleQuery.recordTreeQueryFields:type_name -> aster.insights.v1.RecordTreeQueryFields
-	101, // 92: aster.insights.v1.RecordSchedulePage.recordTreePageFields:type_name -> aster.common.v1.RecordTreePageFields
-	64,  // 93: aster.insights.v1.RecordSchedulePage.bars:type_name -> aster.insights.v1.RecordScheduleBar
-	64,  // 94: aster.insights.v1.RecordSchedulePage.peerBars:type_name -> aster.insights.v1.RecordScheduleBar
-	66,  // 95: aster.insights.v1.RecordSchedulePage.dependencies:type_name -> aster.insights.v1.RecordScheduleDependency
-	67,  // 96: aster.insights.v1.RecordSchedulePage.criticalPaths:type_name -> aster.insights.v1.RecordScheduleCriticalPath
-	10,  // 97: aster.insights.v1.RecordScheduleBar.kind:type_name -> aster.insights.v1.RecordScheduleBar.KindKind
-	92,  // 98: aster.insights.v1.RecordScheduleBar.assigneeIds:type_name -> aster.common.v1.Id
-	102, // 99: aster.insights.v1.RecordScheduleBar.criticalPath:type_name -> aster.common.v1.RecordPlanRowCriticalPath
-	65,  // 100: aster.insights.v1.RecordScheduleDependency.predecessor:type_name -> aster.insights.v1.RecordScheduleEndpoint
-	65,  // 101: aster.insights.v1.RecordScheduleDependency.target:type_name -> aster.insights.v1.RecordScheduleEndpoint
-	11,  // 102: aster.insights.v1.RecordScheduleDependency.kind:type_name -> aster.insights.v1.RecordScheduleDependency.KindKind
-	12,  // 103: aster.insights.v1.RecordScheduleDependency.source:type_name -> aster.insights.v1.RecordScheduleDependency.SourceKind
-	70,  // 104: aster.insights.v1.SearchItemFields.SnippetValue.highlights:type_name -> aster.insights.v1.SearchItemFields.SnippetValue.HighlightsItemValue
-	3,   // 105: aster.insights.v1.RecentSearchItem.Fields2Value.kind:type_name -> aster.insights.v1.RecentSearchItem.Fields2Value.KindKind
-	75,  // 106: aster.insights.v1.PanoramaMetricBucket.ValuesEntry.value:type_name -> aster.insights.v1.PanoramaMetricBucket.ValuesEntryValueValue
-	35,  // 107: aster.insights.v1.MetricChartDrilldownItem.Fields2Value.object:type_name -> aster.insights.v1.PanoramaMetricDrilldownObject
-	80,  // 108: aster.insights.v1.MetricChartDrilldownItem.Fields2Value.contributions:type_name -> aster.insights.v1.MetricChartDrilldownItem.Fields2Value.ContributionsEntry
-	25,  // 109: aster.insights.v1.MetricBoardChartSource.ColumnsItemValue.panoramaViewColumn:type_name -> aster.insights.v1.PanoramaViewColumn
-	103, // 110: aster.insights.v1.MetricBoardChartLayout.ValueEntry.value:type_name -> google.protobuf.Value
-	50,  // 111: aster.insights.v1.MetricBoardChart.OwnerValue.metricChartOwner:type_name -> aster.insights.v1.MetricChartOwner
-	34,  // 112: aster.insights.v1.RecordDetailMetricChartDrilldownPage.ItemsItemValue.metricChartDrilldownItem:type_name -> aster.insights.v1.MetricChartDrilldownItem
-	55,  // 113: aster.insights.v1.MetricChartSnapshotHistory.ItemsItemValue.metricChartSnapshot:type_name -> aster.insights.v1.MetricChartSnapshot
-	90,  // 114: aster.insights.v1.MetricChartPivotCell.ValuesEntry.value:type_name -> aster.insights.v1.MetricChartPivotCell.ValuesEntryValueValue
-	115, // [115:115] is the sub-list for method output_type
-	115, // [115:115] is the sub-list for method input_type
-	115, // [115:115] is the sub-list for extension type_name
-	115, // [115:115] is the sub-list for extension extendee
-	0,   // [0:115] is the sub-list for field type_name
+	6,   // 26: aster.insights.v1.MetricSourceRecord.statusColor:type_name -> aster.insights.v1.MetricSourceRecord.StatusColorKind
+	74,  // 27: aster.insights.v1.MetricSourceRecord.displayValues:type_name -> aster.insights.v1.MetricSourceRecord.DisplayValuesEntry
+	96,  // 28: aster.insights.v1.MetricSourceRecord.record:type_name -> aster.common.v1.WorkItemQuerySnapshot
+	30,  // 29: aster.insights.v1.PanoramaMetricResult.buckets:type_name -> aster.insights.v1.PanoramaMetricBucket
+	58,  // 30: aster.insights.v1.PanoramaMetricResult.pivot:type_name -> aster.insights.v1.MetricChartPivotResult
+	97,  // 31: aster.insights.v1.PanoramaMetricResult.snapshot:type_name -> aster.common.v1.MetricChartSnapshotSummary
+	30,  // 32: aster.insights.v1.ProjectViewMetricResult.buckets:type_name -> aster.insights.v1.PanoramaMetricBucket
+	58,  // 33: aster.insights.v1.ProjectViewMetricResult.pivot:type_name -> aster.insights.v1.MetricChartPivotResult
+	97,  // 34: aster.insights.v1.ProjectViewMetricResult.snapshot:type_name -> aster.common.v1.MetricChartSnapshotSummary
+	75,  // 35: aster.insights.v1.PanoramaMetricBucket.keys:type_name -> aster.insights.v1.PanoramaMetricBucket.KeysItemValue
+	77,  // 36: aster.insights.v1.PanoramaMetricBucket.values:type_name -> aster.insights.v1.PanoramaMetricBucket.ValuesEntry
+	98,  // 37: aster.insights.v1.PanoramaMetricDrilldownInput.query:type_name -> aster.common.v1.PanoramaMetricQueryInput
+	78,  // 38: aster.insights.v1.PanoramaMetricDrilldownInput.keys:type_name -> aster.insights.v1.PanoramaMetricDrilldownInput.KeysItemValue
+	98,  // 39: aster.insights.v1.ProjectViewMetricDrilldownInput.query:type_name -> aster.common.v1.PanoramaMetricQueryInput
+	79,  // 40: aster.insights.v1.ProjectViewMetricDrilldownInput.keys:type_name -> aster.insights.v1.ProjectViewMetricDrilldownInput.KeysItemValue
+	35,  // 41: aster.insights.v1.PanoramaMetricDrilldownPage.items:type_name -> aster.insights.v1.MetricChartDrilldownItem
+	35,  // 42: aster.insights.v1.ProjectViewMetricDrilldownPage.items:type_name -> aster.insights.v1.MetricChartDrilldownItem
+	27,  // 43: aster.insights.v1.MetricChartDrilldownItem.metricSourceRecord:type_name -> aster.insights.v1.MetricSourceRecord
+	80,  // 44: aster.insights.v1.MetricChartDrilldownItem.fields2:type_name -> aster.insights.v1.MetricChartDrilldownItem.Fields2Value
+	7,   // 45: aster.insights.v1.PanoramaMetricDrilldownObject.kind:type_name -> aster.insights.v1.PanoramaMetricDrilldownObject.KindKind
+	93,  // 46: aster.insights.v1.MetricBoardFilters.assigneeMemberIds:type_name -> aster.common.v1.Id
+	82,  // 47: aster.insights.v1.MetricBoardFilters.workItemTypes:type_name -> aster.insights.v1.MetricBoardFilters.WorkItemTypesItemValue
+	37,  // 48: aster.insights.v1.MetricBoard.filters:type_name -> aster.insights.v1.MetricBoardFilters
+	8,   // 49: aster.insights.v1.MetricBoard.accessMode:type_name -> aster.insights.v1.MetricBoard.AccessModeKind
+	38,  // 50: aster.insights.v1.MetricBoardList.items:type_name -> aster.insights.v1.MetricBoard
+	9,   // 51: aster.insights.v1.MetricBoardChartSource.kind:type_name -> aster.insights.v1.MetricBoardChartSource.KindKind
+	25,  // 52: aster.insights.v1.MetricBoardChartSource.sources:type_name -> aster.insights.v1.PanoramaViewSource
+	83,  // 53: aster.insights.v1.MetricBoardChartSource.columns:type_name -> aster.insights.v1.MetricBoardChartSource.ColumnsItemValue
+	84,  // 54: aster.insights.v1.MetricBoardChartLayout.value:type_name -> aster.insights.v1.MetricBoardChartLayout.ValueEntry
+	85,  // 55: aster.insights.v1.MetricBoardChart.owner:type_name -> aster.insights.v1.MetricBoardChart.OwnerValue
+	40,  // 56: aster.insights.v1.MetricBoardChart.source:type_name -> aster.insights.v1.MetricBoardChartSource
+	98,  // 57: aster.insights.v1.MetricBoardChart.query:type_name -> aster.common.v1.PanoramaMetricQueryInput
+	99,  // 58: aster.insights.v1.MetricBoardChart.display:type_name -> aster.common.v1.MetricChartDisplay
+	41,  // 59: aster.insights.v1.MetricBoardChart.layout:type_name -> aster.insights.v1.MetricBoardChartLayout
+	100, // 60: aster.insights.v1.MetricBoardChart.updateMode:type_name -> aster.common.v1.MetricChartUpdateMode
+	42,  // 61: aster.insights.v1.MetricBoardChartList.items:type_name -> aster.insights.v1.MetricBoardChart
+	30,  // 62: aster.insights.v1.MetricBoardChartResult.buckets:type_name -> aster.insights.v1.PanoramaMetricBucket
+	58,  // 63: aster.insights.v1.MetricBoardChartResult.pivot:type_name -> aster.insights.v1.MetricChartPivotResult
+	97,  // 64: aster.insights.v1.MetricBoardChartResult.snapshot:type_name -> aster.common.v1.MetricChartSnapshotSummary
+	86,  // 65: aster.insights.v1.MetricBoardChartDrilldownInput.keys:type_name -> aster.insights.v1.MetricBoardChartDrilldownInput.KeysItemValue
+	35,  // 66: aster.insights.v1.MetricBoardChartDrilldownPage.items:type_name -> aster.insights.v1.MetricChartDrilldownItem
+	52,  // 67: aster.insights.v1.RecordDetailMetricChart.metricChart:type_name -> aster.insights.v1.MetricChart
+	30,  // 68: aster.insights.v1.RecordDetailMetricChartResult.buckets:type_name -> aster.insights.v1.PanoramaMetricBucket
+	58,  // 69: aster.insights.v1.RecordDetailMetricChartResult.pivot:type_name -> aster.insights.v1.MetricChartPivotResult
+	97,  // 70: aster.insights.v1.RecordDetailMetricChartResult.snapshot:type_name -> aster.common.v1.MetricChartSnapshotSummary
+	87,  // 71: aster.insights.v1.RecordDetailMetricChartDrilldownInput.keys:type_name -> aster.insights.v1.RecordDetailMetricChartDrilldownInput.KeysItemValue
+	88,  // 72: aster.insights.v1.RecordDetailMetricChartDrilldownPage.items:type_name -> aster.insights.v1.RecordDetailMetricChartDrilldownPage.ItemsItemValue
+	10,  // 73: aster.insights.v1.MetricChartOwner.kind:type_name -> aster.insights.v1.MetricChartOwner.KindKind
+	51,  // 74: aster.insights.v1.MetricChart.owner:type_name -> aster.insights.v1.MetricChartOwner
+	100, // 75: aster.insights.v1.MetricChart.updateMode:type_name -> aster.common.v1.MetricChartUpdateMode
+	98,  // 76: aster.insights.v1.MetricChart.query:type_name -> aster.common.v1.PanoramaMetricQueryInput
+	99,  // 77: aster.insights.v1.MetricChart.display:type_name -> aster.common.v1.MetricChartDisplay
+	101, // 78: aster.insights.v1.MetricChartExportInput.chart:type_name -> aster.common.v1.MetricChartRef
+	101, // 79: aster.insights.v1.MetricChartSnapshotHistoryInput.chart:type_name -> aster.common.v1.MetricChartRef
+	30,  // 80: aster.insights.v1.MetricChartSnapshotResult.buckets:type_name -> aster.insights.v1.PanoramaMetricBucket
+	58,  // 81: aster.insights.v1.MetricChartSnapshotResult.pivot:type_name -> aster.insights.v1.MetricChartPivotResult
+	99,  // 82: aster.insights.v1.MetricChartSnapshotResult.display:type_name -> aster.common.v1.MetricChartDisplay
+	101, // 83: aster.insights.v1.MetricChartSnapshot.chart:type_name -> aster.common.v1.MetricChartRef
+	55,  // 84: aster.insights.v1.MetricChartSnapshot.result:type_name -> aster.insights.v1.MetricChartSnapshotResult
+	89,  // 85: aster.insights.v1.MetricChartSnapshotHistory.items:type_name -> aster.insights.v1.MetricChartSnapshotHistory.ItemsItemValue
+	59,  // 86: aster.insights.v1.MetricChartPivotResult.rows:type_name -> aster.insights.v1.MetricChartPivotKeys
+	59,  // 87: aster.insights.v1.MetricChartPivotResult.columns:type_name -> aster.insights.v1.MetricChartPivotKeys
+	60,  // 88: aster.insights.v1.MetricChartPivotResult.cells:type_name -> aster.insights.v1.MetricChartPivotCell
+	90,  // 89: aster.insights.v1.MetricChartPivotKeys.value:type_name -> aster.insights.v1.MetricChartPivotKeys.ValueItemValue
+	92,  // 90: aster.insights.v1.MetricChartPivotCell.values:type_name -> aster.insights.v1.MetricChartPivotCell.ValuesEntry
+	62,  // 91: aster.insights.v1.RecordTreeQuery.recordTreeQueryFields:type_name -> aster.insights.v1.RecordTreeQueryFields
+	102, // 92: aster.insights.v1.RecordTreeQueryFields.toggledIds:type_name -> aster.common.v1.WorkItemId
+	93,  // 93: aster.insights.v1.RecordTreeQueryFields.quickFilterIds:type_name -> aster.common.v1.Id
+	62,  // 94: aster.insights.v1.RecordScheduleQuery.recordTreeQueryFields:type_name -> aster.insights.v1.RecordTreeQueryFields
+	103, // 95: aster.insights.v1.RecordSchedulePage.recordTreePageFields:type_name -> aster.common.v1.RecordTreePageFields
+	65,  // 96: aster.insights.v1.RecordSchedulePage.bars:type_name -> aster.insights.v1.RecordScheduleBar
+	65,  // 97: aster.insights.v1.RecordSchedulePage.peerBars:type_name -> aster.insights.v1.RecordScheduleBar
+	67,  // 98: aster.insights.v1.RecordSchedulePage.dependencies:type_name -> aster.insights.v1.RecordScheduleDependency
+	68,  // 99: aster.insights.v1.RecordSchedulePage.criticalPaths:type_name -> aster.insights.v1.RecordScheduleCriticalPath
+	11,  // 100: aster.insights.v1.RecordScheduleBar.kind:type_name -> aster.insights.v1.RecordScheduleBar.KindKind
+	93,  // 101: aster.insights.v1.RecordScheduleBar.assigneeIds:type_name -> aster.common.v1.Id
+	104, // 102: aster.insights.v1.RecordScheduleBar.criticalPath:type_name -> aster.common.v1.RecordPlanRowCriticalPath
+	66,  // 103: aster.insights.v1.RecordScheduleDependency.predecessor:type_name -> aster.insights.v1.RecordScheduleEndpoint
+	66,  // 104: aster.insights.v1.RecordScheduleDependency.target:type_name -> aster.insights.v1.RecordScheduleEndpoint
+	12,  // 105: aster.insights.v1.RecordScheduleDependency.kind:type_name -> aster.insights.v1.RecordScheduleDependency.KindKind
+	13,  // 106: aster.insights.v1.RecordScheduleDependency.source:type_name -> aster.insights.v1.RecordScheduleDependency.SourceKind
+	71,  // 107: aster.insights.v1.SearchItemFields.SnippetValue.highlights:type_name -> aster.insights.v1.SearchItemFields.SnippetValue.HighlightsItemValue
+	3,   // 108: aster.insights.v1.RecentSearchItem.Fields2Value.kind:type_name -> aster.insights.v1.RecentSearchItem.Fields2Value.KindKind
+	76,  // 109: aster.insights.v1.PanoramaMetricBucket.ValuesEntry.value:type_name -> aster.insights.v1.PanoramaMetricBucket.ValuesEntryValueValue
+	36,  // 110: aster.insights.v1.MetricChartDrilldownItem.Fields2Value.object:type_name -> aster.insights.v1.PanoramaMetricDrilldownObject
+	81,  // 111: aster.insights.v1.MetricChartDrilldownItem.Fields2Value.contributions:type_name -> aster.insights.v1.MetricChartDrilldownItem.Fields2Value.ContributionsEntry
+	26,  // 112: aster.insights.v1.MetricBoardChartSource.ColumnsItemValue.panoramaViewColumn:type_name -> aster.insights.v1.PanoramaViewColumn
+	105, // 113: aster.insights.v1.MetricBoardChartLayout.ValueEntry.value:type_name -> google.protobuf.Value
+	51,  // 114: aster.insights.v1.MetricBoardChart.OwnerValue.metricChartOwner:type_name -> aster.insights.v1.MetricChartOwner
+	35,  // 115: aster.insights.v1.RecordDetailMetricChartDrilldownPage.ItemsItemValue.metricChartDrilldownItem:type_name -> aster.insights.v1.MetricChartDrilldownItem
+	56,  // 116: aster.insights.v1.MetricChartSnapshotHistory.ItemsItemValue.metricChartSnapshot:type_name -> aster.insights.v1.MetricChartSnapshot
+	91,  // 117: aster.insights.v1.MetricChartPivotCell.ValuesEntry.value:type_name -> aster.insights.v1.MetricChartPivotCell.ValuesEntryValueValue
+	118, // [118:118] is the sub-list for method output_type
+	118, // [118:118] is the sub-list for method input_type
+	118, // [118:118] is the sub-list for extension type_name
+	118, // [118:118] is the sub-list for extension extendee
+	0,   // [0:118] is the sub-list for field type_name
 }
 
 func init() { file_common_insights_v1_models_proto_init() }
@@ -6834,7 +7013,7 @@ func file_common_insights_v1_models_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_common_insights_v1_models_proto_rawDesc), len(file_common_insights_v1_models_proto_rawDesc)),
-			NumEnums:      13,
+			NumEnums:      14,
 			NumMessages:   79,
 			NumExtensions: 0,
 			NumServices:   0,

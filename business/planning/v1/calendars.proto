@@ -22,6 +22,14 @@ service CalendarsAPI {
     option (google.api.http) = { post: "/open/v1/tenant/work-calendar:preview" body: "body" };
     option (aster.common.v1.operation) = { id: "previewTenantWorkCalendar" status: 200 };
   }
+  rpc GetMemberWorkTime(GetMemberWorkTimeRequest) returns (MemberWorkTime) {
+    option (google.api.http) = { get: "/open/v1/tenant/members/{memberId}/work-time" };
+    option (aster.common.v1.operation) = { id: "getMemberWorkTime" status: 200 };
+  }
+  rpc ReplaceMemberWorkTime(ReplaceMemberWorkTimeRequest) returns (MemberWorkTime) {
+    option (google.api.http) = { put: "/open/v1/tenant/members/{memberId}/work-time" body: "body" };
+    option (aster.common.v1.operation) = { id: "replaceMemberWorkTime" status: 200 };
+  }
   rpc ListHolidayCalendars(ListHolidayCalendarsRequest) returns (ListHolidayCalendarsReply) {
     option (google.api.http) = { get: "/open/v1/holiday-calendars" };
     option (aster.common.v1.operation) = { id: "listHolidayCalendars" status: 200 };
@@ -141,4 +149,21 @@ message GetPlanningTeamRequest {
 message UpdatePlanningTeamRequest {
   optional string teamId = 1 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "PlanningTeamUUID" }];
   PlanningTeamInput body = 2 [(aster.common.v1.member) = { rules: "{\"required\":[\"revision\",\"active\"]}" }];
+}
+
+message GetMemberWorkTimeRequest {
+  optional string memberId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } alias: "Id" }];
+}
+
+message ReplaceMemberWorkTimeRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional int64 expectedRevision = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":0}" }];
+    optional int64 dailyMinutes = 2 [(aster.common.v1.member) = { description: "Minutes on each working day of the organization. Omit it to use the standard of the organization." rules: "{\"minimum\":1,\"maximum\":1440}" }];
+    repeated MemberWorkTimeAbsence absences = 3 [(aster.common.v1.member) = { required: 2 description: "Periods with other working time, such as leave, in date order. They do not overlap." rules: "{\"maxItems\":200}" }];
+  }
+
+  optional string memberId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } alias: "Id" }];
+  BodyValue body = 2;
 }

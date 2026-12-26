@@ -24,6 +24,10 @@ func ValidateStartAgentRunInput(x *StartAgentRunInput) error { return sdk.Valida
 
 func ValidateAgentRun(x *AgentRun) error { return sdk.Validate(x, false, true) }
 
+func ValidateAgentPlanStep(x *AgentPlanStep) error { return sdk.Validate(x, false, true) }
+
+func ValidateAgentRunPlan(x *AgentRunPlan) error { return sdk.Validate(x, false, true) }
+
 func ValidateAgentRunPage(x *AgentRunPage) error { return sdk.Validate(x, false, true) }
 
 func ValidateAgentRunActivityPage(x *AgentRunActivityPage) error { return sdk.Validate(x, false, true) }
@@ -137,3 +141,31 @@ func ValidateApplicationProjectRole(x *ApplicationProjectRole) error {
 func ValidateApplicationProjectGrant(x *ApplicationProjectGrant) error {
 	return sdk.Validate(x, false, true)
 }
+
+func ValidateSignInConnection(x *SignInConnection) error { return sdk.Validate(x, false, true) }
+
+func ValidateIdentityConnection(x *IdentityConnection) error { return sdk.Validate(x, false, true) }
+
+func ValidateSignInPolicy(x *SignInPolicy) error { return sdk.Validate(x, false, true) }
+
+func ValidateConnectionStart(x *ConnectionStart) error { return sdk.Validate(x, false, true) }
+
+func ValidateVerificationChallenge(x *VerificationChallenge) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateAccountContact(x *AccountContact) error { return sdk.Validate(x, false, true) }
+
+func ValidateInvitationRoleGrant(x *InvitationRoleGrant) error { return sdk.Validate(x, false, true) }
+
+func ValidateTenantInvitation(x *TenantInvitation) error { return sdk.Validate(x, false, true) }
+
+func ValidateInvitationInspection(x *InvitationInspection) error { return sdk.Validate(x, false, true) }
+
+func ValidateAccountInvitation(x *AccountInvitation) error { return sdk.Validate(x, false, true) }
+
+func ValidateAcceptedInvitation(x *AcceptedInvitation) error { return sdk.Validate(x, false, true) }
+
+func ValidatePlatformSettings(x *PlatformSettings) error { return sdk.Validate(x, false, true) }
+
+func ValidateTenantDomain(x *TenantDomain) error { return sdk.Validate(x, false, true) }

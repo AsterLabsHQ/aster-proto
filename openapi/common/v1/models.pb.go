@@ -138,6 +138,41 @@ const TaskScheduleDirection_VALUE_BACKWARD = v1.TaskScheduleDirection_VALUE_BACK
 var TaskScheduleDirection_ValueKind_name = v1.TaskScheduleDirection_ValueKind_name
 var TaskScheduleDirection_ValueKind_value = v1.TaskScheduleDirection_ValueKind_value
 
+type Member_KindKind = v1.Member_KindKind
+
+const Member_KIND_UNSPECIFIED = v1.Member_KIND_UNSPECIFIED
+const Member_KIND_HUMAN = v1.Member_KIND_HUMAN
+const Member_KIND_AGENT = v1.Member_KIND_AGENT
+
+var Member_KindKind_name = v1.Member_KindKind_name
+var Member_KindKind_value = v1.Member_KindKind_value
+
+type FieldOption_ColorKind = v1.FieldOption_ColorKind
+
+const FieldOption_COLOR_UNSPECIFIED = v1.FieldOption_COLOR_UNSPECIFIED
+const FieldOption_COLOR_GRAY = v1.FieldOption_COLOR_GRAY
+const FieldOption_COLOR_RED = v1.FieldOption_COLOR_RED
+const FieldOption_COLOR_ORANGE = v1.FieldOption_COLOR_ORANGE
+const FieldOption_COLOR_YELLOW = v1.FieldOption_COLOR_YELLOW
+const FieldOption_COLOR_GREEN = v1.FieldOption_COLOR_GREEN
+const FieldOption_COLOR_TEAL = v1.FieldOption_COLOR_TEAL
+const FieldOption_COLOR_BLUE = v1.FieldOption_COLOR_BLUE
+const FieldOption_COLOR_PURPLE = v1.FieldOption_COLOR_PURPLE
+const FieldOption_COLOR_PINK = v1.FieldOption_COLOR_PINK
+const FieldOption_COLOR_BROWN = v1.FieldOption_COLOR_BROWN
+
+var FieldOption_ColorKind_name = v1.FieldOption_ColorKind_name
+var FieldOption_ColorKind_value = v1.FieldOption_ColorKind_value
+
+type NumberFormat_StyleKind = v1.NumberFormat_StyleKind
+
+const NumberFormat_STYLE_UNSPECIFIED = v1.NumberFormat_STYLE_UNSPECIFIED
+const NumberFormat_STYLE_PLAIN = v1.NumberFormat_STYLE_PLAIN
+const NumberFormat_STYLE_PERCENT = v1.NumberFormat_STYLE_PERCENT
+
+var NumberFormat_StyleKind_name = v1.NumberFormat_StyleKind_name
+var NumberFormat_StyleKind_value = v1.NumberFormat_StyleKind_value
+
 type WorkflowStatus_CategoryKind = v1.WorkflowStatus_CategoryKind
 
 const WorkflowStatus_CATEGORY_UNSPECIFIED = v1.WorkflowStatus_CATEGORY_UNSPECIFIED
@@ -147,6 +182,23 @@ const WorkflowStatus_CATEGORY_DONE = v1.WorkflowStatus_CATEGORY_DONE
 
 var WorkflowStatus_CategoryKind_name = v1.WorkflowStatus_CategoryKind_name
 var WorkflowStatus_CategoryKind_value = v1.WorkflowStatus_CategoryKind_value
+
+type WorkflowStatus_ColorKind = v1.WorkflowStatus_ColorKind
+
+const WorkflowStatus_COLOR_UNSPECIFIED = v1.WorkflowStatus_COLOR_UNSPECIFIED
+const WorkflowStatus_COLOR_GRAY = v1.WorkflowStatus_COLOR_GRAY
+const WorkflowStatus_COLOR_RED = v1.WorkflowStatus_COLOR_RED
+const WorkflowStatus_COLOR_ORANGE = v1.WorkflowStatus_COLOR_ORANGE
+const WorkflowStatus_COLOR_YELLOW = v1.WorkflowStatus_COLOR_YELLOW
+const WorkflowStatus_COLOR_GREEN = v1.WorkflowStatus_COLOR_GREEN
+const WorkflowStatus_COLOR_TEAL = v1.WorkflowStatus_COLOR_TEAL
+const WorkflowStatus_COLOR_BLUE = v1.WorkflowStatus_COLOR_BLUE
+const WorkflowStatus_COLOR_PURPLE = v1.WorkflowStatus_COLOR_PURPLE
+const WorkflowStatus_COLOR_PINK = v1.WorkflowStatus_COLOR_PINK
+const WorkflowStatus_COLOR_BROWN = v1.WorkflowStatus_COLOR_BROWN
+
+var WorkflowStatus_ColorKind_name = v1.WorkflowStatus_ColorKind_name
+var WorkflowStatus_ColorKind_value = v1.WorkflowStatus_ColorKind_value
 
 type RecordRelatedViewColumnFilter_OperatorKind = v1.RecordRelatedViewColumnFilter_OperatorKind
 
@@ -284,6 +336,28 @@ const PanoramaMetricQueryInput_OBJECT_WORK_ITEM_TEAM_WORKLOAD = v1.PanoramaMetri
 var PanoramaMetricQueryInput_ObjectKind_name = v1.PanoramaMetricQueryInput_ObjectKind_name
 var PanoramaMetricQueryInput_ObjectKind_value = v1.PanoramaMetricQueryInput_ObjectKind_value
 
+type PanoramaMetricDimension_GranularityKind = v1.PanoramaMetricDimension_GranularityKind
+
+const PanoramaMetricDimension_GRANULARITY_UNSPECIFIED = v1.PanoramaMetricDimension_GRANULARITY_UNSPECIFIED
+const PanoramaMetricDimension_GRANULARITY_DAY = v1.PanoramaMetricDimension_GRANULARITY_DAY
+const PanoramaMetricDimension_GRANULARITY_WEEK = v1.PanoramaMetricDimension_GRANULARITY_WEEK
+const PanoramaMetricDimension_GRANULARITY_MONTH = v1.PanoramaMetricDimension_GRANULARITY_MONTH
+const PanoramaMetricDimension_GRANULARITY_QUARTER = v1.PanoramaMetricDimension_GRANULARITY_QUARTER
+
+var PanoramaMetricDimension_GranularityKind_name = v1.PanoramaMetricDimension_GranularityKind_name
+var PanoramaMetricDimension_GranularityKind_value = v1.PanoramaMetricDimension_GranularityKind_value
+
+type PanoramaMetricDimension_PropertyValue_PropertyKind = v1.PanoramaMetricDimension_PropertyValue_PropertyKind
+
+const PanoramaMetricDimension_PropertyValue_PROPERTY_UNSPECIFIED = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_UNSPECIFIED
+const PanoramaMetricDimension_PropertyValue_PROPERTY_CREATED_AT = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_CREATED_AT
+const PanoramaMetricDimension_PropertyValue_PROPERTY_UPDATED_AT = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_UPDATED_AT
+const PanoramaMetricDimension_PropertyValue_PROPERTY_START_DATE = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_START_DATE
+const PanoramaMetricDimension_PropertyValue_PROPERTY_DUE_DATE = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_DUE_DATE
+
+var PanoramaMetricDimension_PropertyValue_PropertyKind_name = v1.PanoramaMetricDimension_PropertyValue_PropertyKind_name
+var PanoramaMetricDimension_PropertyValue_PropertyKind_value = v1.PanoramaMetricDimension_PropertyValue_PropertyKind_value
+
 type PanoramaMetricMeasure_Id2Value_OperationKind = v1.PanoramaMetricMeasure_Id2Value_OperationKind
 
 const PanoramaMetricMeasure_Id2Value_OPERATION_UNSPECIFIED = v1.PanoramaMetricMeasure_Id2Value_OPERATION_UNSPECIFIED
@@ -387,6 +461,30 @@ const RecordQueryFormulaSort_DIRECTION_DESC = v1.RecordQueryFormulaSort_DIRECTIO
 var RecordQueryFormulaSort_DirectionKind_name = v1.RecordQueryFormulaSort_DirectionKind_name
 var RecordQueryFormulaSort_DirectionKind_value = v1.RecordQueryFormulaSort_DirectionKind_value
 
+type RecordQueryFieldSort_PropertyKind = v1.RecordQueryFieldSort_PropertyKind
+
+const RecordQueryFieldSort_PROPERTY_UNSPECIFIED = v1.RecordQueryFieldSort_PROPERTY_UNSPECIFIED
+const RecordQueryFieldSort_PROPERTY_TITLE = v1.RecordQueryFieldSort_PROPERTY_TITLE
+const RecordQueryFieldSort_PROPERTY_NUMBER = v1.RecordQueryFieldSort_PROPERTY_NUMBER
+const RecordQueryFieldSort_PROPERTY_STATUS = v1.RecordQueryFieldSort_PROPERTY_STATUS
+const RecordQueryFieldSort_PROPERTY_CREATED_AT = v1.RecordQueryFieldSort_PROPERTY_CREATED_AT
+const RecordQueryFieldSort_PROPERTY_UPDATED_AT = v1.RecordQueryFieldSort_PROPERTY_UPDATED_AT
+const RecordQueryFieldSort_PROPERTY_START_DATE = v1.RecordQueryFieldSort_PROPERTY_START_DATE
+const RecordQueryFieldSort_PROPERTY_DUE_DATE = v1.RecordQueryFieldSort_PROPERTY_DUE_DATE
+const RecordQueryFieldSort_PROPERTY_MANUAL = v1.RecordQueryFieldSort_PROPERTY_MANUAL
+
+var RecordQueryFieldSort_PropertyKind_name = v1.RecordQueryFieldSort_PropertyKind_name
+var RecordQueryFieldSort_PropertyKind_value = v1.RecordQueryFieldSort_PropertyKind_value
+
+type RecordQueryFieldSort_DirectionKind = v1.RecordQueryFieldSort_DirectionKind
+
+const RecordQueryFieldSort_DIRECTION_UNSPECIFIED = v1.RecordQueryFieldSort_DIRECTION_UNSPECIFIED
+const RecordQueryFieldSort_DIRECTION_ASC = v1.RecordQueryFieldSort_DIRECTION_ASC
+const RecordQueryFieldSort_DIRECTION_DESC = v1.RecordQueryFieldSort_DIRECTION_DESC
+
+var RecordQueryFieldSort_DirectionKind_name = v1.RecordQueryFieldSort_DirectionKind_name
+var RecordQueryFieldSort_DirectionKind_value = v1.RecordQueryFieldSort_DirectionKind_value
+
 type RecordQueryFilter_OperatorKind = v1.RecordQueryFilter_OperatorKind
 
 const RecordQueryFilter_OPERATOR_UNSPECIFIED = v1.RecordQueryFilter_OPERATOR_UNSPECIFIED
@@ -399,9 +497,79 @@ const RecordQueryFilter_OPERATOR_GTE = v1.RecordQueryFilter_OPERATOR_GTE
 const RecordQueryFilter_OPERATOR_CONTAINS = v1.RecordQueryFilter_OPERATOR_CONTAINS
 const RecordQueryFilter_OPERATOR_IS_EMPTY = v1.RecordQueryFilter_OPERATOR_IS_EMPTY
 const RecordQueryFilter_OPERATOR_IS_SET = v1.RecordQueryFilter_OPERATOR_IS_SET
+const RecordQueryFilter_OPERATOR_ANY_OF = v1.RecordQueryFilter_OPERATOR_ANY_OF
+const RecordQueryFilter_OPERATOR_NONE_OF = v1.RecordQueryFilter_OPERATOR_NONE_OF
+const RecordQueryFilter_OPERATOR_ALL_OF = v1.RecordQueryFilter_OPERATOR_ALL_OF
+const RecordQueryFilter_OPERATOR_NOT_CONTAINS = v1.RecordQueryFilter_OPERATOR_NOT_CONTAINS
+const RecordQueryFilter_OPERATOR_WITHIN = v1.RecordQueryFilter_OPERATOR_WITHIN
 
 var RecordQueryFilter_OperatorKind_name = v1.RecordQueryFilter_OperatorKind_name
 var RecordQueryFilter_OperatorKind_value = v1.RecordQueryFilter_OperatorKind_value
+
+type RecordQueryFilter_PropertyKind = v1.RecordQueryFilter_PropertyKind
+
+const RecordQueryFilter_PROPERTY_UNSPECIFIED = v1.RecordQueryFilter_PROPERTY_UNSPECIFIED
+const RecordQueryFilter_PROPERTY_TITLE = v1.RecordQueryFilter_PROPERTY_TITLE
+const RecordQueryFilter_PROPERTY_NUMBER = v1.RecordQueryFilter_PROPERTY_NUMBER
+const RecordQueryFilter_PROPERTY_TYPE = v1.RecordQueryFilter_PROPERTY_TYPE
+const RecordQueryFilter_PROPERTY_STATUS = v1.RecordQueryFilter_PROPERTY_STATUS
+const RecordQueryFilter_PROPERTY_ASSIGNEE = v1.RecordQueryFilter_PROPERTY_ASSIGNEE
+const RecordQueryFilter_PROPERTY_CREATED_AT = v1.RecordQueryFilter_PROPERTY_CREATED_AT
+const RecordQueryFilter_PROPERTY_UPDATED_AT = v1.RecordQueryFilter_PROPERTY_UPDATED_AT
+const RecordQueryFilter_PROPERTY_START_DATE = v1.RecordQueryFilter_PROPERTY_START_DATE
+const RecordQueryFilter_PROPERTY_DUE_DATE = v1.RecordQueryFilter_PROPERTY_DUE_DATE
+const RecordQueryFilter_PROPERTY_ESTIMATE_MINUTES = v1.RecordQueryFilter_PROPERTY_ESTIMATE_MINUTES
+const RecordQueryFilter_PROPERTY_STATE = v1.RecordQueryFilter_PROPERTY_STATE
+const RecordQueryFilter_PROPERTY_SPRINT = v1.RecordQueryFilter_PROPERTY_SPRINT
+
+var RecordQueryFilter_PropertyKind_name = v1.RecordQueryFilter_PropertyKind_name
+var RecordQueryFilter_PropertyKind_value = v1.RecordQueryFilter_PropertyKind_value
+
+type RecordQueryFilter_PartKind = v1.RecordQueryFilter_PartKind
+
+const RecordQueryFilter_PART_UNSPECIFIED = v1.RecordQueryFilter_PART_UNSPECIFIED
+const RecordQueryFilter_PART_START = v1.RecordQueryFilter_PART_START
+const RecordQueryFilter_PART_END = v1.RecordQueryFilter_PART_END
+
+var RecordQueryFilter_PartKind_name = v1.RecordQueryFilter_PartKind_name
+var RecordQueryFilter_PartKind_value = v1.RecordQueryFilter_PartKind_value
+
+type RelativeDateRange_UnitKind = v1.RelativeDateRange_UnitKind
+
+const RelativeDateRange_UNIT_UNSPECIFIED = v1.RelativeDateRange_UNIT_UNSPECIFIED
+const RelativeDateRange_UNIT_DAY = v1.RelativeDateRange_UNIT_DAY
+const RelativeDateRange_UNIT_WEEK = v1.RelativeDateRange_UNIT_WEEK
+const RelativeDateRange_UNIT_MONTH = v1.RelativeDateRange_UNIT_MONTH
+
+var RelativeDateRange_UnitKind_name = v1.RelativeDateRange_UnitKind_name
+var RelativeDateRange_UnitKind_value = v1.RelativeDateRange_UnitKind_value
+
+type RecordQueryItemFields_StatusCategoryKind = v1.RecordQueryItemFields_StatusCategoryKind
+
+const RecordQueryItemFields_STATUS_CATEGORY_UNSPECIFIED = v1.RecordQueryItemFields_STATUS_CATEGORY_UNSPECIFIED
+const RecordQueryItemFields_STATUS_CATEGORY_TODO = v1.RecordQueryItemFields_STATUS_CATEGORY_TODO
+const RecordQueryItemFields_STATUS_CATEGORY_IN_PROGRESS = v1.RecordQueryItemFields_STATUS_CATEGORY_IN_PROGRESS
+const RecordQueryItemFields_STATUS_CATEGORY_DONE = v1.RecordQueryItemFields_STATUS_CATEGORY_DONE
+
+var RecordQueryItemFields_StatusCategoryKind_name = v1.RecordQueryItemFields_StatusCategoryKind_name
+var RecordQueryItemFields_StatusCategoryKind_value = v1.RecordQueryItemFields_StatusCategoryKind_value
+
+type RecordQueryItemFields_StatusColorKind = v1.RecordQueryItemFields_StatusColorKind
+
+const RecordQueryItemFields_STATUS_COLOR_UNSPECIFIED = v1.RecordQueryItemFields_STATUS_COLOR_UNSPECIFIED
+const RecordQueryItemFields_STATUS_COLOR_GRAY = v1.RecordQueryItemFields_STATUS_COLOR_GRAY
+const RecordQueryItemFields_STATUS_COLOR_RED = v1.RecordQueryItemFields_STATUS_COLOR_RED
+const RecordQueryItemFields_STATUS_COLOR_ORANGE = v1.RecordQueryItemFields_STATUS_COLOR_ORANGE
+const RecordQueryItemFields_STATUS_COLOR_YELLOW = v1.RecordQueryItemFields_STATUS_COLOR_YELLOW
+const RecordQueryItemFields_STATUS_COLOR_GREEN = v1.RecordQueryItemFields_STATUS_COLOR_GREEN
+const RecordQueryItemFields_STATUS_COLOR_TEAL = v1.RecordQueryItemFields_STATUS_COLOR_TEAL
+const RecordQueryItemFields_STATUS_COLOR_BLUE = v1.RecordQueryItemFields_STATUS_COLOR_BLUE
+const RecordQueryItemFields_STATUS_COLOR_PURPLE = v1.RecordQueryItemFields_STATUS_COLOR_PURPLE
+const RecordQueryItemFields_STATUS_COLOR_PINK = v1.RecordQueryItemFields_STATUS_COLOR_PINK
+const RecordQueryItemFields_STATUS_COLOR_BROWN = v1.RecordQueryItemFields_STATUS_COLOR_BROWN
+
+var RecordQueryItemFields_StatusColorKind_name = v1.RecordQueryItemFields_StatusColorKind_name
+var RecordQueryItemFields_StatusColorKind_value = v1.RecordQueryItemFields_StatusColorKind_value
 
 type NodeScheduleMode_ValueKind = v1.NodeScheduleMode_ValueKind
 
@@ -486,6 +654,7 @@ type Member = v1.Member
 type FieldOption = v1.FieldOption
 type FieldHelpLinks = v1.FieldHelpLinks
 type FieldHelpLink = v1.FieldHelpLink
+type NumberFormat = v1.NumberFormat
 type Field = v1.Field
 type Workflow = v1.Workflow
 type WorkflowStatus = v1.WorkflowStatus
@@ -526,6 +695,7 @@ type PanoramaMetricActualDateRange = v1.PanoramaMetricActualDateRange
 type PanoramaMetricDimension = v1.PanoramaMetricDimension
 type PanoramaMetricDimension_Project = v1.PanoramaMetricDimension_Project
 type PanoramaMetricDimension_Column = v1.PanoramaMetricDimension_Column
+type PanoramaMetricDimension_Property = v1.PanoramaMetricDimension_Property
 type PanoramaMetricMeasure = v1.PanoramaMetricMeasure
 type PanoramaMetricMeasure_Id = v1.PanoramaMetricMeasure_Id
 type PanoramaMetricMeasure_Id2 = v1.PanoramaMetricMeasure_Id2
@@ -545,7 +715,9 @@ type MetricChartPivotAxis = v1.MetricChartPivotAxis
 type PanoramaQueryFilter = v1.PanoramaQueryFilter
 type RecordQuerySort = v1.RecordQuerySort
 type RecordQueryFormulaSort = v1.RecordQueryFormulaSort
+type RecordQueryFieldSort = v1.RecordQueryFieldSort
 type RecordQueryFilter = v1.RecordQueryFilter
+type RelativeDateRange = v1.RelativeDateRange
 type BusinessLineFilter = v1.BusinessLineFilter
 type RecordTreePage = v1.RecordTreePage
 type RecordTreePageFields = v1.RecordTreePageFields
@@ -560,6 +732,10 @@ type PlanActivityId = v1.PlanActivityId
 type PlanRuleDateEndpoint = v1.PlanRuleDateEndpoint
 type RecordPlanRowCriticalPath = v1.RecordPlanRowCriticalPath
 type Schedule = v1.Schedule
+type TerminationReason = v1.TerminationReason
+type RecordTermination = v1.RecordTermination
+type RecordFreeze = v1.RecordFreeze
+type SprintSettings = v1.SprintSettings
 type RecordFields = v1.RecordFields
 type RecordRoleAssignments = v1.RecordRoleAssignments
 type RecordFlowTransition = v1.RecordFlowTransition
@@ -586,6 +762,7 @@ type ScalarFieldValue_ArrayValue = v1.ScalarFieldValue_ArrayValue
 type CompoundFieldValue_ValueItemValue = v1.CompoundFieldValue_ValueItemValue
 type PanoramaMetricDimension_ProjectValue = v1.PanoramaMetricDimension_ProjectValue
 type PanoramaMetricDimension_ColumnValue = v1.PanoramaMetricDimension_ColumnValue
+type PanoramaMetricDimension_PropertyValue = v1.PanoramaMetricDimension_PropertyValue
 type PanoramaMetricMeasure_IdValue = v1.PanoramaMetricMeasure_IdValue
 type PanoramaMetricMeasure_Id2Value = v1.PanoramaMetricMeasure_Id2Value
 type PanoramaMetricMeasure_Id3Value = v1.PanoramaMetricMeasure_Id3Value

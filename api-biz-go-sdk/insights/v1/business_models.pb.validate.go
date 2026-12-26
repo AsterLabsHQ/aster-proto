@@ -269,3 +269,15 @@ func ValidateMetricChartRecycleBinPage(x *MetricChartRecycleBinPage) error {
 func ValidateMetricChartRecycleBinEntry(x *MetricChartRecycleBinEntry) error {
 	return sdk.Validate(x, false, true)
 }
+
+func ValidateFlowMetricsQueryInput(x *FlowMetricsQueryInput) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateFlowMetrics(x *FlowMetrics) error { return sdk.Validate(x, false, true) }
+
+func ValidateFlowMetricsBucket(x *FlowMetricsBucket) error { return sdk.Validate(x, false, true) }
+
+func ValidateFlowMetricsCycle(x *FlowMetricsCycle) error { return sdk.Validate(x, false, true) }
+
+func ValidateFlowMetricsDuration(x *FlowMetricsDuration) error { return sdk.Validate(x, false, true) }

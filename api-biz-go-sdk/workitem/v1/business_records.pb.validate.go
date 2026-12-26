@@ -14,6 +14,36 @@ func ValidateReplaceProjectRoleDefaultBindingsRequest(x *ReplaceProjectRoleDefau
 
 func ValidateGetProjectWorkspaceRequest(x *GetProjectWorkspaceRequest) error { return x.ValidateAll() }
 
+func ValidateGroupRecordsRequest(x *GroupRecordsRequest) error { return x.ValidateAll() }
+
+func ValidateSelectRecordsRequest(x *SelectRecordsRequest) error { return x.ValidateAll() }
+
+func ValidateListRecordChangesRequest(x *ListRecordChangesRequest) error { return x.ValidateAll() }
+
+func ValidateCreateRecordExportRequest(x *CreateRecordExportRequest) error { return x.ValidateAll() }
+
+func ValidateListRecordExportsRequest(x *ListRecordExportsRequest) error { return x.ValidateAll() }
+
+func ValidateGetRecordExportRequest(x *GetRecordExportRequest) error { return x.ValidateAll() }
+
+func ValidateCancelRecordExportRequest(x *CancelRecordExportRequest) error { return x.ValidateAll() }
+
+func ValidateDownloadRecordExportRequest(x *DownloadRecordExportRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateCreateRecordBatchRequest(x *CreateRecordBatchRequest) error { return x.ValidateAll() }
+
+func ValidateListRecordBatchesRequest(x *ListRecordBatchesRequest) error { return x.ValidateAll() }
+
+func ValidateGetRecordBatchRequest(x *GetRecordBatchRequest) error { return x.ValidateAll() }
+
+func ValidateListRecordBatchRejectionsRequest(x *ListRecordBatchRejectionsRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateCancelRecordBatchRequest(x *CancelRecordBatchRequest) error { return x.ValidateAll() }
+
 func ValidatePreviewRecordWorkflowMigrationRequest(x *PreviewRecordWorkflowMigrationRequest) error {
 	return x.ValidateAll()
 }
@@ -34,6 +64,8 @@ func ValidateRestoreRecordFromRecycleBinRequest(x *RestoreRecordFromRecycleBinRe
 	return x.ValidateAll()
 }
 
+func ValidateCopyRecordRequest(x *CopyRecordRequest) error { return x.ValidateAll() }
+
 func ValidateArchiveRecordRequest(x *ArchiveRecordRequest) error { return x.ValidateAll() }
 
 func ValidateRestoreRecordRequest(x *RestoreRecordRequest) error { return x.ValidateAll() }
@@ -43,3 +75,29 @@ func ValidateListRecordHistoryRequest(x *ListRecordHistoryRequest) error { retur
 func ValidateFollowWorkItemRequest(x *FollowWorkItemRequest) error { return x.ValidateAll() }
 
 func ValidateUnfollowWorkItemRequest(x *UnfollowWorkItemRequest) error { return x.ValidateAll() }
+
+func ValidatePreviewRecordTypeChangeRequest(x *PreviewRecordTypeChangeRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateChangeRecordTypeRequest(x *ChangeRecordTypeRequest) error { return x.ValidateAll() }
+
+func ValidateTerminateRecordRequest(x *TerminateRecordRequest) error { return x.ValidateAll() }
+
+func ValidateResumeRecordRequest(x *ResumeRecordRequest) error { return x.ValidateAll() }
+
+func ValidateFreezeRecordRequest(x *FreezeRecordRequest) error { return x.ValidateAll() }
+
+func ValidateUnfreezeRecordRequest(x *UnfreezeRecordRequest) error { return x.ValidateAll() }
+
+func ValidateListProjectSprintsRequest(x *ListProjectSprintsRequest) error { return x.ValidateAll() }
+
+func ValidateGetSprintReportRequest(x *GetSprintReportRequest) error { return x.ValidateAll() }
+
+func ValidateMoveSprintItemsRequest(x *MoveSprintItemsRequest) error { return x.ValidateAll() }
+
+func ValidateUpdateRecordFieldGroupRequest(x *UpdateRecordFieldGroupRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateQueryRecordHistoryRequest(x *QueryRecordHistoryRequest) error { return x.ValidateAll() }

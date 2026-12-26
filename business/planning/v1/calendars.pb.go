@@ -764,6 +764,102 @@ func (x *UpdatePlanningTeamRequest) GetBody() *PlanningTeamInput {
 	return nil
 }
 
+type GetMemberWorkTimeRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MemberId      *string                `protobuf:"bytes,1,opt,name=memberId,proto3,oneof" json:"memberId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMemberWorkTimeRequest) Reset() {
+	*x = GetMemberWorkTimeRequest{}
+	mi := &file_business_planning_v1_calendars_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMemberWorkTimeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMemberWorkTimeRequest) ProtoMessage() {}
+
+func (x *GetMemberWorkTimeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_planning_v1_calendars_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMemberWorkTimeRequest.ProtoReflect.Descriptor instead.
+func (*GetMemberWorkTimeRequest) Descriptor() ([]byte, []int) {
+	return file_business_planning_v1_calendars_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *GetMemberWorkTimeRequest) GetMemberId() string {
+	if x != nil && x.MemberId != nil {
+		return *x.MemberId
+	}
+	return ""
+}
+
+type ReplaceMemberWorkTimeRequest struct {
+	state         protoimpl.MessageState                  `protogen:"open.v1"`
+	MemberId      *string                                 `protobuf:"bytes,1,opt,name=memberId,proto3,oneof" json:"memberId,omitempty"`
+	Body          *ReplaceMemberWorkTimeRequest_BodyValue `protobuf:"bytes,2,opt,name=body,proto3" json:"body,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReplaceMemberWorkTimeRequest) Reset() {
+	*x = ReplaceMemberWorkTimeRequest{}
+	mi := &file_business_planning_v1_calendars_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReplaceMemberWorkTimeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReplaceMemberWorkTimeRequest) ProtoMessage() {}
+
+func (x *ReplaceMemberWorkTimeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_planning_v1_calendars_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReplaceMemberWorkTimeRequest.ProtoReflect.Descriptor instead.
+func (*ReplaceMemberWorkTimeRequest) Descriptor() ([]byte, []int) {
+	return file_business_planning_v1_calendars_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *ReplaceMemberWorkTimeRequest) GetMemberId() string {
+	if x != nil && x.MemberId != nil {
+		return *x.MemberId
+	}
+	return ""
+}
+
+func (x *ReplaceMemberWorkTimeRequest) GetBody() *ReplaceMemberWorkTimeRequest_BodyValue {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
 type PreviewTenantWorkCalendarRequest_BodyValue struct {
 	state         protoimpl.MessageState   `protogen:"open.v1"`
 	StartDate     *string                  `protobuf:"bytes,1,opt,name=startDate,proto3,oneof" json:"startDate,omitempty"`
@@ -775,7 +871,7 @@ type PreviewTenantWorkCalendarRequest_BodyValue struct {
 
 func (x *PreviewTenantWorkCalendarRequest_BodyValue) Reset() {
 	*x = PreviewTenantWorkCalendarRequest_BodyValue{}
-	mi := &file_business_planning_v1_calendars_proto_msgTypes[14]
+	mi := &file_business_planning_v1_calendars_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -787,7 +883,7 @@ func (x *PreviewTenantWorkCalendarRequest_BodyValue) String() string {
 func (*PreviewTenantWorkCalendarRequest_BodyValue) ProtoMessage() {}
 
 func (x *PreviewTenantWorkCalendarRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_calendars_proto_msgTypes[14]
+	mi := &file_business_planning_v1_calendars_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -836,7 +932,7 @@ type PreviewTenantWorkCalendarReply_DaysItemValue struct {
 
 func (x *PreviewTenantWorkCalendarReply_DaysItemValue) Reset() {
 	*x = PreviewTenantWorkCalendarReply_DaysItemValue{}
-	mi := &file_business_planning_v1_calendars_proto_msgTypes[15]
+	mi := &file_business_planning_v1_calendars_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -848,7 +944,7 @@ func (x *PreviewTenantWorkCalendarReply_DaysItemValue) String() string {
 func (*PreviewTenantWorkCalendarReply_DaysItemValue) ProtoMessage() {}
 
 func (x *PreviewTenantWorkCalendarReply_DaysItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_planning_v1_calendars_proto_msgTypes[15]
+	mi := &file_business_planning_v1_calendars_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -890,6 +986,66 @@ func (x *PreviewTenantWorkCalendarReply_DaysItemValue) GetHolidayName() string {
 		return *x.HolidayName
 	}
 	return ""
+}
+
+type ReplaceMemberWorkTimeRequest_BodyValue struct {
+	state            protoimpl.MessageState   `protogen:"open.v1"`
+	ExpectedRevision *int64                   `protobuf:"varint,1,opt,name=expectedRevision,proto3,oneof" json:"expectedRevision,omitempty"`
+	DailyMinutes     *int64                   `protobuf:"varint,2,opt,name=dailyMinutes,proto3,oneof" json:"dailyMinutes,omitempty"`
+	Absences         []*MemberWorkTimeAbsence `protobuf:"bytes,3,rep,name=absences,proto3" json:"absences,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ReplaceMemberWorkTimeRequest_BodyValue) Reset() {
+	*x = ReplaceMemberWorkTimeRequest_BodyValue{}
+	mi := &file_business_planning_v1_calendars_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReplaceMemberWorkTimeRequest_BodyValue) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReplaceMemberWorkTimeRequest_BodyValue) ProtoMessage() {}
+
+func (x *ReplaceMemberWorkTimeRequest_BodyValue) ProtoReflect() protoreflect.Message {
+	mi := &file_business_planning_v1_calendars_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReplaceMemberWorkTimeRequest_BodyValue.ProtoReflect.Descriptor instead.
+func (*ReplaceMemberWorkTimeRequest_BodyValue) Descriptor() ([]byte, []int) {
+	return file_business_planning_v1_calendars_proto_rawDescGZIP(), []int{15, 0}
+}
+
+func (x *ReplaceMemberWorkTimeRequest_BodyValue) GetExpectedRevision() int64 {
+	if x != nil && x.ExpectedRevision != nil {
+		return *x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *ReplaceMemberWorkTimeRequest_BodyValue) GetDailyMinutes() int64 {
+	if x != nil && x.DailyMinutes != nil {
+		return *x.DailyMinutes
+	}
+	return 0
+}
+
+func (x *ReplaceMemberWorkTimeRequest_BodyValue) GetAbsences() []*MemberWorkTimeAbsence {
+	if x != nil {
+		return x.Absences
+	}
+	return nil
 }
 
 var File_business_planning_v1_calendars_proto protoreflect.FileDescriptor
@@ -974,14 +1130,31 @@ const file_business_planning_v1_calendars_proto_rawDesc = "" +
 	"\x19UpdatePlanningTeamRequest\x129\n" +
 	"\x06teamId\x18\x01 \x01(\tB\x1c\xd2\xf3\x18\x18:\x04\x18\x01 \x01b\x10PlanningTeamUUIDH\x00R\x06teamId\x88\x01\x01\x12b\n" +
 	"\x04body\x18\x02 \x01(\v2$.aster.planning.v1.PlanningTeamInputB(\xd2\xf3\x18$\"\"{\"required\":[\"revision\",\"active\"]}R\x04bodyB\t\n" +
-	"\a_teamId2\xfb\x0f\n" +
+	"\a_teamId\"V\n" +
+	"\x18GetMemberWorkTimeRequest\x12-\n" +
+	"\bmemberId\x18\x01 \x01(\tB\f\xd2\xf3\x18\b:\x02 \x01b\x02IdH\x00R\bmemberId\x88\x01\x01B\v\n" +
+	"\t_memberId\"\xb4\x05\n" +
+	"\x1cReplaceMemberWorkTimeRequest\x12-\n" +
+	"\bmemberId\x18\x01 \x01(\tB\f\xd2\xf3\x18\b:\x02 \x01b\x02IdH\x00R\bmemberId\x88\x01\x01\x12M\n" +
+	"\x04body\x18\x02 \x01(\v29.aster.planning.v1.ReplaceMemberWorkTimeRequest.BodyValueR\x04body\x1a\x88\x04\n" +
+	"\tBodyValue\x12F\n" +
+	"\x10expectedRevision\x18\x01 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x01\"\r{\"minimum\":0}H\x00R\x10expectedRevision\x88\x01\x01\x12\xb0\x01\n" +
+	"\fdailyMinutes\x18\x02 \x01(\x03B\x86\x01\xd2\xf3\x18\x81\x01\x1aaMinutes on each working day of the organization. Omit it to use the standard of the organization.\"\x1c{\"minimum\":1,\"maximum\":1440}H\x01R\fdailyMinutes\x88\x01\x01\x12\xb3\x01\n" +
+	"\babsences\x18\x03 \x03(\v2(.aster.planning.v1.MemberWorkTimeAbsenceBm\xd2\xf3\x18i\b\x02\x1aSPeriods with other working time, such as leave, in date order. They do not overlap.\"\x10{\"maxItems\":200}R\babsences:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\x13\n" +
+	"\x11_expectedRevisionB\x0f\n" +
+	"\r_dailyMinutesB\v\n" +
+	"\t_memberId2\xf9\x12\n" +
 	"\fCalendarsAPI\x12\xb4\x01\n" +
 	"\x15GetTenantWorkCalendar\x12/.aster.planning.v1.GetTenantWorkCalendarRequest\x1a%.aster.planning.v1.TenantWorkCalendar\"C\xe2\xf3\x18\x1a\n" +
 	"\x15getTenantWorkCalendar\x10\xc8\x01\x82\xd3\xe4\x93\x02\x1f\x12\x1d/open/v1/tenant/work-calendar\x12\xc3\x01\n" +
 	"\x18UpdateTenantWorkCalendar\x122.aster.planning.v1.UpdateTenantWorkCalendarRequest\x1a%.aster.planning.v1.TenantWorkCalendar\"L\xe2\xf3\x18\x1d\n" +
 	"\x18updateTenantWorkCalendar\x10\xc8\x01\x82\xd3\xe4\x93\x02%:\x04body\x1a\x1d/open/v1/tenant/work-calendar\x12\xda\x01\n" +
 	"\x19PreviewTenantWorkCalendar\x123.aster.planning.v1.PreviewTenantWorkCalendarRequest\x1a1.aster.planning.v1.PreviewTenantWorkCalendarReply\"U\xe2\xf3\x18\x1e\n" +
-	"\x19previewTenantWorkCalendar\x10\xc8\x01\x82\xd3\xe4\x93\x02-:\x04body\"%/open/v1/tenant/work-calendar:preview\x12\xb5\x01\n" +
+	"\x19previewTenantWorkCalendar\x10\xc8\x01\x82\xd3\xe4\x93\x02-:\x04body\"%/open/v1/tenant/work-calendar:preview\x12\xb3\x01\n" +
+	"\x11GetMemberWorkTime\x12+.aster.planning.v1.GetMemberWorkTimeRequest\x1a!.aster.planning.v1.MemberWorkTime\"N\xe2\xf3\x18\x16\n" +
+	"\x11getMemberWorkTime\x10\xc8\x01\x82\xd3\xe4\x93\x02.\x12,/open/v1/tenant/members/{memberId}/work-time\x12\xc5\x01\n" +
+	"\x15ReplaceMemberWorkTime\x12/.aster.planning.v1.ReplaceMemberWorkTimeRequest\x1a!.aster.planning.v1.MemberWorkTime\"X\xe2\xf3\x18\x1a\n" +
+	"\x15replaceMemberWorkTime\x10\xc8\x01\x82\xd3\xe4\x93\x024:\x04body\x1a,/open/v1/tenant/members/{memberId}/work-time\x12\xb5\x01\n" +
 	"\x14ListHolidayCalendars\x12..aster.planning.v1.ListHolidayCalendarsRequest\x1a,.aster.planning.v1.ListHolidayCalendarsReply\"?\xe2\xf3\x18\x19\n" +
 	"\x14listHolidayCalendars\x10\xc8\x01\x82\xd3\xe4\x93\x02\x1c\x12\x1a/open/v1/holiday-calendars\x12\xb5\x01\n" +
 	"\x12GetHolidayCalendar\x12,.aster.planning.v1.GetHolidayCalendarRequest\x1a\".aster.planning.v1.HolidayCalendar\"M\xe2\xf3\x18\x17\n" +
@@ -1012,7 +1185,7 @@ func file_business_planning_v1_calendars_proto_rawDescGZIP() []byte {
 }
 
 var file_business_planning_v1_calendars_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_business_planning_v1_calendars_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_business_planning_v1_calendars_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
 var file_business_planning_v1_calendars_proto_goTypes = []any{
 	(PreviewTenantWorkCalendarReply_DaysItemValue_SourceKind)(0), // 0: aster.planning.v1.PreviewTenantWorkCalendarReply.DaysItemValue.SourceKind
 	(*GetTenantWorkCalendarRequest)(nil),                         // 1: aster.planning.v1.GetTenantWorkCalendarRequest
@@ -1029,56 +1202,67 @@ var file_business_planning_v1_calendars_proto_goTypes = []any{
 	(*CreatePlanningTeamRequest)(nil),                            // 12: aster.planning.v1.CreatePlanningTeamRequest
 	(*GetPlanningTeamRequest)(nil),                               // 13: aster.planning.v1.GetPlanningTeamRequest
 	(*UpdatePlanningTeamRequest)(nil),                            // 14: aster.planning.v1.UpdatePlanningTeamRequest
-	(*PreviewTenantWorkCalendarRequest_BodyValue)(nil),           // 15: aster.planning.v1.PreviewTenantWorkCalendarRequest.BodyValue
-	(*PreviewTenantWorkCalendarReply_DaysItemValue)(nil),         // 16: aster.planning.v1.PreviewTenantWorkCalendarReply.DaysItemValue
-	(*TenantWorkCalendarInput)(nil),                              // 17: aster.planning.v1.TenantWorkCalendarInput
-	(*HolidayCalendarSummary)(nil),                               // 18: aster.planning.v1.HolidayCalendarSummary
-	(*ReplaceHolidayCalendarInput)(nil),                          // 19: aster.planning.v1.ReplaceHolidayCalendarInput
-	(*PlanningTeamSummary)(nil),                                  // 20: aster.planning.v1.PlanningTeamSummary
-	(*PlanningTeamInput)(nil),                                    // 21: aster.planning.v1.PlanningTeamInput
-	(*TenantWorkCalendar)(nil),                                   // 22: aster.planning.v1.TenantWorkCalendar
-	(*HolidayCalendar)(nil),                                      // 23: aster.planning.v1.HolidayCalendar
-	(*emptypb.Empty)(nil),                                        // 24: google.protobuf.Empty
-	(*PlanningTeam)(nil),                                         // 25: aster.planning.v1.PlanningTeam
+	(*GetMemberWorkTimeRequest)(nil),                             // 15: aster.planning.v1.GetMemberWorkTimeRequest
+	(*ReplaceMemberWorkTimeRequest)(nil),                         // 16: aster.planning.v1.ReplaceMemberWorkTimeRequest
+	(*PreviewTenantWorkCalendarRequest_BodyValue)(nil),           // 17: aster.planning.v1.PreviewTenantWorkCalendarRequest.BodyValue
+	(*PreviewTenantWorkCalendarReply_DaysItemValue)(nil),         // 18: aster.planning.v1.PreviewTenantWorkCalendarReply.DaysItemValue
+	(*ReplaceMemberWorkTimeRequest_BodyValue)(nil),               // 19: aster.planning.v1.ReplaceMemberWorkTimeRequest.BodyValue
+	(*TenantWorkCalendarInput)(nil),                              // 20: aster.planning.v1.TenantWorkCalendarInput
+	(*HolidayCalendarSummary)(nil),                               // 21: aster.planning.v1.HolidayCalendarSummary
+	(*ReplaceHolidayCalendarInput)(nil),                          // 22: aster.planning.v1.ReplaceHolidayCalendarInput
+	(*PlanningTeamSummary)(nil),                                  // 23: aster.planning.v1.PlanningTeamSummary
+	(*PlanningTeamInput)(nil),                                    // 24: aster.planning.v1.PlanningTeamInput
+	(*MemberWorkTimeAbsence)(nil),                                // 25: aster.planning.v1.MemberWorkTimeAbsence
+	(*TenantWorkCalendar)(nil),                                   // 26: aster.planning.v1.TenantWorkCalendar
+	(*MemberWorkTime)(nil),                                       // 27: aster.planning.v1.MemberWorkTime
+	(*HolidayCalendar)(nil),                                      // 28: aster.planning.v1.HolidayCalendar
+	(*emptypb.Empty)(nil),                                        // 29: google.protobuf.Empty
+	(*PlanningTeam)(nil),                                         // 30: aster.planning.v1.PlanningTeam
 }
 var file_business_planning_v1_calendars_proto_depIdxs = []int32{
-	17, // 0: aster.planning.v1.UpdateTenantWorkCalendarRequest.body:type_name -> aster.planning.v1.TenantWorkCalendarInput
-	15, // 1: aster.planning.v1.PreviewTenantWorkCalendarRequest.body:type_name -> aster.planning.v1.PreviewTenantWorkCalendarRequest.BodyValue
-	16, // 2: aster.planning.v1.PreviewTenantWorkCalendarReply.days:type_name -> aster.planning.v1.PreviewTenantWorkCalendarReply.DaysItemValue
-	18, // 3: aster.planning.v1.ListHolidayCalendarsReply.calendars:type_name -> aster.planning.v1.HolidayCalendarSummary
-	19, // 4: aster.planning.v1.ReplaceHolidayCalendarRequest.body:type_name -> aster.planning.v1.ReplaceHolidayCalendarInput
-	20, // 5: aster.planning.v1.ListPlanningTeamsReply.items:type_name -> aster.planning.v1.PlanningTeamSummary
-	21, // 6: aster.planning.v1.CreatePlanningTeamRequest.body:type_name -> aster.planning.v1.PlanningTeamInput
-	21, // 7: aster.planning.v1.UpdatePlanningTeamRequest.body:type_name -> aster.planning.v1.PlanningTeamInput
-	17, // 8: aster.planning.v1.PreviewTenantWorkCalendarRequest.BodyValue.calendar:type_name -> aster.planning.v1.TenantWorkCalendarInput
-	0,  // 9: aster.planning.v1.PreviewTenantWorkCalendarReply.DaysItemValue.source:type_name -> aster.planning.v1.PreviewTenantWorkCalendarReply.DaysItemValue.SourceKind
-	1,  // 10: aster.planning.v1.CalendarsAPI.GetTenantWorkCalendar:input_type -> aster.planning.v1.GetTenantWorkCalendarRequest
-	2,  // 11: aster.planning.v1.CalendarsAPI.UpdateTenantWorkCalendar:input_type -> aster.planning.v1.UpdateTenantWorkCalendarRequest
-	3,  // 12: aster.planning.v1.CalendarsAPI.PreviewTenantWorkCalendar:input_type -> aster.planning.v1.PreviewTenantWorkCalendarRequest
-	5,  // 13: aster.planning.v1.CalendarsAPI.ListHolidayCalendars:input_type -> aster.planning.v1.ListHolidayCalendarsRequest
-	7,  // 14: aster.planning.v1.CalendarsAPI.GetHolidayCalendar:input_type -> aster.planning.v1.GetHolidayCalendarRequest
-	8,  // 15: aster.planning.v1.CalendarsAPI.ReplaceHolidayCalendar:input_type -> aster.planning.v1.ReplaceHolidayCalendarRequest
-	9,  // 16: aster.planning.v1.CalendarsAPI.DeleteHolidayCalendar:input_type -> aster.planning.v1.DeleteHolidayCalendarRequest
-	10, // 17: aster.planning.v1.CalendarsAPI.ListPlanningTeams:input_type -> aster.planning.v1.ListPlanningTeamsRequest
-	12, // 18: aster.planning.v1.CalendarsAPI.CreatePlanningTeam:input_type -> aster.planning.v1.CreatePlanningTeamRequest
-	13, // 19: aster.planning.v1.CalendarsAPI.GetPlanningTeam:input_type -> aster.planning.v1.GetPlanningTeamRequest
-	14, // 20: aster.planning.v1.CalendarsAPI.UpdatePlanningTeam:input_type -> aster.planning.v1.UpdatePlanningTeamRequest
-	22, // 21: aster.planning.v1.CalendarsAPI.GetTenantWorkCalendar:output_type -> aster.planning.v1.TenantWorkCalendar
-	22, // 22: aster.planning.v1.CalendarsAPI.UpdateTenantWorkCalendar:output_type -> aster.planning.v1.TenantWorkCalendar
-	4,  // 23: aster.planning.v1.CalendarsAPI.PreviewTenantWorkCalendar:output_type -> aster.planning.v1.PreviewTenantWorkCalendarReply
-	6,  // 24: aster.planning.v1.CalendarsAPI.ListHolidayCalendars:output_type -> aster.planning.v1.ListHolidayCalendarsReply
-	23, // 25: aster.planning.v1.CalendarsAPI.GetHolidayCalendar:output_type -> aster.planning.v1.HolidayCalendar
-	23, // 26: aster.planning.v1.CalendarsAPI.ReplaceHolidayCalendar:output_type -> aster.planning.v1.HolidayCalendar
-	24, // 27: aster.planning.v1.CalendarsAPI.DeleteHolidayCalendar:output_type -> google.protobuf.Empty
-	11, // 28: aster.planning.v1.CalendarsAPI.ListPlanningTeams:output_type -> aster.planning.v1.ListPlanningTeamsReply
-	25, // 29: aster.planning.v1.CalendarsAPI.CreatePlanningTeam:output_type -> aster.planning.v1.PlanningTeam
-	25, // 30: aster.planning.v1.CalendarsAPI.GetPlanningTeam:output_type -> aster.planning.v1.PlanningTeam
-	25, // 31: aster.planning.v1.CalendarsAPI.UpdatePlanningTeam:output_type -> aster.planning.v1.PlanningTeam
-	21, // [21:32] is the sub-list for method output_type
-	10, // [10:21] is the sub-list for method input_type
-	10, // [10:10] is the sub-list for extension type_name
-	10, // [10:10] is the sub-list for extension extendee
-	0,  // [0:10] is the sub-list for field type_name
+	20, // 0: aster.planning.v1.UpdateTenantWorkCalendarRequest.body:type_name -> aster.planning.v1.TenantWorkCalendarInput
+	17, // 1: aster.planning.v1.PreviewTenantWorkCalendarRequest.body:type_name -> aster.planning.v1.PreviewTenantWorkCalendarRequest.BodyValue
+	18, // 2: aster.planning.v1.PreviewTenantWorkCalendarReply.days:type_name -> aster.planning.v1.PreviewTenantWorkCalendarReply.DaysItemValue
+	21, // 3: aster.planning.v1.ListHolidayCalendarsReply.calendars:type_name -> aster.planning.v1.HolidayCalendarSummary
+	22, // 4: aster.planning.v1.ReplaceHolidayCalendarRequest.body:type_name -> aster.planning.v1.ReplaceHolidayCalendarInput
+	23, // 5: aster.planning.v1.ListPlanningTeamsReply.items:type_name -> aster.planning.v1.PlanningTeamSummary
+	24, // 6: aster.planning.v1.CreatePlanningTeamRequest.body:type_name -> aster.planning.v1.PlanningTeamInput
+	24, // 7: aster.planning.v1.UpdatePlanningTeamRequest.body:type_name -> aster.planning.v1.PlanningTeamInput
+	19, // 8: aster.planning.v1.ReplaceMemberWorkTimeRequest.body:type_name -> aster.planning.v1.ReplaceMemberWorkTimeRequest.BodyValue
+	20, // 9: aster.planning.v1.PreviewTenantWorkCalendarRequest.BodyValue.calendar:type_name -> aster.planning.v1.TenantWorkCalendarInput
+	0,  // 10: aster.planning.v1.PreviewTenantWorkCalendarReply.DaysItemValue.source:type_name -> aster.planning.v1.PreviewTenantWorkCalendarReply.DaysItemValue.SourceKind
+	25, // 11: aster.planning.v1.ReplaceMemberWorkTimeRequest.BodyValue.absences:type_name -> aster.planning.v1.MemberWorkTimeAbsence
+	1,  // 12: aster.planning.v1.CalendarsAPI.GetTenantWorkCalendar:input_type -> aster.planning.v1.GetTenantWorkCalendarRequest
+	2,  // 13: aster.planning.v1.CalendarsAPI.UpdateTenantWorkCalendar:input_type -> aster.planning.v1.UpdateTenantWorkCalendarRequest
+	3,  // 14: aster.planning.v1.CalendarsAPI.PreviewTenantWorkCalendar:input_type -> aster.planning.v1.PreviewTenantWorkCalendarRequest
+	15, // 15: aster.planning.v1.CalendarsAPI.GetMemberWorkTime:input_type -> aster.planning.v1.GetMemberWorkTimeRequest
+	16, // 16: aster.planning.v1.CalendarsAPI.ReplaceMemberWorkTime:input_type -> aster.planning.v1.ReplaceMemberWorkTimeRequest
+	5,  // 17: aster.planning.v1.CalendarsAPI.ListHolidayCalendars:input_type -> aster.planning.v1.ListHolidayCalendarsRequest
+	7,  // 18: aster.planning.v1.CalendarsAPI.GetHolidayCalendar:input_type -> aster.planning.v1.GetHolidayCalendarRequest
+	8,  // 19: aster.planning.v1.CalendarsAPI.ReplaceHolidayCalendar:input_type -> aster.planning.v1.ReplaceHolidayCalendarRequest
+	9,  // 20: aster.planning.v1.CalendarsAPI.DeleteHolidayCalendar:input_type -> aster.planning.v1.DeleteHolidayCalendarRequest
+	10, // 21: aster.planning.v1.CalendarsAPI.ListPlanningTeams:input_type -> aster.planning.v1.ListPlanningTeamsRequest
+	12, // 22: aster.planning.v1.CalendarsAPI.CreatePlanningTeam:input_type -> aster.planning.v1.CreatePlanningTeamRequest
+	13, // 23: aster.planning.v1.CalendarsAPI.GetPlanningTeam:input_type -> aster.planning.v1.GetPlanningTeamRequest
+	14, // 24: aster.planning.v1.CalendarsAPI.UpdatePlanningTeam:input_type -> aster.planning.v1.UpdatePlanningTeamRequest
+	26, // 25: aster.planning.v1.CalendarsAPI.GetTenantWorkCalendar:output_type -> aster.planning.v1.TenantWorkCalendar
+	26, // 26: aster.planning.v1.CalendarsAPI.UpdateTenantWorkCalendar:output_type -> aster.planning.v1.TenantWorkCalendar
+	4,  // 27: aster.planning.v1.CalendarsAPI.PreviewTenantWorkCalendar:output_type -> aster.planning.v1.PreviewTenantWorkCalendarReply
+	27, // 28: aster.planning.v1.CalendarsAPI.GetMemberWorkTime:output_type -> aster.planning.v1.MemberWorkTime
+	27, // 29: aster.planning.v1.CalendarsAPI.ReplaceMemberWorkTime:output_type -> aster.planning.v1.MemberWorkTime
+	6,  // 30: aster.planning.v1.CalendarsAPI.ListHolidayCalendars:output_type -> aster.planning.v1.ListHolidayCalendarsReply
+	28, // 31: aster.planning.v1.CalendarsAPI.GetHolidayCalendar:output_type -> aster.planning.v1.HolidayCalendar
+	28, // 32: aster.planning.v1.CalendarsAPI.ReplaceHolidayCalendar:output_type -> aster.planning.v1.HolidayCalendar
+	29, // 33: aster.planning.v1.CalendarsAPI.DeleteHolidayCalendar:output_type -> google.protobuf.Empty
+	11, // 34: aster.planning.v1.CalendarsAPI.ListPlanningTeams:output_type -> aster.planning.v1.ListPlanningTeamsReply
+	30, // 35: aster.planning.v1.CalendarsAPI.CreatePlanningTeam:output_type -> aster.planning.v1.PlanningTeam
+	30, // 36: aster.planning.v1.CalendarsAPI.GetPlanningTeam:output_type -> aster.planning.v1.PlanningTeam
+	30, // 37: aster.planning.v1.CalendarsAPI.UpdatePlanningTeam:output_type -> aster.planning.v1.PlanningTeam
+	25, // [25:38] is the sub-list for method output_type
+	12, // [12:25] is the sub-list for method input_type
+	12, // [12:12] is the sub-list for extension type_name
+	12, // [12:12] is the sub-list for extension extendee
+	0,  // [0:12] is the sub-list for field type_name
 }
 
 func init() { file_business_planning_v1_calendars_proto_init() }
@@ -1096,13 +1280,16 @@ func file_business_planning_v1_calendars_proto_init() {
 	file_business_planning_v1_calendars_proto_msgTypes[13].OneofWrappers = []any{}
 	file_business_planning_v1_calendars_proto_msgTypes[14].OneofWrappers = []any{}
 	file_business_planning_v1_calendars_proto_msgTypes[15].OneofWrappers = []any{}
+	file_business_planning_v1_calendars_proto_msgTypes[16].OneofWrappers = []any{}
+	file_business_planning_v1_calendars_proto_msgTypes[17].OneofWrappers = []any{}
+	file_business_planning_v1_calendars_proto_msgTypes[18].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_business_planning_v1_calendars_proto_rawDesc), len(file_business_planning_v1_calendars_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   16,
+			NumMessages:   19,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

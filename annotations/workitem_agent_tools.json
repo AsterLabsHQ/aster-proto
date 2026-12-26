@@ -1,0 +1,51 @@
+{
+  "callMemberTools": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Call work item tools over the Model Context Protocol",
+    "description": "This stateless Model Context Protocol endpoint checks the member's permissions on every call. Use tools/list to discover tools for reading and searching work items, listing your work, adding comments and changing titles and field values. Browser sessions and tokens of agent members are not accepted.\nSend one JSON-RPC request with an id as application/json. Include both application/json and text/event-stream in Accept. The typed operation returns a JSON answer. Use an MCP client for notifications without an id.\n",
+    "security": [
+      {
+        "bearerAuth": []
+      }
+    ],
+    "responses": {
+      "202": {
+        "description": "The MCP transport accepted a notification without an id. There is no response body."
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The JSON-RPC answer to a request with an id."
+    }
+  },
+  "callAgentRunTools": {
+    "tags": [
+      "Agent Runs"
+    ],
+    "summary": "Call work item tools as a running agent",
+    "description": "A stateless Model Context Protocol endpoint for the attempt that holds the current run credential. The agent configuration determines the available tools. An answer to a mention cannot change the item. The project and the item come from the run. A tool reads only what both the agent and the triggering member can read, and writes only what both may write. The lease and the permissions are checked again in the transaction of each change. After ask_human ends the attempt, stop the process and report exit.\nSend one JSON-RPC request with an id as application/json. Include both application/json and text/event-stream in Accept. The typed operation returns a JSON answer. Use an MCP client for notifications without an id.\n",
+    "security": [
+      {
+        "agentRunAuth": []
+      }
+    ],
+    "responses": {
+      "202": {
+        "description": "The MCP transport accepted a notification without an id. There is no response body."
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The JSON-RPC answer to a request with an id."
+    }
+  }
+}

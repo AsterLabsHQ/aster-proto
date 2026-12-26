@@ -37,6 +37,7 @@ const (
 	SpacesAPI_ReplaceSpaceAccessPolicy_FullMethodName                = "/aster.project.v1.SpacesAPI/ReplaceSpaceAccessPolicy"
 	SpacesAPI_ListSpaceAccessRequests_FullMethodName                 = "/aster.project.v1.SpacesAPI/ListSpaceAccessRequests"
 	SpacesAPI_SubmitSpaceAccessRequest_FullMethodName                = "/aster.project.v1.SpacesAPI/SubmitSpaceAccessRequest"
+	SpacesAPI_GetSpaceAccessAvailability_FullMethodName              = "/aster.project.v1.SpacesAPI/GetSpaceAccessAvailability"
 	SpacesAPI_GetSpaceAccessRequestDetail_FullMethodName             = "/aster.project.v1.SpacesAPI/GetSpaceAccessRequestDetail"
 	SpacesAPI_DecideSpaceAccessRequest_FullMethodName                = "/aster.project.v1.SpacesAPI/DecideSpaceAccessRequest"
 	SpacesAPI_GetSpaceDepartmentGrants_FullMethodName                = "/aster.project.v1.SpacesAPI/GetSpaceDepartmentGrants"
@@ -77,6 +78,7 @@ type SpacesAPIClient interface {
 	ReplaceSpaceAccessPolicy(ctx context.Context, in *ReplaceSpaceAccessPolicyRequest, opts ...grpc.CallOption) (*SpaceAccessPolicy, error)
 	ListSpaceAccessRequests(ctx context.Context, in *ListSpaceAccessRequestsRequest, opts ...grpc.CallOption) (*SpaceAccessRequestPage, error)
 	SubmitSpaceAccessRequest(ctx context.Context, in *SubmitSpaceAccessRequestRequest, opts ...grpc.CallOption) (*SpaceAccessRequest, error)
+	GetSpaceAccessAvailability(ctx context.Context, in *GetSpaceAccessAvailabilityRequest, opts ...grpc.CallOption) (*SpaceAccessAvailability, error)
 	GetSpaceAccessRequestDetail(ctx context.Context, in *GetSpaceAccessRequestDetailRequest, opts ...grpc.CallOption) (*SpaceAccessRequest, error)
 	DecideSpaceAccessRequest(ctx context.Context, in *DecideSpaceAccessRequestRequest, opts ...grpc.CallOption) (*SpaceAccessRequest, error)
 	GetSpaceDepartmentGrants(ctx context.Context, in *GetSpaceDepartmentGrantsRequest, opts ...grpc.CallOption) (*SpaceDepartmentGrants, error)
@@ -259,6 +261,16 @@ func (c *spacesAPIClient) SubmitSpaceAccessRequest(ctx context.Context, in *Subm
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SpaceAccessRequest)
 	err := c.cc.Invoke(ctx, SpacesAPI_SubmitSpaceAccessRequest_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *spacesAPIClient) GetSpaceAccessAvailability(ctx context.Context, in *GetSpaceAccessAvailabilityRequest, opts ...grpc.CallOption) (*SpaceAccessAvailability, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SpaceAccessAvailability)
+	err := c.cc.Invoke(ctx, SpacesAPI_GetSpaceAccessAvailability_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

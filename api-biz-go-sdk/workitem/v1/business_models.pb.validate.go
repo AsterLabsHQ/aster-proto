@@ -110,7 +110,87 @@ func ValidateRecordBatchTransitionInput(x *RecordBatchTransitionInput) error {
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateRecordPlacement(x *RecordPlacement) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordRankInput(x *RecordRankInput) error { return sdk.Validate(x, false, true) }
+
 func ValidateRecordBatchTransitionItem(x *RecordBatchTransitionItem) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordSetQuery(x *RecordSetQuery) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordSelectionInput(x *RecordSelectionInput) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordSelection(x *RecordSelection) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordChangeInput(x *RecordChangeInput) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordChangePage(x *RecordChangePage) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordBatchInput(x *RecordBatchInput) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordBatch(x *RecordBatch) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordBatchList(x *RecordBatchList) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordBatchRejection(x *RecordBatchRejection) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordBatchRejectionList(x *RecordBatchRejectionList) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordExport(x *RecordExport) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordExportList(x *RecordExportList) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordExportDownload(x *RecordExportDownload) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordGroupInput(x *RecordGroupInput) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordGroupBy(x *RecordGroupBy) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordGroupResult(x *RecordGroupResult) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordGroup(x *RecordGroup) error { return sdk.Validate(x, false, true) }
+
+func ValidateCopyRecordInput(x *CopyRecordInput) error { return sdk.Validate(x, false, true) }
+
+func ValidateCopyRecordResult(x *CopyRecordResult) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordCapabilitiesInput(x *RecordCapabilitiesInput) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordAttachmentsInput(x *RecordAttachmentsInput) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordAttachments(x *RecordAttachments) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordAttachment(x *RecordAttachment) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordCapabilities(x *RecordCapabilities) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordCapabilityItem(x *RecordCapabilityItem) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordTransitionTargetsInput(x *RecordTransitionTargetsInput) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordTransitionTargets(x *RecordTransitionTargets) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordTransitionTargetItem(x *RecordTransitionTargetItem) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordNodeReference(x *RecordNodeReference) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordNodeTarget(x *RecordNodeTarget) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordTransitionTarget(x *RecordTransitionTarget) error {
 	return sdk.Validate(x, false, true)
 }
 
@@ -245,3 +325,79 @@ func ValidateRecordHistoryReviewOpinion(x *RecordHistoryReviewOpinion) error {
 }
 
 func ValidateWorkspace(x *Workspace) error { return sdk.Validate(x, false, true) }
+
+func ValidateAgentToolRequest(x *AgentToolRequest) error { return sdk.Validate(x, false, true) }
+
+func ValidateAgentToolResponse(x *AgentToolResponse) error { return sdk.Validate(x, false, true) }
+
+func ValidateAgentToolCallId(x *AgentToolCallId) error { return sdk.Validate(x, false, true) }
+
+func ValidateAgentToolProtocolError(x *AgentToolProtocolError) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordTypeChangeFieldMapping(x *RecordTypeChangeFieldMapping) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordTypeChangeInput(x *RecordTypeChangeInput) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordTypeChangeCommit(x *RecordTypeChangeCommit) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordTypeChangeFieldResult(x *RecordTypeChangeFieldResult) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordTypeChangeDroppedLink(x *RecordTypeChangeDroppedLink) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordTypeChangePreview(x *RecordTypeChangePreview) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordTerminationInput(x *RecordTerminationInput) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordLifecycleInput(x *RecordLifecycleInput) error { return sdk.Validate(x, false, true) }
+
+func ValidateSprintSummary(x *SprintSummary) error { return sdk.Validate(x, false, true) }
+
+func ValidateSprintPage(x *SprintPage) error { return sdk.Validate(x, false, true) }
+
+func ValidateSprintScopeTotals(x *SprintScopeTotals) error { return sdk.Validate(x, false, true) }
+
+func ValidateSprintReportItem(x *SprintReportItem) error { return sdk.Validate(x, false, true) }
+
+func ValidateSprintReport(x *SprintReport) error { return sdk.Validate(x, false, true) }
+
+func ValidateMoveSprintItemsInput(x *MoveSprintItemsInput) error { return sdk.Validate(x, false, true) }
+
+func ValidateMoveSprintItemsSkipped(x *MoveSprintItemsSkipped) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateMoveSprintItemsResult(x *MoveSprintItemsResult) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateUpdateRecordFieldGroupInput(x *UpdateRecordFieldGroupInput) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordHistoryQueryInput(x *RecordHistoryQueryInput) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordHistoryQueryEntry(x *RecordHistoryQueryEntry) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordHistoryQueryPage(x *RecordHistoryQueryPage) error {
+	return sdk.Validate(x, false, true)
+}

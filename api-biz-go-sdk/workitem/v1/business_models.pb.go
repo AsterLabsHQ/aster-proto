@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: 4588326beaafcd3b090eb42ec2505523cb59909825d9e565bbe651b4abf0e5ee
+// business/workitem/v1/models.proto sha256: e896975ce0f39a81cabee6e49424100d8ad9192ab4a57a05a20b3466c5038d56
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -120,6 +120,162 @@ const CrossSpaceCandidateField_KIND_MULTI_SELECT = v1.CrossSpaceCandidateField_K
 
 var CrossSpaceCandidateField_KindKind_name = v1.CrossSpaceCandidateField_KindKind_name
 var CrossSpaceCandidateField_KindKind_value = v1.CrossSpaceCandidateField_KindKind_value
+
+type MyWorkPage_ReasonsItemValue_KindKind = v1.MyWorkPage_ReasonsItemValue_KindKind
+
+const MyWorkPage_ReasonsItemValue_KIND_UNSPECIFIED = v1.MyWorkPage_ReasonsItemValue_KIND_UNSPECIFIED
+const MyWorkPage_ReasonsItemValue_KIND_ASSIGNEE = v1.MyWorkPage_ReasonsItemValue_KIND_ASSIGNEE
+const MyWorkPage_ReasonsItemValue_KIND_NODE = v1.MyWorkPage_ReasonsItemValue_KIND_NODE
+
+var MyWorkPage_ReasonsItemValue_KindKind_name = v1.MyWorkPage_ReasonsItemValue_KindKind_name
+var MyWorkPage_ReasonsItemValue_KindKind_value = v1.MyWorkPage_ReasonsItemValue_KindKind_value
+
+type MyWorkPage_ItemsItemValue_StatusCategoryKind = v1.MyWorkPage_ItemsItemValue_StatusCategoryKind
+
+const MyWorkPage_ItemsItemValue_STATUS_CATEGORY_UNSPECIFIED = v1.MyWorkPage_ItemsItemValue_STATUS_CATEGORY_UNSPECIFIED
+const MyWorkPage_ItemsItemValue_STATUS_CATEGORY_TODO = v1.MyWorkPage_ItemsItemValue_STATUS_CATEGORY_TODO
+const MyWorkPage_ItemsItemValue_STATUS_CATEGORY_IN_PROGRESS = v1.MyWorkPage_ItemsItemValue_STATUS_CATEGORY_IN_PROGRESS
+const MyWorkPage_ItemsItemValue_STATUS_CATEGORY_DONE = v1.MyWorkPage_ItemsItemValue_STATUS_CATEGORY_DONE
+
+var MyWorkPage_ItemsItemValue_StatusCategoryKind_name = v1.MyWorkPage_ItemsItemValue_StatusCategoryKind_name
+var MyWorkPage_ItemsItemValue_StatusCategoryKind_value = v1.MyWorkPage_ItemsItemValue_StatusCategoryKind_value
+
+type MyWorkPage_ItemsItemValue_StatusColorKind = v1.MyWorkPage_ItemsItemValue_StatusColorKind
+
+const MyWorkPage_ItemsItemValue_STATUS_COLOR_UNSPECIFIED = v1.MyWorkPage_ItemsItemValue_STATUS_COLOR_UNSPECIFIED
+const MyWorkPage_ItemsItemValue_STATUS_COLOR_GRAY = v1.MyWorkPage_ItemsItemValue_STATUS_COLOR_GRAY
+const MyWorkPage_ItemsItemValue_STATUS_COLOR_RED = v1.MyWorkPage_ItemsItemValue_STATUS_COLOR_RED
+const MyWorkPage_ItemsItemValue_STATUS_COLOR_ORANGE = v1.MyWorkPage_ItemsItemValue_STATUS_COLOR_ORANGE
+const MyWorkPage_ItemsItemValue_STATUS_COLOR_YELLOW = v1.MyWorkPage_ItemsItemValue_STATUS_COLOR_YELLOW
+const MyWorkPage_ItemsItemValue_STATUS_COLOR_GREEN = v1.MyWorkPage_ItemsItemValue_STATUS_COLOR_GREEN
+const MyWorkPage_ItemsItemValue_STATUS_COLOR_TEAL = v1.MyWorkPage_ItemsItemValue_STATUS_COLOR_TEAL
+const MyWorkPage_ItemsItemValue_STATUS_COLOR_BLUE = v1.MyWorkPage_ItemsItemValue_STATUS_COLOR_BLUE
+const MyWorkPage_ItemsItemValue_STATUS_COLOR_PURPLE = v1.MyWorkPage_ItemsItemValue_STATUS_COLOR_PURPLE
+const MyWorkPage_ItemsItemValue_STATUS_COLOR_PINK = v1.MyWorkPage_ItemsItemValue_STATUS_COLOR_PINK
+const MyWorkPage_ItemsItemValue_STATUS_COLOR_BROWN = v1.MyWorkPage_ItemsItemValue_STATUS_COLOR_BROWN
+
+var MyWorkPage_ItemsItemValue_StatusColorKind_name = v1.MyWorkPage_ItemsItemValue_StatusColorKind_name
+var MyWorkPage_ItemsItemValue_StatusColorKind_value = v1.MyWorkPage_ItemsItemValue_StatusColorKind_value
+
+type RecordBatchInput_ActionKind = v1.RecordBatchInput_ActionKind
+
+const RecordBatchInput_ACTION_UNSPECIFIED = v1.RecordBatchInput_ACTION_UNSPECIFIED
+const RecordBatchInput_ACTION_UPDATE = v1.RecordBatchInput_ACTION_UPDATE
+const RecordBatchInput_ACTION_TRANSITION = v1.RecordBatchInput_ACTION_TRANSITION
+const RecordBatchInput_ACTION_ARCHIVE = v1.RecordBatchInput_ACTION_ARCHIVE
+const RecordBatchInput_ACTION_DELETE = v1.RecordBatchInput_ACTION_DELETE
+
+var RecordBatchInput_ActionKind_name = v1.RecordBatchInput_ActionKind_name
+var RecordBatchInput_ActionKind_value = v1.RecordBatchInput_ActionKind_value
+
+type RecordBatch_ActionKind = v1.RecordBatch_ActionKind
+
+const RecordBatch_ACTION_UNSPECIFIED = v1.RecordBatch_ACTION_UNSPECIFIED
+const RecordBatch_ACTION_UPDATE = v1.RecordBatch_ACTION_UPDATE
+const RecordBatch_ACTION_TRANSITION = v1.RecordBatch_ACTION_TRANSITION
+const RecordBatch_ACTION_ARCHIVE = v1.RecordBatch_ACTION_ARCHIVE
+const RecordBatch_ACTION_DELETE = v1.RecordBatch_ACTION_DELETE
+
+var RecordBatch_ActionKind_name = v1.RecordBatch_ActionKind_name
+var RecordBatch_ActionKind_value = v1.RecordBatch_ActionKind_value
+
+type RecordBatch_StatusKind = v1.RecordBatch_StatusKind
+
+const RecordBatch_STATUS_UNSPECIFIED = v1.RecordBatch_STATUS_UNSPECIFIED
+const RecordBatch_STATUS_QUEUED = v1.RecordBatch_STATUS_QUEUED
+const RecordBatch_STATUS_RUNNING = v1.RecordBatch_STATUS_RUNNING
+const RecordBatch_STATUS_COMPLETED = v1.RecordBatch_STATUS_COMPLETED
+const RecordBatch_STATUS_FAILED = v1.RecordBatch_STATUS_FAILED
+const RecordBatch_STATUS_CANCELED = v1.RecordBatch_STATUS_CANCELED
+
+var RecordBatch_StatusKind_name = v1.RecordBatch_StatusKind_name
+var RecordBatch_StatusKind_value = v1.RecordBatch_StatusKind_value
+
+type RecordExport_StatusKind = v1.RecordExport_StatusKind
+
+const RecordExport_STATUS_UNSPECIFIED = v1.RecordExport_STATUS_UNSPECIFIED
+const RecordExport_STATUS_QUEUED = v1.RecordExport_STATUS_QUEUED
+const RecordExport_STATUS_RUNNING = v1.RecordExport_STATUS_RUNNING
+const RecordExport_STATUS_READY = v1.RecordExport_STATUS_READY
+const RecordExport_STATUS_FAILED = v1.RecordExport_STATUS_FAILED
+const RecordExport_STATUS_CANCELED = v1.RecordExport_STATUS_CANCELED
+
+var RecordExport_StatusKind_name = v1.RecordExport_StatusKind_name
+var RecordExport_StatusKind_value = v1.RecordExport_StatusKind_value
+
+type RecordExport_FormatKind = v1.RecordExport_FormatKind
+
+const RecordExport_FORMAT_UNSPECIFIED = v1.RecordExport_FORMAT_UNSPECIFIED
+const RecordExport_FORMAT_CSV = v1.RecordExport_FORMAT_CSV
+const RecordExport_FORMAT_XLSX = v1.RecordExport_FORMAT_XLSX
+
+var RecordExport_FormatKind_name = v1.RecordExport_FormatKind_name
+var RecordExport_FormatKind_value = v1.RecordExport_FormatKind_value
+
+type RecordGroupBy_PropertyKind = v1.RecordGroupBy_PropertyKind
+
+const RecordGroupBy_PROPERTY_UNSPECIFIED = v1.RecordGroupBy_PROPERTY_UNSPECIFIED
+const RecordGroupBy_PROPERTY_STATUS = v1.RecordGroupBy_PROPERTY_STATUS
+const RecordGroupBy_PROPERTY_TYPE = v1.RecordGroupBy_PROPERTY_TYPE
+const RecordGroupBy_PROPERTY_ASSIGNEE = v1.RecordGroupBy_PROPERTY_ASSIGNEE
+
+var RecordGroupBy_PropertyKind_name = v1.RecordGroupBy_PropertyKind_name
+var RecordGroupBy_PropertyKind_value = v1.RecordGroupBy_PropertyKind_value
+
+type RecordGroup_StatusCategoryKind = v1.RecordGroup_StatusCategoryKind
+
+const RecordGroup_STATUS_CATEGORY_UNSPECIFIED = v1.RecordGroup_STATUS_CATEGORY_UNSPECIFIED
+const RecordGroup_STATUS_CATEGORY_TODO = v1.RecordGroup_STATUS_CATEGORY_TODO
+const RecordGroup_STATUS_CATEGORY_IN_PROGRESS = v1.RecordGroup_STATUS_CATEGORY_IN_PROGRESS
+const RecordGroup_STATUS_CATEGORY_DONE = v1.RecordGroup_STATUS_CATEGORY_DONE
+
+var RecordGroup_StatusCategoryKind_name = v1.RecordGroup_StatusCategoryKind_name
+var RecordGroup_StatusCategoryKind_value = v1.RecordGroup_StatusCategoryKind_value
+
+type RecordGroup_StatusColorKind = v1.RecordGroup_StatusColorKind
+
+const RecordGroup_STATUS_COLOR_UNSPECIFIED = v1.RecordGroup_STATUS_COLOR_UNSPECIFIED
+const RecordGroup_STATUS_COLOR_GRAY = v1.RecordGroup_STATUS_COLOR_GRAY
+const RecordGroup_STATUS_COLOR_RED = v1.RecordGroup_STATUS_COLOR_RED
+const RecordGroup_STATUS_COLOR_ORANGE = v1.RecordGroup_STATUS_COLOR_ORANGE
+const RecordGroup_STATUS_COLOR_YELLOW = v1.RecordGroup_STATUS_COLOR_YELLOW
+const RecordGroup_STATUS_COLOR_GREEN = v1.RecordGroup_STATUS_COLOR_GREEN
+const RecordGroup_STATUS_COLOR_TEAL = v1.RecordGroup_STATUS_COLOR_TEAL
+const RecordGroup_STATUS_COLOR_BLUE = v1.RecordGroup_STATUS_COLOR_BLUE
+const RecordGroup_STATUS_COLOR_PURPLE = v1.RecordGroup_STATUS_COLOR_PURPLE
+const RecordGroup_STATUS_COLOR_PINK = v1.RecordGroup_STATUS_COLOR_PINK
+const RecordGroup_STATUS_COLOR_BROWN = v1.RecordGroup_STATUS_COLOR_BROWN
+
+var RecordGroup_StatusColorKind_name = v1.RecordGroup_StatusColorKind_name
+var RecordGroup_StatusColorKind_value = v1.RecordGroup_StatusColorKind_value
+
+type RecordCapabilityItem_ActionKind = v1.RecordCapabilityItem_ActionKind
+
+const RecordCapabilityItem_ACTION_UNSPECIFIED = v1.RecordCapabilityItem_ACTION_UNSPECIFIED
+const RecordCapabilityItem_ACTION_UPDATE = v1.RecordCapabilityItem_ACTION_UPDATE
+const RecordCapabilityItem_ACTION_BATCH_UPDATE = v1.RecordCapabilityItem_ACTION_BATCH_UPDATE
+const RecordCapabilityItem_ACTION_TRANSITION = v1.RecordCapabilityItem_ACTION_TRANSITION
+const RecordCapabilityItem_ACTION_ARCHIVE = v1.RecordCapabilityItem_ACTION_ARCHIVE
+const RecordCapabilityItem_ACTION_DELETE = v1.RecordCapabilityItem_ACTION_DELETE
+const RecordCapabilityItem_ACTION_EXPORT = v1.RecordCapabilityItem_ACTION_EXPORT
+const RecordCapabilityItem_ACTION_UNARCHIVE = v1.RecordCapabilityItem_ACTION_UNARCHIVE
+const RecordCapabilityItem_ACTION_CHANGE_TYPE = v1.RecordCapabilityItem_ACTION_CHANGE_TYPE
+const RecordCapabilityItem_ACTION_TERMINATE = v1.RecordCapabilityItem_ACTION_TERMINATE
+const RecordCapabilityItem_ACTION_RESUME = v1.RecordCapabilityItem_ACTION_RESUME
+const RecordCapabilityItem_ACTION_FREEZE = v1.RecordCapabilityItem_ACTION_FREEZE
+const RecordCapabilityItem_ACTION_UNFREEZE = v1.RecordCapabilityItem_ACTION_UNFREEZE
+
+var RecordCapabilityItem_ActionKind_name = v1.RecordCapabilityItem_ActionKind_name
+var RecordCapabilityItem_ActionKind_value = v1.RecordCapabilityItem_ActionKind_value
+
+type RecordNodeTarget_ActionKind = v1.RecordNodeTarget_ActionKind
+
+const RecordNodeTarget_ACTION_UNSPECIFIED = v1.RecordNodeTarget_ACTION_UNSPECIFIED
+const RecordNodeTarget_ACTION_CONFIRM = v1.RecordNodeTarget_ACTION_CONFIRM
+const RecordNodeTarget_ACTION_RETURN = v1.RecordNodeTarget_ACTION_RETURN
+
+var RecordNodeTarget_ActionKind_name = v1.RecordNodeTarget_ActionKind_name
+var RecordNodeTarget_ActionKind_value = v1.RecordNodeTarget_ActionKind_value
 
 type RecordBatchNodeActionItem_ActionKind = v1.RecordBatchNodeActionItem_ActionKind
 
@@ -246,6 +402,33 @@ const RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_ACTION_
 var RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_ActionKind_name = v1.RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_ActionKind_name
 var RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_ActionKind_value = v1.RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_ActionKind_value
 
+type FollowedRecord_StatusCategoryKind = v1.FollowedRecord_StatusCategoryKind
+
+const FollowedRecord_STATUS_CATEGORY_UNSPECIFIED = v1.FollowedRecord_STATUS_CATEGORY_UNSPECIFIED
+const FollowedRecord_STATUS_CATEGORY_TODO = v1.FollowedRecord_STATUS_CATEGORY_TODO
+const FollowedRecord_STATUS_CATEGORY_IN_PROGRESS = v1.FollowedRecord_STATUS_CATEGORY_IN_PROGRESS
+const FollowedRecord_STATUS_CATEGORY_DONE = v1.FollowedRecord_STATUS_CATEGORY_DONE
+
+var FollowedRecord_StatusCategoryKind_name = v1.FollowedRecord_StatusCategoryKind_name
+var FollowedRecord_StatusCategoryKind_value = v1.FollowedRecord_StatusCategoryKind_value
+
+type FollowedRecord_StatusColorKind = v1.FollowedRecord_StatusColorKind
+
+const FollowedRecord_STATUS_COLOR_UNSPECIFIED = v1.FollowedRecord_STATUS_COLOR_UNSPECIFIED
+const FollowedRecord_STATUS_COLOR_GRAY = v1.FollowedRecord_STATUS_COLOR_GRAY
+const FollowedRecord_STATUS_COLOR_RED = v1.FollowedRecord_STATUS_COLOR_RED
+const FollowedRecord_STATUS_COLOR_ORANGE = v1.FollowedRecord_STATUS_COLOR_ORANGE
+const FollowedRecord_STATUS_COLOR_YELLOW = v1.FollowedRecord_STATUS_COLOR_YELLOW
+const FollowedRecord_STATUS_COLOR_GREEN = v1.FollowedRecord_STATUS_COLOR_GREEN
+const FollowedRecord_STATUS_COLOR_TEAL = v1.FollowedRecord_STATUS_COLOR_TEAL
+const FollowedRecord_STATUS_COLOR_BLUE = v1.FollowedRecord_STATUS_COLOR_BLUE
+const FollowedRecord_STATUS_COLOR_PURPLE = v1.FollowedRecord_STATUS_COLOR_PURPLE
+const FollowedRecord_STATUS_COLOR_PINK = v1.FollowedRecord_STATUS_COLOR_PINK
+const FollowedRecord_STATUS_COLOR_BROWN = v1.FollowedRecord_STATUS_COLOR_BROWN
+
+var FollowedRecord_StatusColorKind_name = v1.FollowedRecord_StatusColorKind_name
+var FollowedRecord_StatusColorKind_value = v1.FollowedRecord_StatusColorKind_value
+
 type RecordHistoryActor_KindKind = v1.RecordHistoryActor_KindKind
 
 const RecordHistoryActor_KIND_UNSPECIFIED = v1.RecordHistoryActor_KIND_UNSPECIFIED
@@ -267,6 +450,56 @@ const RecordHistoryChange_FIELD_NODE_REVIEW_OPINION = v1.RecordHistoryChange_FIE
 
 var RecordHistoryChange_FieldKind_name = v1.RecordHistoryChange_FieldKind_name
 var RecordHistoryChange_FieldKind_value = v1.RecordHistoryChange_FieldKind_value
+
+type RecordTypeChangePreview_ActionKind = v1.RecordTypeChangePreview_ActionKind
+
+const RecordTypeChangePreview_ACTION_UNSPECIFIED = v1.RecordTypeChangePreview_ACTION_UNSPECIFIED
+const RecordTypeChangePreview_ACTION_CHANGE = v1.RecordTypeChangePreview_ACTION_CHANGE
+const RecordTypeChangePreview_ACTION_BLOCKED = v1.RecordTypeChangePreview_ACTION_BLOCKED
+
+var RecordTypeChangePreview_ActionKind_name = v1.RecordTypeChangePreview_ActionKind_name
+var RecordTypeChangePreview_ActionKind_value = v1.RecordTypeChangePreview_ActionKind_value
+
+type SprintSummary_StateKind = v1.SprintSummary_StateKind
+
+const SprintSummary_STATE_UNSPECIFIED = v1.SprintSummary_STATE_UNSPECIFIED
+const SprintSummary_STATE_PLANNED = v1.SprintSummary_STATE_PLANNED
+const SprintSummary_STATE_ACTIVE = v1.SprintSummary_STATE_ACTIVE
+const SprintSummary_STATE_COMPLETED = v1.SprintSummary_STATE_COMPLETED
+
+var SprintSummary_StateKind_name = v1.SprintSummary_StateKind_name
+var SprintSummary_StateKind_value = v1.SprintSummary_StateKind_value
+
+type SprintReportItem_StatusCategoryKind = v1.SprintReportItem_StatusCategoryKind
+
+const SprintReportItem_STATUS_CATEGORY_UNSPECIFIED = v1.SprintReportItem_STATUS_CATEGORY_UNSPECIFIED
+const SprintReportItem_STATUS_CATEGORY_TODO = v1.SprintReportItem_STATUS_CATEGORY_TODO
+const SprintReportItem_STATUS_CATEGORY_IN_PROGRESS = v1.SprintReportItem_STATUS_CATEGORY_IN_PROGRESS
+const SprintReportItem_STATUS_CATEGORY_DONE = v1.SprintReportItem_STATUS_CATEGORY_DONE
+const SprintReportItem_STATUS_CATEGORY_TERMINATED = v1.SprintReportItem_STATUS_CATEGORY_TERMINATED
+
+var SprintReportItem_StatusCategoryKind_name = v1.SprintReportItem_StatusCategoryKind_name
+var SprintReportItem_StatusCategoryKind_value = v1.SprintReportItem_StatusCategoryKind_value
+
+type SprintReportItem_ScopeKind = v1.SprintReportItem_ScopeKind
+
+const SprintReportItem_SCOPE_UNSPECIFIED = v1.SprintReportItem_SCOPE_UNSPECIFIED
+const SprintReportItem_SCOPE_INITIAL = v1.SprintReportItem_SCOPE_INITIAL
+const SprintReportItem_SCOPE_ADDED = v1.SprintReportItem_SCOPE_ADDED
+const SprintReportItem_SCOPE_REMOVED = v1.SprintReportItem_SCOPE_REMOVED
+
+var SprintReportItem_ScopeKind_name = v1.SprintReportItem_ScopeKind_name
+var SprintReportItem_ScopeKind_value = v1.SprintReportItem_ScopeKind_value
+
+type UpdateRecordFieldGroupInput_ActionKind = v1.UpdateRecordFieldGroupInput_ActionKind
+
+const UpdateRecordFieldGroupInput_ACTION_UNSPECIFIED = v1.UpdateRecordFieldGroupInput_ACTION_UNSPECIFIED
+const UpdateRecordFieldGroupInput_ACTION_APPEND = v1.UpdateRecordFieldGroupInput_ACTION_APPEND
+const UpdateRecordFieldGroupInput_ACTION_REPLACE = v1.UpdateRecordFieldGroupInput_ACTION_REPLACE
+const UpdateRecordFieldGroupInput_ACTION_REMOVE = v1.UpdateRecordFieldGroupInput_ACTION_REMOVE
+
+var UpdateRecordFieldGroupInput_ActionKind_name = v1.UpdateRecordFieldGroupInput_ActionKind_name
+var UpdateRecordFieldGroupInput_ActionKind_value = v1.UpdateRecordFieldGroupInput_ActionKind_value
 
 type CrossSpaceSyncDirectionId = v1.CrossSpaceSyncDirectionId
 type CrossSpaceNodeSyncGrantItem = v1.CrossSpaceNodeSyncGrantItem
@@ -297,7 +530,40 @@ type ProjectCrossSpaceFieldBindings = v1.ProjectCrossSpaceFieldBindings
 type CrossSpaceCandidateField = v1.CrossSpaceCandidateField
 type MyWorkPage = v1.MyWorkPage
 type RecordBatchTransitionInput = v1.RecordBatchTransitionInput
+type RecordPlacement = v1.RecordPlacement
+type RecordRankInput = v1.RecordRankInput
 type RecordBatchTransitionItem = v1.RecordBatchTransitionItem
+type RecordSetQuery = v1.RecordSetQuery
+type RecordSelectionInput = v1.RecordSelectionInput
+type RecordSelection = v1.RecordSelection
+type RecordChangeInput = v1.RecordChangeInput
+type RecordChangePage = v1.RecordChangePage
+type RecordBatchInput = v1.RecordBatchInput
+type RecordBatch = v1.RecordBatch
+type RecordBatchList = v1.RecordBatchList
+type RecordBatchRejection = v1.RecordBatchRejection
+type RecordBatchRejectionList = v1.RecordBatchRejectionList
+type RecordExport = v1.RecordExport
+type RecordExportList = v1.RecordExportList
+type RecordExportDownload = v1.RecordExportDownload
+type RecordGroupInput = v1.RecordGroupInput
+type RecordGroupBy = v1.RecordGroupBy
+type RecordGroupResult = v1.RecordGroupResult
+type RecordGroup = v1.RecordGroup
+type CopyRecordInput = v1.CopyRecordInput
+type CopyRecordResult = v1.CopyRecordResult
+type RecordCapabilitiesInput = v1.RecordCapabilitiesInput
+type RecordAttachmentsInput = v1.RecordAttachmentsInput
+type RecordAttachments = v1.RecordAttachments
+type RecordAttachment = v1.RecordAttachment
+type RecordCapabilities = v1.RecordCapabilities
+type RecordCapabilityItem = v1.RecordCapabilityItem
+type RecordTransitionTargetsInput = v1.RecordTransitionTargetsInput
+type RecordTransitionTargets = v1.RecordTransitionTargets
+type RecordTransitionTargetItem = v1.RecordTransitionTargetItem
+type RecordNodeReference = v1.RecordNodeReference
+type RecordNodeTarget = v1.RecordNodeTarget
+type RecordTransitionTarget = v1.RecordTransitionTarget
 type RecordBatchNodeActionInput = v1.RecordBatchNodeActionInput
 type RecordBatchNodeActionItem = v1.RecordBatchNodeActionItem
 type RecordNodeIntentReceipt = v1.RecordNodeIntentReceipt
@@ -339,6 +605,32 @@ type RecordHistoryActor = v1.RecordHistoryActor
 type RecordHistoryChange = v1.RecordHistoryChange
 type RecordHistoryReviewOpinion = v1.RecordHistoryReviewOpinion
 type Workspace = v1.Workspace
+type AgentToolRequest = v1.AgentToolRequest
+type AgentToolResponse = v1.AgentToolResponse
+type AgentToolCallId = v1.AgentToolCallId
+type AgentToolCallId_Text = v1.AgentToolCallId_Text
+type AgentToolCallId_Number = v1.AgentToolCallId_Number
+type AgentToolProtocolError = v1.AgentToolProtocolError
+type RecordTypeChangeFieldMapping = v1.RecordTypeChangeFieldMapping
+type RecordTypeChangeInput = v1.RecordTypeChangeInput
+type RecordTypeChangeCommit = v1.RecordTypeChangeCommit
+type RecordTypeChangeFieldResult = v1.RecordTypeChangeFieldResult
+type RecordTypeChangeDroppedLink = v1.RecordTypeChangeDroppedLink
+type RecordTypeChangePreview = v1.RecordTypeChangePreview
+type RecordTerminationInput = v1.RecordTerminationInput
+type RecordLifecycleInput = v1.RecordLifecycleInput
+type SprintSummary = v1.SprintSummary
+type SprintPage = v1.SprintPage
+type SprintScopeTotals = v1.SprintScopeTotals
+type SprintReportItem = v1.SprintReportItem
+type SprintReport = v1.SprintReport
+type MoveSprintItemsInput = v1.MoveSprintItemsInput
+type MoveSprintItemsSkipped = v1.MoveSprintItemsSkipped
+type MoveSprintItemsResult = v1.MoveSprintItemsResult
+type UpdateRecordFieldGroupInput = v1.UpdateRecordFieldGroupInput
+type RecordHistoryQueryInput = v1.RecordHistoryQueryInput
+type RecordHistoryQueryEntry = v1.RecordHistoryQueryEntry
+type RecordHistoryQueryPage = v1.RecordHistoryQueryPage
 type CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue = v1.CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue
 type CrossSpaceNodeSyncDirection_GrantValue = v1.CrossSpaceNodeSyncDirection_GrantValue
 type CrossSpaceNodeSyncDirection_RuleValue = v1.CrossSpaceNodeSyncDirection_RuleValue
@@ -356,6 +648,8 @@ type CrossSpaceCandidateScope_BySourceFieldItemValue = v1.CrossSpaceCandidateSco
 type ProjectCrossSpaceFieldBindings_OptionsItemValue = v1.ProjectCrossSpaceFieldBindings_OptionsItemValue
 type ProjectCrossSpaceFieldBindings_OptionsItemValue_SharedPathOptionsItemValue = v1.ProjectCrossSpaceFieldBindings_OptionsItemValue_SharedPathOptionsItemValue
 type CrossSpaceCandidateField_OptionsItemValue = v1.CrossSpaceCandidateField_OptionsItemValue
+type MyWorkPage_ReasonsItemValue = v1.MyWorkPage_ReasonsItemValue
+type MyWorkPage_DueDatesItemValue = v1.MyWorkPage_DueDatesItemValue
 type MyWorkPage_ItemsItemValue = v1.MyWorkPage_ItemsItemValue
 type RecordBatchLifecyclePreview_ItemsItemValue = v1.RecordBatchLifecyclePreview_ItemsItemValue
 type WorkItemBatchLifecycleItem_RevisionValue = v1.WorkItemBatchLifecycleItem_RevisionValue
@@ -380,6 +674,7 @@ type RecordHistoryChange_Before_Value = v1.RecordHistoryChange_Before_Value
 type RecordHistoryChange_After = v1.RecordHistoryChange_After
 type RecordHistoryChange_After_Review = v1.RecordHistoryChange_After_Review
 type RecordHistoryChange_After_Value = v1.RecordHistoryChange_After_Value
+type RecordHistoryQueryEntry_Fields2Value = v1.RecordHistoryQueryEntry_Fields2Value
 
 var File_api_biz_go_sdk_workitem_v1_business_models_proto protoreflect.FileDescriptor
 

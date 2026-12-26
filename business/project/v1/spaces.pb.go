@@ -156,10 +156,11 @@ func (x *ListSpacesReply) GetItems() []*Space {
 }
 
 type CreateSpaceRequest struct {
-	state         protoimpl.MessageState        `protogen:"open.v1"`
-	Body          *CreateSpaceRequest_BodyValue `protobuf:"bytes,1,opt,name=body,proto3" json:"body,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState        `protogen:"open.v1"`
+	Body           *CreateSpaceRequest_BodyValue `protobuf:"bytes,1,opt,name=body,proto3" json:"body,omitempty"`
+	IdempotencyKey *string                       `protobuf:"bytes,2,opt,name=idempotencyKey,json=Idempotency-Key,proto3,oneof" json:"idempotencyKey,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *CreateSpaceRequest) Reset() {
@@ -197,6 +198,13 @@ func (x *CreateSpaceRequest) GetBody() *CreateSpaceRequest_BodyValue {
 		return x.Body
 	}
 	return nil
+}
+
+func (x *CreateSpaceRequest) GetIdempotencyKey() string {
+	if x != nil && x.IdempotencyKey != nil {
+		return *x.IdempotencyKey
+	}
+	return ""
 }
 
 type GetSpaceLifecycleRequest struct {
@@ -543,6 +551,7 @@ type SearchSpacePermissionGroupDepartmentsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SpaceId       *string                `protobuf:"bytes,1,opt,name=spaceId,proto3,oneof" json:"spaceId,omitempty"`
 	Name          *string                `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	Search        *string                `protobuf:"bytes,3,opt,name=search,proto3,oneof" json:"search,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -587,6 +596,13 @@ func (x *SearchSpacePermissionGroupDepartmentsRequest) GetSpaceId() string {
 func (x *SearchSpacePermissionGroupDepartmentsRequest) GetName() string {
 	if x != nil && x.Name != nil {
 		return *x.Name
+	}
+	return ""
+}
+
+func (x *SearchSpacePermissionGroupDepartmentsRequest) GetSearch() string {
+	if x != nil && x.Search != nil {
+		return *x.Search
 	}
 	return ""
 }
@@ -1027,6 +1043,50 @@ func (x *SubmitSpaceAccessRequestRequest) GetBody() *SubmitSpaceAccessRequest {
 	return nil
 }
 
+type GetSpaceAccessAvailabilityRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SpaceId       *string                `protobuf:"bytes,1,opt,name=spaceId,proto3,oneof" json:"spaceId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetSpaceAccessAvailabilityRequest) Reset() {
+	*x = GetSpaceAccessAvailabilityRequest{}
+	mi := &file_business_project_v1_spaces_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetSpaceAccessAvailabilityRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetSpaceAccessAvailabilityRequest) ProtoMessage() {}
+
+func (x *GetSpaceAccessAvailabilityRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_project_v1_spaces_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetSpaceAccessAvailabilityRequest.ProtoReflect.Descriptor instead.
+func (*GetSpaceAccessAvailabilityRequest) Descriptor() ([]byte, []int) {
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *GetSpaceAccessAvailabilityRequest) GetSpaceId() string {
+	if x != nil && x.SpaceId != nil {
+		return *x.SpaceId
+	}
+	return ""
+}
+
 type GetSpaceAccessRequestDetailRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SpaceId       *string                `protobuf:"bytes,1,opt,name=spaceId,proto3,oneof" json:"spaceId,omitempty"`
@@ -1037,7 +1097,7 @@ type GetSpaceAccessRequestDetailRequest struct {
 
 func (x *GetSpaceAccessRequestDetailRequest) Reset() {
 	*x = GetSpaceAccessRequestDetailRequest{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[18]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1049,7 +1109,7 @@ func (x *GetSpaceAccessRequestDetailRequest) String() string {
 func (*GetSpaceAccessRequestDetailRequest) ProtoMessage() {}
 
 func (x *GetSpaceAccessRequestDetailRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[18]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1062,7 +1122,7 @@ func (x *GetSpaceAccessRequestDetailRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GetSpaceAccessRequestDetailRequest.ProtoReflect.Descriptor instead.
 func (*GetSpaceAccessRequestDetailRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{18}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *GetSpaceAccessRequestDetailRequest) GetSpaceId() string {
@@ -1090,7 +1150,7 @@ type DecideSpaceAccessRequestRequest struct {
 
 func (x *DecideSpaceAccessRequestRequest) Reset() {
 	*x = DecideSpaceAccessRequestRequest{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[19]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1102,7 +1162,7 @@ func (x *DecideSpaceAccessRequestRequest) String() string {
 func (*DecideSpaceAccessRequestRequest) ProtoMessage() {}
 
 func (x *DecideSpaceAccessRequestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[19]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1115,7 +1175,7 @@ func (x *DecideSpaceAccessRequestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DecideSpaceAccessRequestRequest.ProtoReflect.Descriptor instead.
 func (*DecideSpaceAccessRequestRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{19}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *DecideSpaceAccessRequestRequest) GetSpaceId() string {
@@ -1148,7 +1208,7 @@ type GetSpaceDepartmentGrantsRequest struct {
 
 func (x *GetSpaceDepartmentGrantsRequest) Reset() {
 	*x = GetSpaceDepartmentGrantsRequest{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[20]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1160,7 +1220,7 @@ func (x *GetSpaceDepartmentGrantsRequest) String() string {
 func (*GetSpaceDepartmentGrantsRequest) ProtoMessage() {}
 
 func (x *GetSpaceDepartmentGrantsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[20]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1173,7 +1233,7 @@ func (x *GetSpaceDepartmentGrantsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSpaceDepartmentGrantsRequest.ProtoReflect.Descriptor instead.
 func (*GetSpaceDepartmentGrantsRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{20}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *GetSpaceDepartmentGrantsRequest) GetSpaceId() string {
@@ -1193,7 +1253,7 @@ type ReplaceSpaceDepartmentGrantsRequest struct {
 
 func (x *ReplaceSpaceDepartmentGrantsRequest) Reset() {
 	*x = ReplaceSpaceDepartmentGrantsRequest{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[21]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1205,7 +1265,7 @@ func (x *ReplaceSpaceDepartmentGrantsRequest) String() string {
 func (*ReplaceSpaceDepartmentGrantsRequest) ProtoMessage() {}
 
 func (x *ReplaceSpaceDepartmentGrantsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[21]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1218,7 +1278,7 @@ func (x *ReplaceSpaceDepartmentGrantsRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ReplaceSpaceDepartmentGrantsRequest.ProtoReflect.Descriptor instead.
 func (*ReplaceSpaceDepartmentGrantsRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{21}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ReplaceSpaceDepartmentGrantsRequest) GetSpaceId() string {
@@ -1244,7 +1304,7 @@ type ListSpaceUserGroupsRequest struct {
 
 func (x *ListSpaceUserGroupsRequest) Reset() {
 	*x = ListSpaceUserGroupsRequest{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[22]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1256,7 +1316,7 @@ func (x *ListSpaceUserGroupsRequest) String() string {
 func (*ListSpaceUserGroupsRequest) ProtoMessage() {}
 
 func (x *ListSpaceUserGroupsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[22]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1269,7 +1329,7 @@ func (x *ListSpaceUserGroupsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSpaceUserGroupsRequest.ProtoReflect.Descriptor instead.
 func (*ListSpaceUserGroupsRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{22}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ListSpaceUserGroupsRequest) GetSpaceId() string {
@@ -1289,7 +1349,7 @@ type CreateSpaceUserGroupRequest struct {
 
 func (x *CreateSpaceUserGroupRequest) Reset() {
 	*x = CreateSpaceUserGroupRequest{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[23]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1301,7 +1361,7 @@ func (x *CreateSpaceUserGroupRequest) String() string {
 func (*CreateSpaceUserGroupRequest) ProtoMessage() {}
 
 func (x *CreateSpaceUserGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[23]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1314,7 +1374,7 @@ func (x *CreateSpaceUserGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSpaceUserGroupRequest.ProtoReflect.Descriptor instead.
 func (*CreateSpaceUserGroupRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{23}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *CreateSpaceUserGroupRequest) GetSpaceId() string {
@@ -1341,7 +1401,7 @@ type GetSpaceUserGroupRequest struct {
 
 func (x *GetSpaceUserGroupRequest) Reset() {
 	*x = GetSpaceUserGroupRequest{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[24]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1353,7 +1413,7 @@ func (x *GetSpaceUserGroupRequest) String() string {
 func (*GetSpaceUserGroupRequest) ProtoMessage() {}
 
 func (x *GetSpaceUserGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[24]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1366,7 +1426,7 @@ func (x *GetSpaceUserGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSpaceUserGroupRequest.ProtoReflect.Descriptor instead.
 func (*GetSpaceUserGroupRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{24}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *GetSpaceUserGroupRequest) GetSpaceId() string {
@@ -1394,7 +1454,7 @@ type UpdateSpaceUserGroupRequest struct {
 
 func (x *UpdateSpaceUserGroupRequest) Reset() {
 	*x = UpdateSpaceUserGroupRequest{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[25]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1406,7 +1466,7 @@ func (x *UpdateSpaceUserGroupRequest) String() string {
 func (*UpdateSpaceUserGroupRequest) ProtoMessage() {}
 
 func (x *UpdateSpaceUserGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[25]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1419,7 +1479,7 @@ func (x *UpdateSpaceUserGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateSpaceUserGroupRequest.ProtoReflect.Descriptor instead.
 func (*UpdateSpaceUserGroupRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{25}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *UpdateSpaceUserGroupRequest) GetSpaceId() string {
@@ -1452,7 +1512,7 @@ type GetSpaceBusinessLinesRequest struct {
 
 func (x *GetSpaceBusinessLinesRequest) Reset() {
 	*x = GetSpaceBusinessLinesRequest{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[26]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1464,7 +1524,7 @@ func (x *GetSpaceBusinessLinesRequest) String() string {
 func (*GetSpaceBusinessLinesRequest) ProtoMessage() {}
 
 func (x *GetSpaceBusinessLinesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[26]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1477,7 +1537,7 @@ func (x *GetSpaceBusinessLinesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSpaceBusinessLinesRequest.ProtoReflect.Descriptor instead.
 func (*GetSpaceBusinessLinesRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{26}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *GetSpaceBusinessLinesRequest) GetSpaceId() string {
@@ -1497,7 +1557,7 @@ type ReplaceSpaceBusinessLinesRequest struct {
 
 func (x *ReplaceSpaceBusinessLinesRequest) Reset() {
 	*x = ReplaceSpaceBusinessLinesRequest{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[27]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1509,7 +1569,7 @@ func (x *ReplaceSpaceBusinessLinesRequest) String() string {
 func (*ReplaceSpaceBusinessLinesRequest) ProtoMessage() {}
 
 func (x *ReplaceSpaceBusinessLinesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[27]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1522,7 +1582,7 @@ func (x *ReplaceSpaceBusinessLinesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReplaceSpaceBusinessLinesRequest.ProtoReflect.Descriptor instead.
 func (*ReplaceSpaceBusinessLinesRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{27}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ReplaceSpaceBusinessLinesRequest) GetSpaceId() string {
@@ -1549,7 +1609,7 @@ type GetSpaceBusinessLineNodeGrantsRequest struct {
 
 func (x *GetSpaceBusinessLineNodeGrantsRequest) Reset() {
 	*x = GetSpaceBusinessLineNodeGrantsRequest{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[28]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1561,7 +1621,7 @@ func (x *GetSpaceBusinessLineNodeGrantsRequest) String() string {
 func (*GetSpaceBusinessLineNodeGrantsRequest) ProtoMessage() {}
 
 func (x *GetSpaceBusinessLineNodeGrantsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[28]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1574,7 +1634,7 @@ func (x *GetSpaceBusinessLineNodeGrantsRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use GetSpaceBusinessLineNodeGrantsRequest.ProtoReflect.Descriptor instead.
 func (*GetSpaceBusinessLineNodeGrantsRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{28}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *GetSpaceBusinessLineNodeGrantsRequest) GetSpaceId() string {
@@ -1602,7 +1662,7 @@ type ReplaceSpaceBusinessLineNodeGrantsRequest struct {
 
 func (x *ReplaceSpaceBusinessLineNodeGrantsRequest) Reset() {
 	*x = ReplaceSpaceBusinessLineNodeGrantsRequest{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[29]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1614,7 +1674,7 @@ func (x *ReplaceSpaceBusinessLineNodeGrantsRequest) String() string {
 func (*ReplaceSpaceBusinessLineNodeGrantsRequest) ProtoMessage() {}
 
 func (x *ReplaceSpaceBusinessLineNodeGrantsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[29]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1627,7 +1687,7 @@ func (x *ReplaceSpaceBusinessLineNodeGrantsRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use ReplaceSpaceBusinessLineNodeGrantsRequest.ProtoReflect.Descriptor instead.
 func (*ReplaceSpaceBusinessLineNodeGrantsRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{29}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ReplaceSpaceBusinessLineNodeGrantsRequest) GetSpaceId() string {
@@ -1660,7 +1720,7 @@ type ListSpaceMembersRequest struct {
 
 func (x *ListSpaceMembersRequest) Reset() {
 	*x = ListSpaceMembersRequest{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[30]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1672,7 +1732,7 @@ func (x *ListSpaceMembersRequest) String() string {
 func (*ListSpaceMembersRequest) ProtoMessage() {}
 
 func (x *ListSpaceMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[30]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1685,7 +1745,7 @@ func (x *ListSpaceMembersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSpaceMembersRequest.ProtoReflect.Descriptor instead.
 func (*ListSpaceMembersRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{30}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ListSpaceMembersRequest) GetSpaceId() string {
@@ -1704,7 +1764,7 @@ type ListSpaceMembersReply struct {
 
 func (x *ListSpaceMembersReply) Reset() {
 	*x = ListSpaceMembersReply{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[31]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1716,7 +1776,7 @@ func (x *ListSpaceMembersReply) String() string {
 func (*ListSpaceMembersReply) ProtoMessage() {}
 
 func (x *ListSpaceMembersReply) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[31]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1729,7 +1789,7 @@ func (x *ListSpaceMembersReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSpaceMembersReply.ProtoReflect.Descriptor instead.
 func (*ListSpaceMembersReply) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{31}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ListSpaceMembersReply) GetItems() []*SpaceMember {
@@ -1748,7 +1808,7 @@ type ListSpaceMemberCandidatesRequest struct {
 
 func (x *ListSpaceMemberCandidatesRequest) Reset() {
 	*x = ListSpaceMemberCandidatesRequest{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[32]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1760,7 +1820,7 @@ func (x *ListSpaceMemberCandidatesRequest) String() string {
 func (*ListSpaceMemberCandidatesRequest) ProtoMessage() {}
 
 func (x *ListSpaceMemberCandidatesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[32]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1773,7 +1833,7 @@ func (x *ListSpaceMemberCandidatesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSpaceMemberCandidatesRequest.ProtoReflect.Descriptor instead.
 func (*ListSpaceMemberCandidatesRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{32}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ListSpaceMemberCandidatesRequest) GetSpaceId() string {
@@ -1792,7 +1852,7 @@ type ListSpaceMemberCandidatesReply struct {
 
 func (x *ListSpaceMemberCandidatesReply) Reset() {
 	*x = ListSpaceMemberCandidatesReply{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[33]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1804,7 +1864,7 @@ func (x *ListSpaceMemberCandidatesReply) String() string {
 func (*ListSpaceMemberCandidatesReply) ProtoMessage() {}
 
 func (x *ListSpaceMemberCandidatesReply) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[33]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1817,7 +1877,7 @@ func (x *ListSpaceMemberCandidatesReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSpaceMemberCandidatesReply.ProtoReflect.Descriptor instead.
 func (*ListSpaceMemberCandidatesReply) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{33}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *ListSpaceMemberCandidatesReply) GetItems() []*v1.Member {
@@ -1838,7 +1898,7 @@ type SetSpaceMemberRequest struct {
 
 func (x *SetSpaceMemberRequest) Reset() {
 	*x = SetSpaceMemberRequest{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[34]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1850,7 +1910,7 @@ func (x *SetSpaceMemberRequest) String() string {
 func (*SetSpaceMemberRequest) ProtoMessage() {}
 
 func (x *SetSpaceMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[34]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1863,7 +1923,7 @@ func (x *SetSpaceMemberRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetSpaceMemberRequest.ProtoReflect.Descriptor instead.
 func (*SetSpaceMemberRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{34}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *SetSpaceMemberRequest) GetSpaceId() string {
@@ -1897,7 +1957,7 @@ type RemoveSpaceMemberRequest struct {
 
 func (x *RemoveSpaceMemberRequest) Reset() {
 	*x = RemoveSpaceMemberRequest{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[35]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1909,7 +1969,7 @@ func (x *RemoveSpaceMemberRequest) String() string {
 func (*RemoveSpaceMemberRequest) ProtoMessage() {}
 
 func (x *RemoveSpaceMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[35]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1922,7 +1982,7 @@ func (x *RemoveSpaceMemberRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveSpaceMemberRequest.ProtoReflect.Descriptor instead.
 func (*RemoveSpaceMemberRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{35}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *RemoveSpaceMemberRequest) GetSpaceId() string {
@@ -1954,7 +2014,7 @@ type ListSpaceAuditRequest struct {
 
 func (x *ListSpaceAuditRequest) Reset() {
 	*x = ListSpaceAuditRequest{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[36]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1966,7 +2026,7 @@ func (x *ListSpaceAuditRequest) String() string {
 func (*ListSpaceAuditRequest) ProtoMessage() {}
 
 func (x *ListSpaceAuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[36]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1979,7 +2039,7 @@ func (x *ListSpaceAuditRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSpaceAuditRequest.ProtoReflect.Descriptor instead.
 func (*ListSpaceAuditRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{36}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ListSpaceAuditRequest) GetSpaceId() string {
@@ -2041,7 +2101,7 @@ type GetSpaceAuditEventRequest struct {
 
 func (x *GetSpaceAuditEventRequest) Reset() {
 	*x = GetSpaceAuditEventRequest{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[37]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2053,7 +2113,7 @@ func (x *GetSpaceAuditEventRequest) String() string {
 func (*GetSpaceAuditEventRequest) ProtoMessage() {}
 
 func (x *GetSpaceAuditEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[37]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2066,7 +2126,7 @@ func (x *GetSpaceAuditEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSpaceAuditEventRequest.ProtoReflect.Descriptor instead.
 func (*GetSpaceAuditEventRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{37}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *GetSpaceAuditEventRequest) GetSpaceId() string {
@@ -2092,7 +2152,7 @@ type CreateSpaceRequest_BodyValue struct {
 
 func (x *CreateSpaceRequest_BodyValue) Reset() {
 	*x = CreateSpaceRequest_BodyValue{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[38]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2104,7 +2164,7 @@ func (x *CreateSpaceRequest_BodyValue) String() string {
 func (*CreateSpaceRequest_BodyValue) ProtoMessage() {}
 
 func (x *CreateSpaceRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[38]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2136,7 +2196,7 @@ type RestoreSpaceFromRecycleBinRequest_BodyValue struct {
 
 func (x *RestoreSpaceFromRecycleBinRequest_BodyValue) Reset() {
 	*x = RestoreSpaceFromRecycleBinRequest_BodyValue{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[39]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2148,7 +2208,7 @@ func (x *RestoreSpaceFromRecycleBinRequest_BodyValue) String() string {
 func (*RestoreSpaceFromRecycleBinRequest_BodyValue) ProtoMessage() {}
 
 func (x *RestoreSpaceFromRecycleBinRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[39]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2180,7 +2240,7 @@ type RestoreSpaceFromRecycleBinRequest_BodyValue_RevisionValue struct {
 
 func (x *RestoreSpaceFromRecycleBinRequest_BodyValue_RevisionValue) Reset() {
 	*x = RestoreSpaceFromRecycleBinRequest_BodyValue_RevisionValue{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[40]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2192,7 +2252,7 @@ func (x *RestoreSpaceFromRecycleBinRequest_BodyValue_RevisionValue) String() str
 func (*RestoreSpaceFromRecycleBinRequest_BodyValue_RevisionValue) ProtoMessage() {}
 
 func (x *RestoreSpaceFromRecycleBinRequest_BodyValue_RevisionValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[40]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2226,7 +2286,7 @@ type CreateSpaceUserGroupRequest_BodyValue struct {
 
 func (x *CreateSpaceUserGroupRequest_BodyValue) Reset() {
 	*x = CreateSpaceUserGroupRequest_BodyValue{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[41]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2238,7 +2298,7 @@ func (x *CreateSpaceUserGroupRequest_BodyValue) String() string {
 func (*CreateSpaceUserGroupRequest_BodyValue) ProtoMessage() {}
 
 func (x *CreateSpaceUserGroupRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[41]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2251,7 +2311,7 @@ func (x *CreateSpaceUserGroupRequest_BodyValue) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use CreateSpaceUserGroupRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*CreateSpaceUserGroupRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{23, 0}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{24, 0}
 }
 
 func (x *CreateSpaceUserGroupRequest_BodyValue) GetName() string {
@@ -2288,7 +2348,7 @@ type UpdateSpaceUserGroupRequest_BodyValue struct {
 
 func (x *UpdateSpaceUserGroupRequest_BodyValue) Reset() {
 	*x = UpdateSpaceUserGroupRequest_BodyValue{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[42]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2300,7 +2360,7 @@ func (x *UpdateSpaceUserGroupRequest_BodyValue) String() string {
 func (*UpdateSpaceUserGroupRequest_BodyValue) ProtoMessage() {}
 
 func (x *UpdateSpaceUserGroupRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[42]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2313,7 +2373,7 @@ func (x *UpdateSpaceUserGroupRequest_BodyValue) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UpdateSpaceUserGroupRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*UpdateSpaceUserGroupRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{25, 0}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{26, 0}
 }
 
 func (x *UpdateSpaceUserGroupRequest_BodyValue) GetRevision() int64 {
@@ -2360,7 +2420,7 @@ type SetSpaceMemberRequest_BodyValue struct {
 
 func (x *SetSpaceMemberRequest_BodyValue) Reset() {
 	*x = SetSpaceMemberRequest_BodyValue{}
-	mi := &file_business_project_v1_spaces_proto_msgTypes[43]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2372,7 +2432,7 @@ func (x *SetSpaceMemberRequest_BodyValue) String() string {
 func (*SetSpaceMemberRequest_BodyValue) ProtoMessage() {}
 
 func (x *SetSpaceMemberRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_spaces_proto_msgTypes[43]
+	mi := &file_business_project_v1_spaces_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2385,7 +2445,7 @@ func (x *SetSpaceMemberRequest_BodyValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetSpaceMemberRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*SetSpaceMemberRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{34, 0}
+	return file_business_project_v1_spaces_proto_rawDescGZIP(), []int{35, 0}
 }
 
 func (x *SetSpaceMemberRequest_BodyValue) GetRole() *SpaceRole {
@@ -2402,12 +2462,14 @@ const file_business_project_v1_spaces_proto_rawDesc = "" +
 	" business/project/v1/spaces.proto\x12\x10aster.project.v1\x1a\x1fbusiness/common/v1/models.proto\x1a business/project/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x16common/v1/models.proto\x1a\x1ecommon/project/v1/models.proto\x1a\x17common/v1/options.proto\"\x13\n" +
 	"\x11ListSpacesRequest\"H\n" +
 	"\x0fListSpacesReply\x125\n" +
-	"\x05items\x18\x01 \x03(\v2\x17.aster.project.v1.SpaceB\x06\xd2\xf3\x18\x02\b\x01R\x05items\"\xd6\x01\n" +
+	"\x05items\x18\x01 \x03(\v2\x17.aster.project.v1.SpaceB\x06\xd2\xf3\x18\x02\b\x01R\x05items\"\xd2\x03\n" +
 	"\x12CreateSpaceRequest\x12B\n" +
-	"\x04body\x18\x01 \x01(\v2..aster.project.v1.CreateSpaceRequest.BodyValueR\x04body\x1a|\n" +
+	"\x04body\x18\x01 \x01(\v2..aster.project.v1.CreateSpaceRequest.BodyValueR\x04body\x12\xe6\x01\n" +
+	"\x0eidempotencyKey\x18\x02 \x01(\tB\xb7\x01\xd2\xf3\x18\xb2\x01:\xab\x01\b\x02*\xa6\x01Reuse the same request and key after a timeout. Scoped to the tenant and member. Different request parameters for the same successful key return idempotency_conflict.b\x02IdH\x00R\x0fIdempotency-Key\x88\x01\x01\x1a|\n" +
 	"\tBodyValue\x12@\n" +
 	"\x04name\x18\x01 \x01(\tB'\xd2\xf3\x18#\b\x01\"\x1f{\"minLength\":1,\"maxLength\":120}H\x00R\x04name\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\a\n" +
-	"\x05_name\"^\n" +
+	"\x05_nameB\x11\n" +
+	"\x0f_idempotencyKey\"^\n" +
 	"\x18GetSpaceLifecycleRequest\x126\n" +
 	"\aspaceId\x18\x01 \x01(\tB\x17\xd2\xf3\x18\x13:\r\x12\aSpaceId\x18\x01 \x01b\x02IdH\x00R\aspaceId\x88\x01\x01B\n" +
 	"\n" +
@@ -2443,13 +2505,15 @@ const file_business_project_v1_spaces_proto_rawDesc = "" +
 	" ListSpacePermissionGroupsRequest\x126\n" +
 	"\aspaceId\x18\x01 \x01(\tB\x17\xd2\xf3\x18\x13:\r\x12\aSpaceId\x18\x01 \x01b\x02IdH\x00R\aspaceId\x88\x01\x01B\n" +
 	"\n" +
-	"\b_spaceId\"\xc1\x01\n" +
+	"\b_spaceId\"\xc5\x02\n" +
 	",SearchSpacePermissionGroupDepartmentsRequest\x126\n" +
-	"\aspaceId\x18\x01 \x01(\tB\x17\xd2\xf3\x18\x13:\r\x12\aSpaceId\x18\x01 \x01b\x02IdH\x00R\aspaceId\x88\x01\x01\x12D\n" +
-	"\x04name\x18\x02 \x01(\tB+\xd2\xf3\x18'\"\x1f{\"minLength\":1,\"maxLength\":120}:\x04\b\x01 \x01H\x01R\x04name\x88\x01\x01B\n" +
+	"\aspaceId\x18\x01 \x01(\tB\x17\xd2\xf3\x18\x13:\r\x12\aSpaceId\x18\x01 \x01b\x02IdH\x00R\aspaceId\x88\x01\x01\x12S\n" +
+	"\x04name\x18\x02 \x01(\tB:\xd2\xf3\x186\"\x1f{\"minLength\":1,\"maxLength\":120}:\x13\b\x01*\x0fThe exact name.H\x01R\x04name\x88\x01\x01\x12h\n" +
+	"\x06search\x18\x03 \x01(\tBK\xd2\xf3\x18G\"\x1f{\"minLength\":1,\"maxLength\":120}:$\b\x01* A part of the name, in any case.H\x02R\x06search\x88\x01\x01B\n" +
 	"\n" +
 	"\b_spaceIdB\a\n" +
-	"\x05_name\"\x8d\x01\n" +
+	"\x05_nameB\t\n" +
+	"\a_search\"\x8d\x01\n" +
 	"*SearchSpacePermissionGroupDepartmentsReply\x12_\n" +
 	"\x05items\x18\x01 \x03(\v2..aster.project.v1.OrganizationDepartmentOptionB\x19\xd2\xf3\x18\x15\b\x01\"\x11{\"maxItems\":1000}R\x05items\"\xea\x04\n" +
 	"$ListSpacePermissionGroupUsageRequest\x126\n" +
@@ -2517,7 +2581,11 @@ const file_business_project_v1_spaces_proto_rawDesc = "" +
 	"\x04body\x18\x03 \x01(\v2*.aster.project.v1.SubmitSpaceAccessRequestR\x04bodyB\n" +
 	"\n" +
 	"\b_spaceIdB\x11\n" +
-	"\x0f_idempotencyKey\"\xa9\x01\n" +
+	"\x0f_idempotencyKey\"g\n" +
+	"!GetSpaceAccessAvailabilityRequest\x126\n" +
+	"\aspaceId\x18\x01 \x01(\tB\x17\xd2\xf3\x18\x13:\r\x12\aSpaceId\x18\x01 \x01b\x02IdH\x00R\aspaceId\x88\x01\x01B\n" +
+	"\n" +
+	"\b_spaceId\"\xa9\x01\n" +
 	"\"GetSpaceAccessRequestDetailRequest\x126\n" +
 	"\aspaceId\x18\x01 \x01(\tB\x17\xd2\xf3\x18\x13:\r\x12\aSpaceId\x18\x01 \x01b\x02IdH\x00R\aspaceId\x88\x01\x01\x121\n" +
 	"\trequestId\x18\x02 \x01(\tB\x0e\xd2\xf3\x18\n" +
@@ -2661,7 +2729,7 @@ const file_business_project_v1_spaces_proto_rawDesc = "" +
 	"\n" +
 	"\b_spaceIdB\n" +
 	"\n" +
-	"\b_eventId2\xac7\n" +
+	"\b_eventId2\x859\n" +
 	"\tSpacesAPI\x12\x80\x01\n" +
 	"\n" +
 	"ListSpaces\x12#.aster.project.v1.ListSpacesRequest\x1a!.aster.project.v1.ListSpacesReply\"*\xe2\xf3\x18\x0f\n" +
@@ -2696,7 +2764,9 @@ const file_business_project_v1_spaces_proto_rawDesc = "" +
 	"\x17ListSpaceAccessRequests\x120.aster.project.v1.ListSpaceAccessRequestsRequest\x1a(.aster.project.v1.SpaceAccessRequestPage\"Q\xe2\xf3\x18\x1c\n" +
 	"\x17listSpaceAccessRequests\x10\xc8\x01\x82\xd3\xe4\x93\x02+\x12)/open/v1/spaces/{spaceId}/access-requests\x12\xcd\x01\n" +
 	"\x18SubmitSpaceAccessRequest\x121.aster.project.v1.SubmitSpaceAccessRequestRequest\x1a$.aster.project.v1.SpaceAccessRequest\"X\xe2\xf3\x18\x1d\n" +
-	"\x18submitSpaceAccessRequest\x10\xc9\x01\x82\xd3\xe4\x93\x021:\x04body\")/open/v1/spaces/{spaceId}/access-requests\x12\xdc\x01\n" +
+	"\x18submitSpaceAccessRequest\x10\xc9\x01\x82\xd3\xe4\x93\x021:\x04body\")/open/v1/spaces/{spaceId}/access-requests\x12\xd6\x01\n" +
+	"\x1aGetSpaceAccessAvailability\x123.aster.project.v1.GetSpaceAccessAvailabilityRequest\x1a).aster.project.v1.SpaceAccessAvailability\"X\xe2\xf3\x18\x1f\n" +
+	"\x1agetSpaceAccessAvailability\x10\xc8\x01\x82\xd3\xe4\x93\x02/\x12-/open/v1/spaces/{spaceId}/access-availability\x12\xdc\x01\n" +
 	"\x1bGetSpaceAccessRequestDetail\x124.aster.project.v1.GetSpaceAccessRequestDetailRequest\x1a$.aster.project.v1.SpaceAccessRequest\"a\xe2\xf3\x18 \n" +
 	"\x1bgetSpaceAccessRequestDetail\x10\xc8\x01\x82\xd3\xe4\x93\x027\x125/open/v1/spaces/{spaceId}/access-requests/{requestId}\x12\xe0\x01\n" +
 	"\x18DecideSpaceAccessRequest\x121.aster.project.v1.DecideSpaceAccessRequestRequest\x1a$.aster.project.v1.SpaceAccessRequest\"k\xe2\xf3\x18\x1d\n" +
@@ -2747,7 +2817,7 @@ func file_business_project_v1_spaces_proto_rawDescGZIP() []byte {
 }
 
 var file_business_project_v1_spaces_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_business_project_v1_spaces_proto_msgTypes = make([]protoimpl.MessageInfo, 44)
+var file_business_project_v1_spaces_proto_msgTypes = make([]protoimpl.MessageInfo, 45)
 var file_business_project_v1_spaces_proto_goTypes = []any{
 	(ListSpaceAccessRequestsRequest_ViewKind)(0),                      // 0: aster.project.v1.ListSpaceAccessRequestsRequest.ViewKind
 	(*ListSpacesRequest)(nil),                                         // 1: aster.project.v1.ListSpacesRequest
@@ -2768,95 +2838,97 @@ var file_business_project_v1_spaces_proto_goTypes = []any{
 	(*ReplaceSpaceAccessPolicyRequest)(nil),                           // 16: aster.project.v1.ReplaceSpaceAccessPolicyRequest
 	(*ListSpaceAccessRequestsRequest)(nil),                            // 17: aster.project.v1.ListSpaceAccessRequestsRequest
 	(*SubmitSpaceAccessRequestRequest)(nil),                           // 18: aster.project.v1.SubmitSpaceAccessRequestRequest
-	(*GetSpaceAccessRequestDetailRequest)(nil),                        // 19: aster.project.v1.GetSpaceAccessRequestDetailRequest
-	(*DecideSpaceAccessRequestRequest)(nil),                           // 20: aster.project.v1.DecideSpaceAccessRequestRequest
-	(*GetSpaceDepartmentGrantsRequest)(nil),                           // 21: aster.project.v1.GetSpaceDepartmentGrantsRequest
-	(*ReplaceSpaceDepartmentGrantsRequest)(nil),                       // 22: aster.project.v1.ReplaceSpaceDepartmentGrantsRequest
-	(*ListSpaceUserGroupsRequest)(nil),                                // 23: aster.project.v1.ListSpaceUserGroupsRequest
-	(*CreateSpaceUserGroupRequest)(nil),                               // 24: aster.project.v1.CreateSpaceUserGroupRequest
-	(*GetSpaceUserGroupRequest)(nil),                                  // 25: aster.project.v1.GetSpaceUserGroupRequest
-	(*UpdateSpaceUserGroupRequest)(nil),                               // 26: aster.project.v1.UpdateSpaceUserGroupRequest
-	(*GetSpaceBusinessLinesRequest)(nil),                              // 27: aster.project.v1.GetSpaceBusinessLinesRequest
-	(*ReplaceSpaceBusinessLinesRequest)(nil),                          // 28: aster.project.v1.ReplaceSpaceBusinessLinesRequest
-	(*GetSpaceBusinessLineNodeGrantsRequest)(nil),                     // 29: aster.project.v1.GetSpaceBusinessLineNodeGrantsRequest
-	(*ReplaceSpaceBusinessLineNodeGrantsRequest)(nil),                 // 30: aster.project.v1.ReplaceSpaceBusinessLineNodeGrantsRequest
-	(*ListSpaceMembersRequest)(nil),                                   // 31: aster.project.v1.ListSpaceMembersRequest
-	(*ListSpaceMembersReply)(nil),                                     // 32: aster.project.v1.ListSpaceMembersReply
-	(*ListSpaceMemberCandidatesRequest)(nil),                          // 33: aster.project.v1.ListSpaceMemberCandidatesRequest
-	(*ListSpaceMemberCandidatesReply)(nil),                            // 34: aster.project.v1.ListSpaceMemberCandidatesReply
-	(*SetSpaceMemberRequest)(nil),                                     // 35: aster.project.v1.SetSpaceMemberRequest
-	(*RemoveSpaceMemberRequest)(nil),                                  // 36: aster.project.v1.RemoveSpaceMemberRequest
-	(*ListSpaceAuditRequest)(nil),                                     // 37: aster.project.v1.ListSpaceAuditRequest
-	(*GetSpaceAuditEventRequest)(nil),                                 // 38: aster.project.v1.GetSpaceAuditEventRequest
-	(*CreateSpaceRequest_BodyValue)(nil),                              // 39: aster.project.v1.CreateSpaceRequest.BodyValue
-	(*RestoreSpaceFromRecycleBinRequest_BodyValue)(nil),               // 40: aster.project.v1.RestoreSpaceFromRecycleBinRequest.BodyValue
-	(*RestoreSpaceFromRecycleBinRequest_BodyValue_RevisionValue)(nil), // 41: aster.project.v1.RestoreSpaceFromRecycleBinRequest.BodyValue.RevisionValue
-	(*CreateSpaceUserGroupRequest_BodyValue)(nil),                     // 42: aster.project.v1.CreateSpaceUserGroupRequest.BodyValue
-	(*UpdateSpaceUserGroupRequest_BodyValue)(nil),                     // 43: aster.project.v1.UpdateSpaceUserGroupRequest.BodyValue
-	(*SetSpaceMemberRequest_BodyValue)(nil),                           // 44: aster.project.v1.SetSpaceMemberRequest.BodyValue
-	(*Space)(nil),                                                     // 45: aster.project.v1.Space
-	(*RecycleSpaceInput)(nil),                                         // 46: aster.project.v1.RecycleSpaceInput
-	(*UpdateSpaceSettings)(nil),                                       // 47: aster.project.v1.UpdateSpaceSettings
-	(*OrganizationDepartmentOption)(nil),                              // 48: aster.project.v1.OrganizationDepartmentOption
-	(*PermissionGroupUsageSourceKind)(nil),                            // 49: aster.project.v1.PermissionGroupUsageSourceKind
-	(*ReplaceSpaceAccessPolicy)(nil),                                  // 50: aster.project.v1.ReplaceSpaceAccessPolicy
-	(*SpaceAccessRequestStatus)(nil),                                  // 51: aster.project.v1.SpaceAccessRequestStatus
-	(*SubmitSpaceAccessRequest)(nil),                                  // 52: aster.project.v1.SubmitSpaceAccessRequest
-	(*DecideSpaceAccessRequest)(nil),                                  // 53: aster.project.v1.DecideSpaceAccessRequest
-	(*SpaceDepartmentGrants)(nil),                                     // 54: aster.project.v1.SpaceDepartmentGrants
-	(*ReplaceBusinessLineDirectory)(nil),                              // 55: aster.project.v1.ReplaceBusinessLineDirectory
-	(*ReplaceBusinessLineNodeGrants)(nil),                             // 56: aster.project.v1.ReplaceBusinessLineNodeGrants
-	(*SpaceMember)(nil),                                               // 57: aster.project.v1.SpaceMember
-	(*v1.Member)(nil),                                                 // 58: aster.common.v1.Member
-	(*v1.Revision)(nil),                                               // 59: aster.common.v1.Revision
-	(*v11.PermissionGroupMemberIds)(nil),                              // 60: aster.common.v1.PermissionGroupMemberIds
-	(*v11.PermissionGroupDepartmentIds)(nil),                          // 61: aster.common.v1.PermissionGroupDepartmentIds
-	(*SpaceRole)(nil),                                                 // 62: aster.project.v1.SpaceRole
-	(*SpaceRecycleBinEntry)(nil),                                      // 63: aster.project.v1.SpaceRecycleBinEntry
-	(*SpaceRecycleBinPage)(nil),                                       // 64: aster.project.v1.SpaceRecycleBinPage
-	(*SpaceSettings)(nil),                                             // 65: aster.project.v1.SpaceSettings
-	(*v11.PermissionGroupSummariesPayload)(nil),                       // 66: aster.common.v1.PermissionGroupSummariesPayload
-	(*PermissionGroupUsagePage)(nil),                                  // 67: aster.project.v1.PermissionGroupUsagePage
-	(*PermissionGroupHistoricalUsagePage)(nil),                        // 68: aster.project.v1.PermissionGroupHistoricalUsagePage
-	(*SpaceAccessPolicy)(nil),                                         // 69: aster.project.v1.SpaceAccessPolicy
-	(*SpaceAccessRequestPage)(nil),                                    // 70: aster.project.v1.SpaceAccessRequestPage
-	(*SpaceAccessRequest)(nil),                                        // 71: aster.project.v1.SpaceAccessRequest
-	(*SpaceUserGroupDirectory)(nil),                                   // 72: aster.project.v1.SpaceUserGroupDirectory
-	(*v11.TenantPermissionGroup)(nil),                                 // 73: aster.common.v1.TenantPermissionGroup
-	(*v12.BusinessLineDirectory)(nil),                                 // 74: aster.project.v1.BusinessLineDirectory
-	(*BusinessLineNodeGrants)(nil),                                    // 75: aster.project.v1.BusinessLineNodeGrants
-	(*emptypb.Empty)(nil),                                             // 76: google.protobuf.Empty
-	(*SpaceAuditPage)(nil),                                            // 77: aster.project.v1.SpaceAuditPage
-	(*SpaceAuditDetail)(nil),                                          // 78: aster.project.v1.SpaceAuditDetail
+	(*GetSpaceAccessAvailabilityRequest)(nil),                         // 19: aster.project.v1.GetSpaceAccessAvailabilityRequest
+	(*GetSpaceAccessRequestDetailRequest)(nil),                        // 20: aster.project.v1.GetSpaceAccessRequestDetailRequest
+	(*DecideSpaceAccessRequestRequest)(nil),                           // 21: aster.project.v1.DecideSpaceAccessRequestRequest
+	(*GetSpaceDepartmentGrantsRequest)(nil),                           // 22: aster.project.v1.GetSpaceDepartmentGrantsRequest
+	(*ReplaceSpaceDepartmentGrantsRequest)(nil),                       // 23: aster.project.v1.ReplaceSpaceDepartmentGrantsRequest
+	(*ListSpaceUserGroupsRequest)(nil),                                // 24: aster.project.v1.ListSpaceUserGroupsRequest
+	(*CreateSpaceUserGroupRequest)(nil),                               // 25: aster.project.v1.CreateSpaceUserGroupRequest
+	(*GetSpaceUserGroupRequest)(nil),                                  // 26: aster.project.v1.GetSpaceUserGroupRequest
+	(*UpdateSpaceUserGroupRequest)(nil),                               // 27: aster.project.v1.UpdateSpaceUserGroupRequest
+	(*GetSpaceBusinessLinesRequest)(nil),                              // 28: aster.project.v1.GetSpaceBusinessLinesRequest
+	(*ReplaceSpaceBusinessLinesRequest)(nil),                          // 29: aster.project.v1.ReplaceSpaceBusinessLinesRequest
+	(*GetSpaceBusinessLineNodeGrantsRequest)(nil),                     // 30: aster.project.v1.GetSpaceBusinessLineNodeGrantsRequest
+	(*ReplaceSpaceBusinessLineNodeGrantsRequest)(nil),                 // 31: aster.project.v1.ReplaceSpaceBusinessLineNodeGrantsRequest
+	(*ListSpaceMembersRequest)(nil),                                   // 32: aster.project.v1.ListSpaceMembersRequest
+	(*ListSpaceMembersReply)(nil),                                     // 33: aster.project.v1.ListSpaceMembersReply
+	(*ListSpaceMemberCandidatesRequest)(nil),                          // 34: aster.project.v1.ListSpaceMemberCandidatesRequest
+	(*ListSpaceMemberCandidatesReply)(nil),                            // 35: aster.project.v1.ListSpaceMemberCandidatesReply
+	(*SetSpaceMemberRequest)(nil),                                     // 36: aster.project.v1.SetSpaceMemberRequest
+	(*RemoveSpaceMemberRequest)(nil),                                  // 37: aster.project.v1.RemoveSpaceMemberRequest
+	(*ListSpaceAuditRequest)(nil),                                     // 38: aster.project.v1.ListSpaceAuditRequest
+	(*GetSpaceAuditEventRequest)(nil),                                 // 39: aster.project.v1.GetSpaceAuditEventRequest
+	(*CreateSpaceRequest_BodyValue)(nil),                              // 40: aster.project.v1.CreateSpaceRequest.BodyValue
+	(*RestoreSpaceFromRecycleBinRequest_BodyValue)(nil),               // 41: aster.project.v1.RestoreSpaceFromRecycleBinRequest.BodyValue
+	(*RestoreSpaceFromRecycleBinRequest_BodyValue_RevisionValue)(nil), // 42: aster.project.v1.RestoreSpaceFromRecycleBinRequest.BodyValue.RevisionValue
+	(*CreateSpaceUserGroupRequest_BodyValue)(nil),                     // 43: aster.project.v1.CreateSpaceUserGroupRequest.BodyValue
+	(*UpdateSpaceUserGroupRequest_BodyValue)(nil),                     // 44: aster.project.v1.UpdateSpaceUserGroupRequest.BodyValue
+	(*SetSpaceMemberRequest_BodyValue)(nil),                           // 45: aster.project.v1.SetSpaceMemberRequest.BodyValue
+	(*Space)(nil),                                                     // 46: aster.project.v1.Space
+	(*RecycleSpaceInput)(nil),                                         // 47: aster.project.v1.RecycleSpaceInput
+	(*UpdateSpaceSettings)(nil),                                       // 48: aster.project.v1.UpdateSpaceSettings
+	(*OrganizationDepartmentOption)(nil),                              // 49: aster.project.v1.OrganizationDepartmentOption
+	(*PermissionGroupUsageSourceKind)(nil),                            // 50: aster.project.v1.PermissionGroupUsageSourceKind
+	(*ReplaceSpaceAccessPolicy)(nil),                                  // 51: aster.project.v1.ReplaceSpaceAccessPolicy
+	(*SpaceAccessRequestStatus)(nil),                                  // 52: aster.project.v1.SpaceAccessRequestStatus
+	(*SubmitSpaceAccessRequest)(nil),                                  // 53: aster.project.v1.SubmitSpaceAccessRequest
+	(*DecideSpaceAccessRequest)(nil),                                  // 54: aster.project.v1.DecideSpaceAccessRequest
+	(*SpaceDepartmentGrants)(nil),                                     // 55: aster.project.v1.SpaceDepartmentGrants
+	(*ReplaceBusinessLineDirectory)(nil),                              // 56: aster.project.v1.ReplaceBusinessLineDirectory
+	(*ReplaceBusinessLineNodeGrants)(nil),                             // 57: aster.project.v1.ReplaceBusinessLineNodeGrants
+	(*SpaceMember)(nil),                                               // 58: aster.project.v1.SpaceMember
+	(*v1.Member)(nil),                                                 // 59: aster.common.v1.Member
+	(*v1.Revision)(nil),                                               // 60: aster.common.v1.Revision
+	(*v11.PermissionGroupMemberIds)(nil),                              // 61: aster.common.v1.PermissionGroupMemberIds
+	(*v11.PermissionGroupDepartmentIds)(nil),                          // 62: aster.common.v1.PermissionGroupDepartmentIds
+	(*SpaceRole)(nil),                                                 // 63: aster.project.v1.SpaceRole
+	(*SpaceRecycleBinEntry)(nil),                                      // 64: aster.project.v1.SpaceRecycleBinEntry
+	(*SpaceRecycleBinPage)(nil),                                       // 65: aster.project.v1.SpaceRecycleBinPage
+	(*SpaceSettings)(nil),                                             // 66: aster.project.v1.SpaceSettings
+	(*v11.PermissionGroupSummariesPayload)(nil),                       // 67: aster.common.v1.PermissionGroupSummariesPayload
+	(*PermissionGroupUsagePage)(nil),                                  // 68: aster.project.v1.PermissionGroupUsagePage
+	(*PermissionGroupHistoricalUsagePage)(nil),                        // 69: aster.project.v1.PermissionGroupHistoricalUsagePage
+	(*SpaceAccessPolicy)(nil),                                         // 70: aster.project.v1.SpaceAccessPolicy
+	(*SpaceAccessRequestPage)(nil),                                    // 71: aster.project.v1.SpaceAccessRequestPage
+	(*SpaceAccessRequest)(nil),                                        // 72: aster.project.v1.SpaceAccessRequest
+	(*SpaceAccessAvailability)(nil),                                   // 73: aster.project.v1.SpaceAccessAvailability
+	(*SpaceUserGroupDirectory)(nil),                                   // 74: aster.project.v1.SpaceUserGroupDirectory
+	(*v11.TenantPermissionGroup)(nil),                                 // 75: aster.common.v1.TenantPermissionGroup
+	(*v12.BusinessLineDirectory)(nil),                                 // 76: aster.project.v1.BusinessLineDirectory
+	(*BusinessLineNodeGrants)(nil),                                    // 77: aster.project.v1.BusinessLineNodeGrants
+	(*emptypb.Empty)(nil),                                             // 78: google.protobuf.Empty
+	(*SpaceAuditPage)(nil),                                            // 79: aster.project.v1.SpaceAuditPage
+	(*SpaceAuditDetail)(nil),                                          // 80: aster.project.v1.SpaceAuditDetail
 }
 var file_business_project_v1_spaces_proto_depIdxs = []int32{
-	45, // 0: aster.project.v1.ListSpacesReply.items:type_name -> aster.project.v1.Space
-	39, // 1: aster.project.v1.CreateSpaceRequest.body:type_name -> aster.project.v1.CreateSpaceRequest.BodyValue
-	46, // 2: aster.project.v1.RecycleSpaceRequest.body:type_name -> aster.project.v1.RecycleSpaceInput
-	40, // 3: aster.project.v1.RestoreSpaceFromRecycleBinRequest.body:type_name -> aster.project.v1.RestoreSpaceFromRecycleBinRequest.BodyValue
-	47, // 4: aster.project.v1.UpdateSpaceSettingsRequest.body:type_name -> aster.project.v1.UpdateSpaceSettings
-	48, // 5: aster.project.v1.SearchSpacePermissionGroupDepartmentsReply.items:type_name -> aster.project.v1.OrganizationDepartmentOption
-	49, // 6: aster.project.v1.ListSpacePermissionGroupUsageRequest.sourceKind:type_name -> aster.project.v1.PermissionGroupUsageSourceKind
-	50, // 7: aster.project.v1.ReplaceSpaceAccessPolicyRequest.body:type_name -> aster.project.v1.ReplaceSpaceAccessPolicy
+	46, // 0: aster.project.v1.ListSpacesReply.items:type_name -> aster.project.v1.Space
+	40, // 1: aster.project.v1.CreateSpaceRequest.body:type_name -> aster.project.v1.CreateSpaceRequest.BodyValue
+	47, // 2: aster.project.v1.RecycleSpaceRequest.body:type_name -> aster.project.v1.RecycleSpaceInput
+	41, // 3: aster.project.v1.RestoreSpaceFromRecycleBinRequest.body:type_name -> aster.project.v1.RestoreSpaceFromRecycleBinRequest.BodyValue
+	48, // 4: aster.project.v1.UpdateSpaceSettingsRequest.body:type_name -> aster.project.v1.UpdateSpaceSettings
+	49, // 5: aster.project.v1.SearchSpacePermissionGroupDepartmentsReply.items:type_name -> aster.project.v1.OrganizationDepartmentOption
+	50, // 6: aster.project.v1.ListSpacePermissionGroupUsageRequest.sourceKind:type_name -> aster.project.v1.PermissionGroupUsageSourceKind
+	51, // 7: aster.project.v1.ReplaceSpaceAccessPolicyRequest.body:type_name -> aster.project.v1.ReplaceSpaceAccessPolicy
 	0,  // 8: aster.project.v1.ListSpaceAccessRequestsRequest.view:type_name -> aster.project.v1.ListSpaceAccessRequestsRequest.ViewKind
-	51, // 9: aster.project.v1.ListSpaceAccessRequestsRequest.status:type_name -> aster.project.v1.SpaceAccessRequestStatus
-	52, // 10: aster.project.v1.SubmitSpaceAccessRequestRequest.body:type_name -> aster.project.v1.SubmitSpaceAccessRequest
-	53, // 11: aster.project.v1.DecideSpaceAccessRequestRequest.body:type_name -> aster.project.v1.DecideSpaceAccessRequest
-	54, // 12: aster.project.v1.ReplaceSpaceDepartmentGrantsRequest.body:type_name -> aster.project.v1.SpaceDepartmentGrants
-	42, // 13: aster.project.v1.CreateSpaceUserGroupRequest.body:type_name -> aster.project.v1.CreateSpaceUserGroupRequest.BodyValue
-	43, // 14: aster.project.v1.UpdateSpaceUserGroupRequest.body:type_name -> aster.project.v1.UpdateSpaceUserGroupRequest.BodyValue
-	55, // 15: aster.project.v1.ReplaceSpaceBusinessLinesRequest.body:type_name -> aster.project.v1.ReplaceBusinessLineDirectory
-	56, // 16: aster.project.v1.ReplaceSpaceBusinessLineNodeGrantsRequest.body:type_name -> aster.project.v1.ReplaceBusinessLineNodeGrants
-	57, // 17: aster.project.v1.ListSpaceMembersReply.items:type_name -> aster.project.v1.SpaceMember
-	58, // 18: aster.project.v1.ListSpaceMemberCandidatesReply.items:type_name -> aster.common.v1.Member
-	44, // 19: aster.project.v1.SetSpaceMemberRequest.body:type_name -> aster.project.v1.SetSpaceMemberRequest.BodyValue
-	41, // 20: aster.project.v1.RestoreSpaceFromRecycleBinRequest.BodyValue.revision:type_name -> aster.project.v1.RestoreSpaceFromRecycleBinRequest.BodyValue.RevisionValue
-	59, // 21: aster.project.v1.RestoreSpaceFromRecycleBinRequest.BodyValue.RevisionValue.revision:type_name -> aster.common.v1.Revision
-	60, // 22: aster.project.v1.CreateSpaceUserGroupRequest.BodyValue.memberIds:type_name -> aster.common.v1.PermissionGroupMemberIds
-	61, // 23: aster.project.v1.CreateSpaceUserGroupRequest.BodyValue.departmentIds:type_name -> aster.common.v1.PermissionGroupDepartmentIds
-	60, // 24: aster.project.v1.UpdateSpaceUserGroupRequest.BodyValue.memberIds:type_name -> aster.common.v1.PermissionGroupMemberIds
-	61, // 25: aster.project.v1.UpdateSpaceUserGroupRequest.BodyValue.departmentIds:type_name -> aster.common.v1.PermissionGroupDepartmentIds
-	62, // 26: aster.project.v1.SetSpaceMemberRequest.BodyValue.role:type_name -> aster.project.v1.SpaceRole
+	52, // 9: aster.project.v1.ListSpaceAccessRequestsRequest.status:type_name -> aster.project.v1.SpaceAccessRequestStatus
+	53, // 10: aster.project.v1.SubmitSpaceAccessRequestRequest.body:type_name -> aster.project.v1.SubmitSpaceAccessRequest
+	54, // 11: aster.project.v1.DecideSpaceAccessRequestRequest.body:type_name -> aster.project.v1.DecideSpaceAccessRequest
+	55, // 12: aster.project.v1.ReplaceSpaceDepartmentGrantsRequest.body:type_name -> aster.project.v1.SpaceDepartmentGrants
+	43, // 13: aster.project.v1.CreateSpaceUserGroupRequest.body:type_name -> aster.project.v1.CreateSpaceUserGroupRequest.BodyValue
+	44, // 14: aster.project.v1.UpdateSpaceUserGroupRequest.body:type_name -> aster.project.v1.UpdateSpaceUserGroupRequest.BodyValue
+	56, // 15: aster.project.v1.ReplaceSpaceBusinessLinesRequest.body:type_name -> aster.project.v1.ReplaceBusinessLineDirectory
+	57, // 16: aster.project.v1.ReplaceSpaceBusinessLineNodeGrantsRequest.body:type_name -> aster.project.v1.ReplaceBusinessLineNodeGrants
+	58, // 17: aster.project.v1.ListSpaceMembersReply.items:type_name -> aster.project.v1.SpaceMember
+	59, // 18: aster.project.v1.ListSpaceMemberCandidatesReply.items:type_name -> aster.common.v1.Member
+	45, // 19: aster.project.v1.SetSpaceMemberRequest.body:type_name -> aster.project.v1.SetSpaceMemberRequest.BodyValue
+	42, // 20: aster.project.v1.RestoreSpaceFromRecycleBinRequest.BodyValue.revision:type_name -> aster.project.v1.RestoreSpaceFromRecycleBinRequest.BodyValue.RevisionValue
+	60, // 21: aster.project.v1.RestoreSpaceFromRecycleBinRequest.BodyValue.RevisionValue.revision:type_name -> aster.common.v1.Revision
+	61, // 22: aster.project.v1.CreateSpaceUserGroupRequest.BodyValue.memberIds:type_name -> aster.common.v1.PermissionGroupMemberIds
+	62, // 23: aster.project.v1.CreateSpaceUserGroupRequest.BodyValue.departmentIds:type_name -> aster.common.v1.PermissionGroupDepartmentIds
+	61, // 24: aster.project.v1.UpdateSpaceUserGroupRequest.BodyValue.memberIds:type_name -> aster.common.v1.PermissionGroupMemberIds
+	62, // 25: aster.project.v1.UpdateSpaceUserGroupRequest.BodyValue.departmentIds:type_name -> aster.common.v1.PermissionGroupDepartmentIds
+	63, // 26: aster.project.v1.SetSpaceMemberRequest.BodyValue.role:type_name -> aster.project.v1.SpaceRole
 	1,  // 27: aster.project.v1.SpacesAPI.ListSpaces:input_type -> aster.project.v1.ListSpacesRequest
 	3,  // 28: aster.project.v1.SpacesAPI.CreateSpace:input_type -> aster.project.v1.CreateSpaceRequest
 	4,  // 29: aster.project.v1.SpacesAPI.GetSpaceLifecycle:input_type -> aster.project.v1.GetSpaceLifecycleRequest
@@ -2873,60 +2945,62 @@ var file_business_project_v1_spaces_proto_depIdxs = []int32{
 	16, // 40: aster.project.v1.SpacesAPI.ReplaceSpaceAccessPolicy:input_type -> aster.project.v1.ReplaceSpaceAccessPolicyRequest
 	17, // 41: aster.project.v1.SpacesAPI.ListSpaceAccessRequests:input_type -> aster.project.v1.ListSpaceAccessRequestsRequest
 	18, // 42: aster.project.v1.SpacesAPI.SubmitSpaceAccessRequest:input_type -> aster.project.v1.SubmitSpaceAccessRequestRequest
-	19, // 43: aster.project.v1.SpacesAPI.GetSpaceAccessRequestDetail:input_type -> aster.project.v1.GetSpaceAccessRequestDetailRequest
-	20, // 44: aster.project.v1.SpacesAPI.DecideSpaceAccessRequest:input_type -> aster.project.v1.DecideSpaceAccessRequestRequest
-	21, // 45: aster.project.v1.SpacesAPI.GetSpaceDepartmentGrants:input_type -> aster.project.v1.GetSpaceDepartmentGrantsRequest
-	22, // 46: aster.project.v1.SpacesAPI.ReplaceSpaceDepartmentGrants:input_type -> aster.project.v1.ReplaceSpaceDepartmentGrantsRequest
-	23, // 47: aster.project.v1.SpacesAPI.ListSpaceUserGroups:input_type -> aster.project.v1.ListSpaceUserGroupsRequest
-	24, // 48: aster.project.v1.SpacesAPI.CreateSpaceUserGroup:input_type -> aster.project.v1.CreateSpaceUserGroupRequest
-	25, // 49: aster.project.v1.SpacesAPI.GetSpaceUserGroup:input_type -> aster.project.v1.GetSpaceUserGroupRequest
-	26, // 50: aster.project.v1.SpacesAPI.UpdateSpaceUserGroup:input_type -> aster.project.v1.UpdateSpaceUserGroupRequest
-	27, // 51: aster.project.v1.SpacesAPI.GetSpaceBusinessLines:input_type -> aster.project.v1.GetSpaceBusinessLinesRequest
-	28, // 52: aster.project.v1.SpacesAPI.ReplaceSpaceBusinessLines:input_type -> aster.project.v1.ReplaceSpaceBusinessLinesRequest
-	29, // 53: aster.project.v1.SpacesAPI.GetSpaceBusinessLineNodeGrants:input_type -> aster.project.v1.GetSpaceBusinessLineNodeGrantsRequest
-	30, // 54: aster.project.v1.SpacesAPI.ReplaceSpaceBusinessLineNodeGrants:input_type -> aster.project.v1.ReplaceSpaceBusinessLineNodeGrantsRequest
-	31, // 55: aster.project.v1.SpacesAPI.ListSpaceMembers:input_type -> aster.project.v1.ListSpaceMembersRequest
-	33, // 56: aster.project.v1.SpacesAPI.ListSpaceMemberCandidates:input_type -> aster.project.v1.ListSpaceMemberCandidatesRequest
-	35, // 57: aster.project.v1.SpacesAPI.SetSpaceMember:input_type -> aster.project.v1.SetSpaceMemberRequest
-	36, // 58: aster.project.v1.SpacesAPI.RemoveSpaceMember:input_type -> aster.project.v1.RemoveSpaceMemberRequest
-	37, // 59: aster.project.v1.SpacesAPI.ListSpaceAudit:input_type -> aster.project.v1.ListSpaceAuditRequest
-	38, // 60: aster.project.v1.SpacesAPI.GetSpaceAuditEvent:input_type -> aster.project.v1.GetSpaceAuditEventRequest
-	2,  // 61: aster.project.v1.SpacesAPI.ListSpaces:output_type -> aster.project.v1.ListSpacesReply
-	45, // 62: aster.project.v1.SpacesAPI.CreateSpace:output_type -> aster.project.v1.Space
-	63, // 63: aster.project.v1.SpacesAPI.GetSpaceLifecycle:output_type -> aster.project.v1.SpaceRecycleBinEntry
-	63, // 64: aster.project.v1.SpacesAPI.RecycleSpace:output_type -> aster.project.v1.SpaceRecycleBinEntry
-	64, // 65: aster.project.v1.SpacesAPI.ListSpaceRecycleBin:output_type -> aster.project.v1.SpaceRecycleBinPage
-	63, // 66: aster.project.v1.SpacesAPI.RestoreSpaceFromRecycleBin:output_type -> aster.project.v1.SpaceRecycleBinEntry
-	65, // 67: aster.project.v1.SpacesAPI.GetSpaceSettings:output_type -> aster.project.v1.SpaceSettings
-	65, // 68: aster.project.v1.SpacesAPI.UpdateSpaceSettings:output_type -> aster.project.v1.SpaceSettings
-	66, // 69: aster.project.v1.SpacesAPI.ListSpacePermissionGroups:output_type -> aster.common.v1.PermissionGroupSummariesPayload
-	12, // 70: aster.project.v1.SpacesAPI.SearchSpacePermissionGroupDepartments:output_type -> aster.project.v1.SearchSpacePermissionGroupDepartmentsReply
-	67, // 71: aster.project.v1.SpacesAPI.ListSpacePermissionGroupUsage:output_type -> aster.project.v1.PermissionGroupUsagePage
-	68, // 72: aster.project.v1.SpacesAPI.ListSpacePermissionGroupHistoricalUsage:output_type -> aster.project.v1.PermissionGroupHistoricalUsagePage
-	69, // 73: aster.project.v1.SpacesAPI.GetSpaceAccessPolicy:output_type -> aster.project.v1.SpaceAccessPolicy
-	69, // 74: aster.project.v1.SpacesAPI.ReplaceSpaceAccessPolicy:output_type -> aster.project.v1.SpaceAccessPolicy
-	70, // 75: aster.project.v1.SpacesAPI.ListSpaceAccessRequests:output_type -> aster.project.v1.SpaceAccessRequestPage
-	71, // 76: aster.project.v1.SpacesAPI.SubmitSpaceAccessRequest:output_type -> aster.project.v1.SpaceAccessRequest
-	71, // 77: aster.project.v1.SpacesAPI.GetSpaceAccessRequestDetail:output_type -> aster.project.v1.SpaceAccessRequest
-	71, // 78: aster.project.v1.SpacesAPI.DecideSpaceAccessRequest:output_type -> aster.project.v1.SpaceAccessRequest
-	54, // 79: aster.project.v1.SpacesAPI.GetSpaceDepartmentGrants:output_type -> aster.project.v1.SpaceDepartmentGrants
-	54, // 80: aster.project.v1.SpacesAPI.ReplaceSpaceDepartmentGrants:output_type -> aster.project.v1.SpaceDepartmentGrants
-	72, // 81: aster.project.v1.SpacesAPI.ListSpaceUserGroups:output_type -> aster.project.v1.SpaceUserGroupDirectory
-	73, // 82: aster.project.v1.SpacesAPI.CreateSpaceUserGroup:output_type -> aster.common.v1.TenantPermissionGroup
-	73, // 83: aster.project.v1.SpacesAPI.GetSpaceUserGroup:output_type -> aster.common.v1.TenantPermissionGroup
-	73, // 84: aster.project.v1.SpacesAPI.UpdateSpaceUserGroup:output_type -> aster.common.v1.TenantPermissionGroup
-	74, // 85: aster.project.v1.SpacesAPI.GetSpaceBusinessLines:output_type -> aster.project.v1.BusinessLineDirectory
-	74, // 86: aster.project.v1.SpacesAPI.ReplaceSpaceBusinessLines:output_type -> aster.project.v1.BusinessLineDirectory
-	75, // 87: aster.project.v1.SpacesAPI.GetSpaceBusinessLineNodeGrants:output_type -> aster.project.v1.BusinessLineNodeGrants
-	75, // 88: aster.project.v1.SpacesAPI.ReplaceSpaceBusinessLineNodeGrants:output_type -> aster.project.v1.BusinessLineNodeGrants
-	32, // 89: aster.project.v1.SpacesAPI.ListSpaceMembers:output_type -> aster.project.v1.ListSpaceMembersReply
-	34, // 90: aster.project.v1.SpacesAPI.ListSpaceMemberCandidates:output_type -> aster.project.v1.ListSpaceMemberCandidatesReply
-	57, // 91: aster.project.v1.SpacesAPI.SetSpaceMember:output_type -> aster.project.v1.SpaceMember
-	76, // 92: aster.project.v1.SpacesAPI.RemoveSpaceMember:output_type -> google.protobuf.Empty
-	77, // 93: aster.project.v1.SpacesAPI.ListSpaceAudit:output_type -> aster.project.v1.SpaceAuditPage
-	78, // 94: aster.project.v1.SpacesAPI.GetSpaceAuditEvent:output_type -> aster.project.v1.SpaceAuditDetail
-	61, // [61:95] is the sub-list for method output_type
-	27, // [27:61] is the sub-list for method input_type
+	19, // 43: aster.project.v1.SpacesAPI.GetSpaceAccessAvailability:input_type -> aster.project.v1.GetSpaceAccessAvailabilityRequest
+	20, // 44: aster.project.v1.SpacesAPI.GetSpaceAccessRequestDetail:input_type -> aster.project.v1.GetSpaceAccessRequestDetailRequest
+	21, // 45: aster.project.v1.SpacesAPI.DecideSpaceAccessRequest:input_type -> aster.project.v1.DecideSpaceAccessRequestRequest
+	22, // 46: aster.project.v1.SpacesAPI.GetSpaceDepartmentGrants:input_type -> aster.project.v1.GetSpaceDepartmentGrantsRequest
+	23, // 47: aster.project.v1.SpacesAPI.ReplaceSpaceDepartmentGrants:input_type -> aster.project.v1.ReplaceSpaceDepartmentGrantsRequest
+	24, // 48: aster.project.v1.SpacesAPI.ListSpaceUserGroups:input_type -> aster.project.v1.ListSpaceUserGroupsRequest
+	25, // 49: aster.project.v1.SpacesAPI.CreateSpaceUserGroup:input_type -> aster.project.v1.CreateSpaceUserGroupRequest
+	26, // 50: aster.project.v1.SpacesAPI.GetSpaceUserGroup:input_type -> aster.project.v1.GetSpaceUserGroupRequest
+	27, // 51: aster.project.v1.SpacesAPI.UpdateSpaceUserGroup:input_type -> aster.project.v1.UpdateSpaceUserGroupRequest
+	28, // 52: aster.project.v1.SpacesAPI.GetSpaceBusinessLines:input_type -> aster.project.v1.GetSpaceBusinessLinesRequest
+	29, // 53: aster.project.v1.SpacesAPI.ReplaceSpaceBusinessLines:input_type -> aster.project.v1.ReplaceSpaceBusinessLinesRequest
+	30, // 54: aster.project.v1.SpacesAPI.GetSpaceBusinessLineNodeGrants:input_type -> aster.project.v1.GetSpaceBusinessLineNodeGrantsRequest
+	31, // 55: aster.project.v1.SpacesAPI.ReplaceSpaceBusinessLineNodeGrants:input_type -> aster.project.v1.ReplaceSpaceBusinessLineNodeGrantsRequest
+	32, // 56: aster.project.v1.SpacesAPI.ListSpaceMembers:input_type -> aster.project.v1.ListSpaceMembersRequest
+	34, // 57: aster.project.v1.SpacesAPI.ListSpaceMemberCandidates:input_type -> aster.project.v1.ListSpaceMemberCandidatesRequest
+	36, // 58: aster.project.v1.SpacesAPI.SetSpaceMember:input_type -> aster.project.v1.SetSpaceMemberRequest
+	37, // 59: aster.project.v1.SpacesAPI.RemoveSpaceMember:input_type -> aster.project.v1.RemoveSpaceMemberRequest
+	38, // 60: aster.project.v1.SpacesAPI.ListSpaceAudit:input_type -> aster.project.v1.ListSpaceAuditRequest
+	39, // 61: aster.project.v1.SpacesAPI.GetSpaceAuditEvent:input_type -> aster.project.v1.GetSpaceAuditEventRequest
+	2,  // 62: aster.project.v1.SpacesAPI.ListSpaces:output_type -> aster.project.v1.ListSpacesReply
+	46, // 63: aster.project.v1.SpacesAPI.CreateSpace:output_type -> aster.project.v1.Space
+	64, // 64: aster.project.v1.SpacesAPI.GetSpaceLifecycle:output_type -> aster.project.v1.SpaceRecycleBinEntry
+	64, // 65: aster.project.v1.SpacesAPI.RecycleSpace:output_type -> aster.project.v1.SpaceRecycleBinEntry
+	65, // 66: aster.project.v1.SpacesAPI.ListSpaceRecycleBin:output_type -> aster.project.v1.SpaceRecycleBinPage
+	64, // 67: aster.project.v1.SpacesAPI.RestoreSpaceFromRecycleBin:output_type -> aster.project.v1.SpaceRecycleBinEntry
+	66, // 68: aster.project.v1.SpacesAPI.GetSpaceSettings:output_type -> aster.project.v1.SpaceSettings
+	66, // 69: aster.project.v1.SpacesAPI.UpdateSpaceSettings:output_type -> aster.project.v1.SpaceSettings
+	67, // 70: aster.project.v1.SpacesAPI.ListSpacePermissionGroups:output_type -> aster.common.v1.PermissionGroupSummariesPayload
+	12, // 71: aster.project.v1.SpacesAPI.SearchSpacePermissionGroupDepartments:output_type -> aster.project.v1.SearchSpacePermissionGroupDepartmentsReply
+	68, // 72: aster.project.v1.SpacesAPI.ListSpacePermissionGroupUsage:output_type -> aster.project.v1.PermissionGroupUsagePage
+	69, // 73: aster.project.v1.SpacesAPI.ListSpacePermissionGroupHistoricalUsage:output_type -> aster.project.v1.PermissionGroupHistoricalUsagePage
+	70, // 74: aster.project.v1.SpacesAPI.GetSpaceAccessPolicy:output_type -> aster.project.v1.SpaceAccessPolicy
+	70, // 75: aster.project.v1.SpacesAPI.ReplaceSpaceAccessPolicy:output_type -> aster.project.v1.SpaceAccessPolicy
+	71, // 76: aster.project.v1.SpacesAPI.ListSpaceAccessRequests:output_type -> aster.project.v1.SpaceAccessRequestPage
+	72, // 77: aster.project.v1.SpacesAPI.SubmitSpaceAccessRequest:output_type -> aster.project.v1.SpaceAccessRequest
+	73, // 78: aster.project.v1.SpacesAPI.GetSpaceAccessAvailability:output_type -> aster.project.v1.SpaceAccessAvailability
+	72, // 79: aster.project.v1.SpacesAPI.GetSpaceAccessRequestDetail:output_type -> aster.project.v1.SpaceAccessRequest
+	72, // 80: aster.project.v1.SpacesAPI.DecideSpaceAccessRequest:output_type -> aster.project.v1.SpaceAccessRequest
+	55, // 81: aster.project.v1.SpacesAPI.GetSpaceDepartmentGrants:output_type -> aster.project.v1.SpaceDepartmentGrants
+	55, // 82: aster.project.v1.SpacesAPI.ReplaceSpaceDepartmentGrants:output_type -> aster.project.v1.SpaceDepartmentGrants
+	74, // 83: aster.project.v1.SpacesAPI.ListSpaceUserGroups:output_type -> aster.project.v1.SpaceUserGroupDirectory
+	75, // 84: aster.project.v1.SpacesAPI.CreateSpaceUserGroup:output_type -> aster.common.v1.TenantPermissionGroup
+	75, // 85: aster.project.v1.SpacesAPI.GetSpaceUserGroup:output_type -> aster.common.v1.TenantPermissionGroup
+	75, // 86: aster.project.v1.SpacesAPI.UpdateSpaceUserGroup:output_type -> aster.common.v1.TenantPermissionGroup
+	76, // 87: aster.project.v1.SpacesAPI.GetSpaceBusinessLines:output_type -> aster.project.v1.BusinessLineDirectory
+	76, // 88: aster.project.v1.SpacesAPI.ReplaceSpaceBusinessLines:output_type -> aster.project.v1.BusinessLineDirectory
+	77, // 89: aster.project.v1.SpacesAPI.GetSpaceBusinessLineNodeGrants:output_type -> aster.project.v1.BusinessLineNodeGrants
+	77, // 90: aster.project.v1.SpacesAPI.ReplaceSpaceBusinessLineNodeGrants:output_type -> aster.project.v1.BusinessLineNodeGrants
+	33, // 91: aster.project.v1.SpacesAPI.ListSpaceMembers:output_type -> aster.project.v1.ListSpaceMembersReply
+	35, // 92: aster.project.v1.SpacesAPI.ListSpaceMemberCandidates:output_type -> aster.project.v1.ListSpaceMemberCandidatesReply
+	58, // 93: aster.project.v1.SpacesAPI.SetSpaceMember:output_type -> aster.project.v1.SpaceMember
+	78, // 94: aster.project.v1.SpacesAPI.RemoveSpaceMember:output_type -> google.protobuf.Empty
+	79, // 95: aster.project.v1.SpacesAPI.ListSpaceAudit:output_type -> aster.project.v1.SpaceAuditPage
+	80, // 96: aster.project.v1.SpacesAPI.GetSpaceAuditEvent:output_type -> aster.project.v1.SpaceAuditDetail
+	62, // [62:97] is the sub-list for method output_type
+	27, // [27:62] is the sub-list for method input_type
 	27, // [27:27] is the sub-list for extension type_name
 	27, // [27:27] is the sub-list for extension extendee
 	0,  // [0:27] is the sub-list for field type_name
@@ -2938,6 +3012,7 @@ func file_business_project_v1_spaces_proto_init() {
 		return
 	}
 	file_business_project_v1_models_proto_init()
+	file_business_project_v1_spaces_proto_msgTypes[2].OneofWrappers = []any{}
 	file_business_project_v1_spaces_proto_msgTypes[3].OneofWrappers = []any{}
 	file_business_project_v1_spaces_proto_msgTypes[4].OneofWrappers = []any{}
 	file_business_project_v1_spaces_proto_msgTypes[5].OneofWrappers = []any{}
@@ -2965,21 +3040,22 @@ func file_business_project_v1_spaces_proto_init() {
 	file_business_project_v1_spaces_proto_msgTypes[28].OneofWrappers = []any{}
 	file_business_project_v1_spaces_proto_msgTypes[29].OneofWrappers = []any{}
 	file_business_project_v1_spaces_proto_msgTypes[30].OneofWrappers = []any{}
-	file_business_project_v1_spaces_proto_msgTypes[32].OneofWrappers = []any{}
-	file_business_project_v1_spaces_proto_msgTypes[34].OneofWrappers = []any{}
+	file_business_project_v1_spaces_proto_msgTypes[31].OneofWrappers = []any{}
+	file_business_project_v1_spaces_proto_msgTypes[33].OneofWrappers = []any{}
 	file_business_project_v1_spaces_proto_msgTypes[35].OneofWrappers = []any{}
 	file_business_project_v1_spaces_proto_msgTypes[36].OneofWrappers = []any{}
 	file_business_project_v1_spaces_proto_msgTypes[37].OneofWrappers = []any{}
 	file_business_project_v1_spaces_proto_msgTypes[38].OneofWrappers = []any{}
-	file_business_project_v1_spaces_proto_msgTypes[41].OneofWrappers = []any{}
+	file_business_project_v1_spaces_proto_msgTypes[39].OneofWrappers = []any{}
 	file_business_project_v1_spaces_proto_msgTypes[42].OneofWrappers = []any{}
+	file_business_project_v1_spaces_proto_msgTypes[43].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_business_project_v1_spaces_proto_rawDesc), len(file_business_project_v1_spaces_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   44,
+			NumMessages:   45,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

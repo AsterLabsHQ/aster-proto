@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/identity/v1/sessions.proto sha256: ace97534379830dd1754960fc00432d5fb55acd663a57450cb2c0da65c9dbe49
+// business/identity/v1/sessions.proto sha256: 9a5f9b15c148190766b1efa3981674894895950bbd5894bf6c05320f0350c759
 // source: api-biz-go-sdk/identity/v1/business_sessions.proto
 
 package identityv1
@@ -24,11 +24,25 @@ const (
 
 // Symbols defined in public import of business/identity/v1/sessions.proto.
 
+type RequestVerificationCodeRequest_BodyValue_PurposeKind = v1.RequestVerificationCodeRequest_BodyValue_PurposeKind
+
+const RequestVerificationCodeRequest_BodyValue_PURPOSE_UNSPECIFIED = v1.RequestVerificationCodeRequest_BodyValue_PURPOSE_UNSPECIFIED
+const RequestVerificationCodeRequest_BodyValue_PURPOSE_SIGN_IN = v1.RequestVerificationCodeRequest_BodyValue_PURPOSE_SIGN_IN
+const RequestVerificationCodeRequest_BodyValue_PURPOSE_RESET_PASSWORD = v1.RequestVerificationCodeRequest_BodyValue_PURPOSE_RESET_PASSWORD
+const RequestVerificationCodeRequest_BodyValue_PURPOSE_ADD_CONTACT = v1.RequestVerificationCodeRequest_BodyValue_PURPOSE_ADD_CONTACT
+const RequestVerificationCodeRequest_BodyValue_PURPOSE_REGISTER = v1.RequestVerificationCodeRequest_BodyValue_PURPOSE_REGISTER
+const RequestVerificationCodeRequest_BodyValue_PURPOSE_EMERGENCY = v1.RequestVerificationCodeRequest_BodyValue_PURPOSE_EMERGENCY
+
+var RequestVerificationCodeRequest_BodyValue_PurposeKind_name = v1.RequestVerificationCodeRequest_BodyValue_PurposeKind_name
+var RequestVerificationCodeRequest_BodyValue_PurposeKind_value = v1.RequestVerificationCodeRequest_BodyValue_PurposeKind_value
+
 type GetAccountCenterRequest = v1.GetAccountCenterRequest
 type GetAccountEnterRequest = v1.GetAccountEnterRequest
 type CreateAccountSessionRequest = v1.CreateAccountSessionRequest
 type GetAccountSessionRequest = v1.GetAccountSessionRequest
 type GetAccountSessionReply = v1.GetAccountSessionReply
+type RenewAccountSessionRequest = v1.RenewAccountSessionRequest
+type RenewAccountSessionReply = v1.RenewAccountSessionReply
 type DeleteAccountSessionRequest = v1.DeleteAccountSessionRequest
 type ListAccountOrganizationsRequest = v1.ListAccountOrganizationsRequest
 type ListAccountOrganizationsReply = v1.ListAccountOrganizationsReply
@@ -42,12 +56,58 @@ type CompleteOrganizationSignInRequest = v1.CompleteOrganizationSignInRequest
 type GetSignInMethodsRequest = v1.GetSignInMethodsRequest
 type GetSignInMethodsReply = v1.GetSignInMethodsReply
 type GetMemberSessionRequest = v1.GetMemberSessionRequest
+type RenewMemberSessionRequest = v1.RenewMemberSessionRequest
 type CreatePasswordSessionRequest = v1.CreatePasswordSessionRequest
 type LogoutMemberSessionRequest = v1.LogoutMemberSessionRequest
 type InspectPasswordSetupRequest = v1.InspectPasswordSetupRequest
 type CompletePasswordSetupRequest = v1.CompletePasswordSetupRequest
 type IssuePasswordSetupRequest = v1.IssuePasswordSetupRequest
 type ChangeOwnPasswordRequest = v1.ChangeOwnPasswordRequest
+type ListOwnSessionsRequest = v1.ListOwnSessionsRequest
+type ListOwnSessionsReply = v1.ListOwnSessionsReply
+type EndOwnSessionRequest = v1.EndOwnSessionRequest
+type EndOtherOwnSessionsRequest = v1.EndOtherOwnSessionsRequest
+type StartConnectionSignInRequest = v1.StartConnectionSignInRequest
+type CompleteConnectionSignInRequest = v1.CompleteConnectionSignInRequest
+type ListOwnIdentityLinksRequest = v1.ListOwnIdentityLinksRequest
+type ListOwnIdentityLinksReply = v1.ListOwnIdentityLinksReply
+type StartOwnIdentityLinkRequest = v1.StartOwnIdentityLinkRequest
+type RemoveOwnIdentityLinkRequest = v1.RemoveOwnIdentityLinkRequest
+type ListIdentityConnectionsRequest = v1.ListIdentityConnectionsRequest
+type ListIdentityConnectionsReply = v1.ListIdentityConnectionsReply
+type CreateIdentityConnectionRequest = v1.CreateIdentityConnectionRequest
+type GetIdentityConnectionRequest = v1.GetIdentityConnectionRequest
+type UpdateIdentityConnectionRequest = v1.UpdateIdentityConnectionRequest
+type DeleteIdentityConnectionRequest = v1.DeleteIdentityConnectionRequest
+type TestIdentityConnectionRequest = v1.TestIdentityConnectionRequest
+type ActivateIdentityConnectionRequest = v1.ActivateIdentityConnectionRequest
+type DisableIdentityConnectionRequest = v1.DisableIdentityConnectionRequest
+type GetSignInPolicyRequest = v1.GetSignInPolicyRequest
+type UpdateSignInPolicyRequest = v1.UpdateSignInPolicyRequest
+type RequestVerificationCodeRequest = v1.RequestVerificationCodeRequest
+type CreateAccountSessionByCodeRequest = v1.CreateAccountSessionByCodeRequest
+type ResetAccountPasswordRequest = v1.ResetAccountPasswordRequest
+type ListAccountContactsRequest = v1.ListAccountContactsRequest
+type ListAccountContactsReply = v1.ListAccountContactsReply
+type AddAccountContactRequest = v1.AddAccountContactRequest
+type DeleteAccountContactRequest = v1.DeleteAccountContactRequest
+type InspectAccountInvitationRequest = v1.InspectAccountInvitationRequest
+type ListAccountInvitationsRequest = v1.ListAccountInvitationsRequest
+type ListAccountInvitationsReply = v1.ListAccountInvitationsReply
+type AcceptAccountInvitationRequest = v1.AcceptAccountInvitationRequest
+type DeclineAccountInvitationRequest = v1.DeclineAccountInvitationRequest
+type GetAccountSignInOptionsRequest = v1.GetAccountSignInOptionsRequest
+type GetAccountSignInOptionsReply = v1.GetAccountSignInOptionsReply
+type CreateAccountOrganizationRequest = v1.CreateAccountOrganizationRequest
+type CreateAccountOrganizationReply = v1.CreateAccountOrganizationReply
+type RegisterAccountRequest = v1.RegisterAccountRequest
+type GetPlatformSettingsRequest = v1.GetPlatformSettingsRequest
+type UpdatePlatformSettingsRequest = v1.UpdatePlatformSettingsRequest
+type ListTenantDomainsRequest = v1.ListTenantDomainsRequest
+type ListTenantDomainsReply = v1.ListTenantDomainsReply
+type CreateTenantDomainRequest = v1.CreateTenantDomainRequest
+type VerifyTenantDomainRequest = v1.VerifyTenantDomainRequest
+type DeleteTenantDomainRequest = v1.DeleteTenantDomainRequest
 type CreateAccountSessionRequest_BodyValue = v1.CreateAccountSessionRequest_BodyValue
 type ListAccountOrganizationsReply_ItemsItemValue = v1.ListAccountOrganizationsReply_ItemsItemValue
 type IssueOrganizationSignInTicketRequest_BodyValue = v1.IssueOrganizationSignInTicketRequest_BodyValue
@@ -59,6 +119,20 @@ type CreatePasswordSessionRequest_BodyValue = v1.CreatePasswordSessionRequest_Bo
 type InspectPasswordSetupRequest_BodyValue = v1.InspectPasswordSetupRequest_BodyValue
 type CompletePasswordSetupRequest_BodyValue = v1.CompletePasswordSetupRequest_BodyValue
 type ChangeOwnPasswordRequest_BodyValue = v1.ChangeOwnPasswordRequest_BodyValue
+type ListOwnSessionsReply_ItemsItemValue = v1.ListOwnSessionsReply_ItemsItemValue
+type ListOwnIdentityLinksReply_ItemsItemValue = v1.ListOwnIdentityLinksReply_ItemsItemValue
+type StartOwnIdentityLinkRequest_BodyValue = v1.StartOwnIdentityLinkRequest_BodyValue
+type CreateIdentityConnectionRequest_BodyValue = v1.CreateIdentityConnectionRequest_BodyValue
+type UpdateIdentityConnectionRequest_BodyValue = v1.UpdateIdentityConnectionRequest_BodyValue
+type UpdateSignInPolicyRequest_BodyValue = v1.UpdateSignInPolicyRequest_BodyValue
+type RequestVerificationCodeRequest_BodyValue = v1.RequestVerificationCodeRequest_BodyValue
+type CreateAccountSessionByCodeRequest_BodyValue = v1.CreateAccountSessionByCodeRequest_BodyValue
+type ResetAccountPasswordRequest_BodyValue = v1.ResetAccountPasswordRequest_BodyValue
+type AddAccountContactRequest_BodyValue = v1.AddAccountContactRequest_BodyValue
+type InspectAccountInvitationRequest_BodyValue = v1.InspectAccountInvitationRequest_BodyValue
+type CreateAccountOrganizationRequest_BodyValue = v1.CreateAccountOrganizationRequest_BodyValue
+type RegisterAccountRequest_BodyValue = v1.RegisterAccountRequest_BodyValue
+type CreateTenantDomainRequest_BodyValue = v1.CreateTenantDomainRequest_BodyValue
 
 var File_api_biz_go_sdk_identity_v1_business_sessions_proto protoreflect.FileDescriptor
 

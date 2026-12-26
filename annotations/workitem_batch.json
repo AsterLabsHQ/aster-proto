@@ -3,8 +3,8 @@
     "tags": [
       "Records"
     ],
-    "summary": "Preflight a shared edit across selected work items",
-    "description": "A read-only check of revisions, visibility, the ordinary edit and batch edit grants, and the requested data. A blocked item prevents the batch from being confirmed.",
+    "summary": "Preflight edits to selected work items",
+    "description": "A read-only check of revisions, visibility, the ordinary edit and batch edit grants, and the requested data. All items take the same changes, or each item brings its own. A blocked item prevents the batch from being confirmed and names the changes that fail on their own.",
     "security": [
       {
         "bearerAuth": []
@@ -62,7 +62,7 @@
       "Records"
     ],
     "summary": "Preview status transitions for selected work items",
-    "description": "Checks each item against the project's current configuration and the original state of the work items and their dependencies. Each item requires visibility, BatchUpdate permission, and permission for the requested transition on its pinned status workflow. Each transition must change the item's status through a configured edge. Node workflows use their own node commands. The preview checks any transition form and upload references, including archive-on-enter permissions and dependencies where applicable. A transition into an automatic archive status needs live tenant administration and direct administration of the named project. One upload cannot be used on multiple items in the same request. The preview makes no changes, claims no uploads, and returns no form answers. The confirmation hash is available when every item passes. Browser session requests require the current CSRF token.\n",
+    "description": "Checks each item against the project's current configuration and the original state of the work items and their dependencies. Each item requires visibility, BatchUpdate permission, and permission for the requested transition on its pinned status workflow. Each transition must change the item's status through a configured edge. Node workflows use their own node commands. The preview checks any transition form and upload references, including archive-on-enter permissions and dependencies where applicable. A transition into an automatic archive status also needs the archive permission. One upload cannot be used on multiple items in the same request. The preview makes no changes, claims no uploads, and returns no form answers. The confirmation hash is available when every item passes. Browser session requests require the current CSRF token.\n",
     "security": [
       {
         "bearerAuth": []
@@ -121,7 +121,7 @@
       "Records"
     ],
     "summary": "Confirm and commit a batch of status transitions",
-    "description": "Send the same work item IDs, revisions, target statuses, and transition form answers as the preview, along with the returned hash. The order of items does not affect confirmation or idempotent retries. The project transaction rechecks the transitions, including complete lifecycle topology authority for automatic archive, and commits their changes, upload claims, and events together. Any failure rolls back the batch. The result contains the resulting item revisions and no form answers. Browser session requests require the current CSRF token.\n",
+    "description": "Send the same work item IDs, revisions, target statuses, and transition form answers as the preview, along with the returned hash. The order of items does not affect confirmation or idempotent retries. The project transaction rechecks the transitions, including the archive permission for automatic archive, and commits their changes, upload claims, and events together. Any failure rolls back the batch. The result contains the resulting item revisions and no form answers. Browser session requests require the current CSRF token.\n",
     "security": [
       {
         "bearerAuth": []
@@ -173,6 +173,98 @@
           }
         }
       }
+    }
+  },
+  "listRecordTransitionTargets": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "List the statuses that selected work items can move to",
+    "description": "Checks every direct transition of each item with the rules of a single status change, without form values. A board can call this when a drag starts, to mark the columns that accept the cards. The answer changes nothing and reserves nothing; the preview and the apply command check again. Items with a node workflow return the code record_uses_node_flow, because node commands move them. Browser session requests require the current CSRF token.\n",
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The direct transitions of each requested item."
+    }
+  },
+  "listRecordCapabilities": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "List what the caller may do with work items",
+    "description": "Answers for up to 100 items which actions the caller may use and which custom fields they may change, with the rules of the commands themselves. A table can call this for the rows that it shows, to open only editable cells. The answer changes nothing and reserves nothing. A command checks again, and it can still refuse because of values, workflow conditions or newer changes. Browser session requests require the current CSRF token.\n",
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The capabilities of the caller for each requested item."
+    }
+  },
+  "listRecordAttachments": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Describe the files of work items",
+    "description": "Names the files in the attachment fields that the caller may read, for up to 100 items, without a download address. Request the address of one file with getWorkItemAttachmentDownload when somebody opens it. Browser session requests require the current CSRF token.\n",
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The files of the requested items."
+    }
+  },
+  "rankRecords": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Move work items in the project's saved order",
+    "description": "Places the items next to an anchor item. The caller needs write access to the project and must see every item and the anchor. The order is shared by everyone in the project and appears in queries that sort by the property manual. It is not part of an item's revision or history. A missing or hidden anchor returns stale_record_placement and changes nothing. When two people move items at the same time, the last command wins. Browser session requests require the current CSRF token.\n",
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The items are at the requested place."
     }
   },
   "previewRecordBatchNodeAction": {
@@ -287,7 +379,7 @@
       "Records"
     ],
     "summary": "Preview batch work item lifecycle changes",
-    "description": "Checks selected work items against current permissions and dependencies without making changes. Each item requires visibility, BatchUpdate permission, and authorization for the requested archive, restore, delete, or recover action. Restore returns archived items to active state. Recover returns deleted work items from the recycle bin to their prior archive state.\nThe preview supplies the order of changes. Archiving puts children before their parents. Restoring from archive puts parents before their children. Deletion puts selected children and successors before their owners and predecessors. Recovery puts selected owners and predecessors before their children and successors. Other lifecycle dependencies still apply. A changing archive or deletion, and restoring or recovering a task, require live tenant administration and direct administration of the named project. A denied item returns record_lifecycle_topology_authority_required without evaluating its dependencies.\nA valid selection has a confirmation hash bound to the member and project. For archive and restore, a fully authorized selection already in the desired state has a hash and no execution order. Deletion requires a visible active or archived item. Recovery requires a visible and recoverable deleted item. Unavailable items return the per-item code record_not_found. Browser session requests require the current CSRF token.\n",
+    "description": "Checks selected work items against current permissions and dependencies without making changes. Each item requires visibility, BatchUpdate permission, and authorization for the requested archive, restore, delete, or recover action. Restore returns archived items to active state. Recover returns deleted work items from the recycle bin to their prior archive state.\nThe preview supplies the order of changes. Archiving puts children before their parents. Restoring from archive puts parents before their children. Deletion puts selected children and successors before their owners and predecessors. Recovery puts selected owners and predecessors before their children and successors. Other lifecycle dependencies still apply. Archive and deletion follow the current rule of the type and, without one, direct administration of this project. A caller who is not an administrator gets record_archive_blocked, record_delete_blocked, record_unarchive_blocked or record_restore_blocked for any dependency.\nA valid selection has a confirmation hash bound to the member and project. For archive and restore, a fully authorized selection already in the desired state has a hash and no execution order. Deletion requires a visible active or archived item. Recovery requires a visible and recoverable deleted item. Unavailable items return the per-item code record_not_found. Browser session requests require the current CSRF token.\n",
     "security": [
       {
         "bearerAuth": []
@@ -347,7 +439,7 @@
       "Records"
     ],
     "summary": "Commit batch work item lifecycle changes",
-    "description": "Resend the preview request's action, expected configuration revision, and item IDs and revisions with the returned preview hash. The project transaction rechecks permissions, revisions, and lifecycle topology authority before evaluating dependencies, then applies changes in dependency order. Any failure rolls back all item changes and events.\nFor archive and restore, items already in the desired state still require authorization and receive no direct update. Resulting revisions include any workflow changes triggered by restoring archived items. Browser session requests require the current CSRF token.\n",
+    "description": "Resend the preview request's action, expected configuration revision, and item IDs and revisions with the returned preview hash. The project transaction rechecks permissions and revisions before evaluating dependencies, then applies changes in dependency order. Any failure rolls back all item changes and events.\nFor archive and restore, items already in the desired state still require authorization and receive no direct update. Resulting revisions include any workflow changes triggered by restoring archived items. Browser session requests require the current CSRF token.\n",
     "security": [
       {
         "bearerAuth": []

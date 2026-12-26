@@ -3,6 +3,7 @@ syntax = "proto3";
 package aster.identity.v1;
 
 import "business/identity/v1/models.proto";
+import "common/v1/models.proto";
 import "google/api/annotations.proto";
 import "google/api/httpbody.proto";
 import "google/protobuf/empty.proto";
@@ -19,6 +20,10 @@ service SessionsAPI {
     option (google.api.http) = { get: "/open/v1/account/enter" };
     option (aster.common.v1.operation) = { id: "getAccountEnter" status: 200 adapter: HTML };
   }
+  rpc GetAccountSignInOptions(GetAccountSignInOptionsRequest) returns (GetAccountSignInOptionsReply) {
+    option (google.api.http) = { get: "/open/v1/account/sign-in-options" };
+    option (aster.common.v1.operation) = { id: "getAccountSignInOptions" status: 200 };
+  }
   rpc CreateAccountSession(CreateAccountSessionRequest) returns (google.protobuf.Empty) {
     option (google.api.http) = { post: "/open/v1/account/session" body: "body" };
     option (aster.common.v1.operation) = { id: "createAccountSession" status: 204 };
@@ -27,6 +32,10 @@ service SessionsAPI {
     option (google.api.http) = { get: "/open/v1/account/session" };
     option (aster.common.v1.operation) = { id: "getAccountSession" status: 200 };
   }
+  rpc RenewAccountSession(RenewAccountSessionRequest) returns (RenewAccountSessionReply) {
+    option (google.api.http) = { post: "/open/v1/account/session:renew" };
+    option (aster.common.v1.operation) = { id: "renewAccountSession" status: 200 };
+  }
   rpc DeleteAccountSession(DeleteAccountSessionRequest) returns (google.protobuf.Empty) {
     option (google.api.http) = { delete: "/open/v1/account/session" };
     option (aster.common.v1.operation) = { id: "deleteAccountSession" status: 204 };
@@ -34,6 +43,10 @@ service SessionsAPI {
   rpc ListAccountOrganizations(ListAccountOrganizationsRequest) returns (ListAccountOrganizationsReply) {
     option (google.api.http) = { get: "/open/v1/account/organizations" };
     option (aster.common.v1.operation) = { id: "listAccountOrganizations" status: 200 };
+  }
+  rpc CreateAccountOrganization(CreateAccountOrganizationRequest) returns (CreateAccountOrganizationReply) {
+    option (google.api.http) = { post: "/open/v1/account/organizations" body: "body" };
+    option (aster.common.v1.operation) = { id: "createAccountOrganization" status: 201 };
   }
   rpc IssueOrganizationSignInTicket(IssueOrganizationSignInTicketRequest) returns (google.api.HttpBody) {
     option (google.api.http) = { post: "/open/v1/account/enter:issue" body: "body" };
@@ -51,6 +64,58 @@ service SessionsAPI {
     option (google.api.http) = { post: "/open/v1/account/password-setup:complete" body: "body" };
     option (aster.common.v1.operation) = { id: "completeAccountPasswordSetup" status: 204 };
   }
+  rpc RequestVerificationCode(RequestVerificationCodeRequest) returns (VerificationChallenge) {
+    option (google.api.http) = { post: "/open/v1/account/verification-codes" body: "body" };
+    option (aster.common.v1.operation) = { id: "requestVerificationCode" status: 202 };
+  }
+  rpc CreateAccountSessionByCode(CreateAccountSessionByCodeRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { post: "/open/v1/account/session:by-code" body: "body" };
+    option (aster.common.v1.operation) = { id: "createAccountSessionByCode" status: 204 };
+  }
+  rpc RegisterAccount(RegisterAccountRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { post: "/open/v1/account:register" body: "body" };
+    option (aster.common.v1.operation) = { id: "registerAccount" status: 204 };
+  }
+  rpc ResetAccountPassword(ResetAccountPasswordRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { post: "/open/v1/account/password:reset" body: "body" };
+    option (aster.common.v1.operation) = { id: "resetAccountPassword" status: 204 };
+  }
+  rpc ListAccountContacts(ListAccountContactsRequest) returns (ListAccountContactsReply) {
+    option (google.api.http) = { get: "/open/v1/account/contacts" };
+    option (aster.common.v1.operation) = { id: "listAccountContacts" status: 200 };
+  }
+  rpc AddAccountContact(AddAccountContactRequest) returns (AccountContact) {
+    option (google.api.http) = { post: "/open/v1/account/contacts" body: "body" };
+    option (aster.common.v1.operation) = { id: "addAccountContact" status: 201 };
+  }
+  rpc DeleteAccountContact(DeleteAccountContactRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { delete: "/open/v1/account/contacts/{kind}/{value}" };
+    option (aster.common.v1.operation) = { id: "deleteAccountContact" status: 204 };
+  }
+  rpc InspectAccountInvitation(InspectAccountInvitationRequest) returns (InvitationInspection) {
+    option (google.api.http) = { post: "/open/v1/account/invitations:inspect" body: "body" };
+    option (aster.common.v1.operation) = { id: "inspectAccountInvitation" status: 200 };
+  }
+  rpc ListAccountInvitations(ListAccountInvitationsRequest) returns (ListAccountInvitationsReply) {
+    option (google.api.http) = { get: "/open/v1/account/invitations" };
+    option (aster.common.v1.operation) = { id: "listAccountInvitations" status: 200 };
+  }
+  rpc AcceptAccountInvitation(AcceptAccountInvitationRequest) returns (AcceptedInvitation) {
+    option (google.api.http) = { post: "/open/v1/account/invitations/{invitationId}:accept" };
+    option (aster.common.v1.operation) = { id: "acceptAccountInvitation" status: 200 };
+  }
+  rpc DeclineAccountInvitation(DeclineAccountInvitationRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { post: "/open/v1/account/invitations/{invitationId}:decline" };
+    option (aster.common.v1.operation) = { id: "declineAccountInvitation" status: 204 };
+  }
+  rpc GetPlatformSettings(GetPlatformSettingsRequest) returns (PlatformSettings) {
+    option (google.api.http) = { get: "/open/v1/platform/settings" };
+    option (aster.common.v1.operation) = { id: "getPlatformSettings" status: 200 };
+  }
+  rpc UpdatePlatformSettings(UpdatePlatformSettingsRequest) returns (PlatformSettings) {
+    option (google.api.http) = { put: "/open/v1/platform/settings" body: "body" };
+    option (aster.common.v1.operation) = { id: "updatePlatformSettings" status: 200 };
+  }
   rpc StartOrganizationSignIn(StartOrganizationSignInRequest) returns (google.protobuf.Empty) {
     option (google.api.http) = { get: "/open/v1/auth/enter" };
     option (aster.common.v1.operation) = { id: "startOrganizationSignIn" status: 303 adapter: REDIRECT };
@@ -66,6 +131,10 @@ service SessionsAPI {
   rpc GetMemberSession(GetMemberSessionRequest) returns (MemberSession) {
     option (google.api.http) = { get: "/open/v1/auth/session" };
     option (aster.common.v1.operation) = { id: "getMemberSession" status: 200 };
+  }
+  rpc RenewMemberSession(RenewMemberSessionRequest) returns (MemberSession) {
+    option (google.api.http) = { post: "/open/v1/auth/session:renew" };
+    option (aster.common.v1.operation) = { id: "renewMemberSession" status: 200 };
   }
   rpc CreatePasswordSession(CreatePasswordSessionRequest) returns (google.protobuf.Empty) {
     option (google.api.http) = { post: "/open/v1/auth/session" body: "body" };
@@ -90,6 +159,94 @@ service SessionsAPI {
   rpc ChangeOwnPassword(ChangeOwnPasswordRequest) returns (google.protobuf.Empty) {
     option (google.api.http) = { put: "/open/v1/me/password" body: "body" };
     option (aster.common.v1.operation) = { id: "changeOwnPassword" status: 204 };
+  }
+  rpc ListOwnSessions(ListOwnSessionsRequest) returns (ListOwnSessionsReply) {
+    option (google.api.http) = { get: "/open/v1/me/sessions" };
+    option (aster.common.v1.operation) = { id: "listOwnSessions" status: 200 };
+  }
+  rpc EndOwnSession(EndOwnSessionRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { delete: "/open/v1/me/sessions/{sessionId}" };
+    option (aster.common.v1.operation) = { id: "endOwnSession" status: 204 };
+  }
+  rpc EndOtherOwnSessions(EndOtherOwnSessionsRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { post: "/open/v1/me/sessions:end-others" };
+    option (aster.common.v1.operation) = { id: "endOtherOwnSessions" status: 204 };
+  }
+  rpc StartConnectionSignIn(StartConnectionSignInRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { get: "/open/v1/auth/connections/{connectionId}:start" };
+    option (aster.common.v1.operation) = { id: "startConnectionSignIn" status: 303 adapter: REDIRECT };
+  }
+  rpc CompleteConnectionSignIn(CompleteConnectionSignInRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { get: "/open/v1/auth/connections/{connectionId}/callback" };
+    option (aster.common.v1.operation) = { id: "completeConnectionSignIn" status: 303 adapter: REDIRECT };
+  }
+  rpc ListOwnIdentityLinks(ListOwnIdentityLinksRequest) returns (ListOwnIdentityLinksReply) {
+    option (google.api.http) = { get: "/open/v1/me/identity-links" };
+    option (aster.common.v1.operation) = { id: "listOwnIdentityLinks" status: 200 };
+  }
+  rpc StartOwnIdentityLink(StartOwnIdentityLinkRequest) returns (ConnectionStart) {
+    option (google.api.http) = { post: "/open/v1/me/identity-links" body: "body" };
+    option (aster.common.v1.operation) = { id: "startOwnIdentityLink" status: 200 };
+  }
+  rpc RemoveOwnIdentityLink(RemoveOwnIdentityLinkRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { delete: "/open/v1/me/identity-links/{connectionId}" };
+    option (aster.common.v1.operation) = { id: "removeOwnIdentityLink" status: 204 };
+  }
+  rpc ListIdentityConnections(ListIdentityConnectionsRequest) returns (ListIdentityConnectionsReply) {
+    option (google.api.http) = { get: "/open/v1/tenant/identity-connections" };
+    option (aster.common.v1.operation) = { id: "listIdentityConnections" status: 200 };
+  }
+  rpc CreateIdentityConnection(CreateIdentityConnectionRequest) returns (IdentityConnection) {
+    option (google.api.http) = { post: "/open/v1/tenant/identity-connections" body: "body" };
+    option (aster.common.v1.operation) = { id: "createIdentityConnection" status: 201 };
+  }
+  rpc GetIdentityConnection(GetIdentityConnectionRequest) returns (IdentityConnection) {
+    option (google.api.http) = { get: "/open/v1/tenant/identity-connections/{connectionId}" };
+    option (aster.common.v1.operation) = { id: "getIdentityConnection" status: 200 };
+  }
+  rpc UpdateIdentityConnection(UpdateIdentityConnectionRequest) returns (IdentityConnection) {
+    option (google.api.http) = { put: "/open/v1/tenant/identity-connections/{connectionId}" body: "body" };
+    option (aster.common.v1.operation) = { id: "updateIdentityConnection" status: 200 };
+  }
+  rpc DeleteIdentityConnection(DeleteIdentityConnectionRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { delete: "/open/v1/tenant/identity-connections/{connectionId}" };
+    option (aster.common.v1.operation) = { id: "deleteIdentityConnection" status: 204 };
+  }
+  rpc TestIdentityConnection(TestIdentityConnectionRequest) returns (ConnectionStart) {
+    option (google.api.http) = { post: "/open/v1/tenant/identity-connections/{connectionId}:test" };
+    option (aster.common.v1.operation) = { id: "testIdentityConnection" status: 200 };
+  }
+  rpc ActivateIdentityConnection(ActivateIdentityConnectionRequest) returns (IdentityConnection) {
+    option (google.api.http) = { post: "/open/v1/tenant/identity-connections/{connectionId}:activate" };
+    option (aster.common.v1.operation) = { id: "activateIdentityConnection" status: 200 };
+  }
+  rpc DisableIdentityConnection(DisableIdentityConnectionRequest) returns (IdentityConnection) {
+    option (google.api.http) = { post: "/open/v1/tenant/identity-connections/{connectionId}:disable" };
+    option (aster.common.v1.operation) = { id: "disableIdentityConnection" status: 200 };
+  }
+  rpc GetSignInPolicy(GetSignInPolicyRequest) returns (SignInPolicy) {
+    option (google.api.http) = { get: "/open/v1/tenant/sign-in-policy" };
+    option (aster.common.v1.operation) = { id: "getSignInPolicy" status: 200 };
+  }
+  rpc UpdateSignInPolicy(UpdateSignInPolicyRequest) returns (SignInPolicy) {
+    option (google.api.http) = { put: "/open/v1/tenant/sign-in-policy" body: "body" };
+    option (aster.common.v1.operation) = { id: "updateSignInPolicy" status: 200 };
+  }
+  rpc ListTenantDomains(ListTenantDomainsRequest) returns (ListTenantDomainsReply) {
+    option (google.api.http) = { get: "/open/v1/tenant/domains" };
+    option (aster.common.v1.operation) = { id: "listTenantDomains" status: 200 };
+  }
+  rpc CreateTenantDomain(CreateTenantDomainRequest) returns (TenantDomain) {
+    option (google.api.http) = { post: "/open/v1/tenant/domains" body: "body" };
+    option (aster.common.v1.operation) = { id: "createTenantDomain" status: 201 };
+  }
+  rpc VerifyTenantDomain(VerifyTenantDomainRequest) returns (TenantDomain) {
+    option (google.api.http) = { post: "/open/v1/tenant/domains/{domain}:verify" };
+    option (aster.common.v1.operation) = { id: "verifyTenantDomain" status: 200 };
+  }
+  rpc DeleteTenantDomain(DeleteTenantDomainRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { delete: "/open/v1/tenant/domains/{domain}" };
+    option (aster.common.v1.operation) = { id: "deleteTenantDomain" status: 204 };
   }
 }
 
@@ -117,6 +274,21 @@ message GetAccountSessionReply {
   optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
   optional string expiresAt = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"date-time\"}" }];
   optional string csrfToken = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional string renewableUntil = 5 [(aster.common.v1.member) = { required: 5 description: "A renewal cannot move expiresAt past this time. The person then has to sign in again." rules: "{\"format\":\"date-time\"}" }];
+  optional string login = 6 [(aster.common.v1.member) = { description: "The name that the account signs in with. It is absent when the account has none." }];
+}
+
+message RenewAccountSessionRequest {
+  optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "AccountSessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/account/session." } rules: "{\"minLength\":1}" }];
+}
+
+message RenewAccountSessionReply {
+  optional string userId = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional string expiresAt = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"date-time\"}" }];
+  optional string csrfToken = 4 [(aster.common.v1.member) = { required: 4 }];
+  optional string renewableUntil = 5 [(aster.common.v1.member) = { required: 5 description: "A renewal cannot move expiresAt past this time. The person then has to sign in again." rules: "{\"format\":\"date-time\"}" }];
+  optional string login = 6 [(aster.common.v1.member) = { description: "The name that the account signs in with. It is absent when the account has none." }];
 }
 
 message DeleteAccountSessionRequest {
@@ -140,6 +312,8 @@ message IssueOrganizationSignInTicketRequest {
     option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
 
     optional string state = 1 [(aster.common.v1.member) = { required: 1 }];
+    optional string challengeId = 2 [(aster.common.v1.member) = { description: "Only for emergency access: from requestVerificationCode with the purpose emergency." rules: "{\"format\":\"uuid\"}" }];
+    optional string code = 3 [(aster.common.v1.member) = { description: "Only for emergency access, together with challengeId." rules: "{\"pattern\":\"^[0-9]{6}$\"}" }];
   }
 
   optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "AccountSessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/account/session." } rules: "{\"minLength\":1}" }];
@@ -150,7 +324,7 @@ message ChangeAccountPasswordRequest {
   message BodyValue {
     option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
 
-    optional string currentPassword = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"password\",\"writeOnly\":true}" }];
+    optional string currentPassword = 1 [(aster.common.v1.member) = { required: 1 description: "The account's current password, at most 256 bytes in UTF-8. It is the proof for the change, so the session may be old." rules: "{\"format\":\"password\",\"writeOnly\":true}" }];
     optional string newPassword = 2 [(aster.common.v1.member) = { required: 2 alias: "NewMemberPassword" }];
   }
 
@@ -201,10 +375,16 @@ message CompleteOrganizationSignInRequest {
 message GetSignInMethodsRequest {}
 
 message GetSignInMethodsReply {
-  optional bool password = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional bool password = 1 [(aster.common.v1.member) = { required: 1 description: "Whether members can use a password. Owners always can." }];
+  optional string tenantName = 2 [(aster.common.v1.member) = { required: 2 description: "The name of the organization at this address, for the sign-in page." }];
+  repeated SignInConnection connections = 3 [(aster.common.v1.member) = { required: 3 description: "The active sign-in services of the organization. A browser opens startConnectionSignIn for one of them." }];
 }
 
 message GetMemberSessionRequest {}
+
+message RenewMemberSessionRequest {
+  optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER required: true description: "The csrfToken of the current session. A renewal keeps it." } rules: "{\"minLength\":1}" }];
+}
 
 message CreatePasswordSessionRequest {
   message BodyValue {
@@ -251,10 +431,319 @@ message ChangeOwnPasswordRequest {
   message BodyValue {
     option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
 
-    optional string currentPassword = 1 [(aster.common.v1.member) = { required: 1 description: "The account's current password, at most 256 bytes in UTF-8." rules: "{\"format\":\"password\",\"writeOnly\":true,\"minLength\":1,\"maxLength\":256}" }];
+    optional string currentPassword = 1 [(aster.common.v1.member) = { required: 1 description: "The account's current password, at most 256 bytes in UTF-8. It is the proof for the change, so the session may be old." rules: "{\"format\":\"password\",\"writeOnly\":true,\"minLength\":1,\"maxLength\":256}" }];
     optional string newPassword = 2 [(aster.common.v1.member) = { required: 2 alias: "NewMemberPassword" }];
   }
 
   optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
   BodyValue body = 2;
+}
+
+message ListOwnSessionsRequest {}
+
+message ListOwnSessionsReply {
+  message ItemsItemValue {
+    optional string id = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
+    optional string method = 2 [(aster.common.v1.member) = { required: 2 description: "How the person signed in: password or password_setup. More values can follow." }];
+    optional string signedInAt = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"date-time\"}" }];
+    optional string expiresAt = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"format\":\"date-time\"}" }];
+    optional bool current = 5 [(aster.common.v1.member) = { required: 5 description: "Whether this request came from the session." }];
+  }
+
+  repeated ItemsItemValue items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":100}" }];
+}
+
+message EndOwnSessionRequest {
+  optional string sessionId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"format\":\"uuid\"}" }];
+  optional string xCSRFToken = 2 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
+}
+
+message EndOtherOwnSessionsRequest {
+  optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
+}
+
+message StartConnectionSignInRequest {
+  optional string connectionId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"format\":\"uuid\"}" }];
+}
+
+message CompleteConnectionSignInRequest {
+  optional string connectionId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"format\":\"uuid\"}" }];
+  optional string state = 2 [(aster.common.v1.member) = { parameter: { location: QUERY description: "The state of the redirect." } }];
+  optional string code = 3 [(aster.common.v1.member) = { parameter: { location: QUERY description: "The code of the sign-in service." } }];
+  optional string error = 4 [(aster.common.v1.member) = { parameter: { location: QUERY description: "The error of the sign-in service." } }];
+}
+
+message ListOwnIdentityLinksRequest {}
+
+message ListOwnIdentityLinksReply {
+  message ItemsItemValue {
+    optional string connectionId = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
+    optional string connectionName = 2 [(aster.common.v1.member) = { required: 2 }];
+    optional string linkedAt = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"date-time\"}" }];
+  }
+
+  repeated ItemsItemValue items = 1 [(aster.common.v1.member) = { required: 1 }];
+}
+
+message StartOwnIdentityLinkRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string connectionId = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
+  }
+
+  optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
+  BodyValue body = 2;
+}
+
+message RemoveOwnIdentityLinkRequest {
+  optional string connectionId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"format\":\"uuid\"}" }];
+  optional string xCSRFToken = 2 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
+}
+
+message ListIdentityConnectionsRequest {}
+
+message ListIdentityConnectionsReply {
+  repeated IdentityConnection items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":10}" }];
+}
+
+message CreateIdentityConnectionRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string name = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":1,\"maxLength\":120}" }];
+    optional string issuer = 2 [(aster.common.v1.member) = { required: 2 description: "The https address of the OpenID Connect service, without a query. It cannot change after the first activation." rules: "{\"format\":\"uri\",\"maxLength\":512}" }];
+    optional string clientId = 3 [(aster.common.v1.member) = { required: 3 description: "It cannot change after the first activation." rules: "{\"minLength\":1,\"maxLength\":255}" }];
+    optional string clientSecret = 4 [(aster.common.v1.member) = { description: "Omit it to keep the present secret, or for an application without one." rules: "{\"format\":\"password\",\"writeOnly\":true,\"minLength\":1,\"maxLength\":4096}" }];
+  }
+
+  optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
+  BodyValue body = 2;
+}
+
+message GetIdentityConnectionRequest {
+  optional string connectionId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"format\":\"uuid\"}" }];
+}
+
+message UpdateIdentityConnectionRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string name = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":1,\"maxLength\":120}" }];
+    optional string issuer = 2 [(aster.common.v1.member) = { required: 2 description: "The https address of the OpenID Connect service, without a query. It cannot change after the first activation." rules: "{\"format\":\"uri\",\"maxLength\":512}" }];
+    optional string clientId = 3 [(aster.common.v1.member) = { required: 3 description: "It cannot change after the first activation." rules: "{\"minLength\":1,\"maxLength\":255}" }];
+    optional string clientSecret = 4 [(aster.common.v1.member) = { description: "Omit it to keep the present secret, or for an application without one." rules: "{\"format\":\"password\",\"writeOnly\":true,\"minLength\":1,\"maxLength\":4096}" }];
+    optional int64 expectedRevision = 5 [(aster.common.v1.member) = { required: 4 rules: "{\"minimum\":1}" }];
+  }
+
+  optional string connectionId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"format\":\"uuid\"}" }];
+  optional string xCSRFToken = 2 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
+  BodyValue body = 3;
+}
+
+message DeleteIdentityConnectionRequest {
+  optional string connectionId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"format\":\"uuid\"}" }];
+  optional string xCSRFToken = 2 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
+}
+
+message TestIdentityConnectionRequest {
+  optional string connectionId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"format\":\"uuid\"}" }];
+  optional string xCSRFToken = 2 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
+}
+
+message ActivateIdentityConnectionRequest {
+  optional string connectionId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"format\":\"uuid\"}" }];
+  optional string xCSRFToken = 2 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
+}
+
+message DisableIdentityConnectionRequest {
+  optional string connectionId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"format\":\"uuid\"}" }];
+  optional string xCSRFToken = 2 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
+}
+
+message GetSignInPolicyRequest {}
+
+message UpdateSignInPolicyRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional bool passwordEnabled = 1 [(aster.common.v1.member) = { required: 1 }];
+    optional SignInPolicy.JoinModeKind joinMode = 2 [(aster.common.v1.member) = { required: 2 }];
+    optional int64 sessionHours = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minimum\":1,\"maximum\":720}" }];
+    optional int64 expectedRevision = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"minimum\":0}" }];
+    optional bool ssoRequired = 5 [(aster.common.v1.member) = { required: 5 }];
+    repeated aster.common.v1.Id emergencyMemberIds = 6 [(aster.common.v1.member) = { required: 6 rules: "{\"maxItems\":100,\"uniqueItems\":true}" }];
+    optional int64 tokenMaxDays = 7 [(aster.common.v1.member) = { required: 7 nullable: true rules: "{\"minimum\":1,\"maximum\":365}" }];
+  }
+
+  optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
+  BodyValue body = 2;
+}
+
+message RequestVerificationCodeRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    enum PurposeKind {
+      PURPOSE_UNSPECIFIED = 0;
+      PURPOSE_SIGN_IN = 1 [(aster.common.v1.spelling) = "sign_in"];
+      PURPOSE_RESET_PASSWORD = 2 [(aster.common.v1.spelling) = "reset_password"];
+      PURPOSE_ADD_CONTACT = 3 [(aster.common.v1.spelling) = "add_contact"];
+      PURPOSE_REGISTER = 4 [(aster.common.v1.spelling) = "register"];
+      PURPOSE_EMERGENCY = 5 [(aster.common.v1.spelling) = "emergency"];
+    }
+
+    optional PurposeKind purpose = 1 [(aster.common.v1.member) = { required: 1 }];
+    optional string kind = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"const\":\"email\"}" }];
+    optional string target = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minLength\":3,\"maxLength\":254}" }];
+  }
+
+  optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER description: "Current CSRF token returned by GET /open/v1/account/session. Required for add_contact and emergency." } rules: "{\"minLength\":1}" }];
+  BodyValue body = 2;
+}
+
+message CreateAccountSessionByCodeRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string challengeId = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
+    optional string code = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"pattern\":\"^[0-9]{6}$\"}" }];
+  }
+
+  BodyValue body = 1;
+}
+
+message ResetAccountPasswordRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string challengeId = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
+    optional string code = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"pattern\":\"^[0-9]{6}$\"}" }];
+    optional string newPassword = 3 [(aster.common.v1.member) = { required: 3 alias: "NewMemberPassword" }];
+  }
+
+  BodyValue body = 1;
+}
+
+message ListAccountContactsRequest {}
+
+message ListAccountContactsReply {
+  repeated AccountContact items = 1 [(aster.common.v1.member) = { required: 1 }];
+}
+
+message AddAccountContactRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string challengeId = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
+    optional string code = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"pattern\":\"^[0-9]{6}$\"}" }];
+  }
+
+  optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "AccountSessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/account/session." } rules: "{\"minLength\":1}" }];
+  BodyValue body = 2;
+}
+
+message DeleteAccountContactRequest {
+  optional AccountContact.KindKind kind = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } }];
+  optional string value = 2 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"minLength\":1,\"maxLength\":254}" }];
+  optional string xCSRFToken = 3 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "AccountSessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/account/session." } rules: "{\"minLength\":1}" }];
+}
+
+message InspectAccountInvitationRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string token = 1 [(aster.common.v1.member) = { required: 1 description: "The fragment of the link in the mail." rules: "{\"minLength\":1,\"maxLength\":256}" }];
+  }
+
+  BodyValue body = 1;
+}
+
+message ListAccountInvitationsRequest {}
+
+message ListAccountInvitationsReply {
+  repeated AccountInvitation items = 1 [(aster.common.v1.member) = { required: 1 }];
+}
+
+message AcceptAccountInvitationRequest {
+  optional string invitationId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"format\":\"uuid\"}" }];
+  optional string xCSRFToken = 2 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "AccountSessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/account/session." } rules: "{\"minLength\":1}" }];
+}
+
+message DeclineAccountInvitationRequest {
+  optional string invitationId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"format\":\"uuid\"}" }];
+  optional string xCSRFToken = 2 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "AccountSessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/account/session." } rules: "{\"minLength\":1}" }];
+}
+
+message GetAccountSignInOptionsRequest {}
+
+message GetAccountSignInOptionsReply {
+  optional bool password = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional bool code = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional bool registration = 3 [(aster.common.v1.member) = { required: 3 description: "False also hides the form from invited people. Their invitation page can still offer it." }];
+}
+
+message CreateAccountOrganizationRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string name = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":1,\"maxLength\":120}" }];
+    optional string slug = 2 [(aster.common.v1.member) = { required: 2 description: "The subdomain of the organization." rules: "{\"pattern\":\"^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$\"}" }];
+  }
+
+  optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "AccountSessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/account/session." } rules: "{\"minLength\":1}" }];
+  BodyValue body = 2;
+}
+
+message CreateAccountOrganizationReply {
+  optional string tenantId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string memberId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string slug = 3 [(aster.common.v1.member) = { required: 3 }];
+}
+
+message RegisterAccountRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string challengeId = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"uuid\"}" }];
+    optional string code = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"pattern\":\"^[0-9]{6}$\"}" }];
+    optional string name = 3 [(aster.common.v1.member) = { required: 3 description: "Name of the person." rules: "{\"minLength\":1,\"maxLength\":120}" }];
+    optional string password = 4 [(aster.common.v1.member) = { alias: "NewMemberPassword" description: "Omit to sign in with verification codes." }];
+  }
+
+  BodyValue body = 1;
+}
+
+message GetPlatformSettingsRequest {}
+
+message UpdatePlatformSettingsRequest {
+  optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "AccountSessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/account/session." } rules: "{\"minLength\":1}" }];
+  PlatformSettings body = 2;
+}
+
+message ListTenantDomainsRequest {}
+
+message ListTenantDomainsReply {
+  repeated TenantDomain items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":20}" }];
+}
+
+message CreateTenantDomainRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string domain = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":3,\"maxLength\":253}" }];
+  }
+
+  optional string xCSRFToken = 1 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
+  BodyValue body = 2;
+}
+
+message VerifyTenantDomainRequest {
+  optional string domain = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"minLength\":3,\"maxLength\":253}" }];
+  optional string xCSRFToken = 2 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
+}
+
+message DeleteTenantDomainRequest {
+  optional string domain = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"minLength\":3,\"maxLength\":253}" }];
+  optional string xCSRFToken = 2 [json_name = "X-CSRF-Token", (aster.common.v1.member) = { parameter: { location: HEADER reference: "SessionCSRF" required: true description: "Current CSRF token returned by GET /open/v1/auth/session for the same browser session." } rules: "{\"minLength\":1}" }];
 }

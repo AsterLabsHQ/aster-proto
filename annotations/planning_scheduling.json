@@ -459,7 +459,7 @@
       "Records"
     ],
     "summary": "Preview dependency-based workday scheduling for a plan",
-    "description": "Requires an active tenant administrator who directly administers this project. Calculates a whole plan, an activity change, or node coverage under current affected record and node permissions. The current calendar, input and authorized graph bind the preview hash.",
+    "description": "Calculates a whole plan, an activity change, or node coverage under current affected record and node permissions. The current calendar, input and authorized graph bind the preview hash. An active tenant administrator who directly administers this project can use every form. Any other project editor can use change only. Their preview covers the activities and links that they can see, as if nothing else existed, and it does not follow links to other projects. It returns 403 record_action_forbidden with the name of the activity if the change would move one that they may not edit.",
     "security": [
       {
         "bearerAuth": []
@@ -497,7 +497,7 @@
       "Records"
     ],
     "summary": "Apply a reviewed workday schedule atomically",
-    "description": "Requires an active tenant administrator who directly administers this project. Recomputes the preview under tenant and project locks and rechecks affected record and node permissions. The dates, events and actor-owned undo receipt commit together.",
+    "description": "Recomputes the preview under tenant and project locks and rechecks affected record and node permissions. The caller needs the same authority as for the preview. The dates, events and actor-owned undo receipt commit together.",
     "security": [
       {
         "bearerAuth": []
@@ -535,7 +535,7 @@
       "Records"
     ],
     "summary": "Undo one previously applied plan schedule",
-    "description": "The original actor must remain an active tenant administrator and a direct project administrator. Restores the retained changes only while they still match the live schedule constraints. A successful retry returns the stored result after the current authorization checks.",
+    "description": "Only the original actor can undo. They need the authority that the same change would need now: tenant and direct project administration, or for a change to one activity also project editing with update access to every restored activity. Restores the retained changes only while they still match the live schedule constraints. A successful retry returns the stored result after the current authorization checks.",
     "security": [
       {
         "bearerAuth": []

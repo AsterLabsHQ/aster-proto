@@ -67,6 +67,21 @@ const RecordRollups_ItemsItemValue_OPERATION_STATUS_COUNTS = v1.RecordRollups_It
 var RecordRollups_ItemsItemValue_OperationKind_name = v1.RecordRollups_ItemsItemValue_OperationKind_name
 var RecordRollups_ItemsItemValue_OperationKind_value = v1.RecordRollups_ItemsItemValue_OperationKind_value
 
+type RecordForm_LifecycleActionKind = v1.RecordForm_LifecycleActionKind
+
+const RecordForm_LIFECYCLE_ACTION_UNSPECIFIED = v1.RecordForm_LIFECYCLE_ACTION_UNSPECIFIED
+const RecordForm_LIFECYCLE_ACTION_ARCHIVE = v1.RecordForm_LIFECYCLE_ACTION_ARCHIVE
+const RecordForm_LIFECYCLE_ACTION_UNARCHIVE = v1.RecordForm_LIFECYCLE_ACTION_UNARCHIVE
+const RecordForm_LIFECYCLE_ACTION_DELETE = v1.RecordForm_LIFECYCLE_ACTION_DELETE
+const RecordForm_LIFECYCLE_ACTION_CHANGE_TYPE = v1.RecordForm_LIFECYCLE_ACTION_CHANGE_TYPE
+const RecordForm_LIFECYCLE_ACTION_TERMINATE = v1.RecordForm_LIFECYCLE_ACTION_TERMINATE
+const RecordForm_LIFECYCLE_ACTION_RESUME = v1.RecordForm_LIFECYCLE_ACTION_RESUME
+const RecordForm_LIFECYCLE_ACTION_FREEZE = v1.RecordForm_LIFECYCLE_ACTION_FREEZE
+const RecordForm_LIFECYCLE_ACTION_UNFREEZE = v1.RecordForm_LIFECYCLE_ACTION_UNFREEZE
+
+var RecordForm_LifecycleActionKind_name = v1.RecordForm_LifecycleActionKind_name
+var RecordForm_LifecycleActionKind_value = v1.RecordForm_LifecycleActionKind_value
+
 type RecordForm_ContextKind = v1.RecordForm_ContextKind
 
 const RecordForm_CONTEXT_UNSPECIFIED = v1.RecordForm_CONTEXT_UNSPECIFIED
@@ -189,6 +204,16 @@ const FileUpload_STATE_DISCARDED = v1.FileUpload_STATE_DISCARDED
 
 var FileUpload_StateKind_name = v1.FileUpload_StateKind_name
 var FileUpload_StateKind_value = v1.FileUpload_StateKind_value
+
+type RecordBatchFieldError_PropertyKind = v1.RecordBatchFieldError_PropertyKind
+
+const RecordBatchFieldError_PROPERTY_UNSPECIFIED = v1.RecordBatchFieldError_PROPERTY_UNSPECIFIED
+const RecordBatchFieldError_PROPERTY_TITLE = v1.RecordBatchFieldError_PROPERTY_TITLE
+const RecordBatchFieldError_PROPERTY_ASSIGNEES = v1.RecordBatchFieldError_PROPERTY_ASSIGNEES
+const RecordBatchFieldError_PROPERTY_SCHEDULE = v1.RecordBatchFieldError_PROPERTY_SCHEDULE
+
+var RecordBatchFieldError_PropertyKind_name = v1.RecordBatchFieldError_PropertyKind_name
+var RecordBatchFieldError_PropertyKind_value = v1.RecordBatchFieldError_PropertyKind_value
 
 type RecordExportInput_FormatKind = v1.RecordExportInput_FormatKind
 
@@ -345,8 +370,10 @@ type FileCompletionInput = v1.FileCompletionInput
 type WorkItemAttachmentDownload = v1.WorkItemAttachmentDownload
 type FileSignedRequest = v1.FileSignedRequest
 type RecordBatchUpdateInput = v1.RecordBatchUpdateInput
+type RecordBatchUpdateItem = v1.RecordBatchUpdateItem
 type WorkItemBatchItem = v1.WorkItemBatchItem
 type WorkItemBatchResult = v1.WorkItemBatchResult
+type RecordBatchFieldError = v1.RecordBatchFieldError
 type RecordBatchUpdatePreview = v1.RecordBatchUpdatePreview
 type RecordExportInput = v1.RecordExportInput
 type RecordQueryInput = v1.RecordQueryInput
@@ -935,6 +962,760 @@ func (CrossSpaceCandidateField_KindKind) EnumDescriptor() ([]byte, []int) {
 	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{26, 0}
 }
 
+type MyWorkPage_ReasonsItemValue_KindKind int32
+
+const (
+	MyWorkPage_ReasonsItemValue_KIND_UNSPECIFIED MyWorkPage_ReasonsItemValue_KindKind = 0
+	MyWorkPage_ReasonsItemValue_KIND_ASSIGNEE    MyWorkPage_ReasonsItemValue_KindKind = 1
+	MyWorkPage_ReasonsItemValue_KIND_NODE        MyWorkPage_ReasonsItemValue_KindKind = 2
+)
+
+// Enum value maps for MyWorkPage_ReasonsItemValue_KindKind.
+var (
+	MyWorkPage_ReasonsItemValue_KindKind_name = map[int32]string{
+		0: "KIND_UNSPECIFIED",
+		1: "KIND_ASSIGNEE",
+		2: "KIND_NODE",
+	}
+	MyWorkPage_ReasonsItemValue_KindKind_value = map[string]int32{
+		"KIND_UNSPECIFIED": 0,
+		"KIND_ASSIGNEE":    1,
+		"KIND_NODE":        2,
+	}
+)
+
+func (x MyWorkPage_ReasonsItemValue_KindKind) Enum() *MyWorkPage_ReasonsItemValue_KindKind {
+	p := new(MyWorkPage_ReasonsItemValue_KindKind)
+	*p = x
+	return p
+}
+
+func (x MyWorkPage_ReasonsItemValue_KindKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (MyWorkPage_ReasonsItemValue_KindKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_workitem_v1_models_proto_enumTypes[10].Descriptor()
+}
+
+func (MyWorkPage_ReasonsItemValue_KindKind) Type() protoreflect.EnumType {
+	return &file_business_workitem_v1_models_proto_enumTypes[10]
+}
+
+func (x MyWorkPage_ReasonsItemValue_KindKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use MyWorkPage_ReasonsItemValue_KindKind.Descriptor instead.
+func (MyWorkPage_ReasonsItemValue_KindKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{27, 0, 0}
+}
+
+type MyWorkPage_ItemsItemValue_StatusCategoryKind int32
+
+const (
+	MyWorkPage_ItemsItemValue_STATUS_CATEGORY_UNSPECIFIED MyWorkPage_ItemsItemValue_StatusCategoryKind = 0
+	MyWorkPage_ItemsItemValue_STATUS_CATEGORY_TODO        MyWorkPage_ItemsItemValue_StatusCategoryKind = 1
+	MyWorkPage_ItemsItemValue_STATUS_CATEGORY_IN_PROGRESS MyWorkPage_ItemsItemValue_StatusCategoryKind = 2
+	MyWorkPage_ItemsItemValue_STATUS_CATEGORY_DONE        MyWorkPage_ItemsItemValue_StatusCategoryKind = 3
+)
+
+// Enum value maps for MyWorkPage_ItemsItemValue_StatusCategoryKind.
+var (
+	MyWorkPage_ItemsItemValue_StatusCategoryKind_name = map[int32]string{
+		0: "STATUS_CATEGORY_UNSPECIFIED",
+		1: "STATUS_CATEGORY_TODO",
+		2: "STATUS_CATEGORY_IN_PROGRESS",
+		3: "STATUS_CATEGORY_DONE",
+	}
+	MyWorkPage_ItemsItemValue_StatusCategoryKind_value = map[string]int32{
+		"STATUS_CATEGORY_UNSPECIFIED": 0,
+		"STATUS_CATEGORY_TODO":        1,
+		"STATUS_CATEGORY_IN_PROGRESS": 2,
+		"STATUS_CATEGORY_DONE":        3,
+	}
+)
+
+func (x MyWorkPage_ItemsItemValue_StatusCategoryKind) Enum() *MyWorkPage_ItemsItemValue_StatusCategoryKind {
+	p := new(MyWorkPage_ItemsItemValue_StatusCategoryKind)
+	*p = x
+	return p
+}
+
+func (x MyWorkPage_ItemsItemValue_StatusCategoryKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (MyWorkPage_ItemsItemValue_StatusCategoryKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_workitem_v1_models_proto_enumTypes[11].Descriptor()
+}
+
+func (MyWorkPage_ItemsItemValue_StatusCategoryKind) Type() protoreflect.EnumType {
+	return &file_business_workitem_v1_models_proto_enumTypes[11]
+}
+
+func (x MyWorkPage_ItemsItemValue_StatusCategoryKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use MyWorkPage_ItemsItemValue_StatusCategoryKind.Descriptor instead.
+func (MyWorkPage_ItemsItemValue_StatusCategoryKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{27, 2, 0}
+}
+
+type MyWorkPage_ItemsItemValue_StatusColorKind int32
+
+const (
+	MyWorkPage_ItemsItemValue_STATUS_COLOR_UNSPECIFIED MyWorkPage_ItemsItemValue_StatusColorKind = 0
+	MyWorkPage_ItemsItemValue_STATUS_COLOR_GRAY        MyWorkPage_ItemsItemValue_StatusColorKind = 1
+	MyWorkPage_ItemsItemValue_STATUS_COLOR_RED         MyWorkPage_ItemsItemValue_StatusColorKind = 2
+	MyWorkPage_ItemsItemValue_STATUS_COLOR_ORANGE      MyWorkPage_ItemsItemValue_StatusColorKind = 3
+	MyWorkPage_ItemsItemValue_STATUS_COLOR_YELLOW      MyWorkPage_ItemsItemValue_StatusColorKind = 4
+	MyWorkPage_ItemsItemValue_STATUS_COLOR_GREEN       MyWorkPage_ItemsItemValue_StatusColorKind = 5
+	MyWorkPage_ItemsItemValue_STATUS_COLOR_TEAL        MyWorkPage_ItemsItemValue_StatusColorKind = 6
+	MyWorkPage_ItemsItemValue_STATUS_COLOR_BLUE        MyWorkPage_ItemsItemValue_StatusColorKind = 7
+	MyWorkPage_ItemsItemValue_STATUS_COLOR_PURPLE      MyWorkPage_ItemsItemValue_StatusColorKind = 8
+	MyWorkPage_ItemsItemValue_STATUS_COLOR_PINK        MyWorkPage_ItemsItemValue_StatusColorKind = 9
+	MyWorkPage_ItemsItemValue_STATUS_COLOR_BROWN       MyWorkPage_ItemsItemValue_StatusColorKind = 10
+)
+
+// Enum value maps for MyWorkPage_ItemsItemValue_StatusColorKind.
+var (
+	MyWorkPage_ItemsItemValue_StatusColorKind_name = map[int32]string{
+		0:  "STATUS_COLOR_UNSPECIFIED",
+		1:  "STATUS_COLOR_GRAY",
+		2:  "STATUS_COLOR_RED",
+		3:  "STATUS_COLOR_ORANGE",
+		4:  "STATUS_COLOR_YELLOW",
+		5:  "STATUS_COLOR_GREEN",
+		6:  "STATUS_COLOR_TEAL",
+		7:  "STATUS_COLOR_BLUE",
+		8:  "STATUS_COLOR_PURPLE",
+		9:  "STATUS_COLOR_PINK",
+		10: "STATUS_COLOR_BROWN",
+	}
+	MyWorkPage_ItemsItemValue_StatusColorKind_value = map[string]int32{
+		"STATUS_COLOR_UNSPECIFIED": 0,
+		"STATUS_COLOR_GRAY":        1,
+		"STATUS_COLOR_RED":         2,
+		"STATUS_COLOR_ORANGE":      3,
+		"STATUS_COLOR_YELLOW":      4,
+		"STATUS_COLOR_GREEN":       5,
+		"STATUS_COLOR_TEAL":        6,
+		"STATUS_COLOR_BLUE":        7,
+		"STATUS_COLOR_PURPLE":      8,
+		"STATUS_COLOR_PINK":        9,
+		"STATUS_COLOR_BROWN":       10,
+	}
+)
+
+func (x MyWorkPage_ItemsItemValue_StatusColorKind) Enum() *MyWorkPage_ItemsItemValue_StatusColorKind {
+	p := new(MyWorkPage_ItemsItemValue_StatusColorKind)
+	*p = x
+	return p
+}
+
+func (x MyWorkPage_ItemsItemValue_StatusColorKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (MyWorkPage_ItemsItemValue_StatusColorKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_workitem_v1_models_proto_enumTypes[12].Descriptor()
+}
+
+func (MyWorkPage_ItemsItemValue_StatusColorKind) Type() protoreflect.EnumType {
+	return &file_business_workitem_v1_models_proto_enumTypes[12]
+}
+
+func (x MyWorkPage_ItemsItemValue_StatusColorKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use MyWorkPage_ItemsItemValue_StatusColorKind.Descriptor instead.
+func (MyWorkPage_ItemsItemValue_StatusColorKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{27, 2, 1}
+}
+
+type RecordBatchInput_ActionKind int32
+
+const (
+	RecordBatchInput_ACTION_UNSPECIFIED RecordBatchInput_ActionKind = 0
+	RecordBatchInput_ACTION_UPDATE      RecordBatchInput_ActionKind = 1
+	RecordBatchInput_ACTION_TRANSITION  RecordBatchInput_ActionKind = 2
+	RecordBatchInput_ACTION_ARCHIVE     RecordBatchInput_ActionKind = 3
+	RecordBatchInput_ACTION_DELETE      RecordBatchInput_ActionKind = 4
+)
+
+// Enum value maps for RecordBatchInput_ActionKind.
+var (
+	RecordBatchInput_ActionKind_name = map[int32]string{
+		0: "ACTION_UNSPECIFIED",
+		1: "ACTION_UPDATE",
+		2: "ACTION_TRANSITION",
+		3: "ACTION_ARCHIVE",
+		4: "ACTION_DELETE",
+	}
+	RecordBatchInput_ActionKind_value = map[string]int32{
+		"ACTION_UNSPECIFIED": 0,
+		"ACTION_UPDATE":      1,
+		"ACTION_TRANSITION":  2,
+		"ACTION_ARCHIVE":     3,
+		"ACTION_DELETE":      4,
+	}
+)
+
+func (x RecordBatchInput_ActionKind) Enum() *RecordBatchInput_ActionKind {
+	p := new(RecordBatchInput_ActionKind)
+	*p = x
+	return p
+}
+
+func (x RecordBatchInput_ActionKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RecordBatchInput_ActionKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_workitem_v1_models_proto_enumTypes[13].Descriptor()
+}
+
+func (RecordBatchInput_ActionKind) Type() protoreflect.EnumType {
+	return &file_business_workitem_v1_models_proto_enumTypes[13]
+}
+
+func (x RecordBatchInput_ActionKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RecordBatchInput_ActionKind.Descriptor instead.
+func (RecordBatchInput_ActionKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{37, 0}
+}
+
+type RecordBatch_ActionKind int32
+
+const (
+	RecordBatch_ACTION_UNSPECIFIED RecordBatch_ActionKind = 0
+	RecordBatch_ACTION_UPDATE      RecordBatch_ActionKind = 1
+	RecordBatch_ACTION_TRANSITION  RecordBatch_ActionKind = 2
+	RecordBatch_ACTION_ARCHIVE     RecordBatch_ActionKind = 3
+	RecordBatch_ACTION_DELETE      RecordBatch_ActionKind = 4
+)
+
+// Enum value maps for RecordBatch_ActionKind.
+var (
+	RecordBatch_ActionKind_name = map[int32]string{
+		0: "ACTION_UNSPECIFIED",
+		1: "ACTION_UPDATE",
+		2: "ACTION_TRANSITION",
+		3: "ACTION_ARCHIVE",
+		4: "ACTION_DELETE",
+	}
+	RecordBatch_ActionKind_value = map[string]int32{
+		"ACTION_UNSPECIFIED": 0,
+		"ACTION_UPDATE":      1,
+		"ACTION_TRANSITION":  2,
+		"ACTION_ARCHIVE":     3,
+		"ACTION_DELETE":      4,
+	}
+)
+
+func (x RecordBatch_ActionKind) Enum() *RecordBatch_ActionKind {
+	p := new(RecordBatch_ActionKind)
+	*p = x
+	return p
+}
+
+func (x RecordBatch_ActionKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RecordBatch_ActionKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_workitem_v1_models_proto_enumTypes[14].Descriptor()
+}
+
+func (RecordBatch_ActionKind) Type() protoreflect.EnumType {
+	return &file_business_workitem_v1_models_proto_enumTypes[14]
+}
+
+func (x RecordBatch_ActionKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RecordBatch_ActionKind.Descriptor instead.
+func (RecordBatch_ActionKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{38, 0}
+}
+
+type RecordBatch_StatusKind int32
+
+const (
+	RecordBatch_STATUS_UNSPECIFIED RecordBatch_StatusKind = 0
+	RecordBatch_STATUS_QUEUED      RecordBatch_StatusKind = 1
+	RecordBatch_STATUS_RUNNING     RecordBatch_StatusKind = 2
+	RecordBatch_STATUS_COMPLETED   RecordBatch_StatusKind = 3
+	RecordBatch_STATUS_FAILED      RecordBatch_StatusKind = 4
+	RecordBatch_STATUS_CANCELED    RecordBatch_StatusKind = 5
+)
+
+// Enum value maps for RecordBatch_StatusKind.
+var (
+	RecordBatch_StatusKind_name = map[int32]string{
+		0: "STATUS_UNSPECIFIED",
+		1: "STATUS_QUEUED",
+		2: "STATUS_RUNNING",
+		3: "STATUS_COMPLETED",
+		4: "STATUS_FAILED",
+		5: "STATUS_CANCELED",
+	}
+	RecordBatch_StatusKind_value = map[string]int32{
+		"STATUS_UNSPECIFIED": 0,
+		"STATUS_QUEUED":      1,
+		"STATUS_RUNNING":     2,
+		"STATUS_COMPLETED":   3,
+		"STATUS_FAILED":      4,
+		"STATUS_CANCELED":    5,
+	}
+)
+
+func (x RecordBatch_StatusKind) Enum() *RecordBatch_StatusKind {
+	p := new(RecordBatch_StatusKind)
+	*p = x
+	return p
+}
+
+func (x RecordBatch_StatusKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RecordBatch_StatusKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_workitem_v1_models_proto_enumTypes[15].Descriptor()
+}
+
+func (RecordBatch_StatusKind) Type() protoreflect.EnumType {
+	return &file_business_workitem_v1_models_proto_enumTypes[15]
+}
+
+func (x RecordBatch_StatusKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RecordBatch_StatusKind.Descriptor instead.
+func (RecordBatch_StatusKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{38, 1}
+}
+
+type RecordExport_StatusKind int32
+
+const (
+	RecordExport_STATUS_UNSPECIFIED RecordExport_StatusKind = 0
+	RecordExport_STATUS_QUEUED      RecordExport_StatusKind = 1
+	RecordExport_STATUS_RUNNING     RecordExport_StatusKind = 2
+	RecordExport_STATUS_READY       RecordExport_StatusKind = 3
+	RecordExport_STATUS_FAILED      RecordExport_StatusKind = 4
+	RecordExport_STATUS_CANCELED    RecordExport_StatusKind = 5
+)
+
+// Enum value maps for RecordExport_StatusKind.
+var (
+	RecordExport_StatusKind_name = map[int32]string{
+		0: "STATUS_UNSPECIFIED",
+		1: "STATUS_QUEUED",
+		2: "STATUS_RUNNING",
+		3: "STATUS_READY",
+		4: "STATUS_FAILED",
+		5: "STATUS_CANCELED",
+	}
+	RecordExport_StatusKind_value = map[string]int32{
+		"STATUS_UNSPECIFIED": 0,
+		"STATUS_QUEUED":      1,
+		"STATUS_RUNNING":     2,
+		"STATUS_READY":       3,
+		"STATUS_FAILED":      4,
+		"STATUS_CANCELED":    5,
+	}
+)
+
+func (x RecordExport_StatusKind) Enum() *RecordExport_StatusKind {
+	p := new(RecordExport_StatusKind)
+	*p = x
+	return p
+}
+
+func (x RecordExport_StatusKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RecordExport_StatusKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_workitem_v1_models_proto_enumTypes[16].Descriptor()
+}
+
+func (RecordExport_StatusKind) Type() protoreflect.EnumType {
+	return &file_business_workitem_v1_models_proto_enumTypes[16]
+}
+
+func (x RecordExport_StatusKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RecordExport_StatusKind.Descriptor instead.
+func (RecordExport_StatusKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{42, 0}
+}
+
+type RecordExport_FormatKind int32
+
+const (
+	RecordExport_FORMAT_UNSPECIFIED RecordExport_FormatKind = 0
+	RecordExport_FORMAT_CSV         RecordExport_FormatKind = 1
+	RecordExport_FORMAT_XLSX        RecordExport_FormatKind = 2
+)
+
+// Enum value maps for RecordExport_FormatKind.
+var (
+	RecordExport_FormatKind_name = map[int32]string{
+		0: "FORMAT_UNSPECIFIED",
+		1: "FORMAT_CSV",
+		2: "FORMAT_XLSX",
+	}
+	RecordExport_FormatKind_value = map[string]int32{
+		"FORMAT_UNSPECIFIED": 0,
+		"FORMAT_CSV":         1,
+		"FORMAT_XLSX":        2,
+	}
+)
+
+func (x RecordExport_FormatKind) Enum() *RecordExport_FormatKind {
+	p := new(RecordExport_FormatKind)
+	*p = x
+	return p
+}
+
+func (x RecordExport_FormatKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RecordExport_FormatKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_workitem_v1_models_proto_enumTypes[17].Descriptor()
+}
+
+func (RecordExport_FormatKind) Type() protoreflect.EnumType {
+	return &file_business_workitem_v1_models_proto_enumTypes[17]
+}
+
+func (x RecordExport_FormatKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RecordExport_FormatKind.Descriptor instead.
+func (RecordExport_FormatKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{42, 1}
+}
+
+type RecordGroupBy_PropertyKind int32
+
+const (
+	RecordGroupBy_PROPERTY_UNSPECIFIED RecordGroupBy_PropertyKind = 0
+	RecordGroupBy_PROPERTY_STATUS      RecordGroupBy_PropertyKind = 1
+	RecordGroupBy_PROPERTY_TYPE        RecordGroupBy_PropertyKind = 2
+	RecordGroupBy_PROPERTY_ASSIGNEE    RecordGroupBy_PropertyKind = 3
+)
+
+// Enum value maps for RecordGroupBy_PropertyKind.
+var (
+	RecordGroupBy_PropertyKind_name = map[int32]string{
+		0: "PROPERTY_UNSPECIFIED",
+		1: "PROPERTY_STATUS",
+		2: "PROPERTY_TYPE",
+		3: "PROPERTY_ASSIGNEE",
+	}
+	RecordGroupBy_PropertyKind_value = map[string]int32{
+		"PROPERTY_UNSPECIFIED": 0,
+		"PROPERTY_STATUS":      1,
+		"PROPERTY_TYPE":        2,
+		"PROPERTY_ASSIGNEE":    3,
+	}
+)
+
+func (x RecordGroupBy_PropertyKind) Enum() *RecordGroupBy_PropertyKind {
+	p := new(RecordGroupBy_PropertyKind)
+	*p = x
+	return p
+}
+
+func (x RecordGroupBy_PropertyKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RecordGroupBy_PropertyKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_workitem_v1_models_proto_enumTypes[18].Descriptor()
+}
+
+func (RecordGroupBy_PropertyKind) Type() protoreflect.EnumType {
+	return &file_business_workitem_v1_models_proto_enumTypes[18]
+}
+
+func (x RecordGroupBy_PropertyKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RecordGroupBy_PropertyKind.Descriptor instead.
+func (RecordGroupBy_PropertyKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{46, 0}
+}
+
+type RecordGroup_StatusCategoryKind int32
+
+const (
+	RecordGroup_STATUS_CATEGORY_UNSPECIFIED RecordGroup_StatusCategoryKind = 0
+	RecordGroup_STATUS_CATEGORY_TODO        RecordGroup_StatusCategoryKind = 1
+	RecordGroup_STATUS_CATEGORY_IN_PROGRESS RecordGroup_StatusCategoryKind = 2
+	RecordGroup_STATUS_CATEGORY_DONE        RecordGroup_StatusCategoryKind = 3
+)
+
+// Enum value maps for RecordGroup_StatusCategoryKind.
+var (
+	RecordGroup_StatusCategoryKind_name = map[int32]string{
+		0: "STATUS_CATEGORY_UNSPECIFIED",
+		1: "STATUS_CATEGORY_TODO",
+		2: "STATUS_CATEGORY_IN_PROGRESS",
+		3: "STATUS_CATEGORY_DONE",
+	}
+	RecordGroup_StatusCategoryKind_value = map[string]int32{
+		"STATUS_CATEGORY_UNSPECIFIED": 0,
+		"STATUS_CATEGORY_TODO":        1,
+		"STATUS_CATEGORY_IN_PROGRESS": 2,
+		"STATUS_CATEGORY_DONE":        3,
+	}
+)
+
+func (x RecordGroup_StatusCategoryKind) Enum() *RecordGroup_StatusCategoryKind {
+	p := new(RecordGroup_StatusCategoryKind)
+	*p = x
+	return p
+}
+
+func (x RecordGroup_StatusCategoryKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RecordGroup_StatusCategoryKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_workitem_v1_models_proto_enumTypes[19].Descriptor()
+}
+
+func (RecordGroup_StatusCategoryKind) Type() protoreflect.EnumType {
+	return &file_business_workitem_v1_models_proto_enumTypes[19]
+}
+
+func (x RecordGroup_StatusCategoryKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RecordGroup_StatusCategoryKind.Descriptor instead.
+func (RecordGroup_StatusCategoryKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{48, 0}
+}
+
+type RecordGroup_StatusColorKind int32
+
+const (
+	RecordGroup_STATUS_COLOR_UNSPECIFIED RecordGroup_StatusColorKind = 0
+	RecordGroup_STATUS_COLOR_GRAY        RecordGroup_StatusColorKind = 1
+	RecordGroup_STATUS_COLOR_RED         RecordGroup_StatusColorKind = 2
+	RecordGroup_STATUS_COLOR_ORANGE      RecordGroup_StatusColorKind = 3
+	RecordGroup_STATUS_COLOR_YELLOW      RecordGroup_StatusColorKind = 4
+	RecordGroup_STATUS_COLOR_GREEN       RecordGroup_StatusColorKind = 5
+	RecordGroup_STATUS_COLOR_TEAL        RecordGroup_StatusColorKind = 6
+	RecordGroup_STATUS_COLOR_BLUE        RecordGroup_StatusColorKind = 7
+	RecordGroup_STATUS_COLOR_PURPLE      RecordGroup_StatusColorKind = 8
+	RecordGroup_STATUS_COLOR_PINK        RecordGroup_StatusColorKind = 9
+	RecordGroup_STATUS_COLOR_BROWN       RecordGroup_StatusColorKind = 10
+)
+
+// Enum value maps for RecordGroup_StatusColorKind.
+var (
+	RecordGroup_StatusColorKind_name = map[int32]string{
+		0:  "STATUS_COLOR_UNSPECIFIED",
+		1:  "STATUS_COLOR_GRAY",
+		2:  "STATUS_COLOR_RED",
+		3:  "STATUS_COLOR_ORANGE",
+		4:  "STATUS_COLOR_YELLOW",
+		5:  "STATUS_COLOR_GREEN",
+		6:  "STATUS_COLOR_TEAL",
+		7:  "STATUS_COLOR_BLUE",
+		8:  "STATUS_COLOR_PURPLE",
+		9:  "STATUS_COLOR_PINK",
+		10: "STATUS_COLOR_BROWN",
+	}
+	RecordGroup_StatusColorKind_value = map[string]int32{
+		"STATUS_COLOR_UNSPECIFIED": 0,
+		"STATUS_COLOR_GRAY":        1,
+		"STATUS_COLOR_RED":         2,
+		"STATUS_COLOR_ORANGE":      3,
+		"STATUS_COLOR_YELLOW":      4,
+		"STATUS_COLOR_GREEN":       5,
+		"STATUS_COLOR_TEAL":        6,
+		"STATUS_COLOR_BLUE":        7,
+		"STATUS_COLOR_PURPLE":      8,
+		"STATUS_COLOR_PINK":        9,
+		"STATUS_COLOR_BROWN":       10,
+	}
+)
+
+func (x RecordGroup_StatusColorKind) Enum() *RecordGroup_StatusColorKind {
+	p := new(RecordGroup_StatusColorKind)
+	*p = x
+	return p
+}
+
+func (x RecordGroup_StatusColorKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RecordGroup_StatusColorKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_workitem_v1_models_proto_enumTypes[20].Descriptor()
+}
+
+func (RecordGroup_StatusColorKind) Type() protoreflect.EnumType {
+	return &file_business_workitem_v1_models_proto_enumTypes[20]
+}
+
+func (x RecordGroup_StatusColorKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RecordGroup_StatusColorKind.Descriptor instead.
+func (RecordGroup_StatusColorKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{48, 1}
+}
+
+type RecordCapabilityItem_ActionKind int32
+
+const (
+	RecordCapabilityItem_ACTION_UNSPECIFIED  RecordCapabilityItem_ActionKind = 0
+	RecordCapabilityItem_ACTION_UPDATE       RecordCapabilityItem_ActionKind = 1
+	RecordCapabilityItem_ACTION_BATCH_UPDATE RecordCapabilityItem_ActionKind = 2
+	RecordCapabilityItem_ACTION_TRANSITION   RecordCapabilityItem_ActionKind = 3
+	RecordCapabilityItem_ACTION_ARCHIVE      RecordCapabilityItem_ActionKind = 4
+	RecordCapabilityItem_ACTION_DELETE       RecordCapabilityItem_ActionKind = 5
+	RecordCapabilityItem_ACTION_EXPORT       RecordCapabilityItem_ActionKind = 6
+	RecordCapabilityItem_ACTION_UNARCHIVE    RecordCapabilityItem_ActionKind = 7
+	RecordCapabilityItem_ACTION_CHANGE_TYPE  RecordCapabilityItem_ActionKind = 8
+	RecordCapabilityItem_ACTION_TERMINATE    RecordCapabilityItem_ActionKind = 9
+	RecordCapabilityItem_ACTION_RESUME       RecordCapabilityItem_ActionKind = 10
+	RecordCapabilityItem_ACTION_FREEZE       RecordCapabilityItem_ActionKind = 11
+	RecordCapabilityItem_ACTION_UNFREEZE     RecordCapabilityItem_ActionKind = 12
+)
+
+// Enum value maps for RecordCapabilityItem_ActionKind.
+var (
+	RecordCapabilityItem_ActionKind_name = map[int32]string{
+		0:  "ACTION_UNSPECIFIED",
+		1:  "ACTION_UPDATE",
+		2:  "ACTION_BATCH_UPDATE",
+		3:  "ACTION_TRANSITION",
+		4:  "ACTION_ARCHIVE",
+		5:  "ACTION_DELETE",
+		6:  "ACTION_EXPORT",
+		7:  "ACTION_UNARCHIVE",
+		8:  "ACTION_CHANGE_TYPE",
+		9:  "ACTION_TERMINATE",
+		10: "ACTION_RESUME",
+		11: "ACTION_FREEZE",
+		12: "ACTION_UNFREEZE",
+	}
+	RecordCapabilityItem_ActionKind_value = map[string]int32{
+		"ACTION_UNSPECIFIED":  0,
+		"ACTION_UPDATE":       1,
+		"ACTION_BATCH_UPDATE": 2,
+		"ACTION_TRANSITION":   3,
+		"ACTION_ARCHIVE":      4,
+		"ACTION_DELETE":       5,
+		"ACTION_EXPORT":       6,
+		"ACTION_UNARCHIVE":    7,
+		"ACTION_CHANGE_TYPE":  8,
+		"ACTION_TERMINATE":    9,
+		"ACTION_RESUME":       10,
+		"ACTION_FREEZE":       11,
+		"ACTION_UNFREEZE":     12,
+	}
+)
+
+func (x RecordCapabilityItem_ActionKind) Enum() *RecordCapabilityItem_ActionKind {
+	p := new(RecordCapabilityItem_ActionKind)
+	*p = x
+	return p
+}
+
+func (x RecordCapabilityItem_ActionKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RecordCapabilityItem_ActionKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_workitem_v1_models_proto_enumTypes[21].Descriptor()
+}
+
+func (RecordCapabilityItem_ActionKind) Type() protoreflect.EnumType {
+	return &file_business_workitem_v1_models_proto_enumTypes[21]
+}
+
+func (x RecordCapabilityItem_ActionKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RecordCapabilityItem_ActionKind.Descriptor instead.
+func (RecordCapabilityItem_ActionKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{56, 0}
+}
+
+type RecordNodeTarget_ActionKind int32
+
+const (
+	RecordNodeTarget_ACTION_UNSPECIFIED RecordNodeTarget_ActionKind = 0
+	RecordNodeTarget_ACTION_CONFIRM     RecordNodeTarget_ActionKind = 1
+	RecordNodeTarget_ACTION_RETURN      RecordNodeTarget_ActionKind = 2
+)
+
+// Enum value maps for RecordNodeTarget_ActionKind.
+var (
+	RecordNodeTarget_ActionKind_name = map[int32]string{
+		0: "ACTION_UNSPECIFIED",
+		1: "ACTION_CONFIRM",
+		2: "ACTION_RETURN",
+	}
+	RecordNodeTarget_ActionKind_value = map[string]int32{
+		"ACTION_UNSPECIFIED": 0,
+		"ACTION_CONFIRM":     1,
+		"ACTION_RETURN":      2,
+	}
+)
+
+func (x RecordNodeTarget_ActionKind) Enum() *RecordNodeTarget_ActionKind {
+	p := new(RecordNodeTarget_ActionKind)
+	*p = x
+	return p
+}
+
+func (x RecordNodeTarget_ActionKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RecordNodeTarget_ActionKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_workitem_v1_models_proto_enumTypes[22].Descriptor()
+}
+
+func (RecordNodeTarget_ActionKind) Type() protoreflect.EnumType {
+	return &file_business_workitem_v1_models_proto_enumTypes[22]
+}
+
+func (x RecordNodeTarget_ActionKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RecordNodeTarget_ActionKind.Descriptor instead.
+func (RecordNodeTarget_ActionKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{61, 0}
+}
+
 type RecordBatchNodeActionItem_ActionKind int32
 
 const (
@@ -968,11 +1749,11 @@ func (x RecordBatchNodeActionItem_ActionKind) String() string {
 }
 
 func (RecordBatchNodeActionItem_ActionKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_workitem_v1_models_proto_enumTypes[10].Descriptor()
+	return file_business_workitem_v1_models_proto_enumTypes[23].Descriptor()
 }
 
 func (RecordBatchNodeActionItem_ActionKind) Type() protoreflect.EnumType {
-	return &file_business_workitem_v1_models_proto_enumTypes[10]
+	return &file_business_workitem_v1_models_proto_enumTypes[23]
 }
 
 func (x RecordBatchNodeActionItem_ActionKind) Number() protoreflect.EnumNumber {
@@ -981,7 +1762,7 @@ func (x RecordBatchNodeActionItem_ActionKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RecordBatchNodeActionItem_ActionKind.Descriptor instead.
 func (RecordBatchNodeActionItem_ActionKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{31, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{64, 0}
 }
 
 type RecordBatchLifecycleInput_ActionKind int32
@@ -1023,11 +1804,11 @@ func (x RecordBatchLifecycleInput_ActionKind) String() string {
 }
 
 func (RecordBatchLifecycleInput_ActionKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_workitem_v1_models_proto_enumTypes[11].Descriptor()
+	return file_business_workitem_v1_models_proto_enumTypes[24].Descriptor()
 }
 
 func (RecordBatchLifecycleInput_ActionKind) Type() protoreflect.EnumType {
-	return &file_business_workitem_v1_models_proto_enumTypes[11]
+	return &file_business_workitem_v1_models_proto_enumTypes[24]
 }
 
 func (x RecordBatchLifecycleInput_ActionKind) Number() protoreflect.EnumNumber {
@@ -1036,7 +1817,7 @@ func (x RecordBatchLifecycleInput_ActionKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RecordBatchLifecycleInput_ActionKind.Descriptor instead.
 func (RecordBatchLifecycleInput_ActionKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{33, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{66, 0}
 }
 
 type RecordBatchLifecyclePreview_ActionKind int32
@@ -1078,11 +1859,11 @@ func (x RecordBatchLifecyclePreview_ActionKind) String() string {
 }
 
 func (RecordBatchLifecyclePreview_ActionKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_workitem_v1_models_proto_enumTypes[12].Descriptor()
+	return file_business_workitem_v1_models_proto_enumTypes[25].Descriptor()
 }
 
 func (RecordBatchLifecyclePreview_ActionKind) Type() protoreflect.EnumType {
-	return &file_business_workitem_v1_models_proto_enumTypes[12]
+	return &file_business_workitem_v1_models_proto_enumTypes[25]
 }
 
 func (x RecordBatchLifecyclePreview_ActionKind) Number() protoreflect.EnumNumber {
@@ -1091,7 +1872,7 @@ func (x RecordBatchLifecyclePreview_ActionKind) Number() protoreflect.EnumNumber
 
 // Deprecated: Use RecordBatchLifecyclePreview_ActionKind.Descriptor instead.
 func (RecordBatchLifecyclePreview_ActionKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{34, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{67, 0}
 }
 
 type RecordBatchLifecycleResult_ActionKind int32
@@ -1133,11 +1914,11 @@ func (x RecordBatchLifecycleResult_ActionKind) String() string {
 }
 
 func (RecordBatchLifecycleResult_ActionKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_workitem_v1_models_proto_enumTypes[13].Descriptor()
+	return file_business_workitem_v1_models_proto_enumTypes[26].Descriptor()
 }
 
 func (RecordBatchLifecycleResult_ActionKind) Type() protoreflect.EnumType {
-	return &file_business_workitem_v1_models_proto_enumTypes[13]
+	return &file_business_workitem_v1_models_proto_enumTypes[26]
 }
 
 func (x RecordBatchLifecycleResult_ActionKind) Number() protoreflect.EnumNumber {
@@ -1146,7 +1927,7 @@ func (x RecordBatchLifecycleResult_ActionKind) Number() protoreflect.EnumNumber 
 
 // Deprecated: Use RecordBatchLifecycleResult_ActionKind.Descriptor instead.
 func (RecordBatchLifecycleResult_ActionKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{35, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{68, 0}
 }
 
 type RecordNodeAction_ActionKind int32
@@ -1185,11 +1966,11 @@ func (x RecordNodeAction_ActionKind) String() string {
 }
 
 func (RecordNodeAction_ActionKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_workitem_v1_models_proto_enumTypes[14].Descriptor()
+	return file_business_workitem_v1_models_proto_enumTypes[27].Descriptor()
 }
 
 func (RecordNodeAction_ActionKind) Type() protoreflect.EnumType {
-	return &file_business_workitem_v1_models_proto_enumTypes[14]
+	return &file_business_workitem_v1_models_proto_enumTypes[27]
 }
 
 func (x RecordNodeAction_ActionKind) Number() protoreflect.EnumNumber {
@@ -1198,7 +1979,7 @@ func (x RecordNodeAction_ActionKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RecordNodeAction_ActionKind.Descriptor instead.
 func (RecordNodeAction_ActionKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{41, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{74, 0}
 }
 
 type RecordNodeFlow_Fields2Value_SubmissionProfileKind int32
@@ -1234,11 +2015,11 @@ func (x RecordNodeFlow_Fields2Value_SubmissionProfileKind) String() string {
 }
 
 func (RecordNodeFlow_Fields2Value_SubmissionProfileKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_workitem_v1_models_proto_enumTypes[15].Descriptor()
+	return file_business_workitem_v1_models_proto_enumTypes[28].Descriptor()
 }
 
 func (RecordNodeFlow_Fields2Value_SubmissionProfileKind) Type() protoreflect.EnumType {
-	return &file_business_workitem_v1_models_proto_enumTypes[15]
+	return &file_business_workitem_v1_models_proto_enumTypes[28]
 }
 
 func (x RecordNodeFlow_Fields2Value_SubmissionProfileKind) Number() protoreflect.EnumNumber {
@@ -1247,7 +2028,7 @@ func (x RecordNodeFlow_Fields2Value_SubmissionProfileKind) Number() protoreflect
 
 // Deprecated: Use RecordNodeFlow_Fields2Value_SubmissionProfileKind.Descriptor instead.
 func (RecordNodeFlow_Fields2Value_SubmissionProfileKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{42, 0, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{75, 0, 0}
 }
 
 type RecordWorkflowMigrationGroup_KindKind int32
@@ -1286,11 +2067,11 @@ func (x RecordWorkflowMigrationGroup_KindKind) String() string {
 }
 
 func (RecordWorkflowMigrationGroup_KindKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_workitem_v1_models_proto_enumTypes[16].Descriptor()
+	return file_business_workitem_v1_models_proto_enumTypes[29].Descriptor()
 }
 
 func (RecordWorkflowMigrationGroup_KindKind) Type() protoreflect.EnumType {
-	return &file_business_workitem_v1_models_proto_enumTypes[16]
+	return &file_business_workitem_v1_models_proto_enumTypes[29]
 }
 
 func (x RecordWorkflowMigrationGroup_KindKind) Number() protoreflect.EnumNumber {
@@ -1299,7 +2080,7 @@ func (x RecordWorkflowMigrationGroup_KindKind) Number() protoreflect.EnumNumber 
 
 // Deprecated: Use RecordWorkflowMigrationGroup_KindKind.Descriptor instead.
 func (RecordWorkflowMigrationGroup_KindKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{48, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{81, 0}
 }
 
 type RecordWorkflowMigrationResult_OutcomesItemValue_StatusKind int32
@@ -1338,11 +2119,11 @@ func (x RecordWorkflowMigrationResult_OutcomesItemValue_StatusKind) String() str
 }
 
 func (RecordWorkflowMigrationResult_OutcomesItemValue_StatusKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_workitem_v1_models_proto_enumTypes[17].Descriptor()
+	return file_business_workitem_v1_models_proto_enumTypes[30].Descriptor()
 }
 
 func (RecordWorkflowMigrationResult_OutcomesItemValue_StatusKind) Type() protoreflect.EnumType {
-	return &file_business_workitem_v1_models_proto_enumTypes[17]
+	return &file_business_workitem_v1_models_proto_enumTypes[30]
 }
 
 func (x RecordWorkflowMigrationResult_OutcomesItemValue_StatusKind) Number() protoreflect.EnumNumber {
@@ -1351,7 +2132,7 @@ func (x RecordWorkflowMigrationResult_OutcomesItemValue_StatusKind) Number() pro
 
 // Deprecated: Use RecordWorkflowMigrationResult_OutcomesItemValue_StatusKind.Descriptor instead.
 func (RecordWorkflowMigrationResult_OutcomesItemValue_StatusKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{49, 0, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{82, 0, 0}
 }
 
 type RecordWorkflowMigrationPreview_ItemsItemValue_ActionKind int32
@@ -1390,11 +2171,11 @@ func (x RecordWorkflowMigrationPreview_ItemsItemValue_ActionKind) String() strin
 }
 
 func (RecordWorkflowMigrationPreview_ItemsItemValue_ActionKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_workitem_v1_models_proto_enumTypes[18].Descriptor()
+	return file_business_workitem_v1_models_proto_enumTypes[31].Descriptor()
 }
 
 func (RecordWorkflowMigrationPreview_ItemsItemValue_ActionKind) Type() protoreflect.EnumType {
-	return &file_business_workitem_v1_models_proto_enumTypes[18]
+	return &file_business_workitem_v1_models_proto_enumTypes[31]
 }
 
 func (x RecordWorkflowMigrationPreview_ItemsItemValue_ActionKind) Number() protoreflect.EnumNumber {
@@ -1403,7 +2184,7 @@ func (x RecordWorkflowMigrationPreview_ItemsItemValue_ActionKind) Number() proto
 
 // Deprecated: Use RecordWorkflowMigrationPreview_ItemsItemValue_ActionKind.Descriptor instead.
 func (RecordWorkflowMigrationPreview_ItemsItemValue_ActionKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{50, 0, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{83, 0, 0}
 }
 
 type RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_SourceStateKind int32
@@ -1445,11 +2226,11 @@ func (x RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_Sourc
 }
 
 func (RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_SourceStateKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_workitem_v1_models_proto_enumTypes[19].Descriptor()
+	return file_business_workitem_v1_models_proto_enumTypes[32].Descriptor()
 }
 
 func (RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_SourceStateKind) Type() protoreflect.EnumType {
-	return &file_business_workitem_v1_models_proto_enumTypes[19]
+	return &file_business_workitem_v1_models_proto_enumTypes[32]
 }
 
 func (x RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_SourceStateKind) Number() protoreflect.EnumNumber {
@@ -1458,7 +2239,7 @@ func (x RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_Sourc
 
 // Deprecated: Use RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_SourceStateKind.Descriptor instead.
 func (RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_SourceStateKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{50, 0, 0, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{83, 0, 0, 0}
 }
 
 type RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_StateKind int32
@@ -1503,11 +2284,11 @@ func (x RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_State
 }
 
 func (RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_StateKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_workitem_v1_models_proto_enumTypes[20].Descriptor()
+	return file_business_workitem_v1_models_proto_enumTypes[33].Descriptor()
 }
 
 func (RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_StateKind) Type() protoreflect.EnumType {
-	return &file_business_workitem_v1_models_proto_enumTypes[20]
+	return &file_business_workitem_v1_models_proto_enumTypes[33]
 }
 
 func (x RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_StateKind) Number() protoreflect.EnumNumber {
@@ -1516,7 +2297,7 @@ func (x RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_State
 
 // Deprecated: Use RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_StateKind.Descriptor instead.
 func (RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_StateKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{50, 0, 0, 1}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{83, 0, 0, 1}
 }
 
 type RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_ActionKind int32
@@ -1558,11 +2339,11 @@ func (x RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_Actio
 }
 
 func (RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_ActionKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_workitem_v1_models_proto_enumTypes[21].Descriptor()
+	return file_business_workitem_v1_models_proto_enumTypes[34].Descriptor()
 }
 
 func (RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_ActionKind) Type() protoreflect.EnumType {
-	return &file_business_workitem_v1_models_proto_enumTypes[21]
+	return &file_business_workitem_v1_models_proto_enumTypes[34]
 }
 
 func (x RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_ActionKind) Number() protoreflect.EnumNumber {
@@ -1571,7 +2352,132 @@ func (x RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_Actio
 
 // Deprecated: Use RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_ActionKind.Descriptor instead.
 func (RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_ActionKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{50, 0, 0, 2}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{83, 0, 0, 2}
+}
+
+type FollowedRecord_StatusCategoryKind int32
+
+const (
+	FollowedRecord_STATUS_CATEGORY_UNSPECIFIED FollowedRecord_StatusCategoryKind = 0
+	FollowedRecord_STATUS_CATEGORY_TODO        FollowedRecord_StatusCategoryKind = 1
+	FollowedRecord_STATUS_CATEGORY_IN_PROGRESS FollowedRecord_StatusCategoryKind = 2
+	FollowedRecord_STATUS_CATEGORY_DONE        FollowedRecord_StatusCategoryKind = 3
+)
+
+// Enum value maps for FollowedRecord_StatusCategoryKind.
+var (
+	FollowedRecord_StatusCategoryKind_name = map[int32]string{
+		0: "STATUS_CATEGORY_UNSPECIFIED",
+		1: "STATUS_CATEGORY_TODO",
+		2: "STATUS_CATEGORY_IN_PROGRESS",
+		3: "STATUS_CATEGORY_DONE",
+	}
+	FollowedRecord_StatusCategoryKind_value = map[string]int32{
+		"STATUS_CATEGORY_UNSPECIFIED": 0,
+		"STATUS_CATEGORY_TODO":        1,
+		"STATUS_CATEGORY_IN_PROGRESS": 2,
+		"STATUS_CATEGORY_DONE":        3,
+	}
+)
+
+func (x FollowedRecord_StatusCategoryKind) Enum() *FollowedRecord_StatusCategoryKind {
+	p := new(FollowedRecord_StatusCategoryKind)
+	*p = x
+	return p
+}
+
+func (x FollowedRecord_StatusCategoryKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (FollowedRecord_StatusCategoryKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_workitem_v1_models_proto_enumTypes[35].Descriptor()
+}
+
+func (FollowedRecord_StatusCategoryKind) Type() protoreflect.EnumType {
+	return &file_business_workitem_v1_models_proto_enumTypes[35]
+}
+
+func (x FollowedRecord_StatusCategoryKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use FollowedRecord_StatusCategoryKind.Descriptor instead.
+func (FollowedRecord_StatusCategoryKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{94, 0}
+}
+
+type FollowedRecord_StatusColorKind int32
+
+const (
+	FollowedRecord_STATUS_COLOR_UNSPECIFIED FollowedRecord_StatusColorKind = 0
+	FollowedRecord_STATUS_COLOR_GRAY        FollowedRecord_StatusColorKind = 1
+	FollowedRecord_STATUS_COLOR_RED         FollowedRecord_StatusColorKind = 2
+	FollowedRecord_STATUS_COLOR_ORANGE      FollowedRecord_StatusColorKind = 3
+	FollowedRecord_STATUS_COLOR_YELLOW      FollowedRecord_StatusColorKind = 4
+	FollowedRecord_STATUS_COLOR_GREEN       FollowedRecord_StatusColorKind = 5
+	FollowedRecord_STATUS_COLOR_TEAL        FollowedRecord_StatusColorKind = 6
+	FollowedRecord_STATUS_COLOR_BLUE        FollowedRecord_StatusColorKind = 7
+	FollowedRecord_STATUS_COLOR_PURPLE      FollowedRecord_StatusColorKind = 8
+	FollowedRecord_STATUS_COLOR_PINK        FollowedRecord_StatusColorKind = 9
+	FollowedRecord_STATUS_COLOR_BROWN       FollowedRecord_StatusColorKind = 10
+)
+
+// Enum value maps for FollowedRecord_StatusColorKind.
+var (
+	FollowedRecord_StatusColorKind_name = map[int32]string{
+		0:  "STATUS_COLOR_UNSPECIFIED",
+		1:  "STATUS_COLOR_GRAY",
+		2:  "STATUS_COLOR_RED",
+		3:  "STATUS_COLOR_ORANGE",
+		4:  "STATUS_COLOR_YELLOW",
+		5:  "STATUS_COLOR_GREEN",
+		6:  "STATUS_COLOR_TEAL",
+		7:  "STATUS_COLOR_BLUE",
+		8:  "STATUS_COLOR_PURPLE",
+		9:  "STATUS_COLOR_PINK",
+		10: "STATUS_COLOR_BROWN",
+	}
+	FollowedRecord_StatusColorKind_value = map[string]int32{
+		"STATUS_COLOR_UNSPECIFIED": 0,
+		"STATUS_COLOR_GRAY":        1,
+		"STATUS_COLOR_RED":         2,
+		"STATUS_COLOR_ORANGE":      3,
+		"STATUS_COLOR_YELLOW":      4,
+		"STATUS_COLOR_GREEN":       5,
+		"STATUS_COLOR_TEAL":        6,
+		"STATUS_COLOR_BLUE":        7,
+		"STATUS_COLOR_PURPLE":      8,
+		"STATUS_COLOR_PINK":        9,
+		"STATUS_COLOR_BROWN":       10,
+	}
+)
+
+func (x FollowedRecord_StatusColorKind) Enum() *FollowedRecord_StatusColorKind {
+	p := new(FollowedRecord_StatusColorKind)
+	*p = x
+	return p
+}
+
+func (x FollowedRecord_StatusColorKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (FollowedRecord_StatusColorKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_workitem_v1_models_proto_enumTypes[36].Descriptor()
+}
+
+func (FollowedRecord_StatusColorKind) Type() protoreflect.EnumType {
+	return &file_business_workitem_v1_models_proto_enumTypes[36]
+}
+
+func (x FollowedRecord_StatusColorKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use FollowedRecord_StatusColorKind.Descriptor instead.
+func (FollowedRecord_StatusColorKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{94, 1}
 }
 
 type RecordHistoryActor_KindKind int32
@@ -1610,11 +2516,11 @@ func (x RecordHistoryActor_KindKind) String() string {
 }
 
 func (RecordHistoryActor_KindKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_workitem_v1_models_proto_enumTypes[22].Descriptor()
+	return file_business_workitem_v1_models_proto_enumTypes[37].Descriptor()
 }
 
 func (RecordHistoryActor_KindKind) Type() protoreflect.EnumType {
-	return &file_business_workitem_v1_models_proto_enumTypes[22]
+	return &file_business_workitem_v1_models_proto_enumTypes[37]
 }
 
 func (x RecordHistoryActor_KindKind) Number() protoreflect.EnumNumber {
@@ -1623,7 +2529,7 @@ func (x RecordHistoryActor_KindKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RecordHistoryActor_KindKind.Descriptor instead.
 func (RecordHistoryActor_KindKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{67, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{100, 0}
 }
 
 type RecordHistoryChange_FieldKind int32
@@ -1668,11 +2574,11 @@ func (x RecordHistoryChange_FieldKind) String() string {
 }
 
 func (RecordHistoryChange_FieldKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_business_workitem_v1_models_proto_enumTypes[23].Descriptor()
+	return file_business_workitem_v1_models_proto_enumTypes[38].Descriptor()
 }
 
 func (RecordHistoryChange_FieldKind) Type() protoreflect.EnumType {
-	return &file_business_workitem_v1_models_proto_enumTypes[23]
+	return &file_business_workitem_v1_models_proto_enumTypes[38]
 }
 
 func (x RecordHistoryChange_FieldKind) Number() protoreflect.EnumNumber {
@@ -1681,7 +2587,267 @@ func (x RecordHistoryChange_FieldKind) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RecordHistoryChange_FieldKind.Descriptor instead.
 func (RecordHistoryChange_FieldKind) EnumDescriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{68, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{101, 0}
+}
+
+type RecordTypeChangePreview_ActionKind int32
+
+const (
+	RecordTypeChangePreview_ACTION_UNSPECIFIED RecordTypeChangePreview_ActionKind = 0
+	RecordTypeChangePreview_ACTION_CHANGE      RecordTypeChangePreview_ActionKind = 1
+	RecordTypeChangePreview_ACTION_BLOCKED     RecordTypeChangePreview_ActionKind = 2
+)
+
+// Enum value maps for RecordTypeChangePreview_ActionKind.
+var (
+	RecordTypeChangePreview_ActionKind_name = map[int32]string{
+		0: "ACTION_UNSPECIFIED",
+		1: "ACTION_CHANGE",
+		2: "ACTION_BLOCKED",
+	}
+	RecordTypeChangePreview_ActionKind_value = map[string]int32{
+		"ACTION_UNSPECIFIED": 0,
+		"ACTION_CHANGE":      1,
+		"ACTION_BLOCKED":     2,
+	}
+)
+
+func (x RecordTypeChangePreview_ActionKind) Enum() *RecordTypeChangePreview_ActionKind {
+	p := new(RecordTypeChangePreview_ActionKind)
+	*p = x
+	return p
+}
+
+func (x RecordTypeChangePreview_ActionKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RecordTypeChangePreview_ActionKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_workitem_v1_models_proto_enumTypes[39].Descriptor()
+}
+
+func (RecordTypeChangePreview_ActionKind) Type() protoreflect.EnumType {
+	return &file_business_workitem_v1_models_proto_enumTypes[39]
+}
+
+func (x RecordTypeChangePreview_ActionKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RecordTypeChangePreview_ActionKind.Descriptor instead.
+func (RecordTypeChangePreview_ActionKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{113, 0}
+}
+
+type SprintSummary_StateKind int32
+
+const (
+	SprintSummary_STATE_UNSPECIFIED SprintSummary_StateKind = 0
+	SprintSummary_STATE_PLANNED     SprintSummary_StateKind = 1
+	SprintSummary_STATE_ACTIVE      SprintSummary_StateKind = 2
+	SprintSummary_STATE_COMPLETED   SprintSummary_StateKind = 3
+)
+
+// Enum value maps for SprintSummary_StateKind.
+var (
+	SprintSummary_StateKind_name = map[int32]string{
+		0: "STATE_UNSPECIFIED",
+		1: "STATE_PLANNED",
+		2: "STATE_ACTIVE",
+		3: "STATE_COMPLETED",
+	}
+	SprintSummary_StateKind_value = map[string]int32{
+		"STATE_UNSPECIFIED": 0,
+		"STATE_PLANNED":     1,
+		"STATE_ACTIVE":      2,
+		"STATE_COMPLETED":   3,
+	}
+)
+
+func (x SprintSummary_StateKind) Enum() *SprintSummary_StateKind {
+	p := new(SprintSummary_StateKind)
+	*p = x
+	return p
+}
+
+func (x SprintSummary_StateKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SprintSummary_StateKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_workitem_v1_models_proto_enumTypes[40].Descriptor()
+}
+
+func (SprintSummary_StateKind) Type() protoreflect.EnumType {
+	return &file_business_workitem_v1_models_proto_enumTypes[40]
+}
+
+func (x SprintSummary_StateKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SprintSummary_StateKind.Descriptor instead.
+func (SprintSummary_StateKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{116, 0}
+}
+
+type SprintReportItem_StatusCategoryKind int32
+
+const (
+	SprintReportItem_STATUS_CATEGORY_UNSPECIFIED SprintReportItem_StatusCategoryKind = 0
+	SprintReportItem_STATUS_CATEGORY_TODO        SprintReportItem_StatusCategoryKind = 1
+	SprintReportItem_STATUS_CATEGORY_IN_PROGRESS SprintReportItem_StatusCategoryKind = 2
+	SprintReportItem_STATUS_CATEGORY_DONE        SprintReportItem_StatusCategoryKind = 3
+	SprintReportItem_STATUS_CATEGORY_TERMINATED  SprintReportItem_StatusCategoryKind = 4
+)
+
+// Enum value maps for SprintReportItem_StatusCategoryKind.
+var (
+	SprintReportItem_StatusCategoryKind_name = map[int32]string{
+		0: "STATUS_CATEGORY_UNSPECIFIED",
+		1: "STATUS_CATEGORY_TODO",
+		2: "STATUS_CATEGORY_IN_PROGRESS",
+		3: "STATUS_CATEGORY_DONE",
+		4: "STATUS_CATEGORY_TERMINATED",
+	}
+	SprintReportItem_StatusCategoryKind_value = map[string]int32{
+		"STATUS_CATEGORY_UNSPECIFIED": 0,
+		"STATUS_CATEGORY_TODO":        1,
+		"STATUS_CATEGORY_IN_PROGRESS": 2,
+		"STATUS_CATEGORY_DONE":        3,
+		"STATUS_CATEGORY_TERMINATED":  4,
+	}
+)
+
+func (x SprintReportItem_StatusCategoryKind) Enum() *SprintReportItem_StatusCategoryKind {
+	p := new(SprintReportItem_StatusCategoryKind)
+	*p = x
+	return p
+}
+
+func (x SprintReportItem_StatusCategoryKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SprintReportItem_StatusCategoryKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_workitem_v1_models_proto_enumTypes[41].Descriptor()
+}
+
+func (SprintReportItem_StatusCategoryKind) Type() protoreflect.EnumType {
+	return &file_business_workitem_v1_models_proto_enumTypes[41]
+}
+
+func (x SprintReportItem_StatusCategoryKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SprintReportItem_StatusCategoryKind.Descriptor instead.
+func (SprintReportItem_StatusCategoryKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{119, 0}
+}
+
+type SprintReportItem_ScopeKind int32
+
+const (
+	SprintReportItem_SCOPE_UNSPECIFIED SprintReportItem_ScopeKind = 0
+	SprintReportItem_SCOPE_INITIAL     SprintReportItem_ScopeKind = 1
+	SprintReportItem_SCOPE_ADDED       SprintReportItem_ScopeKind = 2
+	SprintReportItem_SCOPE_REMOVED     SprintReportItem_ScopeKind = 3
+)
+
+// Enum value maps for SprintReportItem_ScopeKind.
+var (
+	SprintReportItem_ScopeKind_name = map[int32]string{
+		0: "SCOPE_UNSPECIFIED",
+		1: "SCOPE_INITIAL",
+		2: "SCOPE_ADDED",
+		3: "SCOPE_REMOVED",
+	}
+	SprintReportItem_ScopeKind_value = map[string]int32{
+		"SCOPE_UNSPECIFIED": 0,
+		"SCOPE_INITIAL":     1,
+		"SCOPE_ADDED":       2,
+		"SCOPE_REMOVED":     3,
+	}
+)
+
+func (x SprintReportItem_ScopeKind) Enum() *SprintReportItem_ScopeKind {
+	p := new(SprintReportItem_ScopeKind)
+	*p = x
+	return p
+}
+
+func (x SprintReportItem_ScopeKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SprintReportItem_ScopeKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_workitem_v1_models_proto_enumTypes[42].Descriptor()
+}
+
+func (SprintReportItem_ScopeKind) Type() protoreflect.EnumType {
+	return &file_business_workitem_v1_models_proto_enumTypes[42]
+}
+
+func (x SprintReportItem_ScopeKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SprintReportItem_ScopeKind.Descriptor instead.
+func (SprintReportItem_ScopeKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{119, 1}
+}
+
+type UpdateRecordFieldGroupInput_ActionKind int32
+
+const (
+	UpdateRecordFieldGroupInput_ACTION_UNSPECIFIED UpdateRecordFieldGroupInput_ActionKind = 0
+	UpdateRecordFieldGroupInput_ACTION_APPEND      UpdateRecordFieldGroupInput_ActionKind = 1
+	UpdateRecordFieldGroupInput_ACTION_REPLACE     UpdateRecordFieldGroupInput_ActionKind = 2
+	UpdateRecordFieldGroupInput_ACTION_REMOVE      UpdateRecordFieldGroupInput_ActionKind = 3
+)
+
+// Enum value maps for UpdateRecordFieldGroupInput_ActionKind.
+var (
+	UpdateRecordFieldGroupInput_ActionKind_name = map[int32]string{
+		0: "ACTION_UNSPECIFIED",
+		1: "ACTION_APPEND",
+		2: "ACTION_REPLACE",
+		3: "ACTION_REMOVE",
+	}
+	UpdateRecordFieldGroupInput_ActionKind_value = map[string]int32{
+		"ACTION_UNSPECIFIED": 0,
+		"ACTION_APPEND":      1,
+		"ACTION_REPLACE":     2,
+		"ACTION_REMOVE":      3,
+	}
+)
+
+func (x UpdateRecordFieldGroupInput_ActionKind) Enum() *UpdateRecordFieldGroupInput_ActionKind {
+	p := new(UpdateRecordFieldGroupInput_ActionKind)
+	*p = x
+	return p
+}
+
+func (x UpdateRecordFieldGroupInput_ActionKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (UpdateRecordFieldGroupInput_ActionKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_business_workitem_v1_models_proto_enumTypes[43].Descriptor()
+}
+
+func (UpdateRecordFieldGroupInput_ActionKind) Type() protoreflect.EnumType {
+	return &file_business_workitem_v1_models_proto_enumTypes[43]
+}
+
+func (x UpdateRecordFieldGroupInput_ActionKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use UpdateRecordFieldGroupInput_ActionKind.Descriptor instead.
+func (UpdateRecordFieldGroupInput_ActionKind) EnumDescriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{124, 0}
 }
 
 type CrossSpaceSyncDirectionId struct {
@@ -3673,9 +4839,10 @@ func (x *CrossSpaceCandidateField) GetOptions() []*CrossSpaceCandidateField_Opti
 }
 
 type MyWorkPage struct {
-	state         protoimpl.MessageState       `protogen:"open.v1"`
-	Items         []*MyWorkPage_ItemsItemValue `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
-	NextCursor    *string                      `protobuf:"bytes,2,opt,name=nextCursor,proto3,oneof" json:"nextCursor,omitempty"`
+	state         protoimpl.MessageState          `protogen:"open.v1"`
+	Items         []*MyWorkPage_ItemsItemValue    `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextCursor    *string                         `protobuf:"bytes,2,opt,name=nextCursor,proto3,oneof" json:"nextCursor,omitempty"`
+	DueDates      []*MyWorkPage_DueDatesItemValue `protobuf:"bytes,3,rep,name=dueDates,proto3" json:"dueDates,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3724,11 +4891,19 @@ func (x *MyWorkPage) GetNextCursor() string {
 	return ""
 }
 
+func (x *MyWorkPage) GetDueDates() []*MyWorkPage_DueDatesItemValue {
+	if x != nil {
+		return x.DueDates
+	}
+	return nil
+}
+
 type RecordBatchTransitionInput struct {
 	state                  protoimpl.MessageState       `protogen:"open.v1"`
 	ExpectedConfigRevision *int64                       `protobuf:"varint,1,opt,name=expectedConfigRevision,proto3,oneof" json:"expectedConfigRevision,omitempty"`
 	Items                  []*RecordBatchTransitionItem `protobuf:"bytes,2,rep,name=items,proto3" json:"items,omitempty"`
 	PreviewHash            *string                      `protobuf:"bytes,3,opt,name=previewHash,proto3,oneof" json:"previewHash,omitempty"`
+	Placement              *RecordPlacement             `protobuf:"bytes,4,opt,name=placement,proto3" json:"placement,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -3784,6 +4959,117 @@ func (x *RecordBatchTransitionInput) GetPreviewHash() string {
 	return ""
 }
 
+func (x *RecordBatchTransitionInput) GetPlacement() *RecordPlacement {
+	if x != nil {
+		return x.Placement
+	}
+	return nil
+}
+
+type RecordPlacement struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	BeforeId      *string                `protobuf:"bytes,1,opt,name=beforeId,proto3,oneof" json:"beforeId,omitempty"`
+	AfterId       *string                `protobuf:"bytes,2,opt,name=afterId,proto3,oneof" json:"afterId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordPlacement) Reset() {
+	*x = RecordPlacement{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordPlacement) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordPlacement) ProtoMessage() {}
+
+func (x *RecordPlacement) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordPlacement.ProtoReflect.Descriptor instead.
+func (*RecordPlacement) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *RecordPlacement) GetBeforeId() string {
+	if x != nil && x.BeforeId != nil {
+		return *x.BeforeId
+	}
+	return ""
+}
+
+func (x *RecordPlacement) GetAfterId() string {
+	if x != nil && x.AfterId != nil {
+		return *x.AfterId
+	}
+	return ""
+}
+
+type RecordRankInput struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RecordIds     []*v11.WorkItemId      `protobuf:"bytes,1,rep,name=recordIds,proto3" json:"recordIds,omitempty"`
+	Placement     *RecordPlacement       `protobuf:"bytes,2,opt,name=placement,proto3" json:"placement,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordRankInput) Reset() {
+	*x = RecordRankInput{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordRankInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordRankInput) ProtoMessage() {}
+
+func (x *RecordRankInput) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordRankInput.ProtoReflect.Descriptor instead.
+func (*RecordRankInput) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *RecordRankInput) GetRecordIds() []*v11.WorkItemId {
+	if x != nil {
+		return x.RecordIds
+	}
+	return nil
+}
+
+func (x *RecordRankInput) GetPlacement() *RecordPlacement {
+	if x != nil {
+		return x.Placement
+	}
+	return nil
+}
+
 type RecordBatchTransitionItem struct {
 	state            protoimpl.MessageState             `protogen:"open.v1"`
 	Id               *string                            `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
@@ -3796,7 +5082,7 @@ type RecordBatchTransitionItem struct {
 
 func (x *RecordBatchTransitionItem) Reset() {
 	*x = RecordBatchTransitionItem{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[29]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3808,7 +5094,7 @@ func (x *RecordBatchTransitionItem) String() string {
 func (*RecordBatchTransitionItem) ProtoMessage() {}
 
 func (x *RecordBatchTransitionItem) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[29]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3821,7 +5107,7 @@ func (x *RecordBatchTransitionItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordBatchTransitionItem.ProtoReflect.Descriptor instead.
 func (*RecordBatchTransitionItem) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{29}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *RecordBatchTransitionItem) GetId() string {
@@ -3852,6 +5138,2136 @@ func (x *RecordBatchTransitionItem) GetTransitionValues() map[string]*v11.Nullab
 	return nil
 }
 
+type RecordSetQuery struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	RecordQueryInput *v1.RecordQueryInput   `protobuf:"bytes,1,opt,name=recordQueryInput,proto3" json:"recordQueryInput,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *RecordSetQuery) Reset() {
+	*x = RecordSetQuery{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordSetQuery) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordSetQuery) ProtoMessage() {}
+
+func (x *RecordSetQuery) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordSetQuery.ProtoReflect.Descriptor instead.
+func (*RecordSetQuery) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *RecordSetQuery) GetRecordQueryInput() *v1.RecordQueryInput {
+	if x != nil {
+		return x.RecordQueryInput
+	}
+	return nil
+}
+
+type RecordSelectionInput struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Query         *RecordSetQuery        `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
+	Offset        *int64                 `protobuf:"varint,2,opt,name=offset,proto3,oneof" json:"offset,omitempty"`
+	Limit         *int64                 `protobuf:"varint,3,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordSelectionInput) Reset() {
+	*x = RecordSelectionInput{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordSelectionInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordSelectionInput) ProtoMessage() {}
+
+func (x *RecordSelectionInput) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordSelectionInput.ProtoReflect.Descriptor instead.
+func (*RecordSelectionInput) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *RecordSelectionInput) GetQuery() *RecordSetQuery {
+	if x != nil {
+		return x.Query
+	}
+	return nil
+}
+
+func (x *RecordSelectionInput) GetOffset() int64 {
+	if x != nil && x.Offset != nil {
+		return *x.Offset
+	}
+	return 0
+}
+
+func (x *RecordSelectionInput) GetLimit() int64 {
+	if x != nil && x.Limit != nil {
+		return *x.Limit
+	}
+	return 0
+}
+
+type RecordSelection struct {
+	state          protoimpl.MessageState  `protogen:"open.v1"`
+	ConfigRevision *int64                  `protobuf:"varint,1,opt,name=configRevision,proto3,oneof" json:"configRevision,omitempty"`
+	ViewRevision   *string                 `protobuf:"bytes,2,opt,name=viewRevision,proto3,oneof" json:"viewRevision,omitempty"`
+	Total          *int64                  `protobuf:"varint,3,opt,name=total,proto3,oneof" json:"total,omitempty"`
+	Items          []*v1.WorkItemBatchItem `protobuf:"bytes,4,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *RecordSelection) Reset() {
+	*x = RecordSelection{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordSelection) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordSelection) ProtoMessage() {}
+
+func (x *RecordSelection) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordSelection.ProtoReflect.Descriptor instead.
+func (*RecordSelection) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *RecordSelection) GetConfigRevision() int64 {
+	if x != nil && x.ConfigRevision != nil {
+		return *x.ConfigRevision
+	}
+	return 0
+}
+
+func (x *RecordSelection) GetViewRevision() string {
+	if x != nil && x.ViewRevision != nil {
+		return *x.ViewRevision
+	}
+	return ""
+}
+
+func (x *RecordSelection) GetTotal() int64 {
+	if x != nil && x.Total != nil {
+		return *x.Total
+	}
+	return 0
+}
+
+func (x *RecordSelection) GetItems() []*v1.WorkItemBatchItem {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type RecordChangeInput struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Cursor        *string                `protobuf:"bytes,1,opt,name=cursor,proto3,oneof" json:"cursor,omitempty"`
+	RecordIds     []*v11.WorkItemId      `protobuf:"bytes,2,rep,name=recordIds,proto3" json:"recordIds,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordChangeInput) Reset() {
+	*x = RecordChangeInput{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordChangeInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordChangeInput) ProtoMessage() {}
+
+func (x *RecordChangeInput) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordChangeInput.ProtoReflect.Descriptor instead.
+func (*RecordChangeInput) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *RecordChangeInput) GetCursor() string {
+	if x != nil && x.Cursor != nil {
+		return *x.Cursor
+	}
+	return ""
+}
+
+func (x *RecordChangeInput) GetRecordIds() []*v11.WorkItemId {
+	if x != nil {
+		return x.RecordIds
+	}
+	return nil
+}
+
+type RecordChangePage struct {
+	state          protoimpl.MessageState  `protogen:"open.v1"`
+	Cursor         *string                 `protobuf:"bytes,1,opt,name=cursor,proto3,oneof" json:"cursor,omitempty"`
+	HasMore        *bool                   `protobuf:"varint,2,opt,name=hasMore,proto3,oneof" json:"hasMore,omitempty"`
+	ConfigRevision *int64                  `protobuf:"varint,3,opt,name=configRevision,proto3,oneof" json:"configRevision,omitempty"`
+	Items          []*v1.WorkItemBatchItem `protobuf:"bytes,4,rep,name=items,proto3" json:"items,omitempty"`
+	UnavailableIds []*v11.WorkItemId       `protobuf:"bytes,5,rep,name=unavailableIds,proto3" json:"unavailableIds,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *RecordChangePage) Reset() {
+	*x = RecordChangePage{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordChangePage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordChangePage) ProtoMessage() {}
+
+func (x *RecordChangePage) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordChangePage.ProtoReflect.Descriptor instead.
+func (*RecordChangePage) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *RecordChangePage) GetCursor() string {
+	if x != nil && x.Cursor != nil {
+		return *x.Cursor
+	}
+	return ""
+}
+
+func (x *RecordChangePage) GetHasMore() bool {
+	if x != nil && x.HasMore != nil {
+		return *x.HasMore
+	}
+	return false
+}
+
+func (x *RecordChangePage) GetConfigRevision() int64 {
+	if x != nil && x.ConfigRevision != nil {
+		return *x.ConfigRevision
+	}
+	return 0
+}
+
+func (x *RecordChangePage) GetItems() []*v1.WorkItemBatchItem {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *RecordChangePage) GetUnavailableIds() []*v11.WorkItemId {
+	if x != nil {
+		return x.UnavailableIds
+	}
+	return nil
+}
+
+type RecordBatchInput struct {
+	state                  protoimpl.MessageState             `protogen:"open.v1"`
+	Action                 *RecordBatchInput_ActionKind       `protobuf:"varint,1,opt,name=action,proto3,enum=aster.workitem.v1.RecordBatchInput_ActionKind,oneof" json:"action,omitempty"`
+	ExpectedConfigRevision *int64                             `protobuf:"varint,2,opt,name=expectedConfigRevision,proto3,oneof" json:"expectedConfigRevision,omitempty"`
+	Items                  []*v1.WorkItemBatchItem            `protobuf:"bytes,3,rep,name=items,proto3" json:"items,omitempty"`
+	Values                 map[string]*v11.NullableFieldValue `protobuf:"bytes,4,rep,name=values,proto3" json:"values,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	AssigneeIds            []*v11.Id                          `protobuf:"bytes,5,rep,name=assigneeIds,proto3" json:"assigneeIds,omitempty"`
+	Schedule               *v11.Schedule                      `protobuf:"bytes,6,opt,name=schedule,proto3" json:"schedule,omitempty"`
+	Status                 *v11.RecordStatus                  `protobuf:"bytes,7,opt,name=status,proto3" json:"status,omitempty"`
+	TransitionValues       map[string]*v11.NullableFieldValue `protobuf:"bytes,8,rep,name=transitionValues,proto3" json:"transitionValues,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *RecordBatchInput) Reset() {
+	*x = RecordBatchInput{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordBatchInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordBatchInput) ProtoMessage() {}
+
+func (x *RecordBatchInput) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordBatchInput.ProtoReflect.Descriptor instead.
+func (*RecordBatchInput) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *RecordBatchInput) GetAction() RecordBatchInput_ActionKind {
+	if x != nil && x.Action != nil {
+		return *x.Action
+	}
+	return RecordBatchInput_ACTION_UNSPECIFIED
+}
+
+func (x *RecordBatchInput) GetExpectedConfigRevision() int64 {
+	if x != nil && x.ExpectedConfigRevision != nil {
+		return *x.ExpectedConfigRevision
+	}
+	return 0
+}
+
+func (x *RecordBatchInput) GetItems() []*v1.WorkItemBatchItem {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *RecordBatchInput) GetValues() map[string]*v11.NullableFieldValue {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
+func (x *RecordBatchInput) GetAssigneeIds() []*v11.Id {
+	if x != nil {
+		return x.AssigneeIds
+	}
+	return nil
+}
+
+func (x *RecordBatchInput) GetSchedule() *v11.Schedule {
+	if x != nil {
+		return x.Schedule
+	}
+	return nil
+}
+
+func (x *RecordBatchInput) GetStatus() *v11.RecordStatus {
+	if x != nil {
+		return x.Status
+	}
+	return nil
+}
+
+func (x *RecordBatchInput) GetTransitionValues() map[string]*v11.NullableFieldValue {
+	if x != nil {
+		return x.TransitionValues
+	}
+	return nil
+}
+
+type RecordBatch struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Id            *string                 `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	Action        *RecordBatch_ActionKind `protobuf:"varint,2,opt,name=action,proto3,enum=aster.workitem.v1.RecordBatch_ActionKind,oneof" json:"action,omitempty"`
+	Status        *RecordBatch_StatusKind `protobuf:"varint,3,opt,name=status,proto3,enum=aster.workitem.v1.RecordBatch_StatusKind,oneof" json:"status,omitempty"`
+	TotalItems    *int64                  `protobuf:"varint,4,opt,name=totalItems,proto3,oneof" json:"totalItems,omitempty"`
+	ChangedItems  *int64                  `protobuf:"varint,5,opt,name=changedItems,proto3,oneof" json:"changedItems,omitempty"`
+	RejectedItems *int64                  `protobuf:"varint,6,opt,name=rejectedItems,proto3,oneof" json:"rejectedItems,omitempty"`
+	ErrorCode     *string                 `protobuf:"bytes,7,opt,name=errorCode,proto3,oneof" json:"errorCode,omitempty"`
+	ErrorMessage  *string                 `protobuf:"bytes,8,opt,name=errorMessage,proto3,oneof" json:"errorMessage,omitempty"`
+	CreatedAt     *string                 `protobuf:"bytes,9,opt,name=createdAt,proto3,oneof" json:"createdAt,omitempty"`
+	FinishedAt    *string                 `protobuf:"bytes,10,opt,name=finishedAt,proto3,oneof" json:"finishedAt,omitempty"`
+	ExpiresAt     *string                 `protobuf:"bytes,11,opt,name=expiresAt,proto3,oneof" json:"expiresAt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordBatch) Reset() {
+	*x = RecordBatch{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordBatch) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordBatch) ProtoMessage() {}
+
+func (x *RecordBatch) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordBatch.ProtoReflect.Descriptor instead.
+func (*RecordBatch) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *RecordBatch) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *RecordBatch) GetAction() RecordBatch_ActionKind {
+	if x != nil && x.Action != nil {
+		return *x.Action
+	}
+	return RecordBatch_ACTION_UNSPECIFIED
+}
+
+func (x *RecordBatch) GetStatus() RecordBatch_StatusKind {
+	if x != nil && x.Status != nil {
+		return *x.Status
+	}
+	return RecordBatch_STATUS_UNSPECIFIED
+}
+
+func (x *RecordBatch) GetTotalItems() int64 {
+	if x != nil && x.TotalItems != nil {
+		return *x.TotalItems
+	}
+	return 0
+}
+
+func (x *RecordBatch) GetChangedItems() int64 {
+	if x != nil && x.ChangedItems != nil {
+		return *x.ChangedItems
+	}
+	return 0
+}
+
+func (x *RecordBatch) GetRejectedItems() int64 {
+	if x != nil && x.RejectedItems != nil {
+		return *x.RejectedItems
+	}
+	return 0
+}
+
+func (x *RecordBatch) GetErrorCode() string {
+	if x != nil && x.ErrorCode != nil {
+		return *x.ErrorCode
+	}
+	return ""
+}
+
+func (x *RecordBatch) GetErrorMessage() string {
+	if x != nil && x.ErrorMessage != nil {
+		return *x.ErrorMessage
+	}
+	return ""
+}
+
+func (x *RecordBatch) GetCreatedAt() string {
+	if x != nil && x.CreatedAt != nil {
+		return *x.CreatedAt
+	}
+	return ""
+}
+
+func (x *RecordBatch) GetFinishedAt() string {
+	if x != nil && x.FinishedAt != nil {
+		return *x.FinishedAt
+	}
+	return ""
+}
+
+func (x *RecordBatch) GetExpiresAt() string {
+	if x != nil && x.ExpiresAt != nil {
+		return *x.ExpiresAt
+	}
+	return ""
+}
+
+type RecordBatchList struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*RecordBatch         `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordBatchList) Reset() {
+	*x = RecordBatchList{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordBatchList) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordBatchList) ProtoMessage() {}
+
+func (x *RecordBatchList) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordBatchList.ProtoReflect.Descriptor instead.
+func (*RecordBatchList) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *RecordBatchList) GetItems() []*RecordBatch {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type RecordBatchRejection struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            *string                `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	Code          *string                `protobuf:"bytes,2,opt,name=code,proto3,oneof" json:"code,omitempty"`
+	Message       *string                `protobuf:"bytes,3,opt,name=message,proto3,oneof" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordBatchRejection) Reset() {
+	*x = RecordBatchRejection{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordBatchRejection) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordBatchRejection) ProtoMessage() {}
+
+func (x *RecordBatchRejection) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordBatchRejection.ProtoReflect.Descriptor instead.
+func (*RecordBatchRejection) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *RecordBatchRejection) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *RecordBatchRejection) GetCode() string {
+	if x != nil && x.Code != nil {
+		return *x.Code
+	}
+	return ""
+}
+
+func (x *RecordBatchRejection) GetMessage() string {
+	if x != nil && x.Message != nil {
+		return *x.Message
+	}
+	return ""
+}
+
+type RecordBatchRejectionList struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Items         []*RecordBatchRejection `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordBatchRejectionList) Reset() {
+	*x = RecordBatchRejectionList{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordBatchRejectionList) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordBatchRejectionList) ProtoMessage() {}
+
+func (x *RecordBatchRejectionList) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordBatchRejectionList.ProtoReflect.Descriptor instead.
+func (*RecordBatchRejectionList) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *RecordBatchRejectionList) GetItems() []*RecordBatchRejection {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type RecordExport struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	Id            *string                  `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	Status        *RecordExport_StatusKind `protobuf:"varint,2,opt,name=status,proto3,enum=aster.workitem.v1.RecordExport_StatusKind,oneof" json:"status,omitempty"`
+	Format        *RecordExport_FormatKind `protobuf:"varint,3,opt,name=format,proto3,enum=aster.workitem.v1.RecordExport_FormatKind,oneof" json:"format,omitempty"`
+	ExportedRows  *int64                   `protobuf:"varint,4,opt,name=exportedRows,proto3,oneof" json:"exportedRows,omitempty"`
+	TotalRows     *int64                   `protobuf:"varint,5,opt,name=totalRows,proto3,oneof" json:"totalRows,omitempty"`
+	SizeBytes     *int64                   `protobuf:"varint,6,opt,name=sizeBytes,proto3,oneof" json:"sizeBytes,omitempty"`
+	ErrorCode     *string                  `protobuf:"bytes,7,opt,name=errorCode,proto3,oneof" json:"errorCode,omitempty"`
+	ErrorMessage  *string                  `protobuf:"bytes,8,opt,name=errorMessage,proto3,oneof" json:"errorMessage,omitempty"`
+	CreatedAt     *string                  `protobuf:"bytes,9,opt,name=createdAt,proto3,oneof" json:"createdAt,omitempty"`
+	FinishedAt    *string                  `protobuf:"bytes,10,opt,name=finishedAt,proto3,oneof" json:"finishedAt,omitempty"`
+	ExpiresAt     *string                  `protobuf:"bytes,11,opt,name=expiresAt,proto3,oneof" json:"expiresAt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordExport) Reset() {
+	*x = RecordExport{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordExport) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordExport) ProtoMessage() {}
+
+func (x *RecordExport) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordExport.ProtoReflect.Descriptor instead.
+func (*RecordExport) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *RecordExport) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *RecordExport) GetStatus() RecordExport_StatusKind {
+	if x != nil && x.Status != nil {
+		return *x.Status
+	}
+	return RecordExport_STATUS_UNSPECIFIED
+}
+
+func (x *RecordExport) GetFormat() RecordExport_FormatKind {
+	if x != nil && x.Format != nil {
+		return *x.Format
+	}
+	return RecordExport_FORMAT_UNSPECIFIED
+}
+
+func (x *RecordExport) GetExportedRows() int64 {
+	if x != nil && x.ExportedRows != nil {
+		return *x.ExportedRows
+	}
+	return 0
+}
+
+func (x *RecordExport) GetTotalRows() int64 {
+	if x != nil && x.TotalRows != nil {
+		return *x.TotalRows
+	}
+	return 0
+}
+
+func (x *RecordExport) GetSizeBytes() int64 {
+	if x != nil && x.SizeBytes != nil {
+		return *x.SizeBytes
+	}
+	return 0
+}
+
+func (x *RecordExport) GetErrorCode() string {
+	if x != nil && x.ErrorCode != nil {
+		return *x.ErrorCode
+	}
+	return ""
+}
+
+func (x *RecordExport) GetErrorMessage() string {
+	if x != nil && x.ErrorMessage != nil {
+		return *x.ErrorMessage
+	}
+	return ""
+}
+
+func (x *RecordExport) GetCreatedAt() string {
+	if x != nil && x.CreatedAt != nil {
+		return *x.CreatedAt
+	}
+	return ""
+}
+
+func (x *RecordExport) GetFinishedAt() string {
+	if x != nil && x.FinishedAt != nil {
+		return *x.FinishedAt
+	}
+	return ""
+}
+
+func (x *RecordExport) GetExpiresAt() string {
+	if x != nil && x.ExpiresAt != nil {
+		return *x.ExpiresAt
+	}
+	return ""
+}
+
+type RecordExportList struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*RecordExport        `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordExportList) Reset() {
+	*x = RecordExportList{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordExportList) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordExportList) ProtoMessage() {}
+
+func (x *RecordExportList) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordExportList.ProtoReflect.Descriptor instead.
+func (*RecordExportList) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *RecordExportList) GetItems() []*RecordExport {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type RecordExportDownload struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	FileName      *string                `protobuf:"bytes,1,opt,name=fileName,proto3,oneof" json:"fileName,omitempty"`
+	SizeBytes     *int64                 `protobuf:"varint,2,opt,name=sizeBytes,proto3,oneof" json:"sizeBytes,omitempty"`
+	Sha256        *string                `protobuf:"bytes,3,opt,name=sha256,proto3,oneof" json:"sha256,omitempty"`
+	Download      *v1.FileSignedRequest  `protobuf:"bytes,4,opt,name=download,proto3" json:"download,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordExportDownload) Reset() {
+	*x = RecordExportDownload{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordExportDownload) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordExportDownload) ProtoMessage() {}
+
+func (x *RecordExportDownload) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordExportDownload.ProtoReflect.Descriptor instead.
+func (*RecordExportDownload) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *RecordExportDownload) GetFileName() string {
+	if x != nil && x.FileName != nil {
+		return *x.FileName
+	}
+	return ""
+}
+
+func (x *RecordExportDownload) GetSizeBytes() int64 {
+	if x != nil && x.SizeBytes != nil {
+		return *x.SizeBytes
+	}
+	return 0
+}
+
+func (x *RecordExportDownload) GetSha256() string {
+	if x != nil && x.Sha256 != nil {
+		return *x.Sha256
+	}
+	return ""
+}
+
+func (x *RecordExportDownload) GetDownload() *v1.FileSignedRequest {
+	if x != nil {
+		return x.Download
+	}
+	return nil
+}
+
+type RecordGroupInput struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Query         *RecordSetQuery        `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
+	GroupBy       *RecordGroupBy         `protobuf:"bytes,2,opt,name=groupBy,proto3" json:"groupBy,omitempty"`
+	Search        *string                `protobuf:"bytes,3,opt,name=search,proto3,oneof" json:"search,omitempty"`
+	Limit         *int64                 `protobuf:"varint,4,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordGroupInput) Reset() {
+	*x = RecordGroupInput{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordGroupInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordGroupInput) ProtoMessage() {}
+
+func (x *RecordGroupInput) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordGroupInput.ProtoReflect.Descriptor instead.
+func (*RecordGroupInput) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *RecordGroupInput) GetQuery() *RecordSetQuery {
+	if x != nil {
+		return x.Query
+	}
+	return nil
+}
+
+func (x *RecordGroupInput) GetGroupBy() *RecordGroupBy {
+	if x != nil {
+		return x.GroupBy
+	}
+	return nil
+}
+
+func (x *RecordGroupInput) GetSearch() string {
+	if x != nil && x.Search != nil {
+		return *x.Search
+	}
+	return ""
+}
+
+func (x *RecordGroupInput) GetLimit() int64 {
+	if x != nil && x.Limit != nil {
+		return *x.Limit
+	}
+	return 0
+}
+
+type RecordGroupBy struct {
+	state         protoimpl.MessageState      `protogen:"open.v1"`
+	FieldId       *string                     `protobuf:"bytes,1,opt,name=fieldId,proto3,oneof" json:"fieldId,omitempty"`
+	Property      *RecordGroupBy_PropertyKind `protobuf:"varint,2,opt,name=property,proto3,enum=aster.workitem.v1.RecordGroupBy_PropertyKind,oneof" json:"property,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordGroupBy) Reset() {
+	*x = RecordGroupBy{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordGroupBy) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordGroupBy) ProtoMessage() {}
+
+func (x *RecordGroupBy) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordGroupBy.ProtoReflect.Descriptor instead.
+func (*RecordGroupBy) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{46}
+}
+
+func (x *RecordGroupBy) GetFieldId() string {
+	if x != nil && x.FieldId != nil {
+		return *x.FieldId
+	}
+	return ""
+}
+
+func (x *RecordGroupBy) GetProperty() RecordGroupBy_PropertyKind {
+	if x != nil && x.Property != nil {
+		return *x.Property
+	}
+	return RecordGroupBy_PROPERTY_UNSPECIFIED
+}
+
+type RecordGroupResult struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	ConfigRevision *int64                 `protobuf:"varint,1,opt,name=configRevision,proto3,oneof" json:"configRevision,omitempty"`
+	ViewRevision   *string                `protobuf:"bytes,2,opt,name=viewRevision,proto3,oneof" json:"viewRevision,omitempty"`
+	Total          *int64                 `protobuf:"varint,3,opt,name=total,proto3,oneof" json:"total,omitempty"`
+	Unreadable     *int64                 `protobuf:"varint,4,opt,name=unreadable,proto3,oneof" json:"unreadable,omitempty"`
+	Groups         []*RecordGroup         `protobuf:"bytes,5,rep,name=groups,proto3" json:"groups,omitempty"`
+	HasMore        *bool                  `protobuf:"varint,6,opt,name=hasMore,proto3,oneof" json:"hasMore,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *RecordGroupResult) Reset() {
+	*x = RecordGroupResult{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordGroupResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordGroupResult) ProtoMessage() {}
+
+func (x *RecordGroupResult) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordGroupResult.ProtoReflect.Descriptor instead.
+func (*RecordGroupResult) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *RecordGroupResult) GetConfigRevision() int64 {
+	if x != nil && x.ConfigRevision != nil {
+		return *x.ConfigRevision
+	}
+	return 0
+}
+
+func (x *RecordGroupResult) GetViewRevision() string {
+	if x != nil && x.ViewRevision != nil {
+		return *x.ViewRevision
+	}
+	return ""
+}
+
+func (x *RecordGroupResult) GetTotal() int64 {
+	if x != nil && x.Total != nil {
+		return *x.Total
+	}
+	return 0
+}
+
+func (x *RecordGroupResult) GetUnreadable() int64 {
+	if x != nil && x.Unreadable != nil {
+		return *x.Unreadable
+	}
+	return 0
+}
+
+func (x *RecordGroupResult) GetGroups() []*RecordGroup {
+	if x != nil {
+		return x.Groups
+	}
+	return nil
+}
+
+func (x *RecordGroupResult) GetHasMore() bool {
+	if x != nil && x.HasMore != nil {
+		return *x.HasMore
+	}
+	return false
+}
+
+type RecordGroup struct {
+	state          protoimpl.MessageState          `protogen:"open.v1"`
+	Key            *string                         `protobuf:"bytes,1,opt,name=key,proto3,oneof" json:"key,omitempty"`
+	Count          *int64                          `protobuf:"varint,2,opt,name=count,proto3,oneof" json:"count,omitempty"`
+	StatusName     *string                         `protobuf:"bytes,3,opt,name=statusName,proto3,oneof" json:"statusName,omitempty"`
+	StatusCategory *RecordGroup_StatusCategoryKind `protobuf:"varint,4,opt,name=statusCategory,proto3,enum=aster.workitem.v1.RecordGroup_StatusCategoryKind,oneof" json:"statusCategory,omitempty"`
+	StatusColor    *RecordGroup_StatusColorKind    `protobuf:"varint,5,opt,name=statusColor,proto3,enum=aster.workitem.v1.RecordGroup_StatusColorKind,oneof" json:"statusColor,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *RecordGroup) Reset() {
+	*x = RecordGroup{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordGroup) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordGroup) ProtoMessage() {}
+
+func (x *RecordGroup) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordGroup.ProtoReflect.Descriptor instead.
+func (*RecordGroup) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *RecordGroup) GetKey() string {
+	if x != nil && x.Key != nil {
+		return *x.Key
+	}
+	return ""
+}
+
+func (x *RecordGroup) GetCount() int64 {
+	if x != nil && x.Count != nil {
+		return *x.Count
+	}
+	return 0
+}
+
+func (x *RecordGroup) GetStatusName() string {
+	if x != nil && x.StatusName != nil {
+		return *x.StatusName
+	}
+	return ""
+}
+
+func (x *RecordGroup) GetStatusCategory() RecordGroup_StatusCategoryKind {
+	if x != nil && x.StatusCategory != nil {
+		return *x.StatusCategory
+	}
+	return RecordGroup_STATUS_CATEGORY_UNSPECIFIED
+}
+
+func (x *RecordGroup) GetStatusColor() RecordGroup_StatusColorKind {
+	if x != nil && x.StatusColor != nil {
+		return *x.StatusColor
+	}
+	return RecordGroup_STATUS_COLOR_UNSPECIFIED
+}
+
+type CopyRecordInput struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Title           *string                `protobuf:"bytes,1,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	IncludeSubtasks *bool                  `protobuf:"varint,2,opt,name=includeSubtasks,proto3,oneof" json:"includeSubtasks,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *CopyRecordInput) Reset() {
+	*x = CopyRecordInput{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CopyRecordInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CopyRecordInput) ProtoMessage() {}
+
+func (x *CopyRecordInput) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CopyRecordInput.ProtoReflect.Descriptor instead.
+func (*CopyRecordInput) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *CopyRecordInput) GetTitle() string {
+	if x != nil && x.Title != nil {
+		return *x.Title
+	}
+	return ""
+}
+
+func (x *CopyRecordInput) GetIncludeSubtasks() bool {
+	if x != nil && x.IncludeSubtasks != nil {
+		return *x.IncludeSubtasks
+	}
+	return false
+}
+
+type CopyRecordResult struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Item            *v1.WorkItemSnapshot   `protobuf:"bytes,1,opt,name=item,proto3" json:"item,omitempty"`
+	DroppedFieldIds []*v11.Id              `protobuf:"bytes,2,rep,name=droppedFieldIds,proto3" json:"droppedFieldIds,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *CopyRecordResult) Reset() {
+	*x = CopyRecordResult{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CopyRecordResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CopyRecordResult) ProtoMessage() {}
+
+func (x *CopyRecordResult) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CopyRecordResult.ProtoReflect.Descriptor instead.
+func (*CopyRecordResult) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *CopyRecordResult) GetItem() *v1.WorkItemSnapshot {
+	if x != nil {
+		return x.Item
+	}
+	return nil
+}
+
+func (x *CopyRecordResult) GetDroppedFieldIds() []*v11.Id {
+	if x != nil {
+		return x.DroppedFieldIds
+	}
+	return nil
+}
+
+type RecordCapabilitiesInput struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RecordIds     []*v11.WorkItemId      `protobuf:"bytes,1,rep,name=recordIds,proto3" json:"recordIds,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordCapabilitiesInput) Reset() {
+	*x = RecordCapabilitiesInput{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordCapabilitiesInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordCapabilitiesInput) ProtoMessage() {}
+
+func (x *RecordCapabilitiesInput) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordCapabilitiesInput.ProtoReflect.Descriptor instead.
+func (*RecordCapabilitiesInput) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *RecordCapabilitiesInput) GetRecordIds() []*v11.WorkItemId {
+	if x != nil {
+		return x.RecordIds
+	}
+	return nil
+}
+
+type RecordAttachmentsInput struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RecordIds     []*v11.WorkItemId      `protobuf:"bytes,1,rep,name=recordIds,proto3" json:"recordIds,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordAttachmentsInput) Reset() {
+	*x = RecordAttachmentsInput{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordAttachmentsInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordAttachmentsInput) ProtoMessage() {}
+
+func (x *RecordAttachmentsInput) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordAttachmentsInput.ProtoReflect.Descriptor instead.
+func (*RecordAttachmentsInput) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *RecordAttachmentsInput) GetRecordIds() []*v11.WorkItemId {
+	if x != nil {
+		return x.RecordIds
+	}
+	return nil
+}
+
+type RecordAttachments struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RecordId      *string                `protobuf:"bytes,1,opt,name=recordId,proto3,oneof" json:"recordId,omitempty"`
+	Attachments   []*RecordAttachment    `protobuf:"bytes,2,rep,name=attachments,proto3" json:"attachments,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordAttachments) Reset() {
+	*x = RecordAttachments{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordAttachments) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordAttachments) ProtoMessage() {}
+
+func (x *RecordAttachments) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordAttachments.ProtoReflect.Descriptor instead.
+func (*RecordAttachments) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *RecordAttachments) GetRecordId() string {
+	if x != nil && x.RecordId != nil {
+		return *x.RecordId
+	}
+	return ""
+}
+
+func (x *RecordAttachments) GetAttachments() []*RecordAttachment {
+	if x != nil {
+		return x.Attachments
+	}
+	return nil
+}
+
+type RecordAttachment struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            *string                `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	FieldId       *string                `protobuf:"bytes,2,opt,name=fieldId,proto3,oneof" json:"fieldId,omitempty"`
+	FileName      *string                `protobuf:"bytes,3,opt,name=fileName,proto3,oneof" json:"fileName,omitempty"`
+	SizeBytes     *int64                 `protobuf:"varint,4,opt,name=sizeBytes,proto3,oneof" json:"sizeBytes,omitempty"`
+	ContentType   *string                `protobuf:"bytes,5,opt,name=contentType,proto3,oneof" json:"contentType,omitempty"`
+	UploadedAt    *string                `protobuf:"bytes,6,opt,name=uploadedAt,proto3,oneof" json:"uploadedAt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordAttachment) Reset() {
+	*x = RecordAttachment{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordAttachment) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordAttachment) ProtoMessage() {}
+
+func (x *RecordAttachment) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordAttachment.ProtoReflect.Descriptor instead.
+func (*RecordAttachment) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *RecordAttachment) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *RecordAttachment) GetFieldId() string {
+	if x != nil && x.FieldId != nil {
+		return *x.FieldId
+	}
+	return ""
+}
+
+func (x *RecordAttachment) GetFileName() string {
+	if x != nil && x.FileName != nil {
+		return *x.FileName
+	}
+	return ""
+}
+
+func (x *RecordAttachment) GetSizeBytes() int64 {
+	if x != nil && x.SizeBytes != nil {
+		return *x.SizeBytes
+	}
+	return 0
+}
+
+func (x *RecordAttachment) GetContentType() string {
+	if x != nil && x.ContentType != nil {
+		return *x.ContentType
+	}
+	return ""
+}
+
+func (x *RecordAttachment) GetUploadedAt() string {
+	if x != nil && x.UploadedAt != nil {
+		return *x.UploadedAt
+	}
+	return ""
+}
+
+type RecordCapabilities struct {
+	state          protoimpl.MessageState  `protogen:"open.v1"`
+	ConfigRevision *int64                  `protobuf:"varint,1,opt,name=configRevision,proto3,oneof" json:"configRevision,omitempty"`
+	Items          []*RecordCapabilityItem `protobuf:"bytes,2,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *RecordCapabilities) Reset() {
+	*x = RecordCapabilities{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordCapabilities) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordCapabilities) ProtoMessage() {}
+
+func (x *RecordCapabilities) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordCapabilities.ProtoReflect.Descriptor instead.
+func (*RecordCapabilities) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *RecordCapabilities) GetConfigRevision() int64 {
+	if x != nil && x.ConfigRevision != nil {
+		return *x.ConfigRevision
+	}
+	return 0
+}
+
+func (x *RecordCapabilities) GetItems() []*RecordCapabilityItem {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type RecordCapabilityItem struct {
+	state            protoimpl.MessageState            `protogen:"open.v1"`
+	Id               *string                           `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	Code             *string                           `protobuf:"bytes,2,opt,name=code,proto3,oneof" json:"code,omitempty"`
+	Message          *string                           `protobuf:"bytes,3,opt,name=message,proto3,oneof" json:"message,omitempty"`
+	Actions          []RecordCapabilityItem_ActionKind `protobuf:"varint,4,rep,packed,name=actions,proto3,enum=aster.workitem.v1.RecordCapabilityItem_ActionKind" json:"actions,omitempty"`
+	WritableFieldIds []*v11.Id                         `protobuf:"bytes,5,rep,name=writableFieldIds,proto3" json:"writableFieldIds,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *RecordCapabilityItem) Reset() {
+	*x = RecordCapabilityItem{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordCapabilityItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordCapabilityItem) ProtoMessage() {}
+
+func (x *RecordCapabilityItem) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordCapabilityItem.ProtoReflect.Descriptor instead.
+func (*RecordCapabilityItem) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *RecordCapabilityItem) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *RecordCapabilityItem) GetCode() string {
+	if x != nil && x.Code != nil {
+		return *x.Code
+	}
+	return ""
+}
+
+func (x *RecordCapabilityItem) GetMessage() string {
+	if x != nil && x.Message != nil {
+		return *x.Message
+	}
+	return ""
+}
+
+func (x *RecordCapabilityItem) GetActions() []RecordCapabilityItem_ActionKind {
+	if x != nil {
+		return x.Actions
+	}
+	return nil
+}
+
+func (x *RecordCapabilityItem) GetWritableFieldIds() []*v11.Id {
+	if x != nil {
+		return x.WritableFieldIds
+	}
+	return nil
+}
+
+type RecordTransitionTargetsInput struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RecordIds     []*v11.WorkItemId      `protobuf:"bytes,1,rep,name=recordIds,proto3" json:"recordIds,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordTransitionTargetsInput) Reset() {
+	*x = RecordTransitionTargetsInput{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[57]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordTransitionTargetsInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordTransitionTargetsInput) ProtoMessage() {}
+
+func (x *RecordTransitionTargetsInput) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[57]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordTransitionTargetsInput.ProtoReflect.Descriptor instead.
+func (*RecordTransitionTargetsInput) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{57}
+}
+
+func (x *RecordTransitionTargetsInput) GetRecordIds() []*v11.WorkItemId {
+	if x != nil {
+		return x.RecordIds
+	}
+	return nil
+}
+
+type RecordTransitionTargets struct {
+	state          protoimpl.MessageState        `protogen:"open.v1"`
+	ConfigRevision *int64                        `protobuf:"varint,1,opt,name=configRevision,proto3,oneof" json:"configRevision,omitempty"`
+	Items          []*RecordTransitionTargetItem `protobuf:"bytes,2,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *RecordTransitionTargets) Reset() {
+	*x = RecordTransitionTargets{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[58]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordTransitionTargets) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordTransitionTargets) ProtoMessage() {}
+
+func (x *RecordTransitionTargets) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[58]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordTransitionTargets.ProtoReflect.Descriptor instead.
+func (*RecordTransitionTargets) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{58}
+}
+
+func (x *RecordTransitionTargets) GetConfigRevision() int64 {
+	if x != nil && x.ConfigRevision != nil {
+		return *x.ConfigRevision
+	}
+	return 0
+}
+
+func (x *RecordTransitionTargets) GetItems() []*RecordTransitionTargetItem {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+// The statuses that one work item can move to directly. The code explains why an
+// item cannot move at all, for example because it is not visible or the caller
+// may not transition it. An item with a node workflow has no targets. Its status
+// follows its nodes, so nodeTargets lists the actions on them.
+type RecordTransitionTargetItem struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	Id            *string                   `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	Status        *v11.RecordStatus         `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
+	Code          *string                   `protobuf:"bytes,3,opt,name=code,proto3,oneof" json:"code,omitempty"`
+	Message       *string                   `protobuf:"bytes,4,opt,name=message,proto3,oneof" json:"message,omitempty"`
+	BatchAllowed  *bool                     `protobuf:"varint,6,opt,name=batchAllowed,proto3,oneof" json:"batchAllowed,omitempty"`
+	Targets       []*RecordTransitionTarget `protobuf:"bytes,5,rep,name=targets,proto3" json:"targets,omitempty"`
+	NodeTargets   []*RecordNodeTarget       `protobuf:"bytes,7,rep,name=nodeTargets,proto3" json:"nodeTargets,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordTransitionTargetItem) Reset() {
+	*x = RecordTransitionTargetItem{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[59]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordTransitionTargetItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordTransitionTargetItem) ProtoMessage() {}
+
+func (x *RecordTransitionTargetItem) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[59]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordTransitionTargetItem.ProtoReflect.Descriptor instead.
+func (*RecordTransitionTargetItem) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{59}
+}
+
+func (x *RecordTransitionTargetItem) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *RecordTransitionTargetItem) GetStatus() *v11.RecordStatus {
+	if x != nil {
+		return x.Status
+	}
+	return nil
+}
+
+func (x *RecordTransitionTargetItem) GetCode() string {
+	if x != nil && x.Code != nil {
+		return *x.Code
+	}
+	return ""
+}
+
+func (x *RecordTransitionTargetItem) GetMessage() string {
+	if x != nil && x.Message != nil {
+		return *x.Message
+	}
+	return ""
+}
+
+func (x *RecordTransitionTargetItem) GetBatchAllowed() bool {
+	if x != nil && x.BatchAllowed != nil {
+		return *x.BatchAllowed
+	}
+	return false
+}
+
+func (x *RecordTransitionTargetItem) GetTargets() []*RecordTransitionTarget {
+	if x != nil {
+		return x.Targets
+	}
+	return nil
+}
+
+func (x *RecordTransitionTargetItem) GetNodeTargets() []*RecordNodeTarget {
+	if x != nil {
+		return x.NodeTargets
+	}
+	return nil
+}
+
+// A node of the workflow version that the work item uses.
+type RecordNodeReference struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            *string                `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	Name          *string                `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordNodeReference) Reset() {
+	*x = RecordNodeReference{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[60]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordNodeReference) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordNodeReference) ProtoMessage() {}
+
+func (x *RecordNodeReference) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[60]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordNodeReference.ProtoReflect.Descriptor instead.
+func (*RecordNodeReference) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{60}
+}
+
+func (x *RecordNodeReference) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *RecordNodeReference) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+// What one action on an active node would do.
+type RecordNodeTarget struct {
+	state              protoimpl.MessageState       `protogen:"open.v1"`
+	Node               *RecordNodeReference         `protobuf:"bytes,1,opt,name=node,proto3" json:"node,omitempty"`
+	Attempt            *int64                       `protobuf:"varint,2,opt,name=attempt,proto3,oneof" json:"attempt,omitempty"`
+	Revision           *string                      `protobuf:"bytes,3,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
+	Action             *RecordNodeTarget_ActionKind `protobuf:"varint,4,opt,name=action,proto3,enum=aster.workitem.v1.RecordNodeTarget_ActionKind,oneof" json:"action,omitempty"`
+	ReturnTo           *RecordNodeReference         `protobuf:"bytes,5,opt,name=returnTo,proto3" json:"returnTo,omitempty"`
+	Allowed            *bool                        `protobuf:"varint,6,opt,name=allowed,proto3,oneof" json:"allowed,omitempty"`
+	Waits              *bool                        `protobuf:"varint,7,opt,name=waits,proto3,oneof" json:"waits,omitempty"`
+	Status             *v11.RecordStatus            `protobuf:"bytes,8,opt,name=status,proto3" json:"status,omitempty"`
+	Opens              []*RecordNodeReference       `protobuf:"bytes,9,rep,name=opens,proto3" json:"opens,omitempty"`
+	HasForm            *bool                        `protobuf:"varint,10,opt,name=hasForm,proto3,oneof" json:"hasForm,omitempty"`
+	RequiresForm       *bool                        `protobuf:"varint,11,opt,name=requiresForm,proto3,oneof" json:"requiresForm,omitempty"`
+	RequiresConclusion *bool                        `protobuf:"varint,12,opt,name=requiresConclusion,proto3,oneof" json:"requiresConclusion,omitempty"`
+	Code               *string                      `protobuf:"bytes,13,opt,name=code,proto3,oneof" json:"code,omitempty"`
+	Message            *string                      `protobuf:"bytes,14,opt,name=message,proto3,oneof" json:"message,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *RecordNodeTarget) Reset() {
+	*x = RecordNodeTarget{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[61]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordNodeTarget) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordNodeTarget) ProtoMessage() {}
+
+func (x *RecordNodeTarget) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[61]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordNodeTarget.ProtoReflect.Descriptor instead.
+func (*RecordNodeTarget) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{61}
+}
+
+func (x *RecordNodeTarget) GetNode() *RecordNodeReference {
+	if x != nil {
+		return x.Node
+	}
+	return nil
+}
+
+func (x *RecordNodeTarget) GetAttempt() int64 {
+	if x != nil && x.Attempt != nil {
+		return *x.Attempt
+	}
+	return 0
+}
+
+func (x *RecordNodeTarget) GetRevision() string {
+	if x != nil && x.Revision != nil {
+		return *x.Revision
+	}
+	return ""
+}
+
+func (x *RecordNodeTarget) GetAction() RecordNodeTarget_ActionKind {
+	if x != nil && x.Action != nil {
+		return *x.Action
+	}
+	return RecordNodeTarget_ACTION_UNSPECIFIED
+}
+
+func (x *RecordNodeTarget) GetReturnTo() *RecordNodeReference {
+	if x != nil {
+		return x.ReturnTo
+	}
+	return nil
+}
+
+func (x *RecordNodeTarget) GetAllowed() bool {
+	if x != nil && x.Allowed != nil {
+		return *x.Allowed
+	}
+	return false
+}
+
+func (x *RecordNodeTarget) GetWaits() bool {
+	if x != nil && x.Waits != nil {
+		return *x.Waits
+	}
+	return false
+}
+
+func (x *RecordNodeTarget) GetStatus() *v11.RecordStatus {
+	if x != nil {
+		return x.Status
+	}
+	return nil
+}
+
+func (x *RecordNodeTarget) GetOpens() []*RecordNodeReference {
+	if x != nil {
+		return x.Opens
+	}
+	return nil
+}
+
+func (x *RecordNodeTarget) GetHasForm() bool {
+	if x != nil && x.HasForm != nil {
+		return *x.HasForm
+	}
+	return false
+}
+
+func (x *RecordNodeTarget) GetRequiresForm() bool {
+	if x != nil && x.RequiresForm != nil {
+		return *x.RequiresForm
+	}
+	return false
+}
+
+func (x *RecordNodeTarget) GetRequiresConclusion() bool {
+	if x != nil && x.RequiresConclusion != nil {
+		return *x.RequiresConclusion
+	}
+	return false
+}
+
+func (x *RecordNodeTarget) GetCode() string {
+	if x != nil && x.Code != nil {
+		return *x.Code
+	}
+	return ""
+}
+
+func (x *RecordNodeTarget) GetMessage() string {
+	if x != nil && x.Message != nil {
+		return *x.Message
+	}
+	return ""
+}
+
+type RecordTransitionTarget struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        *v11.RecordStatus      `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"`
+	Allowed       *bool                  `protobuf:"varint,2,opt,name=allowed,proto3,oneof" json:"allowed,omitempty"`
+	HasForm       *bool                  `protobuf:"varint,3,opt,name=hasForm,proto3,oneof" json:"hasForm,omitempty"`
+	RequiresForm  *bool                  `protobuf:"varint,4,opt,name=requiresForm,proto3,oneof" json:"requiresForm,omitempty"`
+	WillArchive   *bool                  `protobuf:"varint,5,opt,name=willArchive,proto3,oneof" json:"willArchive,omitempty"`
+	Code          *string                `protobuf:"bytes,6,opt,name=code,proto3,oneof" json:"code,omitempty"`
+	Message       *string                `protobuf:"bytes,7,opt,name=message,proto3,oneof" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordTransitionTarget) Reset() {
+	*x = RecordTransitionTarget{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[62]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordTransitionTarget) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordTransitionTarget) ProtoMessage() {}
+
+func (x *RecordTransitionTarget) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[62]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordTransitionTarget.ProtoReflect.Descriptor instead.
+func (*RecordTransitionTarget) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{62}
+}
+
+func (x *RecordTransitionTarget) GetStatus() *v11.RecordStatus {
+	if x != nil {
+		return x.Status
+	}
+	return nil
+}
+
+func (x *RecordTransitionTarget) GetAllowed() bool {
+	if x != nil && x.Allowed != nil {
+		return *x.Allowed
+	}
+	return false
+}
+
+func (x *RecordTransitionTarget) GetHasForm() bool {
+	if x != nil && x.HasForm != nil {
+		return *x.HasForm
+	}
+	return false
+}
+
+func (x *RecordTransitionTarget) GetRequiresForm() bool {
+	if x != nil && x.RequiresForm != nil {
+		return *x.RequiresForm
+	}
+	return false
+}
+
+func (x *RecordTransitionTarget) GetWillArchive() bool {
+	if x != nil && x.WillArchive != nil {
+		return *x.WillArchive
+	}
+	return false
+}
+
+func (x *RecordTransitionTarget) GetCode() string {
+	if x != nil && x.Code != nil {
+		return *x.Code
+	}
+	return ""
+}
+
+func (x *RecordTransitionTarget) GetMessage() string {
+	if x != nil && x.Message != nil {
+		return *x.Message
+	}
+	return ""
+}
+
 type RecordBatchNodeActionInput struct {
 	state                  protoimpl.MessageState       `protogen:"open.v1"`
 	ExpectedConfigRevision *int64                       `protobuf:"varint,1,opt,name=expectedConfigRevision,proto3,oneof" json:"expectedConfigRevision,omitempty"`
@@ -3863,7 +7279,7 @@ type RecordBatchNodeActionInput struct {
 
 func (x *RecordBatchNodeActionInput) Reset() {
 	*x = RecordBatchNodeActionInput{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[30]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3875,7 +7291,7 @@ func (x *RecordBatchNodeActionInput) String() string {
 func (*RecordBatchNodeActionInput) ProtoMessage() {}
 
 func (x *RecordBatchNodeActionInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[30]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3888,7 +7304,7 @@ func (x *RecordBatchNodeActionInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordBatchNodeActionInput.ProtoReflect.Descriptor instead.
 func (*RecordBatchNodeActionInput) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{30}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *RecordBatchNodeActionInput) GetExpectedConfigRevision() int64 {
@@ -3928,7 +7344,7 @@ type RecordBatchNodeActionItem struct {
 
 func (x *RecordBatchNodeActionItem) Reset() {
 	*x = RecordBatchNodeActionItem{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[31]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3940,7 +7356,7 @@ func (x *RecordBatchNodeActionItem) String() string {
 func (*RecordBatchNodeActionItem) ProtoMessage() {}
 
 func (x *RecordBatchNodeActionItem) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[31]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3953,7 +7369,7 @@ func (x *RecordBatchNodeActionItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordBatchNodeActionItem.ProtoReflect.Descriptor instead.
 func (*RecordBatchNodeActionItem) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{31}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *RecordBatchNodeActionItem) GetId() string {
@@ -4023,7 +7439,7 @@ type RecordNodeIntentReceipt struct {
 
 func (x *RecordNodeIntentReceipt) Reset() {
 	*x = RecordNodeIntentReceipt{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[32]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4035,7 +7451,7 @@ func (x *RecordNodeIntentReceipt) String() string {
 func (*RecordNodeIntentReceipt) ProtoMessage() {}
 
 func (x *RecordNodeIntentReceipt) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[32]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4048,7 +7464,7 @@ func (x *RecordNodeIntentReceipt) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordNodeIntentReceipt.ProtoReflect.Descriptor instead.
 func (*RecordNodeIntentReceipt) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{32}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *RecordNodeIntentReceipt) GetId() string {
@@ -4084,7 +7500,7 @@ type RecordBatchLifecycleInput struct {
 
 func (x *RecordBatchLifecycleInput) Reset() {
 	*x = RecordBatchLifecycleInput{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[33]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4096,7 +7512,7 @@ func (x *RecordBatchLifecycleInput) String() string {
 func (*RecordBatchLifecycleInput) ProtoMessage() {}
 
 func (x *RecordBatchLifecycleInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[33]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4109,7 +7525,7 @@ func (x *RecordBatchLifecycleInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordBatchLifecycleInput.ProtoReflect.Descriptor instead.
 func (*RecordBatchLifecycleInput) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{33}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *RecordBatchLifecycleInput) GetAction() RecordBatchLifecycleInput_ActionKind {
@@ -4154,7 +7570,7 @@ type RecordBatchLifecyclePreview struct {
 
 func (x *RecordBatchLifecyclePreview) Reset() {
 	*x = RecordBatchLifecyclePreview{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[34]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4166,7 +7582,7 @@ func (x *RecordBatchLifecyclePreview) String() string {
 func (*RecordBatchLifecyclePreview) ProtoMessage() {}
 
 func (x *RecordBatchLifecyclePreview) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[34]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4179,7 +7595,7 @@ func (x *RecordBatchLifecyclePreview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordBatchLifecyclePreview.ProtoReflect.Descriptor instead.
 func (*RecordBatchLifecyclePreview) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{34}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *RecordBatchLifecyclePreview) GetAction() RecordBatchLifecyclePreview_ActionKind {
@@ -4235,7 +7651,7 @@ type RecordBatchLifecycleResult struct {
 
 func (x *RecordBatchLifecycleResult) Reset() {
 	*x = RecordBatchLifecycleResult{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[35]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4247,7 +7663,7 @@ func (x *RecordBatchLifecycleResult) String() string {
 func (*RecordBatchLifecycleResult) ProtoMessage() {}
 
 func (x *RecordBatchLifecycleResult) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[35]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4260,7 +7676,7 @@ func (x *RecordBatchLifecycleResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordBatchLifecycleResult.ProtoReflect.Descriptor instead.
 func (*RecordBatchLifecycleResult) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{35}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *RecordBatchLifecycleResult) GetAction() RecordBatchLifecycleResult_ActionKind {
@@ -4294,7 +7710,7 @@ type WorkItemBatchLifecycleItem struct {
 
 func (x *WorkItemBatchLifecycleItem) Reset() {
 	*x = WorkItemBatchLifecycleItem{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[36]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4306,7 +7722,7 @@ func (x *WorkItemBatchLifecycleItem) String() string {
 func (*WorkItemBatchLifecycleItem) ProtoMessage() {}
 
 func (x *WorkItemBatchLifecycleItem) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[36]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4319,7 +7735,7 @@ func (x *WorkItemBatchLifecycleItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkItemBatchLifecycleItem.ProtoReflect.Descriptor instead.
 func (*WorkItemBatchLifecycleItem) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{36}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *WorkItemBatchLifecycleItem) GetId() string {
@@ -4350,7 +7766,7 @@ type RaiseRecordReviewIssueInput struct {
 
 func (x *RaiseRecordReviewIssueInput) Reset() {
 	*x = RaiseRecordReviewIssueInput{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[37]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4362,7 +7778,7 @@ func (x *RaiseRecordReviewIssueInput) String() string {
 func (*RaiseRecordReviewIssueInput) ProtoMessage() {}
 
 func (x *RaiseRecordReviewIssueInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[37]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4375,7 +7791,7 @@ func (x *RaiseRecordReviewIssueInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RaiseRecordReviewIssueInput.ProtoReflect.Descriptor instead.
 func (*RaiseRecordReviewIssueInput) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{37}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *RaiseRecordReviewIssueInput) GetRevision() string {
@@ -4430,7 +7846,7 @@ type RaisedRecordReviewIssue struct {
 
 func (x *RaisedRecordReviewIssue) Reset() {
 	*x = RaisedRecordReviewIssue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[38]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4442,7 +7858,7 @@ func (x *RaisedRecordReviewIssue) String() string {
 func (*RaisedRecordReviewIssue) ProtoMessage() {}
 
 func (x *RaisedRecordReviewIssue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[38]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4455,7 +7871,7 @@ func (x *RaisedRecordReviewIssue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RaisedRecordReviewIssue.ProtoReflect.Descriptor instead.
 func (*RaisedRecordReviewIssue) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{38}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *RaisedRecordReviewIssue) GetSourceNodeRevision() string {
@@ -4483,7 +7899,7 @@ type TrimRecordReviewElementInput struct {
 
 func (x *TrimRecordReviewElementInput) Reset() {
 	*x = TrimRecordReviewElementInput{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[39]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4495,7 +7911,7 @@ func (x *TrimRecordReviewElementInput) String() string {
 func (*TrimRecordReviewElementInput) ProtoMessage() {}
 
 func (x *TrimRecordReviewElementInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[39]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4508,7 +7924,7 @@ func (x *TrimRecordReviewElementInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrimRecordReviewElementInput.ProtoReflect.Descriptor instead.
 func (*TrimRecordReviewElementInput) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{39}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *TrimRecordReviewElementInput) GetRevision() string {
@@ -4543,7 +7959,7 @@ type AddRecordReviewElementInput struct {
 
 func (x *AddRecordReviewElementInput) Reset() {
 	*x = AddRecordReviewElementInput{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[40]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4555,7 +7971,7 @@ func (x *AddRecordReviewElementInput) String() string {
 func (*AddRecordReviewElementInput) ProtoMessage() {}
 
 func (x *AddRecordReviewElementInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[40]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4568,7 +7984,7 @@ func (x *AddRecordReviewElementInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddRecordReviewElementInput.ProtoReflect.Descriptor instead.
 func (*AddRecordReviewElementInput) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{40}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *AddRecordReviewElementInput) GetRevision() string {
@@ -4609,7 +8025,7 @@ type RecordNodeAction struct {
 
 func (x *RecordNodeAction) Reset() {
 	*x = RecordNodeAction{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[41]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4621,7 +8037,7 @@ func (x *RecordNodeAction) String() string {
 func (*RecordNodeAction) ProtoMessage() {}
 
 func (x *RecordNodeAction) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[41]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4634,7 +8050,7 @@ func (x *RecordNodeAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordNodeAction.ProtoReflect.Descriptor instead.
 func (*RecordNodeAction) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{41}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *RecordNodeAction) GetRevision() string {
@@ -4710,7 +8126,7 @@ type RecordNodeFlow struct {
 
 func (x *RecordNodeFlow) Reset() {
 	*x = RecordNodeFlow{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[42]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4722,7 +8138,7 @@ func (x *RecordNodeFlow) String() string {
 func (*RecordNodeFlow) ProtoMessage() {}
 
 func (x *RecordNodeFlow) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[42]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4735,7 +8151,7 @@ func (x *RecordNodeFlow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordNodeFlow.ProtoReflect.Descriptor instead.
 func (*RecordNodeFlow) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{42}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *RecordNodeFlow) GetRecordNodeFlowSnapshot() *v12.RecordNodeFlowSnapshot {
@@ -4763,7 +8179,7 @@ type RecordWorkflowMigrationOptions struct {
 
 func (x *RecordWorkflowMigrationOptions) Reset() {
 	*x = RecordWorkflowMigrationOptions{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[43]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4775,7 +8191,7 @@ func (x *RecordWorkflowMigrationOptions) String() string {
 func (*RecordWorkflowMigrationOptions) ProtoMessage() {}
 
 func (x *RecordWorkflowMigrationOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[43]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4788,7 +8204,7 @@ func (x *RecordWorkflowMigrationOptions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordWorkflowMigrationOptions.ProtoReflect.Descriptor instead.
 func (*RecordWorkflowMigrationOptions) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{43}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *RecordWorkflowMigrationOptions) GetExpectedConfigRevision() int64 {
@@ -4821,7 +8237,7 @@ type RecordWorkflowMigrationInput struct {
 
 func (x *RecordWorkflowMigrationInput) Reset() {
 	*x = RecordWorkflowMigrationInput{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[44]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4833,7 +8249,7 @@ func (x *RecordWorkflowMigrationInput) String() string {
 func (*RecordWorkflowMigrationInput) ProtoMessage() {}
 
 func (x *RecordWorkflowMigrationInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[44]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4846,7 +8262,7 @@ func (x *RecordWorkflowMigrationInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordWorkflowMigrationInput.ProtoReflect.Descriptor instead.
 func (*RecordWorkflowMigrationInput) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{44}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *RecordWorkflowMigrationInput) GetRecordWorkflowMigrationOptions() *RecordWorkflowMigrationOptions {
@@ -4866,7 +8282,7 @@ type RecordWorkflowMigrationCommit struct {
 
 func (x *RecordWorkflowMigrationCommit) Reset() {
 	*x = RecordWorkflowMigrationCommit{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[45]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4878,7 +8294,7 @@ func (x *RecordWorkflowMigrationCommit) String() string {
 func (*RecordWorkflowMigrationCommit) ProtoMessage() {}
 
 func (x *RecordWorkflowMigrationCommit) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[45]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4891,7 +8307,7 @@ func (x *RecordWorkflowMigrationCommit) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordWorkflowMigrationCommit.ProtoReflect.Descriptor instead.
 func (*RecordWorkflowMigrationCommit) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{45}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *RecordWorkflowMigrationCommit) GetRecordWorkflowMigrationOptions() *RecordWorkflowMigrationOptions {
@@ -4919,7 +8335,7 @@ type RecordWorkflowMigrationOption struct {
 
 func (x *RecordWorkflowMigrationOption) Reset() {
 	*x = RecordWorkflowMigrationOption{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[46]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4931,7 +8347,7 @@ func (x *RecordWorkflowMigrationOption) String() string {
 func (*RecordWorkflowMigrationOption) ProtoMessage() {}
 
 func (x *RecordWorkflowMigrationOption) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[46]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4944,7 +8360,7 @@ func (x *RecordWorkflowMigrationOption) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordWorkflowMigrationOption.ProtoReflect.Descriptor instead.
 func (*RecordWorkflowMigrationOption) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{46}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *RecordWorkflowMigrationOption) GetId() string {
@@ -4977,7 +8393,7 @@ type RecordWorkflowMigrationPreviewHash struct {
 
 func (x *RecordWorkflowMigrationPreviewHash) Reset() {
 	*x = RecordWorkflowMigrationPreviewHash{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[47]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4989,7 +8405,7 @@ func (x *RecordWorkflowMigrationPreviewHash) String() string {
 func (*RecordWorkflowMigrationPreviewHash) ProtoMessage() {}
 
 func (x *RecordWorkflowMigrationPreviewHash) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[47]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5002,7 +8418,7 @@ func (x *RecordWorkflowMigrationPreviewHash) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use RecordWorkflowMigrationPreviewHash.ProtoReflect.Descriptor instead.
 func (*RecordWorkflowMigrationPreviewHash) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{47}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *RecordWorkflowMigrationPreviewHash) GetValue() string {
@@ -5030,7 +8446,7 @@ type RecordWorkflowMigrationGroup struct {
 
 func (x *RecordWorkflowMigrationGroup) Reset() {
 	*x = RecordWorkflowMigrationGroup{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[48]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5042,7 +8458,7 @@ func (x *RecordWorkflowMigrationGroup) String() string {
 func (*RecordWorkflowMigrationGroup) ProtoMessage() {}
 
 func (x *RecordWorkflowMigrationGroup) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[48]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5055,7 +8471,7 @@ func (x *RecordWorkflowMigrationGroup) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordWorkflowMigrationGroup.ProtoReflect.Descriptor instead.
 func (*RecordWorkflowMigrationGroup) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{48}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *RecordWorkflowMigrationGroup) GetId() string {
@@ -5138,7 +8554,7 @@ type RecordWorkflowMigrationResult struct {
 
 func (x *RecordWorkflowMigrationResult) Reset() {
 	*x = RecordWorkflowMigrationResult{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[49]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5150,7 +8566,7 @@ func (x *RecordWorkflowMigrationResult) String() string {
 func (*RecordWorkflowMigrationResult) ProtoMessage() {}
 
 func (x *RecordWorkflowMigrationResult) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[49]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5163,7 +8579,7 @@ func (x *RecordWorkflowMigrationResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordWorkflowMigrationResult.ProtoReflect.Descriptor instead.
 func (*RecordWorkflowMigrationResult) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{49}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *RecordWorkflowMigrationResult) GetItems() []*v1.WorkItemSnapshot {
@@ -5193,7 +8609,7 @@ type RecordWorkflowMigrationPreview struct {
 
 func (x *RecordWorkflowMigrationPreview) Reset() {
 	*x = RecordWorkflowMigrationPreview{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[50]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5205,7 +8621,7 @@ func (x *RecordWorkflowMigrationPreview) String() string {
 func (*RecordWorkflowMigrationPreview) ProtoMessage() {}
 
 func (x *RecordWorkflowMigrationPreview) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[50]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5218,7 +8634,7 @@ func (x *RecordWorkflowMigrationPreview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordWorkflowMigrationPreview.ProtoReflect.Descriptor instead.
 func (*RecordWorkflowMigrationPreview) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{50}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *RecordWorkflowMigrationPreview) GetProjectConfigRevision() int64 {
@@ -5266,7 +8682,7 @@ type ArchivedRecordPage struct {
 
 func (x *ArchivedRecordPage) Reset() {
 	*x = ArchivedRecordPage{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[51]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5278,7 +8694,7 @@ func (x *ArchivedRecordPage) String() string {
 func (*ArchivedRecordPage) ProtoMessage() {}
 
 func (x *ArchivedRecordPage) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[51]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5291,7 +8707,7 @@ func (x *ArchivedRecordPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArchivedRecordPage.ProtoReflect.Descriptor instead.
 func (*ArchivedRecordPage) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{51}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *ArchivedRecordPage) GetItems() []*ArchivedRecordPage_ItemsItemValue {
@@ -5318,7 +8734,7 @@ type RecordRecycleBinPage struct {
 
 func (x *RecordRecycleBinPage) Reset() {
 	*x = RecordRecycleBinPage{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[52]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5330,7 +8746,7 @@ func (x *RecordRecycleBinPage) String() string {
 func (*RecordRecycleBinPage) ProtoMessage() {}
 
 func (x *RecordRecycleBinPage) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[52]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5343,7 +8759,7 @@ func (x *RecordRecycleBinPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordRecycleBinPage.ProtoReflect.Descriptor instead.
 func (*RecordRecycleBinPage) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{52}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *RecordRecycleBinPage) GetItems() []*RecordRecycleBinEntry {
@@ -5376,7 +8792,7 @@ type RecordRecycleBinEntry struct {
 
 func (x *RecordRecycleBinEntry) Reset() {
 	*x = RecordRecycleBinEntry{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[53]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5388,7 +8804,7 @@ func (x *RecordRecycleBinEntry) String() string {
 func (*RecordRecycleBinEntry) ProtoMessage() {}
 
 func (x *RecordRecycleBinEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[53]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5401,7 +8817,7 @@ func (x *RecordRecycleBinEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordRecycleBinEntry.ProtoReflect.Descriptor instead.
 func (*RecordRecycleBinEntry) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{53}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *RecordRecycleBinEntry) GetId() string {
@@ -5469,7 +8885,7 @@ type RecordRecycleBinRestoreInput struct {
 
 func (x *RecordRecycleBinRestoreInput) Reset() {
 	*x = RecordRecycleBinRestoreInput{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[54]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5481,7 +8897,7 @@ func (x *RecordRecycleBinRestoreInput) String() string {
 func (*RecordRecycleBinRestoreInput) ProtoMessage() {}
 
 func (x *RecordRecycleBinRestoreInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[54]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5494,7 +8910,7 @@ func (x *RecordRecycleBinRestoreInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordRecycleBinRestoreInput.ProtoReflect.Descriptor instead.
 func (*RecordRecycleBinRestoreInput) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{54}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *RecordRecycleBinRestoreInput) GetRevision() string {
@@ -5513,7 +8929,7 @@ type RecordCommentBody struct {
 
 func (x *RecordCommentBody) Reset() {
 	*x = RecordCommentBody{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[55]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5525,7 +8941,7 @@ func (x *RecordCommentBody) String() string {
 func (*RecordCommentBody) ProtoMessage() {}
 
 func (x *RecordCommentBody) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[55]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5538,7 +8954,7 @@ func (x *RecordCommentBody) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordCommentBody.ProtoReflect.Descriptor instead.
 func (*RecordCommentBody) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{55}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *RecordCommentBody) GetValue() string {
@@ -5557,7 +8973,7 @@ type RecordCommentMentionMemberIds struct {
 
 func (x *RecordCommentMentionMemberIds) Reset() {
 	*x = RecordCommentMentionMemberIds{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[56]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5569,7 +8985,7 @@ func (x *RecordCommentMentionMemberIds) String() string {
 func (*RecordCommentMentionMemberIds) ProtoMessage() {}
 
 func (x *RecordCommentMentionMemberIds) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[56]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5582,7 +8998,7 @@ func (x *RecordCommentMentionMemberIds) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordCommentMentionMemberIds.ProtoReflect.Descriptor instead.
 func (*RecordCommentMentionMemberIds) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{56}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *RecordCommentMentionMemberIds) GetValue() []*v11.Id {
@@ -5602,7 +9018,7 @@ type CreateRecordCommentInput struct {
 
 func (x *CreateRecordCommentInput) Reset() {
 	*x = CreateRecordCommentInput{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[57]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5614,7 +9030,7 @@ func (x *CreateRecordCommentInput) String() string {
 func (*CreateRecordCommentInput) ProtoMessage() {}
 
 func (x *CreateRecordCommentInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[57]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5627,7 +9043,7 @@ func (x *CreateRecordCommentInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRecordCommentInput.ProtoReflect.Descriptor instead.
 func (*CreateRecordCommentInput) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{57}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *CreateRecordCommentInput) GetBody() string {
@@ -5655,7 +9071,7 @@ type UpdateRecordCommentInput struct {
 
 func (x *UpdateRecordCommentInput) Reset() {
 	*x = UpdateRecordCommentInput{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[58]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5667,7 +9083,7 @@ func (x *UpdateRecordCommentInput) String() string {
 func (*UpdateRecordCommentInput) ProtoMessage() {}
 
 func (x *UpdateRecordCommentInput) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[58]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5680,7 +9096,7 @@ func (x *UpdateRecordCommentInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRecordCommentInput.ProtoReflect.Descriptor instead.
 func (*UpdateRecordCommentInput) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{58}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *UpdateRecordCommentInput) GetBody() string {
@@ -5715,7 +9131,7 @@ type RecordFollower struct {
 
 func (x *RecordFollower) Reset() {
 	*x = RecordFollower{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[59]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5727,7 +9143,7 @@ func (x *RecordFollower) String() string {
 func (*RecordFollower) ProtoMessage() {}
 
 func (x *RecordFollower) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[59]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5740,7 +9156,7 @@ func (x *RecordFollower) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordFollower.ProtoReflect.Descriptor instead.
 func (*RecordFollower) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{59}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *RecordFollower) GetMemberId() string {
@@ -5774,7 +9190,7 @@ type RecordFollowerPage struct {
 
 func (x *RecordFollowerPage) Reset() {
 	*x = RecordFollowerPage{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[60]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5786,7 +9202,7 @@ func (x *RecordFollowerPage) String() string {
 func (*RecordFollowerPage) ProtoMessage() {}
 
 func (x *RecordFollowerPage) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[60]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5799,7 +9215,7 @@ func (x *RecordFollowerPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordFollowerPage.ProtoReflect.Descriptor instead.
 func (*RecordFollowerPage) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{60}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *RecordFollowerPage) GetItems() []*RecordFollower {
@@ -5817,24 +9233,28 @@ func (x *RecordFollowerPage) GetNextCursor() string {
 }
 
 type FollowedRecord struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ProjectId     *string                `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
-	ProjectName   *string                `protobuf:"bytes,2,opt,name=projectName,proto3,oneof" json:"projectName,omitempty"`
-	RecordId      *string                `protobuf:"bytes,3,opt,name=recordId,proto3,oneof" json:"recordId,omitempty"`
-	Title         *string                `protobuf:"bytes,4,opt,name=title,proto3,oneof" json:"title,omitempty"`
-	TypeId        *string                `protobuf:"bytes,5,opt,name=typeId,proto3,oneof" json:"typeId,omitempty"`
-	TypeName      *string                `protobuf:"bytes,6,opt,name=typeName,proto3,oneof" json:"typeName,omitempty"`
-	Status        *string                `protobuf:"bytes,7,opt,name=status,proto3,oneof" json:"status,omitempty"`
-	DisplayCode   *string                `protobuf:"bytes,8,opt,name=displayCode,proto3,oneof" json:"displayCode,omitempty"`
-	FollowedAt    *string                `protobuf:"bytes,9,opt,name=followedAt,proto3,oneof" json:"followedAt,omitempty"`
-	ArchivedAt    *string                `protobuf:"bytes,10,opt,name=archivedAt,proto3,oneof" json:"archivedAt,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState             `protogen:"open.v1"`
+	ProjectId      *string                            `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
+	ProjectName    *string                            `protobuf:"bytes,2,opt,name=projectName,proto3,oneof" json:"projectName,omitempty"`
+	RecordId       *string                            `protobuf:"bytes,3,opt,name=recordId,proto3,oneof" json:"recordId,omitempty"`
+	Title          *string                            `protobuf:"bytes,4,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	TypeId         *string                            `protobuf:"bytes,5,opt,name=typeId,proto3,oneof" json:"typeId,omitempty"`
+	TypeName       *string                            `protobuf:"bytes,6,opt,name=typeName,proto3,oneof" json:"typeName,omitempty"`
+	Status         *string                            `protobuf:"bytes,7,opt,name=status,proto3,oneof" json:"status,omitempty"`
+	DisplayCode    *string                            `protobuf:"bytes,8,opt,name=displayCode,proto3,oneof" json:"displayCode,omitempty"`
+	FollowedAt     *string                            `protobuf:"bytes,9,opt,name=followedAt,proto3,oneof" json:"followedAt,omitempty"`
+	ArchivedAt     *string                            `protobuf:"bytes,10,opt,name=archivedAt,proto3,oneof" json:"archivedAt,omitempty"`
+	SpaceId        *string                            `protobuf:"bytes,11,opt,name=spaceId,proto3,oneof" json:"spaceId,omitempty"`
+	StatusName     *string                            `protobuf:"bytes,12,opt,name=statusName,proto3,oneof" json:"statusName,omitempty"`
+	StatusCategory *FollowedRecord_StatusCategoryKind `protobuf:"varint,13,opt,name=statusCategory,proto3,enum=aster.workitem.v1.FollowedRecord_StatusCategoryKind,oneof" json:"statusCategory,omitempty"`
+	StatusColor    *FollowedRecord_StatusColorKind    `protobuf:"varint,14,opt,name=statusColor,proto3,enum=aster.workitem.v1.FollowedRecord_StatusColorKind,oneof" json:"statusColor,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *FollowedRecord) Reset() {
 	*x = FollowedRecord{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[61]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5846,7 +9266,7 @@ func (x *FollowedRecord) String() string {
 func (*FollowedRecord) ProtoMessage() {}
 
 func (x *FollowedRecord) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[61]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5859,7 +9279,7 @@ func (x *FollowedRecord) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FollowedRecord.ProtoReflect.Descriptor instead.
 func (*FollowedRecord) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{61}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *FollowedRecord) GetProjectId() string {
@@ -5932,6 +9352,34 @@ func (x *FollowedRecord) GetArchivedAt() string {
 	return ""
 }
 
+func (x *FollowedRecord) GetSpaceId() string {
+	if x != nil && x.SpaceId != nil {
+		return *x.SpaceId
+	}
+	return ""
+}
+
+func (x *FollowedRecord) GetStatusName() string {
+	if x != nil && x.StatusName != nil {
+		return *x.StatusName
+	}
+	return ""
+}
+
+func (x *FollowedRecord) GetStatusCategory() FollowedRecord_StatusCategoryKind {
+	if x != nil && x.StatusCategory != nil {
+		return *x.StatusCategory
+	}
+	return FollowedRecord_STATUS_CATEGORY_UNSPECIFIED
+}
+
+func (x *FollowedRecord) GetStatusColor() FollowedRecord_StatusColorKind {
+	if x != nil && x.StatusColor != nil {
+		return *x.StatusColor
+	}
+	return FollowedRecord_STATUS_COLOR_UNSPECIFIED
+}
+
 type FollowedRecordPage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*FollowedRecord      `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
@@ -5942,7 +9390,7 @@ type FollowedRecordPage struct {
 
 func (x *FollowedRecordPage) Reset() {
 	*x = FollowedRecordPage{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[62]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5954,7 +9402,7 @@ func (x *FollowedRecordPage) String() string {
 func (*FollowedRecordPage) ProtoMessage() {}
 
 func (x *FollowedRecordPage) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[62]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5967,7 +9415,7 @@ func (x *FollowedRecordPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FollowedRecordPage.ProtoReflect.Descriptor instead.
 func (*FollowedRecordPage) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{62}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *FollowedRecordPage) GetItems() []*FollowedRecord {
@@ -6000,7 +9448,7 @@ type RecordComment struct {
 
 func (x *RecordComment) Reset() {
 	*x = RecordComment{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[63]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6012,7 +9460,7 @@ func (x *RecordComment) String() string {
 func (*RecordComment) ProtoMessage() {}
 
 func (x *RecordComment) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[63]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6025,7 +9473,7 @@ func (x *RecordComment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordComment.ProtoReflect.Descriptor instead.
 func (*RecordComment) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{63}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *RecordComment) GetId() string {
@@ -6094,7 +9542,7 @@ type RecordCommentPage struct {
 
 func (x *RecordCommentPage) Reset() {
 	*x = RecordCommentPage{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[64]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6106,7 +9554,7 @@ func (x *RecordCommentPage) String() string {
 func (*RecordCommentPage) ProtoMessage() {}
 
 func (x *RecordCommentPage) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[64]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6119,7 +9567,7 @@ func (x *RecordCommentPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordCommentPage.ProtoReflect.Descriptor instead.
 func (*RecordCommentPage) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{64}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *RecordCommentPage) GetItems() []*RecordComment {
@@ -6146,7 +9594,7 @@ type RecordHistoryPage struct {
 
 func (x *RecordHistoryPage) Reset() {
 	*x = RecordHistoryPage{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[65]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6158,7 +9606,7 @@ func (x *RecordHistoryPage) String() string {
 func (*RecordHistoryPage) ProtoMessage() {}
 
 func (x *RecordHistoryPage) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[65]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6171,7 +9619,7 @@ func (x *RecordHistoryPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordHistoryPage.ProtoReflect.Descriptor instead.
 func (*RecordHistoryPage) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{65}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *RecordHistoryPage) GetItems() []*RecordHistoryEntry {
@@ -6202,7 +9650,7 @@ type RecordHistoryEntry struct {
 
 func (x *RecordHistoryEntry) Reset() {
 	*x = RecordHistoryEntry{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[66]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6214,7 +9662,7 @@ func (x *RecordHistoryEntry) String() string {
 func (*RecordHistoryEntry) ProtoMessage() {}
 
 func (x *RecordHistoryEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[66]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6227,7 +9675,7 @@ func (x *RecordHistoryEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordHistoryEntry.ProtoReflect.Descriptor instead.
 func (*RecordHistoryEntry) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{66}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *RecordHistoryEntry) GetId() string {
@@ -6286,7 +9734,7 @@ type RecordHistoryActor struct {
 
 func (x *RecordHistoryActor) Reset() {
 	*x = RecordHistoryActor{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[67]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6298,7 +9746,7 @@ func (x *RecordHistoryActor) String() string {
 func (*RecordHistoryActor) ProtoMessage() {}
 
 func (x *RecordHistoryActor) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[67]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6311,7 +9759,7 @@ func (x *RecordHistoryActor) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordHistoryActor.ProtoReflect.Descriptor instead.
 func (*RecordHistoryActor) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{67}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *RecordHistoryActor) GetId() string {
@@ -6368,7 +9816,7 @@ type RecordHistoryChange struct {
 
 func (x *RecordHistoryChange) Reset() {
 	*x = RecordHistoryChange{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[68]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6380,7 +9828,7 @@ func (x *RecordHistoryChange) String() string {
 func (*RecordHistoryChange) ProtoMessage() {}
 
 func (x *RecordHistoryChange) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[68]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6393,7 +9841,7 @@ func (x *RecordHistoryChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordHistoryChange.ProtoReflect.Descriptor instead.
 func (*RecordHistoryChange) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{68}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *RecordHistoryChange) GetField() RecordHistoryChange_FieldKind {
@@ -6434,7 +9882,7 @@ type RecordHistoryReviewOpinion struct {
 
 func (x *RecordHistoryReviewOpinion) Reset() {
 	*x = RecordHistoryReviewOpinion{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[69]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6446,7 +9894,7 @@ func (x *RecordHistoryReviewOpinion) String() string {
 func (*RecordHistoryReviewOpinion) ProtoMessage() {}
 
 func (x *RecordHistoryReviewOpinion) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[69]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6459,7 +9907,7 @@ func (x *RecordHistoryReviewOpinion) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordHistoryReviewOpinion.ProtoReflect.Descriptor instead.
 func (*RecordHistoryReviewOpinion) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{69}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *RecordHistoryReviewOpinion) GetConclusionId() string {
@@ -6491,7 +9939,7 @@ type Workspace struct {
 
 func (x *Workspace) Reset() {
 	*x = Workspace{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[70]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6503,7 +9951,7 @@ func (x *Workspace) String() string {
 func (*Workspace) ProtoMessage() {}
 
 func (x *Workspace) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[70]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6516,7 +9964,7 @@ func (x *Workspace) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Workspace.ProtoReflect.Descriptor instead.
 func (*Workspace) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{70}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *Workspace) GetProject() *v11.Project {
@@ -6568,6 +10016,1764 @@ func (x *Workspace) GetRelations() []*v11.Relation {
 	return nil
 }
 
+type AgentToolRequest struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Jsonrpc       *string                    `protobuf:"bytes,1,opt,name=jsonrpc,proto3,oneof" json:"jsonrpc,omitempty"`
+	Id            *AgentToolCallId           `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	Method        *string                    `protobuf:"bytes,3,opt,name=method,proto3,oneof" json:"method,omitempty"`
+	Params        map[string]*structpb.Value `protobuf:"bytes,4,rep,name=params,proto3" json:"params,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AgentToolRequest) Reset() {
+	*x = AgentToolRequest{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[104]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentToolRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentToolRequest) ProtoMessage() {}
+
+func (x *AgentToolRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[104]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentToolRequest.ProtoReflect.Descriptor instead.
+func (*AgentToolRequest) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{104}
+}
+
+func (x *AgentToolRequest) GetJsonrpc() string {
+	if x != nil && x.Jsonrpc != nil {
+		return *x.Jsonrpc
+	}
+	return ""
+}
+
+func (x *AgentToolRequest) GetId() *AgentToolCallId {
+	if x != nil {
+		return x.Id
+	}
+	return nil
+}
+
+func (x *AgentToolRequest) GetMethod() string {
+	if x != nil && x.Method != nil {
+		return *x.Method
+	}
+	return ""
+}
+
+func (x *AgentToolRequest) GetParams() map[string]*structpb.Value {
+	if x != nil {
+		return x.Params
+	}
+	return nil
+}
+
+type AgentToolResponse struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Jsonrpc       *string                    `protobuf:"bytes,1,opt,name=jsonrpc,proto3,oneof" json:"jsonrpc,omitempty"`
+	Id            *AgentToolCallId           `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	Result        map[string]*structpb.Value `protobuf:"bytes,3,rep,name=result,proto3" json:"result,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Error         *AgentToolProtocolError    `protobuf:"bytes,4,opt,name=error,proto3" json:"error,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AgentToolResponse) Reset() {
+	*x = AgentToolResponse{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[105]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentToolResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentToolResponse) ProtoMessage() {}
+
+func (x *AgentToolResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[105]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentToolResponse.ProtoReflect.Descriptor instead.
+func (*AgentToolResponse) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{105}
+}
+
+func (x *AgentToolResponse) GetJsonrpc() string {
+	if x != nil && x.Jsonrpc != nil {
+		return *x.Jsonrpc
+	}
+	return ""
+}
+
+func (x *AgentToolResponse) GetId() *AgentToolCallId {
+	if x != nil {
+		return x.Id
+	}
+	return nil
+}
+
+func (x *AgentToolResponse) GetResult() map[string]*structpb.Value {
+	if x != nil {
+		return x.Result
+	}
+	return nil
+}
+
+func (x *AgentToolResponse) GetError() *AgentToolProtocolError {
+	if x != nil {
+		return x.Error
+	}
+	return nil
+}
+
+type AgentToolCallId struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Value:
+	//
+	//	*AgentToolCallId_Text
+	//	*AgentToolCallId_Number
+	Value         isAgentToolCallId_Value `protobuf_oneof:"value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AgentToolCallId) Reset() {
+	*x = AgentToolCallId{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[106]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentToolCallId) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentToolCallId) ProtoMessage() {}
+
+func (x *AgentToolCallId) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[106]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentToolCallId.ProtoReflect.Descriptor instead.
+func (*AgentToolCallId) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{106}
+}
+
+func (x *AgentToolCallId) GetValue() isAgentToolCallId_Value {
+	if x != nil {
+		return x.Value
+	}
+	return nil
+}
+
+func (x *AgentToolCallId) GetText() string {
+	if x != nil {
+		if x, ok := x.Value.(*AgentToolCallId_Text); ok {
+			return x.Text
+		}
+	}
+	return ""
+}
+
+func (x *AgentToolCallId) GetNumber() int64 {
+	if x != nil {
+		if x, ok := x.Value.(*AgentToolCallId_Number); ok {
+			return x.Number
+		}
+	}
+	return 0
+}
+
+type isAgentToolCallId_Value interface {
+	isAgentToolCallId_Value()
+}
+
+type AgentToolCallId_Text struct {
+	Text string `protobuf:"bytes,1,opt,name=text,proto3,oneof"`
+}
+
+type AgentToolCallId_Number struct {
+	Number int64 `protobuf:"varint,2,opt,name=number,proto3,oneof"`
+}
+
+func (*AgentToolCallId_Text) isAgentToolCallId_Value() {}
+
+func (*AgentToolCallId_Number) isAgentToolCallId_Value() {}
+
+type AgentToolProtocolError struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Code          *int64                     `protobuf:"varint,1,opt,name=code,proto3,oneof" json:"code,omitempty"`
+	Message       *string                    `protobuf:"bytes,2,opt,name=message,proto3,oneof" json:"message,omitempty"`
+	Data          map[string]*structpb.Value `protobuf:"bytes,3,rep,name=data,proto3" json:"data,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AgentToolProtocolError) Reset() {
+	*x = AgentToolProtocolError{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[107]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentToolProtocolError) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentToolProtocolError) ProtoMessage() {}
+
+func (x *AgentToolProtocolError) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[107]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentToolProtocolError.ProtoReflect.Descriptor instead.
+func (*AgentToolProtocolError) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{107}
+}
+
+func (x *AgentToolProtocolError) GetCode() int64 {
+	if x != nil && x.Code != nil {
+		return *x.Code
+	}
+	return 0
+}
+
+func (x *AgentToolProtocolError) GetMessage() string {
+	if x != nil && x.Message != nil {
+		return *x.Message
+	}
+	return ""
+}
+
+func (x *AgentToolProtocolError) GetData() map[string]*structpb.Value {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type RecordTypeChangeFieldMapping struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SourceFieldId *string                `protobuf:"bytes,1,opt,name=sourceFieldId,proto3,oneof" json:"sourceFieldId,omitempty"`
+	TargetFieldId *string                `protobuf:"bytes,2,opt,name=targetFieldId,proto3,oneof" json:"targetFieldId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordTypeChangeFieldMapping) Reset() {
+	*x = RecordTypeChangeFieldMapping{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[108]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordTypeChangeFieldMapping) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordTypeChangeFieldMapping) ProtoMessage() {}
+
+func (x *RecordTypeChangeFieldMapping) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[108]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordTypeChangeFieldMapping.ProtoReflect.Descriptor instead.
+func (*RecordTypeChangeFieldMapping) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{108}
+}
+
+func (x *RecordTypeChangeFieldMapping) GetSourceFieldId() string {
+	if x != nil && x.SourceFieldId != nil {
+		return *x.SourceFieldId
+	}
+	return ""
+}
+
+func (x *RecordTypeChangeFieldMapping) GetTargetFieldId() string {
+	if x != nil && x.TargetFieldId != nil {
+		return *x.TargetFieldId
+	}
+	return ""
+}
+
+type RecordTypeChangeInput struct {
+	state            protoimpl.MessageState          `protogen:"open.v1"`
+	TargetTypeId     *string                         `protobuf:"bytes,1,opt,name=targetTypeId,proto3,oneof" json:"targetTypeId,omitempty"`
+	TargetWorkflowId *string                         `protobuf:"bytes,2,opt,name=targetWorkflowId,proto3,oneof" json:"targetWorkflowId,omitempty"`
+	TargetStatusId   *string                         `protobuf:"bytes,3,opt,name=targetStatusId,proto3,oneof" json:"targetStatusId,omitempty"`
+	FieldMappings    []*RecordTypeChangeFieldMapping `protobuf:"bytes,4,rep,name=fieldMappings,proto3" json:"fieldMappings,omitempty"`
+	Values           map[string]*v11.FieldValue      `protobuf:"bytes,5,rep,name=values,proto3" json:"values,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	ExpectedRevision *string                         `protobuf:"bytes,6,opt,name=expectedRevision,proto3,oneof" json:"expectedRevision,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *RecordTypeChangeInput) Reset() {
+	*x = RecordTypeChangeInput{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[109]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordTypeChangeInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordTypeChangeInput) ProtoMessage() {}
+
+func (x *RecordTypeChangeInput) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[109]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordTypeChangeInput.ProtoReflect.Descriptor instead.
+func (*RecordTypeChangeInput) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{109}
+}
+
+func (x *RecordTypeChangeInput) GetTargetTypeId() string {
+	if x != nil && x.TargetTypeId != nil {
+		return *x.TargetTypeId
+	}
+	return ""
+}
+
+func (x *RecordTypeChangeInput) GetTargetWorkflowId() string {
+	if x != nil && x.TargetWorkflowId != nil {
+		return *x.TargetWorkflowId
+	}
+	return ""
+}
+
+func (x *RecordTypeChangeInput) GetTargetStatusId() string {
+	if x != nil && x.TargetStatusId != nil {
+		return *x.TargetStatusId
+	}
+	return ""
+}
+
+func (x *RecordTypeChangeInput) GetFieldMappings() []*RecordTypeChangeFieldMapping {
+	if x != nil {
+		return x.FieldMappings
+	}
+	return nil
+}
+
+func (x *RecordTypeChangeInput) GetValues() map[string]*v11.FieldValue {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
+func (x *RecordTypeChangeInput) GetExpectedRevision() string {
+	if x != nil && x.ExpectedRevision != nil {
+		return *x.ExpectedRevision
+	}
+	return ""
+}
+
+type RecordTypeChangeCommit struct {
+	state            protoimpl.MessageState          `protogen:"open.v1"`
+	TargetTypeId     *string                         `protobuf:"bytes,1,opt,name=targetTypeId,proto3,oneof" json:"targetTypeId,omitempty"`
+	TargetWorkflowId *string                         `protobuf:"bytes,2,opt,name=targetWorkflowId,proto3,oneof" json:"targetWorkflowId,omitempty"`
+	TargetStatusId   *string                         `protobuf:"bytes,3,opt,name=targetStatusId,proto3,oneof" json:"targetStatusId,omitempty"`
+	FieldMappings    []*RecordTypeChangeFieldMapping `protobuf:"bytes,4,rep,name=fieldMappings,proto3" json:"fieldMappings,omitempty"`
+	Values           map[string]*v11.FieldValue      `protobuf:"bytes,5,rep,name=values,proto3" json:"values,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	ExpectedRevision *string                         `protobuf:"bytes,6,opt,name=expectedRevision,proto3,oneof" json:"expectedRevision,omitempty"`
+	PreviewHash      *string                         `protobuf:"bytes,7,opt,name=previewHash,proto3,oneof" json:"previewHash,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *RecordTypeChangeCommit) Reset() {
+	*x = RecordTypeChangeCommit{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[110]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordTypeChangeCommit) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordTypeChangeCommit) ProtoMessage() {}
+
+func (x *RecordTypeChangeCommit) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[110]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordTypeChangeCommit.ProtoReflect.Descriptor instead.
+func (*RecordTypeChangeCommit) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{110}
+}
+
+func (x *RecordTypeChangeCommit) GetTargetTypeId() string {
+	if x != nil && x.TargetTypeId != nil {
+		return *x.TargetTypeId
+	}
+	return ""
+}
+
+func (x *RecordTypeChangeCommit) GetTargetWorkflowId() string {
+	if x != nil && x.TargetWorkflowId != nil {
+		return *x.TargetWorkflowId
+	}
+	return ""
+}
+
+func (x *RecordTypeChangeCommit) GetTargetStatusId() string {
+	if x != nil && x.TargetStatusId != nil {
+		return *x.TargetStatusId
+	}
+	return ""
+}
+
+func (x *RecordTypeChangeCommit) GetFieldMappings() []*RecordTypeChangeFieldMapping {
+	if x != nil {
+		return x.FieldMappings
+	}
+	return nil
+}
+
+func (x *RecordTypeChangeCommit) GetValues() map[string]*v11.FieldValue {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
+func (x *RecordTypeChangeCommit) GetExpectedRevision() string {
+	if x != nil && x.ExpectedRevision != nil {
+		return *x.ExpectedRevision
+	}
+	return ""
+}
+
+func (x *RecordTypeChangeCommit) GetPreviewHash() string {
+	if x != nil && x.PreviewHash != nil {
+		return *x.PreviewHash
+	}
+	return ""
+}
+
+type RecordTypeChangeFieldResult struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SourceFieldId *string                `protobuf:"bytes,1,opt,name=sourceFieldId,proto3,oneof" json:"sourceFieldId,omitempty"`
+	TargetFieldId *string                `protobuf:"bytes,2,opt,name=targetFieldId,proto3,oneof" json:"targetFieldId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordTypeChangeFieldResult) Reset() {
+	*x = RecordTypeChangeFieldResult{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[111]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordTypeChangeFieldResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordTypeChangeFieldResult) ProtoMessage() {}
+
+func (x *RecordTypeChangeFieldResult) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[111]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordTypeChangeFieldResult.ProtoReflect.Descriptor instead.
+func (*RecordTypeChangeFieldResult) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{111}
+}
+
+func (x *RecordTypeChangeFieldResult) GetSourceFieldId() string {
+	if x != nil && x.SourceFieldId != nil {
+		return *x.SourceFieldId
+	}
+	return ""
+}
+
+func (x *RecordTypeChangeFieldResult) GetTargetFieldId() string {
+	if x != nil && x.TargetFieldId != nil {
+		return *x.TargetFieldId
+	}
+	return ""
+}
+
+type RecordTypeChangeDroppedLink struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RelationId    *string                `protobuf:"bytes,1,opt,name=relationId,proto3,oneof" json:"relationId,omitempty"`
+	Count         *int64                 `protobuf:"varint,2,opt,name=count,proto3,oneof" json:"count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordTypeChangeDroppedLink) Reset() {
+	*x = RecordTypeChangeDroppedLink{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[112]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordTypeChangeDroppedLink) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordTypeChangeDroppedLink) ProtoMessage() {}
+
+func (x *RecordTypeChangeDroppedLink) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[112]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordTypeChangeDroppedLink.ProtoReflect.Descriptor instead.
+func (*RecordTypeChangeDroppedLink) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{112}
+}
+
+func (x *RecordTypeChangeDroppedLink) GetRelationId() string {
+	if x != nil && x.RelationId != nil {
+		return *x.RelationId
+	}
+	return ""
+}
+
+func (x *RecordTypeChangeDroppedLink) GetCount() int64 {
+	if x != nil && x.Count != nil {
+		return *x.Count
+	}
+	return 0
+}
+
+type RecordTypeChangePreview struct {
+	state              protoimpl.MessageState              `protogen:"open.v1"`
+	PreviewHash        *string                             `protobuf:"bytes,1,opt,name=previewHash,proto3,oneof" json:"previewHash,omitempty"`
+	Action             *RecordTypeChangePreview_ActionKind `protobuf:"varint,2,opt,name=action,proto3,enum=aster.workitem.v1.RecordTypeChangePreview_ActionKind,oneof" json:"action,omitempty"`
+	TargetWorkflowId   *string                             `protobuf:"bytes,3,opt,name=targetWorkflowId,proto3,oneof" json:"targetWorkflowId,omitempty"`
+	TargetStatusId     *string                             `protobuf:"bytes,4,opt,name=targetStatusId,proto3,oneof" json:"targetStatusId,omitempty"`
+	AvailableWorkflows []*RecordWorkflowMigrationOption    `protobuf:"bytes,5,rep,name=availableWorkflows,proto3" json:"availableWorkflows,omitempty"`
+	AvailableStatuses  []*v11.WorkflowStatus               `protobuf:"bytes,6,rep,name=availableStatuses,proto3" json:"availableStatuses,omitempty"`
+	Fields             []*RecordTypeChangeFieldResult      `protobuf:"bytes,7,rep,name=fields,proto3" json:"fields,omitempty"`
+	MissingFieldIds    []*v11.Id                           `protobuf:"bytes,8,rep,name=missingFieldIds,proto3" json:"missingFieldIds,omitempty"`
+	DroppedLinks       []*RecordTypeChangeDroppedLink      `protobuf:"bytes,9,rep,name=droppedLinks,proto3" json:"droppedLinks,omitempty"`
+	Issues             []*v12.ConfigurationIssue           `protobuf:"bytes,10,rep,name=issues,proto3" json:"issues,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *RecordTypeChangePreview) Reset() {
+	*x = RecordTypeChangePreview{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[113]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordTypeChangePreview) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordTypeChangePreview) ProtoMessage() {}
+
+func (x *RecordTypeChangePreview) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[113]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordTypeChangePreview.ProtoReflect.Descriptor instead.
+func (*RecordTypeChangePreview) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{113}
+}
+
+func (x *RecordTypeChangePreview) GetPreviewHash() string {
+	if x != nil && x.PreviewHash != nil {
+		return *x.PreviewHash
+	}
+	return ""
+}
+
+func (x *RecordTypeChangePreview) GetAction() RecordTypeChangePreview_ActionKind {
+	if x != nil && x.Action != nil {
+		return *x.Action
+	}
+	return RecordTypeChangePreview_ACTION_UNSPECIFIED
+}
+
+func (x *RecordTypeChangePreview) GetTargetWorkflowId() string {
+	if x != nil && x.TargetWorkflowId != nil {
+		return *x.TargetWorkflowId
+	}
+	return ""
+}
+
+func (x *RecordTypeChangePreview) GetTargetStatusId() string {
+	if x != nil && x.TargetStatusId != nil {
+		return *x.TargetStatusId
+	}
+	return ""
+}
+
+func (x *RecordTypeChangePreview) GetAvailableWorkflows() []*RecordWorkflowMigrationOption {
+	if x != nil {
+		return x.AvailableWorkflows
+	}
+	return nil
+}
+
+func (x *RecordTypeChangePreview) GetAvailableStatuses() []*v11.WorkflowStatus {
+	if x != nil {
+		return x.AvailableStatuses
+	}
+	return nil
+}
+
+func (x *RecordTypeChangePreview) GetFields() []*RecordTypeChangeFieldResult {
+	if x != nil {
+		return x.Fields
+	}
+	return nil
+}
+
+func (x *RecordTypeChangePreview) GetMissingFieldIds() []*v11.Id {
+	if x != nil {
+		return x.MissingFieldIds
+	}
+	return nil
+}
+
+func (x *RecordTypeChangePreview) GetDroppedLinks() []*RecordTypeChangeDroppedLink {
+	if x != nil {
+		return x.DroppedLinks
+	}
+	return nil
+}
+
+func (x *RecordTypeChangePreview) GetIssues() []*v12.ConfigurationIssue {
+	if x != nil {
+		return x.Issues
+	}
+	return nil
+}
+
+type RecordTerminationInput struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Revision      *string                `protobuf:"bytes,1,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
+	ReasonId      *string                `protobuf:"bytes,2,opt,name=reasonId,proto3,oneof" json:"reasonId,omitempty"`
+	Note          *string                `protobuf:"bytes,3,opt,name=note,proto3,oneof" json:"note,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordTerminationInput) Reset() {
+	*x = RecordTerminationInput{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[114]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordTerminationInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordTerminationInput) ProtoMessage() {}
+
+func (x *RecordTerminationInput) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[114]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordTerminationInput.ProtoReflect.Descriptor instead.
+func (*RecordTerminationInput) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{114}
+}
+
+func (x *RecordTerminationInput) GetRevision() string {
+	if x != nil && x.Revision != nil {
+		return *x.Revision
+	}
+	return ""
+}
+
+func (x *RecordTerminationInput) GetReasonId() string {
+	if x != nil && x.ReasonId != nil {
+		return *x.ReasonId
+	}
+	return ""
+}
+
+func (x *RecordTerminationInput) GetNote() string {
+	if x != nil && x.Note != nil {
+		return *x.Note
+	}
+	return ""
+}
+
+type RecordLifecycleInput struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Revision      *string                `protobuf:"bytes,1,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
+	Note          *string                `protobuf:"bytes,2,opt,name=note,proto3,oneof" json:"note,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordLifecycleInput) Reset() {
+	*x = RecordLifecycleInput{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[115]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordLifecycleInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordLifecycleInput) ProtoMessage() {}
+
+func (x *RecordLifecycleInput) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[115]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordLifecycleInput.ProtoReflect.Descriptor instead.
+func (*RecordLifecycleInput) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{115}
+}
+
+func (x *RecordLifecycleInput) GetRevision() string {
+	if x != nil && x.Revision != nil {
+		return *x.Revision
+	}
+	return ""
+}
+
+func (x *RecordLifecycleInput) GetNote() string {
+	if x != nil && x.Note != nil {
+		return *x.Note
+	}
+	return ""
+}
+
+type SprintSummary struct {
+	state                    protoimpl.MessageState   `protogen:"open.v1"`
+	Id                       *string                  `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	DisplayCode              *string                  `protobuf:"bytes,2,opt,name=displayCode,proto3,oneof" json:"displayCode,omitempty"`
+	Title                    *string                  `protobuf:"bytes,3,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	TypeId                   *string                  `protobuf:"bytes,4,opt,name=typeId,proto3,oneof" json:"typeId,omitempty"`
+	Status                   *string                  `protobuf:"bytes,5,opt,name=status,proto3,oneof" json:"status,omitempty"`
+	State                    *SprintSummary_StateKind `protobuf:"varint,6,opt,name=state,proto3,enum=aster.workitem.v1.SprintSummary_StateKind,oneof" json:"state,omitempty"`
+	StartDate                *string                  `protobuf:"bytes,7,opt,name=startDate,proto3,oneof" json:"startDate,omitempty"`
+	DueDate                  *string                  `protobuf:"bytes,8,opt,name=dueDate,proto3,oneof" json:"dueDate,omitempty"`
+	StartedAt                *string                  `protobuf:"bytes,9,opt,name=startedAt,proto3,oneof" json:"startedAt,omitempty"`
+	CompletedAt              *string                  `protobuf:"bytes,10,opt,name=completedAt,proto3,oneof" json:"completedAt,omitempty"`
+	ItemCount                *int64                   `protobuf:"varint,11,opt,name=itemCount,proto3,oneof" json:"itemCount,omitempty"`
+	CompletedItemCount       *int64                   `protobuf:"varint,12,opt,name=completedItemCount,proto3,oneof" json:"completedItemCount,omitempty"`
+	EstimateMinutes          *int64                   `protobuf:"varint,13,opt,name=estimateMinutes,proto3,oneof" json:"estimateMinutes,omitempty"`
+	CompletedEstimateMinutes *int64                   `protobuf:"varint,14,opt,name=completedEstimateMinutes,proto3,oneof" json:"completedEstimateMinutes,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *SprintSummary) Reset() {
+	*x = SprintSummary{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[116]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SprintSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SprintSummary) ProtoMessage() {}
+
+func (x *SprintSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[116]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SprintSummary.ProtoReflect.Descriptor instead.
+func (*SprintSummary) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{116}
+}
+
+func (x *SprintSummary) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *SprintSummary) GetDisplayCode() string {
+	if x != nil && x.DisplayCode != nil {
+		return *x.DisplayCode
+	}
+	return ""
+}
+
+func (x *SprintSummary) GetTitle() string {
+	if x != nil && x.Title != nil {
+		return *x.Title
+	}
+	return ""
+}
+
+func (x *SprintSummary) GetTypeId() string {
+	if x != nil && x.TypeId != nil {
+		return *x.TypeId
+	}
+	return ""
+}
+
+func (x *SprintSummary) GetStatus() string {
+	if x != nil && x.Status != nil {
+		return *x.Status
+	}
+	return ""
+}
+
+func (x *SprintSummary) GetState() SprintSummary_StateKind {
+	if x != nil && x.State != nil {
+		return *x.State
+	}
+	return SprintSummary_STATE_UNSPECIFIED
+}
+
+func (x *SprintSummary) GetStartDate() string {
+	if x != nil && x.StartDate != nil {
+		return *x.StartDate
+	}
+	return ""
+}
+
+func (x *SprintSummary) GetDueDate() string {
+	if x != nil && x.DueDate != nil {
+		return *x.DueDate
+	}
+	return ""
+}
+
+func (x *SprintSummary) GetStartedAt() string {
+	if x != nil && x.StartedAt != nil {
+		return *x.StartedAt
+	}
+	return ""
+}
+
+func (x *SprintSummary) GetCompletedAt() string {
+	if x != nil && x.CompletedAt != nil {
+		return *x.CompletedAt
+	}
+	return ""
+}
+
+func (x *SprintSummary) GetItemCount() int64 {
+	if x != nil && x.ItemCount != nil {
+		return *x.ItemCount
+	}
+	return 0
+}
+
+func (x *SprintSummary) GetCompletedItemCount() int64 {
+	if x != nil && x.CompletedItemCount != nil {
+		return *x.CompletedItemCount
+	}
+	return 0
+}
+
+func (x *SprintSummary) GetEstimateMinutes() int64 {
+	if x != nil && x.EstimateMinutes != nil {
+		return *x.EstimateMinutes
+	}
+	return 0
+}
+
+func (x *SprintSummary) GetCompletedEstimateMinutes() int64 {
+	if x != nil && x.CompletedEstimateMinutes != nil {
+		return *x.CompletedEstimateMinutes
+	}
+	return 0
+}
+
+type SprintPage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*SprintSummary       `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextCursor    *string                `protobuf:"bytes,2,opt,name=nextCursor,proto3,oneof" json:"nextCursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SprintPage) Reset() {
+	*x = SprintPage{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[117]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SprintPage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SprintPage) ProtoMessage() {}
+
+func (x *SprintPage) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[117]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SprintPage.ProtoReflect.Descriptor instead.
+func (*SprintPage) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{117}
+}
+
+func (x *SprintPage) GetItems() []*SprintSummary {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *SprintPage) GetNextCursor() string {
+	if x != nil && x.NextCursor != nil {
+		return *x.NextCursor
+	}
+	return ""
+}
+
+type SprintScopeTotals struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	ItemCount       *int64                 `protobuf:"varint,1,opt,name=itemCount,proto3,oneof" json:"itemCount,omitempty"`
+	EstimateMinutes *int64                 `protobuf:"varint,2,opt,name=estimateMinutes,proto3,oneof" json:"estimateMinutes,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *SprintScopeTotals) Reset() {
+	*x = SprintScopeTotals{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[118]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SprintScopeTotals) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SprintScopeTotals) ProtoMessage() {}
+
+func (x *SprintScopeTotals) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[118]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SprintScopeTotals.ProtoReflect.Descriptor instead.
+func (*SprintScopeTotals) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{118}
+}
+
+func (x *SprintScopeTotals) GetItemCount() int64 {
+	if x != nil && x.ItemCount != nil {
+		return *x.ItemCount
+	}
+	return 0
+}
+
+func (x *SprintScopeTotals) GetEstimateMinutes() int64 {
+	if x != nil && x.EstimateMinutes != nil {
+		return *x.EstimateMinutes
+	}
+	return 0
+}
+
+type SprintReportItem struct {
+	state           protoimpl.MessageState               `protogen:"open.v1"`
+	Id              *string                              `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	DisplayCode     *string                              `protobuf:"bytes,2,opt,name=displayCode,proto3,oneof" json:"displayCode,omitempty"`
+	Title           *string                              `protobuf:"bytes,3,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	TypeId          *string                              `protobuf:"bytes,4,opt,name=typeId,proto3,oneof" json:"typeId,omitempty"`
+	Status          *string                              `protobuf:"bytes,5,opt,name=status,proto3,oneof" json:"status,omitempty"`
+	StatusCategory  *SprintReportItem_StatusCategoryKind `protobuf:"varint,6,opt,name=statusCategory,proto3,enum=aster.workitem.v1.SprintReportItem_StatusCategoryKind,oneof" json:"statusCategory,omitempty"`
+	EstimateMinutes *int64                               `protobuf:"varint,7,opt,name=estimateMinutes,proto3,oneof" json:"estimateMinutes,omitempty"`
+	Scope           *SprintReportItem_ScopeKind          `protobuf:"varint,8,opt,name=scope,proto3,enum=aster.workitem.v1.SprintReportItem_ScopeKind,oneof" json:"scope,omitempty"`
+	Completed       *bool                                `protobuf:"varint,9,opt,name=completed,proto3,oneof" json:"completed,omitempty"`
+	RemovedAt       *string                              `protobuf:"bytes,10,opt,name=removedAt,proto3,oneof" json:"removedAt,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *SprintReportItem) Reset() {
+	*x = SprintReportItem{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[119]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SprintReportItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SprintReportItem) ProtoMessage() {}
+
+func (x *SprintReportItem) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[119]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SprintReportItem.ProtoReflect.Descriptor instead.
+func (*SprintReportItem) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{119}
+}
+
+func (x *SprintReportItem) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *SprintReportItem) GetDisplayCode() string {
+	if x != nil && x.DisplayCode != nil {
+		return *x.DisplayCode
+	}
+	return ""
+}
+
+func (x *SprintReportItem) GetTitle() string {
+	if x != nil && x.Title != nil {
+		return *x.Title
+	}
+	return ""
+}
+
+func (x *SprintReportItem) GetTypeId() string {
+	if x != nil && x.TypeId != nil {
+		return *x.TypeId
+	}
+	return ""
+}
+
+func (x *SprintReportItem) GetStatus() string {
+	if x != nil && x.Status != nil {
+		return *x.Status
+	}
+	return ""
+}
+
+func (x *SprintReportItem) GetStatusCategory() SprintReportItem_StatusCategoryKind {
+	if x != nil && x.StatusCategory != nil {
+		return *x.StatusCategory
+	}
+	return SprintReportItem_STATUS_CATEGORY_UNSPECIFIED
+}
+
+func (x *SprintReportItem) GetEstimateMinutes() int64 {
+	if x != nil && x.EstimateMinutes != nil {
+		return *x.EstimateMinutes
+	}
+	return 0
+}
+
+func (x *SprintReportItem) GetScope() SprintReportItem_ScopeKind {
+	if x != nil && x.Scope != nil {
+		return *x.Scope
+	}
+	return SprintReportItem_SCOPE_UNSPECIFIED
+}
+
+func (x *SprintReportItem) GetCompleted() bool {
+	if x != nil && x.Completed != nil {
+		return *x.Completed
+	}
+	return false
+}
+
+func (x *SprintReportItem) GetRemovedAt() string {
+	if x != nil && x.RemovedAt != nil {
+		return *x.RemovedAt
+	}
+	return ""
+}
+
+type SprintReport struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Sprint        *SprintSummary         `protobuf:"bytes,1,opt,name=sprint,proto3" json:"sprint,omitempty"`
+	Committed     *SprintScopeTotals     `protobuf:"bytes,2,opt,name=committed,proto3" json:"committed,omitempty"`
+	Added         *SprintScopeTotals     `protobuf:"bytes,3,opt,name=added,proto3" json:"added,omitempty"`
+	Removed       *SprintScopeTotals     `protobuf:"bytes,4,opt,name=removed,proto3" json:"removed,omitempty"`
+	Completed     *SprintScopeTotals     `protobuf:"bytes,5,opt,name=completed,proto3" json:"completed,omitempty"`
+	Incomplete    *SprintScopeTotals     `protobuf:"bytes,6,opt,name=incomplete,proto3" json:"incomplete,omitempty"`
+	Items         []*SprintReportItem    `protobuf:"bytes,7,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SprintReport) Reset() {
+	*x = SprintReport{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[120]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SprintReport) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SprintReport) ProtoMessage() {}
+
+func (x *SprintReport) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[120]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SprintReport.ProtoReflect.Descriptor instead.
+func (*SprintReport) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{120}
+}
+
+func (x *SprintReport) GetSprint() *SprintSummary {
+	if x != nil {
+		return x.Sprint
+	}
+	return nil
+}
+
+func (x *SprintReport) GetCommitted() *SprintScopeTotals {
+	if x != nil {
+		return x.Committed
+	}
+	return nil
+}
+
+func (x *SprintReport) GetAdded() *SprintScopeTotals {
+	if x != nil {
+		return x.Added
+	}
+	return nil
+}
+
+func (x *SprintReport) GetRemoved() *SprintScopeTotals {
+	if x != nil {
+		return x.Removed
+	}
+	return nil
+}
+
+func (x *SprintReport) GetCompleted() *SprintScopeTotals {
+	if x != nil {
+		return x.Completed
+	}
+	return nil
+}
+
+func (x *SprintReport) GetIncomplete() *SprintScopeTotals {
+	if x != nil {
+		return x.Incomplete
+	}
+	return nil
+}
+
+func (x *SprintReport) GetItems() []*SprintReportItem {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type MoveSprintItemsInput struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Revision       *string                `protobuf:"bytes,1,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
+	TargetSprintId *string                `protobuf:"bytes,2,opt,name=targetSprintId,proto3,oneof" json:"targetSprintId,omitempty"`
+	RecordIds      []*v11.WorkItemId      `protobuf:"bytes,3,rep,name=recordIds,proto3" json:"recordIds,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *MoveSprintItemsInput) Reset() {
+	*x = MoveSprintItemsInput{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[121]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MoveSprintItemsInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MoveSprintItemsInput) ProtoMessage() {}
+
+func (x *MoveSprintItemsInput) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[121]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MoveSprintItemsInput.ProtoReflect.Descriptor instead.
+func (*MoveSprintItemsInput) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{121}
+}
+
+func (x *MoveSprintItemsInput) GetRevision() string {
+	if x != nil && x.Revision != nil {
+		return *x.Revision
+	}
+	return ""
+}
+
+func (x *MoveSprintItemsInput) GetTargetSprintId() string {
+	if x != nil && x.TargetSprintId != nil {
+		return *x.TargetSprintId
+	}
+	return ""
+}
+
+func (x *MoveSprintItemsInput) GetRecordIds() []*v11.WorkItemId {
+	if x != nil {
+		return x.RecordIds
+	}
+	return nil
+}
+
+type MoveSprintItemsSkipped struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            *string                `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	Code          *string                `protobuf:"bytes,2,opt,name=code,proto3,oneof" json:"code,omitempty"`
+	Message       *string                `protobuf:"bytes,3,opt,name=message,proto3,oneof" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MoveSprintItemsSkipped) Reset() {
+	*x = MoveSprintItemsSkipped{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[122]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MoveSprintItemsSkipped) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MoveSprintItemsSkipped) ProtoMessage() {}
+
+func (x *MoveSprintItemsSkipped) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[122]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MoveSprintItemsSkipped.ProtoReflect.Descriptor instead.
+func (*MoveSprintItemsSkipped) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{122}
+}
+
+func (x *MoveSprintItemsSkipped) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *MoveSprintItemsSkipped) GetCode() string {
+	if x != nil && x.Code != nil {
+		return *x.Code
+	}
+	return ""
+}
+
+func (x *MoveSprintItemsSkipped) GetMessage() string {
+	if x != nil && x.Message != nil {
+		return *x.Message
+	}
+	return ""
+}
+
+type MoveSprintItemsResult struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	Moved         []*v11.WorkItemId         `protobuf:"bytes,1,rep,name=moved,proto3" json:"moved,omitempty"`
+	Skipped       []*MoveSprintItemsSkipped `protobuf:"bytes,2,rep,name=skipped,proto3" json:"skipped,omitempty"`
+	Revision      *string                   `protobuf:"bytes,3,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
+	Remaining     *int64                    `protobuf:"varint,4,opt,name=remaining,proto3,oneof" json:"remaining,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MoveSprintItemsResult) Reset() {
+	*x = MoveSprintItemsResult{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[123]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MoveSprintItemsResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MoveSprintItemsResult) ProtoMessage() {}
+
+func (x *MoveSprintItemsResult) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[123]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MoveSprintItemsResult.ProtoReflect.Descriptor instead.
+func (*MoveSprintItemsResult) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{123}
+}
+
+func (x *MoveSprintItemsResult) GetMoved() []*v11.WorkItemId {
+	if x != nil {
+		return x.Moved
+	}
+	return nil
+}
+
+func (x *MoveSprintItemsResult) GetSkipped() []*MoveSprintItemsSkipped {
+	if x != nil {
+		return x.Skipped
+	}
+	return nil
+}
+
+func (x *MoveSprintItemsResult) GetRevision() string {
+	if x != nil && x.Revision != nil {
+		return *x.Revision
+	}
+	return ""
+}
+
+func (x *MoveSprintItemsResult) GetRemaining() int64 {
+	if x != nil && x.Remaining != nil {
+		return *x.Remaining
+	}
+	return 0
+}
+
+type UpdateRecordFieldGroupInput struct {
+	state         protoimpl.MessageState                  `protogen:"open.v1"`
+	FieldId       *string                                 `protobuf:"bytes,1,opt,name=fieldId,proto3,oneof" json:"fieldId,omitempty"`
+	Action        *UpdateRecordFieldGroupInput_ActionKind `protobuf:"varint,2,opt,name=action,proto3,enum=aster.workitem.v1.UpdateRecordFieldGroupInput_ActionKind,oneof" json:"action,omitempty"`
+	Index         *int64                                  `protobuf:"varint,3,opt,name=index,proto3,oneof" json:"index,omitempty"`
+	Expected      map[string]*structpb.Value              `protobuf:"bytes,4,rep,name=expected,proto3" json:"expected,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Group         map[string]*structpb.Value              `protobuf:"bytes,5,rep,name=group,proto3" json:"group,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateRecordFieldGroupInput) Reset() {
+	*x = UpdateRecordFieldGroupInput{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[124]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateRecordFieldGroupInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateRecordFieldGroupInput) ProtoMessage() {}
+
+func (x *UpdateRecordFieldGroupInput) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[124]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateRecordFieldGroupInput.ProtoReflect.Descriptor instead.
+func (*UpdateRecordFieldGroupInput) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{124}
+}
+
+func (x *UpdateRecordFieldGroupInput) GetFieldId() string {
+	if x != nil && x.FieldId != nil {
+		return *x.FieldId
+	}
+	return ""
+}
+
+func (x *UpdateRecordFieldGroupInput) GetAction() UpdateRecordFieldGroupInput_ActionKind {
+	if x != nil && x.Action != nil {
+		return *x.Action
+	}
+	return UpdateRecordFieldGroupInput_ACTION_UNSPECIFIED
+}
+
+func (x *UpdateRecordFieldGroupInput) GetIndex() int64 {
+	if x != nil && x.Index != nil {
+		return *x.Index
+	}
+	return 0
+}
+
+func (x *UpdateRecordFieldGroupInput) GetExpected() map[string]*structpb.Value {
+	if x != nil {
+		return x.Expected
+	}
+	return nil
+}
+
+func (x *UpdateRecordFieldGroupInput) GetGroup() map[string]*structpb.Value {
+	if x != nil {
+		return x.Group
+	}
+	return nil
+}
+
+type RecordHistoryQueryInput struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RecordIds     []*v11.WorkItemId      `protobuf:"bytes,1,rep,name=recordIds,proto3" json:"recordIds,omitempty"`
+	MemberIds     []*v11.Id              `protobuf:"bytes,2,rep,name=memberIds,proto3" json:"memberIds,omitempty"`
+	EventTypes    []string               `protobuf:"bytes,3,rep,name=eventTypes,proto3" json:"eventTypes,omitempty"`
+	From          *string                `protobuf:"bytes,4,opt,name=from,proto3,oneof" json:"from,omitempty"`
+	To            *string                `protobuf:"bytes,5,opt,name=to,proto3,oneof" json:"to,omitempty"`
+	Limit         *int64                 `protobuf:"varint,6,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
+	Cursor        *string                `protobuf:"bytes,7,opt,name=cursor,proto3,oneof" json:"cursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordHistoryQueryInput) Reset() {
+	*x = RecordHistoryQueryInput{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[125]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordHistoryQueryInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordHistoryQueryInput) ProtoMessage() {}
+
+func (x *RecordHistoryQueryInput) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[125]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordHistoryQueryInput.ProtoReflect.Descriptor instead.
+func (*RecordHistoryQueryInput) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{125}
+}
+
+func (x *RecordHistoryQueryInput) GetRecordIds() []*v11.WorkItemId {
+	if x != nil {
+		return x.RecordIds
+	}
+	return nil
+}
+
+func (x *RecordHistoryQueryInput) GetMemberIds() []*v11.Id {
+	if x != nil {
+		return x.MemberIds
+	}
+	return nil
+}
+
+func (x *RecordHistoryQueryInput) GetEventTypes() []string {
+	if x != nil {
+		return x.EventTypes
+	}
+	return nil
+}
+
+func (x *RecordHistoryQueryInput) GetFrom() string {
+	if x != nil && x.From != nil {
+		return *x.From
+	}
+	return ""
+}
+
+func (x *RecordHistoryQueryInput) GetTo() string {
+	if x != nil && x.To != nil {
+		return *x.To
+	}
+	return ""
+}
+
+func (x *RecordHistoryQueryInput) GetLimit() int64 {
+	if x != nil && x.Limit != nil {
+		return *x.Limit
+	}
+	return 0
+}
+
+func (x *RecordHistoryQueryInput) GetCursor() string {
+	if x != nil && x.Cursor != nil {
+		return *x.Cursor
+	}
+	return ""
+}
+
+type RecordHistoryQueryEntry struct {
+	state              protoimpl.MessageState                `protogen:"open.v1"`
+	RecordHistoryEntry *RecordHistoryEntry                   `protobuf:"bytes,1,opt,name=recordHistoryEntry,proto3" json:"recordHistoryEntry,omitempty"`
+	Fields2            *RecordHistoryQueryEntry_Fields2Value `protobuf:"bytes,2,opt,name=fields2,proto3" json:"fields2,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *RecordHistoryQueryEntry) Reset() {
+	*x = RecordHistoryQueryEntry{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[126]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordHistoryQueryEntry) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordHistoryQueryEntry) ProtoMessage() {}
+
+func (x *RecordHistoryQueryEntry) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[126]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordHistoryQueryEntry.ProtoReflect.Descriptor instead.
+func (*RecordHistoryQueryEntry) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{126}
+}
+
+func (x *RecordHistoryQueryEntry) GetRecordHistoryEntry() *RecordHistoryEntry {
+	if x != nil {
+		return x.RecordHistoryEntry
+	}
+	return nil
+}
+
+func (x *RecordHistoryQueryEntry) GetFields2() *RecordHistoryQueryEntry_Fields2Value {
+	if x != nil {
+		return x.Fields2
+	}
+	return nil
+}
+
+type RecordHistoryQueryPage struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Items         []*RecordHistoryQueryEntry `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextCursor    *string                    `protobuf:"bytes,2,opt,name=nextCursor,proto3,oneof" json:"nextCursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordHistoryQueryPage) Reset() {
+	*x = RecordHistoryQueryPage{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[127]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordHistoryQueryPage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordHistoryQueryPage) ProtoMessage() {}
+
+func (x *RecordHistoryQueryPage) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[127]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordHistoryQueryPage.ProtoReflect.Descriptor instead.
+func (*RecordHistoryQueryPage) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{127}
+}
+
+func (x *RecordHistoryQueryPage) GetItems() []*RecordHistoryQueryEntry {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *RecordHistoryQueryPage) GetNextCursor() string {
+	if x != nil && x.NextCursor != nil {
+		return *x.NextCursor
+	}
+	return ""
+}
+
 type CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            *string                `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
@@ -6579,7 +11785,7 @@ type CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue struct {
 
 func (x *CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue) Reset() {
 	*x = CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[71]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6591,7 +11797,7 @@ func (x *CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue) String() string {
 func (*CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue) ProtoMessage() {}
 
 func (x *CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[71]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6640,7 +11846,7 @@ type CrossSpaceNodeSyncDirection_GrantValue struct {
 
 func (x *CrossSpaceNodeSyncDirection_GrantValue) Reset() {
 	*x = CrossSpaceNodeSyncDirection_GrantValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[72]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6652,7 +11858,7 @@ func (x *CrossSpaceNodeSyncDirection_GrantValue) String() string {
 func (*CrossSpaceNodeSyncDirection_GrantValue) ProtoMessage() {}
 
 func (x *CrossSpaceNodeSyncDirection_GrantValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[72]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6708,7 +11914,7 @@ type CrossSpaceNodeSyncDirection_RuleValue struct {
 
 func (x *CrossSpaceNodeSyncDirection_RuleValue) Reset() {
 	*x = CrossSpaceNodeSyncDirection_RuleValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[73]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6720,7 +11926,7 @@ func (x *CrossSpaceNodeSyncDirection_RuleValue) String() string {
 func (*CrossSpaceNodeSyncDirection_RuleValue) ProtoMessage() {}
 
 func (x *CrossSpaceNodeSyncDirection_RuleValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[73]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6777,7 +11983,7 @@ type CrossSpaceFlowRule_SourceValue struct {
 
 func (x *CrossSpaceFlowRule_SourceValue) Reset() {
 	*x = CrossSpaceFlowRule_SourceValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[74]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6789,7 +11995,7 @@ func (x *CrossSpaceFlowRule_SourceValue) String() string {
 func (*CrossSpaceFlowRule_SourceValue) ProtoMessage() {}
 
 func (x *CrossSpaceFlowRule_SourceValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[74]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6852,7 +12058,7 @@ type CrossSpaceFlowRule_TargetValue struct {
 
 func (x *CrossSpaceFlowRule_TargetValue) Reset() {
 	*x = CrossSpaceFlowRule_TargetValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[75]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6864,7 +12070,7 @@ func (x *CrossSpaceFlowRule_TargetValue) String() string {
 func (*CrossSpaceFlowRule_TargetValue) ProtoMessage() {}
 
 func (x *CrossSpaceFlowRule_TargetValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[75]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6918,7 +12124,7 @@ type CrossSpaceFlowWorkflow_TransitionsItemValue struct {
 
 func (x *CrossSpaceFlowWorkflow_TransitionsItemValue) Reset() {
 	*x = CrossSpaceFlowWorkflow_TransitionsItemValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[76]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6930,7 +12136,7 @@ func (x *CrossSpaceFlowWorkflow_TransitionsItemValue) String() string {
 func (*CrossSpaceFlowWorkflow_TransitionsItemValue) ProtoMessage() {}
 
 func (x *CrossSpaceFlowWorkflow_TransitionsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[76]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6972,7 +12178,7 @@ type CrossSpaceFlowDirection_GrantValue struct {
 
 func (x *CrossSpaceFlowDirection_GrantValue) Reset() {
 	*x = CrossSpaceFlowDirection_GrantValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[77]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6984,7 +12190,7 @@ func (x *CrossSpaceFlowDirection_GrantValue) String() string {
 func (*CrossSpaceFlowDirection_GrantValue) ProtoMessage() {}
 
 func (x *CrossSpaceFlowDirection_GrantValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[77]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7040,7 +12246,7 @@ type CrossSpaceFlowDirection_RuleValue struct {
 
 func (x *CrossSpaceFlowDirection_RuleValue) Reset() {
 	*x = CrossSpaceFlowDirection_RuleValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[78]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7052,7 +12258,7 @@ func (x *CrossSpaceFlowDirection_RuleValue) String() string {
 func (*CrossSpaceFlowDirection_RuleValue) ProtoMessage() {}
 
 func (x *CrossSpaceFlowDirection_RuleValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[78]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7106,7 +12312,7 @@ type CrossSpaceSyncField_OptionsItemValue struct {
 
 func (x *CrossSpaceSyncField_OptionsItemValue) Reset() {
 	*x = CrossSpaceSyncField_OptionsItemValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[80]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7118,7 +12324,7 @@ func (x *CrossSpaceSyncField_OptionsItemValue) String() string {
 func (*CrossSpaceSyncField_OptionsItemValue) ProtoMessage() {}
 
 func (x *CrossSpaceSyncField_OptionsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[80]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7161,7 +12367,7 @@ type CrossSpaceSyncDirection_GrantValue struct {
 
 func (x *CrossSpaceSyncDirection_GrantValue) Reset() {
 	*x = CrossSpaceSyncDirection_GrantValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[81]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7173,7 +12379,7 @@ func (x *CrossSpaceSyncDirection_GrantValue) String() string {
 func (*CrossSpaceSyncDirection_GrantValue) ProtoMessage() {}
 
 func (x *CrossSpaceSyncDirection_GrantValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[81]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7236,7 +12442,7 @@ type CrossSpaceSyncDirection_RuleValue struct {
 
 func (x *CrossSpaceSyncDirection_RuleValue) Reset() {
 	*x = CrossSpaceSyncDirection_RuleValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[82]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7248,7 +12454,7 @@ func (x *CrossSpaceSyncDirection_RuleValue) String() string {
 func (*CrossSpaceSyncDirection_RuleValue) ProtoMessage() {}
 
 func (x *CrossSpaceSyncDirection_RuleValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[82]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7302,7 +12508,7 @@ type CrossSpaceSyncDirection_SourceWorkflowsItemValue struct {
 
 func (x *CrossSpaceSyncDirection_SourceWorkflowsItemValue) Reset() {
 	*x = CrossSpaceSyncDirection_SourceWorkflowsItemValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[83]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7314,7 +12520,7 @@ func (x *CrossSpaceSyncDirection_SourceWorkflowsItemValue) String() string {
 func (*CrossSpaceSyncDirection_SourceWorkflowsItemValue) ProtoMessage() {}
 
 func (x *CrossSpaceSyncDirection_SourceWorkflowsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[83]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7356,7 +12562,7 @@ type CrossSpaceCandidateScope_ByBusinessLineItemValue struct {
 
 func (x *CrossSpaceCandidateScope_ByBusinessLineItemValue) Reset() {
 	*x = CrossSpaceCandidateScope_ByBusinessLineItemValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[84]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7368,7 +12574,7 @@ func (x *CrossSpaceCandidateScope_ByBusinessLineItemValue) String() string {
 func (*CrossSpaceCandidateScope_ByBusinessLineItemValue) ProtoMessage() {}
 
 func (x *CrossSpaceCandidateScope_ByBusinessLineItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[84]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7425,7 +12631,7 @@ type CrossSpaceCandidateScope_BySourceFieldItemValue struct {
 
 func (x *CrossSpaceCandidateScope_BySourceFieldItemValue) Reset() {
 	*x = CrossSpaceCandidateScope_BySourceFieldItemValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[85]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7437,7 +12643,7 @@ func (x *CrossSpaceCandidateScope_BySourceFieldItemValue) String() string {
 func (*CrossSpaceCandidateScope_BySourceFieldItemValue) ProtoMessage() {}
 
 func (x *CrossSpaceCandidateScope_BySourceFieldItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[85]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7504,7 +12710,7 @@ type ProjectCrossSpaceFieldBindings_OptionsItemValue struct {
 
 func (x *ProjectCrossSpaceFieldBindings_OptionsItemValue) Reset() {
 	*x = ProjectCrossSpaceFieldBindings_OptionsItemValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[86]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7516,7 +12722,7 @@ func (x *ProjectCrossSpaceFieldBindings_OptionsItemValue) String() string {
 func (*ProjectCrossSpaceFieldBindings_OptionsItemValue) ProtoMessage() {}
 
 func (x *ProjectCrossSpaceFieldBindings_OptionsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[86]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7604,7 +12810,7 @@ type ProjectCrossSpaceFieldBindings_OptionsItemValue_SharedPathOptionsItemValue 
 
 func (x *ProjectCrossSpaceFieldBindings_OptionsItemValue_SharedPathOptionsItemValue) Reset() {
 	*x = ProjectCrossSpaceFieldBindings_OptionsItemValue_SharedPathOptionsItemValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[87]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7616,7 +12822,7 @@ func (x *ProjectCrossSpaceFieldBindings_OptionsItemValue_SharedPathOptionsItemVa
 func (*ProjectCrossSpaceFieldBindings_OptionsItemValue_SharedPathOptionsItemValue) ProtoMessage() {}
 
 func (x *ProjectCrossSpaceFieldBindings_OptionsItemValue_SharedPathOptionsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[87]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7698,7 +12904,7 @@ type CrossSpaceCandidateField_OptionsItemValue struct {
 
 func (x *CrossSpaceCandidateField_OptionsItemValue) Reset() {
 	*x = CrossSpaceCandidateField_OptionsItemValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[88]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7710,7 +12916,7 @@ func (x *CrossSpaceCandidateField_OptionsItemValue) String() string {
 func (*CrossSpaceCandidateField_OptionsItemValue) ProtoMessage() {}
 
 func (x *CrossSpaceCandidateField_OptionsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[88]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7740,18 +12946,143 @@ func (x *CrossSpaceCandidateField_OptionsItemValue) GetLabel() string {
 	return ""
 }
 
-type MyWorkPage_ItemsItemValue struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Project       *v11.Project           `protobuf:"bytes,1,opt,name=project,proto3" json:"project,omitempty"`
-	Record        *v1.WorkItemSnapshot   `protobuf:"bytes,2,opt,name=record,proto3" json:"record,omitempty"`
-	TypeName      *string                `protobuf:"bytes,3,opt,name=typeName,proto3,oneof" json:"typeName,omitempty"`
+type MyWorkPage_ReasonsItemValue struct {
+	state         protoimpl.MessageState                `protogen:"open.v1"`
+	Kind          *MyWorkPage_ReasonsItemValue_KindKind `protobuf:"varint,1,opt,name=kind,proto3,enum=aster.workitem.v1.MyWorkPage_ReasonsItemValue_KindKind,oneof" json:"kind,omitempty"`
+	NodeId        *string                               `protobuf:"bytes,2,opt,name=nodeId,proto3,oneof" json:"nodeId,omitempty"`
+	NodeName      *string                               `protobuf:"bytes,3,opt,name=nodeName,proto3,oneof" json:"nodeName,omitempty"`
+	DueDate       *string                               `protobuf:"bytes,4,opt,name=dueDate,proto3,oneof" json:"dueDate,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
+func (x *MyWorkPage_ReasonsItemValue) Reset() {
+	*x = MyWorkPage_ReasonsItemValue{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[146]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MyWorkPage_ReasonsItemValue) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MyWorkPage_ReasonsItemValue) ProtoMessage() {}
+
+func (x *MyWorkPage_ReasonsItemValue) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[146]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MyWorkPage_ReasonsItemValue.ProtoReflect.Descriptor instead.
+func (*MyWorkPage_ReasonsItemValue) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{27, 0}
+}
+
+func (x *MyWorkPage_ReasonsItemValue) GetKind() MyWorkPage_ReasonsItemValue_KindKind {
+	if x != nil && x.Kind != nil {
+		return *x.Kind
+	}
+	return MyWorkPage_ReasonsItemValue_KIND_UNSPECIFIED
+}
+
+func (x *MyWorkPage_ReasonsItemValue) GetNodeId() string {
+	if x != nil && x.NodeId != nil {
+		return *x.NodeId
+	}
+	return ""
+}
+
+func (x *MyWorkPage_ReasonsItemValue) GetNodeName() string {
+	if x != nil && x.NodeName != nil {
+		return *x.NodeName
+	}
+	return ""
+}
+
+func (x *MyWorkPage_ReasonsItemValue) GetDueDate() string {
+	if x != nil && x.DueDate != nil {
+		return *x.DueDate
+	}
+	return ""
+}
+
+type MyWorkPage_DueDatesItemValue struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DueDate       *string                `protobuf:"bytes,1,opt,name=dueDate,proto3,oneof" json:"dueDate,omitempty"`
+	Count         *int64                 `protobuf:"varint,2,opt,name=count,proto3,oneof" json:"count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MyWorkPage_DueDatesItemValue) Reset() {
+	*x = MyWorkPage_DueDatesItemValue{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[147]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MyWorkPage_DueDatesItemValue) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MyWorkPage_DueDatesItemValue) ProtoMessage() {}
+
+func (x *MyWorkPage_DueDatesItemValue) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[147]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MyWorkPage_DueDatesItemValue.ProtoReflect.Descriptor instead.
+func (*MyWorkPage_DueDatesItemValue) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{27, 1}
+}
+
+func (x *MyWorkPage_DueDatesItemValue) GetDueDate() string {
+	if x != nil && x.DueDate != nil {
+		return *x.DueDate
+	}
+	return ""
+}
+
+func (x *MyWorkPage_DueDatesItemValue) GetCount() int64 {
+	if x != nil && x.Count != nil {
+		return *x.Count
+	}
+	return 0
+}
+
+type MyWorkPage_ItemsItemValue struct {
+	state          protoimpl.MessageState                        `protogen:"open.v1"`
+	Project        *v11.Project                                  `protobuf:"bytes,1,opt,name=project,proto3" json:"project,omitempty"`
+	Record         *v1.WorkItemSnapshot                          `protobuf:"bytes,2,opt,name=record,proto3" json:"record,omitempty"`
+	TypeName       *string                                       `protobuf:"bytes,3,opt,name=typeName,proto3,oneof" json:"typeName,omitempty"`
+	StatusName     *string                                       `protobuf:"bytes,4,opt,name=statusName,proto3,oneof" json:"statusName,omitempty"`
+	StatusCategory *MyWorkPage_ItemsItemValue_StatusCategoryKind `protobuf:"varint,5,opt,name=statusCategory,proto3,enum=aster.workitem.v1.MyWorkPage_ItemsItemValue_StatusCategoryKind,oneof" json:"statusCategory,omitempty"`
+	StatusColor    *MyWorkPage_ItemsItemValue_StatusColorKind    `protobuf:"varint,6,opt,name=statusColor,proto3,enum=aster.workitem.v1.MyWorkPage_ItemsItemValue_StatusColorKind,oneof" json:"statusColor,omitempty"`
+	DueDate        *string                                       `protobuf:"bytes,7,opt,name=dueDate,proto3,oneof" json:"dueDate,omitempty"`
+	Reasons        []*MyWorkPage_ReasonsItemValue                `protobuf:"bytes,8,rep,name=reasons,proto3" json:"reasons,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
 func (x *MyWorkPage_ItemsItemValue) Reset() {
 	*x = MyWorkPage_ItemsItemValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[89]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7763,7 +13094,7 @@ func (x *MyWorkPage_ItemsItemValue) String() string {
 func (*MyWorkPage_ItemsItemValue) ProtoMessage() {}
 
 func (x *MyWorkPage_ItemsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[89]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7776,7 +13107,7 @@ func (x *MyWorkPage_ItemsItemValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MyWorkPage_ItemsItemValue.ProtoReflect.Descriptor instead.
 func (*MyWorkPage_ItemsItemValue) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{27, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{27, 2}
 }
 
 func (x *MyWorkPage_ItemsItemValue) GetProject() *v11.Project {
@@ -7800,6 +13131,41 @@ func (x *MyWorkPage_ItemsItemValue) GetTypeName() string {
 	return ""
 }
 
+func (x *MyWorkPage_ItemsItemValue) GetStatusName() string {
+	if x != nil && x.StatusName != nil {
+		return *x.StatusName
+	}
+	return ""
+}
+
+func (x *MyWorkPage_ItemsItemValue) GetStatusCategory() MyWorkPage_ItemsItemValue_StatusCategoryKind {
+	if x != nil && x.StatusCategory != nil {
+		return *x.StatusCategory
+	}
+	return MyWorkPage_ItemsItemValue_STATUS_CATEGORY_UNSPECIFIED
+}
+
+func (x *MyWorkPage_ItemsItemValue) GetStatusColor() MyWorkPage_ItemsItemValue_StatusColorKind {
+	if x != nil && x.StatusColor != nil {
+		return *x.StatusColor
+	}
+	return MyWorkPage_ItemsItemValue_STATUS_COLOR_UNSPECIFIED
+}
+
+func (x *MyWorkPage_ItemsItemValue) GetDueDate() string {
+	if x != nil && x.DueDate != nil {
+		return *x.DueDate
+	}
+	return ""
+}
+
+func (x *MyWorkPage_ItemsItemValue) GetReasons() []*MyWorkPage_ReasonsItemValue {
+	if x != nil {
+		return x.Reasons
+	}
+	return nil
+}
+
 type RecordBatchLifecyclePreview_ItemsItemValue struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            *string                `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
@@ -7813,7 +13179,7 @@ type RecordBatchLifecyclePreview_ItemsItemValue struct {
 
 func (x *RecordBatchLifecyclePreview_ItemsItemValue) Reset() {
 	*x = RecordBatchLifecyclePreview_ItemsItemValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[92]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7825,7 +13191,7 @@ func (x *RecordBatchLifecyclePreview_ItemsItemValue) String() string {
 func (*RecordBatchLifecyclePreview_ItemsItemValue) ProtoMessage() {}
 
 func (x *RecordBatchLifecyclePreview_ItemsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[92]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7838,7 +13204,7 @@ func (x *RecordBatchLifecyclePreview_ItemsItemValue) ProtoReflect() protoreflect
 
 // Deprecated: Use RecordBatchLifecyclePreview_ItemsItemValue.ProtoReflect.Descriptor instead.
 func (*RecordBatchLifecyclePreview_ItemsItemValue) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{34, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{67, 0}
 }
 
 func (x *RecordBatchLifecyclePreview_ItemsItemValue) GetId() string {
@@ -7885,7 +13251,7 @@ type WorkItemBatchLifecycleItem_RevisionValue struct {
 
 func (x *WorkItemBatchLifecycleItem_RevisionValue) Reset() {
 	*x = WorkItemBatchLifecycleItem_RevisionValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[93]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7897,7 +13263,7 @@ func (x *WorkItemBatchLifecycleItem_RevisionValue) String() string {
 func (*WorkItemBatchLifecycleItem_RevisionValue) ProtoMessage() {}
 
 func (x *WorkItemBatchLifecycleItem_RevisionValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[93]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7910,7 +13276,7 @@ func (x *WorkItemBatchLifecycleItem_RevisionValue) ProtoReflect() protoreflect.M
 
 // Deprecated: Use WorkItemBatchLifecycleItem_RevisionValue.ProtoReflect.Descriptor instead.
 func (*WorkItemBatchLifecycleItem_RevisionValue) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{36, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{69, 0}
 }
 
 func (x *WorkItemBatchLifecycleItem_RevisionValue) GetWorkItemRevision() *v11.WorkItemRevision {
@@ -7930,7 +13296,7 @@ type RecordNodeFlow_Fields2Value struct {
 
 func (x *RecordNodeFlow_Fields2Value) Reset() {
 	*x = RecordNodeFlow_Fields2Value{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[96]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7942,7 +13308,7 @@ func (x *RecordNodeFlow_Fields2Value) String() string {
 func (*RecordNodeFlow_Fields2Value) ProtoMessage() {}
 
 func (x *RecordNodeFlow_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[96]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7955,7 +13321,7 @@ func (x *RecordNodeFlow_Fields2Value) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordNodeFlow_Fields2Value.ProtoReflect.Descriptor instead.
 func (*RecordNodeFlow_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{42, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{75, 0}
 }
 
 func (x *RecordNodeFlow_Fields2Value) GetRecordId() string {
@@ -7987,7 +13353,7 @@ type RecordWorkflowMigrationOptions_RecordsItemValue struct {
 
 func (x *RecordWorkflowMigrationOptions_RecordsItemValue) Reset() {
 	*x = RecordWorkflowMigrationOptions_RecordsItemValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[97]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7999,7 +13365,7 @@ func (x *RecordWorkflowMigrationOptions_RecordsItemValue) String() string {
 func (*RecordWorkflowMigrationOptions_RecordsItemValue) ProtoMessage() {}
 
 func (x *RecordWorkflowMigrationOptions_RecordsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[97]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8012,7 +13378,7 @@ func (x *RecordWorkflowMigrationOptions_RecordsItemValue) ProtoReflect() protore
 
 // Deprecated: Use RecordWorkflowMigrationOptions_RecordsItemValue.ProtoReflect.Descriptor instead.
 func (*RecordWorkflowMigrationOptions_RecordsItemValue) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{43, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{76, 0}
 }
 
 func (x *RecordWorkflowMigrationOptions_RecordsItemValue) GetRecordId() string {
@@ -8075,7 +13441,7 @@ type RecordWorkflowMigrationOptions_GroupMappingsItemValue struct {
 
 func (x *RecordWorkflowMigrationOptions_GroupMappingsItemValue) Reset() {
 	*x = RecordWorkflowMigrationOptions_GroupMappingsItemValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[98]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8087,7 +13453,7 @@ func (x *RecordWorkflowMigrationOptions_GroupMappingsItemValue) String() string 
 func (*RecordWorkflowMigrationOptions_GroupMappingsItemValue) ProtoMessage() {}
 
 func (x *RecordWorkflowMigrationOptions_GroupMappingsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[98]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8100,7 +13466,7 @@ func (x *RecordWorkflowMigrationOptions_GroupMappingsItemValue) ProtoReflect() p
 
 // Deprecated: Use RecordWorkflowMigrationOptions_GroupMappingsItemValue.ProtoReflect.Descriptor instead.
 func (*RecordWorkflowMigrationOptions_GroupMappingsItemValue) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{43, 1}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{76, 1}
 }
 
 func (x *RecordWorkflowMigrationOptions_GroupMappingsItemValue) GetGroupId() string {
@@ -8134,7 +13500,7 @@ type RecordWorkflowMigrationOptions_RecordsItemValue_NodeMappingsItemValue struc
 
 func (x *RecordWorkflowMigrationOptions_RecordsItemValue_NodeMappingsItemValue) Reset() {
 	*x = RecordWorkflowMigrationOptions_RecordsItemValue_NodeMappingsItemValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[99]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8146,7 +13512,7 @@ func (x *RecordWorkflowMigrationOptions_RecordsItemValue_NodeMappingsItemValue) 
 func (*RecordWorkflowMigrationOptions_RecordsItemValue_NodeMappingsItemValue) ProtoMessage() {}
 
 func (x *RecordWorkflowMigrationOptions_RecordsItemValue_NodeMappingsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[99]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8159,7 +13525,7 @@ func (x *RecordWorkflowMigrationOptions_RecordsItemValue_NodeMappingsItemValue) 
 
 // Deprecated: Use RecordWorkflowMigrationOptions_RecordsItemValue_NodeMappingsItemValue.ProtoReflect.Descriptor instead.
 func (*RecordWorkflowMigrationOptions_RecordsItemValue_NodeMappingsItemValue) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{43, 0, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{76, 0, 0}
 }
 
 func (x *RecordWorkflowMigrationOptions_RecordsItemValue_NodeMappingsItemValue) GetSourceNodeId() string {
@@ -8186,7 +13552,7 @@ type RecordWorkflowMigrationOptions_RecordsItemValue_RoleMappingsItemValue struc
 
 func (x *RecordWorkflowMigrationOptions_RecordsItemValue_RoleMappingsItemValue) Reset() {
 	*x = RecordWorkflowMigrationOptions_RecordsItemValue_RoleMappingsItemValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[100]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8198,7 +13564,7 @@ func (x *RecordWorkflowMigrationOptions_RecordsItemValue_RoleMappingsItemValue) 
 func (*RecordWorkflowMigrationOptions_RecordsItemValue_RoleMappingsItemValue) ProtoMessage() {}
 
 func (x *RecordWorkflowMigrationOptions_RecordsItemValue_RoleMappingsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[100]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8211,7 +13577,7 @@ func (x *RecordWorkflowMigrationOptions_RecordsItemValue_RoleMappingsItemValue) 
 
 // Deprecated: Use RecordWorkflowMigrationOptions_RecordsItemValue_RoleMappingsItemValue.ProtoReflect.Descriptor instead.
 func (*RecordWorkflowMigrationOptions_RecordsItemValue_RoleMappingsItemValue) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{43, 0, 1}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{76, 0, 1}
 }
 
 func (x *RecordWorkflowMigrationOptions_RecordsItemValue_RoleMappingsItemValue) GetSourceRoleId() string {
@@ -8237,7 +13603,7 @@ type RecordWorkflowMigrationCommit_Fields2Value struct {
 
 func (x *RecordWorkflowMigrationCommit_Fields2Value) Reset() {
 	*x = RecordWorkflowMigrationCommit_Fields2Value{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[101]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8249,7 +13615,7 @@ func (x *RecordWorkflowMigrationCommit_Fields2Value) String() string {
 func (*RecordWorkflowMigrationCommit_Fields2Value) ProtoMessage() {}
 
 func (x *RecordWorkflowMigrationCommit_Fields2Value) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[101]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8262,7 +13628,7 @@ func (x *RecordWorkflowMigrationCommit_Fields2Value) ProtoReflect() protoreflect
 
 // Deprecated: Use RecordWorkflowMigrationCommit_Fields2Value.ProtoReflect.Descriptor instead.
 func (*RecordWorkflowMigrationCommit_Fields2Value) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{45, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{78, 0}
 }
 
 func (x *RecordWorkflowMigrationCommit_Fields2Value) GetPreviewHash() string {
@@ -8283,7 +13649,7 @@ type RecordWorkflowMigrationResult_OutcomesItemValue struct {
 
 func (x *RecordWorkflowMigrationResult_OutcomesItemValue) Reset() {
 	*x = RecordWorkflowMigrationResult_OutcomesItemValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[102]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8295,7 +13661,7 @@ func (x *RecordWorkflowMigrationResult_OutcomesItemValue) String() string {
 func (*RecordWorkflowMigrationResult_OutcomesItemValue) ProtoMessage() {}
 
 func (x *RecordWorkflowMigrationResult_OutcomesItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[102]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8308,7 +13674,7 @@ func (x *RecordWorkflowMigrationResult_OutcomesItemValue) ProtoReflect() protore
 
 // Deprecated: Use RecordWorkflowMigrationResult_OutcomesItemValue.ProtoReflect.Descriptor instead.
 func (*RecordWorkflowMigrationResult_OutcomesItemValue) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{49, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{82, 0}
 }
 
 func (x *RecordWorkflowMigrationResult_OutcomesItemValue) GetRecordId() string {
@@ -8357,7 +13723,7 @@ type RecordWorkflowMigrationPreview_ItemsItemValue struct {
 
 func (x *RecordWorkflowMigrationPreview_ItemsItemValue) Reset() {
 	*x = RecordWorkflowMigrationPreview_ItemsItemValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[103]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8369,7 +13735,7 @@ func (x *RecordWorkflowMigrationPreview_ItemsItemValue) String() string {
 func (*RecordWorkflowMigrationPreview_ItemsItemValue) ProtoMessage() {}
 
 func (x *RecordWorkflowMigrationPreview_ItemsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[103]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8382,7 +13748,7 @@ func (x *RecordWorkflowMigrationPreview_ItemsItemValue) ProtoReflect() protorefl
 
 // Deprecated: Use RecordWorkflowMigrationPreview_ItemsItemValue.ProtoReflect.Descriptor instead.
 func (*RecordWorkflowMigrationPreview_ItemsItemValue) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{50, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{83, 0}
 }
 
 func (x *RecordWorkflowMigrationPreview_ItemsItemValue) GetRecordId() string {
@@ -8520,7 +13886,7 @@ type RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue struct {
 
 func (x *RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue) Reset() {
 	*x = RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[104]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8532,7 +13898,7 @@ func (x *RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue) Str
 func (*RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue) ProtoMessage() {}
 
 func (x *RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[104]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8545,7 +13911,7 @@ func (x *RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue) Pro
 
 // Deprecated: Use RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue.ProtoReflect.Descriptor instead.
 func (*RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{50, 0, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{83, 0, 0}
 }
 
 func (x *RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue) GetSourceNodeId() string {
@@ -8617,7 +13983,7 @@ type RecordWorkflowMigrationPreview_ItemsItemValue_RoleChangesItemValue struct {
 
 func (x *RecordWorkflowMigrationPreview_ItemsItemValue_RoleChangesItemValue) Reset() {
 	*x = RecordWorkflowMigrationPreview_ItemsItemValue_RoleChangesItemValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[105]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8629,7 +13995,7 @@ func (x *RecordWorkflowMigrationPreview_ItemsItemValue_RoleChangesItemValue) Str
 func (*RecordWorkflowMigrationPreview_ItemsItemValue_RoleChangesItemValue) ProtoMessage() {}
 
 func (x *RecordWorkflowMigrationPreview_ItemsItemValue_RoleChangesItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[105]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8642,7 +14008,7 @@ func (x *RecordWorkflowMigrationPreview_ItemsItemValue_RoleChangesItemValue) Pro
 
 // Deprecated: Use RecordWorkflowMigrationPreview_ItemsItemValue_RoleChangesItemValue.ProtoReflect.Descriptor instead.
 func (*RecordWorkflowMigrationPreview_ItemsItemValue_RoleChangesItemValue) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{50, 0, 1}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{83, 0, 1}
 }
 
 func (x *RecordWorkflowMigrationPreview_ItemsItemValue_RoleChangesItemValue) GetSourceRoleId() string {
@@ -8689,7 +14055,7 @@ type ArchivedRecordPage_ItemsItemValue struct {
 
 func (x *ArchivedRecordPage_ItemsItemValue) Reset() {
 	*x = ArchivedRecordPage_ItemsItemValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[106]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8701,7 +14067,7 @@ func (x *ArchivedRecordPage_ItemsItemValue) String() string {
 func (*ArchivedRecordPage_ItemsItemValue) ProtoMessage() {}
 
 func (x *ArchivedRecordPage_ItemsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[106]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8714,7 +14080,7 @@ func (x *ArchivedRecordPage_ItemsItemValue) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ArchivedRecordPage_ItemsItemValue.ProtoReflect.Descriptor instead.
 func (*ArchivedRecordPage_ItemsItemValue) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{51, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{84, 0}
 }
 
 func (x *ArchivedRecordPage_ItemsItemValue) GetWorkItemSnapshot() *v1.WorkItemSnapshot {
@@ -8733,7 +14099,7 @@ type RecordRecycleBinEntry_RevisionValue struct {
 
 func (x *RecordRecycleBinEntry_RevisionValue) Reset() {
 	*x = RecordRecycleBinEntry_RevisionValue{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[107]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8745,7 +14111,7 @@ func (x *RecordRecycleBinEntry_RevisionValue) String() string {
 func (*RecordRecycleBinEntry_RevisionValue) ProtoMessage() {}
 
 func (x *RecordRecycleBinEntry_RevisionValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[107]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8758,7 +14124,7 @@ func (x *RecordRecycleBinEntry_RevisionValue) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use RecordRecycleBinEntry_RevisionValue.ProtoReflect.Descriptor instead.
 func (*RecordRecycleBinEntry_RevisionValue) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{53, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{86, 0}
 }
 
 func (x *RecordRecycleBinEntry_RevisionValue) GetWorkItemRevision() *v11.WorkItemRevision {
@@ -8781,7 +14147,7 @@ type RecordHistoryChange_PreviousOpinion struct {
 
 func (x *RecordHistoryChange_PreviousOpinion) Reset() {
 	*x = RecordHistoryChange_PreviousOpinion{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[109]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8793,7 +14159,7 @@ func (x *RecordHistoryChange_PreviousOpinion) String() string {
 func (*RecordHistoryChange_PreviousOpinion) ProtoMessage() {}
 
 func (x *RecordHistoryChange_PreviousOpinion) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[109]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8806,7 +14172,7 @@ func (x *RecordHistoryChange_PreviousOpinion) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use RecordHistoryChange_PreviousOpinion.ProtoReflect.Descriptor instead.
 func (*RecordHistoryChange_PreviousOpinion) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{68, 0}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{101, 0}
 }
 
 func (x *RecordHistoryChange_PreviousOpinion) GetVariant() isRecordHistoryChange_PreviousOpinion_Variant {
@@ -8863,7 +14229,7 @@ type RecordHistoryChange_Before struct {
 
 func (x *RecordHistoryChange_Before) Reset() {
 	*x = RecordHistoryChange_Before{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[110]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8875,7 +14241,7 @@ func (x *RecordHistoryChange_Before) String() string {
 func (*RecordHistoryChange_Before) ProtoMessage() {}
 
 func (x *RecordHistoryChange_Before) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[110]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8888,7 +14254,7 @@ func (x *RecordHistoryChange_Before) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordHistoryChange_Before.ProtoReflect.Descriptor instead.
 func (*RecordHistoryChange_Before) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{68, 1}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{101, 1}
 }
 
 func (x *RecordHistoryChange_Before) GetVariant() isRecordHistoryChange_Before_Variant {
@@ -8945,7 +14311,7 @@ type RecordHistoryChange_After struct {
 
 func (x *RecordHistoryChange_After) Reset() {
 	*x = RecordHistoryChange_After{}
-	mi := &file_business_workitem_v1_models_proto_msgTypes[111]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8957,7 +14323,7 @@ func (x *RecordHistoryChange_After) String() string {
 func (*RecordHistoryChange_After) ProtoMessage() {}
 
 func (x *RecordHistoryChange_After) ProtoReflect() protoreflect.Message {
-	mi := &file_business_workitem_v1_models_proto_msgTypes[111]
+	mi := &file_business_workitem_v1_models_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8970,7 +14336,7 @@ func (x *RecordHistoryChange_After) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordHistoryChange_After.ProtoReflect.Descriptor instead.
 func (*RecordHistoryChange_After) Descriptor() ([]byte, []int) {
-	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{68, 2}
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{101, 2}
 }
 
 func (x *RecordHistoryChange_After) GetVariant() isRecordHistoryChange_After_Variant {
@@ -9013,6 +14379,50 @@ type RecordHistoryChange_After_Value struct {
 func (*RecordHistoryChange_After_Review) isRecordHistoryChange_After_Variant() {}
 
 func (*RecordHistoryChange_After_Value) isRecordHistoryChange_After_Variant() {}
+
+type RecordHistoryQueryEntry_Fields2Value struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RecordId      *string                `protobuf:"bytes,1,opt,name=recordId,proto3,oneof" json:"recordId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordHistoryQueryEntry_Fields2Value) Reset() {
+	*x = RecordHistoryQueryEntry_Fields2Value{}
+	mi := &file_business_workitem_v1_models_proto_msgTypes[180]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordHistoryQueryEntry_Fields2Value) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordHistoryQueryEntry_Fields2Value) ProtoMessage() {}
+
+func (x *RecordHistoryQueryEntry_Fields2Value) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_models_proto_msgTypes[180]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordHistoryQueryEntry_Fields2Value.ProtoReflect.Descriptor instead.
+func (*RecordHistoryQueryEntry_Fields2Value) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_models_proto_rawDescGZIP(), []int{126, 0}
+}
+
+func (x *RecordHistoryQueryEntry_Fields2Value) GetRecordId() string {
+	if x != nil && x.RecordId != nil {
+		return *x.RecordId
+	}
+	return ""
+}
 
 var File_business_workitem_v1_models_proto protoreflect.FileDescriptor
 
@@ -9546,25 +14956,91 @@ const file_business_workitem_v1_models_proto_rawDesc = "" +
 	"\x11KIND_MULTI_SELECT\x10\x03\x1a\x10\xda\xf3\x18\fmulti_select:\x06\xca\xf3\x18\x02\b\x01B\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\a\n" +
-	"\x05_kind\"\xde\x02\n" +
+	"\x05_kind\"\xf6\x16\n" +
 	"\n" +
 	"MyWorkPage\x12J\n" +
 	"\x05items\x18\x01 \x03(\v2,.aster.workitem.v1.MyWorkPage.ItemsItemValueB\x06\xd2\xf3\x18\x02\b\x01R\x05items\x12#\n" +
 	"\n" +
 	"nextCursor\x18\x02 \x01(\tH\x00R\n" +
-	"nextCursor\x88\x01\x01\x1a\xc7\x01\n" +
+	"nextCursor\x88\x01\x01\x12\x8c\x02\n" +
+	"\bdueDates\x18\x03 \x03(\v2/.aster.workitem.v1.MyWorkPage.DueDatesItemValueB\xbe\x01\xd2\xf3\x18\xb9\x01\x1a\xb6\x01Number of work items for each due date on all pages, the earliest date first and items without a date last. Present on the first page when sort is dueDate, unless there are no items.R\bdueDates\x1a\xd2\x05\n" +
+	"\x10ReasonsItemValue\x12\xcf\x01\n" +
+	"\x04kind\x18\x01 \x01(\x0e27.aster.workitem.v1.MyWorkPage.ReasonsItemValue.KindKindB}\xd2\xf3\x18y\b\x01\x1auassignee when the caller is assigned to the work item, node when the caller handles one of its active workflow nodes.H\x00R\x04kind\x88\x01\x01\x12:\n" +
+	"\x06nodeId\x18\x02 \x01(\tB\x1d\xd2\xf3\x18\x19\x1a\x13Present for a node.b\x02IdH\x01R\x06nodeId\x88\x01\x01\x12:\n" +
+	"\bnodeName\x18\x03 \x01(\tB\x19\xd2\xf3\x18\x15\x1a\x13Present for a node.H\x02R\bnodeName\x88\x01\x01\x12\xc4\x01\n" +
+	"\adueDate\x18\x04 \x01(\tB\xa4\x01\xd2\xf3\x18\x9f\x01\x1a\x89\x01Planned due date of the node or of the work item. A node without its own date has the date of the work item. Absent when neither has one.\"\x11{\"format\":\"date\"}H\x03R\adueDate\x88\x01\x01\"Z\n" +
+	"\bKindKind\x12\x14\n" +
+	"\x10KIND_UNSPECIFIED\x10\x00\x12\x1f\n" +
+	"\rKIND_ASSIGNEE\x10\x01\x1a\f\xda\xf3\x18\bassignee\x12\x17\n" +
+	"\tKIND_NODE\x10\x02\x1a\b\xda\xf3\x18\x04node:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\a\n" +
+	"\x05_kindB\t\n" +
+	"\a_nodeIdB\v\n" +
+	"\t_nodeNameB\n" +
+	"\n" +
+	"\b_dueDate\x1a\xe8\x01\n" +
+	"\x11DueDatesItemValue\x12e\n" +
+	"\adueDate\x18\x01 \x01(\tBF\xd2\xf3\x18B\x1a-Absent for the work items without a due date.\"\x11{\"format\":\"date\"}H\x00R\adueDate\x88\x01\x01\x120\n" +
+	"\x05count\x18\x02 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x01\"\r{\"minimum\":1}H\x01R\x05count\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\n" +
+	"\n" +
+	"\b_dueDateB\b\n" +
+	"\x06_count\x1a\x90\f\n" +
 	"\x0eItemsItemValue\x12:\n" +
 	"\aproject\x18\x01 \x01(\v2\x18.aster.common.v1.ProjectB\x06\xd2\xf3\x18\x02\b\x01R\aproject\x12C\n" +
 	"\x06record\x18\x02 \x01(\v2#.aster.workitem.v1.WorkItemSnapshotB\x06\xd2\xf3\x18\x02\b\x02R\x06record\x12'\n" +
-	"\btypeName\x18\x03 \x01(\tB\x06\xd2\xf3\x18\x02\b\x03H\x00R\btypeName\x88\x01\x01B\v\n" +
-	"\t_typeName:\x06\xca\xf3\x18\x02\b\x01B\r\n" +
-	"\v_nextCursor\"\x97\x03\n" +
+	"\btypeName\x18\x03 \x01(\tB\x06\xd2\xf3\x18\x02\b\x03H\x00R\btypeName\x88\x01\x01\x12f\n" +
+	"\n" +
+	"statusName\x18\x04 \x01(\tBA\xd2\xf3\x18=\x1a;Name of the status in the workflow that the work item uses.H\x01R\n" +
+	"statusName\x88\x01\x01\x12\x9c\x01\n" +
+	"\x0estatusCategory\x18\x05 \x01(\x0e2?.aster.workitem.v1.MyWorkPage.ItemsItemValue.StatusCategoryKindB.\xd2\xf3\x18*\x1a(Category of the status in that workflow.H\x02R\x0estatusCategory\x88\x01\x01\x12\xc0\x01\n" +
+	"\vstatusColor\x18\x06 \x01(\x0e2<.aster.workitem.v1.MyWorkPage.ItemsItemValue.StatusColorKindB[\xd2\xf3\x18W\x1aUNamed color of the status in the published workflow. Absent when no color was chosen.H\x03R\vstatusColor\x88\x01\x01\x12w\n" +
+	"\adueDate\x18\a \x01(\tBX\xd2\xf3\x18T\x1a?The earliest due date of the reasons. Absent when none has one.\"\x11{\"format\":\"date\"}H\x04R\adueDate\x88\x01\x01\x12\x89\x01\n" +
+	"\areasons\x18\b \x03(\v2..aster.workitem.v1.MyWorkPage.ReasonsItemValueB?\xd2\xf3\x18;\b\x04\x1a'Why the work item waits for the caller.\"\x0e{\"minItems\":1}R\areasons\"\xaf\x01\n" +
+	"\x12StatusCategoryKind\x12\x1f\n" +
+	"\x1bSTATUS_CATEGORY_UNSPECIFIED\x10\x00\x12\"\n" +
+	"\x14STATUS_CATEGORY_TODO\x10\x01\x1a\b\xda\xf3\x18\x04todo\x120\n" +
+	"\x1bSTATUS_CATEGORY_IN_PROGRESS\x10\x02\x1a\x0f\xda\xf3\x18\vin_progress\x12\"\n" +
+	"\x14STATUS_CATEGORY_DONE\x10\x03\x1a\b\xda\xf3\x18\x04done\"\x87\x03\n" +
+	"\x0fStatusColorKind\x12\x1c\n" +
+	"\x18STATUS_COLOR_UNSPECIFIED\x10\x00\x12\x1f\n" +
+	"\x11STATUS_COLOR_GRAY\x10\x01\x1a\b\xda\xf3\x18\x04gray\x12\x1d\n" +
+	"\x10STATUS_COLOR_RED\x10\x02\x1a\a\xda\xf3\x18\x03red\x12#\n" +
+	"\x13STATUS_COLOR_ORANGE\x10\x03\x1a\n" +
+	"\xda\xf3\x18\x06orange\x12#\n" +
+	"\x13STATUS_COLOR_YELLOW\x10\x04\x1a\n" +
+	"\xda\xf3\x18\x06yellow\x12!\n" +
+	"\x12STATUS_COLOR_GREEN\x10\x05\x1a\t\xda\xf3\x18\x05green\x12\x1f\n" +
+	"\x11STATUS_COLOR_TEAL\x10\x06\x1a\b\xda\xf3\x18\x04teal\x12\x1f\n" +
+	"\x11STATUS_COLOR_BLUE\x10\a\x1a\b\xda\xf3\x18\x04blue\x12#\n" +
+	"\x13STATUS_COLOR_PURPLE\x10\b\x1a\n" +
+	"\xda\xf3\x18\x06purple\x12\x1f\n" +
+	"\x11STATUS_COLOR_PINK\x10\t\x1a\b\xda\xf3\x18\x04pink\x12!\n" +
+	"\x12STATUS_COLOR_BROWN\x10\n" +
+	"\x1a\t\xda\xf3\x18\x05brownB\v\n" +
+	"\t_typeNameB\r\n" +
+	"\v_statusNameB\x11\n" +
+	"\x0f_statusCategoryB\x0e\n" +
+	"\f_statusColorB\n" +
+	"\n" +
+	"\b_dueDate:\x06\xca\xf3\x18\x02\b\x01B\r\n" +
+	"\v_nextCursor\"\xf7\x04\n" +
 	"\x1aRecordBatchTransitionInput\x12M\n" +
 	"\x16expectedConfigRevision\x18\x01 \x01(\x03B\x10\xd2\xf3\x18\f\b\x01b\bRevisionH\x00R\x16expectedConfigRevision\x88\x01\x01\x12\x8b\x01\n" +
 	"\x05items\x18\x02 \x03(\v2,.aster.workitem.v1.RecordBatchTransitionItemBG\xd2\xf3\x18C\b\x02\x1a!Each work item ID may occur once.\"\x1c{\"minItems\":1,\"maxItems\":50}R\x05items\x12I\n" +
-	"\vpreviewHash\x18\x03 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[0-9a-f]{64}$\"}H\x01R\vpreviewHash\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x19\n" +
+	"\vpreviewHash\x18\x03 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[0-9a-f]{64}$\"}H\x01R\vpreviewHash\x88\x01\x01\x12\xdd\x01\n" +
+	"\tplacement\x18\x04 \x01(\v2\".aster.workitem.v1.RecordPlacementB\x9a\x01\xd2\xf3\x18\x95\x01\x1a\x92\x01Also moves the items, in the order given here, to this place in the project's saved order. The status and the order change together or not at all.R\tplacement:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x19\n" +
 	"\x17_expectedConfigRevisionB\x0e\n" +
-	"\f_previewHash\"\xdb\x04\n" +
+	"\f_previewHash\"\xa8\x03\n" +
+	"\x0fRecordPlacement\x121\n" +
+	"\bbeforeId\x18\x01 \x01(\tB\x10\xd2\xf3\x18\fb\n" +
+	"WorkItemIdH\x00R\bbeforeId\x88\x01\x01\x12/\n" +
+	"\aafterId\x18\x02 \x01(\tB\x10\xd2\xf3\x18\fb\n" +
+	"WorkItemIdH\x01R\aafterId\x88\x01\x01:\x97\x02\xca\xf3\x18\x92\x02\b\x01\"\xb0\x01A place next to another work item in the project's saved order. The order covers all items of the project, so the anchor can be in another status or outside the current filter.*[{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"beforeId\"]},{\"required\":[\"afterId\"]}]}B\v\n" +
+	"\t_beforeIdB\n" +
+	"\n" +
+	"\b_afterId\"\xc8\x02\n" +
+	"\x0fRecordRankInput\x12\xc2\x01\n" +
+	"\trecordIds\x18\x01 \x03(\v2\x1b.aster.common.v1.WorkItemIdB\x86\x01\xd2\xf3\x18\x81\x01\b\x01\x1aLThe items to move, in the order they take. The anchor cannot be one of them.\"/{\"minItems\":1,\"maxItems\":50,\"uniqueItems\":true}R\trecordIds\x12H\n" +
+	"\tplacement\x18\x02 \x01(\v2\".aster.workitem.v1.RecordPlacementB\x06\xd2\xf3\x18\x02\b\x02R\tplacement:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xdb\x04\n" +
 	"\x19RecordBatchTransitionItem\x12'\n" +
 	"\x02id\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
 	"WorkItemIdH\x00R\x02id\x88\x01\x01\x129\n" +
@@ -9575,7 +15051,411 @@ const file_business_workitem_v1_models_proto_rawDesc = "" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x129\n" +
 	"\x05value\x18\x02 \x01(\v2#.aster.common.v1.NullableFieldValueR\x05value:\x028\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x05\n" +
 	"\x03_idB\v\n" +
-	"\t_revision\"\x97\x03\n" +
+	"\t_revision\"\xff\x02\n" +
+	"\x0eRecordSetQuery\x12W\n" +
+	"\x10recordQueryInput\x18\x01 \x01(\v2#.aster.workitem.v1.RecordQueryInputB\x06\xd2\xf3\x18\x02(\x01R\x10recordQueryInput:\x93\x02\xca\xf3\x18\x8e\x02\b\x01\x18\x01\"KThe conditions and the order of a record query, without its paging members.*\xba\x01{\"allOf\":[{\"not\":{\"anyOf\":[{\"required\":[\"cursor\"]},{\"required\":[\"limit\"]},{\"required\":[\"fieldIds\"]},{\"required\":[\"includeTotal\"]},{\"required\":[\"offset\"]},{\"required\":[\"positionOf\"]}]}}]}\"\xd9\x02\n" +
+	"\x14RecordSelectionInput\x127\n" +
+	"\x05query\x18\x01 \x01(\v2!.aster.workitem.v1.RecordSetQueryR\x05query\x12}\n" +
+	"\x06offset\x18\x02 \x01(\x03B`\xd2\xf3\x18\\\x1a-The first position to select, counted from 0.\"+{\"minimum\":0,\"maximum\":1000000,\"default\":0}H\x00R\x06offset\x88\x01\x01\x12L\n" +
+	"\x05limit\x18\x03 \x01(\x03B1\xd2\xf3\x18-\"+{\"minimum\":1,\"maximum\":5000,\"default\":5000}H\x01R\x05limit\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\t\n" +
+	"\a_offsetB\b\n" +
+	"\x06_limit\"\xcd\x03\n" +
+	"\x0fRecordSelection\x12=\n" +
+	"\x0econfigRevision\x18\x01 \x01(\x03B\x10\xd2\xf3\x18\f\b\x01b\bRevisionH\x00R\x0econfigRevision\x88\x01\x01\x12F\n" +
+	"\fviewRevision\x18\x02 \x01(\tB\x1d\xd2\xf3\x18\x19b\x17ProjectViewReadRevisionH\x01R\fviewRevision\x88\x01\x01\x12\x81\x01\n" +
+	"\x05total\x18\x03 \x01(\x03Bf\xd2\xf3\x18b\b\x02\x1aOThe number of items that match the query, which can be more than were selected.\"\r{\"minimum\":0}H\x02R\x05total\x88\x01\x01\x12y\n" +
+	"\x05items\x18\x04 \x03(\v2$.aster.workitem.v1.WorkItemBatchItemB=\xd2\xf3\x189\b\x03\x1a\"The selected items in query order.\"\x11{\"maxItems\":5000}R\x05items:\x06\xca\xf3\x18\x02\b\x01B\x11\n" +
+	"\x0f_configRevisionB\x0f\n" +
+	"\r_viewRevisionB\b\n" +
+	"\x06_total\"\x9c\x03\n" +
+	"\x11RecordChangeInput\x12\x85\x01\n" +
+	"\x06cursor\x18\x01 \x01(\tBh\xd2\xf3\x18d\x1aQThe cursor of the previous answer. Omit it to get a cursor for the current state.\"\x0f{\"minLength\":1}H\x00R\x06cursor\x88\x01\x01\x12\xcb\x01\n" +
+	"\trecordIds\x18\x02 \x03(\v2\x1b.aster.common.v1.WorkItemIdB\x8f\x01\xd2\xf3\x18\x8a\x01\x1acThe items that the client shows. The answer names those that are no longer available to the caller.\"#{\"maxItems\":500,\"uniqueItems\":true}R\trecordIds:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\t\n" +
+	"\a_cursor\"\x98\a\n" +
+	"\x10RecordChangePage\x12C\n" +
+	"\x06cursor\x18\x01 \x01(\tB&\xd2\xf3\x18\"\b\x01\x1a\x1eWhere the next call continues.H\x00R\x06cursor\x88\x01\x01\x12b\n" +
+	"\ahasMore\x18\x02 \x01(\bBC\xd2\xf3\x18?\b\x02\x1a;There are more changes already. Call again without waiting.H\x01R\ahasMore\x88\x01\x01\x12\xa4\x01\n" +
+	"\x0econfigRevision\x18\x03 \x01(\x03Bw\xd2\xf3\x18s\b\x03\x1aeThe current definition of the project. Read the definition again when it differs from the one in use.b\bRevisionH\x02R\x0econfigRevision\x88\x01\x01\x12\xb1\x02\n" +
+	"\x05items\x18\x04 \x03(\v2$.aster.workitem.v1.WorkItemBatchItemB\xf4\x01\xd2\xf3\x18\xef\x01\b\x04\x1a\xea\x01The active items that the caller can read and that changed, each once, in the order of the last change. An unchanged revision means that something other than the fields, status or people changed, such as a comment, a link or the plan.R\x05items\x12\xcd\x01\n" +
+	"\x0eunavailableIds\x18\x05 \x03(\v2\x1b.aster.common.v1.WorkItemIdB\x87\x01\xd2\xf3\x18\x82\x01\b\x05\x1alThose of the submitted recordIds that are archived, deleted or not readable. The answer does not tell which.\"\x10{\"maxItems\":500}R\x0eunavailableIds:\x06\xca\xf3\x18\x02\b\x01B\t\n" +
+	"\a_cursorB\n" +
+	"\n" +
+	"\b_hasMoreB\x11\n" +
+	"\x0f_configRevision\"\xbb\x0e\n" +
+	"\x10RecordBatchInput\x12\xe6\x01\n" +
+	"\x06action\x18\x01 \x01(\x0e2..aster.workitem.v1.RecordBatchInput.ActionKindB\x98\x01\xd2\xf3\x18\x93\x01\b\x01\x1a\x8e\x01update needs values, assigneeIds or schedule. transition needs status and accepts transitionValues. archive and delete accept no other member.H\x00R\x06action\x88\x01\x01\x12M\n" +
+	"\x16expectedConfigRevision\x18\x02 \x01(\x03B\x10\xd2\xf3\x18\f\b\x02b\bRevisionH\x01R\x16expectedConfigRevision\x88\x01\x01\x12\xdf\x01\n" +
+	"\x05items\x18\x03 \x03(\v2$.aster.workitem.v1.WorkItemBatchItemB\xa2\x01\xd2\xf3\x18\x9d\x01\b\x03\x1ayThe work items with the revisions that the member saw, for example from the selection of a query. Each ID may occur once.\"\x1e{\"minItems\":1,\"maxItems\":5000}R\x05items\x12\xfe\x01\n" +
+	"\x06values\x18\x04 \x03(\v2/.aster.workitem.v1.RecordBatchInput.ValuesEntryB\xb4\x01\xd2\xf3\x18\xaf\x01\x1adField values for every item. A null value clears an optional field. Attachments can only be cleared.\"G{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}R\x06values\x12}\n" +
+	"\vassigneeIds\x18\x05 \x03(\v2\x13.aster.common.v1.IdBF\xd2\xf3\x18B\x1a@Replace the assignees of every item. An empty array clears them.R\vassigneeIds\x12{\n" +
+	"\bschedule\x18\x06 \x01(\v2\x19.aster.common.v1.ScheduleBD\xd2\xf3\x18@\x1a>Replace the schedule of every item. An empty object clears it.R\bschedule\x12^\n" +
+	"\x06status\x18\a \x01(\v2\x1d.aster.common.v1.RecordStatusB'\xd2\xf3\x18#\x1a!The status to move every item to.R\x06status\x12\xea\x01\n" +
+	"\x10transitionValues\x18\b \x03(\v29.aster.workitem.v1.RecordBatchInput.TransitionValuesEntryB\x82\x01\xd2\xf3\x18~\x1a3Field values for the transition form of every item.\"G{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}R\x10transitionValues\x1a^\n" +
+	"\vValuesEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x129\n" +
+	"\x05value\x18\x02 \x01(\v2#.aster.common.v1.NullableFieldValueR\x05value:\x028\x01\x1ah\n" +
+	"\x15TransitionValuesEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x129\n" +
+	"\x05value\x18\x02 \x01(\v2#.aster.common.v1.NullableFieldValueR\x05value:\x028\x01\"\xaa\x01\n" +
+	"\n" +
+	"ActionKind\x12\x16\n" +
+	"\x12ACTION_UNSPECIFIED\x10\x00\x12\x1d\n" +
+	"\rACTION_UPDATE\x10\x01\x1a\n" +
+	"\xda\xf3\x18\x06update\x12%\n" +
+	"\x11ACTION_TRANSITION\x10\x02\x1a\x0e\xda\xf3\x18\n" +
+	"transition\x12\x1f\n" +
+	"\x0eACTION_ARCHIVE\x10\x03\x1a\v\xda\xf3\x18\aarchive\x12\x1d\n" +
+	"\rACTION_DELETE\x10\x04\x1a\n" +
+	"\xda\xf3\x18\x06delete:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\t\n" +
+	"\a_actionB\x19\n" +
+	"\x17_expectedConfigRevision\"\x81\x0e\n" +
+	"\vRecordBatch\x12'\n" +
+	"\x02id\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
+	"WorkItemIdH\x00R\x02id\x88\x01\x01\x12N\n" +
+	"\x06action\x18\x02 \x01(\x0e2).aster.workitem.v1.RecordBatch.ActionKindB\x06\xd2\xf3\x18\x02\b\x02H\x01R\x06action\x88\x01\x01\x12\xde\x01\n" +
+	"\x06status\x18\x03 \x01(\x0e2).aster.workitem.v1.RecordBatch.StatusKindB\x95\x01\xd2\xf3\x18\x90\x01\b\x03\x1a\x8b\x01completed means that every item was tried; some can be rejected. After failed or canceled, the items that were changed before stay changed.H\x02R\x06status\x88\x01\x01\x12:\n" +
+	"\n" +
+	"totalItems\x18\x04 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x04\"\r{\"minimum\":1}H\x03R\n" +
+	"totalItems\x88\x01\x01\x12>\n" +
+	"\fchangedItems\x18\x05 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x05\"\r{\"minimum\":0}H\x04R\fchangedItems\x88\x01\x01\x12@\n" +
+	"\rrejectedItems\x18\x06 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x06\"\r{\"minimum\":0}H\x05R\rrejectedItems\x88\x01\x01\x12\xbd\x01\n" +
+	"\terrorCode\x18\a \x01(\tB\x99\x01\xd2\xf3\x18\x94\x01\x1a\x91\x01Why the batch failed as a whole, for example because the member lost access to the project. record_batch_failed stands for an unexpected failure.H\x06R\terrorCode\x88\x01\x01\x12'\n" +
+	"\ferrorMessage\x18\b \x01(\tH\aR\ferrorMessage\x88\x01\x01\x12A\n" +
+	"\tcreatedAt\x18\t \x01(\tB\x1e\xd2\xf3\x18\x1a\b\a\"\x16{\"format\":\"date-time\"}H\bR\tcreatedAt\x88\x01\x01\x12A\n" +
+	"\n" +
+	"finishedAt\x18\n" +
+	" \x01(\tB\x1c\xd2\xf3\x18\x18\"\x16{\"format\":\"date-time\"}H\tR\n" +
+	"finishedAt\x88\x01\x01\x12\xb1\x01\n" +
+	"\texpiresAt\x18\v \x01(\tB\x8d\x01\xd2\xf3\x18\x88\x01\b\b\x1alThe batch and its rejections are forgotten after this time, 24 hours after it was created. The changes stay.\"\x16{\"format\":\"date-time\"}H\n" +
+	"R\texpiresAt\x88\x01\x01\"\xaa\x01\n" +
+	"\n" +
+	"ActionKind\x12\x16\n" +
+	"\x12ACTION_UNSPECIFIED\x10\x00\x12\x1d\n" +
+	"\rACTION_UPDATE\x10\x01\x1a\n" +
+	"\xda\xf3\x18\x06update\x12%\n" +
+	"\x11ACTION_TRANSITION\x10\x02\x1a\x0e\xda\xf3\x18\n" +
+	"transition\x12\x1f\n" +
+	"\x0eACTION_ARCHIVE\x10\x03\x1a\v\xda\xf3\x18\aarchive\x12\x1d\n" +
+	"\rACTION_DELETE\x10\x04\x1a\n" +
+	"\xda\xf3\x18\x06delete\"\xcb\x01\n" +
+	"\n" +
+	"StatusKind\x12\x16\n" +
+	"\x12STATUS_UNSPECIFIED\x10\x00\x12\x1d\n" +
+	"\rSTATUS_QUEUED\x10\x01\x1a\n" +
+	"\xda\xf3\x18\x06queued\x12\x1f\n" +
+	"\x0eSTATUS_RUNNING\x10\x02\x1a\v\xda\xf3\x18\arunning\x12#\n" +
+	"\x10STATUS_COMPLETED\x10\x03\x1a\r\xda\xf3\x18\tcompleted\x12\x1d\n" +
+	"\rSTATUS_FAILED\x10\x04\x1a\n" +
+	"\xda\xf3\x18\x06failed\x12!\n" +
+	"\x0fSTATUS_CANCELED\x10\x05\x1a\f\xda\xf3\x18\bcanceled:\xa2\x01\xca\xf3\x18\x9d\x01\b\x01\"yA change of many work items that runs in the background. It belongs to the member who created it; nobody else can see it.*\x1e{\"additionalProperties\":false}B\x05\n" +
+	"\x03_idB\t\n" +
+	"\a_actionB\t\n" +
+	"\a_statusB\r\n" +
+	"\v_totalItemsB\x0f\n" +
+	"\r_changedItemsB\x10\n" +
+	"\x0e_rejectedItemsB\f\n" +
+	"\n" +
+	"_errorCodeB\x0f\n" +
+	"\r_errorMessageB\f\n" +
+	"\n" +
+	"_createdAtB\r\n" +
+	"\v_finishedAtB\f\n" +
+	"\n" +
+	"_expiresAt\"\x88\x01\n" +
+	"\x0fRecordBatchList\x12M\n" +
+	"\x05items\x18\x01 \x03(\v2\x1e.aster.workitem.v1.RecordBatchB\x17\xd2\xf3\x18\x13\b\x01\"\x0f{\"maxItems\":20}R\x05items:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xd3\x02\n" +
+	"\x14RecordBatchRejection\x12'\n" +
+	"\x02id\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
+	"WorkItemIdH\x00R\x02id\x88\x01\x01\x12\xa6\x01\n" +
+	"\x04code\x18\x02 \x01(\tB\x8c\x01\xd2\xf3\x18\x87\x01\b\x02\x1a\x82\x01The code that the direct batch operation gives for this item. record_not_found also stands for an item that the member cannot see.H\x01R\x04code\x88\x01\x01\x12%\n" +
+	"\amessage\x18\x03 \x01(\tB\x06\xd2\xf3\x18\x02\b\x03H\x02R\amessage\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_codeB\n" +
+	"\n" +
+	"\b_message\"\xd4\x01\n" +
+	"\x18RecordBatchRejectionList\x12\x8f\x01\n" +
+	"\x05items\x18\x01 \x03(\v2'.aster.workitem.v1.RecordBatchRejectionBP\xd2\xf3\x18L\b\x01\x1a5In the order in which the groups of items were tried.\"\x11{\"maxItems\":5000}R\x05items:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xa8\r\n" +
+	"\fRecordExport\x12'\n" +
+	"\x02id\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
+	"WorkItemIdH\x00R\x02id\x88\x01\x01\x12O\n" +
+	"\x06status\x18\x02 \x01(\x0e2*.aster.workitem.v1.RecordExport.StatusKindB\x06\xd2\xf3\x18\x02\b\x02H\x01R\x06status\x88\x01\x01\x12O\n" +
+	"\x06format\x18\x03 \x01(\x0e2*.aster.workitem.v1.RecordExport.FormatKindB\x06\xd2\xf3\x18\x02\b\x03H\x02R\x06format\x88\x01\x01\x12\xa5\x01\n" +
+	"\fexportedRows\x18\x04 \x01(\x03B|\xd2\xf3\x18x\b\x04\x1aeRows written so far. It is updated every few seconds and can start again when an attempt is repeated.\"\r{\"minimum\":0}H\x03R\fexportedRows\x88\x01\x01\x12s\n" +
+	"\ttotalRows\x18\x05 \x01(\x03BP\xd2\xf3\x18L\x1a;Rows of the file. Absent until the export has counted them.\"\r{\"minimum\":0}H\x04R\ttotalRows\x88\x01\x01\x12|\n" +
+	"\tsizeBytes\x18\x06 \x01(\x03BY\xd2\xf3\x18U\x1a3Size of the file. Present when the export is ready.\"\x1e{\"format\":\"int64\",\"minimum\":1}H\x05R\tsizeBytes\x88\x01\x01\x12\x99\x01\n" +
+	"\terrorCode\x18\a \x01(\tBv\xd2\xf3\x18r\x1apReason of a failure, with the codes of the direct export. record_export_failed stands for an unexpected failure.H\x06R\terrorCode\x88\x01\x01\x12'\n" +
+	"\ferrorMessage\x18\b \x01(\tH\aR\ferrorMessage\x88\x01\x01\x12A\n" +
+	"\tcreatedAt\x18\t \x01(\tB\x1e\xd2\xf3\x18\x1a\b\t\"\x16{\"format\":\"date-time\"}H\bR\tcreatedAt\x88\x01\x01\x12A\n" +
+	"\n" +
+	"finishedAt\x18\n" +
+	" \x01(\tB\x1c\xd2\xf3\x18\x18\"\x16{\"format\":\"date-time\"}H\tR\n" +
+	"finishedAt\x88\x01\x01\x12\x96\x01\n" +
+	"\texpiresAt\x18\v \x01(\tBs\xd2\xf3\x18o\b\v\x1aSThe export and its file are deleted after this time, 24 hours after it was created.\"\x16{\"format\":\"date-time\"}H\n" +
+	"R\texpiresAt\x88\x01\x01\"\xc3\x01\n" +
+	"\n" +
+	"StatusKind\x12\x16\n" +
+	"\x12STATUS_UNSPECIFIED\x10\x00\x12\x1d\n" +
+	"\rSTATUS_QUEUED\x10\x01\x1a\n" +
+	"\xda\xf3\x18\x06queued\x12\x1f\n" +
+	"\x0eSTATUS_RUNNING\x10\x02\x1a\v\xda\xf3\x18\arunning\x12\x1b\n" +
+	"\fSTATUS_READY\x10\x03\x1a\t\xda\xf3\x18\x05ready\x12\x1d\n" +
+	"\rSTATUS_FAILED\x10\x04\x1a\n" +
+	"\xda\xf3\x18\x06failed\x12!\n" +
+	"\x0fSTATUS_CANCELED\x10\x05\x1a\f\xda\xf3\x18\bcanceled\"X\n" +
+	"\n" +
+	"FormatKind\x12\x16\n" +
+	"\x12FORMAT_UNSPECIFIED\x10\x00\x12\x17\n" +
+	"\n" +
+	"FORMAT_CSV\x10\x01\x1a\a\xda\xf3\x18\x03csv\x12\x19\n" +
+	"\vFORMAT_XLSX\x10\x02\x1a\b\xda\xf3\x18\x04xlsx:\x99\x01\xca\xf3\x18\x94\x01\b\x01\"pA work item export that runs in the background. It belongs to the member who created it; nobody else can see it.*\x1e{\"additionalProperties\":false}B\x05\n" +
+	"\x03_idB\t\n" +
+	"\a_statusB\t\n" +
+	"\a_formatB\x0f\n" +
+	"\r_exportedRowsB\f\n" +
+	"\n" +
+	"_totalRowsB\f\n" +
+	"\n" +
+	"_sizeBytesB\f\n" +
+	"\n" +
+	"_errorCodeB\x0f\n" +
+	"\r_errorMessageB\f\n" +
+	"\n" +
+	"_createdAtB\r\n" +
+	"\v_finishedAtB\f\n" +
+	"\n" +
+	"_expiresAt\"\x8a\x01\n" +
+	"\x10RecordExportList\x12N\n" +
+	"\x05items\x18\x01 \x03(\v2\x1f.aster.workitem.v1.RecordExportB\x17\xd2\xf3\x18\x13\b\x01\"\x0f{\"maxItems\":20}R\x05items:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xd3\x02\n" +
+	"\x14RecordExportDownload\x12'\n" +
+	"\bfileName\x18\x01 \x01(\tB\x06\xd2\xf3\x18\x02\b\x01H\x00R\bfileName\x88\x01\x01\x12I\n" +
+	"\tsizeBytes\x18\x02 \x01(\x03B&\xd2\xf3\x18\"\b\x02\"\x1e{\"format\":\"int64\",\"minimum\":1}H\x01R\tsizeBytes\x88\x01\x01\x12/\n" +
+	"\x06sha256\x18\x03 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x03b\n" +
+	"FileSHA256H\x02R\x06sha256\x88\x01\x01\x12H\n" +
+	"\bdownload\x18\x04 \x01(\v2$.aster.workitem.v1.FileSignedRequestB\x06\xd2\xf3\x18\x02\b\x04R\bdownload:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
+	"\t_fileNameB\f\n" +
+	"\n" +
+	"_sizeBytesB\t\n" +
+	"\a_sha256\"\xe1\x04\n" +
+	"\x10RecordGroupInput\x12\x8b\x01\n" +
+	"\x05query\x18\x01 \x01(\v2!.aster.workitem.v1.RecordSetQueryBR\xd2\xf3\x18N\x1aLThe items to group. Omit to group every active item. The sort has no effect.R\x05query\x12B\n" +
+	"\agroupBy\x18\x02 \x01(\v2 .aster.workitem.v1.RecordGroupByB\x06\xd2\xf3\x18\x02\b\x01R\agroupBy\x12\xb6\x01\n" +
+	"\x06search\x18\x03 \x01(\tB\x98\x01\xd2\xf3\x18\x93\x01\x1a~Return only the tags that contain this text, ignoring case. Only for a tags field. The total still counts every matching item.\"\x11{\"maxLength\":200}H\x00R\x06search\x88\x01\x01\x12\x84\x01\n" +
+	"\x05limit\x18\x04 \x01(\x03Bi\xd2\xf3\x18e\x1aEReturn only the first groups. hasMore tells whether there are others.\"\x1c{\"minimum\":1,\"maximum\":1000}H\x01R\x05limit\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\t\n" +
+	"\a_searchB\b\n" +
+	"\x06_limit\"\xb7\x04\n" +
+	"\rRecordGroupBy\x12'\n" +
+	"\afieldId\x18\x01 \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x00R\afieldId\x88\x01\x01\x12N\n" +
+	"\bproperty\x18\x02 \x01(\x0e2-.aster.workitem.v1.RecordGroupBy.PropertyKindH\x01R\bproperty\x88\x01\x01\"\x8b\x01\n" +
+	"\fPropertyKind\x12\x18\n" +
+	"\x14PROPERTY_UNSPECIFIED\x10\x00\x12\x1f\n" +
+	"\x0fPROPERTY_STATUS\x10\x01\x1a\n" +
+	"\xda\xf3\x18\x06status\x12\x1b\n" +
+	"\rPROPERTY_TYPE\x10\x02\x1a\b\xda\xf3\x18\x04type\x12#\n" +
+	"\x11PROPERTY_ASSIGNEE\x10\x03\x1a\f\xda\xf3\x18\bassignee:\x85\x02\xca\xf3\x18\x80\x02\b\x01\"\x9e\x01A custom field or a built-in property. Custom fields need one effective work item type and a select, multi_select, member, multi_member, boolean or tags kind.*[{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]}]}B\n" +
+	"\n" +
+	"\b_fieldIdB\v\n" +
+	"\t_property\"\xa5\a\n" +
+	"\x11RecordGroupResult\x12=\n" +
+	"\x0econfigRevision\x18\x01 \x01(\x03B\x10\xd2\xf3\x18\f\b\x01b\bRevisionH\x00R\x0econfigRevision\x88\x01\x01\x12F\n" +
+	"\fviewRevision\x18\x02 \x01(\tB\x1d\xd2\xf3\x18\x19b\x17ProjectViewReadRevisionH\x01R\fviewRevision\x88\x01\x01\x12\xac\x01\n" +
+	"\x05total\x18\x03 \x01(\x03B\x90\x01\xd2\xf3\x18\x8b\x01\b\x02\x1axThe number of matching items. An item with several assignees or options counts once here and once in each of its groups.\"\r{\"minimum\":0}H\x02R\x05total\x88\x01\x01\x12\x91\x01\n" +
+	"\n" +
+	"unreadable\x18\x04 \x01(\x03Bl\xd2\xf3\x18h\b\x03\x1aUMatching items whose value of the field the caller cannot read. They are in no group.\"\r{\"minimum\":0}H\x03R\n" +
+	"unreadable\x88\x01\x01\x12\x96\x02\n" +
+	"\x06groups\x18\x05 \x03(\v2\x1e.aster.workitem.v1.RecordGroupB\xdd\x01\xd2\xf3\x18\xd8\x01\b\x04\x1a\xc0\x01Groups that have items, in the order of the statuses, types or options, or by member name. Tags are ordered by their number of items, the most used first. The group without a value comes last.\"\x11{\"maxItems\":1000}R\x06groups\x12\\\n" +
+	"\ahasMore\x18\x06 \x01(\bB=\xd2\xf3\x189\x1a7True when the limit left out groups. Omitted otherwise.H\x04R\ahasMore\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\x11\n" +
+	"\x0f_configRevisionB\x0f\n" +
+	"\r_viewRevisionB\b\n" +
+	"\x06_totalB\r\n" +
+	"\v_unreadableB\n" +
+	"\n" +
+	"\b_hasMore\"\x94\v\n" +
+	"\vRecordGroup\x12\x80\x01\n" +
+	"\x03key\x18\x01 \x01(\tBi\xd2\xf3\x18e\x1acThe status, type, option or member ID, the tag, or true or false. Absent for items without a value.H\x00R\x03key\x88\x01\x01\x120\n" +
+	"\x05count\x18\x02 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x01\"\r{\"minimum\":1}H\x01R\x05count\x88\x01\x01\x12\xdc\x01\n" +
+	"\n" +
+	"statusName\x18\x03 \x01(\tB\xb6\x01\xd2\xf3\x18\xb1\x01\x1a\xae\x01Name of the status when grouping by status. Different types and workflow versions can give one ID several names; the latest version that has an item with this status decides.H\x02R\n" +
+	"statusName\x88\x01\x01\x12\xa3\x01\n" +
+	"\x0estatusCategory\x18\x04 \x01(\x0e21.aster.workitem.v1.RecordGroup.StatusCategoryKindBC\xd2\xf3\x18?\x1a=Category of the status, from the same workflow as statusName.H\x03R\x0estatusCategory\x88\x01\x01\x12\xc2\x01\n" +
+	"\vstatusColor\x18\x05 \x01(\x0e2..aster.workitem.v1.RecordGroup.StatusColorKindBk\xd2\xf3\x18g\x1aeNamed color of the status in the published version of that workflow. Absent when no color was chosen.H\x04R\vstatusColor\x88\x01\x01\"\xaf\x01\n" +
+	"\x12StatusCategoryKind\x12\x1f\n" +
+	"\x1bSTATUS_CATEGORY_UNSPECIFIED\x10\x00\x12\"\n" +
+	"\x14STATUS_CATEGORY_TODO\x10\x01\x1a\b\xda\xf3\x18\x04todo\x120\n" +
+	"\x1bSTATUS_CATEGORY_IN_PROGRESS\x10\x02\x1a\x0f\xda\xf3\x18\vin_progress\x12\"\n" +
+	"\x14STATUS_CATEGORY_DONE\x10\x03\x1a\b\xda\xf3\x18\x04done\"\x87\x03\n" +
+	"\x0fStatusColorKind\x12\x1c\n" +
+	"\x18STATUS_COLOR_UNSPECIFIED\x10\x00\x12\x1f\n" +
+	"\x11STATUS_COLOR_GRAY\x10\x01\x1a\b\xda\xf3\x18\x04gray\x12\x1d\n" +
+	"\x10STATUS_COLOR_RED\x10\x02\x1a\a\xda\xf3\x18\x03red\x12#\n" +
+	"\x13STATUS_COLOR_ORANGE\x10\x03\x1a\n" +
+	"\xda\xf3\x18\x06orange\x12#\n" +
+	"\x13STATUS_COLOR_YELLOW\x10\x04\x1a\n" +
+	"\xda\xf3\x18\x06yellow\x12!\n" +
+	"\x12STATUS_COLOR_GREEN\x10\x05\x1a\t\xda\xf3\x18\x05green\x12\x1f\n" +
+	"\x11STATUS_COLOR_TEAL\x10\x06\x1a\b\xda\xf3\x18\x04teal\x12\x1f\n" +
+	"\x11STATUS_COLOR_BLUE\x10\a\x1a\b\xda\xf3\x18\x04blue\x12#\n" +
+	"\x13STATUS_COLOR_PURPLE\x10\b\x1a\n" +
+	"\xda\xf3\x18\x06purple\x12\x1f\n" +
+	"\x11STATUS_COLOR_PINK\x10\t\x1a\b\xda\xf3\x18\x04pink\x12!\n" +
+	"\x12STATUS_COLOR_BROWN\x10\n" +
+	"\x1a\t\xda\xf3\x18\x05brown:\x06\xca\xf3\x18\x02\b\x01B\x06\n" +
+	"\x04_keyB\b\n" +
+	"\x06_countB\r\n" +
+	"\v_statusNameB\x11\n" +
+	"\x0f_statusCategoryB\x0e\n" +
+	"\f_statusColor\"\x92\x02\n" +
+	"\x0fCopyRecordInput\x12F\n" +
+	"\x05title\x18\x01 \x01(\tB+\xd2\xf3\x18'\x1a%The title of the source when omitted.H\x00R\x05title\x88\x01\x01\x12q\n" +
+	"\x0fincludeSubtasks\x18\x02 \x01(\bBB\xd2\xf3\x18>\x1a<Also copy the readable subtasks at every level, at most 100.H\x01R\x0fincludeSubtasks\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\b\n" +
+	"\x06_titleB\x12\n" +
+	"\x10_includeSubtasks\"\xea\x02\n" +
+	"\x10CopyRecordResult\x12?\n" +
+	"\x04item\x18\x01 \x01(\v2#.aster.workitem.v1.WorkItemSnapshotB\x06\xd2\xf3\x18\x02\b\x01R\x04item\x12\x8c\x02\n" +
+	"\x0fdroppedFieldIds\x18\x02 \x03(\v2\x13.aster.common.v1.IdB\xcc\x01\xd2\xf3\x18\xc7\x01\b\x02\x1a\xac\x01Readable fields of the source or its subtasks with a value that was not copied completely, because the field, an option or a member is gone, or because the value is a file.\"\x14{\"uniqueItems\":true}R\x0fdroppedFieldIds:\x06\xca\xf3\x18\x02\b\x01\"\xb6\x01\n" +
+	"\x17RecordCapabilitiesInput\x12s\n" +
+	"\trecordIds\x18\x01 \x03(\v2\x1b.aster.common.v1.WorkItemIdB8\xd2\xf3\x184\b\x01\"0{\"minItems\":1,\"maxItems\":100,\"uniqueItems\":true}R\trecordIds:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xb5\x01\n" +
+	"\x16RecordAttachmentsInput\x12s\n" +
+	"\trecordIds\x18\x01 \x03(\v2\x1b.aster.common.v1.WorkItemIdB8\xd2\xf3\x184\b\x01\"0{\"minItems\":1,\"maxItems\":100,\"uniqueItems\":true}R\trecordIds:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xf5\x01\n" +
+	"\x11RecordAttachments\x123\n" +
+	"\brecordId\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
+	"WorkItemIdH\x00R\brecordId\x88\x01\x01\x12\x95\x01\n" +
+	"\vattachments\x18\x02 \x03(\v2#.aster.workitem.v1.RecordAttachmentBN\xd2\xf3\x18J\b\x02\x1aFIn upload order. The value of the field has the order that people see.R\vattachments:\x06\xca\xf3\x18\x02\b\x01B\v\n" +
+	"\t_recordId\"\x8f\x04\n" +
+	"\x10RecordAttachment\x12)\n" +
+	"\x02id\x18\x01 \x01(\tB\x14\xd2\xf3\x18\x10\b\x01b\fFileUploadIdH\x00R\x02id\x88\x01\x01\x12)\n" +
+	"\afieldId\x18\x02 \x01(\tB\n" +
+	"\xd2\xf3\x18\x06\b\x02b\x02IdH\x01R\afieldId\x88\x01\x01\x12'\n" +
+	"\bfileName\x18\x03 \x01(\tB\x06\xd2\xf3\x18\x02\b\x03H\x02R\bfileName\x88\x01\x01\x12I\n" +
+	"\tsizeBytes\x18\x04 \x01(\x03B&\xd2\xf3\x18\"\b\x04\"\x1e{\"format\":\"int64\",\"minimum\":1}H\x03R\tsizeBytes\x88\x01\x01\x12\x96\x01\n" +
+	"\vcontentType\x18\x05 \x01(\tBo\xd2\xf3\x18k\b\x05\x1agThe usual media type of the file name, for an icon or a viewer. It was not checked against the content.H\x04R\vcontentType\x88\x01\x01\x12C\n" +
+	"\n" +
+	"uploadedAt\x18\x06 \x01(\tB\x1e\xd2\xf3\x18\x1a\b\x06\"\x16{\"format\":\"date-time\"}H\x05R\n" +
+	"uploadedAt\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\x05\n" +
+	"\x03_idB\n" +
+	"\n" +
+	"\b_fieldIdB\v\n" +
+	"\t_fileNameB\f\n" +
+	"\n" +
+	"_sizeBytesB\x0e\n" +
+	"\f_contentTypeB\r\n" +
+	"\v_uploadedAt\"\xe9\x01\n" +
+	"\x12RecordCapabilities\x12=\n" +
+	"\x0econfigRevision\x18\x01 \x01(\x03B\x10\xd2\xf3\x18\f\b\x01b\bRevisionH\x00R\x0econfigRevision\x88\x01\x01\x12y\n" +
+	"\x05items\x18\x02 \x03(\v2'.aster.workitem.v1.RecordCapabilityItemB:\xd2\xf3\x186\b\x02\x1a2One entry for each requested ID, in request order.R\x05items:\x06\xca\xf3\x18\x02\b\x01B\x11\n" +
+	"\x0f_configRevision\"\xde\b\n" +
+	"\x14RecordCapabilityItem\x12'\n" +
+	"\x02id\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
+	"WorkItemIdH\x00R\x02id\x88\x01\x01\x12j\n" +
+	"\x04code\x18\x02 \x01(\tBQ\xd2\xf3\x18M\x1aKPresent as record_not_found when the item does not exist or is not visible.H\x01R\x04code\x88\x01\x01\x12\x1d\n" +
+	"\amessage\x18\x03 \x01(\tH\x02R\amessage\x88\x01\x01\x12\xe7\x01\n" +
+	"\aactions\x18\x04 \x03(\x0e22.aster.workitem.v1.RecordCapabilityItem.ActionKindB\x98\x01\xd2\xf3\x18\x93\x01\b\x02\x1ayWhat the caller may do with the item. An item with a node workflow never lists transition, because node commands move it.\"\x14{\"uniqueItems\":true}R\aactions\x12\xba\x01\n" +
+	"\x10writableFieldIds\x18\x05 \x03(\v2\x13.aster.common.v1.IdBy\xd2\xf3\x18u\b\x03\x1aqCustom fields that the caller may change on this item, in the order of its type. Empty when update is not listed.R\x10writableFieldIds\"\xc6\x03\n" +
+	"\n" +
+	"ActionKind\x12\x16\n" +
+	"\x12ACTION_UNSPECIFIED\x10\x00\x12\x1d\n" +
+	"\rACTION_UPDATE\x10\x01\x1a\n" +
+	"\xda\xf3\x18\x06update\x12(\n" +
+	"\x13ACTION_BATCH_UPDATE\x10\x02\x1a\x0f\xda\xf3\x18\vbatchUpdate\x12%\n" +
+	"\x11ACTION_TRANSITION\x10\x03\x1a\x0e\xda\xf3\x18\n" +
+	"transition\x12\x1f\n" +
+	"\x0eACTION_ARCHIVE\x10\x04\x1a\v\xda\xf3\x18\aarchive\x12\x1d\n" +
+	"\rACTION_DELETE\x10\x05\x1a\n" +
+	"\xda\xf3\x18\x06delete\x12\x1d\n" +
+	"\rACTION_EXPORT\x10\x06\x1a\n" +
+	"\xda\xf3\x18\x06export\x12#\n" +
+	"\x10ACTION_UNARCHIVE\x10\a\x1a\r\xda\xf3\x18\tunarchive\x12&\n" +
+	"\x12ACTION_CHANGE_TYPE\x10\b\x1a\x0e\xda\xf3\x18\n" +
+	"changeType\x12#\n" +
+	"\x10ACTION_TERMINATE\x10\t\x1a\r\xda\xf3\x18\tterminate\x12\x1d\n" +
+	"\rACTION_RESUME\x10\n" +
+	"\x1a\n" +
+	"\xda\xf3\x18\x06resume\x12\x1d\n" +
+	"\rACTION_FREEZE\x10\v\x1a\n" +
+	"\xda\xf3\x18\x06freeze\x12!\n" +
+	"\x0fACTION_UNFREEZE\x10\f\x1a\f\xda\xf3\x18\bunfreeze:\x06\xca\xf3\x18\x02\b\x01B\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_codeB\n" +
+	"\n" +
+	"\b_message\"\xba\x01\n" +
+	"\x1cRecordTransitionTargetsInput\x12r\n" +
+	"\trecordIds\x18\x01 \x03(\v2\x1b.aster.common.v1.WorkItemIdB7\xd2\xf3\x183\b\x01\"/{\"minItems\":1,\"maxItems\":50,\"uniqueItems\":true}R\trecordIds:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xf4\x01\n" +
+	"\x17RecordTransitionTargets\x12=\n" +
+	"\x0econfigRevision\x18\x01 \x01(\x03B\x10\xd2\xf3\x18\f\b\x01b\bRevisionH\x00R\x0econfigRevision\x88\x01\x01\x12\x7f\n" +
+	"\x05items\x18\x02 \x03(\v2-.aster.workitem.v1.RecordTransitionTargetItemB:\xd2\xf3\x186\b\x02\x1a2One entry for each requested ID, in request order.R\x05items:\x06\xca\xf3\x18\x02\b\x01B\x11\n" +
+	"\x0f_configRevision\"\xa1\x06\n" +
+	"\x1aRecordTransitionTargetItem\x12'\n" +
+	"\x02id\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
+	"WorkItemIdH\x00R\x02id\x88\x01\x01\x12u\n" +
+	"\x06status\x18\x02 \x01(\v2\x1d.aster.common.v1.RecordStatusB>\xd2\xf3\x18:\x1a8The current status. Absent when the item is not visible.R\x06status\x12\x17\n" +
+	"\x04code\x18\x03 \x01(\tH\x01R\x04code\x88\x01\x01\x12\x1d\n" +
+	"\amessage\x18\x04 \x01(\tH\x02R\amessage\x88\x01\x01\x12\x95\x01\n" +
+	"\fbatchAllowed\x18\x06 \x01(\bBl\xd2\xf3\x18h\b\x03\x1adThe caller may include this item in a batch command. Without it, the item can still move on its own.H\x03R\fbatchAllowed\x88\x01\x01\x12\xad\x01\n" +
+	"\atargets\x18\x05 \x03(\v2).aster.workitem.v1.RecordTransitionTargetBh\xd2\xf3\x18d\b\x02\x1a`Statuses that a transition connects to the current one. No other status can be reached directly.R\atargets\x12\xad\x01\n" +
+	"\vnodeTargets\x18\a \x03(\v2#.aster.workitem.v1.RecordNodeTargetBf\xd2\xf3\x18b\x1a`For an item with a node workflow: the confirmation and the possible returns of each active node.R\vnodeTargets:\x06\xca\xf3\x18\x02\b\x01B\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_codeB\n" +
+	"\n" +
+	"\b_messageB\x0f\n" +
+	"\r_batchAllowed\"o\n" +
+	"\x13RecordNodeReference\x12\x1f\n" +
+	"\x02id\x18\x01 \x01(\tB\n" +
+	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
+	"\x04name\x18\x02 \x01(\tB\x06\xd2\xf3\x18\x02\b\x02H\x01R\x04name\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_name\"\xa7\r\n" +
+	"\x10RecordNodeTarget\x12B\n" +
+	"\x04node\x18\x01 \x01(\v2&.aster.workitem.v1.RecordNodeReferenceB\x06\xd2\xf3\x18\x02\b\x01R\x04node\x124\n" +
+	"\aattempt\x18\x02 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x02\"\r{\"minimum\":1}H\x00R\aattempt\x88\x01\x01\x12z\n" +
+	"\brevision\x18\x03 \x01(\tBY\xd2\xf3\x18U\x1a?Send it with the action. Absent when the action is not allowed.b\x12RecordNodeRevisionH\x01R\brevision\x88\x01\x01\x12S\n" +
+	"\x06action\x18\x04 \x01(\x0e2..aster.workitem.v1.RecordNodeTarget.ActionKindB\x06\xd2\xf3\x18\x02\b\x03H\x02R\x06action\x88\x01\x01\x12m\n" +
+	"\breturnTo\x18\x05 \x01(\v2&.aster.workitem.v1.RecordNodeReferenceB)\xd2\xf3\x18%\x1a#The node that a return opens again.R\breturnTo\x12%\n" +
+	"\aallowed\x18\x06 \x01(\bB\x06\xd2\xf3\x18\x02\b\x04H\x03R\aallowed\x88\x01\x01\x12\xb4\x01\n" +
+	"\x05waits\x18\a \x01(\bB\x98\x01\xd2\xf3\x18\x93\x01\x1a\x90\x01The service accepts the action, but it takes effect only when the condition in code is met, for example when the other assignees have confirmed.H\x04R\x05waits\x88\x01\x01\x12\xba\x01\n" +
+	"\x06status\x18\b \x01(\v2\x1d.aster.common.v1.RecordStatusB\x82\x01\xd2\xf3\x18~\x1a|The status of the work item after the action. Absent when the action is not allowed or the result depends on the conclusion.R\x06status\x12\x95\x01\n" +
+	"\x05opens\x18\t \x03(\v2&.aster.workitem.v1.RecordNodeReferenceBW\xd2\xf3\x18S\x1aQThe nodes that become active. The values of the form can still change the branch.R\x05opens\x12D\n" +
+	"\ahasForm\x18\n" +
+	" \x01(\bB%\xd2\xf3\x18!\x1a\x1fThe node has a completion form.H\x05R\ahasForm\x88\x01\x01\x12x\n" +
+	"\frequiresForm\x18\v \x01(\bBO\xd2\xf3\x18K\x1aIThe node completes only with form values that the item does not hold yet.H\x06R\frequiresForm\x88\x01\x01\x12\x80\x01\n" +
+	"\x12requiresConclusion\x18\f \x01(\bBK\xd2\xf3\x18G\x1aEThe confirmation needs a conclusion, so it cannot be part of a batch.H\aR\x12requiresConclusion\x88\x01\x01\x12S\n" +
+	"\x04code\x18\r \x01(\tB:\xd2\xf3\x186\x1a4Why the action is not allowed, or what it waits for.H\bR\x04code\x88\x01\x01\x12\x1d\n" +
+	"\amessage\x18\x0e \x01(\tH\tR\amessage\x88\x01\x01\"d\n" +
+	"\n" +
+	"ActionKind\x12\x16\n" +
+	"\x12ACTION_UNSPECIFIED\x10\x00\x12\x1f\n" +
+	"\x0eACTION_CONFIRM\x10\x01\x1a\v\xda\xf3\x18\aconfirm\x12\x1d\n" +
+	"\rACTION_RETURN\x10\x02\x1a\n" +
+	"\xda\xf3\x18\x06return:\x06\xca\xf3\x18\x02\b\x01B\n" +
+	"\n" +
+	"\b_attemptB\v\n" +
+	"\t_revisionB\t\n" +
+	"\a_actionB\n" +
+	"\n" +
+	"\b_allowedB\b\n" +
+	"\x06_waitsB\n" +
+	"\n" +
+	"\b_hasFormB\x0f\n" +
+	"\r_requiresFormB\x15\n" +
+	"\x13_requiresConclusionB\a\n" +
+	"\x05_codeB\n" +
+	"\n" +
+	"\b_message\"\xa6\x05\n" +
+	"\x16RecordTransitionTarget\x12=\n" +
+	"\x06status\x18\x01 \x01(\v2\x1d.aster.common.v1.RecordStatusB\x06\xd2\xf3\x18\x02\b\x01R\x06status\x12%\n" +
+	"\aallowed\x18\x02 \x01(\bB\x06\xd2\xf3\x18\x02\b\x02H\x00R\aallowed\x88\x01\x01\x12?\n" +
+	"\ahasForm\x18\x03 \x01(\bB \xd2\xf3\x18\x1c\x1a\x1aThe transition has a form.H\x01R\ahasForm\x88\x01\x01\x12\xcc\x01\n" +
+	"\frequiresForm\x18\x04 \x01(\bB\xa2\x01\xd2\xf3\x18\x9d\x01\x1a\x9a\x01The transition is allowed only with form values that the item does not hold yet. The preview checks them together with the conditions that depend on them.H\x02R\frequiresForm\x88\x01\x01\x12T\n" +
+	"\vwillArchive\x18\x05 \x01(\bB-\xd2\xf3\x18)\x1a'Entering this status archives the item.H\x03R\vwillArchive\x88\x01\x01\x12K\n" +
+	"\x04code\x18\x06 \x01(\tB2\xd2\xf3\x18.\x1a,Why the item cannot move to this status now.H\x04R\x04code\x88\x01\x01\x12\x1d\n" +
+	"\amessage\x18\a \x01(\tH\x05R\amessage\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\n" +
+	"\n" +
+	"\b_allowedB\n" +
+	"\n" +
+	"\b_hasFormB\x0f\n" +
+	"\r_requiresFormB\x0e\n" +
+	"\f_willArchiveB\a\n" +
+	"\x05_codeB\n" +
+	"\n" +
+	"\b_message\"\x97\x03\n" +
 	"\x1aRecordBatchNodeActionInput\x12M\n" +
 	"\x16expectedConfigRevision\x18\x01 \x01(\x03B\x10\xd2\xf3\x18\f\b\x01b\bRevisionH\x00R\x16expectedConfigRevision\x88\x01\x01\x12\x8b\x01\n" +
 	"\x05items\x18\x02 \x03(\v2,.aster.workitem.v1.RecordBatchNodeActionItemBG\xd2\xf3\x18C\b\x02\x1a!Each work item ID may occur once.\"\x1c{\"minItems\":1,\"maxItems\":50}R\x05items\x12I\n" +
@@ -10026,9 +15906,9 @@ const file_business_workitem_v1_models_proto_rawDesc = "" +
 	"\v_archivedAt\"\x8e\x01\n" +
 	"\x1cRecordRecycleBinRestoreInput\x129\n" +
 	"\brevision\x18\x01 \x01(\tB\x18\xd2\xf3\x18\x14\b\x01b\x10WorkItemRevisionH\x00R\brevision\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
-	"\t_revision\"\xf3\x01\n" +
+	"\t_revision\"\x87\x04\n" +
 	"\x11RecordCommentBody\x120\n" +
-	"\x05value\x18\x01 \x01(\tB\x15\xd2\xf3\x18\x11\"\x0f{\"minLength\":1}H\x00R\x05value\x88\x01\x01:\xa1\x01\xca\xf3\x18\x9c\x01\b\x01\x10\x01\"\x95\x01Markdown source, 1 to 16000 UTF-8 bytes after trimming outer whitespace. Internal line breaks and tabs are retained. The NUL character is disallowed.B\b\n" +
+	"\x05value\x18\x01 \x01(\tB\x15\xd2\xf3\x18\x11\"\x0f{\"minLength\":1}H\x00R\x05value\x88\x01\x01:\xb5\x03\xca\xf3\x18\xb0\x03\b\x01\x10\x01\"\xa9\x03Markdown source, 1 to 16000 UTF-8 bytes after trimming outer whitespace. Internal line breaks and tabs are retained. The NUL character is disallowed. The syntax and the object links are those of a rich_text field value. Write a mention as the Markdown link [name](aster:member/<member ID>) and list the same member in mentionMemberIds. The server does not read mentions from the text, and it notifies only the listed members.B\b\n" +
 	"\x06_value\"~\n" +
 	"\x1dRecordCommentMentionMemberIds\x12S\n" +
 	"\x05value\x18\x01 \x03(\v2\x13.aster.common.v1.IdB(\xd2\xf3\x18$\"\"{\"maxItems\":20,\"uniqueItems\":true}R\x05value:\b\xca\xf3\x18\x04\b\x01\x10\x01\"\xf2\x03\n" +
@@ -10057,7 +15937,7 @@ const file_business_workitem_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"nextCursor\x18\x02 \x01(\tB%\xd2\xf3\x18!\"\x1f{\"minLength\":1,\"maxLength\":512}H\x00R\n" +
 	"nextCursor\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\r\n" +
-	"\v_nextCursor\"\x9e\x05\n" +
+	"\v_nextCursor\"\xf7\r\n" +
 	"\x0eFollowedRecord\x12-\n" +
 	"\tprojectId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12-\n" +
@@ -10077,7 +15957,36 @@ const file_business_workitem_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"archivedAt\x18\n" +
 	" \x01(\tB\x1c\xd2\xf3\x18\x18\"\x16{\"format\":\"date-time\"}H\tR\n" +
-	"archivedAt\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\f\n" +
+	"archivedAt\x88\x01\x01\x12)\n" +
+	"\aspaceId\x18\v \x01(\tB\n" +
+	"\xd2\xf3\x18\x06\b\tb\x02IdH\n" +
+	"R\aspaceId\x88\x01\x01\x12f\n" +
+	"\n" +
+	"statusName\x18\f \x01(\tBA\xd2\xf3\x18=\x1a;Name of the status in the workflow that the work item uses.H\vR\n" +
+	"statusName\x88\x01\x01\x12\x91\x01\n" +
+	"\x0estatusCategory\x18\r \x01(\x0e24.aster.workitem.v1.FollowedRecord.StatusCategoryKindB.\xd2\xf3\x18*\x1a(Category of the status in that workflow.H\fR\x0estatusCategory\x88\x01\x01\x12\xb5\x01\n" +
+	"\vstatusColor\x18\x0e \x01(\x0e21.aster.workitem.v1.FollowedRecord.StatusColorKindB[\xd2\xf3\x18W\x1aUNamed color of the status in the published workflow. Absent when no color was chosen.H\rR\vstatusColor\x88\x01\x01\"\xaf\x01\n" +
+	"\x12StatusCategoryKind\x12\x1f\n" +
+	"\x1bSTATUS_CATEGORY_UNSPECIFIED\x10\x00\x12\"\n" +
+	"\x14STATUS_CATEGORY_TODO\x10\x01\x1a\b\xda\xf3\x18\x04todo\x120\n" +
+	"\x1bSTATUS_CATEGORY_IN_PROGRESS\x10\x02\x1a\x0f\xda\xf3\x18\vin_progress\x12\"\n" +
+	"\x14STATUS_CATEGORY_DONE\x10\x03\x1a\b\xda\xf3\x18\x04done\"\x87\x03\n" +
+	"\x0fStatusColorKind\x12\x1c\n" +
+	"\x18STATUS_COLOR_UNSPECIFIED\x10\x00\x12\x1f\n" +
+	"\x11STATUS_COLOR_GRAY\x10\x01\x1a\b\xda\xf3\x18\x04gray\x12\x1d\n" +
+	"\x10STATUS_COLOR_RED\x10\x02\x1a\a\xda\xf3\x18\x03red\x12#\n" +
+	"\x13STATUS_COLOR_ORANGE\x10\x03\x1a\n" +
+	"\xda\xf3\x18\x06orange\x12#\n" +
+	"\x13STATUS_COLOR_YELLOW\x10\x04\x1a\n" +
+	"\xda\xf3\x18\x06yellow\x12!\n" +
+	"\x12STATUS_COLOR_GREEN\x10\x05\x1a\t\xda\xf3\x18\x05green\x12\x1f\n" +
+	"\x11STATUS_COLOR_TEAL\x10\x06\x1a\b\xda\xf3\x18\x04teal\x12\x1f\n" +
+	"\x11STATUS_COLOR_BLUE\x10\a\x1a\b\xda\xf3\x18\x04blue\x12#\n" +
+	"\x13STATUS_COLOR_PURPLE\x10\b\x1a\n" +
+	"\xda\xf3\x18\x06purple\x12\x1f\n" +
+	"\x11STATUS_COLOR_PINK\x10\t\x1a\b\xda\xf3\x18\x04pink\x12!\n" +
+	"\x12STATUS_COLOR_BROWN\x10\n" +
+	"\x1a\t\xda\xf3\x18\x05brown:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\f\n" +
 	"\n" +
 	"_projectIdB\x0e\n" +
 	"\f_projectNameB\v\n" +
@@ -10088,7 +15997,12 @@ const file_business_workitem_v1_models_proto_rawDesc = "" +
 	"\a_statusB\x0e\n" +
 	"\f_displayCodeB\r\n" +
 	"\v_followedAtB\r\n" +
-	"\v_archivedAt\"\xea\x01\n" +
+	"\v_archivedAtB\n" +
+	"\n" +
+	"\b_spaceIdB\r\n" +
+	"\v_statusNameB\x11\n" +
+	"\x0f_statusCategoryB\x0e\n" +
+	"\f_statusColor\"\xea\x01\n" +
 	"\x12FollowedRecordPage\x12Q\n" +
 	"\x05items\x18\x01 \x03(\v2!.aster.workitem.v1.FollowedRecordB\x18\xd2\xf3\x18\x14\b\x01\"\x10{\"maxItems\":100}R\x05items\x12J\n" +
 	"\n" +
@@ -10125,8 +16039,7 @@ const file_business_workitem_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"nextCursor\x18\x02 \x01(\tB\x17\xd2\xf3\x18\x13\"\x11{\"maxLength\":512}H\x00R\n" +
 	"nextCursor\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\r\n" +
-	"\v_nextCursor\"\x8d\n" +
-	"\n" +
+	"\v_nextCursor\"\xf0 \n" +
 	"\x12RecordHistoryEntry\x12\x1f\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x02id\x88\x01\x01\x12|\n" +
@@ -10134,8 +16047,8 @@ const file_business_workitem_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"occurredAt\x18\x03 \x01(\tB\x1e\xd2\xf3\x18\x1a\b\x03\"\x16{\"format\":\"date-time\"}H\x02R\n" +
 	"occurredAt\x88\x01\x01\x12C\n" +
-	"\x05actor\x18\x04 \x01(\v2%.aster.workitem.v1.RecordHistoryActorB\x06\xd2\xf3\x18\x02\b\x04R\x05actor\x12\xb9\x03\n" +
-	"\x04data\x18\x05 \x03(\v2/.aster.workitem.v1.RecordHistoryEntry.DataEntryB\xf3\x02\xd2\xf3\x18\xee\x02\b\x05\x1a\xc8\x02Event-specific details, such as the previous and new status or the linked record IDs. Link history includes events for a visible peer only when the caller can read the current relation selector. Review history hides inaccessible deliverable and issue IDs. It omits all identifiers for a restricted node the caller cannot access.\"\x1d{\"additionalProperties\":true}p\x01R\x04data\x12\x99\x03\n" +
+	"\x05actor\x18\x04 \x01(\v2%.aster.workitem.v1.RecordHistoryActorB\x06\xd2\xf3\x18\x02\b\x04R\x05actor\x12\x9c\x1a\n" +
+	"\x04data\x18\x05 \x03(\v2/.aster.workitem.v1.RecordHistoryEntry.DataEntryB\xd6\x19\xd2\xf3\x18\xd1\x19\b\x05\x1a\xab\x19Event-specific details. The response has no names for the IDs in it. work_item.created has typeId, ownerId (empty without a task owner, absent when the owner is hidden) and, when set, workflowId, businessLineId, displayCode, origin (import) and importId. work_item.updated has titleChanged and fieldIds. work_item.status_changed has the status IDs previousStatus and status. work_item.schedule_changed has previousSchedule and schedule, each null or an object with startDate, dueDate and estimateMinutes. work_item.assignees_changed has previousAssigneeIds and assigneeIds. work_item.roles_changed has roleIds, and work_item.role_appearance_changed has activatedRoleIds and deactivatedRoleIds. work_item.business_line_changed has previousBusinessLineId and businessLineId, null when unset. work_item.archived has archivedAt, work_item.restored previousArchivedAt, work_item.deleted deletedAt, work_item.terminated terminatedAt and optionally reasonId, work_item.resumed previousTerminatedAt, work_item.frozen frozenAt, work_item.unfrozen previousFrozenAt, each of these four with the note when there is one, and work_item.recovered previousDeletedAt. work_item.workflow_migrated has previousWorkflowId, workflowId, previousStatus, status, previousProjectRevision and projectRevision. work_item.type_changed has previousTypeId, typeId, previousWorkflowId, workflowId, previousStatus, status, fieldIds and droppedFieldIds. work_item.linked and work_item.unlinked have relationId, sourceId and targetId. work_item.comment_created, comment_updated and comment_deleted have recordId, commentId and commentRevision. work_item.plan_baseline_created and plan_baseline_deleted have baselineId. The node events node_activated, node_confirmed, node_completed and node_returned have nodeId, attempt and workflowId. node_confirmed adds completed and may add conclusionId, conclusionRevised and conclusionBlocked, all three only for the voter and administrators. node_completed adds selectedSuccessorIds and may add confirmationOverridden, completionTrigger (deliverables), conclusionId, conclusionOutcome (passed, failed or neutral) and conclusionSource (single, rule, independent or override). node_returned adds targetNodeId and targetAttempt and may add delegated. node_assignees_changed has nodeId and workflowId. node_confirmation_overridden has nodeId, attempt and workflowId, and node_confirmations_revoked has attempts, a list of nodeId and attempt. work_item.comment_mentioned has commentId, commentRevision and, until the comment is deleted, mentionMemberIds. work_item.plan_activity_dependencies_updated and task_dependencies_updated have the numbers setCount and removeCount, and work_item.cross_project_plan_dependency_updated has operation (set or remove) and kind (finish_to_start or finish_to_finish). review_element_added and review_element_trimmed have workflowId, nodeId and deliverableId, and review_issue_raised has workflowId, nodeId and issueRecordId. Other event types may have no details. Link history includes events for a visible peer only when the caller can read the current relation selector. Review history hides inaccessible deliverable and issue IDs. It omits all identifiers for a restricted node the caller cannot access.\"\x1d{\"additionalProperties\":true}p\x01R\x04data\x12\x99\x03\n" +
 	"\achanges\x18\x06 \x03(\v2&.aster.workitem.v1.RecordHistoryChangeB\xd6\x02\xd2\xf3\x18\xd1\x02\x1a\xce\x02Exact changes recorded with this event. An accepted review vote records one personal opinion change on work_item.node_confirmed, including the vote that completes the node. Opinion history and override reasons are only visible to the author and administrators with access to this work item. Older audit entries may omit this property.R\achanges\x1aO\n" +
 	"\tDataEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12,\n" +
@@ -10210,7 +16123,313 @@ const file_business_workitem_v1_models_proto_rawDesc = "" +
 	"\x05types\x18\x05 \x03(\v2\x1b.aster.common.v1.RecordTypeB\x06\xd2\xf3\x18\x02\b\x03R\x05types\x12@\n" +
 	"\amodules\x18\x06 \x03(\v2\x1e.aster.common.v1.ProjectModuleB\x06\xd2\xf3\x18\x02\b\x04R\amodules\x12?\n" +
 	"\trelations\x18\a \x03(\v2\x19.aster.common.v1.RelationB\x06\xd2\xf3\x18\x02\b\x05R\trelations:\x06\xca\xf3\x18\x02\b\x01B\x11\n" +
-	"\x0f_configRevisionBDZBgithub.com/AsterLabsHQ/aster-proto/business/workitem/v1;workitemv1P\x03b\x06proto3"
+	"\x0f_configRevision\"\xd4\x05\n" +
+	"\x10AgentToolRequest\x126\n" +
+	"\ajsonrpc\x18\x01 \x01(\tB\x17\xd2\xf3\x18\x13\b\x01\"\x0f{\"const\":\"2.0\"}H\x00R\ajsonrpc\x88\x01\x01\x12\x85\x01\n" +
+	"\x02id\x18\x02 \x01(\v2\".aster.workitem.v1.AgentToolCallIdBQ\xd2\xf3\x18M\x1aKChosen by the client and returned with the result. A notification has none.R\x02id\x12g\n" +
+	"\x06method\x18\x03 \x01(\tBJ\xd2\xf3\x18F\b\x02\x1a!Such as tools/list or tools/call.\"\x1f{\"minLength\":1,\"maxLength\":128}H\x01R\x06method\x88\x01\x01\x12\xab\x01\n" +
+	"\x06params\x18\x04 \x03(\v2/.aster.workitem.v1.AgentToolRequest.ParamsEntryBb\xd2\xf3\x18^\x1a;The parameters of the method, as the protocol defines them.\"\x1d{\"additionalProperties\":true}p\x01R\x06params\x1aQ\n" +
+	"\vParamsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12,\n" +
+	"\x05value\x18\x02 \x01(\v2\x16.google.protobuf.ValueR\x05value:\x028\x01:\x7f\xca\xf3\x18{\b\x01\"wOne JSON-RPC 2.0 message of the Model Context Protocol. tools/list returns the names and the JSON Schemas of the tools.B\n" +
+	"\n" +
+	"\b_jsonrpcB\t\n" +
+	"\a_method\"\xe1\x04\n" +
+	"\x11AgentToolResponse\x126\n" +
+	"\ajsonrpc\x18\x01 \x01(\tB\x17\xd2\xf3\x18\x13\b\x01\"\x0f{\"const\":\"2.0\"}H\x00R\ajsonrpc\x88\x01\x01\x122\n" +
+	"\x02id\x18\x02 \x01(\v2\".aster.workitem.v1.AgentToolCallIdR\x02id\x12\xea\x01\n" +
+	"\x06result\x18\x03 \x03(\v20.aster.workitem.v1.AgentToolResponse.ResultEntryB\x9f\x01\xd2\xf3\x18\x9a\x01\x1awThe result of the method. A refused tool call is a result with isError true and a text that starts with the error code.\"\x1d{\"additionalProperties\":true}p\x01R\x06result\x12?\n" +
+	"\x05error\x18\x04 \x01(\v2).aster.workitem.v1.AgentToolProtocolErrorR\x05error\x1aQ\n" +
+	"\vResultEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12,\n" +
+	"\x05value\x18\x02 \x01(\v2\x16.google.protobuf.ValueR\x05value:\x028\x01:S\xca\xf3\x18O\b\x01\"KThe JSON-RPC 2.0 answer to one message. It has either a result or an error.B\n" +
+	"\n" +
+	"\b_jsonrpc\"T\n" +
+	"\x0fAgentToolCallId\x12\x14\n" +
+	"\x04text\x18\x01 \x01(\tH\x00R\x04text\x12\x18\n" +
+	"\x06number\x18\x02 \x01(\x03H\x00R\x06number:\b\xca\xf3\x18\x04\b\x01\x10\x04B\a\n" +
+	"\x05value\"\xec\x02\n" +
+	"\x16AgentToolProtocolError\x12\x1f\n" +
+	"\x04code\x18\x01 \x01(\x03B\x06\xd2\xf3\x18\x02\b\x01H\x00R\x04code\x88\x01\x01\x12%\n" +
+	"\amessage\x18\x02 \x01(\tB\x06\xd2\xf3\x18\x02\b\x02H\x01R\amessage\x88\x01\x01\x12n\n" +
+	"\x04data\x18\x03 \x03(\v23.aster.workitem.v1.AgentToolProtocolError.DataEntryB%\xd2\xf3\x18!\"\x1d{\"additionalProperties\":true}p\x01R\x04data\x1aO\n" +
+	"\tDataEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12,\n" +
+	"\x05value\x18\x02 \x01(\v2\x16.google.protobuf.ValueR\x05value:\x028\x01:4\xca\xf3\x180\b\x01\",A message that the server could not process.B\a\n" +
+	"\x05_codeB\n" +
+	"\n" +
+	"\b_message\"\xd8\x01\n" +
+	"\x1cRecordTypeChangeFieldMapping\x125\n" +
+	"\rsourceFieldId\x18\x01 \x01(\tB\n" +
+	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\rsourceFieldId\x88\x01\x01\x125\n" +
+	"\rtargetFieldId\x18\x02 \x01(\tB\n" +
+	"\xd2\xf3\x18\x06\b\x02b\x02IdH\x01R\rtargetFieldId\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x10\n" +
+	"\x0e_sourceFieldIdB\x10\n" +
+	"\x0e_targetFieldId\"\xc6\b\n" +
+	"\x15RecordTypeChangeInput\x123\n" +
+	"\ftargetTypeId\x18\x01 \x01(\tB\n" +
+	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\ftargetTypeId\x88\x01\x01\x12p\n" +
+	"\x10targetWorkflowId\x18\x02 \x01(\tB?\xd2\xf3\x18;\x1a5The default workflow of the target type when omitted.b\x02IdH\x01R\x10targetWorkflowId\x88\x01\x01\x12\xd8\x01\n" +
+	"\x0etargetStatusId\x18\x03 \x01(\tB\xaa\x01\xd2\xf3\x18\xa5\x01\x1a\x9e\x01When omitted, the status with the present ID if the target workflow has it, otherwise its initial status. A node workflow always starts at its initial status.b\x02IdH\x02R\x0etargetStatusId\x88\x01\x01\x12\xba\x01\n" +
+	"\rfieldMappings\x18\x04 \x03(\v2/.aster.workitem.v1.RecordTypeChangeFieldMappingBc\xd2\xf3\x18_\x1aKFields without a mapping go to the target field with the same key and kind.\"\x10{\"maxItems\":200}R\rfieldMappings\x12\xd4\x01\n" +
+	"\x06values\x18\x05 \x03(\v24.aster.workitem.v1.RecordTypeChangeInput.ValuesEntryB\x85\x01\xd2\xf3\x18\x80\x01\x1a5Values of target fields. They win over mapped values.\"G{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}R\x06values\x12I\n" +
+	"\x10expectedRevision\x18\x06 \x01(\tB\x18\xd2\xf3\x18\x14\b\x02b\x10WorkItemRevisionH\x03R\x10expectedRevision\x88\x01\x01\x1aV\n" +
+	"\vValuesEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x121\n" +
+	"\x05value\x18\x02 \x01(\v2\x1b.aster.common.v1.FieldValueR\x05value:\x028\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x0f\n" +
+	"\r_targetTypeIdB\x13\n" +
+	"\x11_targetWorkflowIdB\x11\n" +
+	"\x0f_targetStatusIdB\x13\n" +
+	"\x11_expectedRevision\"\xca\t\n" +
+	"\x16RecordTypeChangeCommit\x123\n" +
+	"\ftargetTypeId\x18\x01 \x01(\tB\n" +
+	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\ftargetTypeId\x88\x01\x01\x12p\n" +
+	"\x10targetWorkflowId\x18\x02 \x01(\tB?\xd2\xf3\x18;\x1a5The default workflow of the target type when omitted.b\x02IdH\x01R\x10targetWorkflowId\x88\x01\x01\x12\xd8\x01\n" +
+	"\x0etargetStatusId\x18\x03 \x01(\tB\xaa\x01\xd2\xf3\x18\xa5\x01\x1a\x9e\x01When omitted, the status with the present ID if the target workflow has it, otherwise its initial status. A node workflow always starts at its initial status.b\x02IdH\x02R\x0etargetStatusId\x88\x01\x01\x12\xba\x01\n" +
+	"\rfieldMappings\x18\x04 \x03(\v2/.aster.workitem.v1.RecordTypeChangeFieldMappingBc\xd2\xf3\x18_\x1aKFields without a mapping go to the target field with the same key and kind.\"\x10{\"maxItems\":200}R\rfieldMappings\x12\xd5\x01\n" +
+	"\x06values\x18\x05 \x03(\v25.aster.workitem.v1.RecordTypeChangeCommit.ValuesEntryB\x85\x01\xd2\xf3\x18\x80\x01\x1a5Values of target fields. They win over mapped values.\"G{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}R\x06values\x12I\n" +
+	"\x10expectedRevision\x18\x06 \x01(\tB\x18\xd2\xf3\x18\x14\b\x02b\x10WorkItemRevisionH\x03R\x10expectedRevision\x88\x01\x01\x12p\n" +
+	"\vpreviewHash\x18\a \x01(\tBI\xd2\xf3\x18E\b\x03\x1a#From the preview of the same input.\"\x1c{\"pattern\":\"^[0-9a-f]{64}$\"}H\x04R\vpreviewHash\x88\x01\x01\x1aV\n" +
+	"\vValuesEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x121\n" +
+	"\x05value\x18\x02 \x01(\v2\x1b.aster.common.v1.FieldValueR\x05value:\x028\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x0f\n" +
+	"\r_targetTypeIdB\x13\n" +
+	"\x11_targetWorkflowIdB\x11\n" +
+	"\x0f_targetStatusIdB\x13\n" +
+	"\x11_expectedRevisionB\x0e\n" +
+	"\f_previewHash\"\xd3\x01\n" +
+	"\x1bRecordTypeChangeFieldResult\x125\n" +
+	"\rsourceFieldId\x18\x01 \x01(\tB\n" +
+	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\rsourceFieldId\x88\x01\x01\x12Q\n" +
+	"\rtargetFieldId\x18\x02 \x01(\tB&\xd2\xf3\x18\"\b\x02\x10\x01\x1a\x1cnull when the value is lost.H\x01R\rtargetFieldId\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\x10\n" +
+	"\x0e_sourceFieldIdB\x10\n" +
+	"\x0e_targetFieldId\"\xa1\x01\n" +
+	"\x1bRecordTypeChangeDroppedLink\x12/\n" +
+	"\n" +
+	"relationId\x18\x01 \x01(\tB\n" +
+	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\n" +
+	"relationId\x88\x01\x01\x120\n" +
+	"\x05count\x18\x02 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x02\"\r{\"minimum\":1}H\x01R\x05count\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\r\n" +
+	"\v_relationIdB\b\n" +
+	"\x06_count\"\xe5\n" +
+	"\n" +
+	"\x17RecordTypeChangePreview\x12\x8c\x01\n" +
+	"\vpreviewHash\x18\x01 \x01(\tBe\xd2\xf3\x18a\x1aARequired to commit the change. Absent when the change is blocked.\"\x1c{\"pattern\":\"^[0-9a-f]{64}$\"}H\x00R\vpreviewHash\x88\x01\x01\x12Z\n" +
+	"\x06action\x18\x02 \x01(\x0e25.aster.workitem.v1.RecordTypeChangePreview.ActionKindB\x06\xd2\xf3\x18\x02\b\x01H\x01R\x06action\x88\x01\x01\x127\n" +
+	"\x10targetWorkflowId\x18\x03 \x01(\tB\x06\xd2\xf3\x18\x02\b\x02H\x02R\x10targetWorkflowId\x88\x01\x01\x123\n" +
+	"\x0etargetStatusId\x18\x04 \x01(\tB\x06\xd2\xf3\x18\x02\b\x03H\x03R\x0etargetStatusId\x88\x01\x01\x12h\n" +
+	"\x12availableWorkflows\x18\x05 \x03(\v20.aster.workitem.v1.RecordWorkflowMigrationOptionB\x06\xd2\xf3\x18\x02\b\x04R\x12availableWorkflows\x12U\n" +
+	"\x11availableStatuses\x18\x06 \x03(\v2\x1f.aster.common.v1.WorkflowStatusB\x06\xd2\xf3\x18\x02\b\x05R\x11availableStatuses\x12\x80\x01\n" +
+	"\x06fields\x18\a \x03(\v2..aster.workitem.v1.RecordTypeChangeFieldResultB8\xd2\xf3\x184\b\x06\x1a0The custom fields of the item that have a value.R\x06fields\x12z\n" +
+	"\x0fmissingFieldIds\x18\b \x03(\v2\x13.aster.common.v1.IdB;\xd2\xf3\x187\b\a\x1a3Required fields of the target type without a value.R\x0fmissingFieldIds\x12\x96\x01\n" +
+	"\fdroppedLinks\x18\t \x03(\v2..aster.workitem.v1.RecordTypeChangeDroppedLinkBB\xd2\xf3\x18>\b\b\x1a:Links that the target type has no equivalent relation for.R\fdroppedLinks\x12_\n" +
+	"\x06issues\x18\n" +
+	" \x03(\v2#.aster.common.v1.ConfigurationIssueB\"\xd2\xf3\x18\x1e\b\t\x1a\x1aWhy the change is blocked.R\x06issues\"d\n" +
+	"\n" +
+	"ActionKind\x12\x16\n" +
+	"\x12ACTION_UNSPECIFIED\x10\x00\x12\x1d\n" +
+	"\rACTION_CHANGE\x10\x01\x1a\n" +
+	"\xda\xf3\x18\x06change\x12\x1f\n" +
+	"\x0eACTION_BLOCKED\x10\x02\x1a\v\xda\xf3\x18\ablocked:\x8d\x01\xca\xf3\x18\x88\x01\b\x01*\x83\x01{\"if\":{\"properties\":{\"action\":{\"const\":\"change\"}}},\"then\":{\"required\":[\"previewHash\"]},\"else\":{\"not\":{\"required\":[\"previewHash\"]}}}B\x0e\n" +
+	"\f_previewHashB\t\n" +
+	"\a_actionB\x13\n" +
+	"\x11_targetWorkflowIdB\x11\n" +
+	"\x0f_targetStatusId\"\xcc\x02\n" +
+	"\x16RecordTerminationInput\x129\n" +
+	"\brevision\x18\x01 \x01(\tB\x18\xd2\xf3\x18\x14\b\x01b\x10WorkItemRevisionH\x00R\brevision\x88\x01\x01\x12y\n" +
+	"\breasonId\x18\x02 \x01(\tBX\xd2\xf3\x18T\x1aNRequired when the type has enabled termination reasons, otherwise not allowed.b\x02IdH\x01R\breasonId\x88\x01\x01\x121\n" +
+	"\x04note\x18\x03 \x01(\tB\x18\xd2\xf3\x18\x14\"\x12{\"maxLength\":1000}H\x02R\x04note\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
+	"\t_revisionB\v\n" +
+	"\t_reasonIdB\a\n" +
+	"\x05_note\"\xc2\x01\n" +
+	"\x14RecordLifecycleInput\x129\n" +
+	"\brevision\x18\x01 \x01(\tB\x18\xd2\xf3\x18\x14\b\x01b\x10WorkItemRevisionH\x00R\brevision\x88\x01\x01\x121\n" +
+	"\x04note\x18\x02 \x01(\tB\x18\xd2\xf3\x18\x14\"\x12{\"maxLength\":1000}H\x01R\x04note\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
+	"\t_revisionB\a\n" +
+	"\x05_note\"\xdc\v\n" +
+	"\rSprintSummary\x12'\n" +
+	"\x02id\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
+	"WorkItemIdH\x00R\x02id\x88\x01\x01\x12%\n" +
+	"\vdisplayCode\x18\x02 \x01(\tH\x01R\vdisplayCode\x88\x01\x01\x12!\n" +
+	"\x05title\x18\x03 \x01(\tB\x06\xd2\xf3\x18\x02\b\x02H\x02R\x05title\x88\x01\x01\x12'\n" +
+	"\x06typeId\x18\x04 \x01(\tB\n" +
+	"\xd2\xf3\x18\x06\b\x03b\x02IdH\x03R\x06typeId\x88\x01\x01\x12'\n" +
+	"\x06status\x18\x05 \x01(\tB\n" +
+	"\xd2\xf3\x18\x06\b\x04b\x02IdH\x04R\x06status\x88\x01\x01\x12\xea\x01\n" +
+	"\x05state\x18\x06 \x01(\x0e2*.aster.workitem.v1.SprintSummary.StateKindB\xa2\x01\xd2\xf3\x18\x9d\x01\b\x05\x1a\x98\x01Follows the category of the status: todo is planned, in_progress is active, done is completed. An active sprint that was terminated counts as completed.H\x05R\x05state\x88\x01\x01\x12:\n" +
+	"\tstartDate\x18\a \x01(\tB\x17\xd2\xf3\x18\x13\"\x11{\"format\":\"date\"}H\x06R\tstartDate\x88\x01\x01\x126\n" +
+	"\adueDate\x18\b \x01(\tB\x17\xd2\xf3\x18\x13\"\x11{\"format\":\"date\"}H\aR\adueDate\x88\x01\x01\x12j\n" +
+	"\tstartedAt\x18\t \x01(\tBG\xd2\xf3\x18C\x1a)When the sprint entered the active state.\"\x16{\"format\":\"date-time\"}H\bR\tstartedAt\x88\x01\x01\x12C\n" +
+	"\vcompletedAt\x18\n" +
+	" \x01(\tB\x1c\xd2\xf3\x18\x18\"\x16{\"format\":\"date-time\"}H\tR\vcompletedAt\x88\x01\x01\x12\xab\x01\n" +
+	"\titemCount\x18\v \x01(\x03B\x87\x01\xd2\xf3\x18\x82\x01\b\x06\x1aoItems in the sprint that the caller can read, without terminated ones. After completion the state at that time.\"\r{\"minimum\":0}H\n" +
+	"R\titemCount\x88\x01\x01\x12J\n" +
+	"\x12completedItemCount\x18\f \x01(\x03B\x15\xd2\xf3\x18\x11\b\a\"\r{\"minimum\":0}H\vR\x12completedItemCount\x88\x01\x01\x12D\n" +
+	"\x0festimateMinutes\x18\r \x01(\x03B\x15\xd2\xf3\x18\x11\b\b\"\r{\"minimum\":0}H\fR\x0festimateMinutes\x88\x01\x01\x12V\n" +
+	"\x18completedEstimateMinutes\x18\x0e \x01(\x03B\x15\xd2\xf3\x18\x11\b\t\"\r{\"minimum\":0}H\rR\x18completedEstimateMinutes\x88\x01\x01\"\x84\x01\n" +
+	"\tStateKind\x12\x15\n" +
+	"\x11STATE_UNSPECIFIED\x10\x00\x12\x1e\n" +
+	"\rSTATE_PLANNED\x10\x01\x1a\v\xda\xf3\x18\aplanned\x12\x1c\n" +
+	"\fSTATE_ACTIVE\x10\x02\x1a\n" +
+	"\xda\xf3\x18\x06active\x12\"\n" +
+	"\x0fSTATE_COMPLETED\x10\x03\x1a\r\xda\xf3\x18\tcompleted:\x06\xca\xf3\x18\x02\b\x01B\x05\n" +
+	"\x03_idB\x0e\n" +
+	"\f_displayCodeB\b\n" +
+	"\x06_titleB\t\n" +
+	"\a_typeIdB\t\n" +
+	"\a_statusB\b\n" +
+	"\x06_stateB\f\n" +
+	"\n" +
+	"_startDateB\n" +
+	"\n" +
+	"\b_dueDateB\f\n" +
+	"\n" +
+	"_startedAtB\x0e\n" +
+	"\f_completedAtB\f\n" +
+	"\n" +
+	"_itemCountB\x15\n" +
+	"\x13_completedItemCountB\x12\n" +
+	"\x10_estimateMinutesB\x1b\n" +
+	"\x19_completedEstimateMinutes\"\xb3\x01\n" +
+	"\n" +
+	"SprintPage\x12P\n" +
+	"\x05items\x18\x01 \x03(\v2 .aster.workitem.v1.SprintSummaryB\x18\xd2\xf3\x18\x14\b\x01\"\x10{\"maxItems\":100}R\x05items\x12<\n" +
+	"\n" +
+	"nextCursor\x18\x02 \x01(\tB\x17\xd2\xf3\x18\x13\"\x11{\"maxLength\":512}H\x00R\n" +
+	"nextCursor\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\r\n" +
+	"\v_nextCursor\"\xbd\x01\n" +
+	"\x11SprintScopeTotals\x128\n" +
+	"\titemCount\x18\x01 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x01\"\r{\"minimum\":0}H\x00R\titemCount\x88\x01\x01\x12D\n" +
+	"\x0festimateMinutes\x18\x02 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x02\"\r{\"minimum\":0}H\x01R\x0festimateMinutes\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\f\n" +
+	"\n" +
+	"_itemCountB\x12\n" +
+	"\x10_estimateMinutes\"\xaf\n" +
+	"\n" +
+	"\x10SprintReportItem\x12'\n" +
+	"\x02id\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
+	"WorkItemIdH\x00R\x02id\x88\x01\x01\x12%\n" +
+	"\vdisplayCode\x18\x02 \x01(\tH\x01R\vdisplayCode\x88\x01\x01\x12!\n" +
+	"\x05title\x18\x03 \x01(\tB\x06\xd2\xf3\x18\x02\b\x02H\x02R\x05title\x88\x01\x01\x12'\n" +
+	"\x06typeId\x18\x04 \x01(\tB\n" +
+	"\xd2\xf3\x18\x06\b\x03b\x02IdH\x03R\x06typeId\x88\x01\x01\x12X\n" +
+	"\x06status\x18\x05 \x01(\tB;\xd2\xf3\x187\b\x04\x1a/The present status, also in a completed sprint.b\x02IdH\x04R\x06status\x88\x01\x01\x12\xdc\x01\n" +
+	"\x0estatusCategory\x18\x06 \x01(\x0e26.aster.workitem.v1.SprintReportItem.StatusCategoryKindBw\xd2\xf3\x18s\b\x05\x1aoIn a completed sprint the category at its completion. terminated is an item that ended without being completed.H\x05R\x0estatusCategory\x88\x01\x01\x12B\n" +
+	"\x0festimateMinutes\x18\a \x01(\x03B\x13\xd2\xf3\x18\x0f\"\r{\"minimum\":0}H\x06R\x0festimateMinutes\x88\x01\x01\x12\xa7\x01\n" +
+	"\x05scope\x18\b \x01(\x0e2-.aster.workitem.v1.SprintReportItem.ScopeKindB]\xd2\xf3\x18Y\b\x06\x1aUinitial was in the sprint at its start, added came later, removed is no longer in it.H\aR\x05scope\x88\x01\x01\x12)\n" +
+	"\tcompleted\x18\t \x01(\bB\x06\xd2\xf3\x18\x02\b\aH\bR\tcompleted\x88\x01\x01\x12?\n" +
+	"\tremovedAt\x18\n" +
+	" \x01(\tB\x1c\xd2\xf3\x18\x18\"\x16{\"format\":\"date-time\"}H\tR\tremovedAt\x88\x01\x01\"\xdf\x01\n" +
+	"\x12StatusCategoryKind\x12\x1f\n" +
+	"\x1bSTATUS_CATEGORY_UNSPECIFIED\x10\x00\x12\"\n" +
+	"\x14STATUS_CATEGORY_TODO\x10\x01\x1a\b\xda\xf3\x18\x04todo\x120\n" +
+	"\x1bSTATUS_CATEGORY_IN_PROGRESS\x10\x02\x1a\x0f\xda\xf3\x18\vin_progress\x12\"\n" +
+	"\x14STATUS_CATEGORY_DONE\x10\x03\x1a\b\xda\xf3\x18\x04done\x12.\n" +
+	"\x1aSTATUS_CATEGORY_TERMINATED\x10\x04\x1a\x0e\xda\xf3\x18\n" +
+	"terminated\"~\n" +
+	"\tScopeKind\x12\x15\n" +
+	"\x11SCOPE_UNSPECIFIED\x10\x00\x12\x1e\n" +
+	"\rSCOPE_INITIAL\x10\x01\x1a\v\xda\xf3\x18\ainitial\x12\x1a\n" +
+	"\vSCOPE_ADDED\x10\x02\x1a\t\xda\xf3\x18\x05added\x12\x1e\n" +
+	"\rSCOPE_REMOVED\x10\x03\x1a\v\xda\xf3\x18\aremoved:\x06\xca\xf3\x18\x02\b\x01B\x05\n" +
+	"\x03_idB\x0e\n" +
+	"\f_displayCodeB\b\n" +
+	"\x06_titleB\t\n" +
+	"\a_typeIdB\t\n" +
+	"\a_statusB\x11\n" +
+	"\x0f_statusCategoryB\x12\n" +
+	"\x10_estimateMinutesB\b\n" +
+	"\x06_scopeB\f\n" +
+	"\n" +
+	"_completedB\f\n" +
+	"\n" +
+	"_removedAt\"\xd3\x05\n" +
+	"\fSprintReport\x12@\n" +
+	"\x06sprint\x18\x01 \x01(\v2 .aster.workitem.v1.SprintSummaryB\x06\xd2\xf3\x18\x02\b\x01R\x06sprint\x12\xb6\x01\n" +
+	"\tcommitted\x18\x02 \x01(\v2$.aster.workitem.v1.SprintScopeTotalsBr\xd2\xf3\x18n\b\x02\x1ajItems in the sprint at its start with their estimates at that time. In a planned sprint its present items.R\tcommitted\x12\x87\x01\n" +
+	"\x05added\x18\x03 \x01(\v2$.aster.workitem.v1.SprintScopeTotalsBK\xd2\xf3\x18G\b\x03\x1aCItems that came after the start, also when they were removed again.R\x05added\x12F\n" +
+	"\aremoved\x18\x04 \x01(\v2$.aster.workitem.v1.SprintScopeTotalsB\x06\xd2\xf3\x18\x02\b\x04R\aremoved\x12J\n" +
+	"\tcompleted\x18\x05 \x01(\v2$.aster.workitem.v1.SprintScopeTotalsB\x06\xd2\xf3\x18\x02\b\x05R\tcompleted\x12L\n" +
+	"\n" +
+	"incomplete\x18\x06 \x01(\v2$.aster.workitem.v1.SprintScopeTotalsB\x06\xd2\xf3\x18\x02\b\x06R\n" +
+	"incomplete\x12T\n" +
+	"\x05items\x18\a \x03(\v2#.aster.workitem.v1.SprintReportItemB\x19\xd2\xf3\x18\x15\b\a\"\x11{\"maxItems\":1000}R\x05items:\x06\xca\xf3\x18\x02\b\x01\"\xfe\x03\n" +
+	"\x14MoveSprintItemsInput\x12g\n" +
+	"\brevision\x18\x01 \x01(\tBF\xd2\xf3\x18B\b\x01\x1a,Revision of the sprint that the items leave.b\x10WorkItemRevisionH\x00R\brevision\x88\x01\x01\x12\x95\x01\n" +
+	"\x0etargetSprintId\x18\x02 \x01(\tBh\xd2\xf3\x18d\x1aVA planned or active sprint of the same type. Omit to take the items out of the sprint.b\n" +
+	"WorkItemIdH\x01R\x0etargetSprintId\x88\x01\x01\x12\x9c\x01\n" +
+	"\trecordIds\x18\x03 \x03(\v2\x1b.aster.common.v1.WorkItemIdBa\xd2\xf3\x18]\x1a)Omit to move every item that is not done.\"0{\"minItems\":1,\"maxItems\":200,\"uniqueItems\":true}R\trecordIds:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
+	"\t_revisionB\x11\n" +
+	"\x0f_targetSprintId\"\xe8\x01\n" +
+	"\x16MoveSprintItemsSkipped\x12'\n" +
+	"\x02id\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
+	"WorkItemIdH\x00R\x02id\x88\x01\x01\x12Z\n" +
+	"\x04code\x18\x02 \x01(\tBA\xd2\xf3\x18=\b\x02\x1a9Error code that a change of this item alone would return.H\x01R\x04code\x88\x01\x01\x12%\n" +
+	"\amessage\x18\x03 \x01(\tB\x06\xd2\xf3\x18\x02\b\x03H\x02R\amessage\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_codeB\n" +
+	"\n" +
+	"\b_message\"\xe9\x03\n" +
+	"\x15MoveSprintItemsResult\x12K\n" +
+	"\x05moved\x18\x01 \x03(\v2\x1b.aster.common.v1.WorkItemIdB\x18\xd2\xf3\x18\x14\b\x01\"\x10{\"maxItems\":200}R\x05moved\x12]\n" +
+	"\askipped\x18\x02 \x03(\v2).aster.workitem.v1.MoveSprintItemsSkippedB\x18\xd2\xf3\x18\x14\b\x02\"\x10{\"maxItems\":200}R\askipped\x12j\n" +
+	"\brevision\x18\x03 \x01(\tBI\xd2\xf3\x18E\b\x03\x1a/New revision of the sprint that the items left.b\x10WorkItemRevisionH\x00R\brevision\x88\x01\x01\x12\x94\x01\n" +
+	"\tremaining\x18\x04 \x01(\x03Bq\xd2\xf3\x18m\x1a\\Present when more than 200 items were to be moved. Repeat the request with the new revision.\"\r{\"minimum\":1}H\x01R\tremaining\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\v\n" +
+	"\t_revisionB\f\n" +
+	"\n" +
+	"_remaining\"\xac\n" +
+	"\n" +
+	"\x1bUpdateRecordFieldGroupInput\x12H\n" +
+	"\afieldId\x18\x01 \x01(\tB)\xd2\xf3\x18%\b\x01\x1a\x1dA compound field of the item.b\x02IdH\x00R\afieldId\x88\x01\x01\x12^\n" +
+	"\x06action\x18\x02 \x01(\x0e29.aster.workitem.v1.UpdateRecordFieldGroupInput.ActionKindB\x06\xd2\xf3\x18\x02\b\x02H\x01R\x06action\x88\x01\x01\x12V\n" +
+	"\x05index\x18\x03 \x01(\x03B;\xd2\xf3\x187\x1a&Position of the group, counted from 0.\"\r{\"minimum\":0}H\x02R\x05index\x88\x01\x01\x12\xbb\x01\n" +
+	"\bexpected\x18\x04 \x03(\v2<.aster.workitem.v1.UpdateRecordFieldGroupInput.ExpectedEntryBa\xd2\xf3\x18]\x1aYThe cells of the group as the caller read them. A null cell is the same as an absent one.p\x01R\bexpected\x12\x84\x01\n" +
+	"\x05group\x18\x05 \x03(\v29.aster.workitem.v1.UpdateRecordFieldGroupInput.GroupEntryB3\xd2\xf3\x18/\x1a+All cells of the new group by sub-field ID.p\x01R\x05group\x1aS\n" +
+	"\rExpectedEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12,\n" +
+	"\x05value\x18\x02 \x01(\v2\x16.google.protobuf.ValueR\x05value:\x028\x01\x1aP\n" +
+	"\n" +
+	"GroupEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12,\n" +
+	"\x05value\x18\x02 \x01(\v2\x16.google.protobuf.ValueR\x05value:\x028\x01\"\x83\x01\n" +
+	"\n" +
+	"ActionKind\x12\x16\n" +
+	"\x12ACTION_UNSPECIFIED\x10\x00\x12\x1d\n" +
+	"\rACTION_APPEND\x10\x01\x1a\n" +
+	"\xda\xf3\x18\x06append\x12\x1f\n" +
+	"\x0eACTION_REPLACE\x10\x02\x1a\v\xda\xf3\x18\areplace\x12\x1d\n" +
+	"\rACTION_REMOVE\x10\x03\x1a\n" +
+	"\xda\xf3\x18\x06remove:\xf7\x02\xca\xf3\x18\xf2\x02\b\x01*\xed\x02{\"additionalProperties\":false,\"oneOf\":[{\"properties\":{\"action\":{\"const\":\"append\"}},\"required\":[\"group\"],\"not\":{\"anyOf\":[{\"required\":[\"index\"]},{\"required\":[\"expected\"]}]}},{\"properties\":{\"action\":{\"const\":\"replace\"}},\"required\":[\"index\",\"expected\",\"group\"]},{\"properties\":{\"action\":{\"const\":\"remove\"}},\"required\":[\"index\",\"expected\"],\"not\":{\"required\":[\"group\"]}}]}B\n" +
+	"\n" +
+	"\b_fieldIdB\t\n" +
+	"\a_actionB\b\n" +
+	"\x06_index\"\xf0\a\n" +
+	"\x17RecordHistoryQueryInput\x12\xf5\x01\n" +
+	"\trecordIds\x18\x01 \x03(\v2\x1b.aster.common.v1.WorkItemIdB\xb9\x01\xd2\xf3\x18\xb4\x01\x1a\x80\x01Omit for all work items of the project that the caller can read. An item that the caller cannot read is left out without a hint.\"/{\"minItems\":1,\"maxItems\":50,\"uniqueItems\":true}R\trecordIds\x12\x8f\x01\n" +
+	"\tmemberIds\x18\x02 \x03(\v2\x13.aster.common.v1.IdB\\\xd2\xf3\x18X\x1a%Only changes that these members made.\"/{\"minItems\":1,\"maxItems\":20,\"uniqueItems\":true}R\tmemberIds\x12\x8d\x01\n" +
+	"\n" +
+	"eventTypes\x18\x03 \x03(\tBm\xd2\xf3\x18i\x1a6Only these event types, as in RecordHistoryEntry.type.\"/{\"minItems\":1,\"maxItems\":50,\"uniqueItems\":true}R\n" +
+	"eventTypes\x12P\n" +
+	"\x04from\x18\x04 \x01(\tB7\xd2\xf3\x183\x1a\x19Earliest time, inclusive.\"\x16{\"format\":\"date-time\"}H\x00R\x04from\x88\x01\x01\x12g\n" +
+	"\x02to\x18\x05 \x01(\tBR\xd2\xf3\x18N\x1a4Latest time, inclusive. At most 366 days after from.\"\x16{\"format\":\"date-time\"}H\x01R\x02to\x88\x01\x01\x12I\n" +
+	"\x05limit\x18\x06 \x01(\x03B.\xd2\xf3\x18*\"({\"minimum\":1,\"maximum\":100,\"default\":50}H\x02R\x05limit\x88\x01\x01\x12h\n" +
+	"\x06cursor\x18\a \x01(\tBK\xd2\xf3\x18G\x1a2nextCursor of the previous page of the same query.\"\x11{\"maxLength\":512}H\x03R\x06cursor\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\a\n" +
+	"\x05_fromB\x05\n" +
+	"\x03_toB\b\n" +
+	"\x06_limitB\t\n" +
+	"\a_cursor\"\x96\x03\n" +
+	"\x17RecordHistoryQueryEntry\x12]\n" +
+	"\x12recordHistoryEntry\x18\x01 \x01(\v2%.aster.workitem.v1.RecordHistoryEntryB\x06\xd2\xf3\x18\x02(\x01R\x12recordHistoryEntry\x12Y\n" +
+	"\afields2\x18\x02 \x01(\v27.aster.workitem.v1.RecordHistoryQueryEntry.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1a\xb6\x01\n" +
+	"\fFields2Value\x12\x98\x01\n" +
+	"\brecordId\x18\x01 \x01(\tBw\xd2\xf3\x18s\b\x01\x1acThe work item that this entry belongs to. A link between two of the items gives one entry for each.b\n" +
+	"WorkItemIdH\x00R\brecordId\x88\x01\x01B\v\n" +
+	"\t_recordId:\b\xca\xf3\x18\x04\b\x01\x18\x01\"\xce\x02\n" +
+	"\x16RecordHistoryQueryPage\x12\xb6\x01\n" +
+	"\x05items\x18\x01 \x03(\v2*.aster.workitem.v1.RecordHistoryQueryEntryBt\xd2\xf3\x18p\b\x01\x1aZNewest first. A page can have fewer entries than the limit, or none, although more follow.\"\x10{\"maxItems\":100}R\x05items\x12d\n" +
+	"\n" +
+	"nextCursor\x18\x02 \x01(\tB?\xd2\xf3\x18;\x1a&Present while older entries may exist.\"\x11{\"maxLength\":512}H\x00R\n" +
+	"nextCursor\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\r\n" +
+	"\v_nextCursorBDZBgithub.com/AsterLabsHQ/aster-proto/business/workitem/v1;workitemv1P\x03b\x06proto3"
 
 var (
 	file_business_workitem_v1_models_proto_rawDescOnce sync.Once
@@ -10224,8 +16443,8 @@ func file_business_workitem_v1_models_proto_rawDescGZIP() []byte {
 	return file_business_workitem_v1_models_proto_rawDescData
 }
 
-var file_business_workitem_v1_models_proto_enumTypes = make([]protoimpl.EnumInfo, 24)
-var file_business_workitem_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 112)
+var file_business_workitem_v1_models_proto_enumTypes = make([]protoimpl.EnumInfo, 44)
+var file_business_workitem_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 181)
 var file_business_workitem_v1_models_proto_goTypes = []any{
 	(CrossSpaceSyncDirectionId_ValueKind)(0),                                                // 0: aster.workitem.v1.CrossSpaceSyncDirectionId.ValueKind
 	(CrossSpaceNodeSyncRule_ModeKind)(0),                                                    // 1: aster.workitem.v1.CrossSpaceNodeSyncRule.ModeKind
@@ -10237,328 +16456,525 @@ var file_business_workitem_v1_models_proto_goTypes = []any{
 	(CrossSpaceCandidateFieldCondition_KindKind)(0),                                         // 7: aster.workitem.v1.CrossSpaceCandidateFieldCondition.KindKind
 	(CrossSpaceCandidateFieldCondition_OperatorKind)(0),                                     // 8: aster.workitem.v1.CrossSpaceCandidateFieldCondition.OperatorKind
 	(CrossSpaceCandidateField_KindKind)(0),                                                  // 9: aster.workitem.v1.CrossSpaceCandidateField.KindKind
-	(RecordBatchNodeActionItem_ActionKind)(0),                                               // 10: aster.workitem.v1.RecordBatchNodeActionItem.ActionKind
-	(RecordBatchLifecycleInput_ActionKind)(0),                                               // 11: aster.workitem.v1.RecordBatchLifecycleInput.ActionKind
-	(RecordBatchLifecyclePreview_ActionKind)(0),                                             // 12: aster.workitem.v1.RecordBatchLifecyclePreview.ActionKind
-	(RecordBatchLifecycleResult_ActionKind)(0),                                              // 13: aster.workitem.v1.RecordBatchLifecycleResult.ActionKind
-	(RecordNodeAction_ActionKind)(0),                                                        // 14: aster.workitem.v1.RecordNodeAction.ActionKind
-	(RecordNodeFlow_Fields2Value_SubmissionProfileKind)(0),                                  // 15: aster.workitem.v1.RecordNodeFlow.Fields2Value.SubmissionProfileKind
-	(RecordWorkflowMigrationGroup_KindKind)(0),                                              // 16: aster.workitem.v1.RecordWorkflowMigrationGroup.KindKind
-	(RecordWorkflowMigrationResult_OutcomesItemValue_StatusKind)(0),                         // 17: aster.workitem.v1.RecordWorkflowMigrationResult.OutcomesItemValue.StatusKind
-	(RecordWorkflowMigrationPreview_ItemsItemValue_ActionKind)(0),                           // 18: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.ActionKind
-	(RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_SourceStateKind)(0), // 19: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue.SourceStateKind
-	(RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_StateKind)(0),       // 20: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue.StateKind
-	(RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_ActionKind)(0),      // 21: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue.ActionKind
-	(RecordHistoryActor_KindKind)(0),                                                        // 22: aster.workitem.v1.RecordHistoryActor.KindKind
-	(RecordHistoryChange_FieldKind)(0),                                                      // 23: aster.workitem.v1.RecordHistoryChange.FieldKind
-	(*CrossSpaceSyncDirectionId)(nil),                                                       // 24: aster.workitem.v1.CrossSpaceSyncDirectionId
-	(*CrossSpaceNodeSyncGrantItem)(nil),                                                     // 25: aster.workitem.v1.CrossSpaceNodeSyncGrantItem
-	(*CrossSpaceNodeSyncGrantInput)(nil),                                                    // 26: aster.workitem.v1.CrossSpaceNodeSyncGrantInput
-	(*CrossSpaceNodeSyncNodeRef)(nil),                                                       // 27: aster.workitem.v1.CrossSpaceNodeSyncNodeRef
-	(*CrossSpaceNodeSyncRule)(nil),                                                          // 28: aster.workitem.v1.CrossSpaceNodeSyncRule
-	(*CrossSpaceNodeSyncRulesInput)(nil),                                                    // 29: aster.workitem.v1.CrossSpaceNodeSyncRulesInput
-	(*CrossSpaceNodeSyncCatalogItem)(nil),                                                   // 30: aster.workitem.v1.CrossSpaceNodeSyncCatalogItem
-	(*CrossSpaceNodeSyncDirection)(nil),                                                     // 31: aster.workitem.v1.CrossSpaceNodeSyncDirection
-	(*CrossSpaceFlowGrantInput)(nil),                                                        // 32: aster.workitem.v1.CrossSpaceFlowGrantInput
-	(*CrossSpaceFlowRulesInput)(nil),                                                        // 33: aster.workitem.v1.CrossSpaceFlowRulesInput
-	(*CrossSpaceFlowRule)(nil),                                                              // 34: aster.workitem.v1.CrossSpaceFlowRule
-	(*CrossSpaceFlowChoice)(nil),                                                            // 35: aster.workitem.v1.CrossSpaceFlowChoice
-	(*CrossSpaceFlowWorkflow)(nil),                                                          // 36: aster.workitem.v1.CrossSpaceFlowWorkflow
-	(*CrossSpaceFlowDirection)(nil),                                                         // 37: aster.workitem.v1.CrossSpaceFlowDirection
-	(*CrossSpaceSyncRun)(nil),                                                               // 38: aster.workitem.v1.CrossSpaceSyncRun
-	(*CrossSpaceSyncGrantInput)(nil),                                                        // 39: aster.workitem.v1.CrossSpaceSyncGrantInput
-	(*CrossSpaceSyncRuleInput)(nil),                                                         // 40: aster.workitem.v1.CrossSpaceSyncRuleInput
-	(*CrossSpaceSyncFieldMapping)(nil),                                                      // 41: aster.workitem.v1.CrossSpaceSyncFieldMapping
-	(*CrossSpaceSyncField)(nil),                                                             // 42: aster.workitem.v1.CrossSpaceSyncField
-	(*CrossSpaceSyncDirection)(nil),                                                         // 43: aster.workitem.v1.CrossSpaceSyncDirection
-	(*ProjectRoleDefaultBindings)(nil),                                                      // 44: aster.workitem.v1.ProjectRoleDefaultBindings
-	(*ProjectCrossSpaceFieldBinding)(nil),                                                   // 45: aster.workitem.v1.ProjectCrossSpaceFieldBinding
-	(*CrossSpaceCandidateScope)(nil),                                                        // 46: aster.workitem.v1.CrossSpaceCandidateScope
-	(*CrossSpaceCandidateSharedPath)(nil),                                                   // 47: aster.workitem.v1.CrossSpaceCandidateSharedPath
-	(*CrossSpaceCandidateFieldCondition)(nil),                                               // 48: aster.workitem.v1.CrossSpaceCandidateFieldCondition
-	(*ProjectCrossSpaceFieldBindings)(nil),                                                  // 49: aster.workitem.v1.ProjectCrossSpaceFieldBindings
-	(*CrossSpaceCandidateField)(nil),                                                        // 50: aster.workitem.v1.CrossSpaceCandidateField
-	(*MyWorkPage)(nil),                                                                      // 51: aster.workitem.v1.MyWorkPage
-	(*RecordBatchTransitionInput)(nil),                                                      // 52: aster.workitem.v1.RecordBatchTransitionInput
-	(*RecordBatchTransitionItem)(nil),                                                       // 53: aster.workitem.v1.RecordBatchTransitionItem
-	(*RecordBatchNodeActionInput)(nil),                                                      // 54: aster.workitem.v1.RecordBatchNodeActionInput
-	(*RecordBatchNodeActionItem)(nil),                                                       // 55: aster.workitem.v1.RecordBatchNodeActionItem
-	(*RecordNodeIntentReceipt)(nil),                                                         // 56: aster.workitem.v1.RecordNodeIntentReceipt
-	(*RecordBatchLifecycleInput)(nil),                                                       // 57: aster.workitem.v1.RecordBatchLifecycleInput
-	(*RecordBatchLifecyclePreview)(nil),                                                     // 58: aster.workitem.v1.RecordBatchLifecyclePreview
-	(*RecordBatchLifecycleResult)(nil),                                                      // 59: aster.workitem.v1.RecordBatchLifecycleResult
-	(*WorkItemBatchLifecycleItem)(nil),                                                      // 60: aster.workitem.v1.WorkItemBatchLifecycleItem
-	(*RaiseRecordReviewIssueInput)(nil),                                                     // 61: aster.workitem.v1.RaiseRecordReviewIssueInput
-	(*RaisedRecordReviewIssue)(nil),                                                         // 62: aster.workitem.v1.RaisedRecordReviewIssue
-	(*TrimRecordReviewElementInput)(nil),                                                    // 63: aster.workitem.v1.TrimRecordReviewElementInput
-	(*AddRecordReviewElementInput)(nil),                                                     // 64: aster.workitem.v1.AddRecordReviewElementInput
-	(*RecordNodeAction)(nil),                                                                // 65: aster.workitem.v1.RecordNodeAction
-	(*RecordNodeFlow)(nil),                                                                  // 66: aster.workitem.v1.RecordNodeFlow
-	(*RecordWorkflowMigrationOptions)(nil),                                                  // 67: aster.workitem.v1.RecordWorkflowMigrationOptions
-	(*RecordWorkflowMigrationInput)(nil),                                                    // 68: aster.workitem.v1.RecordWorkflowMigrationInput
-	(*RecordWorkflowMigrationCommit)(nil),                                                   // 69: aster.workitem.v1.RecordWorkflowMigrationCommit
-	(*RecordWorkflowMigrationOption)(nil),                                                   // 70: aster.workitem.v1.RecordWorkflowMigrationOption
-	(*RecordWorkflowMigrationPreviewHash)(nil),                                              // 71: aster.workitem.v1.RecordWorkflowMigrationPreviewHash
-	(*RecordWorkflowMigrationGroup)(nil),                                                    // 72: aster.workitem.v1.RecordWorkflowMigrationGroup
-	(*RecordWorkflowMigrationResult)(nil),                                                   // 73: aster.workitem.v1.RecordWorkflowMigrationResult
-	(*RecordWorkflowMigrationPreview)(nil),                                                  // 74: aster.workitem.v1.RecordWorkflowMigrationPreview
-	(*ArchivedRecordPage)(nil),                                                              // 75: aster.workitem.v1.ArchivedRecordPage
-	(*RecordRecycleBinPage)(nil),                                                            // 76: aster.workitem.v1.RecordRecycleBinPage
-	(*RecordRecycleBinEntry)(nil),                                                           // 77: aster.workitem.v1.RecordRecycleBinEntry
-	(*RecordRecycleBinRestoreInput)(nil),                                                    // 78: aster.workitem.v1.RecordRecycleBinRestoreInput
-	(*RecordCommentBody)(nil),                                                               // 79: aster.workitem.v1.RecordCommentBody
-	(*RecordCommentMentionMemberIds)(nil),                                                   // 80: aster.workitem.v1.RecordCommentMentionMemberIds
-	(*CreateRecordCommentInput)(nil),                                                        // 81: aster.workitem.v1.CreateRecordCommentInput
-	(*UpdateRecordCommentInput)(nil),                                                        // 82: aster.workitem.v1.UpdateRecordCommentInput
-	(*RecordFollower)(nil),                                                                  // 83: aster.workitem.v1.RecordFollower
-	(*RecordFollowerPage)(nil),                                                              // 84: aster.workitem.v1.RecordFollowerPage
-	(*FollowedRecord)(nil),                                                                  // 85: aster.workitem.v1.FollowedRecord
-	(*FollowedRecordPage)(nil),                                                              // 86: aster.workitem.v1.FollowedRecordPage
-	(*RecordComment)(nil),                                                                   // 87: aster.workitem.v1.RecordComment
-	(*RecordCommentPage)(nil),                                                               // 88: aster.workitem.v1.RecordCommentPage
-	(*RecordHistoryPage)(nil),                                                               // 89: aster.workitem.v1.RecordHistoryPage
-	(*RecordHistoryEntry)(nil),                                                              // 90: aster.workitem.v1.RecordHistoryEntry
-	(*RecordHistoryActor)(nil),                                                              // 91: aster.workitem.v1.RecordHistoryActor
-	(*RecordHistoryChange)(nil),                                                             // 92: aster.workitem.v1.RecordHistoryChange
-	(*RecordHistoryReviewOpinion)(nil),                                                      // 93: aster.workitem.v1.RecordHistoryReviewOpinion
-	(*Workspace)(nil),                                                                       // 94: aster.workitem.v1.Workspace
-	(*CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue)(nil),                              // 95: aster.workitem.v1.CrossSpaceNodeSyncCatalogItem.TargetRolesItemValue
-	(*CrossSpaceNodeSyncDirection_GrantValue)(nil),                                          // 96: aster.workitem.v1.CrossSpaceNodeSyncDirection.GrantValue
-	(*CrossSpaceNodeSyncDirection_RuleValue)(nil),                                           // 97: aster.workitem.v1.CrossSpaceNodeSyncDirection.RuleValue
-	(*CrossSpaceFlowRule_SourceValue)(nil),                                                  // 98: aster.workitem.v1.CrossSpaceFlowRule.SourceValue
-	(*CrossSpaceFlowRule_TargetValue)(nil),                                                  // 99: aster.workitem.v1.CrossSpaceFlowRule.TargetValue
-	(*CrossSpaceFlowWorkflow_TransitionsItemValue)(nil),                                     // 100: aster.workitem.v1.CrossSpaceFlowWorkflow.TransitionsItemValue
-	(*CrossSpaceFlowDirection_GrantValue)(nil),                                              // 101: aster.workitem.v1.CrossSpaceFlowDirection.GrantValue
-	(*CrossSpaceFlowDirection_RuleValue)(nil),                                               // 102: aster.workitem.v1.CrossSpaceFlowDirection.RuleValue
-	nil, // 103: aster.workitem.v1.CrossSpaceSyncFieldMapping.OptionsEntry
-	(*CrossSpaceSyncField_OptionsItemValue)(nil),                                       // 104: aster.workitem.v1.CrossSpaceSyncField.OptionsItemValue
-	(*CrossSpaceSyncDirection_GrantValue)(nil),                                         // 105: aster.workitem.v1.CrossSpaceSyncDirection.GrantValue
-	(*CrossSpaceSyncDirection_RuleValue)(nil),                                          // 106: aster.workitem.v1.CrossSpaceSyncDirection.RuleValue
-	(*CrossSpaceSyncDirection_SourceWorkflowsItemValue)(nil),                           // 107: aster.workitem.v1.CrossSpaceSyncDirection.SourceWorkflowsItemValue
-	(*CrossSpaceCandidateScope_ByBusinessLineItemValue)(nil),                           // 108: aster.workitem.v1.CrossSpaceCandidateScope.ByBusinessLineItemValue
-	(*CrossSpaceCandidateScope_BySourceFieldItemValue)(nil),                            // 109: aster.workitem.v1.CrossSpaceCandidateScope.BySourceFieldItemValue
-	(*ProjectCrossSpaceFieldBindings_OptionsItemValue)(nil),                            // 110: aster.workitem.v1.ProjectCrossSpaceFieldBindings.OptionsItemValue
-	(*ProjectCrossSpaceFieldBindings_OptionsItemValue_SharedPathOptionsItemValue)(nil), // 111: aster.workitem.v1.ProjectCrossSpaceFieldBindings.OptionsItemValue.SharedPathOptionsItemValue
-	(*CrossSpaceCandidateField_OptionsItemValue)(nil),                                  // 112: aster.workitem.v1.CrossSpaceCandidateField.OptionsItemValue
-	(*MyWorkPage_ItemsItemValue)(nil),                                                  // 113: aster.workitem.v1.MyWorkPage.ItemsItemValue
-	nil,                                                                                // 114: aster.workitem.v1.RecordBatchTransitionItem.TransitionValuesEntry
-	nil,                                                                                // 115: aster.workitem.v1.RecordBatchNodeActionItem.ValuesEntry
-	(*RecordBatchLifecyclePreview_ItemsItemValue)(nil),                                 // 116: aster.workitem.v1.RecordBatchLifecyclePreview.ItemsItemValue
-	(*WorkItemBatchLifecycleItem_RevisionValue)(nil),                                   // 117: aster.workitem.v1.WorkItemBatchLifecycleItem.RevisionValue
-	nil,                                 // 118: aster.workitem.v1.RaiseRecordReviewIssueInput.ValuesEntry
-	nil,                                 // 119: aster.workitem.v1.RecordNodeAction.ValuesEntry
-	(*RecordNodeFlow_Fields2Value)(nil), // 120: aster.workitem.v1.RecordNodeFlow.Fields2Value
-	(*RecordWorkflowMigrationOptions_RecordsItemValue)(nil),                       // 121: aster.workitem.v1.RecordWorkflowMigrationOptions.RecordsItemValue
-	(*RecordWorkflowMigrationOptions_GroupMappingsItemValue)(nil),                 // 122: aster.workitem.v1.RecordWorkflowMigrationOptions.GroupMappingsItemValue
-	(*RecordWorkflowMigrationOptions_RecordsItemValue_NodeMappingsItemValue)(nil), // 123: aster.workitem.v1.RecordWorkflowMigrationOptions.RecordsItemValue.NodeMappingsItemValue
-	(*RecordWorkflowMigrationOptions_RecordsItemValue_RoleMappingsItemValue)(nil), // 124: aster.workitem.v1.RecordWorkflowMigrationOptions.RecordsItemValue.RoleMappingsItemValue
-	(*RecordWorkflowMigrationCommit_Fields2Value)(nil),                            // 125: aster.workitem.v1.RecordWorkflowMigrationCommit.Fields2Value
-	(*RecordWorkflowMigrationResult_OutcomesItemValue)(nil),                       // 126: aster.workitem.v1.RecordWorkflowMigrationResult.OutcomesItemValue
-	(*RecordWorkflowMigrationPreview_ItemsItemValue)(nil),                         // 127: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue
-	(*RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue)(nil),    // 128: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue
-	(*RecordWorkflowMigrationPreview_ItemsItemValue_RoleChangesItemValue)(nil),    // 129: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.RoleChangesItemValue
-	(*ArchivedRecordPage_ItemsItemValue)(nil),                                     // 130: aster.workitem.v1.ArchivedRecordPage.ItemsItemValue
-	(*RecordRecycleBinEntry_RevisionValue)(nil),                                   // 131: aster.workitem.v1.RecordRecycleBinEntry.RevisionValue
-	nil, // 132: aster.workitem.v1.RecordHistoryEntry.DataEntry
-	(*RecordHistoryChange_PreviousOpinion)(nil),        // 133: aster.workitem.v1.RecordHistoryChange.PreviousOpinion
-	(*RecordHistoryChange_Before)(nil),                 // 134: aster.workitem.v1.RecordHistoryChange.Before
-	(*RecordHistoryChange_After)(nil),                  // 135: aster.workitem.v1.RecordHistoryChange.After
-	(*v11.Id)(nil),                                     // 136: aster.common.v1.Id
-	(*v1.ProjectRoleDefaultBinding)(nil),               // 137: aster.workitem.v1.ProjectRoleDefaultBinding
-	(*v11.Member)(nil),                                 // 138: aster.common.v1.Member
-	(*v12.ProjectCrossSpaceField)(nil),                 // 139: aster.common.v1.ProjectCrossSpaceField
-	(*v11.RecordStatus)(nil),                           // 140: aster.common.v1.RecordStatus
-	(*v1.WorkItemBatchItem)(nil),                       // 141: aster.workitem.v1.WorkItemBatchItem
-	(*v11.WorkItemId)(nil),                             // 142: aster.common.v1.WorkItemId
-	(*v1.RecordReviewIssue)(nil),                       // 143: aster.workitem.v1.RecordReviewIssue
-	(*v12.RecordNodeFlowSnapshot)(nil),                 // 144: aster.common.v1.RecordNodeFlowSnapshot
-	(*v1.WorkItemSnapshot)(nil),                        // 145: aster.workitem.v1.WorkItemSnapshot
-	(*v11.Project)(nil),                                // 146: aster.common.v1.Project
-	(*v12.ProjectDefinition)(nil),                      // 147: aster.common.v1.ProjectDefinition
-	(*v12.ProjectRole)(nil),                            // 148: aster.common.v1.ProjectRole
-	(*v12.RecordType)(nil),                             // 149: aster.common.v1.RecordType
-	(*v12.ProjectModule)(nil),                          // 150: aster.common.v1.ProjectModule
-	(*v11.Relation)(nil),                               // 151: aster.common.v1.Relation
-	(*v11.NullableFieldValue)(nil),                     // 152: aster.common.v1.NullableFieldValue
-	(*v11.WorkItemRevision)(nil),                       // 153: aster.common.v1.WorkItemRevision
-	(*v12.ConfigurationIssue)(nil),                     // 154: aster.common.v1.ConfigurationIssue
-	(*v11.WorkflowStatus)(nil),                         // 155: aster.common.v1.WorkflowStatus
-	(*v12.RecordWorkflowMigrationNodeDisposition)(nil), // 156: aster.common.v1.RecordWorkflowMigrationNodeDisposition
-	(*structpb.Value)(nil),                             // 157: google.protobuf.Value
-	(structpb.NullValue)(0),                            // 158: google.protobuf.NullValue
+	(MyWorkPage_ReasonsItemValue_KindKind)(0),                                               // 10: aster.workitem.v1.MyWorkPage.ReasonsItemValue.KindKind
+	(MyWorkPage_ItemsItemValue_StatusCategoryKind)(0),                                       // 11: aster.workitem.v1.MyWorkPage.ItemsItemValue.StatusCategoryKind
+	(MyWorkPage_ItemsItemValue_StatusColorKind)(0),                                          // 12: aster.workitem.v1.MyWorkPage.ItemsItemValue.StatusColorKind
+	(RecordBatchInput_ActionKind)(0),                                                        // 13: aster.workitem.v1.RecordBatchInput.ActionKind
+	(RecordBatch_ActionKind)(0),                                                             // 14: aster.workitem.v1.RecordBatch.ActionKind
+	(RecordBatch_StatusKind)(0),                                                             // 15: aster.workitem.v1.RecordBatch.StatusKind
+	(RecordExport_StatusKind)(0),                                                            // 16: aster.workitem.v1.RecordExport.StatusKind
+	(RecordExport_FormatKind)(0),                                                            // 17: aster.workitem.v1.RecordExport.FormatKind
+	(RecordGroupBy_PropertyKind)(0),                                                         // 18: aster.workitem.v1.RecordGroupBy.PropertyKind
+	(RecordGroup_StatusCategoryKind)(0),                                                     // 19: aster.workitem.v1.RecordGroup.StatusCategoryKind
+	(RecordGroup_StatusColorKind)(0),                                                        // 20: aster.workitem.v1.RecordGroup.StatusColorKind
+	(RecordCapabilityItem_ActionKind)(0),                                                    // 21: aster.workitem.v1.RecordCapabilityItem.ActionKind
+	(RecordNodeTarget_ActionKind)(0),                                                        // 22: aster.workitem.v1.RecordNodeTarget.ActionKind
+	(RecordBatchNodeActionItem_ActionKind)(0),                                               // 23: aster.workitem.v1.RecordBatchNodeActionItem.ActionKind
+	(RecordBatchLifecycleInput_ActionKind)(0),                                               // 24: aster.workitem.v1.RecordBatchLifecycleInput.ActionKind
+	(RecordBatchLifecyclePreview_ActionKind)(0),                                             // 25: aster.workitem.v1.RecordBatchLifecyclePreview.ActionKind
+	(RecordBatchLifecycleResult_ActionKind)(0),                                              // 26: aster.workitem.v1.RecordBatchLifecycleResult.ActionKind
+	(RecordNodeAction_ActionKind)(0),                                                        // 27: aster.workitem.v1.RecordNodeAction.ActionKind
+	(RecordNodeFlow_Fields2Value_SubmissionProfileKind)(0),                                  // 28: aster.workitem.v1.RecordNodeFlow.Fields2Value.SubmissionProfileKind
+	(RecordWorkflowMigrationGroup_KindKind)(0),                                              // 29: aster.workitem.v1.RecordWorkflowMigrationGroup.KindKind
+	(RecordWorkflowMigrationResult_OutcomesItemValue_StatusKind)(0),                         // 30: aster.workitem.v1.RecordWorkflowMigrationResult.OutcomesItemValue.StatusKind
+	(RecordWorkflowMigrationPreview_ItemsItemValue_ActionKind)(0),                           // 31: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.ActionKind
+	(RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_SourceStateKind)(0), // 32: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue.SourceStateKind
+	(RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_StateKind)(0),       // 33: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue.StateKind
+	(RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue_ActionKind)(0),      // 34: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue.ActionKind
+	(FollowedRecord_StatusCategoryKind)(0),                                                  // 35: aster.workitem.v1.FollowedRecord.StatusCategoryKind
+	(FollowedRecord_StatusColorKind)(0),                                                     // 36: aster.workitem.v1.FollowedRecord.StatusColorKind
+	(RecordHistoryActor_KindKind)(0),                                                        // 37: aster.workitem.v1.RecordHistoryActor.KindKind
+	(RecordHistoryChange_FieldKind)(0),                                                      // 38: aster.workitem.v1.RecordHistoryChange.FieldKind
+	(RecordTypeChangePreview_ActionKind)(0),                                                 // 39: aster.workitem.v1.RecordTypeChangePreview.ActionKind
+	(SprintSummary_StateKind)(0),                                                            // 40: aster.workitem.v1.SprintSummary.StateKind
+	(SprintReportItem_StatusCategoryKind)(0),                                                // 41: aster.workitem.v1.SprintReportItem.StatusCategoryKind
+	(SprintReportItem_ScopeKind)(0),                                                         // 42: aster.workitem.v1.SprintReportItem.ScopeKind
+	(UpdateRecordFieldGroupInput_ActionKind)(0),                                             // 43: aster.workitem.v1.UpdateRecordFieldGroupInput.ActionKind
+	(*CrossSpaceSyncDirectionId)(nil),                                                       // 44: aster.workitem.v1.CrossSpaceSyncDirectionId
+	(*CrossSpaceNodeSyncGrantItem)(nil),                                                     // 45: aster.workitem.v1.CrossSpaceNodeSyncGrantItem
+	(*CrossSpaceNodeSyncGrantInput)(nil),                                                    // 46: aster.workitem.v1.CrossSpaceNodeSyncGrantInput
+	(*CrossSpaceNodeSyncNodeRef)(nil),                                                       // 47: aster.workitem.v1.CrossSpaceNodeSyncNodeRef
+	(*CrossSpaceNodeSyncRule)(nil),                                                          // 48: aster.workitem.v1.CrossSpaceNodeSyncRule
+	(*CrossSpaceNodeSyncRulesInput)(nil),                                                    // 49: aster.workitem.v1.CrossSpaceNodeSyncRulesInput
+	(*CrossSpaceNodeSyncCatalogItem)(nil),                                                   // 50: aster.workitem.v1.CrossSpaceNodeSyncCatalogItem
+	(*CrossSpaceNodeSyncDirection)(nil),                                                     // 51: aster.workitem.v1.CrossSpaceNodeSyncDirection
+	(*CrossSpaceFlowGrantInput)(nil),                                                        // 52: aster.workitem.v1.CrossSpaceFlowGrantInput
+	(*CrossSpaceFlowRulesInput)(nil),                                                        // 53: aster.workitem.v1.CrossSpaceFlowRulesInput
+	(*CrossSpaceFlowRule)(nil),                                                              // 54: aster.workitem.v1.CrossSpaceFlowRule
+	(*CrossSpaceFlowChoice)(nil),                                                            // 55: aster.workitem.v1.CrossSpaceFlowChoice
+	(*CrossSpaceFlowWorkflow)(nil),                                                          // 56: aster.workitem.v1.CrossSpaceFlowWorkflow
+	(*CrossSpaceFlowDirection)(nil),                                                         // 57: aster.workitem.v1.CrossSpaceFlowDirection
+	(*CrossSpaceSyncRun)(nil),                                                               // 58: aster.workitem.v1.CrossSpaceSyncRun
+	(*CrossSpaceSyncGrantInput)(nil),                                                        // 59: aster.workitem.v1.CrossSpaceSyncGrantInput
+	(*CrossSpaceSyncRuleInput)(nil),                                                         // 60: aster.workitem.v1.CrossSpaceSyncRuleInput
+	(*CrossSpaceSyncFieldMapping)(nil),                                                      // 61: aster.workitem.v1.CrossSpaceSyncFieldMapping
+	(*CrossSpaceSyncField)(nil),                                                             // 62: aster.workitem.v1.CrossSpaceSyncField
+	(*CrossSpaceSyncDirection)(nil),                                                         // 63: aster.workitem.v1.CrossSpaceSyncDirection
+	(*ProjectRoleDefaultBindings)(nil),                                                      // 64: aster.workitem.v1.ProjectRoleDefaultBindings
+	(*ProjectCrossSpaceFieldBinding)(nil),                                                   // 65: aster.workitem.v1.ProjectCrossSpaceFieldBinding
+	(*CrossSpaceCandidateScope)(nil),                                                        // 66: aster.workitem.v1.CrossSpaceCandidateScope
+	(*CrossSpaceCandidateSharedPath)(nil),                                                   // 67: aster.workitem.v1.CrossSpaceCandidateSharedPath
+	(*CrossSpaceCandidateFieldCondition)(nil),                                               // 68: aster.workitem.v1.CrossSpaceCandidateFieldCondition
+	(*ProjectCrossSpaceFieldBindings)(nil),                                                  // 69: aster.workitem.v1.ProjectCrossSpaceFieldBindings
+	(*CrossSpaceCandidateField)(nil),                                                        // 70: aster.workitem.v1.CrossSpaceCandidateField
+	(*MyWorkPage)(nil),                                                                      // 71: aster.workitem.v1.MyWorkPage
+	(*RecordBatchTransitionInput)(nil),                                                      // 72: aster.workitem.v1.RecordBatchTransitionInput
+	(*RecordPlacement)(nil),                                                                 // 73: aster.workitem.v1.RecordPlacement
+	(*RecordRankInput)(nil),                                                                 // 74: aster.workitem.v1.RecordRankInput
+	(*RecordBatchTransitionItem)(nil),                                                       // 75: aster.workitem.v1.RecordBatchTransitionItem
+	(*RecordSetQuery)(nil),                                                                  // 76: aster.workitem.v1.RecordSetQuery
+	(*RecordSelectionInput)(nil),                                                            // 77: aster.workitem.v1.RecordSelectionInput
+	(*RecordSelection)(nil),                                                                 // 78: aster.workitem.v1.RecordSelection
+	(*RecordChangeInput)(nil),                                                               // 79: aster.workitem.v1.RecordChangeInput
+	(*RecordChangePage)(nil),                                                                // 80: aster.workitem.v1.RecordChangePage
+	(*RecordBatchInput)(nil),                                                                // 81: aster.workitem.v1.RecordBatchInput
+	(*RecordBatch)(nil),                                                                     // 82: aster.workitem.v1.RecordBatch
+	(*RecordBatchList)(nil),                                                                 // 83: aster.workitem.v1.RecordBatchList
+	(*RecordBatchRejection)(nil),                                                            // 84: aster.workitem.v1.RecordBatchRejection
+	(*RecordBatchRejectionList)(nil),                                                        // 85: aster.workitem.v1.RecordBatchRejectionList
+	(*RecordExport)(nil),                                                                    // 86: aster.workitem.v1.RecordExport
+	(*RecordExportList)(nil),                                                                // 87: aster.workitem.v1.RecordExportList
+	(*RecordExportDownload)(nil),                                                            // 88: aster.workitem.v1.RecordExportDownload
+	(*RecordGroupInput)(nil),                                                                // 89: aster.workitem.v1.RecordGroupInput
+	(*RecordGroupBy)(nil),                                                                   // 90: aster.workitem.v1.RecordGroupBy
+	(*RecordGroupResult)(nil),                                                               // 91: aster.workitem.v1.RecordGroupResult
+	(*RecordGroup)(nil),                                                                     // 92: aster.workitem.v1.RecordGroup
+	(*CopyRecordInput)(nil),                                                                 // 93: aster.workitem.v1.CopyRecordInput
+	(*CopyRecordResult)(nil),                                                                // 94: aster.workitem.v1.CopyRecordResult
+	(*RecordCapabilitiesInput)(nil),                                                         // 95: aster.workitem.v1.RecordCapabilitiesInput
+	(*RecordAttachmentsInput)(nil),                                                          // 96: aster.workitem.v1.RecordAttachmentsInput
+	(*RecordAttachments)(nil),                                                               // 97: aster.workitem.v1.RecordAttachments
+	(*RecordAttachment)(nil),                                                                // 98: aster.workitem.v1.RecordAttachment
+	(*RecordCapabilities)(nil),                                                              // 99: aster.workitem.v1.RecordCapabilities
+	(*RecordCapabilityItem)(nil),                                                            // 100: aster.workitem.v1.RecordCapabilityItem
+	(*RecordTransitionTargetsInput)(nil),                                                    // 101: aster.workitem.v1.RecordTransitionTargetsInput
+	(*RecordTransitionTargets)(nil),                                                         // 102: aster.workitem.v1.RecordTransitionTargets
+	(*RecordTransitionTargetItem)(nil),                                                      // 103: aster.workitem.v1.RecordTransitionTargetItem
+	(*RecordNodeReference)(nil),                                                             // 104: aster.workitem.v1.RecordNodeReference
+	(*RecordNodeTarget)(nil),                                                                // 105: aster.workitem.v1.RecordNodeTarget
+	(*RecordTransitionTarget)(nil),                                                          // 106: aster.workitem.v1.RecordTransitionTarget
+	(*RecordBatchNodeActionInput)(nil),                                                      // 107: aster.workitem.v1.RecordBatchNodeActionInput
+	(*RecordBatchNodeActionItem)(nil),                                                       // 108: aster.workitem.v1.RecordBatchNodeActionItem
+	(*RecordNodeIntentReceipt)(nil),                                                         // 109: aster.workitem.v1.RecordNodeIntentReceipt
+	(*RecordBatchLifecycleInput)(nil),                                                       // 110: aster.workitem.v1.RecordBatchLifecycleInput
+	(*RecordBatchLifecyclePreview)(nil),                                                     // 111: aster.workitem.v1.RecordBatchLifecyclePreview
+	(*RecordBatchLifecycleResult)(nil),                                                      // 112: aster.workitem.v1.RecordBatchLifecycleResult
+	(*WorkItemBatchLifecycleItem)(nil),                                                      // 113: aster.workitem.v1.WorkItemBatchLifecycleItem
+	(*RaiseRecordReviewIssueInput)(nil),                                                     // 114: aster.workitem.v1.RaiseRecordReviewIssueInput
+	(*RaisedRecordReviewIssue)(nil),                                                         // 115: aster.workitem.v1.RaisedRecordReviewIssue
+	(*TrimRecordReviewElementInput)(nil),                                                    // 116: aster.workitem.v1.TrimRecordReviewElementInput
+	(*AddRecordReviewElementInput)(nil),                                                     // 117: aster.workitem.v1.AddRecordReviewElementInput
+	(*RecordNodeAction)(nil),                                                                // 118: aster.workitem.v1.RecordNodeAction
+	(*RecordNodeFlow)(nil),                                                                  // 119: aster.workitem.v1.RecordNodeFlow
+	(*RecordWorkflowMigrationOptions)(nil),                                                  // 120: aster.workitem.v1.RecordWorkflowMigrationOptions
+	(*RecordWorkflowMigrationInput)(nil),                                                    // 121: aster.workitem.v1.RecordWorkflowMigrationInput
+	(*RecordWorkflowMigrationCommit)(nil),                                                   // 122: aster.workitem.v1.RecordWorkflowMigrationCommit
+	(*RecordWorkflowMigrationOption)(nil),                                                   // 123: aster.workitem.v1.RecordWorkflowMigrationOption
+	(*RecordWorkflowMigrationPreviewHash)(nil),                                              // 124: aster.workitem.v1.RecordWorkflowMigrationPreviewHash
+	(*RecordWorkflowMigrationGroup)(nil),                                                    // 125: aster.workitem.v1.RecordWorkflowMigrationGroup
+	(*RecordWorkflowMigrationResult)(nil),                                                   // 126: aster.workitem.v1.RecordWorkflowMigrationResult
+	(*RecordWorkflowMigrationPreview)(nil),                                                  // 127: aster.workitem.v1.RecordWorkflowMigrationPreview
+	(*ArchivedRecordPage)(nil),                                                              // 128: aster.workitem.v1.ArchivedRecordPage
+	(*RecordRecycleBinPage)(nil),                                                            // 129: aster.workitem.v1.RecordRecycleBinPage
+	(*RecordRecycleBinEntry)(nil),                                                           // 130: aster.workitem.v1.RecordRecycleBinEntry
+	(*RecordRecycleBinRestoreInput)(nil),                                                    // 131: aster.workitem.v1.RecordRecycleBinRestoreInput
+	(*RecordCommentBody)(nil),                                                               // 132: aster.workitem.v1.RecordCommentBody
+	(*RecordCommentMentionMemberIds)(nil),                                                   // 133: aster.workitem.v1.RecordCommentMentionMemberIds
+	(*CreateRecordCommentInput)(nil),                                                        // 134: aster.workitem.v1.CreateRecordCommentInput
+	(*UpdateRecordCommentInput)(nil),                                                        // 135: aster.workitem.v1.UpdateRecordCommentInput
+	(*RecordFollower)(nil),                                                                  // 136: aster.workitem.v1.RecordFollower
+	(*RecordFollowerPage)(nil),                                                              // 137: aster.workitem.v1.RecordFollowerPage
+	(*FollowedRecord)(nil),                                                                  // 138: aster.workitem.v1.FollowedRecord
+	(*FollowedRecordPage)(nil),                                                              // 139: aster.workitem.v1.FollowedRecordPage
+	(*RecordComment)(nil),                                                                   // 140: aster.workitem.v1.RecordComment
+	(*RecordCommentPage)(nil),                                                               // 141: aster.workitem.v1.RecordCommentPage
+	(*RecordHistoryPage)(nil),                                                               // 142: aster.workitem.v1.RecordHistoryPage
+	(*RecordHistoryEntry)(nil),                                                              // 143: aster.workitem.v1.RecordHistoryEntry
+	(*RecordHistoryActor)(nil),                                                              // 144: aster.workitem.v1.RecordHistoryActor
+	(*RecordHistoryChange)(nil),                                                             // 145: aster.workitem.v1.RecordHistoryChange
+	(*RecordHistoryReviewOpinion)(nil),                                                      // 146: aster.workitem.v1.RecordHistoryReviewOpinion
+	(*Workspace)(nil),                                                                       // 147: aster.workitem.v1.Workspace
+	(*AgentToolRequest)(nil),                                                                // 148: aster.workitem.v1.AgentToolRequest
+	(*AgentToolResponse)(nil),                                                               // 149: aster.workitem.v1.AgentToolResponse
+	(*AgentToolCallId)(nil),                                                                 // 150: aster.workitem.v1.AgentToolCallId
+	(*AgentToolProtocolError)(nil),                                                          // 151: aster.workitem.v1.AgentToolProtocolError
+	(*RecordTypeChangeFieldMapping)(nil),                                                    // 152: aster.workitem.v1.RecordTypeChangeFieldMapping
+	(*RecordTypeChangeInput)(nil),                                                           // 153: aster.workitem.v1.RecordTypeChangeInput
+	(*RecordTypeChangeCommit)(nil),                                                          // 154: aster.workitem.v1.RecordTypeChangeCommit
+	(*RecordTypeChangeFieldResult)(nil),                                                     // 155: aster.workitem.v1.RecordTypeChangeFieldResult
+	(*RecordTypeChangeDroppedLink)(nil),                                                     // 156: aster.workitem.v1.RecordTypeChangeDroppedLink
+	(*RecordTypeChangePreview)(nil),                                                         // 157: aster.workitem.v1.RecordTypeChangePreview
+	(*RecordTerminationInput)(nil),                                                          // 158: aster.workitem.v1.RecordTerminationInput
+	(*RecordLifecycleInput)(nil),                                                            // 159: aster.workitem.v1.RecordLifecycleInput
+	(*SprintSummary)(nil),                                                                   // 160: aster.workitem.v1.SprintSummary
+	(*SprintPage)(nil),                                                                      // 161: aster.workitem.v1.SprintPage
+	(*SprintScopeTotals)(nil),                                                               // 162: aster.workitem.v1.SprintScopeTotals
+	(*SprintReportItem)(nil),                                                                // 163: aster.workitem.v1.SprintReportItem
+	(*SprintReport)(nil),                                                                    // 164: aster.workitem.v1.SprintReport
+	(*MoveSprintItemsInput)(nil),                                                            // 165: aster.workitem.v1.MoveSprintItemsInput
+	(*MoveSprintItemsSkipped)(nil),                                                          // 166: aster.workitem.v1.MoveSprintItemsSkipped
+	(*MoveSprintItemsResult)(nil),                                                           // 167: aster.workitem.v1.MoveSprintItemsResult
+	(*UpdateRecordFieldGroupInput)(nil),                                                     // 168: aster.workitem.v1.UpdateRecordFieldGroupInput
+	(*RecordHistoryQueryInput)(nil),                                                         // 169: aster.workitem.v1.RecordHistoryQueryInput
+	(*RecordHistoryQueryEntry)(nil),                                                         // 170: aster.workitem.v1.RecordHistoryQueryEntry
+	(*RecordHistoryQueryPage)(nil),                                                          // 171: aster.workitem.v1.RecordHistoryQueryPage
+	(*CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue)(nil),                              // 172: aster.workitem.v1.CrossSpaceNodeSyncCatalogItem.TargetRolesItemValue
+	(*CrossSpaceNodeSyncDirection_GrantValue)(nil),                                          // 173: aster.workitem.v1.CrossSpaceNodeSyncDirection.GrantValue
+	(*CrossSpaceNodeSyncDirection_RuleValue)(nil),                                           // 174: aster.workitem.v1.CrossSpaceNodeSyncDirection.RuleValue
+	(*CrossSpaceFlowRule_SourceValue)(nil),                                                  // 175: aster.workitem.v1.CrossSpaceFlowRule.SourceValue
+	(*CrossSpaceFlowRule_TargetValue)(nil),                                                  // 176: aster.workitem.v1.CrossSpaceFlowRule.TargetValue
+	(*CrossSpaceFlowWorkflow_TransitionsItemValue)(nil),                                     // 177: aster.workitem.v1.CrossSpaceFlowWorkflow.TransitionsItemValue
+	(*CrossSpaceFlowDirection_GrantValue)(nil),                                              // 178: aster.workitem.v1.CrossSpaceFlowDirection.GrantValue
+	(*CrossSpaceFlowDirection_RuleValue)(nil),                                               // 179: aster.workitem.v1.CrossSpaceFlowDirection.RuleValue
+	nil, // 180: aster.workitem.v1.CrossSpaceSyncFieldMapping.OptionsEntry
+	(*CrossSpaceSyncField_OptionsItemValue)(nil),                                       // 181: aster.workitem.v1.CrossSpaceSyncField.OptionsItemValue
+	(*CrossSpaceSyncDirection_GrantValue)(nil),                                         // 182: aster.workitem.v1.CrossSpaceSyncDirection.GrantValue
+	(*CrossSpaceSyncDirection_RuleValue)(nil),                                          // 183: aster.workitem.v1.CrossSpaceSyncDirection.RuleValue
+	(*CrossSpaceSyncDirection_SourceWorkflowsItemValue)(nil),                           // 184: aster.workitem.v1.CrossSpaceSyncDirection.SourceWorkflowsItemValue
+	(*CrossSpaceCandidateScope_ByBusinessLineItemValue)(nil),                           // 185: aster.workitem.v1.CrossSpaceCandidateScope.ByBusinessLineItemValue
+	(*CrossSpaceCandidateScope_BySourceFieldItemValue)(nil),                            // 186: aster.workitem.v1.CrossSpaceCandidateScope.BySourceFieldItemValue
+	(*ProjectCrossSpaceFieldBindings_OptionsItemValue)(nil),                            // 187: aster.workitem.v1.ProjectCrossSpaceFieldBindings.OptionsItemValue
+	(*ProjectCrossSpaceFieldBindings_OptionsItemValue_SharedPathOptionsItemValue)(nil), // 188: aster.workitem.v1.ProjectCrossSpaceFieldBindings.OptionsItemValue.SharedPathOptionsItemValue
+	(*CrossSpaceCandidateField_OptionsItemValue)(nil),                                  // 189: aster.workitem.v1.CrossSpaceCandidateField.OptionsItemValue
+	(*MyWorkPage_ReasonsItemValue)(nil),                                                // 190: aster.workitem.v1.MyWorkPage.ReasonsItemValue
+	(*MyWorkPage_DueDatesItemValue)(nil),                                               // 191: aster.workitem.v1.MyWorkPage.DueDatesItemValue
+	(*MyWorkPage_ItemsItemValue)(nil),                                                  // 192: aster.workitem.v1.MyWorkPage.ItemsItemValue
+	nil,                                                                                // 193: aster.workitem.v1.RecordBatchTransitionItem.TransitionValuesEntry
+	nil,                                                                                // 194: aster.workitem.v1.RecordBatchInput.ValuesEntry
+	nil,                                                                                // 195: aster.workitem.v1.RecordBatchInput.TransitionValuesEntry
+	nil,                                                                                // 196: aster.workitem.v1.RecordBatchNodeActionItem.ValuesEntry
+	(*RecordBatchLifecyclePreview_ItemsItemValue)(nil),                                 // 197: aster.workitem.v1.RecordBatchLifecyclePreview.ItemsItemValue
+	(*WorkItemBatchLifecycleItem_RevisionValue)(nil),                                   // 198: aster.workitem.v1.WorkItemBatchLifecycleItem.RevisionValue
+	nil,                                 // 199: aster.workitem.v1.RaiseRecordReviewIssueInput.ValuesEntry
+	nil,                                 // 200: aster.workitem.v1.RecordNodeAction.ValuesEntry
+	(*RecordNodeFlow_Fields2Value)(nil), // 201: aster.workitem.v1.RecordNodeFlow.Fields2Value
+	(*RecordWorkflowMigrationOptions_RecordsItemValue)(nil),                       // 202: aster.workitem.v1.RecordWorkflowMigrationOptions.RecordsItemValue
+	(*RecordWorkflowMigrationOptions_GroupMappingsItemValue)(nil),                 // 203: aster.workitem.v1.RecordWorkflowMigrationOptions.GroupMappingsItemValue
+	(*RecordWorkflowMigrationOptions_RecordsItemValue_NodeMappingsItemValue)(nil), // 204: aster.workitem.v1.RecordWorkflowMigrationOptions.RecordsItemValue.NodeMappingsItemValue
+	(*RecordWorkflowMigrationOptions_RecordsItemValue_RoleMappingsItemValue)(nil), // 205: aster.workitem.v1.RecordWorkflowMigrationOptions.RecordsItemValue.RoleMappingsItemValue
+	(*RecordWorkflowMigrationCommit_Fields2Value)(nil),                            // 206: aster.workitem.v1.RecordWorkflowMigrationCommit.Fields2Value
+	(*RecordWorkflowMigrationResult_OutcomesItemValue)(nil),                       // 207: aster.workitem.v1.RecordWorkflowMigrationResult.OutcomesItemValue
+	(*RecordWorkflowMigrationPreview_ItemsItemValue)(nil),                         // 208: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue
+	(*RecordWorkflowMigrationPreview_ItemsItemValue_NodeChangesItemValue)(nil),    // 209: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue
+	(*RecordWorkflowMigrationPreview_ItemsItemValue_RoleChangesItemValue)(nil),    // 210: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.RoleChangesItemValue
+	(*ArchivedRecordPage_ItemsItemValue)(nil),                                     // 211: aster.workitem.v1.ArchivedRecordPage.ItemsItemValue
+	(*RecordRecycleBinEntry_RevisionValue)(nil),                                   // 212: aster.workitem.v1.RecordRecycleBinEntry.RevisionValue
+	nil, // 213: aster.workitem.v1.RecordHistoryEntry.DataEntry
+	(*RecordHistoryChange_PreviousOpinion)(nil), // 214: aster.workitem.v1.RecordHistoryChange.PreviousOpinion
+	(*RecordHistoryChange_Before)(nil),          // 215: aster.workitem.v1.RecordHistoryChange.Before
+	(*RecordHistoryChange_After)(nil),           // 216: aster.workitem.v1.RecordHistoryChange.After
+	nil,                                         // 217: aster.workitem.v1.AgentToolRequest.ParamsEntry
+	nil,                                         // 218: aster.workitem.v1.AgentToolResponse.ResultEntry
+	nil,                                         // 219: aster.workitem.v1.AgentToolProtocolError.DataEntry
+	nil,                                         // 220: aster.workitem.v1.RecordTypeChangeInput.ValuesEntry
+	nil,                                         // 221: aster.workitem.v1.RecordTypeChangeCommit.ValuesEntry
+	nil,                                         // 222: aster.workitem.v1.UpdateRecordFieldGroupInput.ExpectedEntry
+	nil,                                         // 223: aster.workitem.v1.UpdateRecordFieldGroupInput.GroupEntry
+	(*RecordHistoryQueryEntry_Fields2Value)(nil), // 224: aster.workitem.v1.RecordHistoryQueryEntry.Fields2Value
+	(*v11.Id)(nil),                                     // 225: aster.common.v1.Id
+	(*v1.ProjectRoleDefaultBinding)(nil),               // 226: aster.workitem.v1.ProjectRoleDefaultBinding
+	(*v11.Member)(nil),                                 // 227: aster.common.v1.Member
+	(*v12.ProjectCrossSpaceField)(nil),                 // 228: aster.common.v1.ProjectCrossSpaceField
+	(*v11.WorkItemId)(nil),                             // 229: aster.common.v1.WorkItemId
+	(*v11.RecordStatus)(nil),                           // 230: aster.common.v1.RecordStatus
+	(*v1.RecordQueryInput)(nil),                        // 231: aster.workitem.v1.RecordQueryInput
+	(*v1.WorkItemBatchItem)(nil),                       // 232: aster.workitem.v1.WorkItemBatchItem
+	(*v11.Schedule)(nil),                               // 233: aster.common.v1.Schedule
+	(*v1.FileSignedRequest)(nil),                       // 234: aster.workitem.v1.FileSignedRequest
+	(*v1.WorkItemSnapshot)(nil),                        // 235: aster.workitem.v1.WorkItemSnapshot
+	(*v1.RecordReviewIssue)(nil),                       // 236: aster.workitem.v1.RecordReviewIssue
+	(*v12.RecordNodeFlowSnapshot)(nil),                 // 237: aster.common.v1.RecordNodeFlowSnapshot
+	(*v11.Project)(nil),                                // 238: aster.common.v1.Project
+	(*v12.ProjectDefinition)(nil),                      // 239: aster.common.v1.ProjectDefinition
+	(*v12.ProjectRole)(nil),                            // 240: aster.common.v1.ProjectRole
+	(*v12.RecordType)(nil),                             // 241: aster.common.v1.RecordType
+	(*v12.ProjectModule)(nil),                          // 242: aster.common.v1.ProjectModule
+	(*v11.Relation)(nil),                               // 243: aster.common.v1.Relation
+	(*v11.WorkflowStatus)(nil),                         // 244: aster.common.v1.WorkflowStatus
+	(*v12.ConfigurationIssue)(nil),                     // 245: aster.common.v1.ConfigurationIssue
+	(*v11.NullableFieldValue)(nil),                     // 246: aster.common.v1.NullableFieldValue
+	(*v11.WorkItemRevision)(nil),                       // 247: aster.common.v1.WorkItemRevision
+	(*v12.RecordWorkflowMigrationNodeDisposition)(nil), // 248: aster.common.v1.RecordWorkflowMigrationNodeDisposition
+	(*structpb.Value)(nil),                             // 249: google.protobuf.Value
+	(structpb.NullValue)(0),                            // 250: google.protobuf.NullValue
+	(*v11.FieldValue)(nil),                             // 251: aster.common.v1.FieldValue
 }
 var file_business_workitem_v1_models_proto_depIdxs = []int32{
 	0,   // 0: aster.workitem.v1.CrossSpaceSyncDirectionId.value:type_name -> aster.workitem.v1.CrossSpaceSyncDirectionId.ValueKind
-	25,  // 1: aster.workitem.v1.CrossSpaceNodeSyncGrantInput.nodes:type_name -> aster.workitem.v1.CrossSpaceNodeSyncGrantItem
-	27,  // 2: aster.workitem.v1.CrossSpaceNodeSyncRule.source:type_name -> aster.workitem.v1.CrossSpaceNodeSyncNodeRef
-	27,  // 3: aster.workitem.v1.CrossSpaceNodeSyncRule.target:type_name -> aster.workitem.v1.CrossSpaceNodeSyncNodeRef
+	45,  // 1: aster.workitem.v1.CrossSpaceNodeSyncGrantInput.nodes:type_name -> aster.workitem.v1.CrossSpaceNodeSyncGrantItem
+	47,  // 2: aster.workitem.v1.CrossSpaceNodeSyncRule.source:type_name -> aster.workitem.v1.CrossSpaceNodeSyncNodeRef
+	47,  // 3: aster.workitem.v1.CrossSpaceNodeSyncRule.target:type_name -> aster.workitem.v1.CrossSpaceNodeSyncNodeRef
 	1,   // 4: aster.workitem.v1.CrossSpaceNodeSyncRule.mode:type_name -> aster.workitem.v1.CrossSpaceNodeSyncRule.ModeKind
-	28,  // 5: aster.workitem.v1.CrossSpaceNodeSyncRulesInput.rules:type_name -> aster.workitem.v1.CrossSpaceNodeSyncRule
+	48,  // 5: aster.workitem.v1.CrossSpaceNodeSyncRulesInput.rules:type_name -> aster.workitem.v1.CrossSpaceNodeSyncRule
 	2,   // 6: aster.workitem.v1.CrossSpaceNodeSyncCatalogItem.assigneeMode:type_name -> aster.workitem.v1.CrossSpaceNodeSyncCatalogItem.AssigneeModeKind
-	95,  // 7: aster.workitem.v1.CrossSpaceNodeSyncCatalogItem.targetRoles:type_name -> aster.workitem.v1.CrossSpaceNodeSyncCatalogItem.TargetRolesItemValue
-	24,  // 8: aster.workitem.v1.CrossSpaceNodeSyncDirection.direction:type_name -> aster.workitem.v1.CrossSpaceSyncDirectionId
-	96,  // 9: aster.workitem.v1.CrossSpaceNodeSyncDirection.grant:type_name -> aster.workitem.v1.CrossSpaceNodeSyncDirection.GrantValue
-	97,  // 10: aster.workitem.v1.CrossSpaceNodeSyncDirection.rule:type_name -> aster.workitem.v1.CrossSpaceNodeSyncDirection.RuleValue
-	30,  // 11: aster.workitem.v1.CrossSpaceNodeSyncDirection.sourceNodes:type_name -> aster.workitem.v1.CrossSpaceNodeSyncCatalogItem
-	30,  // 12: aster.workitem.v1.CrossSpaceNodeSyncDirection.targetNodes:type_name -> aster.workitem.v1.CrossSpaceNodeSyncCatalogItem
-	136, // 13: aster.workitem.v1.CrossSpaceFlowGrantInput.workflowIds:type_name -> aster.common.v1.Id
-	34,  // 14: aster.workitem.v1.CrossSpaceFlowRulesInput.rules:type_name -> aster.workitem.v1.CrossSpaceFlowRule
+	172, // 7: aster.workitem.v1.CrossSpaceNodeSyncCatalogItem.targetRoles:type_name -> aster.workitem.v1.CrossSpaceNodeSyncCatalogItem.TargetRolesItemValue
+	44,  // 8: aster.workitem.v1.CrossSpaceNodeSyncDirection.direction:type_name -> aster.workitem.v1.CrossSpaceSyncDirectionId
+	173, // 9: aster.workitem.v1.CrossSpaceNodeSyncDirection.grant:type_name -> aster.workitem.v1.CrossSpaceNodeSyncDirection.GrantValue
+	174, // 10: aster.workitem.v1.CrossSpaceNodeSyncDirection.rule:type_name -> aster.workitem.v1.CrossSpaceNodeSyncDirection.RuleValue
+	50,  // 11: aster.workitem.v1.CrossSpaceNodeSyncDirection.sourceNodes:type_name -> aster.workitem.v1.CrossSpaceNodeSyncCatalogItem
+	50,  // 12: aster.workitem.v1.CrossSpaceNodeSyncDirection.targetNodes:type_name -> aster.workitem.v1.CrossSpaceNodeSyncCatalogItem
+	225, // 13: aster.workitem.v1.CrossSpaceFlowGrantInput.workflowIds:type_name -> aster.common.v1.Id
+	54,  // 14: aster.workitem.v1.CrossSpaceFlowRulesInput.rules:type_name -> aster.workitem.v1.CrossSpaceFlowRule
 	3,   // 15: aster.workitem.v1.CrossSpaceFlowRule.mode:type_name -> aster.workitem.v1.CrossSpaceFlowRule.ModeKind
-	98,  // 16: aster.workitem.v1.CrossSpaceFlowRule.source:type_name -> aster.workitem.v1.CrossSpaceFlowRule.SourceValue
-	99,  // 17: aster.workitem.v1.CrossSpaceFlowRule.target:type_name -> aster.workitem.v1.CrossSpaceFlowRule.TargetValue
-	35,  // 18: aster.workitem.v1.CrossSpaceFlowWorkflow.statuses:type_name -> aster.workitem.v1.CrossSpaceFlowChoice
-	35,  // 19: aster.workitem.v1.CrossSpaceFlowWorkflow.nodes:type_name -> aster.workitem.v1.CrossSpaceFlowChoice
-	100, // 20: aster.workitem.v1.CrossSpaceFlowWorkflow.transitions:type_name -> aster.workitem.v1.CrossSpaceFlowWorkflow.TransitionsItemValue
-	24,  // 21: aster.workitem.v1.CrossSpaceFlowDirection.direction:type_name -> aster.workitem.v1.CrossSpaceSyncDirectionId
-	101, // 22: aster.workitem.v1.CrossSpaceFlowDirection.grant:type_name -> aster.workitem.v1.CrossSpaceFlowDirection.GrantValue
-	102, // 23: aster.workitem.v1.CrossSpaceFlowDirection.rule:type_name -> aster.workitem.v1.CrossSpaceFlowDirection.RuleValue
-	36,  // 24: aster.workitem.v1.CrossSpaceFlowDirection.sourceWorkflows:type_name -> aster.workitem.v1.CrossSpaceFlowWorkflow
-	36,  // 25: aster.workitem.v1.CrossSpaceFlowDirection.targetWorkflows:type_name -> aster.workitem.v1.CrossSpaceFlowWorkflow
-	36,  // 26: aster.workitem.v1.CrossSpaceFlowDirection.prerequisiteTargetWorkflows:type_name -> aster.workitem.v1.CrossSpaceFlowWorkflow
+	175, // 16: aster.workitem.v1.CrossSpaceFlowRule.source:type_name -> aster.workitem.v1.CrossSpaceFlowRule.SourceValue
+	176, // 17: aster.workitem.v1.CrossSpaceFlowRule.target:type_name -> aster.workitem.v1.CrossSpaceFlowRule.TargetValue
+	55,  // 18: aster.workitem.v1.CrossSpaceFlowWorkflow.statuses:type_name -> aster.workitem.v1.CrossSpaceFlowChoice
+	55,  // 19: aster.workitem.v1.CrossSpaceFlowWorkflow.nodes:type_name -> aster.workitem.v1.CrossSpaceFlowChoice
+	177, // 20: aster.workitem.v1.CrossSpaceFlowWorkflow.transitions:type_name -> aster.workitem.v1.CrossSpaceFlowWorkflow.TransitionsItemValue
+	44,  // 21: aster.workitem.v1.CrossSpaceFlowDirection.direction:type_name -> aster.workitem.v1.CrossSpaceSyncDirectionId
+	178, // 22: aster.workitem.v1.CrossSpaceFlowDirection.grant:type_name -> aster.workitem.v1.CrossSpaceFlowDirection.GrantValue
+	179, // 23: aster.workitem.v1.CrossSpaceFlowDirection.rule:type_name -> aster.workitem.v1.CrossSpaceFlowDirection.RuleValue
+	56,  // 24: aster.workitem.v1.CrossSpaceFlowDirection.sourceWorkflows:type_name -> aster.workitem.v1.CrossSpaceFlowWorkflow
+	56,  // 25: aster.workitem.v1.CrossSpaceFlowDirection.targetWorkflows:type_name -> aster.workitem.v1.CrossSpaceFlowWorkflow
+	56,  // 26: aster.workitem.v1.CrossSpaceFlowDirection.prerequisiteTargetWorkflows:type_name -> aster.workitem.v1.CrossSpaceFlowWorkflow
 	5,   // 27: aster.workitem.v1.CrossSpaceSyncRun.kind:type_name -> aster.workitem.v1.CrossSpaceSyncRun.KindKind
 	6,   // 28: aster.workitem.v1.CrossSpaceSyncRun.status:type_name -> aster.workitem.v1.CrossSpaceSyncRun.StatusKind
-	136, // 29: aster.workitem.v1.CrossSpaceSyncGrantInput.workflowIds:type_name -> aster.common.v1.Id
-	136, // 30: aster.workitem.v1.CrossSpaceSyncGrantInput.fieldIds:type_name -> aster.common.v1.Id
-	41,  // 31: aster.workitem.v1.CrossSpaceSyncRuleInput.mappings:type_name -> aster.workitem.v1.CrossSpaceSyncFieldMapping
-	103, // 32: aster.workitem.v1.CrossSpaceSyncFieldMapping.options:type_name -> aster.workitem.v1.CrossSpaceSyncFieldMapping.OptionsEntry
-	104, // 33: aster.workitem.v1.CrossSpaceSyncField.options:type_name -> aster.workitem.v1.CrossSpaceSyncField.OptionsItemValue
-	24,  // 34: aster.workitem.v1.CrossSpaceSyncDirection.direction:type_name -> aster.workitem.v1.CrossSpaceSyncDirectionId
-	105, // 35: aster.workitem.v1.CrossSpaceSyncDirection.grant:type_name -> aster.workitem.v1.CrossSpaceSyncDirection.GrantValue
-	106, // 36: aster.workitem.v1.CrossSpaceSyncDirection.rule:type_name -> aster.workitem.v1.CrossSpaceSyncDirection.RuleValue
-	42,  // 37: aster.workitem.v1.CrossSpaceSyncDirection.sourceFields:type_name -> aster.workitem.v1.CrossSpaceSyncField
-	107, // 38: aster.workitem.v1.CrossSpaceSyncDirection.sourceWorkflows:type_name -> aster.workitem.v1.CrossSpaceSyncDirection.SourceWorkflowsItemValue
-	42,  // 39: aster.workitem.v1.CrossSpaceSyncDirection.targetFields:type_name -> aster.workitem.v1.CrossSpaceSyncField
-	136, // 40: aster.workitem.v1.ProjectRoleDefaultBindings.keys:type_name -> aster.common.v1.Id
-	137, // 41: aster.workitem.v1.ProjectRoleDefaultBindings.bindings:type_name -> aster.workitem.v1.ProjectRoleDefaultBinding
-	138, // 42: aster.workitem.v1.ProjectRoleDefaultBindings.candidates:type_name -> aster.common.v1.Member
-	46,  // 43: aster.workitem.v1.ProjectCrossSpaceFieldBinding.candidateScope:type_name -> aster.workitem.v1.CrossSpaceCandidateScope
-	136, // 44: aster.workitem.v1.CrossSpaceCandidateScope.excludeStatuses:type_name -> aster.common.v1.Id
-	48,  // 45: aster.workitem.v1.CrossSpaceCandidateScope.fieldConditions:type_name -> aster.workitem.v1.CrossSpaceCandidateFieldCondition
-	47,  // 46: aster.workitem.v1.CrossSpaceCandidateScope.sharedPath:type_name -> aster.workitem.v1.CrossSpaceCandidateSharedPath
-	108, // 47: aster.workitem.v1.CrossSpaceCandidateScope.byBusinessLine:type_name -> aster.workitem.v1.CrossSpaceCandidateScope.ByBusinessLineItemValue
-	109, // 48: aster.workitem.v1.CrossSpaceCandidateScope.bySourceField:type_name -> aster.workitem.v1.CrossSpaceCandidateScope.BySourceFieldItemValue
+	225, // 29: aster.workitem.v1.CrossSpaceSyncGrantInput.workflowIds:type_name -> aster.common.v1.Id
+	225, // 30: aster.workitem.v1.CrossSpaceSyncGrantInput.fieldIds:type_name -> aster.common.v1.Id
+	61,  // 31: aster.workitem.v1.CrossSpaceSyncRuleInput.mappings:type_name -> aster.workitem.v1.CrossSpaceSyncFieldMapping
+	180, // 32: aster.workitem.v1.CrossSpaceSyncFieldMapping.options:type_name -> aster.workitem.v1.CrossSpaceSyncFieldMapping.OptionsEntry
+	181, // 33: aster.workitem.v1.CrossSpaceSyncField.options:type_name -> aster.workitem.v1.CrossSpaceSyncField.OptionsItemValue
+	44,  // 34: aster.workitem.v1.CrossSpaceSyncDirection.direction:type_name -> aster.workitem.v1.CrossSpaceSyncDirectionId
+	182, // 35: aster.workitem.v1.CrossSpaceSyncDirection.grant:type_name -> aster.workitem.v1.CrossSpaceSyncDirection.GrantValue
+	183, // 36: aster.workitem.v1.CrossSpaceSyncDirection.rule:type_name -> aster.workitem.v1.CrossSpaceSyncDirection.RuleValue
+	62,  // 37: aster.workitem.v1.CrossSpaceSyncDirection.sourceFields:type_name -> aster.workitem.v1.CrossSpaceSyncField
+	184, // 38: aster.workitem.v1.CrossSpaceSyncDirection.sourceWorkflows:type_name -> aster.workitem.v1.CrossSpaceSyncDirection.SourceWorkflowsItemValue
+	62,  // 39: aster.workitem.v1.CrossSpaceSyncDirection.targetFields:type_name -> aster.workitem.v1.CrossSpaceSyncField
+	225, // 40: aster.workitem.v1.ProjectRoleDefaultBindings.keys:type_name -> aster.common.v1.Id
+	226, // 41: aster.workitem.v1.ProjectRoleDefaultBindings.bindings:type_name -> aster.workitem.v1.ProjectRoleDefaultBinding
+	227, // 42: aster.workitem.v1.ProjectRoleDefaultBindings.candidates:type_name -> aster.common.v1.Member
+	66,  // 43: aster.workitem.v1.ProjectCrossSpaceFieldBinding.candidateScope:type_name -> aster.workitem.v1.CrossSpaceCandidateScope
+	225, // 44: aster.workitem.v1.CrossSpaceCandidateScope.excludeStatuses:type_name -> aster.common.v1.Id
+	68,  // 45: aster.workitem.v1.CrossSpaceCandidateScope.fieldConditions:type_name -> aster.workitem.v1.CrossSpaceCandidateFieldCondition
+	67,  // 46: aster.workitem.v1.CrossSpaceCandidateScope.sharedPath:type_name -> aster.workitem.v1.CrossSpaceCandidateSharedPath
+	185, // 47: aster.workitem.v1.CrossSpaceCandidateScope.byBusinessLine:type_name -> aster.workitem.v1.CrossSpaceCandidateScope.ByBusinessLineItemValue
+	186, // 48: aster.workitem.v1.CrossSpaceCandidateScope.bySourceField:type_name -> aster.workitem.v1.CrossSpaceCandidateScope.BySourceFieldItemValue
 	7,   // 49: aster.workitem.v1.CrossSpaceCandidateFieldCondition.kind:type_name -> aster.workitem.v1.CrossSpaceCandidateFieldCondition.KindKind
 	8,   // 50: aster.workitem.v1.CrossSpaceCandidateFieldCondition.operator:type_name -> aster.workitem.v1.CrossSpaceCandidateFieldCondition.OperatorKind
-	139, // 51: aster.workitem.v1.ProjectCrossSpaceFieldBindings.fields:type_name -> aster.common.v1.ProjectCrossSpaceField
-	45,  // 52: aster.workitem.v1.ProjectCrossSpaceFieldBindings.bindings:type_name -> aster.workitem.v1.ProjectCrossSpaceFieldBinding
-	110, // 53: aster.workitem.v1.ProjectCrossSpaceFieldBindings.options:type_name -> aster.workitem.v1.ProjectCrossSpaceFieldBindings.OptionsItemValue
+	228, // 51: aster.workitem.v1.ProjectCrossSpaceFieldBindings.fields:type_name -> aster.common.v1.ProjectCrossSpaceField
+	65,  // 52: aster.workitem.v1.ProjectCrossSpaceFieldBindings.bindings:type_name -> aster.workitem.v1.ProjectCrossSpaceFieldBinding
+	187, // 53: aster.workitem.v1.ProjectCrossSpaceFieldBindings.options:type_name -> aster.workitem.v1.ProjectCrossSpaceFieldBindings.OptionsItemValue
 	9,   // 54: aster.workitem.v1.CrossSpaceCandidateField.kind:type_name -> aster.workitem.v1.CrossSpaceCandidateField.KindKind
-	112, // 55: aster.workitem.v1.CrossSpaceCandidateField.options:type_name -> aster.workitem.v1.CrossSpaceCandidateField.OptionsItemValue
-	113, // 56: aster.workitem.v1.MyWorkPage.items:type_name -> aster.workitem.v1.MyWorkPage.ItemsItemValue
-	53,  // 57: aster.workitem.v1.RecordBatchTransitionInput.items:type_name -> aster.workitem.v1.RecordBatchTransitionItem
-	140, // 58: aster.workitem.v1.RecordBatchTransitionItem.status:type_name -> aster.common.v1.RecordStatus
-	114, // 59: aster.workitem.v1.RecordBatchTransitionItem.transitionValues:type_name -> aster.workitem.v1.RecordBatchTransitionItem.TransitionValuesEntry
-	55,  // 60: aster.workitem.v1.RecordBatchNodeActionInput.items:type_name -> aster.workitem.v1.RecordBatchNodeActionItem
-	10,  // 61: aster.workitem.v1.RecordBatchNodeActionItem.action:type_name -> aster.workitem.v1.RecordBatchNodeActionItem.ActionKind
-	115, // 62: aster.workitem.v1.RecordBatchNodeActionItem.values:type_name -> aster.workitem.v1.RecordBatchNodeActionItem.ValuesEntry
-	11,  // 63: aster.workitem.v1.RecordBatchLifecycleInput.action:type_name -> aster.workitem.v1.RecordBatchLifecycleInput.ActionKind
-	141, // 64: aster.workitem.v1.RecordBatchLifecycleInput.items:type_name -> aster.workitem.v1.WorkItemBatchItem
-	12,  // 65: aster.workitem.v1.RecordBatchLifecyclePreview.action:type_name -> aster.workitem.v1.RecordBatchLifecyclePreview.ActionKind
-	116, // 66: aster.workitem.v1.RecordBatchLifecyclePreview.items:type_name -> aster.workitem.v1.RecordBatchLifecyclePreview.ItemsItemValue
-	142, // 67: aster.workitem.v1.RecordBatchLifecyclePreview.executionOrder:type_name -> aster.common.v1.WorkItemId
-	13,  // 68: aster.workitem.v1.RecordBatchLifecycleResult.action:type_name -> aster.workitem.v1.RecordBatchLifecycleResult.ActionKind
-	60,  // 69: aster.workitem.v1.RecordBatchLifecycleResult.items:type_name -> aster.workitem.v1.WorkItemBatchLifecycleItem
-	117, // 70: aster.workitem.v1.WorkItemBatchLifecycleItem.revision:type_name -> aster.workitem.v1.WorkItemBatchLifecycleItem.RevisionValue
-	118, // 71: aster.workitem.v1.RaiseRecordReviewIssueInput.values:type_name -> aster.workitem.v1.RaiseRecordReviewIssueInput.ValuesEntry
-	136, // 72: aster.workitem.v1.RaiseRecordReviewIssueInput.assigneeIds:type_name -> aster.common.v1.Id
-	143, // 73: aster.workitem.v1.RaisedRecordReviewIssue.issue:type_name -> aster.workitem.v1.RecordReviewIssue
-	14,  // 74: aster.workitem.v1.RecordNodeAction.action:type_name -> aster.workitem.v1.RecordNodeAction.ActionKind
-	119, // 75: aster.workitem.v1.RecordNodeAction.values:type_name -> aster.workitem.v1.RecordNodeAction.ValuesEntry
-	144, // 76: aster.workitem.v1.RecordNodeFlow.recordNodeFlowSnapshot:type_name -> aster.common.v1.RecordNodeFlowSnapshot
-	120, // 77: aster.workitem.v1.RecordNodeFlow.fields2:type_name -> aster.workitem.v1.RecordNodeFlow.Fields2Value
-	121, // 78: aster.workitem.v1.RecordWorkflowMigrationOptions.records:type_name -> aster.workitem.v1.RecordWorkflowMigrationOptions.RecordsItemValue
-	122, // 79: aster.workitem.v1.RecordWorkflowMigrationOptions.groupMappings:type_name -> aster.workitem.v1.RecordWorkflowMigrationOptions.GroupMappingsItemValue
-	67,  // 80: aster.workitem.v1.RecordWorkflowMigrationInput.recordWorkflowMigrationOptions:type_name -> aster.workitem.v1.RecordWorkflowMigrationOptions
-	67,  // 81: aster.workitem.v1.RecordWorkflowMigrationCommit.recordWorkflowMigrationOptions:type_name -> aster.workitem.v1.RecordWorkflowMigrationOptions
-	125, // 82: aster.workitem.v1.RecordWorkflowMigrationCommit.fields2:type_name -> aster.workitem.v1.RecordWorkflowMigrationCommit.Fields2Value
-	16,  // 83: aster.workitem.v1.RecordWorkflowMigrationGroup.kind:type_name -> aster.workitem.v1.RecordWorkflowMigrationGroup.KindKind
-	142, // 84: aster.workitem.v1.RecordWorkflowMigrationGroup.recordIds:type_name -> aster.common.v1.WorkItemId
-	70,  // 85: aster.workitem.v1.RecordWorkflowMigrationGroup.targets:type_name -> aster.workitem.v1.RecordWorkflowMigrationOption
-	145, // 86: aster.workitem.v1.RecordWorkflowMigrationResult.items:type_name -> aster.workitem.v1.WorkItemSnapshot
-	126, // 87: aster.workitem.v1.RecordWorkflowMigrationResult.outcomes:type_name -> aster.workitem.v1.RecordWorkflowMigrationResult.OutcomesItemValue
-	72,  // 88: aster.workitem.v1.RecordWorkflowMigrationPreview.groups:type_name -> aster.workitem.v1.RecordWorkflowMigrationGroup
-	127, // 89: aster.workitem.v1.RecordWorkflowMigrationPreview.items:type_name -> aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue
-	130, // 90: aster.workitem.v1.ArchivedRecordPage.items:type_name -> aster.workitem.v1.ArchivedRecordPage.ItemsItemValue
-	77,  // 91: aster.workitem.v1.RecordRecycleBinPage.items:type_name -> aster.workitem.v1.RecordRecycleBinEntry
-	131, // 92: aster.workitem.v1.RecordRecycleBinEntry.revision:type_name -> aster.workitem.v1.RecordRecycleBinEntry.RevisionValue
-	136, // 93: aster.workitem.v1.RecordCommentMentionMemberIds.value:type_name -> aster.common.v1.Id
-	80,  // 94: aster.workitem.v1.CreateRecordCommentInput.mentionMemberIds:type_name -> aster.workitem.v1.RecordCommentMentionMemberIds
-	80,  // 95: aster.workitem.v1.UpdateRecordCommentInput.mentionMemberIds:type_name -> aster.workitem.v1.RecordCommentMentionMemberIds
-	83,  // 96: aster.workitem.v1.RecordFollowerPage.items:type_name -> aster.workitem.v1.RecordFollower
-	85,  // 97: aster.workitem.v1.FollowedRecordPage.items:type_name -> aster.workitem.v1.FollowedRecord
-	80,  // 98: aster.workitem.v1.RecordComment.mentionMemberIds:type_name -> aster.workitem.v1.RecordCommentMentionMemberIds
-	87,  // 99: aster.workitem.v1.RecordCommentPage.items:type_name -> aster.workitem.v1.RecordComment
-	90,  // 100: aster.workitem.v1.RecordHistoryPage.items:type_name -> aster.workitem.v1.RecordHistoryEntry
-	91,  // 101: aster.workitem.v1.RecordHistoryEntry.actor:type_name -> aster.workitem.v1.RecordHistoryActor
-	132, // 102: aster.workitem.v1.RecordHistoryEntry.data:type_name -> aster.workitem.v1.RecordHistoryEntry.DataEntry
-	92,  // 103: aster.workitem.v1.RecordHistoryEntry.changes:type_name -> aster.workitem.v1.RecordHistoryChange
-	22,  // 104: aster.workitem.v1.RecordHistoryActor.kind:type_name -> aster.workitem.v1.RecordHistoryActor.KindKind
-	23,  // 105: aster.workitem.v1.RecordHistoryChange.field:type_name -> aster.workitem.v1.RecordHistoryChange.FieldKind
-	134, // 106: aster.workitem.v1.RecordHistoryChange.before:type_name -> aster.workitem.v1.RecordHistoryChange.Before
-	135, // 107: aster.workitem.v1.RecordHistoryChange.after:type_name -> aster.workitem.v1.RecordHistoryChange.After
-	146, // 108: aster.workitem.v1.Workspace.project:type_name -> aster.common.v1.Project
-	147, // 109: aster.workitem.v1.Workspace.definition:type_name -> aster.common.v1.ProjectDefinition
-	148, // 110: aster.workitem.v1.Workspace.role:type_name -> aster.common.v1.ProjectRole
-	149, // 111: aster.workitem.v1.Workspace.types:type_name -> aster.common.v1.RecordType
-	150, // 112: aster.workitem.v1.Workspace.modules:type_name -> aster.common.v1.ProjectModule
-	151, // 113: aster.workitem.v1.Workspace.relations:type_name -> aster.common.v1.Relation
-	25,  // 114: aster.workitem.v1.CrossSpaceNodeSyncDirection.GrantValue.nodes:type_name -> aster.workitem.v1.CrossSpaceNodeSyncGrantItem
-	28,  // 115: aster.workitem.v1.CrossSpaceNodeSyncDirection.RuleValue.rules:type_name -> aster.workitem.v1.CrossSpaceNodeSyncRule
-	4,   // 116: aster.workitem.v1.CrossSpaceFlowRule.SourceValue.kind:type_name -> aster.workitem.v1.CrossSpaceFlowRule.SourceValue.KindKind
-	136, // 117: aster.workitem.v1.CrossSpaceFlowDirection.GrantValue.workflowIds:type_name -> aster.common.v1.Id
-	34,  // 118: aster.workitem.v1.CrossSpaceFlowDirection.RuleValue.rules:type_name -> aster.workitem.v1.CrossSpaceFlowRule
-	136, // 119: aster.workitem.v1.CrossSpaceSyncFieldMapping.OptionsEntry.value:type_name -> aster.common.v1.Id
-	136, // 120: aster.workitem.v1.CrossSpaceSyncDirection.GrantValue.workflowIds:type_name -> aster.common.v1.Id
-	42,  // 121: aster.workitem.v1.CrossSpaceSyncDirection.GrantValue.fields:type_name -> aster.workitem.v1.CrossSpaceSyncField
-	41,  // 122: aster.workitem.v1.CrossSpaceSyncDirection.RuleValue.mappings:type_name -> aster.workitem.v1.CrossSpaceSyncFieldMapping
-	136, // 123: aster.workitem.v1.CrossSpaceCandidateScope.ByBusinessLineItemValue.excludeStatuses:type_name -> aster.common.v1.Id
-	48,  // 124: aster.workitem.v1.CrossSpaceCandidateScope.ByBusinessLineItemValue.fieldConditions:type_name -> aster.workitem.v1.CrossSpaceCandidateFieldCondition
-	48,  // 125: aster.workitem.v1.CrossSpaceCandidateScope.BySourceFieldItemValue.when:type_name -> aster.workitem.v1.CrossSpaceCandidateFieldCondition
-	136, // 126: aster.workitem.v1.CrossSpaceCandidateScope.BySourceFieldItemValue.excludeStatuses:type_name -> aster.common.v1.Id
-	48,  // 127: aster.workitem.v1.CrossSpaceCandidateScope.BySourceFieldItemValue.fieldConditions:type_name -> aster.workitem.v1.CrossSpaceCandidateFieldCondition
-	50,  // 128: aster.workitem.v1.ProjectCrossSpaceFieldBindings.OptionsItemValue.candidateFields:type_name -> aster.workitem.v1.CrossSpaceCandidateField
-	50,  // 129: aster.workitem.v1.ProjectCrossSpaceFieldBindings.OptionsItemValue.sourceCandidateFields:type_name -> aster.workitem.v1.CrossSpaceCandidateField
-	111, // 130: aster.workitem.v1.ProjectCrossSpaceFieldBindings.OptionsItemValue.sharedPathOptions:type_name -> aster.workitem.v1.ProjectCrossSpaceFieldBindings.OptionsItemValue.SharedPathOptionsItemValue
-	146, // 131: aster.workitem.v1.MyWorkPage.ItemsItemValue.project:type_name -> aster.common.v1.Project
-	145, // 132: aster.workitem.v1.MyWorkPage.ItemsItemValue.record:type_name -> aster.workitem.v1.WorkItemSnapshot
-	152, // 133: aster.workitem.v1.RecordBatchTransitionItem.TransitionValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
-	152, // 134: aster.workitem.v1.RecordBatchNodeActionItem.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
-	153, // 135: aster.workitem.v1.WorkItemBatchLifecycleItem.RevisionValue.workItemRevision:type_name -> aster.common.v1.WorkItemRevision
-	152, // 136: aster.workitem.v1.RaiseRecordReviewIssueInput.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
-	152, // 137: aster.workitem.v1.RecordNodeAction.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
-	15,  // 138: aster.workitem.v1.RecordNodeFlow.Fields2Value.submissionProfile:type_name -> aster.workitem.v1.RecordNodeFlow.Fields2Value.SubmissionProfileKind
-	123, // 139: aster.workitem.v1.RecordWorkflowMigrationOptions.RecordsItemValue.nodeMappings:type_name -> aster.workitem.v1.RecordWorkflowMigrationOptions.RecordsItemValue.NodeMappingsItemValue
-	136, // 140: aster.workitem.v1.RecordWorkflowMigrationOptions.RecordsItemValue.completeNodeIds:type_name -> aster.common.v1.Id
-	124, // 141: aster.workitem.v1.RecordWorkflowMigrationOptions.RecordsItemValue.roleMappings:type_name -> aster.workitem.v1.RecordWorkflowMigrationOptions.RecordsItemValue.RoleMappingsItemValue
-	17,  // 142: aster.workitem.v1.RecordWorkflowMigrationResult.OutcomesItemValue.status:type_name -> aster.workitem.v1.RecordWorkflowMigrationResult.OutcomesItemValue.StatusKind
-	154, // 143: aster.workitem.v1.RecordWorkflowMigrationResult.OutcomesItemValue.issues:type_name -> aster.common.v1.ConfigurationIssue
-	70,  // 144: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.availableWorkflows:type_name -> aster.workitem.v1.RecordWorkflowMigrationOption
-	155, // 145: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.availableStatuses:type_name -> aster.common.v1.WorkflowStatus
-	70,  // 146: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.availableRoles:type_name -> aster.workitem.v1.RecordWorkflowMigrationOption
-	70,  // 147: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.sourceNodes:type_name -> aster.workitem.v1.RecordWorkflowMigrationOption
-	70,  // 148: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.targetNodes:type_name -> aster.workitem.v1.RecordWorkflowMigrationOption
-	18,  // 149: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.action:type_name -> aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.ActionKind
-	128, // 150: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.nodeChanges:type_name -> aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue
-	129, // 151: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.roleChanges:type_name -> aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.RoleChangesItemValue
-	154, // 152: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.issues:type_name -> aster.common.v1.ConfigurationIssue
-	19,  // 153: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue.sourceState:type_name -> aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue.SourceStateKind
-	20,  // 154: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue.state:type_name -> aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue.StateKind
-	21,  // 155: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue.action:type_name -> aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue.ActionKind
-	156, // 156: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue.disposition:type_name -> aster.common.v1.RecordWorkflowMigrationNodeDisposition
-	145, // 157: aster.workitem.v1.ArchivedRecordPage.ItemsItemValue.workItemSnapshot:type_name -> aster.workitem.v1.WorkItemSnapshot
-	153, // 158: aster.workitem.v1.RecordRecycleBinEntry.RevisionValue.workItemRevision:type_name -> aster.common.v1.WorkItemRevision
-	157, // 159: aster.workitem.v1.RecordHistoryEntry.DataEntry.value:type_name -> google.protobuf.Value
-	93,  // 160: aster.workitem.v1.RecordHistoryChange.PreviousOpinion.opinion:type_name -> aster.workitem.v1.RecordHistoryReviewOpinion
-	158, // 161: aster.workitem.v1.RecordHistoryChange.PreviousOpinion.null:type_name -> google.protobuf.NullValue
-	133, // 162: aster.workitem.v1.RecordHistoryChange.Before.review:type_name -> aster.workitem.v1.RecordHistoryChange.PreviousOpinion
-	152, // 163: aster.workitem.v1.RecordHistoryChange.Before.value:type_name -> aster.common.v1.NullableFieldValue
-	93,  // 164: aster.workitem.v1.RecordHistoryChange.After.review:type_name -> aster.workitem.v1.RecordHistoryReviewOpinion
-	152, // 165: aster.workitem.v1.RecordHistoryChange.After.value:type_name -> aster.common.v1.NullableFieldValue
-	166, // [166:166] is the sub-list for method output_type
-	166, // [166:166] is the sub-list for method input_type
-	166, // [166:166] is the sub-list for extension type_name
-	166, // [166:166] is the sub-list for extension extendee
-	0,   // [0:166] is the sub-list for field type_name
+	189, // 55: aster.workitem.v1.CrossSpaceCandidateField.options:type_name -> aster.workitem.v1.CrossSpaceCandidateField.OptionsItemValue
+	192, // 56: aster.workitem.v1.MyWorkPage.items:type_name -> aster.workitem.v1.MyWorkPage.ItemsItemValue
+	191, // 57: aster.workitem.v1.MyWorkPage.dueDates:type_name -> aster.workitem.v1.MyWorkPage.DueDatesItemValue
+	75,  // 58: aster.workitem.v1.RecordBatchTransitionInput.items:type_name -> aster.workitem.v1.RecordBatchTransitionItem
+	73,  // 59: aster.workitem.v1.RecordBatchTransitionInput.placement:type_name -> aster.workitem.v1.RecordPlacement
+	229, // 60: aster.workitem.v1.RecordRankInput.recordIds:type_name -> aster.common.v1.WorkItemId
+	73,  // 61: aster.workitem.v1.RecordRankInput.placement:type_name -> aster.workitem.v1.RecordPlacement
+	230, // 62: aster.workitem.v1.RecordBatchTransitionItem.status:type_name -> aster.common.v1.RecordStatus
+	193, // 63: aster.workitem.v1.RecordBatchTransitionItem.transitionValues:type_name -> aster.workitem.v1.RecordBatchTransitionItem.TransitionValuesEntry
+	231, // 64: aster.workitem.v1.RecordSetQuery.recordQueryInput:type_name -> aster.workitem.v1.RecordQueryInput
+	76,  // 65: aster.workitem.v1.RecordSelectionInput.query:type_name -> aster.workitem.v1.RecordSetQuery
+	232, // 66: aster.workitem.v1.RecordSelection.items:type_name -> aster.workitem.v1.WorkItemBatchItem
+	229, // 67: aster.workitem.v1.RecordChangeInput.recordIds:type_name -> aster.common.v1.WorkItemId
+	232, // 68: aster.workitem.v1.RecordChangePage.items:type_name -> aster.workitem.v1.WorkItemBatchItem
+	229, // 69: aster.workitem.v1.RecordChangePage.unavailableIds:type_name -> aster.common.v1.WorkItemId
+	13,  // 70: aster.workitem.v1.RecordBatchInput.action:type_name -> aster.workitem.v1.RecordBatchInput.ActionKind
+	232, // 71: aster.workitem.v1.RecordBatchInput.items:type_name -> aster.workitem.v1.WorkItemBatchItem
+	194, // 72: aster.workitem.v1.RecordBatchInput.values:type_name -> aster.workitem.v1.RecordBatchInput.ValuesEntry
+	225, // 73: aster.workitem.v1.RecordBatchInput.assigneeIds:type_name -> aster.common.v1.Id
+	233, // 74: aster.workitem.v1.RecordBatchInput.schedule:type_name -> aster.common.v1.Schedule
+	230, // 75: aster.workitem.v1.RecordBatchInput.status:type_name -> aster.common.v1.RecordStatus
+	195, // 76: aster.workitem.v1.RecordBatchInput.transitionValues:type_name -> aster.workitem.v1.RecordBatchInput.TransitionValuesEntry
+	14,  // 77: aster.workitem.v1.RecordBatch.action:type_name -> aster.workitem.v1.RecordBatch.ActionKind
+	15,  // 78: aster.workitem.v1.RecordBatch.status:type_name -> aster.workitem.v1.RecordBatch.StatusKind
+	82,  // 79: aster.workitem.v1.RecordBatchList.items:type_name -> aster.workitem.v1.RecordBatch
+	84,  // 80: aster.workitem.v1.RecordBatchRejectionList.items:type_name -> aster.workitem.v1.RecordBatchRejection
+	16,  // 81: aster.workitem.v1.RecordExport.status:type_name -> aster.workitem.v1.RecordExport.StatusKind
+	17,  // 82: aster.workitem.v1.RecordExport.format:type_name -> aster.workitem.v1.RecordExport.FormatKind
+	86,  // 83: aster.workitem.v1.RecordExportList.items:type_name -> aster.workitem.v1.RecordExport
+	234, // 84: aster.workitem.v1.RecordExportDownload.download:type_name -> aster.workitem.v1.FileSignedRequest
+	76,  // 85: aster.workitem.v1.RecordGroupInput.query:type_name -> aster.workitem.v1.RecordSetQuery
+	90,  // 86: aster.workitem.v1.RecordGroupInput.groupBy:type_name -> aster.workitem.v1.RecordGroupBy
+	18,  // 87: aster.workitem.v1.RecordGroupBy.property:type_name -> aster.workitem.v1.RecordGroupBy.PropertyKind
+	92,  // 88: aster.workitem.v1.RecordGroupResult.groups:type_name -> aster.workitem.v1.RecordGroup
+	19,  // 89: aster.workitem.v1.RecordGroup.statusCategory:type_name -> aster.workitem.v1.RecordGroup.StatusCategoryKind
+	20,  // 90: aster.workitem.v1.RecordGroup.statusColor:type_name -> aster.workitem.v1.RecordGroup.StatusColorKind
+	235, // 91: aster.workitem.v1.CopyRecordResult.item:type_name -> aster.workitem.v1.WorkItemSnapshot
+	225, // 92: aster.workitem.v1.CopyRecordResult.droppedFieldIds:type_name -> aster.common.v1.Id
+	229, // 93: aster.workitem.v1.RecordCapabilitiesInput.recordIds:type_name -> aster.common.v1.WorkItemId
+	229, // 94: aster.workitem.v1.RecordAttachmentsInput.recordIds:type_name -> aster.common.v1.WorkItemId
+	98,  // 95: aster.workitem.v1.RecordAttachments.attachments:type_name -> aster.workitem.v1.RecordAttachment
+	100, // 96: aster.workitem.v1.RecordCapabilities.items:type_name -> aster.workitem.v1.RecordCapabilityItem
+	21,  // 97: aster.workitem.v1.RecordCapabilityItem.actions:type_name -> aster.workitem.v1.RecordCapabilityItem.ActionKind
+	225, // 98: aster.workitem.v1.RecordCapabilityItem.writableFieldIds:type_name -> aster.common.v1.Id
+	229, // 99: aster.workitem.v1.RecordTransitionTargetsInput.recordIds:type_name -> aster.common.v1.WorkItemId
+	103, // 100: aster.workitem.v1.RecordTransitionTargets.items:type_name -> aster.workitem.v1.RecordTransitionTargetItem
+	230, // 101: aster.workitem.v1.RecordTransitionTargetItem.status:type_name -> aster.common.v1.RecordStatus
+	106, // 102: aster.workitem.v1.RecordTransitionTargetItem.targets:type_name -> aster.workitem.v1.RecordTransitionTarget
+	105, // 103: aster.workitem.v1.RecordTransitionTargetItem.nodeTargets:type_name -> aster.workitem.v1.RecordNodeTarget
+	104, // 104: aster.workitem.v1.RecordNodeTarget.node:type_name -> aster.workitem.v1.RecordNodeReference
+	22,  // 105: aster.workitem.v1.RecordNodeTarget.action:type_name -> aster.workitem.v1.RecordNodeTarget.ActionKind
+	104, // 106: aster.workitem.v1.RecordNodeTarget.returnTo:type_name -> aster.workitem.v1.RecordNodeReference
+	230, // 107: aster.workitem.v1.RecordNodeTarget.status:type_name -> aster.common.v1.RecordStatus
+	104, // 108: aster.workitem.v1.RecordNodeTarget.opens:type_name -> aster.workitem.v1.RecordNodeReference
+	230, // 109: aster.workitem.v1.RecordTransitionTarget.status:type_name -> aster.common.v1.RecordStatus
+	108, // 110: aster.workitem.v1.RecordBatchNodeActionInput.items:type_name -> aster.workitem.v1.RecordBatchNodeActionItem
+	23,  // 111: aster.workitem.v1.RecordBatchNodeActionItem.action:type_name -> aster.workitem.v1.RecordBatchNodeActionItem.ActionKind
+	196, // 112: aster.workitem.v1.RecordBatchNodeActionItem.values:type_name -> aster.workitem.v1.RecordBatchNodeActionItem.ValuesEntry
+	24,  // 113: aster.workitem.v1.RecordBatchLifecycleInput.action:type_name -> aster.workitem.v1.RecordBatchLifecycleInput.ActionKind
+	232, // 114: aster.workitem.v1.RecordBatchLifecycleInput.items:type_name -> aster.workitem.v1.WorkItemBatchItem
+	25,  // 115: aster.workitem.v1.RecordBatchLifecyclePreview.action:type_name -> aster.workitem.v1.RecordBatchLifecyclePreview.ActionKind
+	197, // 116: aster.workitem.v1.RecordBatchLifecyclePreview.items:type_name -> aster.workitem.v1.RecordBatchLifecyclePreview.ItemsItemValue
+	229, // 117: aster.workitem.v1.RecordBatchLifecyclePreview.executionOrder:type_name -> aster.common.v1.WorkItemId
+	26,  // 118: aster.workitem.v1.RecordBatchLifecycleResult.action:type_name -> aster.workitem.v1.RecordBatchLifecycleResult.ActionKind
+	113, // 119: aster.workitem.v1.RecordBatchLifecycleResult.items:type_name -> aster.workitem.v1.WorkItemBatchLifecycleItem
+	198, // 120: aster.workitem.v1.WorkItemBatchLifecycleItem.revision:type_name -> aster.workitem.v1.WorkItemBatchLifecycleItem.RevisionValue
+	199, // 121: aster.workitem.v1.RaiseRecordReviewIssueInput.values:type_name -> aster.workitem.v1.RaiseRecordReviewIssueInput.ValuesEntry
+	225, // 122: aster.workitem.v1.RaiseRecordReviewIssueInput.assigneeIds:type_name -> aster.common.v1.Id
+	236, // 123: aster.workitem.v1.RaisedRecordReviewIssue.issue:type_name -> aster.workitem.v1.RecordReviewIssue
+	27,  // 124: aster.workitem.v1.RecordNodeAction.action:type_name -> aster.workitem.v1.RecordNodeAction.ActionKind
+	200, // 125: aster.workitem.v1.RecordNodeAction.values:type_name -> aster.workitem.v1.RecordNodeAction.ValuesEntry
+	237, // 126: aster.workitem.v1.RecordNodeFlow.recordNodeFlowSnapshot:type_name -> aster.common.v1.RecordNodeFlowSnapshot
+	201, // 127: aster.workitem.v1.RecordNodeFlow.fields2:type_name -> aster.workitem.v1.RecordNodeFlow.Fields2Value
+	202, // 128: aster.workitem.v1.RecordWorkflowMigrationOptions.records:type_name -> aster.workitem.v1.RecordWorkflowMigrationOptions.RecordsItemValue
+	203, // 129: aster.workitem.v1.RecordWorkflowMigrationOptions.groupMappings:type_name -> aster.workitem.v1.RecordWorkflowMigrationOptions.GroupMappingsItemValue
+	120, // 130: aster.workitem.v1.RecordWorkflowMigrationInput.recordWorkflowMigrationOptions:type_name -> aster.workitem.v1.RecordWorkflowMigrationOptions
+	120, // 131: aster.workitem.v1.RecordWorkflowMigrationCommit.recordWorkflowMigrationOptions:type_name -> aster.workitem.v1.RecordWorkflowMigrationOptions
+	206, // 132: aster.workitem.v1.RecordWorkflowMigrationCommit.fields2:type_name -> aster.workitem.v1.RecordWorkflowMigrationCommit.Fields2Value
+	29,  // 133: aster.workitem.v1.RecordWorkflowMigrationGroup.kind:type_name -> aster.workitem.v1.RecordWorkflowMigrationGroup.KindKind
+	229, // 134: aster.workitem.v1.RecordWorkflowMigrationGroup.recordIds:type_name -> aster.common.v1.WorkItemId
+	123, // 135: aster.workitem.v1.RecordWorkflowMigrationGroup.targets:type_name -> aster.workitem.v1.RecordWorkflowMigrationOption
+	235, // 136: aster.workitem.v1.RecordWorkflowMigrationResult.items:type_name -> aster.workitem.v1.WorkItemSnapshot
+	207, // 137: aster.workitem.v1.RecordWorkflowMigrationResult.outcomes:type_name -> aster.workitem.v1.RecordWorkflowMigrationResult.OutcomesItemValue
+	125, // 138: aster.workitem.v1.RecordWorkflowMigrationPreview.groups:type_name -> aster.workitem.v1.RecordWorkflowMigrationGroup
+	208, // 139: aster.workitem.v1.RecordWorkflowMigrationPreview.items:type_name -> aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue
+	211, // 140: aster.workitem.v1.ArchivedRecordPage.items:type_name -> aster.workitem.v1.ArchivedRecordPage.ItemsItemValue
+	130, // 141: aster.workitem.v1.RecordRecycleBinPage.items:type_name -> aster.workitem.v1.RecordRecycleBinEntry
+	212, // 142: aster.workitem.v1.RecordRecycleBinEntry.revision:type_name -> aster.workitem.v1.RecordRecycleBinEntry.RevisionValue
+	225, // 143: aster.workitem.v1.RecordCommentMentionMemberIds.value:type_name -> aster.common.v1.Id
+	133, // 144: aster.workitem.v1.CreateRecordCommentInput.mentionMemberIds:type_name -> aster.workitem.v1.RecordCommentMentionMemberIds
+	133, // 145: aster.workitem.v1.UpdateRecordCommentInput.mentionMemberIds:type_name -> aster.workitem.v1.RecordCommentMentionMemberIds
+	136, // 146: aster.workitem.v1.RecordFollowerPage.items:type_name -> aster.workitem.v1.RecordFollower
+	35,  // 147: aster.workitem.v1.FollowedRecord.statusCategory:type_name -> aster.workitem.v1.FollowedRecord.StatusCategoryKind
+	36,  // 148: aster.workitem.v1.FollowedRecord.statusColor:type_name -> aster.workitem.v1.FollowedRecord.StatusColorKind
+	138, // 149: aster.workitem.v1.FollowedRecordPage.items:type_name -> aster.workitem.v1.FollowedRecord
+	133, // 150: aster.workitem.v1.RecordComment.mentionMemberIds:type_name -> aster.workitem.v1.RecordCommentMentionMemberIds
+	140, // 151: aster.workitem.v1.RecordCommentPage.items:type_name -> aster.workitem.v1.RecordComment
+	143, // 152: aster.workitem.v1.RecordHistoryPage.items:type_name -> aster.workitem.v1.RecordHistoryEntry
+	144, // 153: aster.workitem.v1.RecordHistoryEntry.actor:type_name -> aster.workitem.v1.RecordHistoryActor
+	213, // 154: aster.workitem.v1.RecordHistoryEntry.data:type_name -> aster.workitem.v1.RecordHistoryEntry.DataEntry
+	145, // 155: aster.workitem.v1.RecordHistoryEntry.changes:type_name -> aster.workitem.v1.RecordHistoryChange
+	37,  // 156: aster.workitem.v1.RecordHistoryActor.kind:type_name -> aster.workitem.v1.RecordHistoryActor.KindKind
+	38,  // 157: aster.workitem.v1.RecordHistoryChange.field:type_name -> aster.workitem.v1.RecordHistoryChange.FieldKind
+	215, // 158: aster.workitem.v1.RecordHistoryChange.before:type_name -> aster.workitem.v1.RecordHistoryChange.Before
+	216, // 159: aster.workitem.v1.RecordHistoryChange.after:type_name -> aster.workitem.v1.RecordHistoryChange.After
+	238, // 160: aster.workitem.v1.Workspace.project:type_name -> aster.common.v1.Project
+	239, // 161: aster.workitem.v1.Workspace.definition:type_name -> aster.common.v1.ProjectDefinition
+	240, // 162: aster.workitem.v1.Workspace.role:type_name -> aster.common.v1.ProjectRole
+	241, // 163: aster.workitem.v1.Workspace.types:type_name -> aster.common.v1.RecordType
+	242, // 164: aster.workitem.v1.Workspace.modules:type_name -> aster.common.v1.ProjectModule
+	243, // 165: aster.workitem.v1.Workspace.relations:type_name -> aster.common.v1.Relation
+	150, // 166: aster.workitem.v1.AgentToolRequest.id:type_name -> aster.workitem.v1.AgentToolCallId
+	217, // 167: aster.workitem.v1.AgentToolRequest.params:type_name -> aster.workitem.v1.AgentToolRequest.ParamsEntry
+	150, // 168: aster.workitem.v1.AgentToolResponse.id:type_name -> aster.workitem.v1.AgentToolCallId
+	218, // 169: aster.workitem.v1.AgentToolResponse.result:type_name -> aster.workitem.v1.AgentToolResponse.ResultEntry
+	151, // 170: aster.workitem.v1.AgentToolResponse.error:type_name -> aster.workitem.v1.AgentToolProtocolError
+	219, // 171: aster.workitem.v1.AgentToolProtocolError.data:type_name -> aster.workitem.v1.AgentToolProtocolError.DataEntry
+	152, // 172: aster.workitem.v1.RecordTypeChangeInput.fieldMappings:type_name -> aster.workitem.v1.RecordTypeChangeFieldMapping
+	220, // 173: aster.workitem.v1.RecordTypeChangeInput.values:type_name -> aster.workitem.v1.RecordTypeChangeInput.ValuesEntry
+	152, // 174: aster.workitem.v1.RecordTypeChangeCommit.fieldMappings:type_name -> aster.workitem.v1.RecordTypeChangeFieldMapping
+	221, // 175: aster.workitem.v1.RecordTypeChangeCommit.values:type_name -> aster.workitem.v1.RecordTypeChangeCommit.ValuesEntry
+	39,  // 176: aster.workitem.v1.RecordTypeChangePreview.action:type_name -> aster.workitem.v1.RecordTypeChangePreview.ActionKind
+	123, // 177: aster.workitem.v1.RecordTypeChangePreview.availableWorkflows:type_name -> aster.workitem.v1.RecordWorkflowMigrationOption
+	244, // 178: aster.workitem.v1.RecordTypeChangePreview.availableStatuses:type_name -> aster.common.v1.WorkflowStatus
+	155, // 179: aster.workitem.v1.RecordTypeChangePreview.fields:type_name -> aster.workitem.v1.RecordTypeChangeFieldResult
+	225, // 180: aster.workitem.v1.RecordTypeChangePreview.missingFieldIds:type_name -> aster.common.v1.Id
+	156, // 181: aster.workitem.v1.RecordTypeChangePreview.droppedLinks:type_name -> aster.workitem.v1.RecordTypeChangeDroppedLink
+	245, // 182: aster.workitem.v1.RecordTypeChangePreview.issues:type_name -> aster.common.v1.ConfigurationIssue
+	40,  // 183: aster.workitem.v1.SprintSummary.state:type_name -> aster.workitem.v1.SprintSummary.StateKind
+	160, // 184: aster.workitem.v1.SprintPage.items:type_name -> aster.workitem.v1.SprintSummary
+	41,  // 185: aster.workitem.v1.SprintReportItem.statusCategory:type_name -> aster.workitem.v1.SprintReportItem.StatusCategoryKind
+	42,  // 186: aster.workitem.v1.SprintReportItem.scope:type_name -> aster.workitem.v1.SprintReportItem.ScopeKind
+	160, // 187: aster.workitem.v1.SprintReport.sprint:type_name -> aster.workitem.v1.SprintSummary
+	162, // 188: aster.workitem.v1.SprintReport.committed:type_name -> aster.workitem.v1.SprintScopeTotals
+	162, // 189: aster.workitem.v1.SprintReport.added:type_name -> aster.workitem.v1.SprintScopeTotals
+	162, // 190: aster.workitem.v1.SprintReport.removed:type_name -> aster.workitem.v1.SprintScopeTotals
+	162, // 191: aster.workitem.v1.SprintReport.completed:type_name -> aster.workitem.v1.SprintScopeTotals
+	162, // 192: aster.workitem.v1.SprintReport.incomplete:type_name -> aster.workitem.v1.SprintScopeTotals
+	163, // 193: aster.workitem.v1.SprintReport.items:type_name -> aster.workitem.v1.SprintReportItem
+	229, // 194: aster.workitem.v1.MoveSprintItemsInput.recordIds:type_name -> aster.common.v1.WorkItemId
+	229, // 195: aster.workitem.v1.MoveSprintItemsResult.moved:type_name -> aster.common.v1.WorkItemId
+	166, // 196: aster.workitem.v1.MoveSprintItemsResult.skipped:type_name -> aster.workitem.v1.MoveSprintItemsSkipped
+	43,  // 197: aster.workitem.v1.UpdateRecordFieldGroupInput.action:type_name -> aster.workitem.v1.UpdateRecordFieldGroupInput.ActionKind
+	222, // 198: aster.workitem.v1.UpdateRecordFieldGroupInput.expected:type_name -> aster.workitem.v1.UpdateRecordFieldGroupInput.ExpectedEntry
+	223, // 199: aster.workitem.v1.UpdateRecordFieldGroupInput.group:type_name -> aster.workitem.v1.UpdateRecordFieldGroupInput.GroupEntry
+	229, // 200: aster.workitem.v1.RecordHistoryQueryInput.recordIds:type_name -> aster.common.v1.WorkItemId
+	225, // 201: aster.workitem.v1.RecordHistoryQueryInput.memberIds:type_name -> aster.common.v1.Id
+	143, // 202: aster.workitem.v1.RecordHistoryQueryEntry.recordHistoryEntry:type_name -> aster.workitem.v1.RecordHistoryEntry
+	224, // 203: aster.workitem.v1.RecordHistoryQueryEntry.fields2:type_name -> aster.workitem.v1.RecordHistoryQueryEntry.Fields2Value
+	170, // 204: aster.workitem.v1.RecordHistoryQueryPage.items:type_name -> aster.workitem.v1.RecordHistoryQueryEntry
+	45,  // 205: aster.workitem.v1.CrossSpaceNodeSyncDirection.GrantValue.nodes:type_name -> aster.workitem.v1.CrossSpaceNodeSyncGrantItem
+	48,  // 206: aster.workitem.v1.CrossSpaceNodeSyncDirection.RuleValue.rules:type_name -> aster.workitem.v1.CrossSpaceNodeSyncRule
+	4,   // 207: aster.workitem.v1.CrossSpaceFlowRule.SourceValue.kind:type_name -> aster.workitem.v1.CrossSpaceFlowRule.SourceValue.KindKind
+	225, // 208: aster.workitem.v1.CrossSpaceFlowDirection.GrantValue.workflowIds:type_name -> aster.common.v1.Id
+	54,  // 209: aster.workitem.v1.CrossSpaceFlowDirection.RuleValue.rules:type_name -> aster.workitem.v1.CrossSpaceFlowRule
+	225, // 210: aster.workitem.v1.CrossSpaceSyncFieldMapping.OptionsEntry.value:type_name -> aster.common.v1.Id
+	225, // 211: aster.workitem.v1.CrossSpaceSyncDirection.GrantValue.workflowIds:type_name -> aster.common.v1.Id
+	62,  // 212: aster.workitem.v1.CrossSpaceSyncDirection.GrantValue.fields:type_name -> aster.workitem.v1.CrossSpaceSyncField
+	61,  // 213: aster.workitem.v1.CrossSpaceSyncDirection.RuleValue.mappings:type_name -> aster.workitem.v1.CrossSpaceSyncFieldMapping
+	225, // 214: aster.workitem.v1.CrossSpaceCandidateScope.ByBusinessLineItemValue.excludeStatuses:type_name -> aster.common.v1.Id
+	68,  // 215: aster.workitem.v1.CrossSpaceCandidateScope.ByBusinessLineItemValue.fieldConditions:type_name -> aster.workitem.v1.CrossSpaceCandidateFieldCondition
+	68,  // 216: aster.workitem.v1.CrossSpaceCandidateScope.BySourceFieldItemValue.when:type_name -> aster.workitem.v1.CrossSpaceCandidateFieldCondition
+	225, // 217: aster.workitem.v1.CrossSpaceCandidateScope.BySourceFieldItemValue.excludeStatuses:type_name -> aster.common.v1.Id
+	68,  // 218: aster.workitem.v1.CrossSpaceCandidateScope.BySourceFieldItemValue.fieldConditions:type_name -> aster.workitem.v1.CrossSpaceCandidateFieldCondition
+	70,  // 219: aster.workitem.v1.ProjectCrossSpaceFieldBindings.OptionsItemValue.candidateFields:type_name -> aster.workitem.v1.CrossSpaceCandidateField
+	70,  // 220: aster.workitem.v1.ProjectCrossSpaceFieldBindings.OptionsItemValue.sourceCandidateFields:type_name -> aster.workitem.v1.CrossSpaceCandidateField
+	188, // 221: aster.workitem.v1.ProjectCrossSpaceFieldBindings.OptionsItemValue.sharedPathOptions:type_name -> aster.workitem.v1.ProjectCrossSpaceFieldBindings.OptionsItemValue.SharedPathOptionsItemValue
+	10,  // 222: aster.workitem.v1.MyWorkPage.ReasonsItemValue.kind:type_name -> aster.workitem.v1.MyWorkPage.ReasonsItemValue.KindKind
+	238, // 223: aster.workitem.v1.MyWorkPage.ItemsItemValue.project:type_name -> aster.common.v1.Project
+	235, // 224: aster.workitem.v1.MyWorkPage.ItemsItemValue.record:type_name -> aster.workitem.v1.WorkItemSnapshot
+	11,  // 225: aster.workitem.v1.MyWorkPage.ItemsItemValue.statusCategory:type_name -> aster.workitem.v1.MyWorkPage.ItemsItemValue.StatusCategoryKind
+	12,  // 226: aster.workitem.v1.MyWorkPage.ItemsItemValue.statusColor:type_name -> aster.workitem.v1.MyWorkPage.ItemsItemValue.StatusColorKind
+	190, // 227: aster.workitem.v1.MyWorkPage.ItemsItemValue.reasons:type_name -> aster.workitem.v1.MyWorkPage.ReasonsItemValue
+	246, // 228: aster.workitem.v1.RecordBatchTransitionItem.TransitionValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
+	246, // 229: aster.workitem.v1.RecordBatchInput.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
+	246, // 230: aster.workitem.v1.RecordBatchInput.TransitionValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
+	246, // 231: aster.workitem.v1.RecordBatchNodeActionItem.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
+	247, // 232: aster.workitem.v1.WorkItemBatchLifecycleItem.RevisionValue.workItemRevision:type_name -> aster.common.v1.WorkItemRevision
+	246, // 233: aster.workitem.v1.RaiseRecordReviewIssueInput.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
+	246, // 234: aster.workitem.v1.RecordNodeAction.ValuesEntry.value:type_name -> aster.common.v1.NullableFieldValue
+	28,  // 235: aster.workitem.v1.RecordNodeFlow.Fields2Value.submissionProfile:type_name -> aster.workitem.v1.RecordNodeFlow.Fields2Value.SubmissionProfileKind
+	204, // 236: aster.workitem.v1.RecordWorkflowMigrationOptions.RecordsItemValue.nodeMappings:type_name -> aster.workitem.v1.RecordWorkflowMigrationOptions.RecordsItemValue.NodeMappingsItemValue
+	225, // 237: aster.workitem.v1.RecordWorkflowMigrationOptions.RecordsItemValue.completeNodeIds:type_name -> aster.common.v1.Id
+	205, // 238: aster.workitem.v1.RecordWorkflowMigrationOptions.RecordsItemValue.roleMappings:type_name -> aster.workitem.v1.RecordWorkflowMigrationOptions.RecordsItemValue.RoleMappingsItemValue
+	30,  // 239: aster.workitem.v1.RecordWorkflowMigrationResult.OutcomesItemValue.status:type_name -> aster.workitem.v1.RecordWorkflowMigrationResult.OutcomesItemValue.StatusKind
+	245, // 240: aster.workitem.v1.RecordWorkflowMigrationResult.OutcomesItemValue.issues:type_name -> aster.common.v1.ConfigurationIssue
+	123, // 241: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.availableWorkflows:type_name -> aster.workitem.v1.RecordWorkflowMigrationOption
+	244, // 242: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.availableStatuses:type_name -> aster.common.v1.WorkflowStatus
+	123, // 243: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.availableRoles:type_name -> aster.workitem.v1.RecordWorkflowMigrationOption
+	123, // 244: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.sourceNodes:type_name -> aster.workitem.v1.RecordWorkflowMigrationOption
+	123, // 245: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.targetNodes:type_name -> aster.workitem.v1.RecordWorkflowMigrationOption
+	31,  // 246: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.action:type_name -> aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.ActionKind
+	209, // 247: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.nodeChanges:type_name -> aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue
+	210, // 248: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.roleChanges:type_name -> aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.RoleChangesItemValue
+	245, // 249: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.issues:type_name -> aster.common.v1.ConfigurationIssue
+	32,  // 250: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue.sourceState:type_name -> aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue.SourceStateKind
+	33,  // 251: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue.state:type_name -> aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue.StateKind
+	34,  // 252: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue.action:type_name -> aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue.ActionKind
+	248, // 253: aster.workitem.v1.RecordWorkflowMigrationPreview.ItemsItemValue.NodeChangesItemValue.disposition:type_name -> aster.common.v1.RecordWorkflowMigrationNodeDisposition
+	235, // 254: aster.workitem.v1.ArchivedRecordPage.ItemsItemValue.workItemSnapshot:type_name -> aster.workitem.v1.WorkItemSnapshot
+	247, // 255: aster.workitem.v1.RecordRecycleBinEntry.RevisionValue.workItemRevision:type_name -> aster.common.v1.WorkItemRevision
+	249, // 256: aster.workitem.v1.RecordHistoryEntry.DataEntry.value:type_name -> google.protobuf.Value
+	146, // 257: aster.workitem.v1.RecordHistoryChange.PreviousOpinion.opinion:type_name -> aster.workitem.v1.RecordHistoryReviewOpinion
+	250, // 258: aster.workitem.v1.RecordHistoryChange.PreviousOpinion.null:type_name -> google.protobuf.NullValue
+	214, // 259: aster.workitem.v1.RecordHistoryChange.Before.review:type_name -> aster.workitem.v1.RecordHistoryChange.PreviousOpinion
+	246, // 260: aster.workitem.v1.RecordHistoryChange.Before.value:type_name -> aster.common.v1.NullableFieldValue
+	146, // 261: aster.workitem.v1.RecordHistoryChange.After.review:type_name -> aster.workitem.v1.RecordHistoryReviewOpinion
+	246, // 262: aster.workitem.v1.RecordHistoryChange.After.value:type_name -> aster.common.v1.NullableFieldValue
+	249, // 263: aster.workitem.v1.AgentToolRequest.ParamsEntry.value:type_name -> google.protobuf.Value
+	249, // 264: aster.workitem.v1.AgentToolResponse.ResultEntry.value:type_name -> google.protobuf.Value
+	249, // 265: aster.workitem.v1.AgentToolProtocolError.DataEntry.value:type_name -> google.protobuf.Value
+	251, // 266: aster.workitem.v1.RecordTypeChangeInput.ValuesEntry.value:type_name -> aster.common.v1.FieldValue
+	251, // 267: aster.workitem.v1.RecordTypeChangeCommit.ValuesEntry.value:type_name -> aster.common.v1.FieldValue
+	249, // 268: aster.workitem.v1.UpdateRecordFieldGroupInput.ExpectedEntry.value:type_name -> google.protobuf.Value
+	249, // 269: aster.workitem.v1.UpdateRecordFieldGroupInput.GroupEntry.value:type_name -> google.protobuf.Value
+	270, // [270:270] is the sub-list for method output_type
+	270, // [270:270] is the sub-list for method input_type
+	270, // [270:270] is the sub-list for extension type_name
+	270, // [270:270] is the sub-list for extension extendee
+	0,   // [0:270] is the sub-list for field type_name
 }
 
 func init() { file_business_workitem_v1_models_proto_init() }
@@ -10596,29 +17012,25 @@ func file_business_workitem_v1_models_proto_init() {
 	file_business_workitem_v1_models_proto_msgTypes[27].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[28].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[29].OneofWrappers = []any{}
-	file_business_workitem_v1_models_proto_msgTypes[30].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[31].OneofWrappers = []any{}
-	file_business_workitem_v1_models_proto_msgTypes[32].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[33].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[34].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[35].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[36].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[37].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[38].OneofWrappers = []any{}
-	file_business_workitem_v1_models_proto_msgTypes[39].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[40].OneofWrappers = []any{}
-	file_business_workitem_v1_models_proto_msgTypes[41].OneofWrappers = []any{}
-	file_business_workitem_v1_models_proto_msgTypes[43].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[42].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[44].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[45].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[46].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[47].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[48].OneofWrappers = []any{}
-	file_business_workitem_v1_models_proto_msgTypes[50].OneofWrappers = []any{}
-	file_business_workitem_v1_models_proto_msgTypes[51].OneofWrappers = []any{}
-	file_business_workitem_v1_models_proto_msgTypes[52].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[49].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[53].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[54].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[55].OneofWrappers = []any{}
-	file_business_workitem_v1_models_proto_msgTypes[57].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[56].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[58].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[59].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[60].OneofWrappers = []any{}
@@ -10636,21 +17048,22 @@ func file_business_workitem_v1_models_proto_init() {
 	file_business_workitem_v1_models_proto_msgTypes[72].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[73].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[74].OneofWrappers = []any{}
-	file_business_workitem_v1_models_proto_msgTypes[75].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[76].OneofWrappers = []any{}
-	file_business_workitem_v1_models_proto_msgTypes[77].OneofWrappers = []any{}
-	file_business_workitem_v1_models_proto_msgTypes[78].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[79].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[80].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[81].OneofWrappers = []any{}
-	file_business_workitem_v1_models_proto_msgTypes[82].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[83].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[84].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[85].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[86].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[87].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[88].OneofWrappers = []any{}
-	file_business_workitem_v1_models_proto_msgTypes[89].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[90].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[91].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[92].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[93].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[94].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[95].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[96].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[97].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[98].OneofWrappers = []any{}
@@ -10661,25 +17074,80 @@ func file_business_workitem_v1_models_proto_init() {
 	file_business_workitem_v1_models_proto_msgTypes[103].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[104].OneofWrappers = []any{}
 	file_business_workitem_v1_models_proto_msgTypes[105].OneofWrappers = []any{}
-	file_business_workitem_v1_models_proto_msgTypes[109].OneofWrappers = []any{
+	file_business_workitem_v1_models_proto_msgTypes[106].OneofWrappers = []any{
+		(*AgentToolCallId_Text)(nil),
+		(*AgentToolCallId_Number)(nil),
+	}
+	file_business_workitem_v1_models_proto_msgTypes[107].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[108].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[109].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[110].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[111].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[112].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[113].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[114].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[115].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[116].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[117].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[118].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[119].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[121].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[122].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[123].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[124].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[125].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[127].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[128].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[129].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[130].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[131].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[132].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[133].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[134].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[135].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[137].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[138].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[139].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[140].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[141].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[142].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[143].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[144].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[145].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[146].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[147].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[148].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[153].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[157].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[158].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[159].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[160].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[161].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[162].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[163].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[164].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[165].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[166].OneofWrappers = []any{}
+	file_business_workitem_v1_models_proto_msgTypes[170].OneofWrappers = []any{
 		(*RecordHistoryChange_PreviousOpinion_Opinion)(nil),
 		(*RecordHistoryChange_PreviousOpinion_Null)(nil),
 	}
-	file_business_workitem_v1_models_proto_msgTypes[110].OneofWrappers = []any{
+	file_business_workitem_v1_models_proto_msgTypes[171].OneofWrappers = []any{
 		(*RecordHistoryChange_Before_Review)(nil),
 		(*RecordHistoryChange_Before_Value)(nil),
 	}
-	file_business_workitem_v1_models_proto_msgTypes[111].OneofWrappers = []any{
+	file_business_workitem_v1_models_proto_msgTypes[172].OneofWrappers = []any{
 		(*RecordHistoryChange_After_Review)(nil),
 		(*RecordHistoryChange_After_Value)(nil),
 	}
+	file_business_workitem_v1_models_proto_msgTypes[180].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_business_workitem_v1_models_proto_rawDesc), len(file_business_workitem_v1_models_proto_rawDesc)),
-			NumEnums:      24,
-			NumMessages:   112,
+			NumEnums:      44,
+			NumMessages:   181,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

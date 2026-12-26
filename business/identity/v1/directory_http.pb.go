@@ -20,6 +20,7 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationBusinessDirectoryAPICreateTenantInvitations = "/aster.identity.v1.DirectoryAPI/CreateTenantInvitations"
 const OperationBusinessDirectoryAPICreateTenantMember = "/aster.identity.v1.DirectoryAPI/CreateTenantMember"
 const OperationBusinessDirectoryAPICreateTenantPermissionGroup = "/aster.identity.v1.DirectoryAPI/CreateTenantPermissionGroup"
 const OperationBusinessDirectoryAPIGetCurrentTenantProfile = "/aster.identity.v1.DirectoryAPI/GetCurrentTenantProfile"
@@ -29,10 +30,13 @@ const OperationBusinessDirectoryAPIGetTenantMember = "/aster.identity.v1.Directo
 const OperationBusinessDirectoryAPIGetTenantPermissionGroup = "/aster.identity.v1.DirectoryAPI/GetTenantPermissionGroup"
 const OperationBusinessDirectoryAPIIssueMemberAccessToken = "/aster.identity.v1.DirectoryAPI/IssueMemberAccessToken"
 const OperationBusinessDirectoryAPIListMemberAccessTokens = "/aster.identity.v1.DirectoryAPI/ListMemberAccessTokens"
+const OperationBusinessDirectoryAPIListTenantInvitations = "/aster.identity.v1.DirectoryAPI/ListTenantInvitations"
 const OperationBusinessDirectoryAPIListTenantMembers = "/aster.identity.v1.DirectoryAPI/ListTenantMembers"
 const OperationBusinessDirectoryAPIListTenantPermissionGroups = "/aster.identity.v1.DirectoryAPI/ListTenantPermissionGroups"
 const OperationBusinessDirectoryAPIReplaceOrganizationDirectory = "/aster.identity.v1.DirectoryAPI/ReplaceOrganizationDirectory"
+const OperationBusinessDirectoryAPIResendTenantInvitation = "/aster.identity.v1.DirectoryAPI/ResendTenantInvitation"
 const OperationBusinessDirectoryAPIRevokeMemberAccessToken = "/aster.identity.v1.DirectoryAPI/RevokeMemberAccessToken"
+const OperationBusinessDirectoryAPIRevokeTenantInvitation = "/aster.identity.v1.DirectoryAPI/RevokeTenantInvitation"
 const OperationBusinessDirectoryAPISetTenantMemberActive = "/aster.identity.v1.DirectoryAPI/SetTenantMemberActive"
 const OperationBusinessDirectoryAPISetTenantMemberLogin = "/aster.identity.v1.DirectoryAPI/SetTenantMemberLogin"
 const OperationBusinessDirectoryAPISetTenantMemberRole = "/aster.identity.v1.DirectoryAPI/SetTenantMemberRole"
@@ -40,6 +44,7 @@ const OperationBusinessDirectoryAPIUpdateTenantMemberProfile = "/aster.identity.
 const OperationBusinessDirectoryAPIUpdateTenantPermissionGroup = "/aster.identity.v1.DirectoryAPI/UpdateTenantPermissionGroup"
 
 type BusinessDirectoryAPIHTTPServer interface {
+	CreateTenantInvitations(context.Context, *CreateTenantInvitationsRequest) (*CreateTenantInvitationsReply, error)
 	CreateTenantMember(context.Context, *CreateTenantMemberRequest) (*TenantMember, error)
 	CreateTenantPermissionGroup(context.Context, *CreateTenantPermissionGroupRequest) (*v1.TenantPermissionGroup, error)
 	GetCurrentTenantProfile(context.Context, *GetCurrentTenantProfileRequest) (*TenantProfile, error)
@@ -49,10 +54,13 @@ type BusinessDirectoryAPIHTTPServer interface {
 	GetTenantPermissionGroup(context.Context, *GetTenantPermissionGroupRequest) (*v1.TenantPermissionGroup, error)
 	IssueMemberAccessToken(context.Context, *IssueMemberAccessTokenRequest) (*IssuedMemberAccessToken, error)
 	ListMemberAccessTokens(context.Context, *ListMemberAccessTokensRequest) (*ListMemberAccessTokensReply, error)
+	ListTenantInvitations(context.Context, *ListTenantInvitationsRequest) (*ListTenantInvitationsReply, error)
 	ListTenantMembers(context.Context, *ListTenantMembersRequest) (*ListTenantMembersReply, error)
 	ListTenantPermissionGroups(context.Context, *ListTenantPermissionGroupsRequest) (*v1.PermissionGroupSummariesPayload, error)
 	ReplaceOrganizationDirectory(context.Context, *ReplaceOrganizationDirectoryRequest) (*OrganizationDirectory, error)
+	ResendTenantInvitation(context.Context, *ResendTenantInvitationRequest) (*TenantInvitation, error)
 	RevokeMemberAccessToken(context.Context, *RevokeMemberAccessTokenRequest) (*emptypb.Empty, error)
+	RevokeTenantInvitation(context.Context, *RevokeTenantInvitationRequest) (*emptypb.Empty, error)
 	SetTenantMemberActive(context.Context, *SetTenantMemberActiveRequest) (*TenantMember, error)
 	SetTenantMemberLogin(context.Context, *SetTenantMemberLoginRequest) (*TenantMember, error)
 	SetTenantMemberRole(context.Context, *SetTenantMemberRoleRequest) (*TenantMember, error)
@@ -70,6 +78,10 @@ func RegisterBusinessDirectoryAPIHTTPServer(s *http.Server, srv BusinessDirector
 	r.Handle("PUT", "/open/v1/tenant/members/{memberId}/active", _BusinessDirectoryAPI_SetTenantMemberActive0_HTTP_Handler(srv))
 	r.Handle("PUT", "/open/v1/tenant/members/{memberId}/role", _BusinessDirectoryAPI_SetTenantMemberRole0_HTTP_Handler(srv))
 	r.Handle("PUT", "/open/v1/tenant/members/{memberId}/login", _BusinessDirectoryAPI_SetTenantMemberLogin0_HTTP_Handler(srv))
+	r.Handle("GET", "/open/v1/tenant/invitations", _BusinessDirectoryAPI_ListTenantInvitations0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/tenant/invitations", _BusinessDirectoryAPI_CreateTenantInvitations0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/tenant/invitations/{invitationId}:resend", _BusinessDirectoryAPI_ResendTenantInvitation0_HTTP_Handler(srv))
+	r.Handle("DELETE", "/open/v1/tenant/invitations/{invitationId}", _BusinessDirectoryAPI_RevokeTenantInvitation0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/tenant/members/{memberId}/access-tokens", _BusinessDirectoryAPI_ListMemberAccessTokens0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/tenant/members/{memberId}/access-tokens", _BusinessDirectoryAPI_IssueMemberAccessToken0_HTTP_Handler(srv))
 	r.Handle("DELETE", "/open/v1/tenant/members/{memberId}/access-tokens/{tokenId}", _BusinessDirectoryAPI_RevokeMemberAccessToken0_HTTP_Handler(srv))
@@ -254,6 +266,91 @@ func _BusinessDirectoryAPI_SetTenantMemberLogin0_HTTP_Handler(srv BusinessDirect
 			return err
 		}
 		reply := out.(*TenantMember)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BusinessDirectoryAPI_ListTenantInvitations0_HTTP_Handler(srv BusinessDirectoryAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListTenantInvitationsRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessDirectoryAPIListTenantInvitations)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListTenantInvitations(ctx, req.(*ListTenantInvitationsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListTenantInvitationsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BusinessDirectoryAPI_CreateTenantInvitations0_HTTP_Handler(srv BusinessDirectoryAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in CreateTenantInvitationsRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessDirectoryAPICreateTenantInvitations)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CreateTenantInvitations(ctx, req.(*CreateTenantInvitationsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CreateTenantInvitationsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BusinessDirectoryAPI_ResendTenantInvitation0_HTTP_Handler(srv BusinessDirectoryAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ResendTenantInvitationRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessDirectoryAPIResendTenantInvitation)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ResendTenantInvitation(ctx, req.(*ResendTenantInvitationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TenantInvitation)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BusinessDirectoryAPI_RevokeTenantInvitation0_HTTP_Handler(srv BusinessDirectoryAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RevokeTenantInvitationRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessDirectoryAPIRevokeTenantInvitation)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RevokeTenantInvitation(ctx, req.(*RevokeTenantInvitationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*emptypb.Empty)
 		return ctx.Result(200, reply)
 	}
 }
@@ -482,6 +579,7 @@ func _BusinessDirectoryAPI_UpdateTenantPermissionGroup0_HTTP_Handler(srv Busines
 }
 
 type BusinessDirectoryAPIHTTPClient interface {
+	CreateTenantInvitations(ctx context.Context, req *CreateTenantInvitationsRequest, opts ...http.CallOption) (rsp *CreateTenantInvitationsReply, err error)
 	CreateTenantMember(ctx context.Context, req *CreateTenantMemberRequest, opts ...http.CallOption) (rsp *TenantMember, err error)
 	CreateTenantPermissionGroup(ctx context.Context, req *CreateTenantPermissionGroupRequest, opts ...http.CallOption) (rsp *v1.TenantPermissionGroup, err error)
 	GetCurrentTenantProfile(ctx context.Context, req *GetCurrentTenantProfileRequest, opts ...http.CallOption) (rsp *TenantProfile, err error)
@@ -491,10 +589,13 @@ type BusinessDirectoryAPIHTTPClient interface {
 	GetTenantPermissionGroup(ctx context.Context, req *GetTenantPermissionGroupRequest, opts ...http.CallOption) (rsp *v1.TenantPermissionGroup, err error)
 	IssueMemberAccessToken(ctx context.Context, req *IssueMemberAccessTokenRequest, opts ...http.CallOption) (rsp *IssuedMemberAccessToken, err error)
 	ListMemberAccessTokens(ctx context.Context, req *ListMemberAccessTokensRequest, opts ...http.CallOption) (rsp *ListMemberAccessTokensReply, err error)
+	ListTenantInvitations(ctx context.Context, req *ListTenantInvitationsRequest, opts ...http.CallOption) (rsp *ListTenantInvitationsReply, err error)
 	ListTenantMembers(ctx context.Context, req *ListTenantMembersRequest, opts ...http.CallOption) (rsp *ListTenantMembersReply, err error)
 	ListTenantPermissionGroups(ctx context.Context, req *ListTenantPermissionGroupsRequest, opts ...http.CallOption) (rsp *v1.PermissionGroupSummariesPayload, err error)
 	ReplaceOrganizationDirectory(ctx context.Context, req *ReplaceOrganizationDirectoryRequest, opts ...http.CallOption) (rsp *OrganizationDirectory, err error)
+	ResendTenantInvitation(ctx context.Context, req *ResendTenantInvitationRequest, opts ...http.CallOption) (rsp *TenantInvitation, err error)
 	RevokeMemberAccessToken(ctx context.Context, req *RevokeMemberAccessTokenRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
+	RevokeTenantInvitation(ctx context.Context, req *RevokeTenantInvitationRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	SetTenantMemberActive(ctx context.Context, req *SetTenantMemberActiveRequest, opts ...http.CallOption) (rsp *TenantMember, err error)
 	SetTenantMemberLogin(ctx context.Context, req *SetTenantMemberLoginRequest, opts ...http.CallOption) (rsp *TenantMember, err error)
 	SetTenantMemberRole(ctx context.Context, req *SetTenantMemberRoleRequest, opts ...http.CallOption) (rsp *TenantMember, err error)
@@ -508,6 +609,23 @@ type BusinessDirectoryAPIHTTPClientImpl struct {
 
 func NewBusinessDirectoryAPIHTTPClient(client *http.Client) BusinessDirectoryAPIHTTPClient {
 	return &BusinessDirectoryAPIHTTPClientImpl{client}
+}
+
+func (c *BusinessDirectoryAPIHTTPClientImpl) CreateTenantInvitations(ctx context.Context, in *CreateTenantInvitationsRequest, opts ...http.CallOption) (*CreateTenantInvitationsReply, error) {
+	var out CreateTenantInvitationsReply
+	pattern := "/open/v1/tenant/invitations"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessDirectoryAPICreateTenantInvitations),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 func (c *BusinessDirectoryAPIHTTPClientImpl) CreateTenantMember(ctx context.Context, in *CreateTenantMemberRequest, opts ...http.CallOption) (*TenantMember, error) {
@@ -657,6 +775,22 @@ func (c *BusinessDirectoryAPIHTTPClientImpl) ListMemberAccessTokens(ctx context.
 	return &out, nil
 }
 
+func (c *BusinessDirectoryAPIHTTPClientImpl) ListTenantInvitations(ctx context.Context, in *ListTenantInvitationsRequest, opts ...http.CallOption) (*ListTenantInvitationsReply, error) {
+	var out ListTenantInvitationsReply
+	pattern := "/open/v1/tenant/invitations"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBusinessDirectoryAPIListTenantInvitations),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *BusinessDirectoryAPIHTTPClientImpl) ListTenantMembers(ctx context.Context, in *ListTenantMembersRequest, opts ...http.CallOption) (*ListTenantMembersReply, error) {
 	var out ListTenantMembersReply
 	pattern := "/open/v1/tenant/members"
@@ -706,6 +840,22 @@ func (c *BusinessDirectoryAPIHTTPClientImpl) ReplaceOrganizationDirectory(ctx co
 	return &out, nil
 }
 
+func (c *BusinessDirectoryAPIHTTPClientImpl) ResendTenantInvitation(ctx context.Context, in *ResendTenantInvitationRequest, opts ...http.CallOption) (*TenantInvitation, error) {
+	var out TenantInvitation
+	pattern := "/open/v1/tenant/invitations/{invitationId}:resend"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBusinessDirectoryAPIResendTenantInvitation),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *BusinessDirectoryAPIHTTPClientImpl) RevokeMemberAccessToken(ctx context.Context, in *RevokeMemberAccessTokenRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
 	pattern := "/open/v1/tenant/members/{memberId}/access-tokens/{tokenId}"
@@ -713,6 +863,22 @@ func (c *BusinessDirectoryAPIHTTPClientImpl) RevokeMemberAccessToken(ctx context
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationBusinessDirectoryAPIRevokeMemberAccessToken),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "DELETE", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessDirectoryAPIHTTPClientImpl) RevokeTenantInvitation(ctx context.Context, in *RevokeTenantInvitationRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+	var out emptypb.Empty
+	pattern := "/open/v1/tenant/invitations/{invitationId}"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBusinessDirectoryAPIRevokeTenantInvitation),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "DELETE", path, nil, &out, opts...)

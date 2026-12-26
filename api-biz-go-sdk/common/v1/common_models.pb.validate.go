@@ -138,6 +138,8 @@ func ValidateFieldHelpLinks(x *FieldHelpLinks) error { return sdk.Validate(x, fa
 
 func ValidateFieldHelpLink(x *FieldHelpLink) error { return sdk.Validate(x, false, true) }
 
+func ValidateNumberFormat(x *NumberFormat) error { return sdk.Validate(x, false, true) }
+
 func ValidateField(x *Field) error { return sdk.Validate(x, false, true) }
 
 func ValidateWorkflow(x *Workflow) error { return sdk.Validate(x, false, true) }
@@ -242,7 +244,11 @@ func ValidateRecordQueryFormulaSort(x *RecordQueryFormulaSort) error {
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateRecordQueryFieldSort(x *RecordQueryFieldSort) error { return sdk.Validate(x, false, true) }
+
 func ValidateRecordQueryFilter(x *RecordQueryFilter) error { return sdk.Validate(x, false, true) }
+
+func ValidateRelativeDateRange(x *RelativeDateRange) error { return sdk.Validate(x, false, true) }
 
 func ValidateBusinessLineFilter(x *BusinessLineFilter) error { return sdk.Validate(x, false, true) }
 
@@ -281,6 +287,14 @@ func ValidateRecordPlanRowCriticalPath(x *RecordPlanRowCriticalPath) error {
 }
 
 func ValidateSchedule(x *Schedule) error { return sdk.Validate(x, false, true) }
+
+func ValidateTerminationReason(x *TerminationReason) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordTermination(x *RecordTermination) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordFreeze(x *RecordFreeze) error { return sdk.Validate(x, false, true) }
+
+func ValidateSprintSettings(x *SprintSettings) error { return sdk.Validate(x, false, true) }
 
 func ValidateRecordFields(x *RecordFields) error { return sdk.Validate(x, false, true) }
 

@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/planning/v1/models.proto sha256: c7f505fedcabf1d8369fe1f77b9778fe0e75d3352475e6ca270dab7cfe2c6a61
+// common/planning/v1/models.proto sha256: 378e0a3cbdfce00dbae917838a79af9eddd5afb79da0c6bc6250b75302b48b3d
 // source: api-biz-go-sdk/planning/v1/common_models.proto
 
 package planningv1
@@ -251,6 +251,23 @@ const RecordPlan_RowsItemValue_STATUS_CATEGORY_DONE = v1.RecordPlan_RowsItemValu
 
 var RecordPlan_RowsItemValue_StatusCategoryKind_name = v1.RecordPlan_RowsItemValue_StatusCategoryKind_name
 var RecordPlan_RowsItemValue_StatusCategoryKind_value = v1.RecordPlan_RowsItemValue_StatusCategoryKind_value
+
+type RecordPlan_RowsItemValue_StatusColorKind = v1.RecordPlan_RowsItemValue_StatusColorKind
+
+const RecordPlan_RowsItemValue_STATUS_COLOR_UNSPECIFIED = v1.RecordPlan_RowsItemValue_STATUS_COLOR_UNSPECIFIED
+const RecordPlan_RowsItemValue_STATUS_COLOR_GRAY = v1.RecordPlan_RowsItemValue_STATUS_COLOR_GRAY
+const RecordPlan_RowsItemValue_STATUS_COLOR_RED = v1.RecordPlan_RowsItemValue_STATUS_COLOR_RED
+const RecordPlan_RowsItemValue_STATUS_COLOR_ORANGE = v1.RecordPlan_RowsItemValue_STATUS_COLOR_ORANGE
+const RecordPlan_RowsItemValue_STATUS_COLOR_YELLOW = v1.RecordPlan_RowsItemValue_STATUS_COLOR_YELLOW
+const RecordPlan_RowsItemValue_STATUS_COLOR_GREEN = v1.RecordPlan_RowsItemValue_STATUS_COLOR_GREEN
+const RecordPlan_RowsItemValue_STATUS_COLOR_TEAL = v1.RecordPlan_RowsItemValue_STATUS_COLOR_TEAL
+const RecordPlan_RowsItemValue_STATUS_COLOR_BLUE = v1.RecordPlan_RowsItemValue_STATUS_COLOR_BLUE
+const RecordPlan_RowsItemValue_STATUS_COLOR_PURPLE = v1.RecordPlan_RowsItemValue_STATUS_COLOR_PURPLE
+const RecordPlan_RowsItemValue_STATUS_COLOR_PINK = v1.RecordPlan_RowsItemValue_STATUS_COLOR_PINK
+const RecordPlan_RowsItemValue_STATUS_COLOR_BROWN = v1.RecordPlan_RowsItemValue_STATUS_COLOR_BROWN
+
+var RecordPlan_RowsItemValue_StatusColorKind_name = v1.RecordPlan_RowsItemValue_StatusColorKind_name
+var RecordPlan_RowsItemValue_StatusColorKind_value = v1.RecordPlan_RowsItemValue_StatusColorKind_value
 
 type RecordPlanCriticalEdge_KindKind = v1.RecordPlanCriticalEdge_KindKind
 

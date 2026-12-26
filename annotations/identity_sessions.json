@@ -25,7 +25,7 @@
   },
   "createAccountSession": {
     "summary": "Sign in to the account center with a personal account password",
-    "description": "Single-address deployments may also establish a member session.",
+    "description": "Single-address deployments may also establish a member session.\nA wrong password, an unknown login and a login that is locked after repeated failures all return 401 invalid_login_credentials. 401 unauthenticated means that the address is not the account center. Too many attempts return 429 rate_limit_exceeded or auth_busy.",
     "security": [],
     "responses": {
       "401": {
@@ -56,6 +56,23 @@
     },
     "success": {
       "description": "Account identity and session"
+    }
+  },
+  "renewAccountSession": {
+    "summary": "Extend the current account session",
+    "description": "Moves expiresAt to eight hours from now, but not past renewableUntil, seven days after the password was checked. The cookie value and the CSRF token stay the same, so that several tabs can renew at once. A revoked or expired session returns 401 invalid_account_session.",
+    "security": [
+      {
+        "accountSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The extended account session"
     }
   },
   "deleteAccountSession": {
@@ -104,10 +121,11 @@
     },
     "success": {
       "description": "Form to post to the canonical organization address"
-    }
+    },
+    "description": "401 invalid_sign_in_ticket means that the handoff is expired, used or for an organization without an active membership. Start the sign-in again. 403 sso_required means that the organization accepts only its sign-in service. 403 emergency_code_required answers an emergency owner who signed in with a password in the last 15 minutes: request a code with the purpose emergency and send challengeId and code. The session lasts one hour and cannot be renewed, and all owners get a mail."
   },
   "changeAccountPassword": {
-    "summary": "Change a personal account password with recent authentication",
+    "summary": "Change a personal account password with the current password",
     "security": [
       {
         "accountSessionCookie": []
@@ -120,7 +138,8 @@
     },
     "success": {
       "description": "Password changed and session rotated"
-    }
+    },
+    "description": "Supply the current password with any active account session. The password check takes the place of a recent sign-in. A successful change revokes the old account and member sessions and issues a new account session.\nThe server returns 400 invalid_password if the new password has fewer than 10 characters or exceeds 256 UTF-8 bytes. A wrong current password returns 403 invalid_current_password, and 429 login_temporarily_locked after repeated failures."
   },
   "inspectAccountPasswordSetup": {
     "summary": "Inspect the operator-issued personal password setup",
@@ -135,7 +154,8 @@
     },
     "success": {
       "description": "Personal password setup metadata"
-    }
+    },
+    "description": "404 invalid_password_setup means that the invitation is unknown, used, replaced or expired. Too many attempts return 429 rate_limit_exceeded."
   },
   "completeAccountPasswordSetup": {
     "summary": "Consume operator-issued setup and revoke older account and member sessions",
@@ -150,7 +170,8 @@
     },
     "success": {
       "description": "Password set and new account session issued"
-    }
+    },
+    "description": "404 invalid_password_setup means that the invitation is unknown, used, replaced or expired. The server returns 400 invalid_password if the password has fewer than 10 characters or exceeds 256 UTF-8 bytes. Too many attempts return 429 rate_limit_exceeded or auth_busy."
   },
   "startOrganizationSignIn": {
     "summary": "Bind a browser to this organization before account-center handoff",
@@ -162,7 +183,8 @@
     },
     "success": {
       "description": "Continue on the account center"
-    }
+    },
+    "description": "401 unauthenticated means that the address belongs to no organization."
   },
   "completeOrganizationSignIn": {
     "summary": "Redeem an organization ticket in the originating browser",
@@ -181,7 +203,8 @@
     },
     "success": {
       "description": "Member session issued, continue to the organization"
-    }
+    },
+    "description": "401 invalid_sign_in_ticket means that the handoff is expired, used or for an organization without an active membership. Start the sign-in again."
   },
   "getSignInMethods": {
     "tags": [
@@ -191,7 +214,8 @@
     "security": [],
     "success": {
       "description": "The available sign-in methods."
-    }
+    },
+    "description": "401 unauthenticated means that the address belongs to no organization."
   },
   "getMemberSession": {
     "tags": [
@@ -212,12 +236,32 @@
       "description": "Information about the current browser session."
     }
   },
+  "renewMemberSession": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Extend the current member session",
+    "description": "Moves expiresAt to eight hours from now, but not past renewableUntil, seven days after the password was checked. Call it while the member is active, for example when less than half of the time is left. The cookie value and the CSRF token stay the same, so that several tabs can renew at once and requests in flight stay valid. The account session that issued this session is extended with it. A session that ended through sign-out, a password change, removal of the member or expiry returns 401 unauthenticated and cannot be renewed.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The extended session, with the same CSRF token."
+    }
+  },
   "createPasswordSession": {
     "tags": [
       "Member Identity"
     ],
     "summary": "Sign in with a local account password",
-    "description": "The canonical organization host determines the tenant for both personal and managed accounts.",
+    "description": "The canonical organization host determines the tenant for both personal and managed accounts.\nA wrong password, an unknown login, a login without an active membership and a login that is locked after repeated failures all return 401 invalid_login_credentials. 401 unauthenticated means that the address belongs to no organization. Too many attempts return 429 rate_limit_exceeded or auth_busy.",
     "security": [],
     "responses": {
       "400": {
@@ -300,14 +344,15 @@
     },
     "success": {
       "description": "The intended tenant, member and login of this invitation."
-    }
+    },
+    "description": "404 invalid_password_setup means that the invitation is unknown, used, replaced or expired. Too many attempts return 429 rate_limit_exceeded."
   },
   "completePasswordSetup": {
     "tags": [
       "Member Identity"
     ],
     "summary": "Use an invitation to set the password and sign in",
-    "description": "A successful request consumes the invitation and revokes earlier browser sessions for the account.",
+    "description": "A successful request consumes the invitation and revokes earlier browser sessions for the account.\n404 invalid_password_setup means that the invitation is unknown, used, replaced or expired. The server returns 400 invalid_password if the password has fewer than 10 characters or exceeds 256 UTF-8 bytes. Too many attempts return 429 rate_limit_exceeded or auth_busy.",
     "security": [],
     "responses": {
       "400": {
@@ -374,7 +419,7 @@
       "Member Identity"
     ],
     "summary": "Change the signed-in account's local password",
-    "description": "Supply the current password. A successful change revokes the account's other browser sessions and retains the current session.",
+    "description": "Supply the current password with an active member session. The password check takes the place of a recent sign-in. A successful change revokes the old account and member sessions and issues a new member session.\nThe server returns 400 invalid_password if the new password has fewer than 10 characters or exceeds 256 UTF-8 bytes. A wrong current password returns 403 invalid_current_password, and 429 login_temporarily_locked after repeated failures. Personal accounts must change their password in the account center or receive 403 account_password_required.",
     "security": [
       {
         "memberSessionCookie": []
@@ -399,6 +444,1036 @@
     },
     "success": {
       "description": "The password was changed."
+    }
+  },
+  "listOwnSessions": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "List where the caller is signed in",
+    "description": "The active browser sessions of the caller in this organization, the current one first, then the newest.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The active sessions."
+    }
+  },
+  "endOwnSession": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Sign the caller out in one other place",
+    "description": "Also ends the account session that opened it, together with everything that this account session opened. 404 member_session_not_found means that the session does not exist or already ended. 409 current_member_session means that the caller has to use logoutMemberSession for the current session.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The session ended."
+    }
+  },
+  "endOtherOwnSessions": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Sign the caller out everywhere except here",
+    "description": "Also ends the account sessions that opened the other sessions. The current session stays.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The other sessions ended."
+    }
+  },
+  "startConnectionSignIn": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Send the browser to the sign-in service of the organization",
+    "description": "Sets a short-lived cookie that binds the sign-in to this browser. It is opened by a browser navigation. A failure also answers 303, to /?signInError=<code> of the organization: identity_connection_not_found, identity_provider_unavailable or identity_key_not_configured.",
+    "security": [],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "Redirect to the sign-in service."
+    }
+  },
+  "completeConnectionSignIn": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Complete a sign-in, a link or a test",
+    "description": "The sign-in service returns the browser to this address, which has to be registered there. A sign-in sets the member session cookie and answers 303 to /. A link answers 303 to /?connection=link and a test to /?connection=test. It is opened by a browser navigation. A failure also answers 303, to /?signInError=<code> of the organization: invalid_connection_sign_in, identity_provider_failed, identity_not_linked, identity_link_required, identity_already_linked, stale_identity_connection or member_identity_not_bound.",
+    "security": [],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "Redirect to the organization."
+    }
+  },
+  "listOwnIdentityLinks": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "List the sign-in services linked to the caller",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The linked services."
+    }
+  },
+  "startOwnIdentityLink": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Link a sign-in service to the caller",
+    "description": "The caller then signs in to the service at the returned address. 409 identity_provider_unavailable means that the service did not answer.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The address to open."
+    }
+  },
+  "removeOwnIdentityLink": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Remove a sign-in service from the caller",
+    "description": "Ends the sessions that the service opened. 409 last_sign_in_method means that the caller has no password.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The link was removed."
+    }
+  },
+  "listIdentityConnections": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "List the sign-in services of the organization",
+    "description": "Owners only.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The sign-in services."
+    }
+  },
+  "createIdentityConnection": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Add a sign-in service",
+    "description": "Starts as a draft. Owners only, with a sign-in in the last 15 minutes. 409 identity_key_not_configured means that the deployment has no key to protect secrets, and 409 identity_connection_limit that the organization has 10 services.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The new service."
+    }
+  },
+  "getIdentityConnection": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Get a sign-in service",
+    "description": "Owners only.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The sign-in service."
+    }
+  },
+  "updateIdentityConnection": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Replace the configuration of a sign-in service",
+    "description": "A new issuer, client or secret needs a new test before the next activation. An active service stays active with a new secret. Owners only, with a sign-in in the last 15 minutes. 409 stale_identity_connection means that expectedRevision is not current, and 409 identity_connection_in_use that the issuer and client can no longer change.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The changed service."
+    }
+  },
+  "deleteIdentityConnection": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Delete a sign-in service",
+    "description": "Only a service that is not active and has no linked members. Owners only, with a sign-in in the last 15 minutes. Otherwise 409 identity_connection_in_use.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The service was deleted."
+    }
+  },
+  "testIdentityConnection": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Test the present configuration of a sign-in service",
+    "description": "The owner then signs in to the service at the returned address. This links nothing and opens no session. Owners only, with a sign-in in the last 15 minutes.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The address to open."
+    }
+  },
+  "activateIdentityConnection": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Offer a sign-in service to members",
+    "description": "Owners only, with a sign-in in the last 15 minutes. 409 identity_connection_not_tested means that the present configuration has no successful test.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The active service."
+    }
+  },
+  "disableIdentityConnection": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Stop offering a sign-in service",
+    "description": "Ends the sessions that it opened. Owners only, with a sign-in in the last 15 minutes. 409 sign_in_method_required means that members would have no way to sign in. 409 sso_connection_required means that it is the last tested service while ssoRequired is true.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The disabled service."
+    }
+  },
+  "getSignInPolicy": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Get how members sign in",
+    "description": "Owners only.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The policy."
+    }
+  },
+  "updateSignInPolicy": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Change how members sign in",
+    "description": "Owners only, with a sign-in in the last 15 minutes. 409 stale_sign_in_policy means that expectedRevision is not current, and 409 sign_in_method_required that no service is active while passwords are off. ssoRequired needs a service that was tested with its present configuration (409 sso_connection_not_ready), an owner who entered through a service (409 sso_owner_not_linked) and at least one emergency owner (409 emergency_owner_required). An emergency owner has a personal account with a password and a verified e-mail address (400 invalid_emergency_owner).",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The changed policy."
+    }
+  },
+  "requestVerificationCode": {
+    "summary": "Send a verification code",
+    "description": "A code has 6 digits and is valid for 10 minutes. The answer is the same whether or not an account has this address. It sets a short-lived cookie, and only the same browser can use the code. add_contact and emergency need an account session and its CSRF token. emergency works only with a verified address of the account. register sends no code while registration is closed, unless an open invitation exists for the address.\n429 verification_code_rate_limited means that the last code is less than 60 seconds old or that the address received 10 codes in a day. 409 identity_key_not_configured means that the deployment does not send codes.",
+    "security": [
+      {},
+      {
+        "accountSessionCookie": []
+      }
+    ],
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "429": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The code was sent if the address can receive one."
+    }
+  },
+  "createAccountSessionByCode": {
+    "summary": "Sign in to the account center with a verification code",
+    "description": "Single-address deployments may also establish a member session. 401 invalid_verification_code covers a wrong, used and expired code, five wrong attempts, and another browser.",
+    "security": [
+      {
+        "verificationBrowserCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "429": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "Account session established"
+    }
+  },
+  "resetAccountPassword": {
+    "summary": "Set a new account password with a verification code",
+    "description": "Ends the older account and member sessions, and opens a new account session. It also sets the first password of an account. 401 invalid_verification_code covers a wrong, used and expired code, five wrong attempts, and another browser. The server returns 400 invalid_password if the new password has fewer than 10 characters or exceeds 256 UTF-8 bytes.",
+    "security": [
+      {
+        "verificationBrowserCookie": []
+      }
+    ],
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "429": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "Password set and new account session issued"
+    }
+  },
+  "listAccountContacts": {
+    "summary": "List the verified addresses of the account",
+    "security": [
+      {
+        "accountSessionCookie": []
+      }
+    ],
+    "responses": {
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The addresses."
+    }
+  },
+  "addAccountContact": {
+    "summary": "Add an address to the account",
+    "description": "The code comes from a request with the purpose add_contact. 403 recent_authentication_required means that the last sign-in is more than 15 minutes ago. 403 invalid_verification_code covers a wrong, used and expired code. 409 contact_taken means that an account already has the address.",
+    "security": [
+      {
+        "accountSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "429": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The new address."
+    }
+  },
+  "deleteAccountContact": {
+    "summary": "Remove an address from the account",
+    "description": "403 recent_authentication_required means that the last sign-in is more than 15 minutes ago. 409 last_account_contact means that the account has no other address.",
+    "security": [
+      {
+        "accountSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The address was removed."
+    }
+  },
+  "inspectAccountInvitation": {
+    "summary": "Read an invitation link before sign-in",
+    "description": "The link alone does not let anybody join. 404 invalid_invitation covers an unknown, used, expired and revoked invitation, and an inviter who no longer administers the organization.",
+    "security": [],
+    "responses": {
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "429": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The organization and the hidden address."
+    }
+  },
+  "listAccountInvitations": {
+    "summary": "List open invitations for the verified addresses of the account",
+    "security": [
+      {
+        "accountSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The open invitations."
+    }
+  },
+  "acceptAccountInvitation": {
+    "summary": "Join an organization",
+    "description": "Creates the member. Roles of the invitation follow within seconds. The account must have the invited address as a verified contact, otherwise 403 invitation_contact_required. 404 invalid_invitation covers an unknown, used, expired and revoked invitation, and an inviter who no longer administers the organization. 403 member_identity_not_bound means that the organization disabled this member. 409 already_tenant_member means that the account already is a member.",
+    "security": [
+      {
+        "accountSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The new member."
+    }
+  },
+  "declineAccountInvitation": {
+    "summary": "Decline an invitation",
+    "description": "The account must have the invited address as a verified contact, otherwise 403 invitation_contact_required. 404 invalid_invitation covers an unknown, used, expired and revoked invitation, and an inviter who no longer administers the organization.",
+    "security": [
+      {
+        "accountSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The invitation is closed."
+    }
+  },
+  "getAccountSignInOptions": {
+    "summary": "See how people can sign in at the account center",
+    "security": [],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The usable ways."
+    }
+  },
+  "createAccountOrganization": {
+    "summary": "Create an organization",
+    "description": "The account becomes the owner. 403 organization_creation_disabled means that only platform administrators may do this. 409 organization_limit_reached means that the account created 3 organizations already. 409 tenant_slug_taken and 400 invalid_tenant_slug concern the slug. 409 single_tenant_limit means that the deployment has one organization only.",
+    "security": [
+      {
+        "accountSessionCookie": []
+      }
+    ],
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The new organization."
+    }
+  },
+  "registerAccount": {
+    "summary": "Create a personal account",
+    "description": "The code comes from a request with the purpose register. The password is optional. If provided, it must have at least 10 characters and fit in 256 UTF-8 bytes. A violation returns 400 invalid_password. 401 invalid_verification_code covers a wrong, used and expired code, five wrong attempts, and another browser. 409 contact_taken means that an account already has the address. 403 registration_closed means that registration is closed and no open invitation exists for the address.",
+    "security": [
+      {
+        "verificationBrowserCookie": []
+      }
+    ],
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "429": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "Account created and account session established."
+    }
+  },
+  "getPlatformSettings": {
+    "summary": "Read the platform settings",
+    "description": "Needs the account session of a platform administrator, otherwise 403 platform_admin_required.",
+    "security": [
+      {
+        "accountSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The settings."
+    }
+  },
+  "updatePlatformSettings": {
+    "summary": "Change the platform settings",
+    "description": "Needs the account session of a platform administrator, otherwise 403 platform_admin_required. 403 recent_authentication_required means that the last sign-in is more than 15 minutes ago. 409 stale_platform_settings means that the revision is old. A method that is not allowed any more answers 403 sign_in_method_disabled in every organization. Open sessions continue.",
+    "security": [
+      {
+        "accountSessionCookie": []
+      }
+    ],
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The new settings."
+    }
+  },
+  "listTenantDomains": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "List the domains of the organization",
+    "description": "Owners only.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The domains."
+    }
+  },
+  "createTenantDomain": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Add a domain",
+    "description": "Publish the returned TXT record, then verify the domain. Owners only, with a sign-in in the last 15 minutes. 409 domain_exists, 409 domain_taken when another organization verified it, and 409 domain_limit_reached after 20 domains.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The domain, not verified yet."
+    }
+  },
+  "verifyTenantDomain": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Verify a domain",
+    "description": "Looks for the TXT record. In a verified domain, a managed member with the same e-mail address is linked to their first sign-in through a service of the organization. Owners only, with a sign-in in the last 15 minutes. 409 domain_not_verified means that the record was not found, 429 domain_check_too_soon that the last check is less than 10 seconds old, and 503 domain_lookup_failed that DNS did not answer.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "429": {
+        "$ref": "#/components/responses/Error"
+      },
+      "503": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The verified domain."
+    }
+  },
+  "deleteTenantDomain": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Remove a domain",
+    "description": "Links of members stay. Owners only, with a sign-in in the last 15 minutes.",
+    "security": [
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The domain was removed."
     }
   }
 }

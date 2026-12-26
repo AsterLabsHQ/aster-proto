@@ -471,14 +471,63 @@ message CrossSpaceCandidateField {
 message MyWorkPage {
   option (aster.common.v1.model) = { component: true };
 
+  message ReasonsItemValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    enum KindKind {
+      KIND_UNSPECIFIED = 0;
+      KIND_ASSIGNEE = 1 [(aster.common.v1.spelling) = "assignee"];
+      KIND_NODE = 2 [(aster.common.v1.spelling) = "node"];
+    }
+
+    optional KindKind kind = 1 [(aster.common.v1.member) = { required: 1 description: "assignee when the caller is assigned to the work item, node when the caller handles one of its active workflow nodes." }];
+    optional string nodeId = 2 [(aster.common.v1.member) = { description: "Present for a node." alias: "Id" }];
+    optional string nodeName = 3 [(aster.common.v1.member) = { description: "Present for a node." }];
+    optional string dueDate = 4 [(aster.common.v1.member) = { description: "Planned due date of the node or of the work item. A node without its own date has the date of the work item. Absent when neither has one." rules: "{\"format\":\"date\"}" }];
+  }
+
+  message DueDatesItemValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string dueDate = 1 [(aster.common.v1.member) = { description: "Absent for the work items without a due date." rules: "{\"format\":\"date\"}" }];
+    optional int64 count = 2 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":1}" }];
+  }
+
   message ItemsItemValue {
+    enum StatusCategoryKind {
+      STATUS_CATEGORY_UNSPECIFIED = 0;
+      STATUS_CATEGORY_TODO = 1 [(aster.common.v1.spelling) = "todo"];
+      STATUS_CATEGORY_IN_PROGRESS = 2 [(aster.common.v1.spelling) = "in_progress"];
+      STATUS_CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
+    }
+
+    enum StatusColorKind {
+      STATUS_COLOR_UNSPECIFIED = 0;
+      STATUS_COLOR_GRAY = 1 [(aster.common.v1.spelling) = "gray"];
+      STATUS_COLOR_RED = 2 [(aster.common.v1.spelling) = "red"];
+      STATUS_COLOR_ORANGE = 3 [(aster.common.v1.spelling) = "orange"];
+      STATUS_COLOR_YELLOW = 4 [(aster.common.v1.spelling) = "yellow"];
+      STATUS_COLOR_GREEN = 5 [(aster.common.v1.spelling) = "green"];
+      STATUS_COLOR_TEAL = 6 [(aster.common.v1.spelling) = "teal"];
+      STATUS_COLOR_BLUE = 7 [(aster.common.v1.spelling) = "blue"];
+      STATUS_COLOR_PURPLE = 8 [(aster.common.v1.spelling) = "purple"];
+      STATUS_COLOR_PINK = 9 [(aster.common.v1.spelling) = "pink"];
+      STATUS_COLOR_BROWN = 10 [(aster.common.v1.spelling) = "brown"];
+    }
+
     aster.common.v1.Project project = 1 [(aster.common.v1.member) = { required: 1 }];
     WorkItemSnapshot record = 2 [(aster.common.v1.member) = { required: 2 }];
     optional string typeName = 3 [(aster.common.v1.member) = { required: 3 }];
+    optional string statusName = 4 [(aster.common.v1.member) = { description: "Name of the status in the workflow that the work item uses." }];
+    optional StatusCategoryKind statusCategory = 5 [(aster.common.v1.member) = { description: "Category of the status in that workflow." }];
+    optional StatusColorKind statusColor = 6 [(aster.common.v1.member) = { description: "Named color of the status in the published workflow. Absent when no color was chosen." }];
+    optional string dueDate = 7 [(aster.common.v1.member) = { description: "The earliest due date of the reasons. Absent when none has one." rules: "{\"format\":\"date\"}" }];
+    repeated ReasonsItemValue reasons = 8 [(aster.common.v1.member) = { required: 4 description: "Why the work item waits for the caller." rules: "{\"minItems\":1}" }];
   }
 
   repeated ItemsItemValue items = 1 [(aster.common.v1.member) = { required: 1 }];
   optional string nextCursor = 2;
+  repeated DueDatesItemValue dueDates = 3 [(aster.common.v1.member) = { description: "Number of work items for each due date on all pages, the earliest date first and items without a date last. Present on the first page when sort is dueDate, unless there are no items." }];
 }
 
 message RecordBatchTransitionInput {
@@ -487,6 +536,21 @@ message RecordBatchTransitionInput {
   optional int64 expectedConfigRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
   repeated RecordBatchTransitionItem items = 2 [(aster.common.v1.member) = { required: 2 description: "Each work item ID may occur once." rules: "{\"minItems\":1,\"maxItems\":50}" }];
   optional string previewHash = 3 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
+  RecordPlacement placement = 4 [(aster.common.v1.member) = { description: "Also moves the items, in the order given here, to this place in the project's saved order. The status and the order change together or not at all." }];
+}
+
+message RecordPlacement {
+  option (aster.common.v1.model) = { component: true description: "A place next to another work item in the project's saved order. The order covers all items of the project, so the anchor can be in another status or outside the current filter." rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"beforeId\"]},{\"required\":[\"afterId\"]}]}" };
+
+  optional string beforeId = 1 [(aster.common.v1.member) = { alias: "WorkItemId" }];
+  optional string afterId = 2 [(aster.common.v1.member) = { alias: "WorkItemId" }];
+}
+
+message RecordRankInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated aster.common.v1.WorkItemId recordIds = 1 [(aster.common.v1.member) = { required: 1 description: "The items to move, in the order they take. The anchor cannot be one of them." rules: "{\"minItems\":1,\"maxItems\":50,\"uniqueItems\":true}" }];
+  RecordPlacement placement = 2 [(aster.common.v1.member) = { required: 2 }];
 }
 
 message RecordBatchTransitionItem {
@@ -496,6 +560,383 @@ message RecordBatchTransitionItem {
   optional string revision = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemRevision" }];
   aster.common.v1.RecordStatus status = 3 [(aster.common.v1.member) = { required: 3 }];
   map<string, aster.common.v1.NullableFieldValue> transitionValues = 4 [(aster.common.v1.member) = { description: "Field values for this item's pinned transition form." rules: "{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
+}
+
+message RecordSetQuery {
+  option (aster.common.v1.model) = { component: true implicit_object: true description: "The conditions and the order of a record query, without its paging members." rules: "{\"allOf\":[{\"not\":{\"anyOf\":[{\"required\":[\"cursor\"]},{\"required\":[\"limit\"]},{\"required\":[\"fieldIds\"]},{\"required\":[\"includeTotal\"]},{\"required\":[\"offset\"]},{\"required\":[\"positionOf\"]}]}}]}" };
+
+  RecordQueryInput recordQueryInput = 1 [(aster.common.v1.member) = { all_of: 1 }];
+}
+
+message RecordSelectionInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  RecordSetQuery query = 1;
+  optional int64 offset = 2 [(aster.common.v1.member) = { description: "The first position to select, counted from 0." rules: "{\"minimum\":0,\"maximum\":1000000,\"default\":0}" }];
+  optional int64 limit = 3 [(aster.common.v1.member) = { rules: "{\"minimum\":1,\"maximum\":5000,\"default\":5000}" }];
+}
+
+message RecordSelection {
+  option (aster.common.v1.model) = { component: true };
+
+  optional int64 configRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
+  optional string viewRevision = 2 [(aster.common.v1.member) = { alias: "ProjectViewReadRevision" }];
+  optional int64 total = 3 [(aster.common.v1.member) = { required: 2 description: "The number of items that match the query, which can be more than were selected." rules: "{\"minimum\":0}" }];
+  repeated WorkItemBatchItem items = 4 [(aster.common.v1.member) = { required: 3 description: "The selected items in query order." rules: "{\"maxItems\":5000}" }];
+}
+
+message RecordChangeInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string cursor = 1 [(aster.common.v1.member) = { description: "The cursor of the previous answer. Omit it to get a cursor for the current state." rules: "{\"minLength\":1}" }];
+  repeated aster.common.v1.WorkItemId recordIds = 2 [(aster.common.v1.member) = { description: "The items that the client shows. The answer names those that are no longer available to the caller." rules: "{\"maxItems\":500,\"uniqueItems\":true}" }];
+}
+
+message RecordChangePage {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string cursor = 1 [(aster.common.v1.member) = { required: 1 description: "Where the next call continues." }];
+  optional bool hasMore = 2 [(aster.common.v1.member) = { required: 2 description: "There are more changes already. Call again without waiting." }];
+  optional int64 configRevision = 3 [(aster.common.v1.member) = { required: 3 alias: "Revision" description: "The current definition of the project. Read the definition again when it differs from the one in use." }];
+  repeated WorkItemBatchItem items = 4 [(aster.common.v1.member) = { required: 4 description: "The active items that the caller can read and that changed, each once, in the order of the last change. An unchanged revision means that something other than the fields, status or people changed, such as a comment, a link or the plan." }];
+  repeated aster.common.v1.WorkItemId unavailableIds = 5 [(aster.common.v1.member) = { required: 5 description: "Those of the submitted recordIds that are archived, deleted or not readable. The answer does not tell which." rules: "{\"maxItems\":500}" }];
+}
+
+message RecordBatchInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum ActionKind {
+    ACTION_UNSPECIFIED = 0;
+    ACTION_UPDATE = 1 [(aster.common.v1.spelling) = "update"];
+    ACTION_TRANSITION = 2 [(aster.common.v1.spelling) = "transition"];
+    ACTION_ARCHIVE = 3 [(aster.common.v1.spelling) = "archive"];
+    ACTION_DELETE = 4 [(aster.common.v1.spelling) = "delete"];
+  }
+
+  optional ActionKind action = 1 [(aster.common.v1.member) = { required: 1 description: "update needs values, assigneeIds or schedule. transition needs status and accepts transitionValues. archive and delete accept no other member." }];
+  optional int64 expectedConfigRevision = 2 [(aster.common.v1.member) = { required: 2 alias: "Revision" }];
+  repeated WorkItemBatchItem items = 3 [(aster.common.v1.member) = { required: 3 description: "The work items with the revisions that the member saw, for example from the selection of a query. Each ID may occur once." rules: "{\"minItems\":1,\"maxItems\":5000}" }];
+  map<string, aster.common.v1.NullableFieldValue> values = 4 [(aster.common.v1.member) = { description: "Field values for every item. A null value clears an optional field. Attachments can only be cleared." rules: "{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
+  repeated aster.common.v1.Id assigneeIds = 5 [(aster.common.v1.member) = { description: "Replace the assignees of every item. An empty array clears them." }];
+  aster.common.v1.Schedule schedule = 6 [(aster.common.v1.member) = { description: "Replace the schedule of every item. An empty object clears it." }];
+  aster.common.v1.RecordStatus status = 7 [(aster.common.v1.member) = { description: "The status to move every item to." }];
+  map<string, aster.common.v1.NullableFieldValue> transitionValues = 8 [(aster.common.v1.member) = { description: "Field values for the transition form of every item." rules: "{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
+}
+
+message RecordBatch {
+  option (aster.common.v1.model) = { component: true description: "A change of many work items that runs in the background. It belongs to the member who created it; nobody else can see it." rules: "{\"additionalProperties\":false}" };
+
+  enum ActionKind {
+    ACTION_UNSPECIFIED = 0;
+    ACTION_UPDATE = 1 [(aster.common.v1.spelling) = "update"];
+    ACTION_TRANSITION = 2 [(aster.common.v1.spelling) = "transition"];
+    ACTION_ARCHIVE = 3 [(aster.common.v1.spelling) = "archive"];
+    ACTION_DELETE = 4 [(aster.common.v1.spelling) = "delete"];
+  }
+
+  enum StatusKind {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_QUEUED = 1 [(aster.common.v1.spelling) = "queued"];
+    STATUS_RUNNING = 2 [(aster.common.v1.spelling) = "running"];
+    STATUS_COMPLETED = 3 [(aster.common.v1.spelling) = "completed"];
+    STATUS_FAILED = 4 [(aster.common.v1.spelling) = "failed"];
+    STATUS_CANCELED = 5 [(aster.common.v1.spelling) = "canceled"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional ActionKind action = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional StatusKind status = 3 [(aster.common.v1.member) = { required: 3 description: "completed means that every item was tried; some can be rejected. After failed or canceled, the items that were changed before stay changed." }];
+  optional int64 totalItems = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"minimum\":1}" }];
+  optional int64 changedItems = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"minimum\":0}" }];
+  optional int64 rejectedItems = 6 [(aster.common.v1.member) = { required: 6 rules: "{\"minimum\":0}" }];
+  optional string errorCode = 7 [(aster.common.v1.member) = { description: "Why the batch failed as a whole, for example because the member lost access to the project. record_batch_failed stands for an unexpected failure." }];
+  optional string errorMessage = 8;
+  optional string createdAt = 9 [(aster.common.v1.member) = { required: 7 rules: "{\"format\":\"date-time\"}" }];
+  optional string finishedAt = 10 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+  optional string expiresAt = 11 [(aster.common.v1.member) = { required: 8 description: "The batch and its rejections are forgotten after this time, 24 hours after it was created. The changes stay." rules: "{\"format\":\"date-time\"}" }];
+}
+
+message RecordBatchList {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated RecordBatch items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":20}" }];
+}
+
+message RecordBatchRejection {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string code = 2 [(aster.common.v1.member) = { required: 2 description: "The code that the direct batch operation gives for this item. record_not_found also stands for an item that the member cannot see." }];
+  optional string message = 3 [(aster.common.v1.member) = { required: 3 }];
+}
+
+message RecordBatchRejectionList {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated RecordBatchRejection items = 1 [(aster.common.v1.member) = { required: 1 description: "In the order in which the groups of items were tried." rules: "{\"maxItems\":5000}" }];
+}
+
+message RecordExport {
+  option (aster.common.v1.model) = { component: true description: "A work item export that runs in the background. It belongs to the member who created it; nobody else can see it." rules: "{\"additionalProperties\":false}" };
+
+  enum StatusKind {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_QUEUED = 1 [(aster.common.v1.spelling) = "queued"];
+    STATUS_RUNNING = 2 [(aster.common.v1.spelling) = "running"];
+    STATUS_READY = 3 [(aster.common.v1.spelling) = "ready"];
+    STATUS_FAILED = 4 [(aster.common.v1.spelling) = "failed"];
+    STATUS_CANCELED = 5 [(aster.common.v1.spelling) = "canceled"];
+  }
+
+  enum FormatKind {
+    FORMAT_UNSPECIFIED = 0;
+    FORMAT_CSV = 1 [(aster.common.v1.spelling) = "csv"];
+    FORMAT_XLSX = 2 [(aster.common.v1.spelling) = "xlsx"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional StatusKind status = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional FormatKind format = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional int64 exportedRows = 4 [(aster.common.v1.member) = { required: 4 description: "Rows written so far. It is updated every few seconds and can start again when an attempt is repeated." rules: "{\"minimum\":0}" }];
+  optional int64 totalRows = 5 [(aster.common.v1.member) = { description: "Rows of the file. Absent until the export has counted them." rules: "{\"minimum\":0}" }];
+  optional int64 sizeBytes = 6 [(aster.common.v1.member) = { description: "Size of the file. Present when the export is ready." rules: "{\"format\":\"int64\",\"minimum\":1}" }];
+  optional string errorCode = 7 [(aster.common.v1.member) = { description: "Reason of a failure, with the codes of the direct export. record_export_failed stands for an unexpected failure." }];
+  optional string errorMessage = 8;
+  optional string createdAt = 9 [(aster.common.v1.member) = { required: 9 rules: "{\"format\":\"date-time\"}" }];
+  optional string finishedAt = 10 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+  optional string expiresAt = 11 [(aster.common.v1.member) = { required: 11 description: "The export and its file are deleted after this time, 24 hours after it was created." rules: "{\"format\":\"date-time\"}" }];
+}
+
+message RecordExportList {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated RecordExport items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":20}" }];
+}
+
+message RecordExportDownload {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string fileName = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional int64 sizeBytes = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"format\":\"int64\",\"minimum\":1}" }];
+  optional string sha256 = 3 [(aster.common.v1.member) = { required: 3 alias: "FileSHA256" }];
+  FileSignedRequest download = 4 [(aster.common.v1.member) = { required: 4 }];
+}
+
+message RecordGroupInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  RecordSetQuery query = 1 [(aster.common.v1.member) = { description: "The items to group. Omit to group every active item. The sort has no effect." }];
+  RecordGroupBy groupBy = 2 [(aster.common.v1.member) = { required: 1 }];
+  optional string search = 3 [(aster.common.v1.member) = { description: "Return only the tags that contain this text, ignoring case. Only for a tags field. The total still counts every matching item." rules: "{\"maxLength\":200}" }];
+  optional int64 limit = 4 [(aster.common.v1.member) = { description: "Return only the first groups. hasMore tells whether there are others." rules: "{\"minimum\":1,\"maximum\":1000}" }];
+}
+
+message RecordGroupBy {
+  option (aster.common.v1.model) = { component: true description: "A custom field or a built-in property. Custom fields need one effective work item type and a select, multi_select, member, multi_member, boolean or tags kind." rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]}]}" };
+
+  enum PropertyKind {
+    PROPERTY_UNSPECIFIED = 0;
+    PROPERTY_STATUS = 1 [(aster.common.v1.spelling) = "status"];
+    PROPERTY_TYPE = 2 [(aster.common.v1.spelling) = "type"];
+    PROPERTY_ASSIGNEE = 3 [(aster.common.v1.spelling) = "assignee"];
+  }
+
+  optional string fieldId = 1 [(aster.common.v1.member) = { alias: "Id" }];
+  optional PropertyKind property = 2;
+}
+
+message RecordGroupResult {
+  option (aster.common.v1.model) = { component: true };
+
+  optional int64 configRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
+  optional string viewRevision = 2 [(aster.common.v1.member) = { alias: "ProjectViewReadRevision" }];
+  optional int64 total = 3 [(aster.common.v1.member) = { required: 2 description: "The number of matching items. An item with several assignees or options counts once here and once in each of its groups." rules: "{\"minimum\":0}" }];
+  optional int64 unreadable = 4 [(aster.common.v1.member) = { required: 3 description: "Matching items whose value of the field the caller cannot read. They are in no group." rules: "{\"minimum\":0}" }];
+  repeated RecordGroup groups = 5 [(aster.common.v1.member) = { required: 4 description: "Groups that have items, in the order of the statuses, types or options, or by member name. Tags are ordered by their number of items, the most used first. The group without a value comes last." rules: "{\"maxItems\":1000}" }];
+  optional bool hasMore = 6 [(aster.common.v1.member) = { description: "True when the limit left out groups. Omitted otherwise." }];
+}
+
+message RecordGroup {
+  option (aster.common.v1.model) = { component: true };
+
+  enum StatusCategoryKind {
+    STATUS_CATEGORY_UNSPECIFIED = 0;
+    STATUS_CATEGORY_TODO = 1 [(aster.common.v1.spelling) = "todo"];
+    STATUS_CATEGORY_IN_PROGRESS = 2 [(aster.common.v1.spelling) = "in_progress"];
+    STATUS_CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
+  }
+
+  enum StatusColorKind {
+    STATUS_COLOR_UNSPECIFIED = 0;
+    STATUS_COLOR_GRAY = 1 [(aster.common.v1.spelling) = "gray"];
+    STATUS_COLOR_RED = 2 [(aster.common.v1.spelling) = "red"];
+    STATUS_COLOR_ORANGE = 3 [(aster.common.v1.spelling) = "orange"];
+    STATUS_COLOR_YELLOW = 4 [(aster.common.v1.spelling) = "yellow"];
+    STATUS_COLOR_GREEN = 5 [(aster.common.v1.spelling) = "green"];
+    STATUS_COLOR_TEAL = 6 [(aster.common.v1.spelling) = "teal"];
+    STATUS_COLOR_BLUE = 7 [(aster.common.v1.spelling) = "blue"];
+    STATUS_COLOR_PURPLE = 8 [(aster.common.v1.spelling) = "purple"];
+    STATUS_COLOR_PINK = 9 [(aster.common.v1.spelling) = "pink"];
+    STATUS_COLOR_BROWN = 10 [(aster.common.v1.spelling) = "brown"];
+  }
+
+  optional string key = 1 [(aster.common.v1.member) = { description: "The status, type, option or member ID, the tag, or true or false. Absent for items without a value." }];
+  optional int64 count = 2 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":1}" }];
+  optional string statusName = 3 [(aster.common.v1.member) = { description: "Name of the status when grouping by status. Different types and workflow versions can give one ID several names; the latest version that has an item with this status decides." }];
+  optional StatusCategoryKind statusCategory = 4 [(aster.common.v1.member) = { description: "Category of the status, from the same workflow as statusName." }];
+  optional StatusColorKind statusColor = 5 [(aster.common.v1.member) = { description: "Named color of the status in the published version of that workflow. Absent when no color was chosen." }];
+}
+
+message CopyRecordInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string title = 1 [(aster.common.v1.member) = { description: "The title of the source when omitted." }];
+  optional bool includeSubtasks = 2 [(aster.common.v1.member) = { description: "Also copy the readable subtasks at every level, at most 100." }];
+}
+
+message CopyRecordResult {
+  option (aster.common.v1.model) = { component: true };
+
+  WorkItemSnapshot item = 1 [(aster.common.v1.member) = { required: 1 }];
+  repeated aster.common.v1.Id droppedFieldIds = 2 [(aster.common.v1.member) = { required: 2 description: "Readable fields of the source or its subtasks with a value that was not copied completely, because the field, an option or a member is gone, or because the value is a file." rules: "{\"uniqueItems\":true}" }];
+}
+
+message RecordCapabilitiesInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated aster.common.v1.WorkItemId recordIds = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minItems\":1,\"maxItems\":100,\"uniqueItems\":true}" }];
+}
+
+message RecordAttachmentsInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated aster.common.v1.WorkItemId recordIds = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minItems\":1,\"maxItems\":100,\"uniqueItems\":true}" }];
+}
+
+message RecordAttachments {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string recordId = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  repeated RecordAttachment attachments = 2 [(aster.common.v1.member) = { required: 2 description: "In upload order. The value of the field has the order that people see." }];
+}
+
+message RecordAttachment {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "FileUploadId" }];
+  optional string fieldId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string fileName = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional int64 sizeBytes = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"format\":\"int64\",\"minimum\":1}" }];
+  optional string contentType = 5 [(aster.common.v1.member) = { required: 5 description: "The usual media type of the file name, for an icon or a viewer. It was not checked against the content." }];
+  optional string uploadedAt = 6 [(aster.common.v1.member) = { required: 6 rules: "{\"format\":\"date-time\"}" }];
+}
+
+message RecordCapabilities {
+  option (aster.common.v1.model) = { component: true };
+
+  optional int64 configRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
+  repeated RecordCapabilityItem items = 2 [(aster.common.v1.member) = { required: 2 description: "One entry for each requested ID, in request order." }];
+}
+
+message RecordCapabilityItem {
+  option (aster.common.v1.model) = { component: true };
+
+  enum ActionKind {
+    ACTION_UNSPECIFIED = 0;
+    ACTION_UPDATE = 1 [(aster.common.v1.spelling) = "update"];
+    ACTION_BATCH_UPDATE = 2 [(aster.common.v1.spelling) = "batchUpdate"];
+    ACTION_TRANSITION = 3 [(aster.common.v1.spelling) = "transition"];
+    ACTION_ARCHIVE = 4 [(aster.common.v1.spelling) = "archive"];
+    ACTION_DELETE = 5 [(aster.common.v1.spelling) = "delete"];
+    ACTION_EXPORT = 6 [(aster.common.v1.spelling) = "export"];
+    ACTION_UNARCHIVE = 7 [(aster.common.v1.spelling) = "unarchive"];
+    ACTION_CHANGE_TYPE = 8 [(aster.common.v1.spelling) = "changeType"];
+    ACTION_TERMINATE = 9 [(aster.common.v1.spelling) = "terminate"];
+    ACTION_RESUME = 10 [(aster.common.v1.spelling) = "resume"];
+    ACTION_FREEZE = 11 [(aster.common.v1.spelling) = "freeze"];
+    ACTION_UNFREEZE = 12 [(aster.common.v1.spelling) = "unfreeze"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string code = 2 [(aster.common.v1.member) = { description: "Present as record_not_found when the item does not exist or is not visible." }];
+  optional string message = 3;
+  repeated ActionKind actions = 4 [(aster.common.v1.member) = { required: 2 description: "What the caller may do with the item. An item with a node workflow never lists transition, because node commands move it." rules: "{\"uniqueItems\":true}" }];
+  repeated aster.common.v1.Id writableFieldIds = 5 [(aster.common.v1.member) = { required: 3 description: "Custom fields that the caller may change on this item, in the order of its type. Empty when update is not listed." }];
+}
+
+message RecordTransitionTargetsInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated aster.common.v1.WorkItemId recordIds = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minItems\":1,\"maxItems\":50,\"uniqueItems\":true}" }];
+}
+
+message RecordTransitionTargets {
+  option (aster.common.v1.model) = { component: true };
+
+  optional int64 configRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
+  repeated RecordTransitionTargetItem items = 2 [(aster.common.v1.member) = { required: 2 description: "One entry for each requested ID, in request order." }];
+}
+
+// The statuses that one work item can move to directly. The code explains why an
+// item cannot move at all, for example because it is not visible or the caller
+// may not transition it. An item with a node workflow has no targets. Its status
+// follows its nodes, so nodeTargets lists the actions on them.
+message RecordTransitionTargetItem {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  aster.common.v1.RecordStatus status = 2 [(aster.common.v1.member) = { description: "The current status. Absent when the item is not visible." }];
+  optional string code = 3;
+  optional string message = 4;
+  optional bool batchAllowed = 6 [(aster.common.v1.member) = { required: 3 description: "The caller may include this item in a batch command. Without it, the item can still move on its own." }];
+  repeated RecordTransitionTarget targets = 5 [(aster.common.v1.member) = { required: 2 description: "Statuses that a transition connects to the current one. No other status can be reached directly." }];
+  repeated RecordNodeTarget nodeTargets = 7 [(aster.common.v1.member) = { description: "For an item with a node workflow: the confirmation and the possible returns of each active node." }];
+}
+
+// A node of the workflow version that the work item uses.
+message RecordNodeReference {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+}
+
+// What one action on an active node would do.
+message RecordNodeTarget {
+  option (aster.common.v1.model) = { component: true };
+
+  enum ActionKind {
+    ACTION_UNSPECIFIED = 0;
+    ACTION_CONFIRM = 1 [(aster.common.v1.spelling) = "confirm"];
+    ACTION_RETURN = 2 [(aster.common.v1.spelling) = "return"];
+  }
+
+  RecordNodeReference node = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional int64 attempt = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":1}" }];
+  optional string revision = 3 [(aster.common.v1.member) = { description: "Send it with the action. Absent when the action is not allowed." alias: "RecordNodeRevision" }];
+  optional ActionKind action = 4 [(aster.common.v1.member) = { required: 3 }];
+  RecordNodeReference returnTo = 5 [(aster.common.v1.member) = { description: "The node that a return opens again." }];
+  optional bool allowed = 6 [(aster.common.v1.member) = { required: 4 }];
+  optional bool waits = 7 [(aster.common.v1.member) = { description: "The service accepts the action, but it takes effect only when the condition in code is met, for example when the other assignees have confirmed." }];
+  aster.common.v1.RecordStatus status = 8 [(aster.common.v1.member) = { description: "The status of the work item after the action. Absent when the action is not allowed or the result depends on the conclusion." }];
+  repeated RecordNodeReference opens = 9 [(aster.common.v1.member) = { description: "The nodes that become active. The values of the form can still change the branch." }];
+  optional bool hasForm = 10 [(aster.common.v1.member) = { description: "The node has a completion form." }];
+  optional bool requiresForm = 11 [(aster.common.v1.member) = { description: "The node completes only with form values that the item does not hold yet." }];
+  optional bool requiresConclusion = 12 [(aster.common.v1.member) = { description: "The confirmation needs a conclusion, so it cannot be part of a batch." }];
+  optional string code = 13 [(aster.common.v1.member) = { description: "Why the action is not allowed, or what it waits for." }];
+  optional string message = 14;
+}
+
+message RecordTransitionTarget {
+  option (aster.common.v1.model) = { component: true };
+
+  aster.common.v1.RecordStatus status = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional bool allowed = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional bool hasForm = 3 [(aster.common.v1.member) = { description: "The transition has a form." }];
+  optional bool requiresForm = 4 [(aster.common.v1.member) = { description: "The transition is allowed only with form values that the item does not hold yet. The preview checks them together with the conditions that depend on them." }];
+  optional bool willArchive = 5 [(aster.common.v1.member) = { description: "Entering this status archives the item." }];
+  optional string code = 6 [(aster.common.v1.member) = { description: "Why the item cannot move to this status now." }];
+  optional string message = 7;
 }
 
 message RecordBatchNodeActionInput {
@@ -923,7 +1364,7 @@ message RecordRecycleBinRestoreInput {
 }
 
 message RecordCommentBody {
-  option (aster.common.v1.model) = { component: true description: "Markdown source, 1 to 16000 UTF-8 bytes after trimming outer whitespace. Internal line breaks and tabs are retained. The NUL character is disallowed." layout: VALUE };
+  option (aster.common.v1.model) = { component: true description: "Markdown source, 1 to 16000 UTF-8 bytes after trimming outer whitespace. Internal line breaks and tabs are retained. The NUL character is disallowed. The syntax and the object links are those of a rich_text field value. Write a mention as the Markdown link [name](aster:member/<member ID>) and list the same member in mentionMemberIds. The server does not read mentions from the text, and it notifies only the listed members." layout: VALUE };
 
   optional string value = 1 [(aster.common.v1.member) = { rules: "{\"minLength\":1}" }];
 }
@@ -967,6 +1408,27 @@ message RecordFollowerPage {
 message FollowedRecord {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
 
+  enum StatusCategoryKind {
+    STATUS_CATEGORY_UNSPECIFIED = 0;
+    STATUS_CATEGORY_TODO = 1 [(aster.common.v1.spelling) = "todo"];
+    STATUS_CATEGORY_IN_PROGRESS = 2 [(aster.common.v1.spelling) = "in_progress"];
+    STATUS_CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
+  }
+
+  enum StatusColorKind {
+    STATUS_COLOR_UNSPECIFIED = 0;
+    STATUS_COLOR_GRAY = 1 [(aster.common.v1.spelling) = "gray"];
+    STATUS_COLOR_RED = 2 [(aster.common.v1.spelling) = "red"];
+    STATUS_COLOR_ORANGE = 3 [(aster.common.v1.spelling) = "orange"];
+    STATUS_COLOR_YELLOW = 4 [(aster.common.v1.spelling) = "yellow"];
+    STATUS_COLOR_GREEN = 5 [(aster.common.v1.spelling) = "green"];
+    STATUS_COLOR_TEAL = 6 [(aster.common.v1.spelling) = "teal"];
+    STATUS_COLOR_BLUE = 7 [(aster.common.v1.spelling) = "blue"];
+    STATUS_COLOR_PURPLE = 8 [(aster.common.v1.spelling) = "purple"];
+    STATUS_COLOR_PINK = 9 [(aster.common.v1.spelling) = "pink"];
+    STATUS_COLOR_BROWN = 10 [(aster.common.v1.spelling) = "brown"];
+  }
+
   optional string projectId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
   optional string projectName = 2 [(aster.common.v1.member) = { required: 2 }];
   optional string recordId = 3 [(aster.common.v1.member) = { required: 3 alias: "WorkItemId" }];
@@ -977,6 +1439,10 @@ message FollowedRecord {
   optional string displayCode = 8;
   optional string followedAt = 9 [(aster.common.v1.member) = { required: 8 rules: "{\"format\":\"date-time\"}" }];
   optional string archivedAt = 10 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+  optional string spaceId = 11 [(aster.common.v1.member) = { required: 9 alias: "Id" }];
+  optional string statusName = 12 [(aster.common.v1.member) = { description: "Name of the status in the workflow that the work item uses." }];
+  optional StatusCategoryKind statusCategory = 13 [(aster.common.v1.member) = { description: "Category of the status in that workflow." }];
+  optional StatusColorKind statusColor = 14 [(aster.common.v1.member) = { description: "Named color of the status in the published workflow. Absent when no color was chosen." }];
 }
 
 message FollowedRecordPage {
@@ -1020,7 +1486,7 @@ message RecordHistoryEntry {
   optional string type = 2 [(aster.common.v1.member) = { required: 2 description: "Event type, such as work_item.updated or work_item.linked. Future event types may be added." }];
   optional string occurredAt = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"date-time\"}" }];
   RecordHistoryActor actor = 4 [(aster.common.v1.member) = { required: 4 }];
-  map<string, google.protobuf.Value> data = 5 [(aster.common.v1.member) = { required: 5 description: "Event-specific details, such as the previous and new status or the linked record IDs. Link history includes events for a visible peer only when the caller can read the current relation selector. Review history hides inaccessible deliverable and issue IDs. It omits all identifiers for a restricted node the caller cannot access." open_object: true rules: "{\"additionalProperties\":true}" }];
+  map<string, google.protobuf.Value> data = 5 [(aster.common.v1.member) = { required: 5 description: "Event-specific details. The response has no names for the IDs in it. work_item.created has typeId, ownerId (empty without a task owner, absent when the owner is hidden) and, when set, workflowId, businessLineId, displayCode, origin (import) and importId. work_item.updated has titleChanged and fieldIds. work_item.status_changed has the status IDs previousStatus and status. work_item.schedule_changed has previousSchedule and schedule, each null or an object with startDate, dueDate and estimateMinutes. work_item.assignees_changed has previousAssigneeIds and assigneeIds. work_item.roles_changed has roleIds, and work_item.role_appearance_changed has activatedRoleIds and deactivatedRoleIds. work_item.business_line_changed has previousBusinessLineId and businessLineId, null when unset. work_item.archived has archivedAt, work_item.restored previousArchivedAt, work_item.deleted deletedAt, work_item.terminated terminatedAt and optionally reasonId, work_item.resumed previousTerminatedAt, work_item.frozen frozenAt, work_item.unfrozen previousFrozenAt, each of these four with the note when there is one, and work_item.recovered previousDeletedAt. work_item.workflow_migrated has previousWorkflowId, workflowId, previousStatus, status, previousProjectRevision and projectRevision. work_item.type_changed has previousTypeId, typeId, previousWorkflowId, workflowId, previousStatus, status, fieldIds and droppedFieldIds. work_item.linked and work_item.unlinked have relationId, sourceId and targetId. work_item.comment_created, comment_updated and comment_deleted have recordId, commentId and commentRevision. work_item.plan_baseline_created and plan_baseline_deleted have baselineId. The node events node_activated, node_confirmed, node_completed and node_returned have nodeId, attempt and workflowId. node_confirmed adds completed and may add conclusionId, conclusionRevised and conclusionBlocked, all three only for the voter and administrators. node_completed adds selectedSuccessorIds and may add confirmationOverridden, completionTrigger (deliverables), conclusionId, conclusionOutcome (passed, failed or neutral) and conclusionSource (single, rule, independent or override). node_returned adds targetNodeId and targetAttempt and may add delegated. node_assignees_changed has nodeId and workflowId. node_confirmation_overridden has nodeId, attempt and workflowId, and node_confirmations_revoked has attempts, a list of nodeId and attempt. work_item.comment_mentioned has commentId, commentRevision and, until the comment is deleted, mentionMemberIds. work_item.plan_activity_dependencies_updated and task_dependencies_updated have the numbers setCount and removeCount, and work_item.cross_project_plan_dependency_updated has operation (set or remove) and kind (finish_to_start or finish_to_finish). review_element_added and review_element_trimmed have workflowId, nodeId and deliverableId, and review_issue_raised has workflowId, nodeId and issueRecordId. Other event types may have no details. Link history includes events for a visible peer only when the caller can read the current relation selector. Review history hides inaccessible deliverable and issue IDs. It omits all identifiers for a restricted node the caller cannot access." open_object: true rules: "{\"additionalProperties\":true}" }];
   repeated RecordHistoryChange changes = 6 [(aster.common.v1.member) = { description: "Exact changes recorded with this event. An accepted review vote records one personal opinion change on work_item.node_confirmed, including the vote that completes the node. Opinion history and override reasons are only visible to the author and administrators with access to this work item. Older audit entries may omit this property." }];
 }
 
@@ -1104,4 +1570,273 @@ message Workspace {
   repeated aster.common.v1.RecordType types = 5 [(aster.common.v1.member) = { required: 3 }];
   repeated aster.common.v1.ProjectModule modules = 6 [(aster.common.v1.member) = { required: 4 }];
   repeated aster.common.v1.Relation relations = 7 [(aster.common.v1.member) = { required: 5 }];
+}
+
+message AgentToolRequest {
+  option (aster.common.v1.model) = { component: true description: "One JSON-RPC 2.0 message of the Model Context Protocol. tools/list returns the names and the JSON Schemas of the tools." };
+
+  optional string jsonrpc = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"const\":\"2.0\"}" }];
+  AgentToolCallId id = 2 [(aster.common.v1.member) = { description: "Chosen by the client and returned with the result. A notification has none." }];
+  optional string method = 3 [(aster.common.v1.member) = { required: 2 description: "Such as tools/list or tools/call." rules: "{\"minLength\":1,\"maxLength\":128}" }];
+  map<string, google.protobuf.Value> params = 4 [(aster.common.v1.member) = { description: "The parameters of the method, as the protocol defines them." open_object: true rules: "{\"additionalProperties\":true}" }];
+}
+
+message AgentToolResponse {
+  option (aster.common.v1.model) = { component: true description: "The JSON-RPC 2.0 answer to one message. It has either a result or an error." };
+
+  optional string jsonrpc = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"const\":\"2.0\"}" }];
+  AgentToolCallId id = 2;
+  map<string, google.protobuf.Value> result = 3 [(aster.common.v1.member) = { description: "The result of the method. A refused tool call is a result with isError true and a text that starts with the error code." open_object: true rules: "{\"additionalProperties\":true}" }];
+  AgentToolProtocolError error = 4;
+}
+
+message AgentToolCallId {
+  option (aster.common.v1.model) = { component: true layout: TYPE_SET };
+
+  oneof value {
+    string text = 1;
+    int64 number = 2;
+  }
+}
+
+message AgentToolProtocolError {
+  option (aster.common.v1.model) = { component: true description: "A message that the server could not process." };
+
+  optional int64 code = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional string message = 2 [(aster.common.v1.member) = { required: 2 }];
+  map<string, google.protobuf.Value> data = 3 [(aster.common.v1.member) = { open_object: true rules: "{\"additionalProperties\":true}" }];
+}
+
+message RecordTypeChangeFieldMapping {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string sourceFieldId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string targetFieldId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+}
+
+message RecordTypeChangeInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string targetTypeId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string targetWorkflowId = 2 [(aster.common.v1.member) = { description: "The default workflow of the target type when omitted." alias: "Id" }];
+  optional string targetStatusId = 3 [(aster.common.v1.member) = { description: "When omitted, the status with the present ID if the target workflow has it, otherwise its initial status. A node workflow always starts at its initial status." alias: "Id" }];
+  repeated RecordTypeChangeFieldMapping fieldMappings = 4 [(aster.common.v1.member) = { description: "Fields without a mapping go to the target field with the same key and kind." rules: "{\"maxItems\":200}" }];
+  map<string, aster.common.v1.FieldValue> values = 5 [(aster.common.v1.member) = { description: "Values of target fields. They win over mapped values." rules: "{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
+  optional string expectedRevision = 6 [(aster.common.v1.member) = { required: 2 alias: "WorkItemRevision" }];
+}
+
+message RecordTypeChangeCommit {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string targetTypeId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string targetWorkflowId = 2 [(aster.common.v1.member) = { description: "The default workflow of the target type when omitted." alias: "Id" }];
+  optional string targetStatusId = 3 [(aster.common.v1.member) = { description: "When omitted, the status with the present ID if the target workflow has it, otherwise its initial status. A node workflow always starts at its initial status." alias: "Id" }];
+  repeated RecordTypeChangeFieldMapping fieldMappings = 4 [(aster.common.v1.member) = { description: "Fields without a mapping go to the target field with the same key and kind." rules: "{\"maxItems\":200}" }];
+  map<string, aster.common.v1.FieldValue> values = 5 [(aster.common.v1.member) = { description: "Values of target fields. They win over mapped values." rules: "{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
+  optional string expectedRevision = 6 [(aster.common.v1.member) = { required: 2 alias: "WorkItemRevision" }];
+  optional string previewHash = 7 [(aster.common.v1.member) = { required: 3 description: "From the preview of the same input." rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
+}
+
+message RecordTypeChangeFieldResult {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string sourceFieldId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string targetFieldId = 2 [(aster.common.v1.member) = { required: 2 description: "null when the value is lost." nullable: true }];
+}
+
+message RecordTypeChangeDroppedLink {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string relationId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional int64 count = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":1}" }];
+}
+
+message RecordTypeChangePreview {
+  option (aster.common.v1.model) = { component: true rules: "{\"if\":{\"properties\":{\"action\":{\"const\":\"change\"}}},\"then\":{\"required\":[\"previewHash\"]},\"else\":{\"not\":{\"required\":[\"previewHash\"]}}}" };
+
+  enum ActionKind {
+    ACTION_UNSPECIFIED = 0;
+    ACTION_CHANGE = 1 [(aster.common.v1.spelling) = "change"];
+    ACTION_BLOCKED = 2 [(aster.common.v1.spelling) = "blocked"];
+  }
+
+  optional string previewHash = 1 [(aster.common.v1.member) = { description: "Required to commit the change. Absent when the change is blocked." rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
+  optional ActionKind action = 2 [(aster.common.v1.member) = { required: 1 }];
+  optional string targetWorkflowId = 3 [(aster.common.v1.member) = { required: 2 }];
+  optional string targetStatusId = 4 [(aster.common.v1.member) = { required: 3 }];
+  repeated RecordWorkflowMigrationOption availableWorkflows = 5 [(aster.common.v1.member) = { required: 4 }];
+  repeated aster.common.v1.WorkflowStatus availableStatuses = 6 [(aster.common.v1.member) = { required: 5 }];
+  repeated RecordTypeChangeFieldResult fields = 7 [(aster.common.v1.member) = { required: 6 description: "The custom fields of the item that have a value." }];
+  repeated aster.common.v1.Id missingFieldIds = 8 [(aster.common.v1.member) = { required: 7 description: "Required fields of the target type without a value." }];
+  repeated RecordTypeChangeDroppedLink droppedLinks = 9 [(aster.common.v1.member) = { required: 8 description: "Links that the target type has no equivalent relation for." }];
+  repeated aster.common.v1.ConfigurationIssue issues = 10 [(aster.common.v1.member) = { required: 9 description: "Why the change is blocked." }];
+}
+
+message RecordTerminationInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string revision = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemRevision" }];
+  optional string reasonId = 2 [(aster.common.v1.member) = { description: "Required when the type has enabled termination reasons, otherwise not allowed." alias: "Id" }];
+  optional string note = 3 [(aster.common.v1.member) = { rules: "{\"maxLength\":1000}" }];
+}
+
+message RecordLifecycleInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string revision = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemRevision" }];
+  optional string note = 2 [(aster.common.v1.member) = { rules: "{\"maxLength\":1000}" }];
+}
+
+message SprintSummary {
+  option (aster.common.v1.model) = { component: true };
+
+  enum StateKind {
+    STATE_UNSPECIFIED = 0;
+    STATE_PLANNED = 1 [(aster.common.v1.spelling) = "planned"];
+    STATE_ACTIVE = 2 [(aster.common.v1.spelling) = "active"];
+    STATE_COMPLETED = 3 [(aster.common.v1.spelling) = "completed"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string displayCode = 2;
+  optional string title = 3 [(aster.common.v1.member) = { required: 2 }];
+  optional string typeId = 4 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
+  optional string status = 5 [(aster.common.v1.member) = { required: 4 alias: "Id" }];
+  optional StateKind state = 6 [(aster.common.v1.member) = { required: 5 description: "Follows the category of the status: todo is planned, in_progress is active, done is completed. An active sprint that was terminated counts as completed." }];
+  optional string startDate = 7 [(aster.common.v1.member) = { rules: "{\"format\":\"date\"}" }];
+  optional string dueDate = 8 [(aster.common.v1.member) = { rules: "{\"format\":\"date\"}" }];
+  optional string startedAt = 9 [(aster.common.v1.member) = { description: "When the sprint entered the active state." rules: "{\"format\":\"date-time\"}" }];
+  optional string completedAt = 10 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+  optional int64 itemCount = 11 [(aster.common.v1.member) = { required: 6 description: "Items in the sprint that the caller can read, without terminated ones. After completion the state at that time." rules: "{\"minimum\":0}" }];
+  optional int64 completedItemCount = 12 [(aster.common.v1.member) = { required: 7 rules: "{\"minimum\":0}" }];
+  optional int64 estimateMinutes = 13 [(aster.common.v1.member) = { required: 8 rules: "{\"minimum\":0}" }];
+  optional int64 completedEstimateMinutes = 14 [(aster.common.v1.member) = { required: 9 rules: "{\"minimum\":0}" }];
+}
+
+message SprintPage {
+  option (aster.common.v1.model) = { component: true };
+
+  repeated SprintSummary items = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":100}" }];
+  optional string nextCursor = 2 [(aster.common.v1.member) = { rules: "{\"maxLength\":512}" }];
+}
+
+message SprintScopeTotals {
+  option (aster.common.v1.model) = { component: true };
+
+  optional int64 itemCount = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":0}" }];
+  optional int64 estimateMinutes = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":0}" }];
+}
+
+message SprintReportItem {
+  option (aster.common.v1.model) = { component: true };
+
+  enum StatusCategoryKind {
+    STATUS_CATEGORY_UNSPECIFIED = 0;
+    STATUS_CATEGORY_TODO = 1 [(aster.common.v1.spelling) = "todo"];
+    STATUS_CATEGORY_IN_PROGRESS = 2 [(aster.common.v1.spelling) = "in_progress"];
+    STATUS_CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
+    STATUS_CATEGORY_TERMINATED = 4 [(aster.common.v1.spelling) = "terminated"];
+  }
+
+  enum ScopeKind {
+    SCOPE_UNSPECIFIED = 0;
+    SCOPE_INITIAL = 1 [(aster.common.v1.spelling) = "initial"];
+    SCOPE_ADDED = 2 [(aster.common.v1.spelling) = "added"];
+    SCOPE_REMOVED = 3 [(aster.common.v1.spelling) = "removed"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string displayCode = 2;
+  optional string title = 3 [(aster.common.v1.member) = { required: 2 }];
+  optional string typeId = 4 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
+  optional string status = 5 [(aster.common.v1.member) = { required: 4 description: "The present status, also in a completed sprint." alias: "Id" }];
+  optional StatusCategoryKind statusCategory = 6 [(aster.common.v1.member) = { required: 5 description: "In a completed sprint the category at its completion. terminated is an item that ended without being completed." }];
+  optional int64 estimateMinutes = 7 [(aster.common.v1.member) = { rules: "{\"minimum\":0}" }];
+  optional ScopeKind scope = 8 [(aster.common.v1.member) = { required: 6 description: "initial was in the sprint at its start, added came later, removed is no longer in it." }];
+  optional bool completed = 9 [(aster.common.v1.member) = { required: 7 }];
+  optional string removedAt = 10 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+}
+
+message SprintReport {
+  option (aster.common.v1.model) = { component: true };
+
+  SprintSummary sprint = 1 [(aster.common.v1.member) = { required: 1 }];
+  SprintScopeTotals committed = 2 [(aster.common.v1.member) = { required: 2 description: "Items in the sprint at its start with their estimates at that time. In a planned sprint its present items." }];
+  SprintScopeTotals added = 3 [(aster.common.v1.member) = { required: 3 description: "Items that came after the start, also when they were removed again." }];
+  SprintScopeTotals removed = 4 [(aster.common.v1.member) = { required: 4 }];
+  SprintScopeTotals completed = 5 [(aster.common.v1.member) = { required: 5 }];
+  SprintScopeTotals incomplete = 6 [(aster.common.v1.member) = { required: 6 }];
+  repeated SprintReportItem items = 7 [(aster.common.v1.member) = { required: 7 rules: "{\"maxItems\":1000}" }];
+}
+
+message MoveSprintItemsInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string revision = 1 [(aster.common.v1.member) = { required: 1 description: "Revision of the sprint that the items leave." alias: "WorkItemRevision" }];
+  optional string targetSprintId = 2 [(aster.common.v1.member) = { description: "A planned or active sprint of the same type. Omit to take the items out of the sprint." alias: "WorkItemId" }];
+  repeated aster.common.v1.WorkItemId recordIds = 3 [(aster.common.v1.member) = { description: "Omit to move every item that is not done." rules: "{\"minItems\":1,\"maxItems\":200,\"uniqueItems\":true}" }];
+}
+
+message MoveSprintItemsSkipped {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string code = 2 [(aster.common.v1.member) = { required: 2 description: "Error code that a change of this item alone would return." }];
+  optional string message = 3 [(aster.common.v1.member) = { required: 3 }];
+}
+
+message MoveSprintItemsResult {
+  option (aster.common.v1.model) = { component: true };
+
+  repeated aster.common.v1.WorkItemId moved = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":200}" }];
+  repeated MoveSprintItemsSkipped skipped = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"maxItems\":200}" }];
+  optional string revision = 3 [(aster.common.v1.member) = { required: 3 description: "New revision of the sprint that the items left." alias: "WorkItemRevision" }];
+  optional int64 remaining = 4 [(aster.common.v1.member) = { description: "Present when more than 200 items were to be moved. Repeat the request with the new revision." rules: "{\"minimum\":1}" }];
+}
+
+message UpdateRecordFieldGroupInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"oneOf\":[{\"properties\":{\"action\":{\"const\":\"append\"}},\"required\":[\"group\"],\"not\":{\"anyOf\":[{\"required\":[\"index\"]},{\"required\":[\"expected\"]}]}},{\"properties\":{\"action\":{\"const\":\"replace\"}},\"required\":[\"index\",\"expected\",\"group\"]},{\"properties\":{\"action\":{\"const\":\"remove\"}},\"required\":[\"index\",\"expected\"],\"not\":{\"required\":[\"group\"]}}]}" };
+
+  enum ActionKind {
+    ACTION_UNSPECIFIED = 0;
+    ACTION_APPEND = 1 [(aster.common.v1.spelling) = "append"];
+    ACTION_REPLACE = 2 [(aster.common.v1.spelling) = "replace"];
+    ACTION_REMOVE = 3 [(aster.common.v1.spelling) = "remove"];
+  }
+
+  optional string fieldId = 1 [(aster.common.v1.member) = { required: 1 description: "A compound field of the item." alias: "Id" }];
+  optional ActionKind action = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional int64 index = 3 [(aster.common.v1.member) = { description: "Position of the group, counted from 0." rules: "{\"minimum\":0}" }];
+  map<string, google.protobuf.Value> expected = 4 [(aster.common.v1.member) = { open_object: true description: "The cells of the group as the caller read them. A null cell is the same as an absent one." }];
+  map<string, google.protobuf.Value> group = 5 [(aster.common.v1.member) = { open_object: true description: "All cells of the new group by sub-field ID." }];
+}
+
+message RecordHistoryQueryInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated aster.common.v1.WorkItemId recordIds = 1 [(aster.common.v1.member) = { description: "Omit for all work items of the project that the caller can read. An item that the caller cannot read is left out without a hint." rules: "{\"minItems\":1,\"maxItems\":50,\"uniqueItems\":true}" }];
+  repeated aster.common.v1.Id memberIds = 2 [(aster.common.v1.member) = { description: "Only changes that these members made." rules: "{\"minItems\":1,\"maxItems\":20,\"uniqueItems\":true}" }];
+  repeated string eventTypes = 3 [(aster.common.v1.member) = { description: "Only these event types, as in RecordHistoryEntry.type." rules: "{\"minItems\":1,\"maxItems\":50,\"uniqueItems\":true}" }];
+  optional string from = 4 [(aster.common.v1.member) = { description: "Earliest time, inclusive." rules: "{\"format\":\"date-time\"}" }];
+  optional string to = 5 [(aster.common.v1.member) = { description: "Latest time, inclusive. At most 366 days after from." rules: "{\"format\":\"date-time\"}" }];
+  optional int64 limit = 6 [(aster.common.v1.member) = { rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
+  optional string cursor = 7 [(aster.common.v1.member) = { description: "nextCursor of the previous page of the same query." rules: "{\"maxLength\":512}" }];
+}
+
+message RecordHistoryQueryEntry {
+  option (aster.common.v1.model) = { component: true implicit_object: true };
+
+  message Fields2Value {
+    optional string recordId = 1 [(aster.common.v1.member) = { required: 1 description: "The work item that this entry belongs to. A link between two of the items gives one entry for each." alias: "WorkItemId" }];
+  }
+
+  RecordHistoryEntry recordHistoryEntry = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  Fields2Value fields2 = 2 [(aster.common.v1.member) = { all_of: 2 }];
+}
+
+message RecordHistoryQueryPage {
+  option (aster.common.v1.model) = { component: true };
+
+  repeated RecordHistoryQueryEntry items = 1 [(aster.common.v1.member) = { required: 1 description: "Newest first. A page can have fewer entries than the limit, or none, although more follow." rules: "{\"maxItems\":100}" }];
+  optional string nextCursor = 2 [(aster.common.v1.member) = { description: "Present while older entries may exist." rules: "{\"maxLength\":512}" }];
 }

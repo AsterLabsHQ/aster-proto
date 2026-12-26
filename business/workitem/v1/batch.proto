@@ -5,6 +5,7 @@ package aster.workitem.v1;
 import public "common/workitem/v1/batch.proto";
 import "business/workitem/v1/models.proto";
 import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
 import "common/workitem/v1/models.proto";
 import "common/v1/options.proto";
 
@@ -18,6 +19,22 @@ service BusinessBatchAPI {
   rpc ApplyRecordBatchTransition(ApplyRecordBatchTransitionRequest) returns (WorkItemBatchResult) {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/batch-transition:apply" body: "body" };
     option (aster.common.v1.operation) = { id: "applyRecordBatchTransition" status: 200 };
+  }
+  rpc ListRecordTransitionTargets(ListRecordTransitionTargetsRequest) returns (RecordTransitionTargets) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/batch-transition:targets" body: "body" };
+    option (aster.common.v1.operation) = { id: "listRecordTransitionTargets" status: 200 };
+  }
+  rpc ListRecordCapabilities(ListRecordCapabilitiesRequest) returns (RecordCapabilities) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records:capabilities" body: "body" };
+    option (aster.common.v1.operation) = { id: "listRecordCapabilities" status: 200 };
+  }
+  rpc ListRecordAttachments(ListRecordAttachmentsRequest) returns (ListRecordAttachmentsReply) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records:attachments" body: "body" };
+    option (aster.common.v1.operation) = { id: "listRecordAttachments" status: 200 };
+  }
+  rpc RankRecords(RankRecordsRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records:rank" body: "body" };
+    option (aster.common.v1.operation) = { id: "rankRecords" status: 204 };
   }
   rpc PreviewRecordBatchNodeAction(PreviewRecordBatchNodeActionRequest) returns (RecordBatchUpdatePreview) {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/batch-node-action:preview" body: "body" };
@@ -58,6 +75,30 @@ message ApplyRecordBatchTransitionRequest {
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
   optional string idempotencyKey = 2 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER description: "Retry the same confirmed batch and receive its original result if still authorized." } alias: "Id" }];
   BodyValue body = 3;
+}
+
+message ListRecordTransitionTargetsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  RecordTransitionTargetsInput body = 2;
+}
+
+message ListRecordCapabilitiesRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  RecordCapabilitiesInput body = 2;
+}
+
+message ListRecordAttachmentsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  RecordAttachmentsInput body = 2;
+}
+
+message ListRecordAttachmentsReply {
+  repeated RecordAttachments items = 1 [(aster.common.v1.member) = { required: 1 description: "Items in request order. An item without readable files, or that the caller cannot see, is left out." }];
+}
+
+message RankRecordsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  RecordRankInput body = 2;
 }
 
 message PreviewRecordBatchNodeActionRequest {
@@ -102,6 +143,6 @@ message ApplyRecordBatchLifecycleRequest {
   }
 
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
-  optional string idempotencyKey = 2 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER description: "Retry the same confirmed batch and receive its original result if current project, item visibility, action policies and any complete lifecycle topology grant still authorize all items." } alias: "Id" }];
+  optional string idempotencyKey = 2 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER description: "Retry the same confirmed batch and receive its original result if current project, item visibility and action policies still authorize all items." } alias: "Id" }];
   BodyValue body = 3;
 }

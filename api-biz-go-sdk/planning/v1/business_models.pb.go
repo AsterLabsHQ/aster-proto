@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/planning/v1/models.proto sha256: e9c5ed5e5a7f0c97715a205b0f9fdedab9ed35eb1e644f70785fcb5443129f6e
+// business/planning/v1/models.proto sha256: 4da8baa0da5636a8fc5ed00dbfb5e7b877007f7126e188e672e22d063d7f0f91
 // source: api-biz-go-sdk/planning/v1/business_models.proto
 
 package planningv1
@@ -115,6 +115,8 @@ type WorkTimeSaturationPercent = v1.WorkTimeSaturationPercent
 type MyWorkTimeEntry = v1.MyWorkTimeEntry
 type WorkTimeSummary = v1.WorkTimeSummary
 type WorkTimeSummaryGroup = v1.WorkTimeSummaryGroup
+type MemberWorkTime = v1.MemberWorkTime
+type MemberWorkTimeAbsence = v1.MemberWorkTimeAbsence
 type PlanningTeam_Fields2Value = v1.PlanningTeam_Fields2Value
 type UpdateRecordNodePersonalPlanInput_ScheduleValue = v1.UpdateRecordNodePersonalPlanInput_ScheduleValue
 type UpdateRecordNodePersonalPlanInput_ScheduleValue_Case1 = v1.UpdateRecordNodePersonalPlanInput_ScheduleValue_Case1

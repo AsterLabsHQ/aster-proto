@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/project/v1/spaces.proto sha256: ce6e07e5921d26cdf4950299983ebe5c28cb4cf00c67c17d52ab6b3a8b28f0c2
+// business/project/v1/spaces.proto sha256: 2117f35304832eef87b350d0bec0b33cd63d1c8bf9f6224f56deafb526d8fb35
 // source: api-biz-go-sdk/project/v1/business_spaces.proto
 
 package projectv1
@@ -51,6 +51,7 @@ type GetSpaceAccessPolicyRequest = v1.GetSpaceAccessPolicyRequest
 type ReplaceSpaceAccessPolicyRequest = v1.ReplaceSpaceAccessPolicyRequest
 type ListSpaceAccessRequestsRequest = v1.ListSpaceAccessRequestsRequest
 type SubmitSpaceAccessRequestRequest = v1.SubmitSpaceAccessRequestRequest
+type GetSpaceAccessAvailabilityRequest = v1.GetSpaceAccessAvailabilityRequest
 type GetSpaceAccessRequestDetailRequest = v1.GetSpaceAccessRequestDetailRequest
 type DecideSpaceAccessRequestRequest = v1.DecideSpaceAccessRequestRequest
 type GetSpaceDepartmentGrantsRequest = v1.GetSpaceDepartmentGrantsRequest

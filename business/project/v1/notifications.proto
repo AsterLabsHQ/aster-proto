@@ -18,6 +18,14 @@ service NotificationsAPI {
     option (google.api.http) = { get: "/open/v1/me/notifications/unread-count" };
     option (aster.common.v1.operation) = { id: "countUnreadMemberNotifications" status: 200 };
   }
+  rpc GetMemberNotificationPreferences(GetMemberNotificationPreferencesRequest) returns (MemberNotificationPreferences) {
+    option (google.api.http) = { get: "/open/v1/me/notification-preferences" };
+    option (aster.common.v1.operation) = { id: "getMemberNotificationPreferences" status: 200 };
+  }
+  rpc UpdateMemberNotificationPreferences(UpdateMemberNotificationPreferencesRequest) returns (MemberNotificationPreferences) {
+    option (google.api.http) = { put: "/open/v1/me/notification-preferences" body: "body" };
+    option (aster.common.v1.operation) = { id: "updateMemberNotificationPreferences" status: 200 };
+  }
   rpc MarkMemberNotificationRead(MarkMemberNotificationReadRequest) returns (MemberNotification) {
     option (google.api.http) = { post: "/open/v1/me/notifications/{notificationId}:read" body: "body" };
     option (aster.common.v1.operation) = { id: "markMemberNotificationRead" status: 200 };
@@ -71,6 +79,9 @@ message ListMemberNotificationsRequest {
     KIND_AGENT_QUESTION = 10 [(aster.common.v1.spelling) = "agent_question"];
     KIND_AGENT_COMPLETED = 11 [(aster.common.v1.spelling) = "agent_completed"];
     KIND_AGENT_FAILED = 12 [(aster.common.v1.spelling) = "agent_failed"];
+    KIND_WORK_ITEM_ASSIGNED = 13 [(aster.common.v1.spelling) = "work_item_assigned"];
+    KIND_WORK_ITEM_NODE_ASSIGNED = 14 [(aster.common.v1.spelling) = "work_item_node_assigned"];
+    KIND_WORK_ITEM_DUE = 15 [(aster.common.v1.spelling) = "work_item_due"];
   }
 
   optional int64 limit = 1 [(aster.common.v1.member) = { parameter: { location: QUERY reference: "RecordPageLimit" } rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
@@ -95,6 +106,9 @@ message CountUnreadMemberNotificationsRequest {
     KIND_AGENT_QUESTION = 10 [(aster.common.v1.spelling) = "agent_question"];
     KIND_AGENT_COMPLETED = 11 [(aster.common.v1.spelling) = "agent_completed"];
     KIND_AGENT_FAILED = 12 [(aster.common.v1.spelling) = "agent_failed"];
+    KIND_WORK_ITEM_ASSIGNED = 13 [(aster.common.v1.spelling) = "work_item_assigned"];
+    KIND_WORK_ITEM_NODE_ASSIGNED = 14 [(aster.common.v1.spelling) = "work_item_node_assigned"];
+    KIND_WORK_ITEM_DUE = 15 [(aster.common.v1.spelling) = "work_item_due"];
   }
 
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: QUERY reference: "NotificationProjectFilter" description: "Scope notifications to one project." } alias: "Id" }];
@@ -105,6 +119,12 @@ message CountUnreadMemberNotificationsReply {
   option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
 
   optional int64 unreadCount = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+}
+
+message GetMemberNotificationPreferencesRequest {}
+
+message UpdateMemberNotificationPreferencesRequest {
+  UpdateMemberNotificationPreferences body = 1;
 }
 
 message MarkMemberNotificationReadRequest {

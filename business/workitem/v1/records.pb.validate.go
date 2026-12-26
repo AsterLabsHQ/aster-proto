@@ -36,6 +36,110 @@ func (x *GetProjectWorkspaceRequest) ValidateAll() error {
 	return sdk.Validate(x, false, true)
 }
 
+func (x *GroupRecordsRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *GroupRecordsRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *SelectRecordsRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *SelectRecordsRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *ListRecordChangesRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *ListRecordChangesRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *CreateRecordExportRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *CreateRecordExportRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *ListRecordExportsRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *ListRecordExportsRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *GetRecordExportRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *GetRecordExportRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *CancelRecordExportRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *CancelRecordExportRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *DownloadRecordExportRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *DownloadRecordExportRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *CreateRecordBatchRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *CreateRecordBatchRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *ListRecordBatchesRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *ListRecordBatchesRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *GetRecordBatchRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *GetRecordBatchRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *ListRecordBatchRejectionsRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *ListRecordBatchRejectionsRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *CancelRecordBatchRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *CancelRecordBatchRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
 func (x *PreviewRecordWorkflowMigrationRequest) Validate() error {
 	return sdk.Validate(x, true, false)
 }
@@ -84,6 +188,14 @@ func (x *RestoreRecordFromRecycleBinRequest) ValidateAll() error {
 	return sdk.Validate(x, true, true)
 }
 
+func (x *CopyRecordRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *CopyRecordRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
 func (x *ArchiveRecordRequest) Validate() error {
 	return sdk.Validate(x, true, false)
 }
@@ -122,4 +234,92 @@ func (x *UnfollowWorkItemRequest) Validate() error {
 
 func (x *UnfollowWorkItemRequest) ValidateAll() error {
 	return sdk.Validate(x, false, true)
+}
+
+func (x *PreviewRecordTypeChangeRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *PreviewRecordTypeChangeRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *ChangeRecordTypeRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *ChangeRecordTypeRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *TerminateRecordRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *TerminateRecordRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *ResumeRecordRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *ResumeRecordRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *FreezeRecordRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *FreezeRecordRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *UnfreezeRecordRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *UnfreezeRecordRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *ListProjectSprintsRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *ListProjectSprintsRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *GetSprintReportRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *GetSprintReportRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *MoveSprintItemsRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *MoveSprintItemsRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *UpdateRecordFieldGroupRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *UpdateRecordFieldGroupRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *QueryRecordHistoryRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *QueryRecordHistoryRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
 }

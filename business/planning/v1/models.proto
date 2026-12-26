@@ -226,7 +226,7 @@ message RecordPlanScheduleOptions {
 }
 
 message RecordPlanScheduleChange {
-  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"oneOf\":[{\"anyOf\":[{\"required\":[\"date\"]},{\"required\":[\"workdays\"]}],\"not\":{\"anyOf\":[{\"required\":[\"plannedDuration\"]},{\"required\":[\"schedule\"]},{\"required\":[\"expectedScheduleRevision\"]}]}},{\"required\":[\"plannedDuration\"],\"not\":{\"anyOf\":[{\"required\":[\"workdays\"]},{\"required\":[\"schedule\"]},{\"required\":[\"expectedScheduleRevision\"]}]}},{\"required\":[\"schedule\",\"expectedScheduleRevision\"],\"not\":{\"anyOf\":[{\"required\":[\"date\"]},{\"required\":[\"workdays\"]},{\"required\":[\"plannedDuration\"]}]}}]}" };
+  option (aster.common.v1.model) = { component: true description: "Moves or resizes one activity. The estimates of all moved activities stay as they are, except that schedule replaces the estimate of this activity." rules: "{\"additionalProperties\":false,\"oneOf\":[{\"anyOf\":[{\"required\":[\"date\"]},{\"required\":[\"workdays\"]}],\"not\":{\"anyOf\":[{\"required\":[\"plannedDuration\"]},{\"required\":[\"schedule\"]},{\"required\":[\"expectedScheduleRevision\"]}]}},{\"required\":[\"plannedDuration\"],\"not\":{\"anyOf\":[{\"required\":[\"workdays\"]},{\"required\":[\"schedule\"]},{\"required\":[\"expectedScheduleRevision\"]}]}},{\"required\":[\"schedule\",\"expectedScheduleRevision\"],\"not\":{\"anyOf\":[{\"required\":[\"date\"]},{\"required\":[\"workdays\"]},{\"required\":[\"plannedDuration\"]}]}}]}" };
 
   optional string rowId = 1 [(aster.common.v1.member) = { required: 1 alias: "PlanActivityId" }];
   optional string date = 2 [(aster.common.v1.member) = { description: "Exact requested start for forward or finish for backward. Use a workday. Without an anchor or an existing date in the selected direction, a planned-duration change updates only the saved duration." rules: "{\"format\":\"date\"}" }];
@@ -601,6 +601,8 @@ message WorkTimeSummary {
   optional int64 totalMinutes = 7 [(aster.common.v1.member) = { required: 3 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
   optional int64 entryCount = 8 [(aster.common.v1.member) = { required: 4 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
   repeated WorkTimeSummaryGroup groups = 9 [(aster.common.v1.member) = { required: 5 rules: "{\"maxItems\":500}" }];
+  optional int64 nodeMinutes = 10 [(aster.common.v1.member) = { description: "Minutes on workflow nodes, which totalMinutes does not include. Nodes that the caller cannot read are left out. Present when the request names no node." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  optional int64 nodeEntryCount = 11 [(aster.common.v1.member) = { description: "Number of entries in nodeMinutes." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
 }
 
 message WorkTimeSummaryGroup {
@@ -610,4 +612,22 @@ message WorkTimeSummaryGroup {
   optional string workDate = 2 [(aster.common.v1.member) = { alias: "WorkTimeDate" }];
   optional int64 totalMinutes = 3 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
   optional int64 entryCount = 4 [(aster.common.v1.member) = { required: 2 rules: "{\"format\":\"int64\",\"minimum\":1}" }];
+}
+
+message MemberWorkTime {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string memberId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional int64 dailyMinutes = 2 [(aster.common.v1.member) = { description: "Minutes on each working day of the organization. Omitted when the member uses the standard of the organization." rules: "{\"minimum\":1,\"maximum\":1440}" }];
+  repeated MemberWorkTimeAbsence absences = 3 [(aster.common.v1.member) = { required: 2 description: "Periods with other working time, such as leave, in date order. They do not overlap." rules: "{\"maxItems\":200}" }];
+  optional int64 revision = 4 [(aster.common.v1.member) = { required: 3 description: "0 until the working time was saved for the first time." rules: "{\"minimum\":0}" }];
+  optional string updatedAt = 5 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+}
+
+message MemberWorkTimeAbsence {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string startDate = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"date\"}" }];
+  optional string endDate = 2 [(aster.common.v1.member) = { required: 2 description: "Inclusive, at most 366 days in one period." rules: "{\"format\":\"date\"}" }];
+  optional int64 minutes = 3 [(aster.common.v1.member) = { required: 3 description: "Minutes that remain on each working day of the period, 0 for a whole day off. Never more than the daily minutes count." rules: "{\"minimum\":0,\"maximum\":1440}" }];
 }

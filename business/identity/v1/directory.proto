@@ -45,6 +45,22 @@ service BusinessDirectoryAPI {
     option (google.api.http) = { put: "/open/v1/tenant/members/{memberId}/login" body: "body" };
     option (aster.common.v1.operation) = { id: "setTenantMemberLogin" status: 200 };
   }
+  rpc ListTenantInvitations(ListTenantInvitationsRequest) returns (ListTenantInvitationsReply) {
+    option (google.api.http) = { get: "/open/v1/tenant/invitations" };
+    option (aster.common.v1.operation) = { id: "listTenantInvitations" status: 200 };
+  }
+  rpc CreateTenantInvitations(CreateTenantInvitationsRequest) returns (CreateTenantInvitationsReply) {
+    option (google.api.http) = { post: "/open/v1/tenant/invitations" body: "body" };
+    option (aster.common.v1.operation) = { id: "createTenantInvitations" status: 201 };
+  }
+  rpc ResendTenantInvitation(ResendTenantInvitationRequest) returns (TenantInvitation) {
+    option (google.api.http) = { post: "/open/v1/tenant/invitations/{invitationId}:resend" };
+    option (aster.common.v1.operation) = { id: "resendTenantInvitation" status: 200 };
+  }
+  rpc RevokeTenantInvitation(RevokeTenantInvitationRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { delete: "/open/v1/tenant/invitations/{invitationId}" };
+    option (aster.common.v1.operation) = { id: "revokeTenantInvitation" status: 204 };
+  }
   rpc ListMemberAccessTokens(ListMemberAccessTokensRequest) returns (ListMemberAccessTokensReply) {
     option (google.api.http) = { get: "/open/v1/tenant/members/{memberId}/access-tokens" };
     option (aster.common.v1.operation) = { id: "listMemberAccessTokens" status: 200 };
@@ -168,7 +184,7 @@ message IssueMemberAccessTokenRequest {
     option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
 
     optional string name = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":1,\"maxLength\":80}" }];
-    optional int64 expiresInDays = 2 [(aster.common.v1.member) = { description: "Omit to issue a token without an expiration date." rules: "{\"minimum\":1,\"maximum\":366}" }];
+    optional int64 expiresInDays = 2 [(aster.common.v1.member) = { description: "When the sign-in policy sets tokenMaxDays, supply a lifetime no greater than that limit. Otherwise, omit to issue a token without an expiration date." rules: "{\"minimum\":1,\"maximum\":366}" }];
   }
 
   optional string memberId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "TenantMemberId" path_item: true required: true } alias: "Id" }];
@@ -230,4 +246,37 @@ message UpdateTenantPermissionGroupRequest {
 
   optional string groupId = 1 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "Id" }];
   BodyValue body = 2;
+}
+
+message ListTenantInvitationsRequest {
+  optional string cursor = 1 [(aster.common.v1.member) = { parameter: { location: QUERY } rules: "{\"minLength\":1,\"maxLength\":512}" }];
+  optional int64 limit = 2 [(aster.common.v1.member) = { parameter: { location: QUERY } rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
+}
+
+message ListTenantInvitationsReply {
+  repeated TenantInvitation items = 1 [(aster.common.v1.member) = { required: 1 description: "Newest first." }];
+  optional string nextCursor = 2;
+}
+
+message CreateTenantInvitationsRequest {
+  message BodyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    repeated string targets = 1 [(aster.common.v1.member) = { required: 1 description: "E-mail addresses." rules: "{\"minItems\":1,\"maxItems\":50,\"uniqueItems\":true}" item_rules: "{\"minLength\":3,\"maxLength\":254}" }];
+    repeated InvitationRoleGrant roleGrants = 2 [(aster.common.v1.member) = { description: "Roles that everyone in targets gets a few seconds after accepting. The caller must be able to give each role now and at that time." rules: "{\"maxItems\":20}" }];
+  }
+
+  BodyValue body = 1;
+}
+
+message CreateTenantInvitationsReply {
+  repeated TenantInvitation items = 1 [(aster.common.v1.member) = { required: 1 }];
+}
+
+message ResendTenantInvitationRequest {
+  optional string invitationId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"format\":\"uuid\"}" }];
+}
+
+message RevokeTenantInvitationRequest {
+  optional string invitationId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } rules: "{\"format\":\"uuid\"}" }];
 }

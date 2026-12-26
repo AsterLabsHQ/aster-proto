@@ -21,7 +21,7 @@ message PlanActivityRevision {
 }
 
 message ScheduleRevision {
-  option (aster.common.v1.model) = { component: true description: "Opaque proof for an exact task or workflow node edit. Read scheduleRevision from the target\nactivity on the plan or its scheduling scope and send it unchanged as expectedScheduleRevision\nwith the same schedule in preview and apply. It binds the member, tenant, project, plan root,\nactivity, workflow, settings, calendar and the plan's scheduling inputs, including durations,\ndependencies and task-to-node bindings. Changes to unrelated custom fields do not invalidate it.\nA stale draft returns 409 stale_record_plan_schedule_draft. Reload before previewing again.\nThis proof grants no permissions. Both preview and apply require current authority.\n" layout: VALUE };
+  option (aster.common.v1.model) = { component: true description: "Opaque proof for an exact task or workflow node edit. Read scheduleRevision from the target\nactivity on the plan or its scheduling scope and send it unchanged as expectedScheduleRevision\nwith the same schedule in preview and apply. It binds the member, tenant, project, plan root,\nactivity, workflow, settings, calendar and the plan's scheduling inputs, including durations,\ndependencies and task-to-node bindings. Changes to unrelated custom fields do not invalidate it.\nA stale draft returns 409 stale_record_plan_schedule_draft. Reload before previewing again.\nThis proof grants no permissions. Both preview and apply require current authority. For a caller\nwithout full scheduling authority, it covers only the activities and links that they can see.\n" layout: VALUE };
 
   optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[a-f0-9]{64}$\"}" }];
 }
@@ -537,7 +537,7 @@ message RecordPlanSchedulePreview {
 
   optional string previewHash = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"pattern\":\"^[a-f0-9]{64}$\"}" }];
   optional int64 calendarRevision = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkCalendarRevision" }];
-  optional int64 planRevision = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minimum\":0}" }];
+  optional int64 planRevision = 3 [(aster.common.v1.member) = { required: 3 description: "Always 0 for a caller without full scheduling authority." rules: "{\"minimum\":0}" }];
   repeated RecordPlanScheduleItem items = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"maxItems\":551}" }];
 }
 
@@ -585,7 +585,7 @@ message RecordPlanScheduleApplyResult {
   option (aster.common.v1.model) = { component: true };
 
   optional int64 calendarRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkCalendarRevision" }];
-  optional int64 planRevision = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":0}" }];
+  optional int64 planRevision = 2 [(aster.common.v1.member) = { required: 2 description: "Always 0 for a caller without full scheduling authority." rules: "{\"minimum\":0}" }];
   optional int64 changedCount = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minimum\":0,\"maximum\":551}" }];
   optional string applicationId = 4 [(aster.common.v1.member) = { description: "Receipt for undoing a successful application. Present only on apply when at least one activity changed." rules: "{\"format\":\"uuid\"}" }];
 }
@@ -779,12 +779,26 @@ message RecordPlan {
       STATUS_CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
     }
 
+    enum StatusColorKind {
+      STATUS_COLOR_UNSPECIFIED = 0;
+      STATUS_COLOR_GRAY = 1 [(aster.common.v1.spelling) = "gray"];
+      STATUS_COLOR_RED = 2 [(aster.common.v1.spelling) = "red"];
+      STATUS_COLOR_ORANGE = 3 [(aster.common.v1.spelling) = "orange"];
+      STATUS_COLOR_YELLOW = 4 [(aster.common.v1.spelling) = "yellow"];
+      STATUS_COLOR_GREEN = 5 [(aster.common.v1.spelling) = "green"];
+      STATUS_COLOR_TEAL = 6 [(aster.common.v1.spelling) = "teal"];
+      STATUS_COLOR_BLUE = 7 [(aster.common.v1.spelling) = "blue"];
+      STATUS_COLOR_PURPLE = 8 [(aster.common.v1.spelling) = "purple"];
+      STATUS_COLOR_PINK = 9 [(aster.common.v1.spelling) = "pink"];
+      STATUS_COLOR_BROWN = 10 [(aster.common.v1.spelling) = "brown"];
+    }
+
     optional string id = 1 [(aster.common.v1.member) = { required: 1 description: "Plan row key. Distinct from the underlying work item or node ID." }];
     optional string parentId = 2 [(aster.common.v1.member) = { description: "Parent plan row key." }];
     optional string recordId = 3 [(aster.common.v1.member) = { required: 2 alias: "WorkItemId" }];
     optional string recordRevision = 4 [(aster.common.v1.member) = { description: "Caller-scoped revision of a work item or task. Node rows omit this property." alias: "WorkItemRevision" }];
     optional string activityRevision = 5 [(aster.common.v1.member) = { description: "Caller-scoped revision used to edit this activity's dependencies and cross-project date rules." alias: "PlanActivityRevision" }];
-    optional string scheduleRevision = 6 [(aster.common.v1.member) = { description: "Issued only for tasks and nodes in a complete plan with full scheduling authority." alias: "ScheduleRevision" }];
+    optional string scheduleRevision = 6 [(aster.common.v1.member) = { description: "Present on tasks and nodes whose dates the caller may change. Absent when the plan is truncated." alias: "ScheduleRevision" }];
     optional string nodeId = 7 [(aster.common.v1.member) = { alias: "Id" }];
     optional string milestoneId = 8 [(aster.common.v1.member) = { alias: "Id" }];
     optional bool isMilestone = 9 [(aster.common.v1.member) = { description: "Present as true for a milestone in the pinned workflow. Its row keeps kind node and the node activity ID." }];
@@ -793,6 +807,7 @@ message RecordPlan {
     optional string status = 12;
     optional string statusName = 13;
     optional StatusCategoryKind statusCategory = 14;
+    optional StatusColorKind statusColor = 36 [(aster.common.v1.member) = { description: "Named color of the status in the published workflow, so that a new color appears on all work items at once. The version that the work item uses decides for a status that is no longer published. Absent when no color was chosen. Omitted for a node." }];
     aster.common.v1.Schedule schedule = 15;
     optional int64 baseDurationWorkdays = 16 [(aster.common.v1.member) = { description: "Optional baseline from the pinned workflow node or the task template that generated this task." rules: "{\"minimum\":1,\"maximum\":366}" }];
     optional int64 plannedDurationWorkdays = 17 [(aster.common.v1.member) = { description: "Optional explicit workday duration saved for this instance activity." rules: "{\"minimum\":1,\"maximum\":366}" }];

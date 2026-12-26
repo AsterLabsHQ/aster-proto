@@ -22,6 +22,10 @@ func ValidateTenantPermissionGroupSummary(x *TenantPermissionGroupSummary) error
 	return sdk.Validate(x, false, true)
 }
 
+func ValidatePermissionGroupDepartment(x *PermissionGroupDepartment) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateTenantPermissionGroup(x *TenantPermissionGroup) error {
 	return sdk.Validate(x, false, true)
 }
@@ -210,6 +214,10 @@ func ValidateProjectViewScheduleSettings(x *ProjectViewScheduleSettings) error {
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateProjectViewCalendarSettings(x *ProjectViewCalendarSettings) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateProjectViewScheduleLevel(x *ProjectViewScheduleLevel) error {
 	return sdk.Validate(x, false, true)
 }
@@ -284,6 +292,8 @@ func ValidateProjectNodeReviewIssues(x *ProjectNodeReviewIssues) error {
 
 func ValidateRecordNodeRevision(x *RecordNodeRevision) error { return sdk.Validate(x, false, true) }
 
+func ValidateRecordNodeSubmission(x *RecordNodeSubmission) error { return sdk.Validate(x, false, true) }
+
 func ValidateRecordNodeFlowSnapshot(x *RecordNodeFlowSnapshot) error {
 	return sdk.Validate(x, false, true)
 }
@@ -311,3 +321,5 @@ func ValidateRecordRevisionBody(x *RecordRevisionBody) error { return sdk.Valida
 func ValidatePermissionGroupSummariesPayload(x *PermissionGroupSummariesPayload) error {
 	return sdk.Validate(x, false, true)
 }
+
+func ValidateViewQuickFilter(x *ViewQuickFilter) error { return sdk.Validate(x, false, true) }

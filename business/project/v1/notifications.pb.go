@@ -40,6 +40,9 @@ const (
 	ListMemberNotificationsRequest_KIND_AGENT_QUESTION          ListMemberNotificationsRequest_KindKind = 10
 	ListMemberNotificationsRequest_KIND_AGENT_COMPLETED         ListMemberNotificationsRequest_KindKind = 11
 	ListMemberNotificationsRequest_KIND_AGENT_FAILED            ListMemberNotificationsRequest_KindKind = 12
+	ListMemberNotificationsRequest_KIND_WORK_ITEM_ASSIGNED      ListMemberNotificationsRequest_KindKind = 13
+	ListMemberNotificationsRequest_KIND_WORK_ITEM_NODE_ASSIGNED ListMemberNotificationsRequest_KindKind = 14
+	ListMemberNotificationsRequest_KIND_WORK_ITEM_DUE           ListMemberNotificationsRequest_KindKind = 15
 )
 
 // Enum value maps for ListMemberNotificationsRequest_KindKind.
@@ -58,6 +61,9 @@ var (
 		10: "KIND_AGENT_QUESTION",
 		11: "KIND_AGENT_COMPLETED",
 		12: "KIND_AGENT_FAILED",
+		13: "KIND_WORK_ITEM_ASSIGNED",
+		14: "KIND_WORK_ITEM_NODE_ASSIGNED",
+		15: "KIND_WORK_ITEM_DUE",
 	}
 	ListMemberNotificationsRequest_KindKind_value = map[string]int32{
 		"KIND_UNSPECIFIED":             0,
@@ -73,6 +79,9 @@ var (
 		"KIND_AGENT_QUESTION":          10,
 		"KIND_AGENT_COMPLETED":         11,
 		"KIND_AGENT_FAILED":            12,
+		"KIND_WORK_ITEM_ASSIGNED":      13,
+		"KIND_WORK_ITEM_NODE_ASSIGNED": 14,
+		"KIND_WORK_ITEM_DUE":           15,
 	}
 )
 
@@ -119,6 +128,9 @@ const (
 	CountUnreadMemberNotificationsRequest_KIND_AGENT_QUESTION          CountUnreadMemberNotificationsRequest_KindKind = 10
 	CountUnreadMemberNotificationsRequest_KIND_AGENT_COMPLETED         CountUnreadMemberNotificationsRequest_KindKind = 11
 	CountUnreadMemberNotificationsRequest_KIND_AGENT_FAILED            CountUnreadMemberNotificationsRequest_KindKind = 12
+	CountUnreadMemberNotificationsRequest_KIND_WORK_ITEM_ASSIGNED      CountUnreadMemberNotificationsRequest_KindKind = 13
+	CountUnreadMemberNotificationsRequest_KIND_WORK_ITEM_NODE_ASSIGNED CountUnreadMemberNotificationsRequest_KindKind = 14
+	CountUnreadMemberNotificationsRequest_KIND_WORK_ITEM_DUE           CountUnreadMemberNotificationsRequest_KindKind = 15
 )
 
 // Enum value maps for CountUnreadMemberNotificationsRequest_KindKind.
@@ -137,6 +149,9 @@ var (
 		10: "KIND_AGENT_QUESTION",
 		11: "KIND_AGENT_COMPLETED",
 		12: "KIND_AGENT_FAILED",
+		13: "KIND_WORK_ITEM_ASSIGNED",
+		14: "KIND_WORK_ITEM_NODE_ASSIGNED",
+		15: "KIND_WORK_ITEM_DUE",
 	}
 	CountUnreadMemberNotificationsRequest_KindKind_value = map[string]int32{
 		"KIND_UNSPECIFIED":             0,
@@ -152,6 +167,9 @@ var (
 		"KIND_AGENT_QUESTION":          10,
 		"KIND_AGENT_COMPLETED":         11,
 		"KIND_AGENT_FAILED":            12,
+		"KIND_WORK_ITEM_ASSIGNED":      13,
+		"KIND_WORK_ITEM_NODE_ASSIGNED": 14,
+		"KIND_WORK_ITEM_DUE":           15,
 	}
 )
 
@@ -354,6 +372,86 @@ func (x *CountUnreadMemberNotificationsReply) GetUnreadCount() int64 {
 	return 0
 }
 
+type GetMemberNotificationPreferencesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMemberNotificationPreferencesRequest) Reset() {
+	*x = GetMemberNotificationPreferencesRequest{}
+	mi := &file_business_project_v1_notifications_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMemberNotificationPreferencesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMemberNotificationPreferencesRequest) ProtoMessage() {}
+
+func (x *GetMemberNotificationPreferencesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_project_v1_notifications_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMemberNotificationPreferencesRequest.ProtoReflect.Descriptor instead.
+func (*GetMemberNotificationPreferencesRequest) Descriptor() ([]byte, []int) {
+	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{3}
+}
+
+type UpdateMemberNotificationPreferencesRequest struct {
+	state         protoimpl.MessageState               `protogen:"open.v1"`
+	Body          *UpdateMemberNotificationPreferences `protobuf:"bytes,1,opt,name=body,proto3" json:"body,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateMemberNotificationPreferencesRequest) Reset() {
+	*x = UpdateMemberNotificationPreferencesRequest{}
+	mi := &file_business_project_v1_notifications_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateMemberNotificationPreferencesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateMemberNotificationPreferencesRequest) ProtoMessage() {}
+
+func (x *UpdateMemberNotificationPreferencesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_project_v1_notifications_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateMemberNotificationPreferencesRequest.ProtoReflect.Descriptor instead.
+func (*UpdateMemberNotificationPreferencesRequest) Descriptor() ([]byte, []int) {
+	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *UpdateMemberNotificationPreferencesRequest) GetBody() *UpdateMemberNotificationPreferences {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
 type MarkMemberNotificationReadRequest struct {
 	state          protoimpl.MessageState                       `protogen:"open.v1"`
 	NotificationId *string                                      `protobuf:"bytes,1,opt,name=notificationId,proto3,oneof" json:"notificationId,omitempty"`
@@ -364,7 +462,7 @@ type MarkMemberNotificationReadRequest struct {
 
 func (x *MarkMemberNotificationReadRequest) Reset() {
 	*x = MarkMemberNotificationReadRequest{}
-	mi := &file_business_project_v1_notifications_proto_msgTypes[3]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -376,7 +474,7 @@ func (x *MarkMemberNotificationReadRequest) String() string {
 func (*MarkMemberNotificationReadRequest) ProtoMessage() {}
 
 func (x *MarkMemberNotificationReadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_notifications_proto_msgTypes[3]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -389,7 +487,7 @@ func (x *MarkMemberNotificationReadRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use MarkMemberNotificationReadRequest.ProtoReflect.Descriptor instead.
 func (*MarkMemberNotificationReadRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{3}
+	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *MarkMemberNotificationReadRequest) GetNotificationId() string {
@@ -415,7 +513,7 @@ type GetMemberMetricDigestRequest struct {
 
 func (x *GetMemberMetricDigestRequest) Reset() {
 	*x = GetMemberMetricDigestRequest{}
-	mi := &file_business_project_v1_notifications_proto_msgTypes[4]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -427,7 +525,7 @@ func (x *GetMemberMetricDigestRequest) String() string {
 func (*GetMemberMetricDigestRequest) ProtoMessage() {}
 
 func (x *GetMemberMetricDigestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_notifications_proto_msgTypes[4]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -440,7 +538,7 @@ func (x *GetMemberMetricDigestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMemberMetricDigestRequest.ProtoReflect.Descriptor instead.
 func (*GetMemberMetricDigestRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{4}
+	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *GetMemberMetricDigestRequest) GetNotificationId() string {
@@ -459,7 +557,7 @@ type GetMemberMetricDigestReply struct {
 
 func (x *GetMemberMetricDigestReply) Reset() {
 	*x = GetMemberMetricDigestReply{}
-	mi := &file_business_project_v1_notifications_proto_msgTypes[5]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -471,7 +569,7 @@ func (x *GetMemberMetricDigestReply) String() string {
 func (*GetMemberMetricDigestReply) ProtoMessage() {}
 
 func (x *GetMemberMetricDigestReply) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_notifications_proto_msgTypes[5]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -484,7 +582,7 @@ func (x *GetMemberMetricDigestReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMemberMetricDigestReply.ProtoReflect.Descriptor instead.
 func (*GetMemberMetricDigestReply) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{5}
+	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *GetMemberMetricDigestReply) GetBase() *NotificationContent {
@@ -504,7 +602,7 @@ type MarkMemberNotificationsReadRequest struct {
 
 func (x *MarkMemberNotificationsReadRequest) Reset() {
 	*x = MarkMemberNotificationsReadRequest{}
-	mi := &file_business_project_v1_notifications_proto_msgTypes[6]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -516,7 +614,7 @@ func (x *MarkMemberNotificationsReadRequest) String() string {
 func (*MarkMemberNotificationsReadRequest) ProtoMessage() {}
 
 func (x *MarkMemberNotificationsReadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_notifications_proto_msgTypes[6]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -529,7 +627,7 @@ func (x *MarkMemberNotificationsReadRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use MarkMemberNotificationsReadRequest.ProtoReflect.Descriptor instead.
 func (*MarkMemberNotificationsReadRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{6}
+	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *MarkMemberNotificationsReadRequest) GetProjectId() string {
@@ -555,7 +653,7 @@ type MarkMemberNotificationsReadReply struct {
 
 func (x *MarkMemberNotificationsReadReply) Reset() {
 	*x = MarkMemberNotificationsReadReply{}
-	mi := &file_business_project_v1_notifications_proto_msgTypes[7]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -567,7 +665,7 @@ func (x *MarkMemberNotificationsReadReply) String() string {
 func (*MarkMemberNotificationsReadReply) ProtoMessage() {}
 
 func (x *MarkMemberNotificationsReadReply) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_notifications_proto_msgTypes[7]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -580,7 +678,7 @@ func (x *MarkMemberNotificationsReadReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarkMemberNotificationsReadReply.ProtoReflect.Descriptor instead.
 func (*MarkMemberNotificationsReadReply) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{7}
+	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *MarkMemberNotificationsReadReply) GetMarkedCount() int64 {
@@ -599,7 +697,7 @@ type ListSpaceNotificationChannelsRequest struct {
 
 func (x *ListSpaceNotificationChannelsRequest) Reset() {
 	*x = ListSpaceNotificationChannelsRequest{}
-	mi := &file_business_project_v1_notifications_proto_msgTypes[8]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -611,7 +709,7 @@ func (x *ListSpaceNotificationChannelsRequest) String() string {
 func (*ListSpaceNotificationChannelsRequest) ProtoMessage() {}
 
 func (x *ListSpaceNotificationChannelsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_notifications_proto_msgTypes[8]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -624,7 +722,7 @@ func (x *ListSpaceNotificationChannelsRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ListSpaceNotificationChannelsRequest.ProtoReflect.Descriptor instead.
 func (*ListSpaceNotificationChannelsRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{8}
+	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ListSpaceNotificationChannelsRequest) GetSpaceId() string {
@@ -644,7 +742,7 @@ type CreateSpaceNotificationChannelRequest struct {
 
 func (x *CreateSpaceNotificationChannelRequest) Reset() {
 	*x = CreateSpaceNotificationChannelRequest{}
-	mi := &file_business_project_v1_notifications_proto_msgTypes[9]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -656,7 +754,7 @@ func (x *CreateSpaceNotificationChannelRequest) String() string {
 func (*CreateSpaceNotificationChannelRequest) ProtoMessage() {}
 
 func (x *CreateSpaceNotificationChannelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_notifications_proto_msgTypes[9]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -669,7 +767,7 @@ func (x *CreateSpaceNotificationChannelRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use CreateSpaceNotificationChannelRequest.ProtoReflect.Descriptor instead.
 func (*CreateSpaceNotificationChannelRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{9}
+	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *CreateSpaceNotificationChannelRequest) GetSpaceId() string {
@@ -696,7 +794,7 @@ type GetSpaceNotificationChannelRequest struct {
 
 func (x *GetSpaceNotificationChannelRequest) Reset() {
 	*x = GetSpaceNotificationChannelRequest{}
-	mi := &file_business_project_v1_notifications_proto_msgTypes[10]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -708,7 +806,7 @@ func (x *GetSpaceNotificationChannelRequest) String() string {
 func (*GetSpaceNotificationChannelRequest) ProtoMessage() {}
 
 func (x *GetSpaceNotificationChannelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_notifications_proto_msgTypes[10]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -721,7 +819,7 @@ func (x *GetSpaceNotificationChannelRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GetSpaceNotificationChannelRequest.ProtoReflect.Descriptor instead.
 func (*GetSpaceNotificationChannelRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{10}
+	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *GetSpaceNotificationChannelRequest) GetSpaceId() string {
@@ -749,7 +847,7 @@ type UpdateSpaceNotificationChannelRequest struct {
 
 func (x *UpdateSpaceNotificationChannelRequest) Reset() {
 	*x = UpdateSpaceNotificationChannelRequest{}
-	mi := &file_business_project_v1_notifications_proto_msgTypes[11]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -761,7 +859,7 @@ func (x *UpdateSpaceNotificationChannelRequest) String() string {
 func (*UpdateSpaceNotificationChannelRequest) ProtoMessage() {}
 
 func (x *UpdateSpaceNotificationChannelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_notifications_proto_msgTypes[11]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -774,7 +872,7 @@ func (x *UpdateSpaceNotificationChannelRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UpdateSpaceNotificationChannelRequest.ProtoReflect.Descriptor instead.
 func (*UpdateSpaceNotificationChannelRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{11}
+	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *UpdateSpaceNotificationChannelRequest) GetSpaceId() string {
@@ -809,7 +907,7 @@ type DeleteSpaceNotificationChannelRequest struct {
 
 func (x *DeleteSpaceNotificationChannelRequest) Reset() {
 	*x = DeleteSpaceNotificationChannelRequest{}
-	mi := &file_business_project_v1_notifications_proto_msgTypes[12]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -821,7 +919,7 @@ func (x *DeleteSpaceNotificationChannelRequest) String() string {
 func (*DeleteSpaceNotificationChannelRequest) ProtoMessage() {}
 
 func (x *DeleteSpaceNotificationChannelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_notifications_proto_msgTypes[12]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -834,7 +932,7 @@ func (x *DeleteSpaceNotificationChannelRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use DeleteSpaceNotificationChannelRequest.ProtoReflect.Descriptor instead.
 func (*DeleteSpaceNotificationChannelRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{12}
+	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *DeleteSpaceNotificationChannelRequest) GetSpaceId() string {
@@ -867,7 +965,7 @@ type ListProjectNotificationChannelsRequest struct {
 
 func (x *ListProjectNotificationChannelsRequest) Reset() {
 	*x = ListProjectNotificationChannelsRequest{}
-	mi := &file_business_project_v1_notifications_proto_msgTypes[13]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -879,7 +977,7 @@ func (x *ListProjectNotificationChannelsRequest) String() string {
 func (*ListProjectNotificationChannelsRequest) ProtoMessage() {}
 
 func (x *ListProjectNotificationChannelsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_notifications_proto_msgTypes[13]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -892,7 +990,7 @@ func (x *ListProjectNotificationChannelsRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ListProjectNotificationChannelsRequest.ProtoReflect.Descriptor instead.
 func (*ListProjectNotificationChannelsRequest) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{13}
+	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ListProjectNotificationChannelsRequest) GetProjectId() string {
@@ -911,7 +1009,7 @@ type MarkMemberNotificationReadRequest_BodyValue struct {
 
 func (x *MarkMemberNotificationReadRequest_BodyValue) Reset() {
 	*x = MarkMemberNotificationReadRequest_BodyValue{}
-	mi := &file_business_project_v1_notifications_proto_msgTypes[14]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -923,7 +1021,7 @@ func (x *MarkMemberNotificationReadRequest_BodyValue) String() string {
 func (*MarkMemberNotificationReadRequest_BodyValue) ProtoMessage() {}
 
 func (x *MarkMemberNotificationReadRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_notifications_proto_msgTypes[14]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -936,7 +1034,7 @@ func (x *MarkMemberNotificationReadRequest_BodyValue) ProtoReflect() protoreflec
 
 // Deprecated: Use MarkMemberNotificationReadRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*MarkMemberNotificationReadRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{3, 0}
+	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{5, 0}
 }
 
 func (x *MarkMemberNotificationReadRequest_BodyValue) GetMergeCount() int64 {
@@ -955,7 +1053,7 @@ type MarkMemberNotificationsReadRequest_BodyValue struct {
 
 func (x *MarkMemberNotificationsReadRequest_BodyValue) Reset() {
 	*x = MarkMemberNotificationsReadRequest_BodyValue{}
-	mi := &file_business_project_v1_notifications_proto_msgTypes[15]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -967,7 +1065,7 @@ func (x *MarkMemberNotificationsReadRequest_BodyValue) String() string {
 func (*MarkMemberNotificationsReadRequest_BodyValue) ProtoMessage() {}
 
 func (x *MarkMemberNotificationsReadRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_notifications_proto_msgTypes[15]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -980,7 +1078,7 @@ func (x *MarkMemberNotificationsReadRequest_BodyValue) ProtoReflect() protorefle
 
 // Deprecated: Use MarkMemberNotificationsReadRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*MarkMemberNotificationsReadRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{6, 0}
+	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{8, 0}
 }
 
 func (x *MarkMemberNotificationsReadRequest_BodyValue) GetItems() []*MarkMemberNotificationsReadRequest_BodyValue_ItemsItemValue {
@@ -1000,7 +1098,7 @@ type MarkMemberNotificationsReadRequest_BodyValue_ItemsItemValue struct {
 
 func (x *MarkMemberNotificationsReadRequest_BodyValue_ItemsItemValue) Reset() {
 	*x = MarkMemberNotificationsReadRequest_BodyValue_ItemsItemValue{}
-	mi := &file_business_project_v1_notifications_proto_msgTypes[16]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1012,7 +1110,7 @@ func (x *MarkMemberNotificationsReadRequest_BodyValue_ItemsItemValue) String() s
 func (*MarkMemberNotificationsReadRequest_BodyValue_ItemsItemValue) ProtoMessage() {}
 
 func (x *MarkMemberNotificationsReadRequest_BodyValue_ItemsItemValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_project_v1_notifications_proto_msgTypes[16]
+	mi := &file_business_project_v1_notifications_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1025,7 +1123,7 @@ func (x *MarkMemberNotificationsReadRequest_BodyValue_ItemsItemValue) ProtoRefle
 
 // Deprecated: Use MarkMemberNotificationsReadRequest_BodyValue_ItemsItemValue.ProtoReflect.Descriptor instead.
 func (*MarkMemberNotificationsReadRequest_BodyValue_ItemsItemValue) Descriptor() ([]byte, []int) {
-	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{6, 0, 0}
+	return file_business_project_v1_notifications_proto_rawDescGZIP(), []int{8, 0, 0}
 }
 
 func (x *MarkMemberNotificationsReadRequest_BodyValue_ItemsItemValue) GetId() string {
@@ -1046,8 +1144,7 @@ var File_business_project_v1_notifications_proto protoreflect.FileDescriptor
 
 const file_business_project_v1_notifications_proto_rawDesc = "" +
 	"\n" +
-	"'business/project/v1/notifications.proto\x12\x10aster.project.v1\x1a business/project/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x17common/v1/options.proto\"\x9d\n" +
-	"\n" +
+	"'business/project/v1/notifications.proto\x12\x10aster.project.v1\x1a business/project/v1/models.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x17common/v1/options.proto\"\xbc\v\n" +
 	"\x1eListMemberNotificationsRequest\x12^\n" +
 	"\x05limit\x18\x01 \x01(\x03BC\xd2\xf3\x18?\"({\"minimum\":1,\"maximum\":100,\"default\":50}:\x13\b\x01\x12\x0fRecordPageLimitH\x00R\x05limit\x88\x01\x01\x12o\n" +
 	"\tprojectId\x18\x02 \x01(\tBL\xd2\xf3\x18H:B\b\x01\x12\x19NotificationProjectFilter*#Scope notifications to one project.b\x02IdH\x01R\tprojectId\x88\x01\x01\x12\x96\x01\n" +
@@ -1055,7 +1152,7 @@ const file_business_project_v1_notifications_proto_rawDesc = "" +
 	"\n" +
 	"unreadOnly\x18\x04 \x01(\bB\x1b\xd2\xf3\x18\x17\"\x11{\"default\":false}:\x02\b\x01H\x03R\n" +
 	"unreadOnly\x88\x01\x01\x12\x94\x01\n" +
-	"\x06cursor\x18\x05 \x01(\tBw\xd2\xf3\x18s\"\x1f{\"minLength\":1,\"maxLength\":512}:P\b\x01*LOpaque nextCursor for the same member, project, kind, and unreadOnly filter.H\x04R\x06cursor\x88\x01\x01\"\xfc\x04\n" +
+	"\x06cursor\x18\x05 \x01(\tBw\xd2\xf3\x18s\"\x1f{\"minLength\":1,\"maxLength\":512}:P\b\x01*LOpaque nextCursor for the same member, project, kind, and unreadOnly filter.H\x04R\x06cursor\x88\x01\x01\"\x9b\x06\n" +
 	"\bKindKind\x12\x14\n" +
 	"\x10KIND_UNSPECIFIED\x10\x00\x125\n" +
 	"\x18KIND_SPACE_ACCESS_REVIEW\x10\x01\x1a\x17\xda\xf3\x18\x13space_access_review\x125\n" +
@@ -1070,16 +1167,19 @@ const file_business_project_v1_notifications_proto_rawDesc = "" +
 	"\x13KIND_AGENT_QUESTION\x10\n" +
 	"\x1a\x12\xda\xf3\x18\x0eagent_question\x12-\n" +
 	"\x14KIND_AGENT_COMPLETED\x10\v\x1a\x13\xda\xf3\x18\x0fagent_completed\x12'\n" +
-	"\x11KIND_AGENT_FAILED\x10\f\x1a\x10\xda\xf3\x18\fagent_failedB\b\n" +
+	"\x11KIND_AGENT_FAILED\x10\f\x1a\x10\xda\xf3\x18\fagent_failed\x123\n" +
+	"\x17KIND_WORK_ITEM_ASSIGNED\x10\r\x1a\x16\xda\xf3\x18\x12work_item_assigned\x12=\n" +
+	"\x1cKIND_WORK_ITEM_NODE_ASSIGNED\x10\x0e\x1a\x1b\xda\xf3\x18\x17work_item_node_assigned\x12)\n" +
+	"\x12KIND_WORK_ITEM_DUE\x10\x0f\x1a\x11\xda\xf3\x18\rwork_item_dueB\b\n" +
 	"\x06_limitB\f\n" +
 	"\n" +
 	"_projectIdB\a\n" +
 	"\x05_kindB\r\n" +
 	"\v_unreadOnlyB\t\n" +
-	"\a_cursor\"\xce\a\n" +
+	"\a_cursor\"\xed\b\n" +
 	"%CountUnreadMemberNotificationsRequest\x12o\n" +
 	"\tprojectId\x18\x01 \x01(\tBL\xd2\xf3\x18H:B\b\x01\x12\x19NotificationProjectFilter*#Scope notifications to one project.b\x02IdH\x00R\tprojectId\x88\x01\x01\x12\x9d\x01\n" +
-	"\x04kind\x18\x02 \x01(\x0e2@.aster.project.v1.CountUnreadMemberNotificationsRequest.KindKindBB\xd2\xf3\x18>:<\b\x01\x12\x16NotificationKindFilter* Scope notifications to one kind.H\x01R\x04kind\x88\x01\x01\"\xfc\x04\n" +
+	"\x04kind\x18\x02 \x01(\x0e2@.aster.project.v1.CountUnreadMemberNotificationsRequest.KindKindBB\xd2\xf3\x18>:<\b\x01\x12\x16NotificationKindFilter* Scope notifications to one kind.H\x01R\x04kind\x88\x01\x01\"\x9b\x06\n" +
 	"\bKindKind\x12\x14\n" +
 	"\x10KIND_UNSPECIFIED\x10\x00\x125\n" +
 	"\x18KIND_SPACE_ACCESS_REVIEW\x10\x01\x1a\x17\xda\xf3\x18\x13space_access_review\x125\n" +
@@ -1094,13 +1194,19 @@ const file_business_project_v1_notifications_proto_rawDesc = "" +
 	"\x13KIND_AGENT_QUESTION\x10\n" +
 	"\x1a\x12\xda\xf3\x18\x0eagent_question\x12-\n" +
 	"\x14KIND_AGENT_COMPLETED\x10\v\x1a\x13\xda\xf3\x18\x0fagent_completed\x12'\n" +
-	"\x11KIND_AGENT_FAILED\x10\f\x1a\x10\xda\xf3\x18\fagent_failedB\f\n" +
+	"\x11KIND_AGENT_FAILED\x10\f\x1a\x10\xda\xf3\x18\fagent_failed\x123\n" +
+	"\x17KIND_WORK_ITEM_ASSIGNED\x10\r\x1a\x16\xda\xf3\x18\x12work_item_assigned\x12=\n" +
+	"\x1cKIND_WORK_ITEM_NODE_ASSIGNED\x10\x0e\x1a\x1b\xda\xf3\x18\x17work_item_node_assigned\x12)\n" +
+	"\x12KIND_WORK_ITEM_DUE\x10\x0f\x1a\x11\xda\xf3\x18\rwork_item_dueB\f\n" +
 	"\n" +
 	"_projectIdB\a\n" +
 	"\x05_kind\"\xaa\x01\n" +
 	"#CountUnreadMemberNotificationsReply\x12M\n" +
 	"\vunreadCount\x18\x01 \x01(\x03B&\xd2\xf3\x18\"\b\x01\"\x1e{\"format\":\"int64\",\"minimum\":0}H\x00R\vunreadCount\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\x0e\n" +
-	"\f_unreadCount\"\xd6\x02\n" +
+	"\f_unreadCount\")\n" +
+	"'GetMemberNotificationPreferencesRequest\"w\n" +
+	"*UpdateMemberNotificationPreferencesRequest\x12I\n" +
+	"\x04body\x18\x01 \x01(\v25.aster.project.v1.UpdateMemberNotificationPreferencesR\x04body\"\xd6\x02\n" +
 	"!MarkMemberNotificationReadRequest\x12;\n" +
 	"\x0enotificationId\x18\x01 \x01(\tB\x0e\xd2\xf3\x18\n" +
 	":\x04\x18\x01 \x01b\x02IdH\x00R\x0enotificationId\x88\x01\x01\x12Q\n" +
@@ -1171,12 +1277,16 @@ const file_business_project_v1_notifications_proto_rawDesc = "" +
 	"&ListProjectNotificationChannelsRequest\x12<\n" +
 	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01B\f\n" +
 	"\n" +
-	"_projectId2\xd8\x13\n" +
+	"_projectId2\xb7\x17\n" +
 	"\x10NotificationsAPI\x12\xb8\x01\n" +
 	"\x17ListMemberNotifications\x120.aster.project.v1.ListMemberNotificationsRequest\x1a(.aster.project.v1.MemberNotificationPage\"A\xe2\xf3\x18\x1c\n" +
 	"\x17listMemberNotifications\x10\xc8\x01\x82\xd3\xe4\x93\x02\x1b\x12\x19/open/v1/me/notifications\x12\xe7\x01\n" +
 	"\x1eCountUnreadMemberNotifications\x127.aster.project.v1.CountUnreadMemberNotificationsRequest\x1a5.aster.project.v1.CountUnreadMemberNotificationsReply\"U\xe2\xf3\x18#\n" +
-	"\x1ecountUnreadMemberNotifications\x10\xc8\x01\x82\xd3\xe4\x93\x02(\x12&/open/v1/me/notifications/unread-count\x12\xd9\x01\n" +
+	"\x1ecountUnreadMemberNotifications\x10\xc8\x01\x82\xd3\xe4\x93\x02(\x12&/open/v1/me/notifications/unread-count\x12\xe5\x01\n" +
+	" GetMemberNotificationPreferences\x129.aster.project.v1.GetMemberNotificationPreferencesRequest\x1a/.aster.project.v1.MemberNotificationPreferences\"U\xe2\xf3\x18%\n" +
+	" getMemberNotificationPreferences\x10\xc8\x01\x82\xd3\xe4\x93\x02&\x12$/open/v1/me/notification-preferences\x12\xf4\x01\n" +
+	"#UpdateMemberNotificationPreferences\x12<.aster.project.v1.UpdateMemberNotificationPreferencesRequest\x1a/.aster.project.v1.MemberNotificationPreferences\"^\xe2\xf3\x18(\n" +
+	"#updateMemberNotificationPreferences\x10\xc8\x01\x82\xd3\xe4\x93\x02,:\x04body\x1a$/open/v1/me/notification-preferences\x12\xd9\x01\n" +
 	"\x1aMarkMemberNotificationRead\x123.aster.project.v1.MarkMemberNotificationReadRequest\x1a$.aster.project.v1.MemberNotification\"`\xe2\xf3\x18\x1f\n" +
 	"\x1amarkMemberNotificationRead\x10\xc8\x01\x82\xd3\xe4\x93\x027:\x04body\"//open/v1/me/notifications/{notificationId}:read\x12\xd5\x01\n" +
 	"\x15GetMemberMetricDigest\x12..aster.project.v1.GetMemberMetricDigestRequest\x1a,.aster.project.v1.GetMemberMetricDigestReply\"^\xe2\xf3\x18\x1a\n" +
@@ -1209,74 +1319,83 @@ func file_business_project_v1_notifications_proto_rawDescGZIP() []byte {
 }
 
 var file_business_project_v1_notifications_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_business_project_v1_notifications_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
+var file_business_project_v1_notifications_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
 var file_business_project_v1_notifications_proto_goTypes = []any{
 	(ListMemberNotificationsRequest_KindKind)(0),                        // 0: aster.project.v1.ListMemberNotificationsRequest.KindKind
 	(CountUnreadMemberNotificationsRequest_KindKind)(0),                 // 1: aster.project.v1.CountUnreadMemberNotificationsRequest.KindKind
 	(*ListMemberNotificationsRequest)(nil),                              // 2: aster.project.v1.ListMemberNotificationsRequest
 	(*CountUnreadMemberNotificationsRequest)(nil),                       // 3: aster.project.v1.CountUnreadMemberNotificationsRequest
 	(*CountUnreadMemberNotificationsReply)(nil),                         // 4: aster.project.v1.CountUnreadMemberNotificationsReply
-	(*MarkMemberNotificationReadRequest)(nil),                           // 5: aster.project.v1.MarkMemberNotificationReadRequest
-	(*GetMemberMetricDigestRequest)(nil),                                // 6: aster.project.v1.GetMemberMetricDigestRequest
-	(*GetMemberMetricDigestReply)(nil),                                  // 7: aster.project.v1.GetMemberMetricDigestReply
-	(*MarkMemberNotificationsReadRequest)(nil),                          // 8: aster.project.v1.MarkMemberNotificationsReadRequest
-	(*MarkMemberNotificationsReadReply)(nil),                            // 9: aster.project.v1.MarkMemberNotificationsReadReply
-	(*ListSpaceNotificationChannelsRequest)(nil),                        // 10: aster.project.v1.ListSpaceNotificationChannelsRequest
-	(*CreateSpaceNotificationChannelRequest)(nil),                       // 11: aster.project.v1.CreateSpaceNotificationChannelRequest
-	(*GetSpaceNotificationChannelRequest)(nil),                          // 12: aster.project.v1.GetSpaceNotificationChannelRequest
-	(*UpdateSpaceNotificationChannelRequest)(nil),                       // 13: aster.project.v1.UpdateSpaceNotificationChannelRequest
-	(*DeleteSpaceNotificationChannelRequest)(nil),                       // 14: aster.project.v1.DeleteSpaceNotificationChannelRequest
-	(*ListProjectNotificationChannelsRequest)(nil),                      // 15: aster.project.v1.ListProjectNotificationChannelsRequest
-	(*MarkMemberNotificationReadRequest_BodyValue)(nil),                 // 16: aster.project.v1.MarkMemberNotificationReadRequest.BodyValue
-	(*MarkMemberNotificationsReadRequest_BodyValue)(nil),                // 17: aster.project.v1.MarkMemberNotificationsReadRequest.BodyValue
-	(*MarkMemberNotificationsReadRequest_BodyValue_ItemsItemValue)(nil), // 18: aster.project.v1.MarkMemberNotificationsReadRequest.BodyValue.ItemsItemValue
-	(*NotificationContent)(nil),                                         // 19: aster.project.v1.NotificationContent
-	(*CreateNotificationChannelInput)(nil),                              // 20: aster.project.v1.CreateNotificationChannelInput
-	(*UpdateNotificationChannelInput)(nil),                              // 21: aster.project.v1.UpdateNotificationChannelInput
-	(*MemberNotificationPage)(nil),                                      // 22: aster.project.v1.MemberNotificationPage
-	(*MemberNotification)(nil),                                          // 23: aster.project.v1.MemberNotification
-	(*NotificationChannelList)(nil),                                     // 24: aster.project.v1.NotificationChannelList
-	(*NotificationChannelResult)(nil),                                   // 25: aster.project.v1.NotificationChannelResult
-	(*NotificationChannel)(nil),                                         // 26: aster.project.v1.NotificationChannel
-	(*emptypb.Empty)(nil),                                               // 27: google.protobuf.Empty
-	(*NotificationChannelChoiceList)(nil),                               // 28: aster.project.v1.NotificationChannelChoiceList
+	(*GetMemberNotificationPreferencesRequest)(nil),                     // 5: aster.project.v1.GetMemberNotificationPreferencesRequest
+	(*UpdateMemberNotificationPreferencesRequest)(nil),                  // 6: aster.project.v1.UpdateMemberNotificationPreferencesRequest
+	(*MarkMemberNotificationReadRequest)(nil),                           // 7: aster.project.v1.MarkMemberNotificationReadRequest
+	(*GetMemberMetricDigestRequest)(nil),                                // 8: aster.project.v1.GetMemberMetricDigestRequest
+	(*GetMemberMetricDigestReply)(nil),                                  // 9: aster.project.v1.GetMemberMetricDigestReply
+	(*MarkMemberNotificationsReadRequest)(nil),                          // 10: aster.project.v1.MarkMemberNotificationsReadRequest
+	(*MarkMemberNotificationsReadReply)(nil),                            // 11: aster.project.v1.MarkMemberNotificationsReadReply
+	(*ListSpaceNotificationChannelsRequest)(nil),                        // 12: aster.project.v1.ListSpaceNotificationChannelsRequest
+	(*CreateSpaceNotificationChannelRequest)(nil),                       // 13: aster.project.v1.CreateSpaceNotificationChannelRequest
+	(*GetSpaceNotificationChannelRequest)(nil),                          // 14: aster.project.v1.GetSpaceNotificationChannelRequest
+	(*UpdateSpaceNotificationChannelRequest)(nil),                       // 15: aster.project.v1.UpdateSpaceNotificationChannelRequest
+	(*DeleteSpaceNotificationChannelRequest)(nil),                       // 16: aster.project.v1.DeleteSpaceNotificationChannelRequest
+	(*ListProjectNotificationChannelsRequest)(nil),                      // 17: aster.project.v1.ListProjectNotificationChannelsRequest
+	(*MarkMemberNotificationReadRequest_BodyValue)(nil),                 // 18: aster.project.v1.MarkMemberNotificationReadRequest.BodyValue
+	(*MarkMemberNotificationsReadRequest_BodyValue)(nil),                // 19: aster.project.v1.MarkMemberNotificationsReadRequest.BodyValue
+	(*MarkMemberNotificationsReadRequest_BodyValue_ItemsItemValue)(nil), // 20: aster.project.v1.MarkMemberNotificationsReadRequest.BodyValue.ItemsItemValue
+	(*UpdateMemberNotificationPreferences)(nil),                         // 21: aster.project.v1.UpdateMemberNotificationPreferences
+	(*NotificationContent)(nil),                                         // 22: aster.project.v1.NotificationContent
+	(*CreateNotificationChannelInput)(nil),                              // 23: aster.project.v1.CreateNotificationChannelInput
+	(*UpdateNotificationChannelInput)(nil),                              // 24: aster.project.v1.UpdateNotificationChannelInput
+	(*MemberNotificationPage)(nil),                                      // 25: aster.project.v1.MemberNotificationPage
+	(*MemberNotificationPreferences)(nil),                               // 26: aster.project.v1.MemberNotificationPreferences
+	(*MemberNotification)(nil),                                          // 27: aster.project.v1.MemberNotification
+	(*NotificationChannelList)(nil),                                     // 28: aster.project.v1.NotificationChannelList
+	(*NotificationChannelResult)(nil),                                   // 29: aster.project.v1.NotificationChannelResult
+	(*NotificationChannel)(nil),                                         // 30: aster.project.v1.NotificationChannel
+	(*emptypb.Empty)(nil),                                               // 31: google.protobuf.Empty
+	(*NotificationChannelChoiceList)(nil),                               // 32: aster.project.v1.NotificationChannelChoiceList
 }
 var file_business_project_v1_notifications_proto_depIdxs = []int32{
 	0,  // 0: aster.project.v1.ListMemberNotificationsRequest.kind:type_name -> aster.project.v1.ListMemberNotificationsRequest.KindKind
 	1,  // 1: aster.project.v1.CountUnreadMemberNotificationsRequest.kind:type_name -> aster.project.v1.CountUnreadMemberNotificationsRequest.KindKind
-	16, // 2: aster.project.v1.MarkMemberNotificationReadRequest.body:type_name -> aster.project.v1.MarkMemberNotificationReadRequest.BodyValue
-	19, // 3: aster.project.v1.GetMemberMetricDigestReply.base:type_name -> aster.project.v1.NotificationContent
-	17, // 4: aster.project.v1.MarkMemberNotificationsReadRequest.body:type_name -> aster.project.v1.MarkMemberNotificationsReadRequest.BodyValue
-	20, // 5: aster.project.v1.CreateSpaceNotificationChannelRequest.body:type_name -> aster.project.v1.CreateNotificationChannelInput
-	21, // 6: aster.project.v1.UpdateSpaceNotificationChannelRequest.body:type_name -> aster.project.v1.UpdateNotificationChannelInput
-	18, // 7: aster.project.v1.MarkMemberNotificationsReadRequest.BodyValue.items:type_name -> aster.project.v1.MarkMemberNotificationsReadRequest.BodyValue.ItemsItemValue
-	2,  // 8: aster.project.v1.NotificationsAPI.ListMemberNotifications:input_type -> aster.project.v1.ListMemberNotificationsRequest
-	3,  // 9: aster.project.v1.NotificationsAPI.CountUnreadMemberNotifications:input_type -> aster.project.v1.CountUnreadMemberNotificationsRequest
-	5,  // 10: aster.project.v1.NotificationsAPI.MarkMemberNotificationRead:input_type -> aster.project.v1.MarkMemberNotificationReadRequest
-	6,  // 11: aster.project.v1.NotificationsAPI.GetMemberMetricDigest:input_type -> aster.project.v1.GetMemberMetricDigestRequest
-	8,  // 12: aster.project.v1.NotificationsAPI.MarkMemberNotificationsRead:input_type -> aster.project.v1.MarkMemberNotificationsReadRequest
-	10, // 13: aster.project.v1.NotificationsAPI.ListSpaceNotificationChannels:input_type -> aster.project.v1.ListSpaceNotificationChannelsRequest
-	11, // 14: aster.project.v1.NotificationsAPI.CreateSpaceNotificationChannel:input_type -> aster.project.v1.CreateSpaceNotificationChannelRequest
-	12, // 15: aster.project.v1.NotificationsAPI.GetSpaceNotificationChannel:input_type -> aster.project.v1.GetSpaceNotificationChannelRequest
-	13, // 16: aster.project.v1.NotificationsAPI.UpdateSpaceNotificationChannel:input_type -> aster.project.v1.UpdateSpaceNotificationChannelRequest
-	14, // 17: aster.project.v1.NotificationsAPI.DeleteSpaceNotificationChannel:input_type -> aster.project.v1.DeleteSpaceNotificationChannelRequest
-	15, // 18: aster.project.v1.NotificationsAPI.ListProjectNotificationChannels:input_type -> aster.project.v1.ListProjectNotificationChannelsRequest
-	22, // 19: aster.project.v1.NotificationsAPI.ListMemberNotifications:output_type -> aster.project.v1.MemberNotificationPage
-	4,  // 20: aster.project.v1.NotificationsAPI.CountUnreadMemberNotifications:output_type -> aster.project.v1.CountUnreadMemberNotificationsReply
-	23, // 21: aster.project.v1.NotificationsAPI.MarkMemberNotificationRead:output_type -> aster.project.v1.MemberNotification
-	7,  // 22: aster.project.v1.NotificationsAPI.GetMemberMetricDigest:output_type -> aster.project.v1.GetMemberMetricDigestReply
-	9,  // 23: aster.project.v1.NotificationsAPI.MarkMemberNotificationsRead:output_type -> aster.project.v1.MarkMemberNotificationsReadReply
-	24, // 24: aster.project.v1.NotificationsAPI.ListSpaceNotificationChannels:output_type -> aster.project.v1.NotificationChannelList
-	25, // 25: aster.project.v1.NotificationsAPI.CreateSpaceNotificationChannel:output_type -> aster.project.v1.NotificationChannelResult
-	26, // 26: aster.project.v1.NotificationsAPI.GetSpaceNotificationChannel:output_type -> aster.project.v1.NotificationChannel
-	25, // 27: aster.project.v1.NotificationsAPI.UpdateSpaceNotificationChannel:output_type -> aster.project.v1.NotificationChannelResult
-	27, // 28: aster.project.v1.NotificationsAPI.DeleteSpaceNotificationChannel:output_type -> google.protobuf.Empty
-	28, // 29: aster.project.v1.NotificationsAPI.ListProjectNotificationChannels:output_type -> aster.project.v1.NotificationChannelChoiceList
-	19, // [19:30] is the sub-list for method output_type
-	8,  // [8:19] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	21, // 2: aster.project.v1.UpdateMemberNotificationPreferencesRequest.body:type_name -> aster.project.v1.UpdateMemberNotificationPreferences
+	18, // 3: aster.project.v1.MarkMemberNotificationReadRequest.body:type_name -> aster.project.v1.MarkMemberNotificationReadRequest.BodyValue
+	22, // 4: aster.project.v1.GetMemberMetricDigestReply.base:type_name -> aster.project.v1.NotificationContent
+	19, // 5: aster.project.v1.MarkMemberNotificationsReadRequest.body:type_name -> aster.project.v1.MarkMemberNotificationsReadRequest.BodyValue
+	23, // 6: aster.project.v1.CreateSpaceNotificationChannelRequest.body:type_name -> aster.project.v1.CreateNotificationChannelInput
+	24, // 7: aster.project.v1.UpdateSpaceNotificationChannelRequest.body:type_name -> aster.project.v1.UpdateNotificationChannelInput
+	20, // 8: aster.project.v1.MarkMemberNotificationsReadRequest.BodyValue.items:type_name -> aster.project.v1.MarkMemberNotificationsReadRequest.BodyValue.ItemsItemValue
+	2,  // 9: aster.project.v1.NotificationsAPI.ListMemberNotifications:input_type -> aster.project.v1.ListMemberNotificationsRequest
+	3,  // 10: aster.project.v1.NotificationsAPI.CountUnreadMemberNotifications:input_type -> aster.project.v1.CountUnreadMemberNotificationsRequest
+	5,  // 11: aster.project.v1.NotificationsAPI.GetMemberNotificationPreferences:input_type -> aster.project.v1.GetMemberNotificationPreferencesRequest
+	6,  // 12: aster.project.v1.NotificationsAPI.UpdateMemberNotificationPreferences:input_type -> aster.project.v1.UpdateMemberNotificationPreferencesRequest
+	7,  // 13: aster.project.v1.NotificationsAPI.MarkMemberNotificationRead:input_type -> aster.project.v1.MarkMemberNotificationReadRequest
+	8,  // 14: aster.project.v1.NotificationsAPI.GetMemberMetricDigest:input_type -> aster.project.v1.GetMemberMetricDigestRequest
+	10, // 15: aster.project.v1.NotificationsAPI.MarkMemberNotificationsRead:input_type -> aster.project.v1.MarkMemberNotificationsReadRequest
+	12, // 16: aster.project.v1.NotificationsAPI.ListSpaceNotificationChannels:input_type -> aster.project.v1.ListSpaceNotificationChannelsRequest
+	13, // 17: aster.project.v1.NotificationsAPI.CreateSpaceNotificationChannel:input_type -> aster.project.v1.CreateSpaceNotificationChannelRequest
+	14, // 18: aster.project.v1.NotificationsAPI.GetSpaceNotificationChannel:input_type -> aster.project.v1.GetSpaceNotificationChannelRequest
+	15, // 19: aster.project.v1.NotificationsAPI.UpdateSpaceNotificationChannel:input_type -> aster.project.v1.UpdateSpaceNotificationChannelRequest
+	16, // 20: aster.project.v1.NotificationsAPI.DeleteSpaceNotificationChannel:input_type -> aster.project.v1.DeleteSpaceNotificationChannelRequest
+	17, // 21: aster.project.v1.NotificationsAPI.ListProjectNotificationChannels:input_type -> aster.project.v1.ListProjectNotificationChannelsRequest
+	25, // 22: aster.project.v1.NotificationsAPI.ListMemberNotifications:output_type -> aster.project.v1.MemberNotificationPage
+	4,  // 23: aster.project.v1.NotificationsAPI.CountUnreadMemberNotifications:output_type -> aster.project.v1.CountUnreadMemberNotificationsReply
+	26, // 24: aster.project.v1.NotificationsAPI.GetMemberNotificationPreferences:output_type -> aster.project.v1.MemberNotificationPreferences
+	26, // 25: aster.project.v1.NotificationsAPI.UpdateMemberNotificationPreferences:output_type -> aster.project.v1.MemberNotificationPreferences
+	27, // 26: aster.project.v1.NotificationsAPI.MarkMemberNotificationRead:output_type -> aster.project.v1.MemberNotification
+	9,  // 27: aster.project.v1.NotificationsAPI.GetMemberMetricDigest:output_type -> aster.project.v1.GetMemberMetricDigestReply
+	11, // 28: aster.project.v1.NotificationsAPI.MarkMemberNotificationsRead:output_type -> aster.project.v1.MarkMemberNotificationsReadReply
+	28, // 29: aster.project.v1.NotificationsAPI.ListSpaceNotificationChannels:output_type -> aster.project.v1.NotificationChannelList
+	29, // 30: aster.project.v1.NotificationsAPI.CreateSpaceNotificationChannel:output_type -> aster.project.v1.NotificationChannelResult
+	30, // 31: aster.project.v1.NotificationsAPI.GetSpaceNotificationChannel:output_type -> aster.project.v1.NotificationChannel
+	29, // 32: aster.project.v1.NotificationsAPI.UpdateSpaceNotificationChannel:output_type -> aster.project.v1.NotificationChannelResult
+	31, // 33: aster.project.v1.NotificationsAPI.DeleteSpaceNotificationChannel:output_type -> google.protobuf.Empty
+	32, // 34: aster.project.v1.NotificationsAPI.ListProjectNotificationChannels:output_type -> aster.project.v1.NotificationChannelChoiceList
+	22, // [22:35] is the sub-list for method output_type
+	9,  // [9:22] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_business_project_v1_notifications_proto_init() }
@@ -1288,10 +1407,8 @@ func file_business_project_v1_notifications_proto_init() {
 	file_business_project_v1_notifications_proto_msgTypes[0].OneofWrappers = []any{}
 	file_business_project_v1_notifications_proto_msgTypes[1].OneofWrappers = []any{}
 	file_business_project_v1_notifications_proto_msgTypes[2].OneofWrappers = []any{}
-	file_business_project_v1_notifications_proto_msgTypes[3].OneofWrappers = []any{}
-	file_business_project_v1_notifications_proto_msgTypes[4].OneofWrappers = []any{}
+	file_business_project_v1_notifications_proto_msgTypes[5].OneofWrappers = []any{}
 	file_business_project_v1_notifications_proto_msgTypes[6].OneofWrappers = []any{}
-	file_business_project_v1_notifications_proto_msgTypes[7].OneofWrappers = []any{}
 	file_business_project_v1_notifications_proto_msgTypes[8].OneofWrappers = []any{}
 	file_business_project_v1_notifications_proto_msgTypes[9].OneofWrappers = []any{}
 	file_business_project_v1_notifications_proto_msgTypes[10].OneofWrappers = []any{}
@@ -1299,14 +1416,16 @@ func file_business_project_v1_notifications_proto_init() {
 	file_business_project_v1_notifications_proto_msgTypes[12].OneofWrappers = []any{}
 	file_business_project_v1_notifications_proto_msgTypes[13].OneofWrappers = []any{}
 	file_business_project_v1_notifications_proto_msgTypes[14].OneofWrappers = []any{}
+	file_business_project_v1_notifications_proto_msgTypes[15].OneofWrappers = []any{}
 	file_business_project_v1_notifications_proto_msgTypes[16].OneofWrappers = []any{}
+	file_business_project_v1_notifications_proto_msgTypes[18].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_business_project_v1_notifications_proto_rawDesc), len(file_business_project_v1_notifications_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   17,
+			NumMessages:   19,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

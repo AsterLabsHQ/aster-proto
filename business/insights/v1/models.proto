@@ -120,6 +120,8 @@ message SavedViewWritableFields {
   aster.common.v1.RecordQueryFormulaSort formulaSort = 15 [(aster.common.v1.member) = { description: "Saved formula ordering for the selected work item type. An explicit sort or formulaSort in a query or query export takes precedence." }];
   aster.common.v1.BusinessLineFilter businessLineFilter = 16 [(aster.common.v1.member) = { description: "Local line IDs must belong to this project's space. Shared views with local IDs are excluded when capturing a reusable project template." }];
   optional string groupFieldId = 17 [(aster.common.v1.member) = { description: "Optional select field to group the board of a single work item type." alias: "Id" }];
+  repeated aster.common.v1.RecordQueryFieldSort fieldSorts = 18 [(aster.common.v1.member) = { description: "Saved ordering for list and board views, not combined with formulaSort. An explicit sort, formulaSort or fieldSorts in a query or query export takes precedence. Tree and schedule queries keep their own order." rules: "{\"minItems\":1,\"maxItems\":3}" }];
+  repeated aster.common.v1.ViewQuickFilter quickFilters = 19 [(aster.common.v1.member) = { description: "Named filters that readers of the view switch on and off. A filter on fields that the caller cannot read is left out." rules: "{\"maxItems\":10}" }];
 }
 
 message ViewRecycleBinPage {
@@ -256,6 +258,8 @@ message SavedViewMetadata {
   optional bool canDelete = 22 [(aster.common.v1.member) = { required: 8 description: "The caller can delete the view subject to existing module bindings." }];
   optional bool canManageAccess = 23 [(aster.common.v1.member) = { required: 9 description: "The caller can read and replace access settings on the shared view." }];
   optional bool stale = 24 [(aster.common.v1.member) = { description: "Some saved filters, formula ordering, columns, or grouping settings need review after project configuration changes." }];
+  repeated aster.common.v1.RecordQueryFieldSort fieldSorts = 25;
+  repeated aster.common.v1.ViewQuickFilter quickFilters = 26 [(aster.common.v1.member) = { description: "Named filters available to this reader. Conditions on unreadable fields, types or sprints are removed. Filters with no remaining conditions are omitted. Pass the IDs of the selected filters in quickFilterIds." rules: "{\"maxItems\":10}" }];
 }
 
 message ViewAccessMode {
@@ -665,7 +669,7 @@ message WorkloadTimelineInput {
 }
 
 message SpaceWorkloadTimelineInput {
-  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"allOf\":[{\"required\":[\"scope\"],\"anyOf\":[{\"required\":[\"teamIds\"]},{\"required\":[\"memberIds\"]}],\"properties\":{\"scope\":{\"const\":\"team\"},\"useViewDefaults\":{\"const\":false,\"description\":\"Space workload queries have no saved view defaults.\"},\"includeDirectSubtasks\":{\"const\":false,\"description\":\"Eligible native tasks are selected directly for a space workload query.\"}}}]}" };
+  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"allOf\":[{\"required\":[\"scope\"],\"properties\":{\"scope\":{\"const\":\"team\"},\"useViewDefaults\":{\"const\":false,\"description\":\"Space workload queries have no saved view defaults.\"},\"includeDirectSubtasks\":{\"const\":false,\"description\":\"Eligible native tasks are selected directly for a space workload query.\"}}}]}" };
 
   WorkloadTimelineInput workloadTimelineInput = 1 [(aster.common.v1.member) = { all_of: 1 }];
 }
@@ -732,6 +736,7 @@ message WorkloadTimelinePage {
 
     optional string date = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"date\"}" }];
     optional bool working = 2 [(aster.common.v1.member) = { required: 2 }];
+    optional int64 availableMinutes = 3 [(aster.common.v1.member) = { required: 3 description: "Minutes that one person can work on this date: the standard daily minutes of the tenant calendar on a workday, otherwise 0. It is the same for everyone, because personal leave is not recorded." rules: "{\"minimum\":0,\"maximum\":1440}" }];
   }
 
   optional int64 calendarRevision = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
@@ -752,6 +757,8 @@ message PanoramaWorkloadTimelineMember {
   optional int64 incompleteCount = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"minimum\":0}" }];
   optional int64 unscheduledCount = 6 [(aster.common.v1.member) = { required: 6 description: "Count of actionable items with blank plans in the filtered result for this member." rules: "{\"minimum\":0}" }];
   optional string allocatedMinutes = 7 [(aster.common.v1.member) = { description: "Decimal total of known planned minutes in the filtered window. Omitted when no item has a known allocation." }];
+  repeated int64 dailyMinutes = 8 [(aster.common.v1.member) = { description: "The same planned minutes for each date of days, in the same order, rounded to whole minutes. Compare them with availableMinutes to find an overload. Omitted when no item has a known allocation." item_rules: "{\"minimum\":0}" rules: "{\"minItems\":1,\"maxItems\":366}" }];
+  repeated int64 availableMinutes = 9 [(aster.common.v1.member) = { description: "The minutes that this member can work on each date of days, in the same order. Omitted when they equal those of the organization." item_rules: "{\"minimum\":0}" rules: "{\"minItems\":1,\"maxItems\":366}" }];
 }
 
 message PanoramaWorkloadTimelineItem {
@@ -769,6 +776,27 @@ message PanoramaWorkloadTimelineItem {
     SCHEDULE_STATUS_SCHEDULED = 1 [(aster.common.v1.spelling) = "scheduled"];
     SCHEDULE_STATUS_INCOMPLETE = 2 [(aster.common.v1.spelling) = "incomplete"];
     SCHEDULE_STATUS_UNSCHEDULED = 3 [(aster.common.v1.spelling) = "unscheduled"];
+  }
+
+  enum StatusCategoryKind {
+    STATUS_CATEGORY_UNSPECIFIED = 0;
+    STATUS_CATEGORY_TODO = 1 [(aster.common.v1.spelling) = "todo"];
+    STATUS_CATEGORY_IN_PROGRESS = 2 [(aster.common.v1.spelling) = "in_progress"];
+    STATUS_CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
+  }
+
+  enum StatusColorKind {
+    STATUS_COLOR_UNSPECIFIED = 0;
+    STATUS_COLOR_GRAY = 1 [(aster.common.v1.spelling) = "gray"];
+    STATUS_COLOR_RED = 2 [(aster.common.v1.spelling) = "red"];
+    STATUS_COLOR_ORANGE = 3 [(aster.common.v1.spelling) = "orange"];
+    STATUS_COLOR_YELLOW = 4 [(aster.common.v1.spelling) = "yellow"];
+    STATUS_COLOR_GREEN = 5 [(aster.common.v1.spelling) = "green"];
+    STATUS_COLOR_TEAL = 6 [(aster.common.v1.spelling) = "teal"];
+    STATUS_COLOR_BLUE = 7 [(aster.common.v1.spelling) = "blue"];
+    STATUS_COLOR_PURPLE = 8 [(aster.common.v1.spelling) = "purple"];
+    STATUS_COLOR_PINK = 9 [(aster.common.v1.spelling) = "pink"];
+    STATUS_COLOR_BROWN = 10 [(aster.common.v1.spelling) = "brown"];
   }
 
   optional string memberId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
@@ -789,6 +817,10 @@ message PanoramaWorkloadTimelineItem {
   optional string allocatedMinutes = 16 [(aster.common.v1.member) = { description: "Decimal planned minutes allocated to the requested window. Omitted when the allocation is undefined." }];
   repeated PanoramaWorkloadTimelineSegment segments = 17 [(aster.common.v1.member) = { required: 12 description: "Authorized components of the workload. A node may have multiple schedule components with different dates." }];
   repeated PanoramaWorkloadTimelineNodeTask nodeTasks = 18 [(aster.common.v1.member) = { description: "Optional authorized task details for a node and its assigned result member. Ordered by task recordId. Omitted when expansion is disabled or no tasks qualify." rules: "{\"minItems\":1,\"maxItems\":5000}" }];
+  optional string recordTypeName = 19 [(aster.common.v1.member) = { required: 13 }];
+  optional string statusName = 20 [(aster.common.v1.member) = { description: "Name of the status in the workflow of the work item. Omitted for a node, whose status is inactive, waiting, active, completed or skipped." }];
+  optional StatusCategoryKind statusCategory = 21 [(aster.common.v1.member) = { required: 14 description: "Category of the status. For a node, completed and skipped are done, active is in_progress, and the others are todo." }];
+  optional StatusColorKind statusColor = 22 [(aster.common.v1.member) = { description: "Named color of the status in the published workflow, so that a new color appears on all work items at once. The version that the work item uses decides for a status that is no longer published. Absent when no color was chosen. Omitted for a node." }];
 }
 
 message PanoramaWorkloadTimelineNodeTask {
@@ -955,4 +987,58 @@ message MetricChartRecycleBinEntry {
   optional int64 revision = 4 [(aster.common.v1.member) = { required: 4 description: "Current deleted chart revision in a list entry, and the new chart revision in a restoration receipt." alias: "Revision" }];
   optional string deletedAt = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"format\":\"date-time\"}" }];
   optional string deletedByMemberId = 6 [(aster.common.v1.member) = { alias: "Id" }];
+}
+
+message FlowMetricsQueryInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  enum GranularityKind {
+    GRANULARITY_UNSPECIFIED = 0;
+    GRANULARITY_DAY = 1 [(aster.common.v1.spelling) = "day"];
+    GRANULARITY_WEEK = 2 [(aster.common.v1.spelling) = "week"];
+    GRANULARITY_MONTH = 3 [(aster.common.v1.spelling) = "month"];
+  }
+
+  repeated aster.common.v1.Id projectIds = 1 [(aster.common.v1.member) = { required: 1 description: "Projects of the space that the caller can read." rules: "{\"minItems\":1,\"maxItems\":20,\"uniqueItems\":true}" }];
+  repeated aster.common.v1.Id typeIds = 2 [(aster.common.v1.member) = { description: "Only work items of these types. Omit it for all types." rules: "{\"minItems\":1,\"maxItems\":20,\"uniqueItems\":true}" }];
+  optional string from = 3 [(aster.common.v1.member) = { required: 2 description: "First day in the time zone of the space." rules: "{\"format\":\"date\"}" }];
+  optional string to = 4 [(aster.common.v1.member) = { required: 3 description: "Last day, at most 366 days in total." rules: "{\"format\":\"date\"}" }];
+  optional GranularityKind granularity = 5 [(aster.common.v1.member) = { required: 4 }];
+}
+
+message FlowMetrics {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string timeZone = 1 [(aster.common.v1.member) = { required: 1 description: "Time zone of the space, which the days follow." }];
+  repeated FlowMetricsBucket buckets = 2 [(aster.common.v1.member) = { required: 2 description: "Without gaps. Periods in the future are left out." rules: "{\"maxItems\":366}" }];
+  FlowMetricsCycle cycle = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional int64 syntheticItems = 4 [(aster.common.v1.member) = { required: 4 description: "Work items whose start in a status is only assumed, because their history is incomplete." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  optional string currentThrough = 5 [(aster.common.v1.member) = { required: 5 description: "Status changes up to this time are included. Null while a project is evaluated for the first time." nullable: true rules: "{\"format\":\"date-time\"}" }];
+}
+
+message FlowMetricsBucket {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string start = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"date\"}" }];
+  optional string end = 2 [(aster.common.v1.member) = { required: 2 description: "Last day of the period." rules: "{\"format\":\"date\"}" }];
+  optional int64 todo = 3 [(aster.common.v1.member) = { required: 3 description: "Work items in this status category at the end of the period, or now in the present one." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  optional int64 inProgress = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  optional int64 done = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  optional int64 completed = 6 [(aster.common.v1.member) = { required: 6 description: "Work items that are done now and were completed in the period." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+}
+
+message FlowMetricsCycle {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional int64 count = 1 [(aster.common.v1.member) = { required: 1 description: "Work items completed between from and to." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  FlowMetricsDuration leadHours = 2 [(aster.common.v1.member) = { required: 2 description: "From the creation to the completion." }];
+  FlowMetricsDuration cycleHours = 3 [(aster.common.v1.member) = { required: 3 description: "From the first work in progress to the completion. Work items that were never in progress are left out." }];
+}
+
+message FlowMetricsDuration {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional double average = 1 [(aster.common.v1.member) = { required: 1 description: "Null without work items." nullable: true }];
+  optional double p50 = 2 [(aster.common.v1.member) = { required: 2 nullable: true }];
+  optional double p85 = 3 [(aster.common.v1.member) = { required: 3 nullable: true }];
 }

@@ -472,15 +472,39 @@ message TaskScheduleDirection {
 message Member {
   option (aster.common.v1.model) = { component: true };
 
+  enum KindKind {
+    KIND_UNSPECIFIED = 0;
+    KIND_HUMAN = 1 [(aster.common.v1.spelling) = "human"];
+    KIND_AGENT = 2 [(aster.common.v1.spelling) = "agent"];
+  }
+
   optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
   optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional KindKind kind = 3 [(aster.common.v1.member) = { description: "Present in the candidate lists of a space and of a project." }];
 }
 
 message FieldOption {
   option (aster.common.v1.model) = { component: true };
 
+  enum ColorKind {
+    COLOR_UNSPECIFIED = 0;
+    COLOR_GRAY = 1 [(aster.common.v1.spelling) = "gray"];
+    COLOR_RED = 2 [(aster.common.v1.spelling) = "red"];
+    COLOR_ORANGE = 3 [(aster.common.v1.spelling) = "orange"];
+    COLOR_YELLOW = 4 [(aster.common.v1.spelling) = "yellow"];
+    COLOR_GREEN = 5 [(aster.common.v1.spelling) = "green"];
+    COLOR_TEAL = 6 [(aster.common.v1.spelling) = "teal"];
+    COLOR_BLUE = 7 [(aster.common.v1.spelling) = "blue"];
+    COLOR_PURPLE = 8 [(aster.common.v1.spelling) = "purple"];
+    COLOR_PINK = 9 [(aster.common.v1.spelling) = "pink"];
+    COLOR_BROWN = 10 [(aster.common.v1.spelling) = "brown"];
+  }
+
   optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
   optional string label = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional ColorKind color = 3 [(aster.common.v1.member) = { description: "A named color, so that every client can pick shades that fit its theme. Absent when no color was chosen." }];
+  optional bool disabled = 4 [(aster.common.v1.member) = { description: "Cannot be chosen any more. Work items that have the option keep it. The options below a disabled one are disabled too." rules: "{\"default\":false}" }];
+  optional string parentId = 5 [(aster.common.v1.member) = { description: "Another option of the same field, at most 5 levels. An option that has others below it cannot be chosen, and a filter by it includes them." alias: "Id" }];
 }
 
 message FieldHelpLinks {
@@ -494,6 +518,21 @@ message FieldHelpLink {
 
   optional string label = 1 [(aster.common.v1.member) = { required: 1 description: "Plain-text link label with 1 to 100 Unicode code points after trimming and no control characters." rules: "{\"minLength\":1,\"maxLength\":100}" }];
   optional string url = 2 [(aster.common.v1.member) = { required: 2 description: "Absolute HTTP or HTTPS URL with a nonempty host, no URI credentials or control characters, and at most 2048 UTF-8 bytes after trimming." rules: "{\"minLength\":1,\"maxLength\":2048}" }];
+}
+
+message NumberFormat {
+  option (aster.common.v1.model) = { component: true description: "How clients show the numbers of a field. Stored values, calculations, filters and exports do not change." rules: "{\"additionalProperties\":false}" };
+
+  enum StyleKind {
+    STYLE_UNSPECIFIED = 0;
+    STYLE_PLAIN = 1 [(aster.common.v1.spelling) = "plain"];
+    STYLE_PERCENT = 2 [(aster.common.v1.spelling) = "percent"];
+  }
+
+  optional int64 decimals = 1 [(aster.common.v1.member) = { description: "Number of decimal places. Omitted: as entered." rules: "{\"minimum\":0,\"maximum\":6}" }];
+  optional bool grouping = 2 [(aster.common.v1.member) = { description: "Separate the thousands." rules: "{\"default\":false}" }];
+  optional StyleKind style = 3;
+  optional string unit = 4 [(aster.common.v1.member) = { description: "Shown after the number." rules: "{\"maxLength\":16}" }];
 }
 
 message Field {
@@ -514,6 +553,7 @@ message Field {
   CompoundFieldChildren children = 13;
   CompoundFieldLayout compoundLayout = 14;
   FieldFormula formula = 15;
+  NumberFormat numberFormat = 16 [(aster.common.v1.member) = { description: "For number fields and formulas with a number result." }];
 }
 
 message Workflow {
@@ -534,10 +574,25 @@ message WorkflowStatus {
     CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
   }
 
+  enum ColorKind {
+    COLOR_UNSPECIFIED = 0;
+    COLOR_GRAY = 1 [(aster.common.v1.spelling) = "gray"];
+    COLOR_RED = 2 [(aster.common.v1.spelling) = "red"];
+    COLOR_ORANGE = 3 [(aster.common.v1.spelling) = "orange"];
+    COLOR_YELLOW = 4 [(aster.common.v1.spelling) = "yellow"];
+    COLOR_GREEN = 5 [(aster.common.v1.spelling) = "green"];
+    COLOR_TEAL = 6 [(aster.common.v1.spelling) = "teal"];
+    COLOR_BLUE = 7 [(aster.common.v1.spelling) = "blue"];
+    COLOR_PURPLE = 8 [(aster.common.v1.spelling) = "purple"];
+    COLOR_PINK = 9 [(aster.common.v1.spelling) = "pink"];
+    COLOR_BROWN = 10 [(aster.common.v1.spelling) = "brown"];
+  }
+
   optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
   optional string name = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minLength\":1,\"maxLength\":120}" }];
   optional CategoryKind category = 3 [(aster.common.v1.member) = { required: 3 }];
   optional bool archiveOnEnter = 4 [(aster.common.v1.member) = { description: "Archives the work item when it enters this state through an authorized transition. Only available on noninitial completed states in a status workflow." rules: "{\"default\":false}" }];
+  optional ColorKind color = 5 [(aster.common.v1.member) = { description: "A named color, so that every client can pick shades that fit its theme. Absent when no color was chosen. A new color is not a new workflow version: the workflow that a work item uses omits it, and rows return the current color as statusColor." }];
 }
 
 message WorkflowTransition {
@@ -751,6 +806,7 @@ message CompoundFieldChild {
   optional KindKind kind = 5 [(aster.common.v1.member) = { required: 3 }];
   optional bool required = 6 [(aster.common.v1.member) = { description: "Require the child in each supplied group." rules: "{\"default\":false}" }];
   repeated FieldOption options = 7 [(aster.common.v1.member) = { rules: "{\"maxItems\":100}" }];
+  NumberFormat numberFormat = 8 [(aster.common.v1.member) = { description: "For number fields and formulas with a number result." }];
 }
 
 message FieldDateRange {
@@ -761,7 +817,7 @@ message FieldDateRange {
 }
 
 message FieldValue {
-  option (aster.common.v1.model) = { component: true description: "Shape follows the bound field kind. A rich_text value is Markdown source, preserved as a string of up to 32768 UTF-8 bytes.\nA tags value is an ordered array of up to 50 distinct, case-sensitive labels. Each label has 1 to 64 Unicode code points, no control characters, and no leading or trailing whitespace.\nAn attachment value is an ordered array of up to 20 distinct file IDs. Each new ID must be a verified upload created by this caller in the same project. Reusing a consumed upload under a different command key returns 409 upload_consumed to its original uploader. A bound ID belongs to its original record and field. Removing it schedules the file for recycling. Attachment fields do not accept configuration defaults or task template presets.\nA compound value is an ordered list of groups. Each group is an object with cells keyed by the configured child IDs. Reading or replacing the whole value requires the parent's field permission.\nA formula value is computed on read for work item detail, workspaces, queries, panorama views, and CSV exports. It cannot be written. Numeric results use decimal strings rounded to at most 24 fractional digits. Boolean results are JSON booleans, and text and dates are strings. The result is absent when computation cannot produce a value, or when access to any dependency is missing.\nA rollup input includes only accessible, active work items at every hop and counts each terminal record once. A count or status count returns zero when no visible records match. Formula sums require a readable measure on every visible terminal record. An authorized sum with no numeric values is empty and can be handled by coalesce. An unavailable rollup input, including a missing definition, an unreadable measure, or a hop exceeding 10000 visible records, omits dependent formula values.\nUse configured option IDs for choices, active project member IDs for new member references, YYYY-MM-DD for dates, HTTP or HTTPS URLs for links, and a number from 0 to 100 for percentages.\n" layout: ANY_OF };
+  option (aster.common.v1.model) = { component: true description: "Shape follows the bound field kind. A rich_text value is Markdown source, preserved as a string of up to 32768 UTF-8 bytes. The server keeps every character and does not interpret the text. Clients read CommonMark with tables, task lists, strikethrough and autolinks as in GitHub Flavored Markdown, and show HTML as text. An editor keeps source that it does not support unchanged. Object links are [name](aster:member/<member ID>), [title](aster:work-item/<project ID>/<work item ID>) and ![description](aster:file/<file ID>) for a file in an attachment field of the same work item. A link grants no access: a client reads the object with its own operation and shows only the text when that fails.\nA tags value is an ordered array of up to 50 distinct, case-sensitive labels. Each label has 1 to 64 Unicode code points, no control characters, and no leading or trailing whitespace.\nAn attachment value is an ordered array of up to 20 distinct file IDs. Each new ID must be a verified upload created by this caller in the same project. Reusing a consumed upload under a different command key returns 409 upload_consumed to its original uploader. A bound ID belongs to its original record and field. Removing it schedules the file for recycling. Attachment fields do not accept configuration defaults or task template presets.\nA compound value is an ordered list of groups. Each group is an object with cells keyed by the configured child IDs. Reading or replacing the whole value requires the parent's field permission.\nA formula value is computed on read for work item detail, workspaces, queries, panorama views, and CSV exports. It cannot be written. Numeric results use decimal strings rounded to at most 24 fractional digits. Boolean results are JSON booleans, and text and dates are strings. The result is absent when computation cannot produce a value, or when access to any dependency is missing.\nA rollup input includes only accessible, active work items at every hop and counts each terminal record once. A count or status count returns zero when no visible records match. Formula sums require a readable measure on every visible terminal record. An authorized sum with no numeric values is empty and can be handled by coalesce. An unavailable rollup input, including a missing definition, an unreadable measure, or a hop exceeding 10000 visible records, omits dependent formula values.\nUse configured option IDs for choices, active project member IDs for new member references, YYYY-MM-DD for dates, HTTP or HTTPS URLs for links, and a number from 0 to 100 for percentages.\n" layout: ANY_OF };
 
   oneof variant {
     ScalarFieldValue scalarFieldValue = 1;
@@ -858,7 +914,15 @@ message PanoramaMetricActualDateRange {
 }
 
 message PanoramaMetricDimension {
-  option (aster.common.v1.model) = { component: true description: "Optional grouping by source project or by one readable column of the selected object kind." layout: ONE_OF };
+  option (aster.common.v1.model) = { component: true description: "Optional grouping by source project, by one readable column of the selected object kind, or by a built-in date of work items. Periods without items have no bucket." layout: ONE_OF };
+
+  enum GranularityKind {
+    GRANULARITY_UNSPECIFIED = 0;
+    GRANULARITY_DAY = 1 [(aster.common.v1.spelling) = "day"];
+    GRANULARITY_WEEK = 2 [(aster.common.v1.spelling) = "week"];
+    GRANULARITY_MONTH = 3 [(aster.common.v1.spelling) = "month"];
+    GRANULARITY_QUARTER = 4 [(aster.common.v1.spelling) = "quarter"];
+  }
 
   message ProjectValue {
     option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
@@ -871,11 +935,29 @@ message PanoramaMetricDimension {
 
     optional string kind = 1 [(aster.common.v1.member) = { required: 1 implicit_type: true rules: "{\"const\":\"column\"}" }];
     optional string columnId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+    optional GranularityKind granularity = 3 [(aster.common.v1.member) = { description: "Groups dates by period. The key of a bucket is its first day, and weeks start on Monday. Only for dates." }];
+  }
+
+  message PropertyValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    enum PropertyKind {
+      PROPERTY_UNSPECIFIED = 0;
+      PROPERTY_CREATED_AT = 1 [(aster.common.v1.spelling) = "created_at"];
+      PROPERTY_UPDATED_AT = 2 [(aster.common.v1.spelling) = "updated_at"];
+      PROPERTY_START_DATE = 3 [(aster.common.v1.spelling) = "start_date"];
+      PROPERTY_DUE_DATE = 4 [(aster.common.v1.spelling) = "due_date"];
+    }
+
+    optional string kind = 1 [(aster.common.v1.member) = { required: 1 implicit_type: true rules: "{\"const\":\"property\"}" }];
+    optional PropertyKind property = 2 [(aster.common.v1.member) = { required: 2 description: "A built-in date of work items. Points in time use the time zone of the space that holds the view or board." }];
+    optional GranularityKind granularity = 3 [(aster.common.v1.member) = { description: "Groups dates by period. The key of a bucket is its first day, and weeks start on Monday. The default is day." }];
   }
 
   oneof variant {
     ProjectValue project = 1;
     ColumnValue column = 2;
+    PropertyValue property = 3;
   }
 }
 
@@ -1057,7 +1139,7 @@ message MetricChartPivotAxis {
 }
 
 message PanoramaQueryFilter {
-  option (aster.common.v1.model) = { component: true description: "One mapped-column predicate or one nonempty logical group. Maximum four levels and 32 nodes. Mapped column filters combine with each source's saved filter." rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"all\"],\"not\":{\"anyOf\":[{\"required\":[\"any\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]}]}},{\"required\":[\"any\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]}]}},{\"required\":[\"fieldId\",\"operator\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"any\"]}]},\"if\":{\"properties\":{\"operator\":{\"enum\":[\"is_empty\",\"is_set\"]}}},\"then\":{\"not\":{\"required\":[\"value\"]}},\"else\":{\"required\":[\"value\"]}}]}" };
+  option (aster.common.v1.model) = { component: true description: "One mapped-column predicate or one nonempty logical group. Maximum four levels and 64 nodes. Mapped column filters combine with each source's saved filter." rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"all\"],\"not\":{\"anyOf\":[{\"required\":[\"any\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]}]}},{\"required\":[\"any\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]}]}},{\"required\":[\"fieldId\",\"operator\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"any\"]}]},\"if\":{\"properties\":{\"operator\":{\"enum\":[\"is_empty\",\"is_set\"]}}},\"then\":{\"not\":{\"required\":[\"value\"]}},\"else\":{\"required\":[\"value\"]}}]}" };
 
   enum OperatorKind {
     OPERATOR_UNSPECIFIED = 0;
@@ -1082,8 +1164,8 @@ message PanoramaQueryFilter {
     }
   }
 
-  repeated PanoramaQueryFilter all = 1 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":32}" }];
-  repeated PanoramaQueryFilter any = 2 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":32}" }];
+  repeated PanoramaQueryFilter all = 1 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":64}" }];
+  repeated PanoramaQueryFilter any = 2 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":64}" }];
   optional string fieldId = 3 [(aster.common.v1.member) = { description: "Panorama column ID with an operationsKind." alias: "Id" }];
   optional OperatorKind operator = 4 [(aster.common.v1.member) = { description: "Numeric and date columns support ordering comparisons. Text supports case-insensitive literal substring matching. Ordinary comparisons require a present value." }];
   ValueValue value = 5 [(aster.common.v1.member) = { description: "Omit for presence predicates. Dates use YYYY-MM-DD. Choice comparisons use the source option's displayed label." }];
@@ -1116,8 +1198,34 @@ message RecordQueryFormulaSort {
   optional DirectionKind direction = 2 [(aster.common.v1.member) = { required: 2 }];
 }
 
+message RecordQueryFieldSort {
+  option (aster.common.v1.model) = { component: true description: "One sort key: a custom field or a built-in property. Custom fields need one\neffective work item type and a text, url, number, percentage, date, date_range,\nboolean, select or member kind. Formula fields use formulaSort. Options follow\ntheir configured order, members their display name, date ranges their start and\nthen their end, and false comes before true. Text is lowercased and compared by\nthe byte order of its first 128 characters. A value that is missing, empty or not\nreadable by the caller sorts last in both directions.\n" rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]}]}" };
+
+  enum PropertyKind {
+    PROPERTY_UNSPECIFIED = 0;
+    PROPERTY_TITLE = 1 [(aster.common.v1.spelling) = "title"];
+    PROPERTY_NUMBER = 2 [(aster.common.v1.spelling) = "number"];
+    PROPERTY_STATUS = 3 [(aster.common.v1.spelling) = "status"];
+    PROPERTY_CREATED_AT = 4 [(aster.common.v1.spelling) = "created_at"];
+    PROPERTY_UPDATED_AT = 5 [(aster.common.v1.spelling) = "updated_at"];
+    PROPERTY_START_DATE = 6 [(aster.common.v1.spelling) = "start_date"];
+    PROPERTY_DUE_DATE = 7 [(aster.common.v1.spelling) = "due_date"];
+    PROPERTY_MANUAL = 8 [(aster.common.v1.spelling) = "manual"];
+  }
+
+  enum DirectionKind {
+    DIRECTION_UNSPECIFIED = 0;
+    DIRECTION_ASC = 1 [(aster.common.v1.spelling) = "asc"];
+    DIRECTION_DESC = 2 [(aster.common.v1.spelling) = "desc"];
+  }
+
+  optional string fieldId = 1 [(aster.common.v1.member) = { alias: "Id" }];
+  optional PropertyKind property = 2 [(aster.common.v1.member) = { description: "number is the project-local work item number. status follows todo, in_progress and done, then the order in the work item's workflow. start_date and due_date are the planned dates. manual is the project's saved order, which rankRecords changes; new items come last in it." }];
+  optional DirectionKind direction = 3 [(aster.common.v1.member) = { required: 1 }];
+}
+
 message RecordQueryFilter {
-  option (aster.common.v1.model) = { component: true description: "One leaf or one nonempty logical group. At most four levels and 32 nodes.\nField predicates require exactly one effective type. Record queries and\nquery exports accept formula leaves with numeric, boolean, text, or date\nresults and use the operators for the corresponding scalar kind. Formula\npredicates only consider results the caller is authorized to read. The\nis_empty operator matches an authorized empty result, including an empty\nstring from a readable text formula.\n" rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"all\"],\"not\":{\"anyOf\":[{\"required\":[\"any\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]}]}},{\"required\":[\"any\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]}]}},{\"required\":[\"fieldId\",\"operator\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"any\"]}]},\"if\":{\"properties\":{\"operator\":{\"enum\":[\"is_empty\",\"is_set\"]}}},\"then\":{\"not\":{\"required\":[\"value\"]}},\"else\":{\"required\":[\"value\"]}}]}" };
+  option (aster.common.v1.model) = { component: true description: "One leaf or one nonempty logical group. At most four levels and 64 nodes.\nField predicates require exactly one effective type. Record queries and\nquery exports accept formula leaves with numeric, boolean, text, or date\nresults and use the operators for the corresponding scalar kind. Formula\npredicates only consider results the caller is authorized to read. The\nis_empty operator matches an authorized empty result, including an empty\nstring from a readable text formula.\nRecord queries, query exports and saved project views accept property, part,\nincludeCurrentMember and relativeDate. Other filters reject them. A condition\non a property needs no work item type. Detail form, panorama column\nand metric filters also reject any_of, none_of, all_of, not_contains and within.\n" rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"all\"],\"not\":{\"anyOf\":[{\"required\":[\"any\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]},{\"required\":[\"part\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}]}},{\"required\":[\"any\"],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]},{\"required\":[\"part\"]},{\"required\":[\"operator\"]},{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}]}},{\"required\":[\"operator\"],\"oneOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"property\"],\"not\":{\"required\":[\"part\"]}}],\"not\":{\"anyOf\":[{\"required\":[\"all\"]},{\"required\":[\"any\"]}]},\"if\":{\"properties\":{\"operator\":{\"enum\":[\"is_empty\",\"is_set\"]}}},\"then\":{\"not\":{\"anyOf\":[{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}]}},\"else\":{\"anyOf\":[{\"required\":[\"value\"]},{\"required\":[\"includeCurrentMember\"]},{\"required\":[\"relativeDate\"]}],\"not\":{\"required\":[\"value\",\"relativeDate\"]}}}]}" };
 
   enum OperatorKind {
     OPERATOR_UNSPECIFIED = 0;
@@ -1130,13 +1238,59 @@ message RecordQueryFilter {
     OPERATOR_CONTAINS = 7 [(aster.common.v1.spelling) = "contains"];
     OPERATOR_IS_EMPTY = 8 [(aster.common.v1.spelling) = "is_empty"];
     OPERATOR_IS_SET = 9 [(aster.common.v1.spelling) = "is_set"];
+    OPERATOR_ANY_OF = 10 [(aster.common.v1.spelling) = "any_of"];
+    OPERATOR_NONE_OF = 11 [(aster.common.v1.spelling) = "none_of"];
+    OPERATOR_ALL_OF = 12 [(aster.common.v1.spelling) = "all_of"];
+    OPERATOR_NOT_CONTAINS = 13 [(aster.common.v1.spelling) = "not_contains"];
+    OPERATOR_WITHIN = 14 [(aster.common.v1.spelling) = "within"];
   }
 
-  repeated RecordQueryFilter all = 1 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":32}" }];
-  repeated RecordQueryFilter any = 2 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":32}" }];
+  enum PropertyKind {
+    PROPERTY_UNSPECIFIED = 0;
+    PROPERTY_TITLE = 1 [(aster.common.v1.spelling) = "title"];
+    PROPERTY_NUMBER = 2 [(aster.common.v1.spelling) = "number"];
+    PROPERTY_TYPE = 3 [(aster.common.v1.spelling) = "type"];
+    PROPERTY_STATUS = 4 [(aster.common.v1.spelling) = "status"];
+    PROPERTY_ASSIGNEE = 5 [(aster.common.v1.spelling) = "assignee"];
+    PROPERTY_CREATED_AT = 6 [(aster.common.v1.spelling) = "created_at"];
+    PROPERTY_UPDATED_AT = 7 [(aster.common.v1.spelling) = "updated_at"];
+    PROPERTY_START_DATE = 8 [(aster.common.v1.spelling) = "start_date"];
+    PROPERTY_DUE_DATE = 9 [(aster.common.v1.spelling) = "due_date"];
+    PROPERTY_ESTIMATE_MINUTES = 10 [(aster.common.v1.spelling) = "estimate_minutes"];
+    PROPERTY_STATE = 11 [(aster.common.v1.spelling) = "state"];
+    PROPERTY_SPRINT = 12 [(aster.common.v1.spelling) = "sprint"];
+  }
+
+  enum PartKind {
+    PART_UNSPECIFIED = 0;
+    PART_START = 1 [(aster.common.v1.spelling) = "start"];
+    PART_END = 2 [(aster.common.v1.spelling) = "end"];
+  }
+
+  repeated RecordQueryFilter all = 1 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":64}" }];
+  repeated RecordQueryFilter any = 2 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":64}" }];
   optional string fieldId = 3 [(aster.common.v1.member) = { alias: "Id" }];
-  optional OperatorKind operator = 4 [(aster.common.v1.member) = { description: "Ordering comparisons apply to numbers, percentages and calendar dates. Contains checks a case-insensitive literal substring in text or Markdown, or an exact ID or case-sensitive label in a multi-value field. Missing values do not match eq or ne." }];
+  optional OperatorKind operator = 4 [(aster.common.v1.member) = { description: "Ordering comparisons apply to numbers, percentages and calendar dates. Contains checks a case-insensitive literal substring in text or Markdown, or an exact ID or case-sensitive label in a multi-value field. Missing values do not match eq or ne. any_of and none_of take a list of option IDs, member IDs or tag labels for select, member and multi-value fields. all_of takes the same list for multi-value fields. not_contains is the opposite of contains. none_of and not_contains also match missing values. within matches a calendar date in a range that includes both ends, and a date range that shares at least one day with it." }];
   FieldValue value = 5 [(aster.common.v1.member) = { description: "Omit for is_empty and is_set. Attachments and compound fields support only these two operators. Multi-value contains takes one option ID, member ID or tag label. Equality of array values includes their order. Use an exact JSON number when comparing numeric formula results. Projected numeric formula values are returned as decimal strings." }];
+  optional bool includeCurrentMember = 6 [(aster.common.v1.member) = { description: "Adds the calling member to the list of any_of, none_of or all_of on a member field, so a shared view follows its viewer. value can then be omitted. Applications have no current member and cannot use it." rules: "{\"const\":true}" }];
+  RelativeDateRange relativeDate = 7 [(aster.common.v1.member) = { description: "Replaces value for lt, lte, gt, gte and within on a date field, and for within on a date range field. lt and gte compare with the first day of the range, lte and gt with the last day." }];
+  optional PropertyKind property = 8 [(aster.common.v1.member) = { description: "A built-in property in place of fieldId. title is a text; number and estimate_minutes are numbers; state is open, frozen or terminated and takes any_of and none_of, and an item that is both counts as terminated; sprint takes any_of and none_of with work item IDs of sprints or the word active for all active sprints, and is_empty and is_set, and treats a sprint that the caller cannot read as absent; type and status are single choices whose values are IDs; assignee is a list of members and does not accept eq and ne; the others are calendar dates. created_at and updated_at compare the day in the time zone of the space. A status ID that no current workflow has is accepted, because items can keep an earlier version." }];
+  optional PartKind part = 9 [(aster.common.v1.member) = { description: "Compares only the start or the end of a date range field, with the operators of a date field." }];
+}
+
+message RelativeDateRange {
+  option (aster.common.v1.model) = { component: true description: "Whole days, weeks or months counted from today, both ends included. Today follows the base time zone of the project's space. Weeks start on Monday.\nFor example, day -6 to 0 is the last seven days, week 0 to 0 is this week, and month -1 to -1 is last month." rules: "{\"additionalProperties\":false}" };
+
+  enum UnitKind {
+    UNIT_UNSPECIFIED = 0;
+    UNIT_DAY = 1 [(aster.common.v1.spelling) = "day"];
+    UNIT_WEEK = 2 [(aster.common.v1.spelling) = "week"];
+    UNIT_MONTH = 3 [(aster.common.v1.spelling) = "month"];
+  }
+
+  optional UnitKind unit = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional int64 from = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":-999,\"maximum\":999}" }];
+  optional int64 to = 3 [(aster.common.v1.member) = { required: 3 description: "At least from." rules: "{\"minimum\":-999,\"maximum\":999}" }];
 }
 
 message BusinessLineFilter {
@@ -1162,6 +1316,9 @@ message RecordTreePageFields {
   optional bool truncated = 3 [(aster.common.v1.member) = { required: 2 description: "True when the expansion cannot return all requested rows." }];
   optional int64 configRevision = 4 [(aster.common.v1.member) = { required: 3 alias: "Revision" }];
   optional string viewRevision = 5 [(aster.common.v1.member) = { required: 4 alias: "ProjectViewReadRevision" }];
+  optional int64 total = 6 [(aster.common.v1.member) = { description: "Number of displayed rows at the submitted expansion. Present when the query uses offset or positionOf." rules: "{\"minimum\":0}" }];
+  optional int64 position = 7 [(aster.common.v1.member) = { description: "Row number of the positionOf item, counted from 0. Absent when the item is not displayed." rules: "{\"minimum\":0}" }];
+  optional string layoutRevision = 8 [(aster.common.v1.member) = { description: "Changes when a displayed row is added, removed or moved. Rows of two answers fit together only when it is equal. Present when the query uses offset or positionOf." }];
 }
 
 message RecordTreeRow {
@@ -1181,6 +1338,8 @@ message RecordTreeRow {
   optional bool hasChildren = 6 [(aster.common.v1.member) = { required: 5 description: "True when this view can expand at least one child, including a context child." }];
   optional bool context = 7 [(aster.common.v1.member) = { required: 6 description: "True when the row is included to show a matching descendant." }];
   optional string childCursor = 8 [(aster.common.v1.member) = { description: "Continuation when this expansion returned some but fewer than all of this parent’s visible children. When none fit, expand the parent without a cursor." rules: "{\"maxLength\":2048}" }];
+  optional int64 posInSet = 9 [(aster.common.v1.member) = { description: "Place among the displayed siblings, counted from 1. Present when the query uses offset or positionOf." rules: "{\"minimum\":1}" }];
+  optional int64 setSize = 10 [(aster.common.v1.member) = { description: "Number of displayed siblings, including this row. Present together with posInSet." rules: "{\"minimum\":1}" }];
 }
 
 message WorkItemQuerySnapshot {
@@ -1197,6 +1356,27 @@ message WorkItemQuerySnapshot {
 message RecordQueryItemFields {
   option (aster.common.v1.model) = { component: true };
 
+  enum StatusCategoryKind {
+    STATUS_CATEGORY_UNSPECIFIED = 0;
+    STATUS_CATEGORY_TODO = 1 [(aster.common.v1.spelling) = "todo"];
+    STATUS_CATEGORY_IN_PROGRESS = 2 [(aster.common.v1.spelling) = "in_progress"];
+    STATUS_CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
+  }
+
+  enum StatusColorKind {
+    STATUS_COLOR_UNSPECIFIED = 0;
+    STATUS_COLOR_GRAY = 1 [(aster.common.v1.spelling) = "gray"];
+    STATUS_COLOR_RED = 2 [(aster.common.v1.spelling) = "red"];
+    STATUS_COLOR_ORANGE = 3 [(aster.common.v1.spelling) = "orange"];
+    STATUS_COLOR_YELLOW = 4 [(aster.common.v1.spelling) = "yellow"];
+    STATUS_COLOR_GREEN = 5 [(aster.common.v1.spelling) = "green"];
+    STATUS_COLOR_TEAL = 6 [(aster.common.v1.spelling) = "teal"];
+    STATUS_COLOR_BLUE = 7 [(aster.common.v1.spelling) = "blue"];
+    STATUS_COLOR_PURPLE = 8 [(aster.common.v1.spelling) = "purple"];
+    STATUS_COLOR_PINK = 9 [(aster.common.v1.spelling) = "pink"];
+    STATUS_COLOR_BROWN = 10 [(aster.common.v1.spelling) = "brown"];
+  }
+
   optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
   optional string displayCode = 2 [(aster.common.v1.member) = { description: "Assigned project-local work item code, when available in this projection." alias: "RecordDisplayCode" rules: "{\"readOnly\":true}" }];
   optional string typeId = 3 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
@@ -1210,6 +1390,13 @@ message RecordQueryItemFields {
   optional bool hasNewWorkflowVersion = 11 [(aster.common.v1.member) = { description: "Present in project and cross-project work item queries. True when the pinned workflow has changed or been retired in the current published definition." rules: "{\"readOnly\":true}" }];
   RecordHierarchyParent parent = 12;
   optional int64 childCount = 13 [(aster.common.v1.member) = { description: "Number of active direct children visible to the caller. Present in project and cross-project work item queries." rules: "{\"format\":\"int64\",\"minimum\":0,\"readOnly\":true}" }];
+  Schedule schedule = 14 [(aster.common.v1.member) = { description: "The planned dates and effort of the work item itself, independent of fieldIds. Present in project and cross-project work item queries and in view rows when at least one of them is set." }];
+  optional string statusName = 15 [(aster.common.v1.member) = { description: "Name of the status in the workflow that the work item uses, which can be an earlier version than the published one. Present in project and cross-project work item queries and in view rows." rules: "{\"readOnly\":true}" }];
+  optional StatusCategoryKind statusCategory = 16 [(aster.common.v1.member) = { description: "Category of the status in that workflow. Present together with statusName." rules: "{\"readOnly\":true}" }];
+  optional StatusColorKind statusColor = 17 [(aster.common.v1.member) = { description: "Named color of the status in the published workflow, so that a new color appears on all work items at once. The version that the work item uses decides for a status that is no longer published. Absent when no color was chosen." rules: "{\"readOnly\":true}" }];
+  RecordTermination termination = 18 [(aster.common.v1.member) = { description: "Present while the work item is terminated. It cannot be changed until it is resumed." }];
+  RecordFreeze freeze = 19 [(aster.common.v1.member) = { description: "Present while the work item is frozen. It cannot be changed until it is unfrozen." }];
+  optional string sprintId = 20 [(aster.common.v1.member) = { description: "The sprint that the work item is in. Absent when there is none or the caller cannot read it. Filled in item details and in lists, not in the answers of changes." alias: "WorkItemId" }];
 }
 
 message RecordHierarchyParent {
@@ -1286,6 +1473,37 @@ message Schedule {
   optional int64 estimateMinutes = 3 [(aster.common.v1.member) = { rules: "{\"minimum\":0,\"maximum\":525600}" }];
 }
 
+message TerminationReason {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minLength\":1,\"maxLength\":120}" }];
+  optional bool disabled = 3 [(aster.common.v1.member) = { description: "Cannot be chosen any more. Work items that have the reason keep it." rules: "{\"default\":false}" }];
+}
+
+message RecordTermination {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string at = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"date-time\"}" }];
+  optional string memberId = 2 [(aster.common.v1.member) = { description: "Absent when the member no longer exists." alias: "Id" }];
+  optional string reasonId = 3 [(aster.common.v1.member) = { description: "A termination reason of the type at that time." alias: "Id" }];
+  optional string note = 4 [(aster.common.v1.member) = { rules: "{\"maxLength\":1000}" }];
+}
+
+message RecordFreeze {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string at = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"date-time\"}" }];
+  optional string memberId = 2 [(aster.common.v1.member) = { description: "Absent when the member no longer exists." alias: "Id" }];
+  optional string note = 3 [(aster.common.v1.member) = { rules: "{\"maxLength\":1000}" }];
+}
+
+message SprintSettings {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  repeated Id itemRelationIds = 1 [(aster.common.v1.member) = { required: 1 description: "Relations that put work items into a sprint of this type. Each connects the sprint type with another type and allows an item at most one sprint." rules: "{\"minItems\":1,\"maxItems\":10,\"uniqueItems\":true}" }];
+}
+
 message RecordFields {
   option (aster.common.v1.model) = { component: true };
 
@@ -1318,6 +1536,9 @@ message RecordFields {
   repeated RecordFlowTransition flowTransitions = 20;
   TaskTemplateApplicationValue taskTemplateApplication = 21 [(aster.common.v1.member) = { description: "Present on a successful creation response when a task template generated child work items. A retry uses the original batch, rechecks visibility and requires active children for application callers." }];
   repeated Id assigneeIds = 22 [(aster.common.v1.member) = { required: 6 }];
+  RecordTermination termination = 23 [(aster.common.v1.member) = { description: "Present while the work item is terminated. It cannot be changed until it is resumed." }];
+  RecordFreeze freeze = 24 [(aster.common.v1.member) = { description: "Present while the work item is frozen. It cannot be changed until it is unfrozen." }];
+  optional string sprintId = 25 [(aster.common.v1.member) = { description: "The sprint that the work item is in. Absent when there is none or the caller cannot read it. Filled in item details and in lists, not in the answers of changes." alias: "WorkItemId" }];
 }
 
 message RecordRoleAssignments {

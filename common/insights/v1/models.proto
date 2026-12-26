@@ -67,7 +67,7 @@ message GlobalSearchInput {
   optional string createdTo = 9 [(aster.common.v1.member) = { description: "Inclusive creation time upper bound." rules: "{\"format\":\"date-time\"}" }];
   optional string updatedFrom = 10 [(aster.common.v1.member) = { description: "Inclusive update time lower bound." rules: "{\"format\":\"date-time\"}" }];
   optional string updatedTo = 11 [(aster.common.v1.member) = { description: "Inclusive update time upper bound." rules: "{\"format\":\"date-time\"}" }];
-  repeated SearchMatchScope matchScopes = 12 [(aster.common.v1.member) = { description: "An omitted or empty selection uses title, description and comment where applicable." rules: "{\"maxItems\":3,\"uniqueItems\":true}" }];
+  repeated SearchMatchScope matchScopes = 12 [(aster.common.v1.member) = { description: "An omitted or empty selection uses title, description and comment where applicable. The title scope includes work item codes: a keyword such as STORY-42 finds the item with this code first, then items whose codes start with it." rules: "{\"maxItems\":3,\"uniqueItems\":true}" }];
   optional bool includeCompleted = 13 [(aster.common.v1.member) = { description: "Include work items whose pinned status has category done." rules: "{\"default\":false}" }];
   optional bool includeArchived = 14 [(aster.common.v1.member) = { description: "Include readable archived work items for a member caller. Application searches use active work items." rules: "{\"default\":false}" }];
   optional int64 limit = 15 [(aster.common.v1.member) = { rules: "{\"minimum\":1,\"maximum\":100,\"default\":20}" }];
@@ -119,7 +119,7 @@ message SearchItemFields {
       optional int64 end = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":1}" }];
     }
 
-    optional string text = 1 [(aster.common.v1.member) = { required: 1 description: "A normalized plain-text excerpt of a readable matching fragment." }];
+    optional string text = 1 [(aster.common.v1.member) = { required: 1 description: "A plain-text excerpt of a readable matching fragment, in its original letters and with single spaces. Contains the title when a work item is found by its code." }];
     repeated HighlightsItemValue highlights = 2 [(aster.common.v1.member) = { required: 2 description: "Zero-based Unicode code point ranges in text, with an exclusive end." }];
   }
 
@@ -139,6 +139,7 @@ message SearchItemFields {
   optional string updatedAt = 14 [(aster.common.v1.member) = { required: 7 description: "For work items, the latest change visible to the caller.\nFor catalog results, the latest change to the name, direct ownership or lifecycle,\nor the creation time if those details have stayed the same.\n" rules: "{\"format\":\"date-time\"}" }];
   repeated SearchMatchScope matchedScopes = 15 [(aster.common.v1.member) = { required: 8 }];
   SnippetValue snippet = 16 [(aster.common.v1.member) = { required: 9 }];
+  optional string displayCode = 17 [(aster.common.v1.member) = { description: "Code of a work item, such as STORY-42. Omitted for a work item without a number and for other kinds." }];
 }
 
 message RecentSearchItem {
@@ -207,12 +208,27 @@ message MetricSourceRecord {
     STATUS_CATEGORY_DONE = 3 [(aster.common.v1.spelling) = "done"];
   }
 
+  enum StatusColorKind {
+    STATUS_COLOR_UNSPECIFIED = 0;
+    STATUS_COLOR_GRAY = 1 [(aster.common.v1.spelling) = "gray"];
+    STATUS_COLOR_RED = 2 [(aster.common.v1.spelling) = "red"];
+    STATUS_COLOR_ORANGE = 3 [(aster.common.v1.spelling) = "orange"];
+    STATUS_COLOR_YELLOW = 4 [(aster.common.v1.spelling) = "yellow"];
+    STATUS_COLOR_GREEN = 5 [(aster.common.v1.spelling) = "green"];
+    STATUS_COLOR_TEAL = 6 [(aster.common.v1.spelling) = "teal"];
+    STATUS_COLOR_BLUE = 7 [(aster.common.v1.spelling) = "blue"];
+    STATUS_COLOR_PURPLE = 8 [(aster.common.v1.spelling) = "purple"];
+    STATUS_COLOR_PINK = 9 [(aster.common.v1.spelling) = "pink"];
+    STATUS_COLOR_BROWN = 10 [(aster.common.v1.spelling) = "brown"];
+  }
+
   aster.common.v1.Project project = 1;
   optional string projectId = 2 [(aster.common.v1.member) = { description: "Only the source project ID is returned to application identities in chart drilldown." alias: "Id" }];
   optional string spaceName = 3 [(aster.common.v1.member) = { required: 1 description: "Empty when the reader has project access without direct membership in its space." }];
   optional string typeName = 4 [(aster.common.v1.member) = { required: 2 }];
   optional string statusName = 5 [(aster.common.v1.member) = { description: "Status caption resolved from the work item's pinned workflow." }];
   optional StatusCategoryKind statusCategory = 6;
+  optional StatusColorKind statusColor = 10 [(aster.common.v1.member) = { description: "Named color of the status in the published workflow, so that a new color appears on all work items at once. The version that the work item uses decides for a status that is no longer published. Absent when no color was chosen." }];
   map<string, string> displayValues = 7 [(aster.common.v1.member) = { description: "Display labels for visible mapped choice fields and exact decimal text for visible numeric fields, keyed by panorama column ID." }];
   optional string groupValue = 8 [(aster.common.v1.member) = { description: "A grouping value when grouped, including a normalized decimal for number and percentage or the option label for a choice. Omitted for missing values or ungrouped queries." }];
   aster.common.v1.WorkItemQuerySnapshot record = 9 [(aster.common.v1.member) = { required: 3 description: "Visible record summary. Values use panorama column IDs. Open the source project to edit." }];
@@ -671,14 +687,18 @@ message RecordTreeQuery {
 }
 
 message RecordTreeQueryFields {
-  option (aster.common.v1.model) = { component: true rules: "{\"dependentRequired\":{\"parentId\":[\"parentLevel\"],\"parentLevel\":[\"parentId\"]}}" };
+  option (aster.common.v1.model) = { component: true rules: "{\"dependentRequired\":{\"parentId\":[\"parentLevel\"],\"parentLevel\":[\"parentId\"]},\"if\":{\"anyOf\":[{\"required\":[\"offset\"]},{\"required\":[\"positionOf\"]}]},\"then\":{\"not\":{\"anyOf\":[{\"required\":[\"cursor\"]},{\"required\":[\"parentId\"]}]}},\"else\":{\"not\":{\"required\":[\"toggledIds\"]}}}" };
 
-  optional int64 limit = 1 [(aster.common.v1.member) = { description: "Sibling count at the requested page level. The expansion has a separate overall row limit." rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
+  optional int64 limit = 1 [(aster.common.v1.member) = { description: "Sibling count at the requested page level. The expansion has a separate overall row limit. With offset or positionOf, the number of displayed rows of any level." rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
   optional string cursor = 2 [(aster.common.v1.member) = { description: "Continuation bound to the caller, authorized view, search, and parent coordinate. Page size and expansion depth can change." rules: "{\"maxLength\":2048}" }];
   optional string parentId = 3 [(aster.common.v1.member) = { alias: "WorkItemId" }];
   optional int64 parentLevel = 4 [(aster.common.v1.member) = { description: "Displayed level of the parent. It must be strictly less than the configured tree depth." rules: "{\"minimum\":1,\"maximum\":9}" }];
   optional int64 expandDepth = 5 [(aster.common.v1.member) = { description: "Levels to return including the requested sibling level. Expansion stops at the configured final level." rules: "{\"minimum\":1,\"maximum\":10,\"default\":1}" }];
   optional string search = 6 [(aster.common.v1.member) = { description: "Additional search applied to the readable fields of every level." rules: "{\"maxLength\":200}" }];
+  optional int64 offset = 7 [(aster.common.v1.member) = { description: "Number of the first row to return, counted from 0 over the displayed rows from top to bottom. The answer has the rows of all levels in display order, without cursors. At most 20000 rows can be displayed at once; collapse branches or narrow the query beyond that." rules: "{\"minimum\":0,\"maximum\":1000000}" }];
+  optional string positionOf = 8 [(aster.common.v1.member) = { description: "Also return the row number of this work item. Without offset, the rows start at the top." alias: "WorkItemId" }];
+  repeated aster.common.v1.WorkItemId toggledIds = 9 [(aster.common.v1.member) = { description: "Items whose expansion differs from expandDepth: closed ones at the levels that expandDepth opens, open ones below. Only together with offset or positionOf. A list schedule has a single level and ignores them." rules: "{\"maxItems\":1000,\"uniqueItems\":true}" }];
+  repeated aster.common.v1.Id quickFilterIds = 10 [(aster.common.v1.member) = { description: "Quick filters of the view to switch on. An item has to match all of them. An unknown ID returns 400 view_quick_filter_not_found." rules: "{\"maxItems\":10,\"uniqueItems\":true}" }];
 }
 
 message RecordScheduleQuery {
@@ -686,7 +706,7 @@ message RecordScheduleQuery {
 
   RecordTreeQueryFields recordTreeQueryFields = 1 [(aster.common.v1.member) = { all_of: 1 }];
   optional string startDate = 2 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"date\"}" }];
-  optional string endDate = 3 [(aster.common.v1.member) = { required: 2 description: "Inclusive end date within 366 calendar days of startDate." rules: "{\"format\":\"date\"}" }];
+  optional string endDate = 3 [(aster.common.v1.member) = { required: 2 description: "Inclusive end date. The window can span 3660 calendar days." rules: "{\"format\":\"date\"}" }];
 }
 
 message RecordSchedulePage {
@@ -694,7 +714,7 @@ message RecordSchedulePage {
 
   aster.common.v1.RecordTreePageFields recordTreePageFields = 1 [(aster.common.v1.member) = { all_of: 1 }];
   repeated RecordScheduleBar bars = 2 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":2000}" }];
-  repeated RecordScheduleBar peerBars = 3 [(aster.common.v1.member) = { required: 2 description: "Readable in-window bars directly connected to this page. Each peer activity counts toward the overall limit of 2000 displayed rows and activities." rules: "{\"maxItems\":2000}" }];
+  repeated RecordScheduleBar peerBars = 3 [(aster.common.v1.member) = { required: 2 description: "Readable bars at the other end of a dependency of this page: in-window activities of other projects, and activities of the page's own plans that lie outside the window or belong to a row that is not on this page. Each peer activity counts toward the overall limit of 2000 displayed rows and activities." rules: "{\"maxItems\":2000}" }];
   repeated RecordScheduleDependency dependencies = 4 [(aster.common.v1.member) = { required: 3 }];
   repeated RecordScheduleCriticalPath criticalPaths = 5 [(aster.common.v1.member) = { required: 4 rules: "{\"maxItems\":2000}" }];
 }
@@ -739,7 +759,7 @@ message RecordScheduleEndpoint {
 }
 
 message RecordScheduleDependency {
-  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+  option (aster.common.v1.model) = { component: true description: "One link between two returned bars. Predecessor, target, kind and source together identify it." rules: "{\"additionalProperties\":false}" };
 
   enum KindKind {
     KIND_UNSPECIFIED = 0;
@@ -756,10 +776,12 @@ message RecordScheduleDependency {
 
   RecordScheduleEndpoint predecessor = 1 [(aster.common.v1.member) = { required: 1 }];
   RecordScheduleEndpoint target = 2 [(aster.common.v1.member) = { required: 2 }];
-  optional KindKind kind = 3 [(aster.common.v1.member) = { required: 3 }];
-  optional SourceKind source = 4 [(aster.common.v1.member) = { required: 4 }];
-  optional int64 offsetWorkdays = 5 [(aster.common.v1.member) = { alias: "PlanRuleWorkdayOffset" }];
+  optional KindKind kind = 3 [(aster.common.v1.member) = { required: 3 description: "A dependency is finish_to_start or finish_to_finish, the two kinds that can be written. start_to_finish occurs only for a date rule." }];
+  optional SourceKind source = 4 [(aster.common.v1.member) = { required: 4 description: "dependency is a task or activity dependency. date_rule is a date rule between projects from a start to a finish; other date rules are not returned." }];
+  optional int64 offsetWorkdays = 5 [(aster.common.v1.member) = { alias: "PlanRuleWorkdayOffset" description: "Distance that a date rule requires. A dependency has no offset." }];
   optional bool scheduleLinked = 6;
+  optional bool violated = 7 [(aster.common.v1.member) = { required: 5 description: "The dates of the two bars break the link, counted in workdays of the tenant calendar." }];
+  optional bool critical = 8 [(aster.common.v1.member) = { required: 6 description: "Both bars are on the critical path and the link leaves no slack between them. Always false for a date rule and for a dependency that does not move dates." }];
 }
 
 message RecordScheduleCriticalPath {

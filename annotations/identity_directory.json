@@ -232,7 +232,7 @@
       "Member Identity"
     ],
     "summary": "Issue a personal or agent member access token",
-    "description": "An active human member issues their own personal token. An active tenant administrator issues read-only tokens for active agent memberships.",
+    "description": "An active human member issues their own personal token. An active tenant administrator issues read-only tokens for active agent memberships. A lifetime outside 1 to 366 days returns 400 invalid_member_access_token_expiry. When the sign-in policy sets tokenMaxDays, omitting expiresInDays returns 400 token_expiry_required and exceeding the policy limit returns 400 token_expiry_too_long. The current limit applies to all member tokens from their creation time, including existing tokens without an expiration date. The gateway returns 401 unauthenticated for a token that has reached this limit or its own expiration.",
     "security": [
       {
         "memberSessionCookie": []
@@ -506,6 +506,120 @@
     },
     "success": {
       "description": "Current caller identity"
+    }
+  },
+  "listTenantInvitations": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "List invitations",
+    "description": "Requires an organization administrator.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "One page of invitations."
+    }
+  },
+  "createTenantInvitations": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Invite people by e-mail",
+    "description": "Creates all invitations or none. A link is valid for 7 days. Requires an organization administrator. 409 already_tenant_member and 409 invitation_pending name the address in details.target. 429 invitation_rate_limited means that the organization sent 200 invitations in the last 24 hours. 409 identity_key_not_configured means that the deployment does not send mail.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "429": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The invitations. The mails follow within seconds."
+    }
+  },
+  "resendTenantInvitation": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Send an invitation again",
+    "description": "The new link is valid for 7 days, and the old one stops working. Requires an organization administrator. 409 invitation_not_open means that the invitation is closed or expired. 429 invitation_resend_rate_limited means that the last mail is less than 60 seconds old. 429 invitation_rate_limited means that the organization sent 200 invitations in the last 24 hours. 409 identity_key_not_configured means that the deployment does not send mail.",
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "429": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The invitation with its new end."
+    }
+  },
+  "revokeTenantInvitation": {
+    "tags": [
+      "Member Identity"
+    ],
+    "summary": "Withdraw an open invitation",
+    "description": "Requires an organization administrator. 409 invitation_not_open means that the invitation is closed or expired.",
+    "responses": {
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The link stopped working."
     }
   }
 }

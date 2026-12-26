@@ -63,6 +63,21 @@ const RecordRollups_ItemsItemValue_OPERATION_STATUS_COUNTS = v1.RecordRollups_It
 var RecordRollups_ItemsItemValue_OperationKind_name = v1.RecordRollups_ItemsItemValue_OperationKind_name
 var RecordRollups_ItemsItemValue_OperationKind_value = v1.RecordRollups_ItemsItemValue_OperationKind_value
 
+type RecordForm_LifecycleActionKind = v1.RecordForm_LifecycleActionKind
+
+const RecordForm_LIFECYCLE_ACTION_UNSPECIFIED = v1.RecordForm_LIFECYCLE_ACTION_UNSPECIFIED
+const RecordForm_LIFECYCLE_ACTION_ARCHIVE = v1.RecordForm_LIFECYCLE_ACTION_ARCHIVE
+const RecordForm_LIFECYCLE_ACTION_UNARCHIVE = v1.RecordForm_LIFECYCLE_ACTION_UNARCHIVE
+const RecordForm_LIFECYCLE_ACTION_DELETE = v1.RecordForm_LIFECYCLE_ACTION_DELETE
+const RecordForm_LIFECYCLE_ACTION_CHANGE_TYPE = v1.RecordForm_LIFECYCLE_ACTION_CHANGE_TYPE
+const RecordForm_LIFECYCLE_ACTION_TERMINATE = v1.RecordForm_LIFECYCLE_ACTION_TERMINATE
+const RecordForm_LIFECYCLE_ACTION_RESUME = v1.RecordForm_LIFECYCLE_ACTION_RESUME
+const RecordForm_LIFECYCLE_ACTION_FREEZE = v1.RecordForm_LIFECYCLE_ACTION_FREEZE
+const RecordForm_LIFECYCLE_ACTION_UNFREEZE = v1.RecordForm_LIFECYCLE_ACTION_UNFREEZE
+
+var RecordForm_LifecycleActionKind_name = v1.RecordForm_LifecycleActionKind_name
+var RecordForm_LifecycleActionKind_value = v1.RecordForm_LifecycleActionKind_value
+
 type RecordForm_ContextKind = v1.RecordForm_ContextKind
 
 const RecordForm_CONTEXT_UNSPECIFIED = v1.RecordForm_CONTEXT_UNSPECIFIED
@@ -185,6 +200,16 @@ const FileUpload_STATE_DISCARDED = v1.FileUpload_STATE_DISCARDED
 
 var FileUpload_StateKind_name = v1.FileUpload_StateKind_name
 var FileUpload_StateKind_value = v1.FileUpload_StateKind_value
+
+type RecordBatchFieldError_PropertyKind = v1.RecordBatchFieldError_PropertyKind
+
+const RecordBatchFieldError_PROPERTY_UNSPECIFIED = v1.RecordBatchFieldError_PROPERTY_UNSPECIFIED
+const RecordBatchFieldError_PROPERTY_TITLE = v1.RecordBatchFieldError_PROPERTY_TITLE
+const RecordBatchFieldError_PROPERTY_ASSIGNEES = v1.RecordBatchFieldError_PROPERTY_ASSIGNEES
+const RecordBatchFieldError_PROPERTY_SCHEDULE = v1.RecordBatchFieldError_PROPERTY_SCHEDULE
+
+var RecordBatchFieldError_PropertyKind_name = v1.RecordBatchFieldError_PropertyKind_name
+var RecordBatchFieldError_PropertyKind_value = v1.RecordBatchFieldError_PropertyKind_value
 
 type RecordExportInput_FormatKind = v1.RecordExportInput_FormatKind
 
@@ -341,8 +366,10 @@ type FileCompletionInput = v1.FileCompletionInput
 type WorkItemAttachmentDownload = v1.WorkItemAttachmentDownload
 type FileSignedRequest = v1.FileSignedRequest
 type RecordBatchUpdateInput = v1.RecordBatchUpdateInput
+type RecordBatchUpdateItem = v1.RecordBatchUpdateItem
 type WorkItemBatchItem = v1.WorkItemBatchItem
 type WorkItemBatchResult = v1.WorkItemBatchResult
+type RecordBatchFieldError = v1.RecordBatchFieldError
 type RecordBatchUpdatePreview = v1.RecordBatchUpdatePreview
 type RecordExportInput = v1.RecordExportInput
 type RecordQueryInput = v1.RecordQueryInput

@@ -494,6 +494,58 @@ func (x *RestorePanoramaMetricChartFromRecycleBinRequest) GetBody() *ViewRecycle
 	return nil
 }
 
+type QueryFlowMetricsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SpaceId       *string                `protobuf:"bytes,1,opt,name=spaceId,proto3,oneof" json:"spaceId,omitempty"`
+	Body          *FlowMetricsQueryInput `protobuf:"bytes,2,opt,name=body,proto3" json:"body,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryFlowMetricsRequest) Reset() {
+	*x = QueryFlowMetricsRequest{}
+	mi := &file_business_insights_v1_charts_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryFlowMetricsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryFlowMetricsRequest) ProtoMessage() {}
+
+func (x *QueryFlowMetricsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_insights_v1_charts_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryFlowMetricsRequest.ProtoReflect.Descriptor instead.
+func (*QueryFlowMetricsRequest) Descriptor() ([]byte, []int) {
+	return file_business_insights_v1_charts_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *QueryFlowMetricsRequest) GetSpaceId() string {
+	if x != nil && x.SpaceId != nil {
+		return *x.SpaceId
+	}
+	return ""
+}
+
+func (x *QueryFlowMetricsRequest) GetBody() *FlowMetricsQueryInput {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
 type CreateProjectViewMetricChartRequest struct {
 	state         protoimpl.MessageState                         `protogen:"open.v1"`
 	ProjectId     *string                                        `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
@@ -505,7 +557,7 @@ type CreateProjectViewMetricChartRequest struct {
 
 func (x *CreateProjectViewMetricChartRequest) Reset() {
 	*x = CreateProjectViewMetricChartRequest{}
-	mi := &file_business_insights_v1_charts_proto_msgTypes[8]
+	mi := &file_business_insights_v1_charts_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -517,7 +569,7 @@ func (x *CreateProjectViewMetricChartRequest) String() string {
 func (*CreateProjectViewMetricChartRequest) ProtoMessage() {}
 
 func (x *CreateProjectViewMetricChartRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_charts_proto_msgTypes[8]
+	mi := &file_business_insights_v1_charts_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -530,7 +582,7 @@ func (x *CreateProjectViewMetricChartRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use CreateProjectViewMetricChartRequest.ProtoReflect.Descriptor instead.
 func (*CreateProjectViewMetricChartRequest) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_charts_proto_rawDescGZIP(), []int{8}
+	return file_business_insights_v1_charts_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *CreateProjectViewMetricChartRequest) GetProjectId() string {
@@ -566,7 +618,7 @@ type ListProjectViewMetricChartRecycleBinRequest struct {
 
 func (x *ListProjectViewMetricChartRecycleBinRequest) Reset() {
 	*x = ListProjectViewMetricChartRecycleBinRequest{}
-	mi := &file_business_insights_v1_charts_proto_msgTypes[9]
+	mi := &file_business_insights_v1_charts_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -578,7 +630,7 @@ func (x *ListProjectViewMetricChartRecycleBinRequest) String() string {
 func (*ListProjectViewMetricChartRecycleBinRequest) ProtoMessage() {}
 
 func (x *ListProjectViewMetricChartRecycleBinRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_charts_proto_msgTypes[9]
+	mi := &file_business_insights_v1_charts_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -591,7 +643,7 @@ func (x *ListProjectViewMetricChartRecycleBinRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use ListProjectViewMetricChartRecycleBinRequest.ProtoReflect.Descriptor instead.
 func (*ListProjectViewMetricChartRecycleBinRequest) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_charts_proto_rawDescGZIP(), []int{9}
+	return file_business_insights_v1_charts_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ListProjectViewMetricChartRecycleBinRequest) GetProjectId() string {
@@ -634,7 +686,7 @@ type UpdateProjectViewMetricChartRequest struct {
 
 func (x *UpdateProjectViewMetricChartRequest) Reset() {
 	*x = UpdateProjectViewMetricChartRequest{}
-	mi := &file_business_insights_v1_charts_proto_msgTypes[10]
+	mi := &file_business_insights_v1_charts_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -646,7 +698,7 @@ func (x *UpdateProjectViewMetricChartRequest) String() string {
 func (*UpdateProjectViewMetricChartRequest) ProtoMessage() {}
 
 func (x *UpdateProjectViewMetricChartRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_charts_proto_msgTypes[10]
+	mi := &file_business_insights_v1_charts_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -659,7 +711,7 @@ func (x *UpdateProjectViewMetricChartRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use UpdateProjectViewMetricChartRequest.ProtoReflect.Descriptor instead.
 func (*UpdateProjectViewMetricChartRequest) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_charts_proto_rawDescGZIP(), []int{10}
+	return file_business_insights_v1_charts_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *UpdateProjectViewMetricChartRequest) GetProjectId() string {
@@ -702,7 +754,7 @@ type DeleteProjectViewMetricChartRequest struct {
 
 func (x *DeleteProjectViewMetricChartRequest) Reset() {
 	*x = DeleteProjectViewMetricChartRequest{}
-	mi := &file_business_insights_v1_charts_proto_msgTypes[11]
+	mi := &file_business_insights_v1_charts_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -714,7 +766,7 @@ func (x *DeleteProjectViewMetricChartRequest) String() string {
 func (*DeleteProjectViewMetricChartRequest) ProtoMessage() {}
 
 func (x *DeleteProjectViewMetricChartRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_charts_proto_msgTypes[11]
+	mi := &file_business_insights_v1_charts_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -727,7 +779,7 @@ func (x *DeleteProjectViewMetricChartRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use DeleteProjectViewMetricChartRequest.ProtoReflect.Descriptor instead.
 func (*DeleteProjectViewMetricChartRequest) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_charts_proto_rawDescGZIP(), []int{11}
+	return file_business_insights_v1_charts_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *DeleteProjectViewMetricChartRequest) GetProjectId() string {
@@ -770,7 +822,7 @@ type RestoreProjectViewMetricChartFromRecycleBinRequest struct {
 
 func (x *RestoreProjectViewMetricChartFromRecycleBinRequest) Reset() {
 	*x = RestoreProjectViewMetricChartFromRecycleBinRequest{}
-	mi := &file_business_insights_v1_charts_proto_msgTypes[12]
+	mi := &file_business_insights_v1_charts_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -782,7 +834,7 @@ func (x *RestoreProjectViewMetricChartFromRecycleBinRequest) String() string {
 func (*RestoreProjectViewMetricChartFromRecycleBinRequest) ProtoMessage() {}
 
 func (x *RestoreProjectViewMetricChartFromRecycleBinRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_charts_proto_msgTypes[12]
+	mi := &file_business_insights_v1_charts_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -795,7 +847,7 @@ func (x *RestoreProjectViewMetricChartFromRecycleBinRequest) ProtoReflect() prot
 
 // Deprecated: Use RestoreProjectViewMetricChartFromRecycleBinRequest.ProtoReflect.Descriptor instead.
 func (*RestoreProjectViewMetricChartFromRecycleBinRequest) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_charts_proto_rawDescGZIP(), []int{12}
+	return file_business_insights_v1_charts_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *RestoreProjectViewMetricChartFromRecycleBinRequest) GetProjectId() string {
@@ -835,7 +887,7 @@ type RefreshMetricChartSnapshotRequest struct {
 
 func (x *RefreshMetricChartSnapshotRequest) Reset() {
 	*x = RefreshMetricChartSnapshotRequest{}
-	mi := &file_business_insights_v1_charts_proto_msgTypes[13]
+	mi := &file_business_insights_v1_charts_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -847,7 +899,7 @@ func (x *RefreshMetricChartSnapshotRequest) String() string {
 func (*RefreshMetricChartSnapshotRequest) ProtoMessage() {}
 
 func (x *RefreshMetricChartSnapshotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_charts_proto_msgTypes[13]
+	mi := &file_business_insights_v1_charts_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -860,7 +912,7 @@ func (x *RefreshMetricChartSnapshotRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use RefreshMetricChartSnapshotRequest.ProtoReflect.Descriptor instead.
 func (*RefreshMetricChartSnapshotRequest) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_charts_proto_rawDescGZIP(), []int{13}
+	return file_business_insights_v1_charts_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *RefreshMetricChartSnapshotRequest) GetBody() *MetricChartSnapshotRefreshInput {
@@ -879,7 +931,7 @@ type DrilldownPanoramaMetricsRequest_BodyValue struct {
 
 func (x *DrilldownPanoramaMetricsRequest_BodyValue) Reset() {
 	*x = DrilldownPanoramaMetricsRequest_BodyValue{}
-	mi := &file_business_insights_v1_charts_proto_msgTypes[14]
+	mi := &file_business_insights_v1_charts_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -891,7 +943,7 @@ func (x *DrilldownPanoramaMetricsRequest_BodyValue) String() string {
 func (*DrilldownPanoramaMetricsRequest_BodyValue) ProtoMessage() {}
 
 func (x *DrilldownPanoramaMetricsRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_charts_proto_msgTypes[14]
+	mi := &file_business_insights_v1_charts_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -923,7 +975,7 @@ type CreatePanoramaMetricChartRequest_BodyValue struct {
 
 func (x *CreatePanoramaMetricChartRequest_BodyValue) Reset() {
 	*x = CreatePanoramaMetricChartRequest_BodyValue{}
-	mi := &file_business_insights_v1_charts_proto_msgTypes[15]
+	mi := &file_business_insights_v1_charts_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -935,7 +987,7 @@ func (x *CreatePanoramaMetricChartRequest_BodyValue) String() string {
 func (*CreatePanoramaMetricChartRequest_BodyValue) ProtoMessage() {}
 
 func (x *CreatePanoramaMetricChartRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_charts_proto_msgTypes[15]
+	mi := &file_business_insights_v1_charts_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -967,7 +1019,7 @@ type UpdatePanoramaMetricChartRequest_BodyValue struct {
 
 func (x *UpdatePanoramaMetricChartRequest_BodyValue) Reset() {
 	*x = UpdatePanoramaMetricChartRequest_BodyValue{}
-	mi := &file_business_insights_v1_charts_proto_msgTypes[16]
+	mi := &file_business_insights_v1_charts_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -979,7 +1031,7 @@ func (x *UpdatePanoramaMetricChartRequest_BodyValue) String() string {
 func (*UpdatePanoramaMetricChartRequest_BodyValue) ProtoMessage() {}
 
 func (x *UpdatePanoramaMetricChartRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_charts_proto_msgTypes[16]
+	mi := &file_business_insights_v1_charts_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1011,7 +1063,7 @@ type CreateProjectViewMetricChartRequest_BodyValue struct {
 
 func (x *CreateProjectViewMetricChartRequest_BodyValue) Reset() {
 	*x = CreateProjectViewMetricChartRequest_BodyValue{}
-	mi := &file_business_insights_v1_charts_proto_msgTypes[17]
+	mi := &file_business_insights_v1_charts_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1023,7 +1075,7 @@ func (x *CreateProjectViewMetricChartRequest_BodyValue) String() string {
 func (*CreateProjectViewMetricChartRequest_BodyValue) ProtoMessage() {}
 
 func (x *CreateProjectViewMetricChartRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_charts_proto_msgTypes[17]
+	mi := &file_business_insights_v1_charts_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1036,7 +1088,7 @@ func (x *CreateProjectViewMetricChartRequest_BodyValue) ProtoReflect() protorefl
 
 // Deprecated: Use CreateProjectViewMetricChartRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*CreateProjectViewMetricChartRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_charts_proto_rawDescGZIP(), []int{8, 0}
+	return file_business_insights_v1_charts_proto_rawDescGZIP(), []int{9, 0}
 }
 
 func (x *CreateProjectViewMetricChartRequest_BodyValue) GetMetricChartInput() *MetricChartInput {
@@ -1055,7 +1107,7 @@ type UpdateProjectViewMetricChartRequest_BodyValue struct {
 
 func (x *UpdateProjectViewMetricChartRequest_BodyValue) Reset() {
 	*x = UpdateProjectViewMetricChartRequest_BodyValue{}
-	mi := &file_business_insights_v1_charts_proto_msgTypes[18]
+	mi := &file_business_insights_v1_charts_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1067,7 +1119,7 @@ func (x *UpdateProjectViewMetricChartRequest_BodyValue) String() string {
 func (*UpdateProjectViewMetricChartRequest_BodyValue) ProtoMessage() {}
 
 func (x *UpdateProjectViewMetricChartRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_insights_v1_charts_proto_msgTypes[18]
+	mi := &file_business_insights_v1_charts_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1080,7 +1132,7 @@ func (x *UpdateProjectViewMetricChartRequest_BodyValue) ProtoReflect() protorefl
 
 // Deprecated: Use UpdateProjectViewMetricChartRequest_BodyValue.ProtoReflect.Descriptor instead.
 func (*UpdateProjectViewMetricChartRequest_BodyValue) Descriptor() ([]byte, []int) {
-	return file_business_insights_v1_charts_proto_rawDescGZIP(), []int{10, 0}
+	return file_business_insights_v1_charts_proto_rawDescGZIP(), []int{11, 0}
 }
 
 func (x *UpdateProjectViewMetricChartRequest_BodyValue) GetMetricChartInput() *MetricChartInput {
@@ -1143,7 +1195,12 @@ const file_business_insights_v1_charts_proto_rawDesc = "" +
 	"\x04body\x18\x03 \x01(\v2-.aster.insights.v1.ViewRecycleBinRestoreInputR\x04bodyB\t\n" +
 	"\a_viewIdB\n" +
 	"\n" +
-	"\b_chartId\"\xb1\x03\n" +
+	"\b_chartId\"\x9b\x01\n" +
+	"\x17QueryFlowMetricsRequest\x126\n" +
+	"\aspaceId\x18\x01 \x01(\tB\x17\xd2\xf3\x18\x13:\r\x12\aSpaceId\x18\x01 \x01b\x02IdH\x00R\aspaceId\x88\x01\x01\x12<\n" +
+	"\x04body\x18\x02 \x01(\v2(.aster.insights.v1.FlowMetricsQueryInputR\x04bodyB\n" +
+	"\n" +
+	"\b_spaceId\"\xb1\x03\n" +
 	"#CreateProjectViewMetricChartRequest\x12<\n" +
 	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12?\n" +
 	"\x06viewId\x18\x02 \x01(\tB\"\xd2\xf3\x18\x1e:\x18\x12\x12ProjectSavedViewId\x18\x01 \x01b\x02IdH\x01R\x06viewId\x88\x01\x01\x12T\n" +
@@ -1197,7 +1254,7 @@ const file_business_insights_v1_charts_proto_rawDesc = "" +
 	"\n" +
 	"\b_chartId\"k\n" +
 	"!RefreshMetricChartSnapshotRequest\x12F\n" +
-	"\x04body\x18\x01 \x01(\v22.aster.insights.v1.MetricChartSnapshotRefreshInputR\x04body2\x88\x18\n" +
+	"\x04body\x18\x01 \x01(\v22.aster.insights.v1.MetricChartSnapshotRefreshInputR\x04body2\xbe\x19\n" +
 	"\x11BusinessChartsAPI\x12\xcf\x01\n" +
 	"\x14QueryPanoramaMetrics\x12..aster.insights.v1.QueryPanoramaMetricsRequest\x1a,.aster.insights.v1.QueryPanoramaMetricsReply\"Y\xe2\xf3\x18\x19\n" +
 	"\x14queryPanoramaMetrics\x10\xc8\x01\x82\xd3\xe4\x93\x026:\x04body\"./open/v1/panorama-views/{viewId}/metrics:query\x12\xe7\x01\n" +
@@ -1212,7 +1269,9 @@ const file_business_insights_v1_charts_proto_rawDesc = "" +
 	"\x19DeletePanoramaMetricChart\x123.aster.insights.v1.DeletePanoramaMetricChartRequest\x1a\x16.google.protobuf.Empty\"[\xe2\xf3\x18\x1e\n" +
 	"\x19deletePanoramaMetricChart\x10\xcc\x01\x82\xd3\xe4\x93\x023*1/open/v1/panorama-views/{viewId}/charts/{chartId}\x12\x97\x02\n" +
 	"(RestorePanoramaMetricChartFromRecycleBin\x12B.aster.insights.v1.RestorePanoramaMetricChartFromRecycleBinRequest\x1a-.aster.insights.v1.MetricChartRecycleBinEntry\"x\xe2\xf3\x18-\n" +
-	"(restorePanoramaMetricChartFromRecycleBin\x10\xc8\x01\x82\xd3\xe4\x93\x02A:\x04body\"9/open/v1/panorama-views/{viewId}/charts/{chartId}:restore\x12\xde\x01\n" +
+	"(restorePanoramaMetricChartFromRecycleBin\x10\xc8\x01\x82\xd3\xe4\x93\x02A:\x04body\"9/open/v1/panorama-views/{viewId}/charts/{chartId}:restore\x12\xb3\x01\n" +
+	"\x10QueryFlowMetrics\x12*.aster.insights.v1.QueryFlowMetricsRequest\x1a\x1e.aster.insights.v1.FlowMetrics\"S\xe2\xf3\x18\x15\n" +
+	"\x10queryFlowMetrics\x10\xc8\x01\x82\xd3\xe4\x93\x024:\x04body\",/open/v1/spaces/{spaceId}/flow-metrics:query\x12\xde\x01\n" +
 	"\x1cCreateProjectViewMetricChart\x126.aster.insights.v1.CreateProjectViewMetricChartRequest\x1a\x1e.aster.insights.v1.MetricChart\"f\xe2\xf3\x18!\n" +
 	"\x1ccreateProjectViewMetricChart\x10\xc9\x01\x82\xd3\xe4\x93\x02;:\x04body\"3/open/v1/projects/{projectId}/views/{viewId}/charts\x12\x8a\x02\n" +
 	"$ListProjectViewMetricChartRecycleBin\x12>.aster.insights.v1.ListProjectViewMetricChartRecycleBinRequest\x1a,.aster.insights.v1.MetricChartRecycleBinPage\"t\xe2\xf3\x18)\n" +
@@ -1238,7 +1297,7 @@ func file_business_insights_v1_charts_proto_rawDescGZIP() []byte {
 	return file_business_insights_v1_charts_proto_rawDescData
 }
 
-var file_business_insights_v1_charts_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
+var file_business_insights_v1_charts_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_business_insights_v1_charts_proto_goTypes = []any{
 	(*QueryPanoramaMetricsRequest)(nil),                        // 0: aster.insights.v1.QueryPanoramaMetricsRequest
 	(*QueryPanoramaMetricsReply)(nil),                          // 1: aster.insights.v1.QueryPanoramaMetricsReply
@@ -1248,77 +1307,83 @@ var file_business_insights_v1_charts_proto_goTypes = []any{
 	(*UpdatePanoramaMetricChartRequest)(nil),                   // 5: aster.insights.v1.UpdatePanoramaMetricChartRequest
 	(*DeletePanoramaMetricChartRequest)(nil),                   // 6: aster.insights.v1.DeletePanoramaMetricChartRequest
 	(*RestorePanoramaMetricChartFromRecycleBinRequest)(nil),    // 7: aster.insights.v1.RestorePanoramaMetricChartFromRecycleBinRequest
-	(*CreateProjectViewMetricChartRequest)(nil),                // 8: aster.insights.v1.CreateProjectViewMetricChartRequest
-	(*ListProjectViewMetricChartRecycleBinRequest)(nil),        // 9: aster.insights.v1.ListProjectViewMetricChartRecycleBinRequest
-	(*UpdateProjectViewMetricChartRequest)(nil),                // 10: aster.insights.v1.UpdateProjectViewMetricChartRequest
-	(*DeleteProjectViewMetricChartRequest)(nil),                // 11: aster.insights.v1.DeleteProjectViewMetricChartRequest
-	(*RestoreProjectViewMetricChartFromRecycleBinRequest)(nil), // 12: aster.insights.v1.RestoreProjectViewMetricChartFromRecycleBinRequest
-	(*RefreshMetricChartSnapshotRequest)(nil),                  // 13: aster.insights.v1.RefreshMetricChartSnapshotRequest
-	(*DrilldownPanoramaMetricsRequest_BodyValue)(nil),          // 14: aster.insights.v1.DrilldownPanoramaMetricsRequest.BodyValue
-	(*CreatePanoramaMetricChartRequest_BodyValue)(nil),         // 15: aster.insights.v1.CreatePanoramaMetricChartRequest.BodyValue
-	(*UpdatePanoramaMetricChartRequest_BodyValue)(nil),         // 16: aster.insights.v1.UpdatePanoramaMetricChartRequest.BodyValue
-	(*CreateProjectViewMetricChartRequest_BodyValue)(nil),      // 17: aster.insights.v1.CreateProjectViewMetricChartRequest.BodyValue
-	(*UpdateProjectViewMetricChartRequest_BodyValue)(nil),      // 18: aster.insights.v1.UpdateProjectViewMetricChartRequest.BodyValue
-	(*v11.PanoramaMetricQueryInput)(nil),                       // 19: aster.common.v1.PanoramaMetricQueryInput
-	(*v1.PanoramaMetricResult)(nil),                            // 20: aster.insights.v1.PanoramaMetricResult
-	(*ViewRecycleBinRestoreInput)(nil),                         // 21: aster.insights.v1.ViewRecycleBinRestoreInput
-	(*MetricChartSnapshotRefreshInput)(nil),                    // 22: aster.insights.v1.MetricChartSnapshotRefreshInput
-	(*v1.PanoramaMetricDrilldownInput)(nil),                    // 23: aster.insights.v1.PanoramaMetricDrilldownInput
-	(*MetricChartInput)(nil),                                   // 24: aster.insights.v1.MetricChartInput
-	(*MemberPanoramaMetricDrilldownPage)(nil),                  // 25: aster.insights.v1.MemberPanoramaMetricDrilldownPage
-	(*v1.MetricChart)(nil),                                     // 26: aster.insights.v1.MetricChart
-	(*MetricChartRecycleBinPage)(nil),                          // 27: aster.insights.v1.MetricChartRecycleBinPage
-	(*emptypb.Empty)(nil),                                      // 28: google.protobuf.Empty
-	(*MetricChartRecycleBinEntry)(nil),                         // 29: aster.insights.v1.MetricChartRecycleBinEntry
-	(*v1.MetricChartSnapshot)(nil),                             // 30: aster.insights.v1.MetricChartSnapshot
+	(*QueryFlowMetricsRequest)(nil),                            // 8: aster.insights.v1.QueryFlowMetricsRequest
+	(*CreateProjectViewMetricChartRequest)(nil),                // 9: aster.insights.v1.CreateProjectViewMetricChartRequest
+	(*ListProjectViewMetricChartRecycleBinRequest)(nil),        // 10: aster.insights.v1.ListProjectViewMetricChartRecycleBinRequest
+	(*UpdateProjectViewMetricChartRequest)(nil),                // 11: aster.insights.v1.UpdateProjectViewMetricChartRequest
+	(*DeleteProjectViewMetricChartRequest)(nil),                // 12: aster.insights.v1.DeleteProjectViewMetricChartRequest
+	(*RestoreProjectViewMetricChartFromRecycleBinRequest)(nil), // 13: aster.insights.v1.RestoreProjectViewMetricChartFromRecycleBinRequest
+	(*RefreshMetricChartSnapshotRequest)(nil),                  // 14: aster.insights.v1.RefreshMetricChartSnapshotRequest
+	(*DrilldownPanoramaMetricsRequest_BodyValue)(nil),          // 15: aster.insights.v1.DrilldownPanoramaMetricsRequest.BodyValue
+	(*CreatePanoramaMetricChartRequest_BodyValue)(nil),         // 16: aster.insights.v1.CreatePanoramaMetricChartRequest.BodyValue
+	(*UpdatePanoramaMetricChartRequest_BodyValue)(nil),         // 17: aster.insights.v1.UpdatePanoramaMetricChartRequest.BodyValue
+	(*CreateProjectViewMetricChartRequest_BodyValue)(nil),      // 18: aster.insights.v1.CreateProjectViewMetricChartRequest.BodyValue
+	(*UpdateProjectViewMetricChartRequest_BodyValue)(nil),      // 19: aster.insights.v1.UpdateProjectViewMetricChartRequest.BodyValue
+	(*v11.PanoramaMetricQueryInput)(nil),                       // 20: aster.common.v1.PanoramaMetricQueryInput
+	(*v1.PanoramaMetricResult)(nil),                            // 21: aster.insights.v1.PanoramaMetricResult
+	(*ViewRecycleBinRestoreInput)(nil),                         // 22: aster.insights.v1.ViewRecycleBinRestoreInput
+	(*FlowMetricsQueryInput)(nil),                              // 23: aster.insights.v1.FlowMetricsQueryInput
+	(*MetricChartSnapshotRefreshInput)(nil),                    // 24: aster.insights.v1.MetricChartSnapshotRefreshInput
+	(*v1.PanoramaMetricDrilldownInput)(nil),                    // 25: aster.insights.v1.PanoramaMetricDrilldownInput
+	(*MetricChartInput)(nil),                                   // 26: aster.insights.v1.MetricChartInput
+	(*MemberPanoramaMetricDrilldownPage)(nil),                  // 27: aster.insights.v1.MemberPanoramaMetricDrilldownPage
+	(*v1.MetricChart)(nil),                                     // 28: aster.insights.v1.MetricChart
+	(*MetricChartRecycleBinPage)(nil),                          // 29: aster.insights.v1.MetricChartRecycleBinPage
+	(*emptypb.Empty)(nil),                                      // 30: google.protobuf.Empty
+	(*MetricChartRecycleBinEntry)(nil),                         // 31: aster.insights.v1.MetricChartRecycleBinEntry
+	(*FlowMetrics)(nil),                                        // 32: aster.insights.v1.FlowMetrics
+	(*v1.MetricChartSnapshot)(nil),                             // 33: aster.insights.v1.MetricChartSnapshot
 }
 var file_business_insights_v1_charts_proto_depIdxs = []int32{
-	19, // 0: aster.insights.v1.QueryPanoramaMetricsRequest.body:type_name -> aster.common.v1.PanoramaMetricQueryInput
-	20, // 1: aster.insights.v1.QueryPanoramaMetricsReply.panoramaMetricResult:type_name -> aster.insights.v1.PanoramaMetricResult
-	14, // 2: aster.insights.v1.DrilldownPanoramaMetricsRequest.body:type_name -> aster.insights.v1.DrilldownPanoramaMetricsRequest.BodyValue
-	15, // 3: aster.insights.v1.CreatePanoramaMetricChartRequest.body:type_name -> aster.insights.v1.CreatePanoramaMetricChartRequest.BodyValue
-	16, // 4: aster.insights.v1.UpdatePanoramaMetricChartRequest.body:type_name -> aster.insights.v1.UpdatePanoramaMetricChartRequest.BodyValue
-	21, // 5: aster.insights.v1.RestorePanoramaMetricChartFromRecycleBinRequest.body:type_name -> aster.insights.v1.ViewRecycleBinRestoreInput
-	17, // 6: aster.insights.v1.CreateProjectViewMetricChartRequest.body:type_name -> aster.insights.v1.CreateProjectViewMetricChartRequest.BodyValue
-	18, // 7: aster.insights.v1.UpdateProjectViewMetricChartRequest.body:type_name -> aster.insights.v1.UpdateProjectViewMetricChartRequest.BodyValue
-	21, // 8: aster.insights.v1.RestoreProjectViewMetricChartFromRecycleBinRequest.body:type_name -> aster.insights.v1.ViewRecycleBinRestoreInput
-	22, // 9: aster.insights.v1.RefreshMetricChartSnapshotRequest.body:type_name -> aster.insights.v1.MetricChartSnapshotRefreshInput
-	23, // 10: aster.insights.v1.DrilldownPanoramaMetricsRequest.BodyValue.panoramaMetricDrilldownInput:type_name -> aster.insights.v1.PanoramaMetricDrilldownInput
-	24, // 11: aster.insights.v1.CreatePanoramaMetricChartRequest.BodyValue.metricChartInput:type_name -> aster.insights.v1.MetricChartInput
-	24, // 12: aster.insights.v1.UpdatePanoramaMetricChartRequest.BodyValue.metricChartInput:type_name -> aster.insights.v1.MetricChartInput
-	24, // 13: aster.insights.v1.CreateProjectViewMetricChartRequest.BodyValue.metricChartInput:type_name -> aster.insights.v1.MetricChartInput
-	24, // 14: aster.insights.v1.UpdateProjectViewMetricChartRequest.BodyValue.metricChartInput:type_name -> aster.insights.v1.MetricChartInput
-	0,  // 15: aster.insights.v1.BusinessChartsAPI.QueryPanoramaMetrics:input_type -> aster.insights.v1.QueryPanoramaMetricsRequest
-	2,  // 16: aster.insights.v1.BusinessChartsAPI.DrilldownPanoramaMetrics:input_type -> aster.insights.v1.DrilldownPanoramaMetricsRequest
-	3,  // 17: aster.insights.v1.BusinessChartsAPI.CreatePanoramaMetricChart:input_type -> aster.insights.v1.CreatePanoramaMetricChartRequest
-	4,  // 18: aster.insights.v1.BusinessChartsAPI.ListPanoramaMetricChartRecycleBin:input_type -> aster.insights.v1.ListPanoramaMetricChartRecycleBinRequest
-	5,  // 19: aster.insights.v1.BusinessChartsAPI.UpdatePanoramaMetricChart:input_type -> aster.insights.v1.UpdatePanoramaMetricChartRequest
-	6,  // 20: aster.insights.v1.BusinessChartsAPI.DeletePanoramaMetricChart:input_type -> aster.insights.v1.DeletePanoramaMetricChartRequest
-	7,  // 21: aster.insights.v1.BusinessChartsAPI.RestorePanoramaMetricChartFromRecycleBin:input_type -> aster.insights.v1.RestorePanoramaMetricChartFromRecycleBinRequest
-	8,  // 22: aster.insights.v1.BusinessChartsAPI.CreateProjectViewMetricChart:input_type -> aster.insights.v1.CreateProjectViewMetricChartRequest
-	9,  // 23: aster.insights.v1.BusinessChartsAPI.ListProjectViewMetricChartRecycleBin:input_type -> aster.insights.v1.ListProjectViewMetricChartRecycleBinRequest
-	10, // 24: aster.insights.v1.BusinessChartsAPI.UpdateProjectViewMetricChart:input_type -> aster.insights.v1.UpdateProjectViewMetricChartRequest
-	11, // 25: aster.insights.v1.BusinessChartsAPI.DeleteProjectViewMetricChart:input_type -> aster.insights.v1.DeleteProjectViewMetricChartRequest
-	12, // 26: aster.insights.v1.BusinessChartsAPI.RestoreProjectViewMetricChartFromRecycleBin:input_type -> aster.insights.v1.RestoreProjectViewMetricChartFromRecycleBinRequest
-	13, // 27: aster.insights.v1.BusinessChartsAPI.RefreshMetricChartSnapshot:input_type -> aster.insights.v1.RefreshMetricChartSnapshotRequest
-	1,  // 28: aster.insights.v1.BusinessChartsAPI.QueryPanoramaMetrics:output_type -> aster.insights.v1.QueryPanoramaMetricsReply
-	25, // 29: aster.insights.v1.BusinessChartsAPI.DrilldownPanoramaMetrics:output_type -> aster.insights.v1.MemberPanoramaMetricDrilldownPage
-	26, // 30: aster.insights.v1.BusinessChartsAPI.CreatePanoramaMetricChart:output_type -> aster.insights.v1.MetricChart
-	27, // 31: aster.insights.v1.BusinessChartsAPI.ListPanoramaMetricChartRecycleBin:output_type -> aster.insights.v1.MetricChartRecycleBinPage
-	26, // 32: aster.insights.v1.BusinessChartsAPI.UpdatePanoramaMetricChart:output_type -> aster.insights.v1.MetricChart
-	28, // 33: aster.insights.v1.BusinessChartsAPI.DeletePanoramaMetricChart:output_type -> google.protobuf.Empty
-	29, // 34: aster.insights.v1.BusinessChartsAPI.RestorePanoramaMetricChartFromRecycleBin:output_type -> aster.insights.v1.MetricChartRecycleBinEntry
-	26, // 35: aster.insights.v1.BusinessChartsAPI.CreateProjectViewMetricChart:output_type -> aster.insights.v1.MetricChart
-	27, // 36: aster.insights.v1.BusinessChartsAPI.ListProjectViewMetricChartRecycleBin:output_type -> aster.insights.v1.MetricChartRecycleBinPage
-	26, // 37: aster.insights.v1.BusinessChartsAPI.UpdateProjectViewMetricChart:output_type -> aster.insights.v1.MetricChart
-	28, // 38: aster.insights.v1.BusinessChartsAPI.DeleteProjectViewMetricChart:output_type -> google.protobuf.Empty
-	29, // 39: aster.insights.v1.BusinessChartsAPI.RestoreProjectViewMetricChartFromRecycleBin:output_type -> aster.insights.v1.MetricChartRecycleBinEntry
-	30, // 40: aster.insights.v1.BusinessChartsAPI.RefreshMetricChartSnapshot:output_type -> aster.insights.v1.MetricChartSnapshot
-	28, // [28:41] is the sub-list for method output_type
-	15, // [15:28] is the sub-list for method input_type
-	15, // [15:15] is the sub-list for extension type_name
-	15, // [15:15] is the sub-list for extension extendee
-	0,  // [0:15] is the sub-list for field type_name
+	20, // 0: aster.insights.v1.QueryPanoramaMetricsRequest.body:type_name -> aster.common.v1.PanoramaMetricQueryInput
+	21, // 1: aster.insights.v1.QueryPanoramaMetricsReply.panoramaMetricResult:type_name -> aster.insights.v1.PanoramaMetricResult
+	15, // 2: aster.insights.v1.DrilldownPanoramaMetricsRequest.body:type_name -> aster.insights.v1.DrilldownPanoramaMetricsRequest.BodyValue
+	16, // 3: aster.insights.v1.CreatePanoramaMetricChartRequest.body:type_name -> aster.insights.v1.CreatePanoramaMetricChartRequest.BodyValue
+	17, // 4: aster.insights.v1.UpdatePanoramaMetricChartRequest.body:type_name -> aster.insights.v1.UpdatePanoramaMetricChartRequest.BodyValue
+	22, // 5: aster.insights.v1.RestorePanoramaMetricChartFromRecycleBinRequest.body:type_name -> aster.insights.v1.ViewRecycleBinRestoreInput
+	23, // 6: aster.insights.v1.QueryFlowMetricsRequest.body:type_name -> aster.insights.v1.FlowMetricsQueryInput
+	18, // 7: aster.insights.v1.CreateProjectViewMetricChartRequest.body:type_name -> aster.insights.v1.CreateProjectViewMetricChartRequest.BodyValue
+	19, // 8: aster.insights.v1.UpdateProjectViewMetricChartRequest.body:type_name -> aster.insights.v1.UpdateProjectViewMetricChartRequest.BodyValue
+	22, // 9: aster.insights.v1.RestoreProjectViewMetricChartFromRecycleBinRequest.body:type_name -> aster.insights.v1.ViewRecycleBinRestoreInput
+	24, // 10: aster.insights.v1.RefreshMetricChartSnapshotRequest.body:type_name -> aster.insights.v1.MetricChartSnapshotRefreshInput
+	25, // 11: aster.insights.v1.DrilldownPanoramaMetricsRequest.BodyValue.panoramaMetricDrilldownInput:type_name -> aster.insights.v1.PanoramaMetricDrilldownInput
+	26, // 12: aster.insights.v1.CreatePanoramaMetricChartRequest.BodyValue.metricChartInput:type_name -> aster.insights.v1.MetricChartInput
+	26, // 13: aster.insights.v1.UpdatePanoramaMetricChartRequest.BodyValue.metricChartInput:type_name -> aster.insights.v1.MetricChartInput
+	26, // 14: aster.insights.v1.CreateProjectViewMetricChartRequest.BodyValue.metricChartInput:type_name -> aster.insights.v1.MetricChartInput
+	26, // 15: aster.insights.v1.UpdateProjectViewMetricChartRequest.BodyValue.metricChartInput:type_name -> aster.insights.v1.MetricChartInput
+	0,  // 16: aster.insights.v1.BusinessChartsAPI.QueryPanoramaMetrics:input_type -> aster.insights.v1.QueryPanoramaMetricsRequest
+	2,  // 17: aster.insights.v1.BusinessChartsAPI.DrilldownPanoramaMetrics:input_type -> aster.insights.v1.DrilldownPanoramaMetricsRequest
+	3,  // 18: aster.insights.v1.BusinessChartsAPI.CreatePanoramaMetricChart:input_type -> aster.insights.v1.CreatePanoramaMetricChartRequest
+	4,  // 19: aster.insights.v1.BusinessChartsAPI.ListPanoramaMetricChartRecycleBin:input_type -> aster.insights.v1.ListPanoramaMetricChartRecycleBinRequest
+	5,  // 20: aster.insights.v1.BusinessChartsAPI.UpdatePanoramaMetricChart:input_type -> aster.insights.v1.UpdatePanoramaMetricChartRequest
+	6,  // 21: aster.insights.v1.BusinessChartsAPI.DeletePanoramaMetricChart:input_type -> aster.insights.v1.DeletePanoramaMetricChartRequest
+	7,  // 22: aster.insights.v1.BusinessChartsAPI.RestorePanoramaMetricChartFromRecycleBin:input_type -> aster.insights.v1.RestorePanoramaMetricChartFromRecycleBinRequest
+	8,  // 23: aster.insights.v1.BusinessChartsAPI.QueryFlowMetrics:input_type -> aster.insights.v1.QueryFlowMetricsRequest
+	9,  // 24: aster.insights.v1.BusinessChartsAPI.CreateProjectViewMetricChart:input_type -> aster.insights.v1.CreateProjectViewMetricChartRequest
+	10, // 25: aster.insights.v1.BusinessChartsAPI.ListProjectViewMetricChartRecycleBin:input_type -> aster.insights.v1.ListProjectViewMetricChartRecycleBinRequest
+	11, // 26: aster.insights.v1.BusinessChartsAPI.UpdateProjectViewMetricChart:input_type -> aster.insights.v1.UpdateProjectViewMetricChartRequest
+	12, // 27: aster.insights.v1.BusinessChartsAPI.DeleteProjectViewMetricChart:input_type -> aster.insights.v1.DeleteProjectViewMetricChartRequest
+	13, // 28: aster.insights.v1.BusinessChartsAPI.RestoreProjectViewMetricChartFromRecycleBin:input_type -> aster.insights.v1.RestoreProjectViewMetricChartFromRecycleBinRequest
+	14, // 29: aster.insights.v1.BusinessChartsAPI.RefreshMetricChartSnapshot:input_type -> aster.insights.v1.RefreshMetricChartSnapshotRequest
+	1,  // 30: aster.insights.v1.BusinessChartsAPI.QueryPanoramaMetrics:output_type -> aster.insights.v1.QueryPanoramaMetricsReply
+	27, // 31: aster.insights.v1.BusinessChartsAPI.DrilldownPanoramaMetrics:output_type -> aster.insights.v1.MemberPanoramaMetricDrilldownPage
+	28, // 32: aster.insights.v1.BusinessChartsAPI.CreatePanoramaMetricChart:output_type -> aster.insights.v1.MetricChart
+	29, // 33: aster.insights.v1.BusinessChartsAPI.ListPanoramaMetricChartRecycleBin:output_type -> aster.insights.v1.MetricChartRecycleBinPage
+	28, // 34: aster.insights.v1.BusinessChartsAPI.UpdatePanoramaMetricChart:output_type -> aster.insights.v1.MetricChart
+	30, // 35: aster.insights.v1.BusinessChartsAPI.DeletePanoramaMetricChart:output_type -> google.protobuf.Empty
+	31, // 36: aster.insights.v1.BusinessChartsAPI.RestorePanoramaMetricChartFromRecycleBin:output_type -> aster.insights.v1.MetricChartRecycleBinEntry
+	32, // 37: aster.insights.v1.BusinessChartsAPI.QueryFlowMetrics:output_type -> aster.insights.v1.FlowMetrics
+	28, // 38: aster.insights.v1.BusinessChartsAPI.CreateProjectViewMetricChart:output_type -> aster.insights.v1.MetricChart
+	29, // 39: aster.insights.v1.BusinessChartsAPI.ListProjectViewMetricChartRecycleBin:output_type -> aster.insights.v1.MetricChartRecycleBinPage
+	28, // 40: aster.insights.v1.BusinessChartsAPI.UpdateProjectViewMetricChart:output_type -> aster.insights.v1.MetricChart
+	30, // 41: aster.insights.v1.BusinessChartsAPI.DeleteProjectViewMetricChart:output_type -> google.protobuf.Empty
+	31, // 42: aster.insights.v1.BusinessChartsAPI.RestoreProjectViewMetricChartFromRecycleBin:output_type -> aster.insights.v1.MetricChartRecycleBinEntry
+	33, // 43: aster.insights.v1.BusinessChartsAPI.RefreshMetricChartSnapshot:output_type -> aster.insights.v1.MetricChartSnapshot
+	30, // [30:44] is the sub-list for method output_type
+	16, // [16:30] is the sub-list for method input_type
+	16, // [16:16] is the sub-list for extension type_name
+	16, // [16:16] is the sub-list for extension extendee
+	0,  // [0:16] is the sub-list for field type_name
 }
 
 func init() { file_business_insights_v1_charts_proto_init() }
@@ -1339,13 +1404,14 @@ func file_business_insights_v1_charts_proto_init() {
 	file_business_insights_v1_charts_proto_msgTypes[10].OneofWrappers = []any{}
 	file_business_insights_v1_charts_proto_msgTypes[11].OneofWrappers = []any{}
 	file_business_insights_v1_charts_proto_msgTypes[12].OneofWrappers = []any{}
+	file_business_insights_v1_charts_proto_msgTypes[13].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_business_insights_v1_charts_proto_rawDesc), len(file_business_insights_v1_charts_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   19,
+			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

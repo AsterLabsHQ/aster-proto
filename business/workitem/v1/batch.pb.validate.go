@@ -20,6 +20,38 @@ func (x *ApplyRecordBatchTransitionRequest) ValidateAll() error {
 	return sdk.Validate(x, true, true)
 }
 
+func (x *ListRecordTransitionTargetsRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *ListRecordTransitionTargetsRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *ListRecordCapabilitiesRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *ListRecordCapabilitiesRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *ListRecordAttachmentsRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *ListRecordAttachmentsRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *RankRecordsRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *RankRecordsRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
 func (x *PreviewRecordBatchNodeActionRequest) Validate() error {
 	return sdk.Validate(x, true, false)
 }

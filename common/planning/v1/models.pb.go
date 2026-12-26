@@ -1213,6 +1213,79 @@ func (RecordPlan_RowsItemValue_StatusCategoryKind) EnumDescriptor() ([]byte, []i
 	return file_common_planning_v1_models_proto_rawDescGZIP(), []int{51, 1, 1}
 }
 
+type RecordPlan_RowsItemValue_StatusColorKind int32
+
+const (
+	RecordPlan_RowsItemValue_STATUS_COLOR_UNSPECIFIED RecordPlan_RowsItemValue_StatusColorKind = 0
+	RecordPlan_RowsItemValue_STATUS_COLOR_GRAY        RecordPlan_RowsItemValue_StatusColorKind = 1
+	RecordPlan_RowsItemValue_STATUS_COLOR_RED         RecordPlan_RowsItemValue_StatusColorKind = 2
+	RecordPlan_RowsItemValue_STATUS_COLOR_ORANGE      RecordPlan_RowsItemValue_StatusColorKind = 3
+	RecordPlan_RowsItemValue_STATUS_COLOR_YELLOW      RecordPlan_RowsItemValue_StatusColorKind = 4
+	RecordPlan_RowsItemValue_STATUS_COLOR_GREEN       RecordPlan_RowsItemValue_StatusColorKind = 5
+	RecordPlan_RowsItemValue_STATUS_COLOR_TEAL        RecordPlan_RowsItemValue_StatusColorKind = 6
+	RecordPlan_RowsItemValue_STATUS_COLOR_BLUE        RecordPlan_RowsItemValue_StatusColorKind = 7
+	RecordPlan_RowsItemValue_STATUS_COLOR_PURPLE      RecordPlan_RowsItemValue_StatusColorKind = 8
+	RecordPlan_RowsItemValue_STATUS_COLOR_PINK        RecordPlan_RowsItemValue_StatusColorKind = 9
+	RecordPlan_RowsItemValue_STATUS_COLOR_BROWN       RecordPlan_RowsItemValue_StatusColorKind = 10
+)
+
+// Enum value maps for RecordPlan_RowsItemValue_StatusColorKind.
+var (
+	RecordPlan_RowsItemValue_StatusColorKind_name = map[int32]string{
+		0:  "STATUS_COLOR_UNSPECIFIED",
+		1:  "STATUS_COLOR_GRAY",
+		2:  "STATUS_COLOR_RED",
+		3:  "STATUS_COLOR_ORANGE",
+		4:  "STATUS_COLOR_YELLOW",
+		5:  "STATUS_COLOR_GREEN",
+		6:  "STATUS_COLOR_TEAL",
+		7:  "STATUS_COLOR_BLUE",
+		8:  "STATUS_COLOR_PURPLE",
+		9:  "STATUS_COLOR_PINK",
+		10: "STATUS_COLOR_BROWN",
+	}
+	RecordPlan_RowsItemValue_StatusColorKind_value = map[string]int32{
+		"STATUS_COLOR_UNSPECIFIED": 0,
+		"STATUS_COLOR_GRAY":        1,
+		"STATUS_COLOR_RED":         2,
+		"STATUS_COLOR_ORANGE":      3,
+		"STATUS_COLOR_YELLOW":      4,
+		"STATUS_COLOR_GREEN":       5,
+		"STATUS_COLOR_TEAL":        6,
+		"STATUS_COLOR_BLUE":        7,
+		"STATUS_COLOR_PURPLE":      8,
+		"STATUS_COLOR_PINK":        9,
+		"STATUS_COLOR_BROWN":       10,
+	}
+)
+
+func (x RecordPlan_RowsItemValue_StatusColorKind) Enum() *RecordPlan_RowsItemValue_StatusColorKind {
+	p := new(RecordPlan_RowsItemValue_StatusColorKind)
+	*p = x
+	return p
+}
+
+func (x RecordPlan_RowsItemValue_StatusColorKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RecordPlan_RowsItemValue_StatusColorKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_common_planning_v1_models_proto_enumTypes[23].Descriptor()
+}
+
+func (RecordPlan_RowsItemValue_StatusColorKind) Type() protoreflect.EnumType {
+	return &file_common_planning_v1_models_proto_enumTypes[23]
+}
+
+func (x RecordPlan_RowsItemValue_StatusColorKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RecordPlan_RowsItemValue_StatusColorKind.Descriptor instead.
+func (RecordPlan_RowsItemValue_StatusColorKind) EnumDescriptor() ([]byte, []int) {
+	return file_common_planning_v1_models_proto_rawDescGZIP(), []int{51, 1, 2}
+}
+
 type RecordPlanCriticalEdge_KindKind int32
 
 const (
@@ -1246,11 +1319,11 @@ func (x RecordPlanCriticalEdge_KindKind) String() string {
 }
 
 func (RecordPlanCriticalEdge_KindKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_common_planning_v1_models_proto_enumTypes[23].Descriptor()
+	return file_common_planning_v1_models_proto_enumTypes[24].Descriptor()
 }
 
 func (RecordPlanCriticalEdge_KindKind) Type() protoreflect.EnumType {
-	return &file_common_planning_v1_models_proto_enumTypes[23]
+	return &file_common_planning_v1_models_proto_enumTypes[24]
 }
 
 func (x RecordPlanCriticalEdge_KindKind) Number() protoreflect.EnumNumber {
@@ -6337,6 +6410,7 @@ type RecordPlan_RowsItemValue struct {
 	Status                      *string                                      `protobuf:"bytes,12,opt,name=status,proto3,oneof" json:"status,omitempty"`
 	StatusName                  *string                                      `protobuf:"bytes,13,opt,name=statusName,proto3,oneof" json:"statusName,omitempty"`
 	StatusCategory              *RecordPlan_RowsItemValue_StatusCategoryKind `protobuf:"varint,14,opt,name=statusCategory,proto3,enum=aster.planning.v1.RecordPlan_RowsItemValue_StatusCategoryKind,oneof" json:"statusCategory,omitempty"`
+	StatusColor                 *RecordPlan_RowsItemValue_StatusColorKind    `protobuf:"varint,36,opt,name=statusColor,proto3,enum=aster.planning.v1.RecordPlan_RowsItemValue_StatusColorKind,oneof" json:"statusColor,omitempty"`
 	Schedule                    *v1.Schedule                                 `protobuf:"bytes,15,opt,name=schedule,proto3" json:"schedule,omitempty"`
 	BaseDurationWorkdays        *int64                                       `protobuf:"varint,16,opt,name=baseDurationWorkdays,proto3,oneof" json:"baseDurationWorkdays,omitempty"`
 	PlannedDurationWorkdays     *int64                                       `protobuf:"varint,17,opt,name=plannedDurationWorkdays,proto3,oneof" json:"plannedDurationWorkdays,omitempty"`
@@ -6488,6 +6562,13 @@ func (x *RecordPlan_RowsItemValue) GetStatusCategory() RecordPlan_RowsItemValue_
 		return *x.StatusCategory
 	}
 	return RecordPlan_RowsItemValue_STATUS_CATEGORY_UNSPECIFIED
+}
+
+func (x *RecordPlan_RowsItemValue) GetStatusColor() RecordPlan_RowsItemValue_StatusColorKind {
+	if x != nil && x.StatusColor != nil {
+		return *x.StatusColor
+	}
+	return RecordPlan_RowsItemValue_STATUS_COLOR_UNSPECIFIED
 }
 
 func (x *RecordPlan_RowsItemValue) GetSchedule() *v1.Schedule {
@@ -6691,15 +6772,16 @@ const file_common_planning_v1_models_proto_rawDesc = "" +
 	"\x06_value\"\xc5\x01\n" +
 	"\x14PlanActivityRevision\x12=\n" +
 	"\x05value\x18\x01 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[a-f0-9]{64}$\"}H\x00R\x05value\x88\x01\x01:d\xca\xf3\x18`\b\x01\x10\x01\"ZOpaque caller-scoped revision bound to a named plan activity and its visible dependencies.B\b\n" +
-	"\x06_value\"\xf2\x05\n" +
+	"\x06_value\"\xdd\x06\n" +
 	"\x10ScheduleRevision\x12=\n" +
-	"\x05value\x18\x01 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[a-f0-9]{64}$\"}H\x00R\x05value\x88\x01\x01:\x94\x05\xca\xf3\x18\x8f\x05\b\x01\x10\x01\"\x88\x05Opaque proof for an exact task or workflow node edit. Read scheduleRevision from the target\n" +
+	"\x05value\x18\x01 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[a-f0-9]{64}$\"}H\x00R\x05value\x88\x01\x01:\xff\x05\xca\xf3\x18\xfa\x05\b\x01\x10\x01\"\xf3\x05Opaque proof for an exact task or workflow node edit. Read scheduleRevision from the target\n" +
 	"activity on the plan or its scheduling scope and send it unchanged as expectedScheduleRevision\n" +
 	"with the same schedule in preview and apply. It binds the member, tenant, project, plan root,\n" +
 	"activity, workflow, settings, calendar and the plan's scheduling inputs, including durations,\n" +
 	"dependencies and task-to-node bindings. Changes to unrelated custom fields do not invalidate it.\n" +
 	"A stale draft returns 409 stale_record_plan_schedule_draft. Reload before previewing again.\n" +
-	"This proof grants no permissions. Both preview and apply require current authority.\n" +
+	"This proof grants no permissions. Both preview and apply require current authority. For a caller\n" +
+	"without full scheduling authority, it covers only the activities and links that they can see.\n" +
 	"B\b\n" +
 	"\x06_value\"\x88\x02\n" +
 	"\x18NodePersonalPlanRevision\x12=\n" +
@@ -7210,11 +7292,11 @@ const file_common_planning_v1_models_proto_rawDesc = "" +
 	"\x04rows\x18\x04 \x03(\v2/.aster.planning.v1.RecordPlanBaselineCompareRowB\x06\xd2\xf3\x18\x02\b\x03R\x04rows\x12\xb2\x01\n" +
 	"\apartial\x18\x05 \x01(\bB\x92\x01\xd2\xf3\x18\x8d\x01\x1a\x8a\x01True when the caller's read scope is permission-filtered, the live plan is truncated, or a snapshotted record has been permanently purged.H\x00R\apartial\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\n" +
 	"\n" +
-	"\b_partial\"\x99\x06\n" +
+	"\b_partial\"\xd3\x06\n" +
 	"\x19RecordPlanSchedulePreview\x12K\n" +
 	"\vpreviewHash\x18\x01 \x01(\tB$\xd2\xf3\x18 \b\x01\"\x1c{\"pattern\":\"^[a-f0-9]{64}$\"}H\x00R\vpreviewHash\x88\x01\x01\x12M\n" +
-	"\x10calendarRevision\x18\x02 \x01(\x03B\x1c\xd2\xf3\x18\x18\b\x02b\x14WorkCalendarRevisionH\x01R\x10calendarRevision\x88\x01\x01\x12>\n" +
-	"\fplanRevision\x18\x03 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x03\"\r{\"minimum\":0}H\x02R\fplanRevision\x88\x01\x01\x12Y\n" +
+	"\x10calendarRevision\x18\x02 \x01(\x03B\x1c\xd2\xf3\x18\x18\b\x02b\x14WorkCalendarRevisionH\x01R\x10calendarRevision\x88\x01\x01\x12x\n" +
+	"\fplanRevision\x18\x03 \x01(\x03BO\xd2\xf3\x18K\b\x03\x1a8Always 0 for a caller without full scheduling authority.\"\r{\"minimum\":0}H\x02R\fplanRevision\x88\x01\x01\x12Y\n" +
 	"\x05items\x18\x04 \x03(\v2).aster.planning.v1.RecordPlanScheduleItemB\x18\xd2\xf3\x18\x14\b\x04\"\x10{\"maxItems\":551}R\x05items:\x8e\x03\xca\xf3\x18\x89\x03\b\x01\"\x84\x03For direct scheduling, previewHash binds the request and scheduling snapshot, including\n" +
 	"dependencies, durations, settings and calendar. It excludes unrelated storage revisions.\n" +
 	"Shared draft publication still checks storage revisions. Apply checks authority and\n" +
@@ -7272,10 +7354,10 @@ const file_common_planning_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"\b_changedB\x11\n" +
 	"\x0f_milestonePhaseB\t\n" +
-	"\a_reason\"\xfc\x03\n" +
+	"\a_reason\"\xb6\x04\n" +
 	"\x1dRecordPlanScheduleApplyResult\x12M\n" +
-	"\x10calendarRevision\x18\x01 \x01(\x03B\x1c\xd2\xf3\x18\x18\b\x01b\x14WorkCalendarRevisionH\x00R\x10calendarRevision\x88\x01\x01\x12>\n" +
-	"\fplanRevision\x18\x02 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x02\"\r{\"minimum\":0}H\x01R\fplanRevision\x88\x01\x01\x12L\n" +
+	"\x10calendarRevision\x18\x01 \x01(\x03B\x1c\xd2\xf3\x18\x18\b\x01b\x14WorkCalendarRevisionH\x00R\x10calendarRevision\x88\x01\x01\x12x\n" +
+	"\fplanRevision\x18\x02 \x01(\x03BO\xd2\xf3\x18K\b\x02\x1a8Always 0 for a caller without full scheduling authority.\"\r{\"minimum\":0}H\x01R\fplanRevision\x88\x01\x01\x12L\n" +
 	"\fchangedCount\x18\x03 \x01(\x03B#\xd2\xf3\x18\x1f\b\x03\"\x1b{\"minimum\":0,\"maximum\":551}H\x02R\fchangedCount\x88\x01\x01\x12\xac\x01\n" +
 	"\rapplicationId\x18\x04 \x01(\tB\x80\x01\xd2\xf3\x18|\x1agReceipt for undoing a successful application. Present only on apply when at least one activity changed.\"\x11{\"format\":\"uuid\"}H\x03R\rapplicationId\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\x13\n" +
 	"\x11_calendarRevisionB\x0f\n" +
@@ -7450,7 +7532,7 @@ const file_common_planning_v1_models_proto_rawDesc = "" +
 	"\x15KIND_FINISH_TO_FINISH\x10\x02\x1a\x14\xda\xf3\x18\x10finish_to_finish:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x10\n" +
 	"\x0e_predecessorIdB\a\n" +
 	"\x05_kindB\x11\n" +
-	"\x0f_scheduleLinked\"\xb1:\n" +
+	"\x0f_scheduleLinked\"\xbf@\n" +
 	"\n" +
 	"RecordPlan\x123\n" +
 	"\brecordId\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
@@ -7475,15 +7557,15 @@ const file_common_planning_v1_models_proto_rawDesc = "" +
 	"\brevision\x18\x03 \x01(\tB\x1f\xd2\xf3\x18\x1b\b\x03b\x17PendingDateRuleRevisionH\x02R\brevision\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\b\n" +
 	"\x06_sinceB\x0e\n" +
 	"\f_needsReviewB\v\n" +
-	"\t_revision\x1a\x90(\n" +
+	"\t_revision\x1a\x9e.\n" +
 	"\rRowsItemValue\x12]\n" +
 	"\x02id\x18\x01 \x01(\tBH\xd2\xf3\x18D\b\x01\x1a@Plan row key. Distinct from the underlying work item or node ID.H\x00R\x02id\x88\x01\x01\x12;\n" +
 	"\bparentId\x18\x02 \x01(\tB\x1a\xd2\xf3\x18\x16\x1a\x14Parent plan row key.H\x01R\bparentId\x88\x01\x01\x123\n" +
 	"\brecordId\x18\x03 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x02b\n" +
 	"WorkItemIdH\x02R\brecordId\x88\x01\x01\x12\x91\x01\n" +
 	"\x0erecordRevision\x18\x04 \x01(\tBd\xd2\xf3\x18`\x1aLCaller-scoped revision of a work item or task. Node rows omit this property.b\x10WorkItemRevisionH\x03R\x0erecordRevision\x88\x01\x01\x12\xab\x01\n" +
-	"\x10activityRevision\x18\x05 \x01(\tBz\xd2\xf3\x18v\x1a^Caller-scoped revision used to edit this activity's dependencies and cross-project date rules.b\x14PlanActivityRevisionH\x04R\x10activityRevision\x88\x01\x01\x12\x9b\x01\n" +
-	"\x10scheduleRevision\x18\x06 \x01(\tBj\xd2\xf3\x18f\x1aRIssued only for tasks and nodes in a complete plan with full scheduling authority.b\x10ScheduleRevisionH\x05R\x10scheduleRevision\x88\x01\x01\x12%\n" +
+	"\x10activityRevision\x18\x05 \x01(\tBz\xd2\xf3\x18v\x1a^Caller-scoped revision used to edit this activity's dependencies and cross-project date rules.b\x14PlanActivityRevisionH\x04R\x10activityRevision\x88\x01\x01\x12\xa9\x01\n" +
+	"\x10scheduleRevision\x18\x06 \x01(\tBx\xd2\xf3\x18t\x1a`Present on tasks and nodes whose dates the caller may change. Absent when the plan is truncated.b\x10ScheduleRevisionH\x05R\x10scheduleRevision\x88\x01\x01\x12%\n" +
 	"\x06nodeId\x18\a \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x06R\x06nodeId\x88\x01\x01\x12/\n" +
 	"\vmilestoneId\x18\b \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\aR\vmilestoneId\x88\x01\x01\x12\x96\x01\n" +
 	"\visMilestone\x18\t \x01(\bBo\xd2\xf3\x18k\x1aiPresent as true for a milestone in the pinned workflow. Its row keeps kind node and the node activity ID.H\bR\visMilestone\x88\x01\x01\x12U\n" +
@@ -7495,26 +7577,27 @@ const file_common_planning_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"statusName\x18\r \x01(\tH\fR\n" +
 	"statusName\x88\x01\x01\x12k\n" +
-	"\x0estatusCategory\x18\x0e \x01(\x0e2>.aster.planning.v1.RecordPlan.RowsItemValue.StatusCategoryKindH\rR\x0estatusCategory\x88\x01\x01\x125\n" +
+	"\x0estatusCategory\x18\x0e \x01(\x0e2>.aster.planning.v1.RecordPlan.RowsItemValue.StatusCategoryKindH\rR\x0estatusCategory\x88\x01\x01\x12\xe3\x02\n" +
+	"\vstatusColor\x18$ \x01(\x0e2;.aster.planning.v1.RecordPlan.RowsItemValue.StatusColorKindB\xfe\x01\xd2\xf3\x18\xf9\x01\x1a\xf6\x01Named color of the status in the published workflow, so that a new color appears on all work items at once. The version that the work item uses decides for a status that is no longer published. Absent when no color was chosen. Omitted for a node.H\x0eR\vstatusColor\x88\x01\x01\x125\n" +
 	"\bschedule\x18\x0f \x01(\v2\x19.aster.common.v1.ScheduleR\bschedule\x12\xbb\x01\n" +
-	"\x14baseDurationWorkdays\x18\x10 \x01(\x03B\x81\x01\xd2\xf3\x18}\x1a^Optional baseline from the pinned workflow node or the task template that generated this task.\"\x1b{\"minimum\":1,\"maximum\":366}H\x0eR\x14baseDurationWorkdays\x88\x01\x01\x12\xa6\x01\n" +
-	"\x17plannedDurationWorkdays\x18\x11 \x01(\x03Bg\xd2\xf3\x18c\x1aDOptional explicit workday duration saved for this instance activity.\"\x1b{\"minimum\":1,\"maximum\":366}H\x0fR\x17plannedDurationWorkdays\x88\x01\x01\x12&\n" +
+	"\x14baseDurationWorkdays\x18\x10 \x01(\x03B\x81\x01\xd2\xf3\x18}\x1a^Optional baseline from the pinned workflow node or the task template that generated this task.\"\x1b{\"minimum\":1,\"maximum\":366}H\x0fR\x14baseDurationWorkdays\x88\x01\x01\x12\xa6\x01\n" +
+	"\x17plannedDurationWorkdays\x18\x11 \x01(\x03Bg\xd2\xf3\x18c\x1aDOptional explicit workday duration saved for this instance activity.\"\x1b{\"minimum\":1,\"maximum\":366}H\x10R\x17plannedDurationWorkdays\x88\x01\x01\x12&\n" +
 	"\x0epredecessorIds\x18\x12 \x03(\tR\x0epredecessorIds\x12\xa4\x01\n" +
 	"\x10taskDependencies\x18\x13 \x03(\v2%.aster.planning.v1.PlanTaskDependencyBQ\xd2\xf3\x18M\x1aKTyped dependencies between task rows in this response, using work item IDs.R\x10taskDependencies\x12\xb8\x01\n" +
-	"\x17canEditTaskDependencies\x18\x14 \x01(\bBy\xd2\xf3\x18u\x1asPresent as true on task rows whose dependencies the caller can edit under both the root and target update policies.H\x10R\x17canEditTaskDependencies\x88\x01\x01\x129\n" +
-	"\x15canEditDraftAssignees\x18\x15 \x01(\bH\x11R\x15canEditDraftAssignees\x88\x01\x01\x12[\n" +
+	"\x17canEditTaskDependencies\x18\x14 \x01(\bBy\xd2\xf3\x18u\x1asPresent as true on task rows whose dependencies the caller can edit under both the root and target update policies.H\x11R\x17canEditTaskDependencies\x88\x01\x01\x129\n" +
+	"\x15canEditDraftAssignees\x18\x15 \x01(\bH\x12R\x15canEditDraftAssignees\x88\x01\x01\x12[\n" +
 	"\x10planDeliverables\x18\x16 \x01(\v2/.aster.planning.v1.RecordPlanDeliverableOptionsR\x10planDeliverables\x12\xfa\x01\n" +
 	"\x15generatedDeliverables\x18\x17 \x03(\v21.aster.planning.v1.RecordPlanGeneratedDeliverableB\x90\x01\xd2\xf3\x18\x8b\x01\x1a\x88\x01Readable active generated work items under this activity. Also includes trimmed elements if the caller can view them in the recycle bin.R\x15generatedDeliverables\x12\x99\x01\n" +
-	"\relementsTotal\x18\x18 \x01(\x03Bn\xd2\xf3\x18j\x1aYNumber of readable generated elements for this node, including readable trimmed elements.\"\r{\"minimum\":0}H\x12R\relementsTotal\x88\x01\x01\x12\xa7\x01\n" +
-	"\x11elementsSatisfied\x18\x19 \x01(\x03Bt\xd2\xf3\x18p\x1a_Number of readable elements with a visible satisfied gate state. Trimmed elements are excluded.\"\r{\"minimum\":0}H\x13R\x11elementsSatisfied\x88\x01\x01\x12\x96\x01\n" +
-	"\x10elementsBlocking\x18\x1a \x01(\x03Be\xd2\xf3\x18a\x1aPNumber of readable required elements with a visible pending or unmet gate state.\"\r{\"minimum\":0}H\x14R\x10elementsBlocking\x88\x01\x01\x12\xd6\x01\n" +
+	"\relementsTotal\x18\x18 \x01(\x03Bn\xd2\xf3\x18j\x1aYNumber of readable generated elements for this node, including readable trimmed elements.\"\r{\"minimum\":0}H\x13R\relementsTotal\x88\x01\x01\x12\xa7\x01\n" +
+	"\x11elementsSatisfied\x18\x19 \x01(\x03Bt\xd2\xf3\x18p\x1a_Number of readable elements with a visible satisfied gate state. Trimmed elements are excluded.\"\r{\"minimum\":0}H\x14R\x11elementsSatisfied\x88\x01\x01\x12\x96\x01\n" +
+	"\x10elementsBlocking\x18\x1a \x01(\x03Be\xd2\xf3\x18a\x1aPNumber of readable required elements with a visible pending or unmet gate state.\"\r{\"minimum\":0}H\x15R\x10elementsBlocking\x88\x01\x01\x12\xd6\x01\n" +
 	"\x14activityDependencies\x18\x1b \x03(\v2).aster.planning.v1.PlanActivityDependencyBw\xd2\xf3\x18s\x1aqConfigured dependencies involving pinned workflow nodes, projected only when both endpoints are in this response.R\x14activityDependencies\x12\xac\x01\n" +
-	"\x1bcanEditActivityDependencies\x18\x1c \x01(\bBe\xd2\xf3\x18a\x1a_Present as true on eligible node and task rows whose activity dependencies the caller can edit.H\x15R\x1bcanEditActivityDependencies\x88\x01\x01\x12\xd2\x01\n" +
-	"\x11canCoverTaskDates\x18\x1d \x01(\bB\x9e\x01\xd2\xf3\x18\x99\x01\x1a\x96\x01Advisory permission to preview date coverage for this human node. The coverage operation also checks complete plan visibility and current constraints.H\x16R\x11canCoverTaskDates\x88\x01\x01\x12\x83\x01\n" +
-	"\x13canEditMilestoneDue\x18\x1e \x01(\bBL\xd2\xf3\x18H\x1aFAdvisory permission to update or clear this milestone node's due date.H\x17R\x13canEditMilestoneDue\x88\x01\x01\x125\n" +
+	"\x1bcanEditActivityDependencies\x18\x1c \x01(\bBe\xd2\xf3\x18a\x1a_Present as true on eligible node and task rows whose activity dependencies the caller can edit.H\x16R\x1bcanEditActivityDependencies\x88\x01\x01\x12\xd2\x01\n" +
+	"\x11canCoverTaskDates\x18\x1d \x01(\bB\x9e\x01\xd2\xf3\x18\x99\x01\x1a\x96\x01Advisory permission to preview date coverage for this human node. The coverage operation also checks complete plan visibility and current constraints.H\x17R\x11canCoverTaskDates\x88\x01\x01\x12\x83\x01\n" +
+	"\x13canEditMilestoneDue\x18\x1e \x01(\bBL\xd2\xf3\x18H\x1aFAdvisory permission to update or clear this milestone node's due date.H\x18R\x13canEditMilestoneDue\x88\x01\x01\x125\n" +
 	"\vassigneeIds\x18\x1f \x03(\v2\x13.aster.common.v1.IdR\vassigneeIds\x12G\n" +
-	"\ractualStartAt\x18  \x01(\tB\x1c\xd2\xf3\x18\x18\"\x16{\"format\":\"date-time\"}H\x18R\ractualStartAt\x88\x01\x01\x12C\n" +
-	"\vactualEndAt\x18! \x01(\tB\x1c\xd2\xf3\x18\x18\"\x16{\"format\":\"date-time\"}H\x19R\vactualEndAt\x88\x01\x01\x12N\n" +
+	"\ractualStartAt\x18  \x01(\tB\x1c\xd2\xf3\x18\x18\"\x16{\"format\":\"date-time\"}H\x19R\ractualStartAt\x88\x01\x01\x12C\n" +
+	"\vactualEndAt\x18! \x01(\tB\x1c\xd2\xf3\x18\x18\"\x16{\"format\":\"date-time\"}H\x1aR\vactualEndAt\x88\x01\x01\x12N\n" +
 	"\fcriticalPath\x18\" \x01(\v2*.aster.common.v1.RecordPlanRowCriticalPathR\fcriticalPath\x12E\n" +
 	"\x10baselineSchedule\x18# \x01(\v2\x19.aster.common.v1.ScheduleR\x10baselineSchedule\"\x98\x01\n" +
 	"\bKindKind\x12\x14\n" +
@@ -7527,7 +7610,23 @@ const file_common_planning_v1_models_proto_rawDesc = "" +
 	"\x1bSTATUS_CATEGORY_UNSPECIFIED\x10\x00\x12\"\n" +
 	"\x14STATUS_CATEGORY_TODO\x10\x01\x1a\b\xda\xf3\x18\x04todo\x120\n" +
 	"\x1bSTATUS_CATEGORY_IN_PROGRESS\x10\x02\x1a\x0f\xda\xf3\x18\vin_progress\x12\"\n" +
-	"\x14STATUS_CATEGORY_DONE\x10\x03\x1a\b\xda\xf3\x18\x04done:\xaa\x02\xca\xf3\x18\xa5\x02*\xa2\x02{\"dependentRequired\":{\"elementsTotal\":[\"elementsSatisfied\",\"elementsBlocking\"],\"elementsSatisfied\":[\"elementsTotal\",\"elementsBlocking\"],\"elementsBlocking\":[\"elementsTotal\",\"elementsSatisfied\"]},\"allOf\":[{\"if\":{\"required\":[\"elementsTotal\"]},\"then\":{\"properties\":{\"kind\":{\"const\":\"node\"}}}}]}B\x05\n" +
+	"\x14STATUS_CATEGORY_DONE\x10\x03\x1a\b\xda\xf3\x18\x04done\"\x87\x03\n" +
+	"\x0fStatusColorKind\x12\x1c\n" +
+	"\x18STATUS_COLOR_UNSPECIFIED\x10\x00\x12\x1f\n" +
+	"\x11STATUS_COLOR_GRAY\x10\x01\x1a\b\xda\xf3\x18\x04gray\x12\x1d\n" +
+	"\x10STATUS_COLOR_RED\x10\x02\x1a\a\xda\xf3\x18\x03red\x12#\n" +
+	"\x13STATUS_COLOR_ORANGE\x10\x03\x1a\n" +
+	"\xda\xf3\x18\x06orange\x12#\n" +
+	"\x13STATUS_COLOR_YELLOW\x10\x04\x1a\n" +
+	"\xda\xf3\x18\x06yellow\x12!\n" +
+	"\x12STATUS_COLOR_GREEN\x10\x05\x1a\t\xda\xf3\x18\x05green\x12\x1f\n" +
+	"\x11STATUS_COLOR_TEAL\x10\x06\x1a\b\xda\xf3\x18\x04teal\x12\x1f\n" +
+	"\x11STATUS_COLOR_BLUE\x10\a\x1a\b\xda\xf3\x18\x04blue\x12#\n" +
+	"\x13STATUS_COLOR_PURPLE\x10\b\x1a\n" +
+	"\xda\xf3\x18\x06purple\x12\x1f\n" +
+	"\x11STATUS_COLOR_PINK\x10\t\x1a\b\xda\xf3\x18\x04pink\x12!\n" +
+	"\x12STATUS_COLOR_BROWN\x10\n" +
+	"\x1a\t\xda\xf3\x18\x05brown:\xaa\x02\xca\xf3\x18\xa5\x02*\xa2\x02{\"dependentRequired\":{\"elementsTotal\":[\"elementsSatisfied\",\"elementsBlocking\"],\"elementsSatisfied\":[\"elementsTotal\",\"elementsBlocking\"],\"elementsBlocking\":[\"elementsTotal\",\"elementsSatisfied\"]},\"allOf\":[{\"if\":{\"required\":[\"elementsTotal\"]},\"then\":{\"properties\":{\"kind\":{\"const\":\"node\"}}}}]}B\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_parentIdB\v\n" +
 	"\t_recordIdB\x11\n" +
@@ -7541,7 +7640,8 @@ const file_common_planning_v1_models_proto_rawDesc = "" +
 	"\x06_titleB\t\n" +
 	"\a_statusB\r\n" +
 	"\v_statusNameB\x11\n" +
-	"\x0f_statusCategoryB\x17\n" +
+	"\x0f_statusCategoryB\x0e\n" +
+	"\f_statusColorB\x17\n" +
 	"\x15_baseDurationWorkdaysB\x1a\n" +
 	"\x18_plannedDurationWorkdaysB\x1a\n" +
 	"\x18_canEditTaskDependenciesB\x18\n" +
@@ -7602,7 +7702,7 @@ func file_common_planning_v1_models_proto_rawDescGZIP() []byte {
 	return file_common_planning_v1_models_proto_rawDescData
 }
 
-var file_common_planning_v1_models_proto_enumTypes = make([]protoimpl.EnumInfo, 24)
+var file_common_planning_v1_models_proto_enumTypes = make([]protoimpl.EnumInfo, 25)
 var file_common_planning_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 76)
 var file_common_planning_v1_models_proto_goTypes = []any{
 	(RecordPlanGeneratedDeliverable_StatusCategoryKind)(0),                                // 0: aster.planning.v1.RecordPlanGeneratedDeliverable.StatusCategoryKind
@@ -7628,223 +7728,225 @@ var file_common_planning_v1_models_proto_goTypes = []any{
 	(PlanTaskDependency_KindKind)(0),                                                      // 20: aster.planning.v1.PlanTaskDependency.KindKind
 	(RecordPlan_RowsItemValue_KindKind)(0),                                                // 21: aster.planning.v1.RecordPlan.RowsItemValue.KindKind
 	(RecordPlan_RowsItemValue_StatusCategoryKind)(0),                                      // 22: aster.planning.v1.RecordPlan.RowsItemValue.StatusCategoryKind
-	(RecordPlanCriticalEdge_KindKind)(0),                                                  // 23: aster.planning.v1.RecordPlanCriticalEdge.KindKind
-	(*PlanSettingsRevision)(nil),                                                          // 24: aster.planning.v1.PlanSettingsRevision
-	(*PlanActivityRevision)(nil),                                                          // 25: aster.planning.v1.PlanActivityRevision
-	(*ScheduleRevision)(nil),                                                              // 26: aster.planning.v1.ScheduleRevision
-	(*NodePersonalPlanRevision)(nil),                                                      // 27: aster.planning.v1.NodePersonalPlanRevision
-	(*RecordTaskNodeBindingRevision)(nil),                                                 // 28: aster.planning.v1.RecordTaskNodeBindingRevision
-	(*RecordPlanDraftRevision)(nil),                                                       // 29: aster.planning.v1.RecordPlanDraftRevision
-	(*PendingDateRuleRevision)(nil),                                                       // 30: aster.planning.v1.PendingDateRuleRevision
-	(*RecordPlanNodeSchedule)(nil),                                                        // 31: aster.planning.v1.RecordPlanNodeSchedule
-	(*RecordPlanMilestone)(nil),                                                           // 32: aster.planning.v1.RecordPlanMilestone
-	(*RecordPlanSettingsView)(nil),                                                        // 33: aster.planning.v1.RecordPlanSettingsView
-	(*RecordNodePersonalPlan)(nil),                                                        // 34: aster.planning.v1.RecordNodePersonalPlan
-	(*NodeScheduleProjection)(nil),                                                        // 35: aster.planning.v1.NodeScheduleProjection
-	(*RecordNodeDynamicPlan)(nil),                                                         // 36: aster.planning.v1.RecordNodeDynamicPlan
-	(*RecordNodeTasks)(nil),                                                               // 37: aster.planning.v1.RecordNodeTasks
-	(*RecordNodeTask)(nil),                                                                // 38: aster.planning.v1.RecordNodeTask
-	(*RecordTaskNodeBinding)(nil),                                                         // 39: aster.planning.v1.RecordTaskNodeBinding
-	(*SetRecordTaskNodeInput)(nil),                                                        // 40: aster.planning.v1.SetRecordTaskNodeInput
-	(*RecordPlanPlannedDurationChange)(nil),                                               // 41: aster.planning.v1.RecordPlanPlannedDurationChange
-	(*RecordPlanDraftDeliverables)(nil),                                                   // 42: aster.planning.v1.RecordPlanDraftDeliverables
-	(*RecordPlanDeliverableOptions)(nil),                                                  // 43: aster.planning.v1.RecordPlanDeliverableOptions
-	(*RecordPlanGeneratedDeliverable)(nil),                                                // 44: aster.planning.v1.RecordPlanGeneratedDeliverable
-	(*RecordPlanDraftEdit)(nil),                                                           // 45: aster.planning.v1.RecordPlanDraftEdit
-	(*RecordPlanDraft)(nil),                                                               // 46: aster.planning.v1.RecordPlanDraft
-	(*SaveRecordPlanDraftInput)(nil),                                                      // 47: aster.planning.v1.SaveRecordPlanDraftInput
-	(*RecordPlanDraftReviewInput)(nil),                                                    // 48: aster.planning.v1.RecordPlanDraftReviewInput
-	(*RecordPlanDraftPreview)(nil),                                                        // 49: aster.planning.v1.RecordPlanDraftPreview
-	(*RecordPlanDraftPublishResult)(nil),                                                  // 50: aster.planning.v1.RecordPlanDraftPublishResult
-	(*CreateRecordPlanBaselineInput)(nil),                                                 // 51: aster.planning.v1.CreateRecordPlanBaselineInput
-	(*RecordPlanBaselineSummary)(nil),                                                     // 52: aster.planning.v1.RecordPlanBaselineSummary
-	(*RecordPlanBaselineList)(nil),                                                        // 53: aster.planning.v1.RecordPlanBaselineList
-	(*RecordPlanBaselineRow)(nil),                                                         // 54: aster.planning.v1.RecordPlanBaselineRow
-	(*RecordPlanBaseline)(nil),                                                            // 55: aster.planning.v1.RecordPlanBaseline
-	(*CompareRecordPlanBaselinesInput)(nil),                                               // 56: aster.planning.v1.CompareRecordPlanBaselinesInput
-	(*RecordPlanBaselineCompareRow)(nil),                                                  // 57: aster.planning.v1.RecordPlanBaselineCompareRow
-	(*RecordPlanBaselineCompareSummary)(nil),                                              // 58: aster.planning.v1.RecordPlanBaselineCompareSummary
-	(*RecordPlanBaselineCompareResult)(nil),                                               // 59: aster.planning.v1.RecordPlanBaselineCompareResult
-	(*RecordPlanSchedulePreview)(nil),                                                     // 60: aster.planning.v1.RecordPlanSchedulePreview
-	(*RecordPlanScheduleItem)(nil),                                                        // 61: aster.planning.v1.RecordPlanScheduleItem
-	(*RecordPlanScheduleApplyResult)(nil),                                                 // 62: aster.planning.v1.RecordPlanScheduleApplyResult
-	(*RecordPlanDateRule)(nil),                                                            // 63: aster.planning.v1.RecordPlanDateRule
-	(*CrossProjectPlanEndpoint)(nil),                                                      // 64: aster.planning.v1.CrossProjectPlanEndpoint
-	(*CrossProjectPlanDependency)(nil),                                                    // 65: aster.planning.v1.CrossProjectPlanDependency
-	(*UpdateCrossProjectPlanDependencyInput)(nil),                                         // 66: aster.planning.v1.UpdateCrossProjectPlanDependencyInput
-	(*CrossProjectPlanDateRule)(nil),                                                      // 67: aster.planning.v1.CrossProjectPlanDateRule
-	(*UpdateCrossProjectPlanDateRuleInput)(nil),                                           // 68: aster.planning.v1.UpdateCrossProjectPlanDateRuleInput
-	(*CrossProjectPlanReference)(nil),                                                     // 69: aster.planning.v1.CrossProjectPlanReference
-	(*ApplyRecordPlanCrossProjectDateRulePresetsInput)(nil),                               // 70: aster.planning.v1.ApplyRecordPlanCrossProjectDateRulePresetsInput
-	(*RecordPlanCrossProjectDateRulePresetBinding)(nil),                                   // 71: aster.planning.v1.RecordPlanCrossProjectDateRulePresetBinding
-	(*RecordPlanCrossProjectDateRulePresetsResult)(nil),                                   // 72: aster.planning.v1.RecordPlanCrossProjectDateRulePresetsResult
-	(*PlanActivityDependency)(nil),                                                        // 73: aster.planning.v1.PlanActivityDependency
-	(*PlanTaskDependency)(nil),                                                            // 74: aster.planning.v1.PlanTaskDependency
-	(*RecordPlan)(nil),                                                                    // 75: aster.planning.v1.RecordPlan
-	(*RecordPlanCriticalEdge)(nil),                                                        // 76: aster.planning.v1.RecordPlanCriticalEdge
-	(*RecordPlanCriticalPath)(nil),                                                        // 77: aster.planning.v1.RecordPlanCriticalPath
-	(*Record)(nil),                                                                        // 78: aster.planning.v1.Record
-	(*SetRecordTaskNodeInput_NodeIdValue)(nil),                                            // 79: aster.planning.v1.SetRecordTaskNodeInput.NodeIdValue
-	(*RecordPlanDraftDeliverables_LinksItemValue)(nil),                                    // 80: aster.planning.v1.RecordPlanDraftDeliverables.LinksItemValue
-	(*RecordPlanDraftDeliverables_LinksItemValue_Fields2Value)(nil),                       // 81: aster.planning.v1.RecordPlanDraftDeliverables.LinksItemValue.Fields2Value
-	(*RecordPlanDeliverableOptions_FieldsItemValue)(nil),                                  // 82: aster.planning.v1.RecordPlanDeliverableOptions.FieldsItemValue
-	(*RecordPlanDeliverableOptions_RelationsItemValue)(nil),                               // 83: aster.planning.v1.RecordPlanDeliverableOptions.RelationsItemValue
-	(*RecordPlanDeliverableOptions_FieldsItemValue_Fields2Value)(nil),                     // 84: aster.planning.v1.RecordPlanDeliverableOptions.FieldsItemValue.Fields2Value
-	(*RecordPlanDeliverableOptions_RelationsItemValue_Fields2Value)(nil),                  // 85: aster.planning.v1.RecordPlanDeliverableOptions.RelationsItemValue.Fields2Value
-	(*RecordPlanDeliverableOptions_RelationsItemValue_Fields2Value_TargetsItemValue)(nil), // 86: aster.planning.v1.RecordPlanDeliverableOptions.RelationsItemValue.Fields2Value.TargetsItemValue
-	(*RecordPlanGeneratedDeliverable_ConclusionValue)(nil),                                // 87: aster.planning.v1.RecordPlanGeneratedDeliverable.ConclusionValue
-	(*RecordPlanDraftEdit_DatesValue)(nil),                                                // 88: aster.planning.v1.RecordPlanDraftEdit.DatesValue
-	(*RecordPlanDraftEdit_EstimateValue)(nil),                                             // 89: aster.planning.v1.RecordPlanDraftEdit.EstimateValue
-	(*RecordPlanDraftEdit_RevertItemValue)(nil),                                           // 90: aster.planning.v1.RecordPlanDraftEdit.RevertItemValue
-	nil, // 91: aster.planning.v1.RecordPlanDraft.DeliverableTargetTitlesEntry
-	(*RecordPlanDraftPreview_Fields2Value)(nil),                  // 92: aster.planning.v1.RecordPlanDraftPreview.Fields2Value
-	(*RecordPlanDraftPreview_Fields2Value_ChangesItemValue)(nil), // 93: aster.planning.v1.RecordPlanDraftPreview.Fields2Value.ChangesItemValue
-	(*RecordPlanDraftPublishResult_Fields2Value)(nil),            // 94: aster.planning.v1.RecordPlanDraftPublishResult.Fields2Value
-	(*RecordPlanBaseline_Fields2Value)(nil),                      // 95: aster.planning.v1.RecordPlanBaseline.Fields2Value
-	(*CompareRecordPlanBaselinesInput_RowKindsItemValue)(nil),    // 96: aster.planning.v1.CompareRecordPlanBaselinesInput.RowKindsItemValue
-	(*RecordPlan_PendingCrossProjectDateRulesValue)(nil),         // 97: aster.planning.v1.RecordPlan.PendingCrossProjectDateRulesValue
-	(*RecordPlan_RowsItemValue)(nil),                             // 98: aster.planning.v1.RecordPlan.RowsItemValue
-	(*Record_Fields2Value)(nil),                                  // 99: aster.planning.v1.Record.Fields2Value
-	(*v1.Schedule)(nil),                                          // 100: aster.common.v1.Schedule
-	(*v1.NodeScheduleMode)(nil),                                  // 101: aster.common.v1.NodeScheduleMode
-	(*v1.Id)(nil),                                                // 102: aster.common.v1.Id
-	(*v1.Values)(nil),                                            // 103: aster.common.v1.Values
-	(*v1.PlanActivityId)(nil),                                    // 104: aster.common.v1.PlanActivityId
-	(*v1.PlanRuleDateEndpoint)(nil),                              // 105: aster.common.v1.PlanRuleDateEndpoint
-	(*v1.ProjectCrossProjectDateRulePreset)(nil),                 // 106: aster.common.v1.ProjectCrossProjectDateRulePreset
-	(*v1.RecordFields)(nil),                                      // 107: aster.common.v1.RecordFields
-	(structpb.NullValue)(0),                                      // 108: google.protobuf.NullValue
-	(*v1.ProjectPlanDeliverableRelation)(nil),                    // 109: aster.common.v1.ProjectPlanDeliverableRelation
-	(*v1.WorkItemId)(nil),                                        // 110: aster.common.v1.WorkItemId
-	(*v1.Field)(nil),                                             // 111: aster.common.v1.Field
-	(*v1.FieldValue)(nil),                                        // 112: aster.common.v1.FieldValue
-	(*v1.RecordPlanRowCriticalPath)(nil),                         // 113: aster.common.v1.RecordPlanRowCriticalPath
+	(RecordPlan_RowsItemValue_StatusColorKind)(0),                                         // 23: aster.planning.v1.RecordPlan.RowsItemValue.StatusColorKind
+	(RecordPlanCriticalEdge_KindKind)(0),                                                  // 24: aster.planning.v1.RecordPlanCriticalEdge.KindKind
+	(*PlanSettingsRevision)(nil),                                                          // 25: aster.planning.v1.PlanSettingsRevision
+	(*PlanActivityRevision)(nil),                                                          // 26: aster.planning.v1.PlanActivityRevision
+	(*ScheduleRevision)(nil),                                                              // 27: aster.planning.v1.ScheduleRevision
+	(*NodePersonalPlanRevision)(nil),                                                      // 28: aster.planning.v1.NodePersonalPlanRevision
+	(*RecordTaskNodeBindingRevision)(nil),                                                 // 29: aster.planning.v1.RecordTaskNodeBindingRevision
+	(*RecordPlanDraftRevision)(nil),                                                       // 30: aster.planning.v1.RecordPlanDraftRevision
+	(*PendingDateRuleRevision)(nil),                                                       // 31: aster.planning.v1.PendingDateRuleRevision
+	(*RecordPlanNodeSchedule)(nil),                                                        // 32: aster.planning.v1.RecordPlanNodeSchedule
+	(*RecordPlanMilestone)(nil),                                                           // 33: aster.planning.v1.RecordPlanMilestone
+	(*RecordPlanSettingsView)(nil),                                                        // 34: aster.planning.v1.RecordPlanSettingsView
+	(*RecordNodePersonalPlan)(nil),                                                        // 35: aster.planning.v1.RecordNodePersonalPlan
+	(*NodeScheduleProjection)(nil),                                                        // 36: aster.planning.v1.NodeScheduleProjection
+	(*RecordNodeDynamicPlan)(nil),                                                         // 37: aster.planning.v1.RecordNodeDynamicPlan
+	(*RecordNodeTasks)(nil),                                                               // 38: aster.planning.v1.RecordNodeTasks
+	(*RecordNodeTask)(nil),                                                                // 39: aster.planning.v1.RecordNodeTask
+	(*RecordTaskNodeBinding)(nil),                                                         // 40: aster.planning.v1.RecordTaskNodeBinding
+	(*SetRecordTaskNodeInput)(nil),                                                        // 41: aster.planning.v1.SetRecordTaskNodeInput
+	(*RecordPlanPlannedDurationChange)(nil),                                               // 42: aster.planning.v1.RecordPlanPlannedDurationChange
+	(*RecordPlanDraftDeliverables)(nil),                                                   // 43: aster.planning.v1.RecordPlanDraftDeliverables
+	(*RecordPlanDeliverableOptions)(nil),                                                  // 44: aster.planning.v1.RecordPlanDeliverableOptions
+	(*RecordPlanGeneratedDeliverable)(nil),                                                // 45: aster.planning.v1.RecordPlanGeneratedDeliverable
+	(*RecordPlanDraftEdit)(nil),                                                           // 46: aster.planning.v1.RecordPlanDraftEdit
+	(*RecordPlanDraft)(nil),                                                               // 47: aster.planning.v1.RecordPlanDraft
+	(*SaveRecordPlanDraftInput)(nil),                                                      // 48: aster.planning.v1.SaveRecordPlanDraftInput
+	(*RecordPlanDraftReviewInput)(nil),                                                    // 49: aster.planning.v1.RecordPlanDraftReviewInput
+	(*RecordPlanDraftPreview)(nil),                                                        // 50: aster.planning.v1.RecordPlanDraftPreview
+	(*RecordPlanDraftPublishResult)(nil),                                                  // 51: aster.planning.v1.RecordPlanDraftPublishResult
+	(*CreateRecordPlanBaselineInput)(nil),                                                 // 52: aster.planning.v1.CreateRecordPlanBaselineInput
+	(*RecordPlanBaselineSummary)(nil),                                                     // 53: aster.planning.v1.RecordPlanBaselineSummary
+	(*RecordPlanBaselineList)(nil),                                                        // 54: aster.planning.v1.RecordPlanBaselineList
+	(*RecordPlanBaselineRow)(nil),                                                         // 55: aster.planning.v1.RecordPlanBaselineRow
+	(*RecordPlanBaseline)(nil),                                                            // 56: aster.planning.v1.RecordPlanBaseline
+	(*CompareRecordPlanBaselinesInput)(nil),                                               // 57: aster.planning.v1.CompareRecordPlanBaselinesInput
+	(*RecordPlanBaselineCompareRow)(nil),                                                  // 58: aster.planning.v1.RecordPlanBaselineCompareRow
+	(*RecordPlanBaselineCompareSummary)(nil),                                              // 59: aster.planning.v1.RecordPlanBaselineCompareSummary
+	(*RecordPlanBaselineCompareResult)(nil),                                               // 60: aster.planning.v1.RecordPlanBaselineCompareResult
+	(*RecordPlanSchedulePreview)(nil),                                                     // 61: aster.planning.v1.RecordPlanSchedulePreview
+	(*RecordPlanScheduleItem)(nil),                                                        // 62: aster.planning.v1.RecordPlanScheduleItem
+	(*RecordPlanScheduleApplyResult)(nil),                                                 // 63: aster.planning.v1.RecordPlanScheduleApplyResult
+	(*RecordPlanDateRule)(nil),                                                            // 64: aster.planning.v1.RecordPlanDateRule
+	(*CrossProjectPlanEndpoint)(nil),                                                      // 65: aster.planning.v1.CrossProjectPlanEndpoint
+	(*CrossProjectPlanDependency)(nil),                                                    // 66: aster.planning.v1.CrossProjectPlanDependency
+	(*UpdateCrossProjectPlanDependencyInput)(nil),                                         // 67: aster.planning.v1.UpdateCrossProjectPlanDependencyInput
+	(*CrossProjectPlanDateRule)(nil),                                                      // 68: aster.planning.v1.CrossProjectPlanDateRule
+	(*UpdateCrossProjectPlanDateRuleInput)(nil),                                           // 69: aster.planning.v1.UpdateCrossProjectPlanDateRuleInput
+	(*CrossProjectPlanReference)(nil),                                                     // 70: aster.planning.v1.CrossProjectPlanReference
+	(*ApplyRecordPlanCrossProjectDateRulePresetsInput)(nil),                               // 71: aster.planning.v1.ApplyRecordPlanCrossProjectDateRulePresetsInput
+	(*RecordPlanCrossProjectDateRulePresetBinding)(nil),                                   // 72: aster.planning.v1.RecordPlanCrossProjectDateRulePresetBinding
+	(*RecordPlanCrossProjectDateRulePresetsResult)(nil),                                   // 73: aster.planning.v1.RecordPlanCrossProjectDateRulePresetsResult
+	(*PlanActivityDependency)(nil),                                                        // 74: aster.planning.v1.PlanActivityDependency
+	(*PlanTaskDependency)(nil),                                                            // 75: aster.planning.v1.PlanTaskDependency
+	(*RecordPlan)(nil),                                                                    // 76: aster.planning.v1.RecordPlan
+	(*RecordPlanCriticalEdge)(nil),                                                        // 77: aster.planning.v1.RecordPlanCriticalEdge
+	(*RecordPlanCriticalPath)(nil),                                                        // 78: aster.planning.v1.RecordPlanCriticalPath
+	(*Record)(nil),                                                                        // 79: aster.planning.v1.Record
+	(*SetRecordTaskNodeInput_NodeIdValue)(nil),                                            // 80: aster.planning.v1.SetRecordTaskNodeInput.NodeIdValue
+	(*RecordPlanDraftDeliverables_LinksItemValue)(nil),                                    // 81: aster.planning.v1.RecordPlanDraftDeliverables.LinksItemValue
+	(*RecordPlanDraftDeliverables_LinksItemValue_Fields2Value)(nil),                       // 82: aster.planning.v1.RecordPlanDraftDeliverables.LinksItemValue.Fields2Value
+	(*RecordPlanDeliverableOptions_FieldsItemValue)(nil),                                  // 83: aster.planning.v1.RecordPlanDeliverableOptions.FieldsItemValue
+	(*RecordPlanDeliverableOptions_RelationsItemValue)(nil),                               // 84: aster.planning.v1.RecordPlanDeliverableOptions.RelationsItemValue
+	(*RecordPlanDeliverableOptions_FieldsItemValue_Fields2Value)(nil),                     // 85: aster.planning.v1.RecordPlanDeliverableOptions.FieldsItemValue.Fields2Value
+	(*RecordPlanDeliverableOptions_RelationsItemValue_Fields2Value)(nil),                  // 86: aster.planning.v1.RecordPlanDeliverableOptions.RelationsItemValue.Fields2Value
+	(*RecordPlanDeliverableOptions_RelationsItemValue_Fields2Value_TargetsItemValue)(nil), // 87: aster.planning.v1.RecordPlanDeliverableOptions.RelationsItemValue.Fields2Value.TargetsItemValue
+	(*RecordPlanGeneratedDeliverable_ConclusionValue)(nil),                                // 88: aster.planning.v1.RecordPlanGeneratedDeliverable.ConclusionValue
+	(*RecordPlanDraftEdit_DatesValue)(nil),                                                // 89: aster.planning.v1.RecordPlanDraftEdit.DatesValue
+	(*RecordPlanDraftEdit_EstimateValue)(nil),                                             // 90: aster.planning.v1.RecordPlanDraftEdit.EstimateValue
+	(*RecordPlanDraftEdit_RevertItemValue)(nil),                                           // 91: aster.planning.v1.RecordPlanDraftEdit.RevertItemValue
+	nil, // 92: aster.planning.v1.RecordPlanDraft.DeliverableTargetTitlesEntry
+	(*RecordPlanDraftPreview_Fields2Value)(nil),                  // 93: aster.planning.v1.RecordPlanDraftPreview.Fields2Value
+	(*RecordPlanDraftPreview_Fields2Value_ChangesItemValue)(nil), // 94: aster.planning.v1.RecordPlanDraftPreview.Fields2Value.ChangesItemValue
+	(*RecordPlanDraftPublishResult_Fields2Value)(nil),            // 95: aster.planning.v1.RecordPlanDraftPublishResult.Fields2Value
+	(*RecordPlanBaseline_Fields2Value)(nil),                      // 96: aster.planning.v1.RecordPlanBaseline.Fields2Value
+	(*CompareRecordPlanBaselinesInput_RowKindsItemValue)(nil),    // 97: aster.planning.v1.CompareRecordPlanBaselinesInput.RowKindsItemValue
+	(*RecordPlan_PendingCrossProjectDateRulesValue)(nil),         // 98: aster.planning.v1.RecordPlan.PendingCrossProjectDateRulesValue
+	(*RecordPlan_RowsItemValue)(nil),                             // 99: aster.planning.v1.RecordPlan.RowsItemValue
+	(*Record_Fields2Value)(nil),                                  // 100: aster.planning.v1.Record.Fields2Value
+	(*v1.Schedule)(nil),                                          // 101: aster.common.v1.Schedule
+	(*v1.NodeScheduleMode)(nil),                                  // 102: aster.common.v1.NodeScheduleMode
+	(*v1.Id)(nil),                                                // 103: aster.common.v1.Id
+	(*v1.Values)(nil),                                            // 104: aster.common.v1.Values
+	(*v1.PlanActivityId)(nil),                                    // 105: aster.common.v1.PlanActivityId
+	(*v1.PlanRuleDateEndpoint)(nil),                              // 106: aster.common.v1.PlanRuleDateEndpoint
+	(*v1.ProjectCrossProjectDateRulePreset)(nil),                 // 107: aster.common.v1.ProjectCrossProjectDateRulePreset
+	(*v1.RecordFields)(nil),                                      // 108: aster.common.v1.RecordFields
+	(structpb.NullValue)(0),                                      // 109: google.protobuf.NullValue
+	(*v1.ProjectPlanDeliverableRelation)(nil),                    // 110: aster.common.v1.ProjectPlanDeliverableRelation
+	(*v1.WorkItemId)(nil),                                        // 111: aster.common.v1.WorkItemId
+	(*v1.Field)(nil),                                             // 112: aster.common.v1.Field
+	(*v1.FieldValue)(nil),                                        // 113: aster.common.v1.FieldValue
+	(*v1.RecordPlanRowCriticalPath)(nil),                         // 114: aster.common.v1.RecordPlanRowCriticalPath
 }
 var file_common_planning_v1_models_proto_depIdxs = []int32{
-	100, // 0: aster.planning.v1.RecordPlanNodeSchedule.schedule:type_name -> aster.common.v1.Schedule
-	31,  // 1: aster.planning.v1.RecordPlanSettingsView.nodeSchedules:type_name -> aster.planning.v1.RecordPlanNodeSchedule
-	32,  // 2: aster.planning.v1.RecordPlanSettingsView.milestones:type_name -> aster.planning.v1.RecordPlanMilestone
-	101, // 3: aster.planning.v1.RecordNodePersonalPlan.mode:type_name -> aster.common.v1.NodeScheduleMode
-	101, // 4: aster.planning.v1.RecordNodePersonalPlan.configuredMode:type_name -> aster.common.v1.NodeScheduleMode
-	35,  // 5: aster.planning.v1.RecordNodePersonalPlan.summary:type_name -> aster.planning.v1.NodeScheduleProjection
-	35,  // 6: aster.planning.v1.RecordNodePersonalPlan.ownSchedule:type_name -> aster.planning.v1.NodeScheduleProjection
-	36,  // 7: aster.planning.v1.RecordNodePersonalPlan.dynamic:type_name -> aster.planning.v1.RecordNodeDynamicPlan
-	38,  // 8: aster.planning.v1.RecordNodeTasks.items:type_name -> aster.planning.v1.RecordNodeTask
-	102, // 9: aster.planning.v1.RecordNodeTask.assigneeIds:type_name -> aster.common.v1.Id
-	100, // 10: aster.planning.v1.RecordNodeTask.schedule:type_name -> aster.common.v1.Schedule
-	79,  // 11: aster.planning.v1.SetRecordTaskNodeInput.nodeId:type_name -> aster.planning.v1.SetRecordTaskNodeInput.NodeIdValue
-	103, // 12: aster.planning.v1.RecordPlanDraftDeliverables.fields:type_name -> aster.common.v1.Values
-	80,  // 13: aster.planning.v1.RecordPlanDraftDeliverables.links:type_name -> aster.planning.v1.RecordPlanDraftDeliverables.LinksItemValue
-	82,  // 14: aster.planning.v1.RecordPlanDeliverableOptions.fields:type_name -> aster.planning.v1.RecordPlanDeliverableOptions.FieldsItemValue
-	83,  // 15: aster.planning.v1.RecordPlanDeliverableOptions.relations:type_name -> aster.planning.v1.RecordPlanDeliverableOptions.RelationsItemValue
+	101, // 0: aster.planning.v1.RecordPlanNodeSchedule.schedule:type_name -> aster.common.v1.Schedule
+	32,  // 1: aster.planning.v1.RecordPlanSettingsView.nodeSchedules:type_name -> aster.planning.v1.RecordPlanNodeSchedule
+	33,  // 2: aster.planning.v1.RecordPlanSettingsView.milestones:type_name -> aster.planning.v1.RecordPlanMilestone
+	102, // 3: aster.planning.v1.RecordNodePersonalPlan.mode:type_name -> aster.common.v1.NodeScheduleMode
+	102, // 4: aster.planning.v1.RecordNodePersonalPlan.configuredMode:type_name -> aster.common.v1.NodeScheduleMode
+	36,  // 5: aster.planning.v1.RecordNodePersonalPlan.summary:type_name -> aster.planning.v1.NodeScheduleProjection
+	36,  // 6: aster.planning.v1.RecordNodePersonalPlan.ownSchedule:type_name -> aster.planning.v1.NodeScheduleProjection
+	37,  // 7: aster.planning.v1.RecordNodePersonalPlan.dynamic:type_name -> aster.planning.v1.RecordNodeDynamicPlan
+	39,  // 8: aster.planning.v1.RecordNodeTasks.items:type_name -> aster.planning.v1.RecordNodeTask
+	103, // 9: aster.planning.v1.RecordNodeTask.assigneeIds:type_name -> aster.common.v1.Id
+	101, // 10: aster.planning.v1.RecordNodeTask.schedule:type_name -> aster.common.v1.Schedule
+	80,  // 11: aster.planning.v1.SetRecordTaskNodeInput.nodeId:type_name -> aster.planning.v1.SetRecordTaskNodeInput.NodeIdValue
+	104, // 12: aster.planning.v1.RecordPlanDraftDeliverables.fields:type_name -> aster.common.v1.Values
+	81,  // 13: aster.planning.v1.RecordPlanDraftDeliverables.links:type_name -> aster.planning.v1.RecordPlanDraftDeliverables.LinksItemValue
+	83,  // 14: aster.planning.v1.RecordPlanDeliverableOptions.fields:type_name -> aster.planning.v1.RecordPlanDeliverableOptions.FieldsItemValue
+	84,  // 15: aster.planning.v1.RecordPlanDeliverableOptions.relations:type_name -> aster.planning.v1.RecordPlanDeliverableOptions.RelationsItemValue
 	0,   // 16: aster.planning.v1.RecordPlanGeneratedDeliverable.statusCategory:type_name -> aster.planning.v1.RecordPlanGeneratedDeliverable.StatusCategoryKind
 	1,   // 17: aster.planning.v1.RecordPlanGeneratedDeliverable.requireConclusion:type_name -> aster.planning.v1.RecordPlanGeneratedDeliverable.RequireConclusionKind
 	2,   // 18: aster.planning.v1.RecordPlanGeneratedDeliverable.gateState:type_name -> aster.planning.v1.RecordPlanGeneratedDeliverable.GateStateKind
-	87,  // 19: aster.planning.v1.RecordPlanGeneratedDeliverable.conclusion:type_name -> aster.planning.v1.RecordPlanGeneratedDeliverable.ConclusionValue
-	88,  // 20: aster.planning.v1.RecordPlanDraftEdit.dates:type_name -> aster.planning.v1.RecordPlanDraftEdit.DatesValue
-	89,  // 21: aster.planning.v1.RecordPlanDraftEdit.estimate:type_name -> aster.planning.v1.RecordPlanDraftEdit.EstimateValue
-	41,  // 22: aster.planning.v1.RecordPlanDraftEdit.plannedDuration:type_name -> aster.planning.v1.RecordPlanPlannedDurationChange
-	102, // 23: aster.planning.v1.RecordPlanDraftEdit.assignees:type_name -> aster.common.v1.Id
-	73,  // 24: aster.planning.v1.RecordPlanDraftEdit.dependencies:type_name -> aster.planning.v1.PlanActivityDependency
-	42,  // 25: aster.planning.v1.RecordPlanDraftEdit.deliverables:type_name -> aster.planning.v1.RecordPlanDraftDeliverables
-	90,  // 26: aster.planning.v1.RecordPlanDraftEdit.revert:type_name -> aster.planning.v1.RecordPlanDraftEdit.RevertItemValue
-	91,  // 27: aster.planning.v1.RecordPlanDraft.deliverableTargetTitles:type_name -> aster.planning.v1.RecordPlanDraft.DeliverableTargetTitlesEntry
-	45,  // 28: aster.planning.v1.RecordPlanDraft.changes:type_name -> aster.planning.v1.RecordPlanDraftEdit
-	45,  // 29: aster.planning.v1.SaveRecordPlanDraftInput.changes:type_name -> aster.planning.v1.RecordPlanDraftEdit
+	88,  // 19: aster.planning.v1.RecordPlanGeneratedDeliverable.conclusion:type_name -> aster.planning.v1.RecordPlanGeneratedDeliverable.ConclusionValue
+	89,  // 20: aster.planning.v1.RecordPlanDraftEdit.dates:type_name -> aster.planning.v1.RecordPlanDraftEdit.DatesValue
+	90,  // 21: aster.planning.v1.RecordPlanDraftEdit.estimate:type_name -> aster.planning.v1.RecordPlanDraftEdit.EstimateValue
+	42,  // 22: aster.planning.v1.RecordPlanDraftEdit.plannedDuration:type_name -> aster.planning.v1.RecordPlanPlannedDurationChange
+	103, // 23: aster.planning.v1.RecordPlanDraftEdit.assignees:type_name -> aster.common.v1.Id
+	74,  // 24: aster.planning.v1.RecordPlanDraftEdit.dependencies:type_name -> aster.planning.v1.PlanActivityDependency
+	43,  // 25: aster.planning.v1.RecordPlanDraftEdit.deliverables:type_name -> aster.planning.v1.RecordPlanDraftDeliverables
+	91,  // 26: aster.planning.v1.RecordPlanDraftEdit.revert:type_name -> aster.planning.v1.RecordPlanDraftEdit.RevertItemValue
+	92,  // 27: aster.planning.v1.RecordPlanDraft.deliverableTargetTitles:type_name -> aster.planning.v1.RecordPlanDraft.DeliverableTargetTitlesEntry
+	46,  // 28: aster.planning.v1.RecordPlanDraft.changes:type_name -> aster.planning.v1.RecordPlanDraftEdit
+	46,  // 29: aster.planning.v1.SaveRecordPlanDraftInput.changes:type_name -> aster.planning.v1.RecordPlanDraftEdit
 	5,   // 30: aster.planning.v1.RecordPlanDraftReviewInput.direction:type_name -> aster.planning.v1.RecordPlanDraftReviewInput.DirectionKind
-	60,  // 31: aster.planning.v1.RecordPlanDraftPreview.recordPlanSchedulePreview:type_name -> aster.planning.v1.RecordPlanSchedulePreview
-	92,  // 32: aster.planning.v1.RecordPlanDraftPreview.fields2:type_name -> aster.planning.v1.RecordPlanDraftPreview.Fields2Value
-	62,  // 33: aster.planning.v1.RecordPlanDraftPublishResult.recordPlanScheduleApplyResult:type_name -> aster.planning.v1.RecordPlanScheduleApplyResult
-	94,  // 34: aster.planning.v1.RecordPlanDraftPublishResult.fields2:type_name -> aster.planning.v1.RecordPlanDraftPublishResult.Fields2Value
-	52,  // 35: aster.planning.v1.RecordPlanBaselineList.items:type_name -> aster.planning.v1.RecordPlanBaselineSummary
+	61,  // 31: aster.planning.v1.RecordPlanDraftPreview.recordPlanSchedulePreview:type_name -> aster.planning.v1.RecordPlanSchedulePreview
+	93,  // 32: aster.planning.v1.RecordPlanDraftPreview.fields2:type_name -> aster.planning.v1.RecordPlanDraftPreview.Fields2Value
+	63,  // 33: aster.planning.v1.RecordPlanDraftPublishResult.recordPlanScheduleApplyResult:type_name -> aster.planning.v1.RecordPlanScheduleApplyResult
+	95,  // 34: aster.planning.v1.RecordPlanDraftPublishResult.fields2:type_name -> aster.planning.v1.RecordPlanDraftPublishResult.Fields2Value
+	53,  // 35: aster.planning.v1.RecordPlanBaselineList.items:type_name -> aster.planning.v1.RecordPlanBaselineSummary
 	6,   // 36: aster.planning.v1.RecordPlanBaselineRow.kind:type_name -> aster.planning.v1.RecordPlanBaselineRow.KindKind
-	100, // 37: aster.planning.v1.RecordPlanBaselineRow.schedule:type_name -> aster.common.v1.Schedule
-	102, // 38: aster.planning.v1.RecordPlanBaselineRow.assigneeIds:type_name -> aster.common.v1.Id
-	74,  // 39: aster.planning.v1.RecordPlanBaselineRow.taskDependencies:type_name -> aster.planning.v1.PlanTaskDependency
-	73,  // 40: aster.planning.v1.RecordPlanBaselineRow.activityDependencies:type_name -> aster.planning.v1.PlanActivityDependency
-	52,  // 41: aster.planning.v1.RecordPlanBaseline.recordPlanBaselineSummary:type_name -> aster.planning.v1.RecordPlanBaselineSummary
-	95,  // 42: aster.planning.v1.RecordPlanBaseline.fields2:type_name -> aster.planning.v1.RecordPlanBaseline.Fields2Value
-	96,  // 43: aster.planning.v1.CompareRecordPlanBaselinesInput.rowKinds:type_name -> aster.planning.v1.CompareRecordPlanBaselinesInput.RowKindsItemValue
+	101, // 37: aster.planning.v1.RecordPlanBaselineRow.schedule:type_name -> aster.common.v1.Schedule
+	103, // 38: aster.planning.v1.RecordPlanBaselineRow.assigneeIds:type_name -> aster.common.v1.Id
+	75,  // 39: aster.planning.v1.RecordPlanBaselineRow.taskDependencies:type_name -> aster.planning.v1.PlanTaskDependency
+	74,  // 40: aster.planning.v1.RecordPlanBaselineRow.activityDependencies:type_name -> aster.planning.v1.PlanActivityDependency
+	53,  // 41: aster.planning.v1.RecordPlanBaseline.recordPlanBaselineSummary:type_name -> aster.planning.v1.RecordPlanBaselineSummary
+	96,  // 42: aster.planning.v1.RecordPlanBaseline.fields2:type_name -> aster.planning.v1.RecordPlanBaseline.Fields2Value
+	97,  // 43: aster.planning.v1.CompareRecordPlanBaselinesInput.rowKinds:type_name -> aster.planning.v1.CompareRecordPlanBaselinesInput.RowKindsItemValue
 	8,   // 44: aster.planning.v1.RecordPlanBaselineCompareRow.kind:type_name -> aster.planning.v1.RecordPlanBaselineCompareRow.KindKind
 	9,   // 45: aster.planning.v1.RecordPlanBaselineCompareRow.status:type_name -> aster.planning.v1.RecordPlanBaselineCompareRow.StatusKind
-	100, // 46: aster.planning.v1.RecordPlanBaselineCompareRow.baseSchedule:type_name -> aster.common.v1.Schedule
-	100, // 47: aster.planning.v1.RecordPlanBaselineCompareRow.targetSchedule:type_name -> aster.common.v1.Schedule
-	102, // 48: aster.planning.v1.RecordPlanBaselineCompareRow.baseAssigneeIds:type_name -> aster.common.v1.Id
-	102, // 49: aster.planning.v1.RecordPlanBaselineCompareRow.targetAssigneeIds:type_name -> aster.common.v1.Id
-	52,  // 50: aster.planning.v1.RecordPlanBaselineCompareResult.baseBaseline:type_name -> aster.planning.v1.RecordPlanBaselineSummary
-	52,  // 51: aster.planning.v1.RecordPlanBaselineCompareResult.targetBaseline:type_name -> aster.planning.v1.RecordPlanBaselineSummary
-	58,  // 52: aster.planning.v1.RecordPlanBaselineCompareResult.summary:type_name -> aster.planning.v1.RecordPlanBaselineCompareSummary
-	57,  // 53: aster.planning.v1.RecordPlanBaselineCompareResult.rows:type_name -> aster.planning.v1.RecordPlanBaselineCompareRow
-	61,  // 54: aster.planning.v1.RecordPlanSchedulePreview.items:type_name -> aster.planning.v1.RecordPlanScheduleItem
+	101, // 46: aster.planning.v1.RecordPlanBaselineCompareRow.baseSchedule:type_name -> aster.common.v1.Schedule
+	101, // 47: aster.planning.v1.RecordPlanBaselineCompareRow.targetSchedule:type_name -> aster.common.v1.Schedule
+	103, // 48: aster.planning.v1.RecordPlanBaselineCompareRow.baseAssigneeIds:type_name -> aster.common.v1.Id
+	103, // 49: aster.planning.v1.RecordPlanBaselineCompareRow.targetAssigneeIds:type_name -> aster.common.v1.Id
+	53,  // 50: aster.planning.v1.RecordPlanBaselineCompareResult.baseBaseline:type_name -> aster.planning.v1.RecordPlanBaselineSummary
+	53,  // 51: aster.planning.v1.RecordPlanBaselineCompareResult.targetBaseline:type_name -> aster.planning.v1.RecordPlanBaselineSummary
+	59,  // 52: aster.planning.v1.RecordPlanBaselineCompareResult.summary:type_name -> aster.planning.v1.RecordPlanBaselineCompareSummary
+	58,  // 53: aster.planning.v1.RecordPlanBaselineCompareResult.rows:type_name -> aster.planning.v1.RecordPlanBaselineCompareRow
+	62,  // 54: aster.planning.v1.RecordPlanSchedulePreview.items:type_name -> aster.planning.v1.RecordPlanScheduleItem
 	10,  // 55: aster.planning.v1.RecordPlanScheduleItem.kind:type_name -> aster.planning.v1.RecordPlanScheduleItem.KindKind
-	100, // 56: aster.planning.v1.RecordPlanScheduleItem.current:type_name -> aster.common.v1.Schedule
-	100, // 57: aster.planning.v1.RecordPlanScheduleItem.schedule:type_name -> aster.common.v1.Schedule
+	101, // 56: aster.planning.v1.RecordPlanScheduleItem.current:type_name -> aster.common.v1.Schedule
+	101, // 57: aster.planning.v1.RecordPlanScheduleItem.schedule:type_name -> aster.common.v1.Schedule
 	11,  // 58: aster.planning.v1.RecordPlanScheduleItem.milestonePhase:type_name -> aster.planning.v1.RecordPlanScheduleItem.MilestonePhaseKind
 	12,  // 59: aster.planning.v1.RecordPlanScheduleItem.reason:type_name -> aster.planning.v1.RecordPlanScheduleItem.ReasonKind
-	104, // 60: aster.planning.v1.RecordPlanScheduleItem.relatedRowIds:type_name -> aster.common.v1.PlanActivityId
-	105, // 61: aster.planning.v1.RecordPlanDateRule.sourceDate:type_name -> aster.common.v1.PlanRuleDateEndpoint
-	105, // 62: aster.planning.v1.RecordPlanDateRule.targetDate:type_name -> aster.common.v1.PlanRuleDateEndpoint
-	64,  // 63: aster.planning.v1.CrossProjectPlanDependency.target:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
-	64,  // 64: aster.planning.v1.CrossProjectPlanDependency.predecessor:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
+	105, // 60: aster.planning.v1.RecordPlanScheduleItem.relatedRowIds:type_name -> aster.common.v1.PlanActivityId
+	106, // 61: aster.planning.v1.RecordPlanDateRule.sourceDate:type_name -> aster.common.v1.PlanRuleDateEndpoint
+	106, // 62: aster.planning.v1.RecordPlanDateRule.targetDate:type_name -> aster.common.v1.PlanRuleDateEndpoint
+	65,  // 63: aster.planning.v1.CrossProjectPlanDependency.target:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
+	65,  // 64: aster.planning.v1.CrossProjectPlanDependency.predecessor:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
 	13,  // 65: aster.planning.v1.CrossProjectPlanDependency.kind:type_name -> aster.planning.v1.CrossProjectPlanDependency.KindKind
-	64,  // 66: aster.planning.v1.UpdateCrossProjectPlanDependencyInput.predecessor:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
+	65,  // 66: aster.planning.v1.UpdateCrossProjectPlanDependencyInput.predecessor:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
 	14,  // 67: aster.planning.v1.UpdateCrossProjectPlanDependencyInput.kind:type_name -> aster.planning.v1.UpdateCrossProjectPlanDependencyInput.KindKind
-	64,  // 68: aster.planning.v1.CrossProjectPlanDateRule.target:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
-	64,  // 69: aster.planning.v1.CrossProjectPlanDateRule.source:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
+	65,  // 68: aster.planning.v1.CrossProjectPlanDateRule.target:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
+	65,  // 69: aster.planning.v1.CrossProjectPlanDateRule.source:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
 	15,  // 70: aster.planning.v1.CrossProjectPlanDateRule.sourceDate:type_name -> aster.planning.v1.CrossProjectPlanDateRule.SourceDateKind
 	16,  // 71: aster.planning.v1.CrossProjectPlanDateRule.targetDate:type_name -> aster.planning.v1.CrossProjectPlanDateRule.TargetDateKind
-	64,  // 72: aster.planning.v1.UpdateCrossProjectPlanDateRuleInput.source:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
+	65,  // 72: aster.planning.v1.UpdateCrossProjectPlanDateRuleInput.source:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
 	17,  // 73: aster.planning.v1.UpdateCrossProjectPlanDateRuleInput.sourceDate:type_name -> aster.planning.v1.UpdateCrossProjectPlanDateRuleInput.SourceDateKind
 	18,  // 74: aster.planning.v1.UpdateCrossProjectPlanDateRuleInput.targetDate:type_name -> aster.planning.v1.UpdateCrossProjectPlanDateRuleInput.TargetDateKind
-	69,  // 75: aster.planning.v1.UpdateCrossProjectPlanDateRuleInput.plans:type_name -> aster.planning.v1.CrossProjectPlanReference
-	71,  // 76: aster.planning.v1.ApplyRecordPlanCrossProjectDateRulePresetsInput.bindings:type_name -> aster.planning.v1.RecordPlanCrossProjectDateRulePresetBinding
-	69,  // 77: aster.planning.v1.ApplyRecordPlanCrossProjectDateRulePresetsInput.plans:type_name -> aster.planning.v1.CrossProjectPlanReference
+	70,  // 75: aster.planning.v1.UpdateCrossProjectPlanDateRuleInput.plans:type_name -> aster.planning.v1.CrossProjectPlanReference
+	72,  // 76: aster.planning.v1.ApplyRecordPlanCrossProjectDateRulePresetsInput.bindings:type_name -> aster.planning.v1.RecordPlanCrossProjectDateRulePresetBinding
+	70,  // 77: aster.planning.v1.ApplyRecordPlanCrossProjectDateRulePresetsInput.plans:type_name -> aster.planning.v1.CrossProjectPlanReference
 	19,  // 78: aster.planning.v1.PlanActivityDependency.kind:type_name -> aster.planning.v1.PlanActivityDependency.KindKind
 	20,  // 79: aster.planning.v1.PlanTaskDependency.kind:type_name -> aster.planning.v1.PlanTaskDependency.KindKind
-	33,  // 80: aster.planning.v1.RecordPlan.settings:type_name -> aster.planning.v1.RecordPlanSettingsView
-	63,  // 81: aster.planning.v1.RecordPlan.dateRules:type_name -> aster.planning.v1.RecordPlanDateRule
-	106, // 82: aster.planning.v1.RecordPlan.crossProjectDateRulePresets:type_name -> aster.common.v1.ProjectCrossProjectDateRulePreset
-	97,  // 83: aster.planning.v1.RecordPlan.pendingCrossProjectDateRules:type_name -> aster.planning.v1.RecordPlan.PendingCrossProjectDateRulesValue
-	77,  // 84: aster.planning.v1.RecordPlan.criticalPath:type_name -> aster.planning.v1.RecordPlanCriticalPath
-	52,  // 85: aster.planning.v1.RecordPlan.baseline:type_name -> aster.planning.v1.RecordPlanBaselineSummary
-	98,  // 86: aster.planning.v1.RecordPlan.rows:type_name -> aster.planning.v1.RecordPlan.RowsItemValue
-	23,  // 87: aster.planning.v1.RecordPlanCriticalEdge.kind:type_name -> aster.planning.v1.RecordPlanCriticalEdge.KindKind
-	76,  // 88: aster.planning.v1.RecordPlanCriticalPath.criticalEdges:type_name -> aster.planning.v1.RecordPlanCriticalEdge
-	107, // 89: aster.planning.v1.Record.recordFields:type_name -> aster.common.v1.RecordFields
-	99,  // 90: aster.planning.v1.Record.fields2:type_name -> aster.planning.v1.Record.Fields2Value
-	108, // 91: aster.planning.v1.SetRecordTaskNodeInput.NodeIdValue.null:type_name -> google.protobuf.NullValue
-	109, // 92: aster.planning.v1.RecordPlanDraftDeliverables.LinksItemValue.projectPlanDeliverableRelation:type_name -> aster.common.v1.ProjectPlanDeliverableRelation
-	81,  // 93: aster.planning.v1.RecordPlanDraftDeliverables.LinksItemValue.fields2:type_name -> aster.planning.v1.RecordPlanDraftDeliverables.LinksItemValue.Fields2Value
-	110, // 94: aster.planning.v1.RecordPlanDraftDeliverables.LinksItemValue.Fields2Value.targetIds:type_name -> aster.common.v1.WorkItemId
-	111, // 95: aster.planning.v1.RecordPlanDeliverableOptions.FieldsItemValue.field:type_name -> aster.common.v1.Field
-	84,  // 96: aster.planning.v1.RecordPlanDeliverableOptions.FieldsItemValue.fields2:type_name -> aster.planning.v1.RecordPlanDeliverableOptions.FieldsItemValue.Fields2Value
-	109, // 97: aster.planning.v1.RecordPlanDeliverableOptions.RelationsItemValue.projectPlanDeliverableRelation:type_name -> aster.common.v1.ProjectPlanDeliverableRelation
-	85,  // 98: aster.planning.v1.RecordPlanDeliverableOptions.RelationsItemValue.fields2:type_name -> aster.planning.v1.RecordPlanDeliverableOptions.RelationsItemValue.Fields2Value
-	112, // 99: aster.planning.v1.RecordPlanDeliverableOptions.FieldsItemValue.Fields2Value.value:type_name -> aster.common.v1.FieldValue
-	86,  // 100: aster.planning.v1.RecordPlanDeliverableOptions.RelationsItemValue.Fields2Value.targets:type_name -> aster.planning.v1.RecordPlanDeliverableOptions.RelationsItemValue.Fields2Value.TargetsItemValue
+	34,  // 80: aster.planning.v1.RecordPlan.settings:type_name -> aster.planning.v1.RecordPlanSettingsView
+	64,  // 81: aster.planning.v1.RecordPlan.dateRules:type_name -> aster.planning.v1.RecordPlanDateRule
+	107, // 82: aster.planning.v1.RecordPlan.crossProjectDateRulePresets:type_name -> aster.common.v1.ProjectCrossProjectDateRulePreset
+	98,  // 83: aster.planning.v1.RecordPlan.pendingCrossProjectDateRules:type_name -> aster.planning.v1.RecordPlan.PendingCrossProjectDateRulesValue
+	78,  // 84: aster.planning.v1.RecordPlan.criticalPath:type_name -> aster.planning.v1.RecordPlanCriticalPath
+	53,  // 85: aster.planning.v1.RecordPlan.baseline:type_name -> aster.planning.v1.RecordPlanBaselineSummary
+	99,  // 86: aster.planning.v1.RecordPlan.rows:type_name -> aster.planning.v1.RecordPlan.RowsItemValue
+	24,  // 87: aster.planning.v1.RecordPlanCriticalEdge.kind:type_name -> aster.planning.v1.RecordPlanCriticalEdge.KindKind
+	77,  // 88: aster.planning.v1.RecordPlanCriticalPath.criticalEdges:type_name -> aster.planning.v1.RecordPlanCriticalEdge
+	108, // 89: aster.planning.v1.Record.recordFields:type_name -> aster.common.v1.RecordFields
+	100, // 90: aster.planning.v1.Record.fields2:type_name -> aster.planning.v1.Record.Fields2Value
+	109, // 91: aster.planning.v1.SetRecordTaskNodeInput.NodeIdValue.null:type_name -> google.protobuf.NullValue
+	110, // 92: aster.planning.v1.RecordPlanDraftDeliverables.LinksItemValue.projectPlanDeliverableRelation:type_name -> aster.common.v1.ProjectPlanDeliverableRelation
+	82,  // 93: aster.planning.v1.RecordPlanDraftDeliverables.LinksItemValue.fields2:type_name -> aster.planning.v1.RecordPlanDraftDeliverables.LinksItemValue.Fields2Value
+	111, // 94: aster.planning.v1.RecordPlanDraftDeliverables.LinksItemValue.Fields2Value.targetIds:type_name -> aster.common.v1.WorkItemId
+	112, // 95: aster.planning.v1.RecordPlanDeliverableOptions.FieldsItemValue.field:type_name -> aster.common.v1.Field
+	85,  // 96: aster.planning.v1.RecordPlanDeliverableOptions.FieldsItemValue.fields2:type_name -> aster.planning.v1.RecordPlanDeliverableOptions.FieldsItemValue.Fields2Value
+	110, // 97: aster.planning.v1.RecordPlanDeliverableOptions.RelationsItemValue.projectPlanDeliverableRelation:type_name -> aster.common.v1.ProjectPlanDeliverableRelation
+	86,  // 98: aster.planning.v1.RecordPlanDeliverableOptions.RelationsItemValue.fields2:type_name -> aster.planning.v1.RecordPlanDeliverableOptions.RelationsItemValue.Fields2Value
+	113, // 99: aster.planning.v1.RecordPlanDeliverableOptions.FieldsItemValue.Fields2Value.value:type_name -> aster.common.v1.FieldValue
+	87,  // 100: aster.planning.v1.RecordPlanDeliverableOptions.RelationsItemValue.Fields2Value.targets:type_name -> aster.planning.v1.RecordPlanDeliverableOptions.RelationsItemValue.Fields2Value.TargetsItemValue
 	3,   // 101: aster.planning.v1.RecordPlanGeneratedDeliverable.ConclusionValue.outcome:type_name -> aster.planning.v1.RecordPlanGeneratedDeliverable.ConclusionValue.OutcomeKind
 	4,   // 102: aster.planning.v1.RecordPlanDraftEdit.RevertItemValue.value:type_name -> aster.planning.v1.RecordPlanDraftEdit.RevertItemValue.ValueKind
-	93,  // 103: aster.planning.v1.RecordPlanDraftPreview.Fields2Value.changes:type_name -> aster.planning.v1.RecordPlanDraftPreview.Fields2Value.ChangesItemValue
-	45,  // 104: aster.planning.v1.RecordPlanDraftPreview.Fields2Value.ChangesItemValue.before:type_name -> aster.planning.v1.RecordPlanDraftEdit
-	45,  // 105: aster.planning.v1.RecordPlanDraftPreview.Fields2Value.ChangesItemValue.after:type_name -> aster.planning.v1.RecordPlanDraftEdit
-	52,  // 106: aster.planning.v1.RecordPlanDraftPublishResult.Fields2Value.baseline:type_name -> aster.planning.v1.RecordPlanBaselineSummary
-	54,  // 107: aster.planning.v1.RecordPlanBaseline.Fields2Value.rows:type_name -> aster.planning.v1.RecordPlanBaselineRow
+	94,  // 103: aster.planning.v1.RecordPlanDraftPreview.Fields2Value.changes:type_name -> aster.planning.v1.RecordPlanDraftPreview.Fields2Value.ChangesItemValue
+	46,  // 104: aster.planning.v1.RecordPlanDraftPreview.Fields2Value.ChangesItemValue.before:type_name -> aster.planning.v1.RecordPlanDraftEdit
+	46,  // 105: aster.planning.v1.RecordPlanDraftPreview.Fields2Value.ChangesItemValue.after:type_name -> aster.planning.v1.RecordPlanDraftEdit
+	53,  // 106: aster.planning.v1.RecordPlanDraftPublishResult.Fields2Value.baseline:type_name -> aster.planning.v1.RecordPlanBaselineSummary
+	55,  // 107: aster.planning.v1.RecordPlanBaseline.Fields2Value.rows:type_name -> aster.planning.v1.RecordPlanBaselineRow
 	7,   // 108: aster.planning.v1.CompareRecordPlanBaselinesInput.RowKindsItemValue.value:type_name -> aster.planning.v1.CompareRecordPlanBaselinesInput.RowKindsItemValue.ValueKind
 	21,  // 109: aster.planning.v1.RecordPlan.RowsItemValue.kind:type_name -> aster.planning.v1.RecordPlan.RowsItemValue.KindKind
 	22,  // 110: aster.planning.v1.RecordPlan.RowsItemValue.statusCategory:type_name -> aster.planning.v1.RecordPlan.RowsItemValue.StatusCategoryKind
-	100, // 111: aster.planning.v1.RecordPlan.RowsItemValue.schedule:type_name -> aster.common.v1.Schedule
-	74,  // 112: aster.planning.v1.RecordPlan.RowsItemValue.taskDependencies:type_name -> aster.planning.v1.PlanTaskDependency
-	43,  // 113: aster.planning.v1.RecordPlan.RowsItemValue.planDeliverables:type_name -> aster.planning.v1.RecordPlanDeliverableOptions
-	44,  // 114: aster.planning.v1.RecordPlan.RowsItemValue.generatedDeliverables:type_name -> aster.planning.v1.RecordPlanGeneratedDeliverable
-	73,  // 115: aster.planning.v1.RecordPlan.RowsItemValue.activityDependencies:type_name -> aster.planning.v1.PlanActivityDependency
-	102, // 116: aster.planning.v1.RecordPlan.RowsItemValue.assigneeIds:type_name -> aster.common.v1.Id
-	113, // 117: aster.planning.v1.RecordPlan.RowsItemValue.criticalPath:type_name -> aster.common.v1.RecordPlanRowCriticalPath
-	100, // 118: aster.planning.v1.RecordPlan.RowsItemValue.baselineSchedule:type_name -> aster.common.v1.Schedule
-	119, // [119:119] is the sub-list for method output_type
-	119, // [119:119] is the sub-list for method input_type
-	119, // [119:119] is the sub-list for extension type_name
-	119, // [119:119] is the sub-list for extension extendee
-	0,   // [0:119] is the sub-list for field type_name
+	23,  // 111: aster.planning.v1.RecordPlan.RowsItemValue.statusColor:type_name -> aster.planning.v1.RecordPlan.RowsItemValue.StatusColorKind
+	101, // 112: aster.planning.v1.RecordPlan.RowsItemValue.schedule:type_name -> aster.common.v1.Schedule
+	75,  // 113: aster.planning.v1.RecordPlan.RowsItemValue.taskDependencies:type_name -> aster.planning.v1.PlanTaskDependency
+	44,  // 114: aster.planning.v1.RecordPlan.RowsItemValue.planDeliverables:type_name -> aster.planning.v1.RecordPlanDeliverableOptions
+	45,  // 115: aster.planning.v1.RecordPlan.RowsItemValue.generatedDeliverables:type_name -> aster.planning.v1.RecordPlanGeneratedDeliverable
+	74,  // 116: aster.planning.v1.RecordPlan.RowsItemValue.activityDependencies:type_name -> aster.planning.v1.PlanActivityDependency
+	103, // 117: aster.planning.v1.RecordPlan.RowsItemValue.assigneeIds:type_name -> aster.common.v1.Id
+	114, // 118: aster.planning.v1.RecordPlan.RowsItemValue.criticalPath:type_name -> aster.common.v1.RecordPlanRowCriticalPath
+	101, // 119: aster.planning.v1.RecordPlan.RowsItemValue.baselineSchedule:type_name -> aster.common.v1.Schedule
+	120, // [120:120] is the sub-list for method output_type
+	120, // [120:120] is the sub-list for method input_type
+	120, // [120:120] is the sub-list for extension type_name
+	120, // [120:120] is the sub-list for extension extendee
+	0,   // [0:120] is the sub-list for field type_name
 }
 
 func init() { file_common_planning_v1_models_proto_init() }
@@ -7924,7 +8026,7 @@ func file_common_planning_v1_models_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_common_planning_v1_models_proto_rawDesc), len(file_common_planning_v1_models_proto_rawDesc)),
-			NumEnums:      24,
+			NumEnums:      25,
 			NumMessages:   76,
 			NumExtensions: 0,
 			NumServices:   0,

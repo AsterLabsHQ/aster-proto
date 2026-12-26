@@ -1112,5 +1112,32 @@
     "success": {
       "description": "Authorized contributors and their exact values for the selected measure."
     }
+  },
+  "queryFlowMetrics": {
+    "tags": [
+      "Views"
+    ],
+    "summary": "Read the cumulative flow, throughput, lead and cycle time",
+    "description": "For members of the space who can read every requested project. Counts work items that the caller can read and that are neither archived nor deleted. Days follow the time zone of the space. A status change appears within seconds. currentThrough tells how far the numbers go.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "Counts per period and durations of completed work items."
+    }
   }
 }

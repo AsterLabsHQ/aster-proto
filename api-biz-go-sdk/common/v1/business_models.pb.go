@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/common/v1/models.proto sha256: f8ba915b32a7678438d48a8492408e8aa3ec5070b1d76b10b62fd1fbc5ff29c9
+// business/common/v1/models.proto sha256: 2623f0ea4bac6bf2635f2ad75ca48ac5c93dd378ad2e27d84b7e34806a8691f7
 // source: api-biz-go-sdk/common/v1/business_models.proto
 
 package commonv1
@@ -343,6 +343,16 @@ const ProjectDetailMetricSource_DIRECTION_REVERSE = v1.ProjectDetailMetricSource
 var ProjectDetailMetricSource_DirectionKind_name = v1.ProjectDetailMetricSource_DirectionKind_name
 var ProjectDetailMetricSource_DirectionKind_value = v1.ProjectDetailMetricSource_DirectionKind_value
 
+type ProjectViewScheduleSettings_LayoutKind = v1.ProjectViewScheduleSettings_LayoutKind
+
+const ProjectViewScheduleSettings_LAYOUT_UNSPECIFIED = v1.ProjectViewScheduleSettings_LAYOUT_UNSPECIFIED
+const ProjectViewScheduleSettings_LAYOUT_TABLE = v1.ProjectViewScheduleSettings_LAYOUT_TABLE
+const ProjectViewScheduleSettings_LAYOUT_GANTT = v1.ProjectViewScheduleSettings_LAYOUT_GANTT
+const ProjectViewScheduleSettings_LAYOUT_CALENDAR = v1.ProjectViewScheduleSettings_LAYOUT_CALENDAR
+
+var ProjectViewScheduleSettings_LayoutKind_name = v1.ProjectViewScheduleSettings_LayoutKind_name
+var ProjectViewScheduleSettings_LayoutKind_value = v1.ProjectViewScheduleSettings_LayoutKind_value
+
 type ProjectViewScheduleNodeFilter_StatusesItemValue_ValueKind = v1.ProjectViewScheduleNodeFilter_StatusesItemValue_ValueKind
 
 const ProjectViewScheduleNodeFilter_StatusesItemValue_VALUE_UNSPECIFIED = v1.ProjectViewScheduleNodeFilter_StatusesItemValue_VALUE_UNSPECIFIED
@@ -383,6 +393,26 @@ const ProjectNodeReviewIssues_BLOCK_COMPLETION_OPEN_ISSUES = v1.ProjectNodeRevie
 
 var ProjectNodeReviewIssues_BlockCompletionKind_name = v1.ProjectNodeReviewIssues_BlockCompletionKind_name
 var ProjectNodeReviewIssues_BlockCompletionKind_value = v1.ProjectNodeReviewIssues_BlockCompletionKind_value
+
+type RecordNodeSubmission_ActionKind = v1.RecordNodeSubmission_ActionKind
+
+const RecordNodeSubmission_ACTION_UNSPECIFIED = v1.RecordNodeSubmission_ACTION_UNSPECIFIED
+const RecordNodeSubmission_ACTION_CONFIRM = v1.RecordNodeSubmission_ACTION_CONFIRM
+const RecordNodeSubmission_ACTION_RETURN = v1.RecordNodeSubmission_ACTION_RETURN
+const RecordNodeSubmission_ACTION_OVERRIDE_CONFIRM = v1.RecordNodeSubmission_ACTION_OVERRIDE_CONFIRM
+
+var RecordNodeSubmission_ActionKind_name = v1.RecordNodeSubmission_ActionKind_name
+var RecordNodeSubmission_ActionKind_value = v1.RecordNodeSubmission_ActionKind_value
+
+type RecordNodeSubmission_StateKind = v1.RecordNodeSubmission_StateKind
+
+const RecordNodeSubmission_STATE_UNSPECIFIED = v1.RecordNodeSubmission_STATE_UNSPECIFIED
+const RecordNodeSubmission_STATE_PENDING = v1.RecordNodeSubmission_STATE_PENDING
+const RecordNodeSubmission_STATE_APPLIED = v1.RecordNodeSubmission_STATE_APPLIED
+const RecordNodeSubmission_STATE_REJECTED = v1.RecordNodeSubmission_STATE_REJECTED
+
+var RecordNodeSubmission_StateKind_name = v1.RecordNodeSubmission_StateKind_name
+var RecordNodeSubmission_StateKind_value = v1.RecordNodeSubmission_StateKind_value
 
 type RecordNodeFlowSnapshot_StateKind = v1.RecordNodeFlowSnapshot_StateKind
 
@@ -440,6 +470,7 @@ type PermissionGroupMemberIds = v1.PermissionGroupMemberIds
 type OrganizationDepartmentId = v1.OrganizationDepartmentId
 type PermissionGroupDepartmentIds = v1.PermissionGroupDepartmentIds
 type TenantPermissionGroupSummary = v1.TenantPermissionGroupSummary
+type PermissionGroupDepartment = v1.PermissionGroupDepartment
 type TenantPermissionGroup = v1.TenantPermissionGroup
 type ProjectDefinition = v1.ProjectDefinition
 type BusinessDefinitionConfiguration = v1.BusinessDefinitionConfiguration
@@ -511,6 +542,7 @@ type ProjectDetailMetricSource = v1.ProjectDetailMetricSource
 type ProjectTreeViewSettings = v1.ProjectTreeViewSettings
 type ProjectTreeViewLevel = v1.ProjectTreeViewLevel
 type ProjectViewScheduleSettings = v1.ProjectViewScheduleSettings
+type ProjectViewCalendarSettings = v1.ProjectViewCalendarSettings
 type ProjectViewScheduleLevel = v1.ProjectViewScheduleLevel
 type ProjectViewScheduleNodeFilter = v1.ProjectViewScheduleNodeFilter
 type RecordTreeSort = v1.RecordTreeSort
@@ -531,6 +563,7 @@ type ProjectCrossProjectDateRuleBinding = v1.ProjectCrossProjectDateRuleBinding
 type ProjectCrossProjectDateRuleBindingList = v1.ProjectCrossProjectDateRuleBindingList
 type ProjectNodeReviewIssues = v1.ProjectNodeReviewIssues
 type RecordNodeRevision = v1.RecordNodeRevision
+type RecordNodeSubmission = v1.RecordNodeSubmission
 type RecordNodeFlowSnapshot = v1.RecordNodeFlowSnapshot
 type RecordWorkflowMigrationNodeDisposition = v1.RecordWorkflowMigrationNodeDisposition
 type ConfigurationIssue = v1.ConfigurationIssue
@@ -540,6 +573,7 @@ type CrossSpaceRelationTransitionBody = v1.CrossSpaceRelationTransitionBody
 type ScopedWorkItemRevisionBody = v1.ScopedWorkItemRevisionBody
 type RecordRevisionBody = v1.RecordRevisionBody
 type PermissionGroupSummariesPayload = v1.PermissionGroupSummariesPayload
+type ViewQuickFilter = v1.ViewQuickFilter
 type TenantPermissionGroup_Fields2Value = v1.TenantPermissionGroup_Fields2Value
 type ProjectDefinition_Fields2Value = v1.ProjectDefinition_Fields2Value
 type ProjectHierarchyTreeLevel_HierarchyValue = v1.ProjectHierarchyTreeLevel_HierarchyValue

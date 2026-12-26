@@ -22,6 +22,8 @@ const (
 	CalendarsAPI_GetTenantWorkCalendar_FullMethodName     = "/aster.planning.v1.CalendarsAPI/GetTenantWorkCalendar"
 	CalendarsAPI_UpdateTenantWorkCalendar_FullMethodName  = "/aster.planning.v1.CalendarsAPI/UpdateTenantWorkCalendar"
 	CalendarsAPI_PreviewTenantWorkCalendar_FullMethodName = "/aster.planning.v1.CalendarsAPI/PreviewTenantWorkCalendar"
+	CalendarsAPI_GetMemberWorkTime_FullMethodName         = "/aster.planning.v1.CalendarsAPI/GetMemberWorkTime"
+	CalendarsAPI_ReplaceMemberWorkTime_FullMethodName     = "/aster.planning.v1.CalendarsAPI/ReplaceMemberWorkTime"
 	CalendarsAPI_ListHolidayCalendars_FullMethodName      = "/aster.planning.v1.CalendarsAPI/ListHolidayCalendars"
 	CalendarsAPI_GetHolidayCalendar_FullMethodName        = "/aster.planning.v1.CalendarsAPI/GetHolidayCalendar"
 	CalendarsAPI_ReplaceHolidayCalendar_FullMethodName    = "/aster.planning.v1.CalendarsAPI/ReplaceHolidayCalendar"
@@ -39,6 +41,8 @@ type CalendarsAPIClient interface {
 	GetTenantWorkCalendar(ctx context.Context, in *GetTenantWorkCalendarRequest, opts ...grpc.CallOption) (*TenantWorkCalendar, error)
 	UpdateTenantWorkCalendar(ctx context.Context, in *UpdateTenantWorkCalendarRequest, opts ...grpc.CallOption) (*TenantWorkCalendar, error)
 	PreviewTenantWorkCalendar(ctx context.Context, in *PreviewTenantWorkCalendarRequest, opts ...grpc.CallOption) (*PreviewTenantWorkCalendarReply, error)
+	GetMemberWorkTime(ctx context.Context, in *GetMemberWorkTimeRequest, opts ...grpc.CallOption) (*MemberWorkTime, error)
+	ReplaceMemberWorkTime(ctx context.Context, in *ReplaceMemberWorkTimeRequest, opts ...grpc.CallOption) (*MemberWorkTime, error)
 	ListHolidayCalendars(ctx context.Context, in *ListHolidayCalendarsRequest, opts ...grpc.CallOption) (*ListHolidayCalendarsReply, error)
 	GetHolidayCalendar(ctx context.Context, in *GetHolidayCalendarRequest, opts ...grpc.CallOption) (*HolidayCalendar, error)
 	ReplaceHolidayCalendar(ctx context.Context, in *ReplaceHolidayCalendarRequest, opts ...grpc.CallOption) (*HolidayCalendar, error)
@@ -81,6 +85,26 @@ func (c *calendarsAPIClient) PreviewTenantWorkCalendar(ctx context.Context, in *
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(PreviewTenantWorkCalendarReply)
 	err := c.cc.Invoke(ctx, CalendarsAPI_PreviewTenantWorkCalendar_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *calendarsAPIClient) GetMemberWorkTime(ctx context.Context, in *GetMemberWorkTimeRequest, opts ...grpc.CallOption) (*MemberWorkTime, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MemberWorkTime)
+	err := c.cc.Invoke(ctx, CalendarsAPI_GetMemberWorkTime_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *calendarsAPIClient) ReplaceMemberWorkTime(ctx context.Context, in *ReplaceMemberWorkTimeRequest, opts ...grpc.CallOption) (*MemberWorkTime, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MemberWorkTime)
+	err := c.cc.Invoke(ctx, CalendarsAPI_ReplaceMemberWorkTime_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

@@ -24,12 +24,37 @@ const (
 	BusinessRecordsAPI_GetProjectRoleDefaultBindings_FullMethodName     = "/aster.workitem.v1.RecordsAPI/GetProjectRoleDefaultBindings"
 	BusinessRecordsAPI_ReplaceProjectRoleDefaultBindings_FullMethodName = "/aster.workitem.v1.RecordsAPI/ReplaceProjectRoleDefaultBindings"
 	BusinessRecordsAPI_GetProjectWorkspace_FullMethodName               = "/aster.workitem.v1.RecordsAPI/GetProjectWorkspace"
+	BusinessRecordsAPI_GroupRecords_FullMethodName                      = "/aster.workitem.v1.RecordsAPI/GroupRecords"
+	BusinessRecordsAPI_SelectRecords_FullMethodName                     = "/aster.workitem.v1.RecordsAPI/SelectRecords"
+	BusinessRecordsAPI_ListRecordChanges_FullMethodName                 = "/aster.workitem.v1.RecordsAPI/ListRecordChanges"
+	BusinessRecordsAPI_CreateRecordExport_FullMethodName                = "/aster.workitem.v1.RecordsAPI/CreateRecordExport"
+	BusinessRecordsAPI_ListRecordExports_FullMethodName                 = "/aster.workitem.v1.RecordsAPI/ListRecordExports"
+	BusinessRecordsAPI_GetRecordExport_FullMethodName                   = "/aster.workitem.v1.RecordsAPI/GetRecordExport"
+	BusinessRecordsAPI_CancelRecordExport_FullMethodName                = "/aster.workitem.v1.RecordsAPI/CancelRecordExport"
+	BusinessRecordsAPI_DownloadRecordExport_FullMethodName              = "/aster.workitem.v1.RecordsAPI/DownloadRecordExport"
+	BusinessRecordsAPI_CreateRecordBatch_FullMethodName                 = "/aster.workitem.v1.RecordsAPI/CreateRecordBatch"
+	BusinessRecordsAPI_ListRecordBatches_FullMethodName                 = "/aster.workitem.v1.RecordsAPI/ListRecordBatches"
+	BusinessRecordsAPI_GetRecordBatch_FullMethodName                    = "/aster.workitem.v1.RecordsAPI/GetRecordBatch"
+	BusinessRecordsAPI_ListRecordBatchRejections_FullMethodName         = "/aster.workitem.v1.RecordsAPI/ListRecordBatchRejections"
+	BusinessRecordsAPI_CancelRecordBatch_FullMethodName                 = "/aster.workitem.v1.RecordsAPI/CancelRecordBatch"
 	BusinessRecordsAPI_PreviewRecordWorkflowMigration_FullMethodName    = "/aster.workitem.v1.RecordsAPI/PreviewRecordWorkflowMigration"
 	BusinessRecordsAPI_ApplyRecordWorkflowMigration_FullMethodName      = "/aster.workitem.v1.RecordsAPI/ApplyRecordWorkflowMigration"
 	BusinessRecordsAPI_DeleteRecord_FullMethodName                      = "/aster.workitem.v1.RecordsAPI/DeleteRecord"
 	BusinessRecordsAPI_ListArchivedRecords_FullMethodName               = "/aster.workitem.v1.RecordsAPI/ListArchivedRecords"
 	BusinessRecordsAPI_ListRecordRecycleBin_FullMethodName              = "/aster.workitem.v1.RecordsAPI/ListRecordRecycleBin"
 	BusinessRecordsAPI_RestoreRecordFromRecycleBin_FullMethodName       = "/aster.workitem.v1.RecordsAPI/RestoreRecordFromRecycleBin"
+	BusinessRecordsAPI_CopyRecord_FullMethodName                        = "/aster.workitem.v1.RecordsAPI/CopyRecord"
+	BusinessRecordsAPI_PreviewRecordTypeChange_FullMethodName           = "/aster.workitem.v1.RecordsAPI/PreviewRecordTypeChange"
+	BusinessRecordsAPI_ChangeRecordType_FullMethodName                  = "/aster.workitem.v1.RecordsAPI/ChangeRecordType"
+	BusinessRecordsAPI_TerminateRecord_FullMethodName                   = "/aster.workitem.v1.RecordsAPI/TerminateRecord"
+	BusinessRecordsAPI_ResumeRecord_FullMethodName                      = "/aster.workitem.v1.RecordsAPI/ResumeRecord"
+	BusinessRecordsAPI_FreezeRecord_FullMethodName                      = "/aster.workitem.v1.RecordsAPI/FreezeRecord"
+	BusinessRecordsAPI_UnfreezeRecord_FullMethodName                    = "/aster.workitem.v1.RecordsAPI/UnfreezeRecord"
+	BusinessRecordsAPI_ListProjectSprints_FullMethodName                = "/aster.workitem.v1.RecordsAPI/ListProjectSprints"
+	BusinessRecordsAPI_GetSprintReport_FullMethodName                   = "/aster.workitem.v1.RecordsAPI/GetSprintReport"
+	BusinessRecordsAPI_MoveSprintItems_FullMethodName                   = "/aster.workitem.v1.RecordsAPI/MoveSprintItems"
+	BusinessRecordsAPI_UpdateRecordFieldGroup_FullMethodName            = "/aster.workitem.v1.RecordsAPI/UpdateRecordFieldGroup"
+	BusinessRecordsAPI_QueryRecordHistory_FullMethodName                = "/aster.workitem.v1.RecordsAPI/QueryRecordHistory"
 	BusinessRecordsAPI_ArchiveRecord_FullMethodName                     = "/aster.workitem.v1.RecordsAPI/ArchiveRecord"
 	BusinessRecordsAPI_RestoreRecord_FullMethodName                     = "/aster.workitem.v1.RecordsAPI/RestoreRecord"
 	BusinessRecordsAPI_ListRecordHistory_FullMethodName                 = "/aster.workitem.v1.RecordsAPI/ListRecordHistory"
@@ -45,12 +70,37 @@ type BusinessRecordsAPIClient interface {
 	GetProjectRoleDefaultBindings(ctx context.Context, in *GetProjectRoleDefaultBindingsRequest, opts ...grpc.CallOption) (*ProjectRoleDefaultBindings, error)
 	ReplaceProjectRoleDefaultBindings(ctx context.Context, in *ReplaceProjectRoleDefaultBindingsRequest, opts ...grpc.CallOption) (*ProjectRoleDefaultBindings, error)
 	GetProjectWorkspace(ctx context.Context, in *GetProjectWorkspaceRequest, opts ...grpc.CallOption) (*Workspace, error)
+	GroupRecords(ctx context.Context, in *GroupRecordsRequest, opts ...grpc.CallOption) (*RecordGroupResult, error)
+	SelectRecords(ctx context.Context, in *SelectRecordsRequest, opts ...grpc.CallOption) (*RecordSelection, error)
+	ListRecordChanges(ctx context.Context, in *ListRecordChangesRequest, opts ...grpc.CallOption) (*RecordChangePage, error)
+	CreateRecordExport(ctx context.Context, in *CreateRecordExportRequest, opts ...grpc.CallOption) (*RecordExport, error)
+	ListRecordExports(ctx context.Context, in *ListRecordExportsRequest, opts ...grpc.CallOption) (*RecordExportList, error)
+	GetRecordExport(ctx context.Context, in *GetRecordExportRequest, opts ...grpc.CallOption) (*RecordExport, error)
+	CancelRecordExport(ctx context.Context, in *CancelRecordExportRequest, opts ...grpc.CallOption) (*RecordExport, error)
+	DownloadRecordExport(ctx context.Context, in *DownloadRecordExportRequest, opts ...grpc.CallOption) (*RecordExportDownload, error)
+	CreateRecordBatch(ctx context.Context, in *CreateRecordBatchRequest, opts ...grpc.CallOption) (*RecordBatch, error)
+	ListRecordBatches(ctx context.Context, in *ListRecordBatchesRequest, opts ...grpc.CallOption) (*RecordBatchList, error)
+	GetRecordBatch(ctx context.Context, in *GetRecordBatchRequest, opts ...grpc.CallOption) (*RecordBatch, error)
+	ListRecordBatchRejections(ctx context.Context, in *ListRecordBatchRejectionsRequest, opts ...grpc.CallOption) (*RecordBatchRejectionList, error)
+	CancelRecordBatch(ctx context.Context, in *CancelRecordBatchRequest, opts ...grpc.CallOption) (*RecordBatch, error)
 	PreviewRecordWorkflowMigration(ctx context.Context, in *PreviewRecordWorkflowMigrationRequest, opts ...grpc.CallOption) (*RecordWorkflowMigrationPreview, error)
 	ApplyRecordWorkflowMigration(ctx context.Context, in *ApplyRecordWorkflowMigrationRequest, opts ...grpc.CallOption) (*RecordWorkflowMigrationResult, error)
 	DeleteRecord(ctx context.Context, in *DeleteRecordRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	ListArchivedRecords(ctx context.Context, in *ListArchivedRecordsRequest, opts ...grpc.CallOption) (*ArchivedRecordPage, error)
 	ListRecordRecycleBin(ctx context.Context, in *ListRecordRecycleBinRequest, opts ...grpc.CallOption) (*RecordRecycleBinPage, error)
 	RestoreRecordFromRecycleBin(ctx context.Context, in *RestoreRecordFromRecycleBinRequest, opts ...grpc.CallOption) (*RecordRecycleBinEntry, error)
+	CopyRecord(ctx context.Context, in *CopyRecordRequest, opts ...grpc.CallOption) (*CopyRecordResult, error)
+	PreviewRecordTypeChange(ctx context.Context, in *PreviewRecordTypeChangeRequest, opts ...grpc.CallOption) (*RecordTypeChangePreview, error)
+	ChangeRecordType(ctx context.Context, in *ChangeRecordTypeRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
+	TerminateRecord(ctx context.Context, in *TerminateRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
+	ResumeRecord(ctx context.Context, in *ResumeRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
+	FreezeRecord(ctx context.Context, in *FreezeRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
+	UnfreezeRecord(ctx context.Context, in *UnfreezeRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
+	ListProjectSprints(ctx context.Context, in *ListProjectSprintsRequest, opts ...grpc.CallOption) (*SprintPage, error)
+	GetSprintReport(ctx context.Context, in *GetSprintReportRequest, opts ...grpc.CallOption) (*SprintReport, error)
+	MoveSprintItems(ctx context.Context, in *MoveSprintItemsRequest, opts ...grpc.CallOption) (*MoveSprintItemsResult, error)
+	UpdateRecordFieldGroup(ctx context.Context, in *UpdateRecordFieldGroupRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
+	QueryRecordHistory(ctx context.Context, in *QueryRecordHistoryRequest, opts ...grpc.CallOption) (*RecordHistoryQueryPage, error)
 	ArchiveRecord(ctx context.Context, in *ArchiveRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
 	RestoreRecord(ctx context.Context, in *RestoreRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error)
 	ListRecordHistory(ctx context.Context, in *ListRecordHistoryRequest, opts ...grpc.CallOption) (*RecordHistoryPage, error)
@@ -100,6 +150,136 @@ func (c *businessRecordsAPIClient) GetProjectWorkspace(ctx context.Context, in *
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Workspace)
 	err := c.cc.Invoke(ctx, BusinessRecordsAPI_GetProjectWorkspace_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) GroupRecords(ctx context.Context, in *GroupRecordsRequest, opts ...grpc.CallOption) (*RecordGroupResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordGroupResult)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_GroupRecords_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) SelectRecords(ctx context.Context, in *SelectRecordsRequest, opts ...grpc.CallOption) (*RecordSelection, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordSelection)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_SelectRecords_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) ListRecordChanges(ctx context.Context, in *ListRecordChangesRequest, opts ...grpc.CallOption) (*RecordChangePage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordChangePage)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_ListRecordChanges_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) CreateRecordExport(ctx context.Context, in *CreateRecordExportRequest, opts ...grpc.CallOption) (*RecordExport, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordExport)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_CreateRecordExport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) ListRecordExports(ctx context.Context, in *ListRecordExportsRequest, opts ...grpc.CallOption) (*RecordExportList, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordExportList)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_ListRecordExports_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) GetRecordExport(ctx context.Context, in *GetRecordExportRequest, opts ...grpc.CallOption) (*RecordExport, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordExport)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_GetRecordExport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) CancelRecordExport(ctx context.Context, in *CancelRecordExportRequest, opts ...grpc.CallOption) (*RecordExport, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordExport)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_CancelRecordExport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) DownloadRecordExport(ctx context.Context, in *DownloadRecordExportRequest, opts ...grpc.CallOption) (*RecordExportDownload, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordExportDownload)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_DownloadRecordExport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) CreateRecordBatch(ctx context.Context, in *CreateRecordBatchRequest, opts ...grpc.CallOption) (*RecordBatch, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordBatch)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_CreateRecordBatch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) ListRecordBatches(ctx context.Context, in *ListRecordBatchesRequest, opts ...grpc.CallOption) (*RecordBatchList, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordBatchList)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_ListRecordBatches_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) GetRecordBatch(ctx context.Context, in *GetRecordBatchRequest, opts ...grpc.CallOption) (*RecordBatch, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordBatch)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_GetRecordBatch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) ListRecordBatchRejections(ctx context.Context, in *ListRecordBatchRejectionsRequest, opts ...grpc.CallOption) (*RecordBatchRejectionList, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordBatchRejectionList)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_ListRecordBatchRejections_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) CancelRecordBatch(ctx context.Context, in *CancelRecordBatchRequest, opts ...grpc.CallOption) (*RecordBatch, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordBatch)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_CancelRecordBatch_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -160,6 +340,126 @@ func (c *businessRecordsAPIClient) RestoreRecordFromRecycleBin(ctx context.Conte
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RecordRecycleBinEntry)
 	err := c.cc.Invoke(ctx, BusinessRecordsAPI_RestoreRecordFromRecycleBin_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) CopyRecord(ctx context.Context, in *CopyRecordRequest, opts ...grpc.CallOption) (*CopyRecordResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CopyRecordResult)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_CopyRecord_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) PreviewRecordTypeChange(ctx context.Context, in *PreviewRecordTypeChangeRequest, opts ...grpc.CallOption) (*RecordTypeChangePreview, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordTypeChangePreview)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_PreviewRecordTypeChange_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) ChangeRecordType(ctx context.Context, in *ChangeRecordTypeRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.WorkItemSnapshot)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_ChangeRecordType_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) TerminateRecord(ctx context.Context, in *TerminateRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.WorkItemSnapshot)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_TerminateRecord_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) ResumeRecord(ctx context.Context, in *ResumeRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.WorkItemSnapshot)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_ResumeRecord_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) FreezeRecord(ctx context.Context, in *FreezeRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.WorkItemSnapshot)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_FreezeRecord_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) UnfreezeRecord(ctx context.Context, in *UnfreezeRecordRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.WorkItemSnapshot)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_UnfreezeRecord_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) ListProjectSprints(ctx context.Context, in *ListProjectSprintsRequest, opts ...grpc.CallOption) (*SprintPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SprintPage)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_ListProjectSprints_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) GetSprintReport(ctx context.Context, in *GetSprintReportRequest, opts ...grpc.CallOption) (*SprintReport, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SprintReport)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_GetSprintReport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) MoveSprintItems(ctx context.Context, in *MoveSprintItemsRequest, opts ...grpc.CallOption) (*MoveSprintItemsResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MoveSprintItemsResult)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_MoveSprintItems_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) UpdateRecordFieldGroup(ctx context.Context, in *UpdateRecordFieldGroupRequest, opts ...grpc.CallOption) (*v1.WorkItemSnapshot, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.WorkItemSnapshot)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_UpdateRecordFieldGroup_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessRecordsAPIClient) QueryRecordHistory(ctx context.Context, in *QueryRecordHistoryRequest, opts ...grpc.CallOption) (*RecordHistoryQueryPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordHistoryQueryPage)
+	err := c.cc.Invoke(ctx, BusinessRecordsAPI_QueryRecordHistory_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

@@ -788,6 +788,70 @@ func (c *Client) SetTenantMemberLogin(ctx context.Context, in *identity.SetTenan
 	return out, nil
 }
 
+// ListTenantInvitations invokes GET /open/v1/tenant/invitations.
+func (c *Client) ListTenantInvitations(ctx context.Context, in *identity.ListTenantInvitationsRequest, opts ...CallOption) (*identity.ListTenantInvitationsReply, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.ListTenantInvitationsReply)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationBusinessDirectoryAPIListTenantInvitations, Method: "GET", Path: "/open/v1/tenant/invitations", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CreateTenantInvitations invokes POST /open/v1/tenant/invitations.
+func (c *Client) CreateTenantInvitations(ctx context.Context, in *identity.CreateTenantInvitationsRequest, opts ...CallOption) (*identity.CreateTenantInvitationsReply, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.CreateTenantInvitationsReply)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationBusinessDirectoryAPICreateTenantInvitations, Method: "POST", Path: "/open/v1/tenant/invitations", Status: 201,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ResendTenantInvitation invokes POST /open/v1/tenant/invitations/{invitationId}:resend.
+func (c *Client) ResendTenantInvitation(ctx context.Context, in *identity.ResendTenantInvitationRequest, opts ...CallOption) (*identity.TenantInvitation, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.TenantInvitation)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationBusinessDirectoryAPIResendTenantInvitation, Method: "POST", Path: "/open/v1/tenant/invitations/{invitationId}:resend", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// RevokeTenantInvitation invokes DELETE /open/v1/tenant/invitations/{invitationId}.
+func (c *Client) RevokeTenantInvitation(ctx context.Context, in *identity.RevokeTenantInvitationRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationBusinessDirectoryAPIRevokeTenantInvitation, Method: "DELETE", Path: "/open/v1/tenant/invitations/{invitationId}", Status: 204,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ListMemberAccessTokens invokes GET /open/v1/tenant/members/{memberId}/access-tokens.
 func (c *Client) ListMemberAccessTokens(ctx context.Context, in *identity.ListMemberAccessTokensRequest, opts ...CallOption) (*identity.ListMemberAccessTokensReply, error) {
 	if err := in.Validate(); err != nil {
@@ -980,6 +1044,22 @@ func (c *Client) GetAccountEnter(ctx context.Context, in *identity.GetAccountEnt
 	return out, nil
 }
 
+// GetAccountSignInOptions invokes GET /open/v1/account/sign-in-options.
+func (c *Client) GetAccountSignInOptions(ctx context.Context, in *identity.GetAccountSignInOptionsRequest, opts ...CallOption) (*identity.GetAccountSignInOptionsReply, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.GetAccountSignInOptionsReply)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIGetAccountSignInOptions, Method: "GET", Path: "/open/v1/account/sign-in-options", Status: 200,
+		Credentials: 1, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CreateAccountSession invokes POST /open/v1/account/session.
 func (c *Client) CreateAccountSession(ctx context.Context, in *identity.CreateAccountSessionRequest, opts ...CallOption) (*emptypb.Empty, error) {
 	if err := in.Validate(); err != nil {
@@ -1012,6 +1092,22 @@ func (c *Client) GetAccountSession(ctx context.Context, in *identity.GetAccountS
 	return out, nil
 }
 
+// RenewAccountSession invokes POST /open/v1/account/session:renew.
+func (c *Client) RenewAccountSession(ctx context.Context, in *identity.RenewAccountSessionRequest, opts ...CallOption) (*identity.RenewAccountSessionReply, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.RenewAccountSessionReply)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIRenewAccountSession, Method: "POST", Path: "/open/v1/account/session:renew", Status: 200,
+		Credentials: 64, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // DeleteAccountSession invokes DELETE /open/v1/account/session.
 func (c *Client) DeleteAccountSession(ctx context.Context, in *identity.DeleteAccountSessionRequest, opts ...CallOption) (*emptypb.Empty, error) {
 	if err := in.Validate(); err != nil {
@@ -1036,6 +1132,22 @@ func (c *Client) ListAccountOrganizations(ctx context.Context, in *identity.List
 	out := new(identity.ListAccountOrganizationsReply)
 	err := c.http.Invoke(ctx, sdk.Operation{
 		RPC: identity.OperationSessionsAPIListAccountOrganizations, Method: "GET", Path: "/open/v1/account/organizations", Status: 200,
+		Credentials: 64, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CreateAccountOrganization invokes POST /open/v1/account/organizations.
+func (c *Client) CreateAccountOrganization(ctx context.Context, in *identity.CreateAccountOrganizationRequest, opts ...CallOption) (*identity.CreateAccountOrganizationReply, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.CreateAccountOrganizationReply)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPICreateAccountOrganization, Method: "POST", Path: "/open/v1/account/organizations", Status: 201,
 		Credentials: 64, ContentType: "application/json", Accept: "application/json",
 	}, in, out, opts...)
 	if err != nil {
@@ -1108,6 +1220,214 @@ func (c *Client) CompleteAccountPasswordSetup(ctx context.Context, in *identity.
 	return out, nil
 }
 
+// RequestVerificationCode invokes POST /open/v1/account/verification-codes.
+func (c *Client) RequestVerificationCode(ctx context.Context, in *identity.RequestVerificationCodeRequest, opts ...CallOption) (*identity.VerificationChallenge, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.VerificationChallenge)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIRequestVerificationCode, Method: "POST", Path: "/open/v1/account/verification-codes", Status: 202,
+		Credentials: 65, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CreateAccountSessionByCode invokes POST /open/v1/account/session:by-code.
+func (c *Client) CreateAccountSessionByCode(ctx context.Context, in *identity.CreateAccountSessionByCodeRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPICreateAccountSessionByCode, Method: "POST", Path: "/open/v1/account/session:by-code", Status: 204,
+		Credentials: 2048, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// RegisterAccount invokes POST /open/v1/account:register.
+func (c *Client) RegisterAccount(ctx context.Context, in *identity.RegisterAccountRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIRegisterAccount, Method: "POST", Path: "/open/v1/account:register", Status: 204,
+		Credentials: 2048, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ResetAccountPassword invokes POST /open/v1/account/password:reset.
+func (c *Client) ResetAccountPassword(ctx context.Context, in *identity.ResetAccountPasswordRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIResetAccountPassword, Method: "POST", Path: "/open/v1/account/password:reset", Status: 204,
+		Credentials: 2048, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListAccountContacts invokes GET /open/v1/account/contacts.
+func (c *Client) ListAccountContacts(ctx context.Context, in *identity.ListAccountContactsRequest, opts ...CallOption) (*identity.ListAccountContactsReply, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.ListAccountContactsReply)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIListAccountContacts, Method: "GET", Path: "/open/v1/account/contacts", Status: 200,
+		Credentials: 64, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// AddAccountContact invokes POST /open/v1/account/contacts.
+func (c *Client) AddAccountContact(ctx context.Context, in *identity.AddAccountContactRequest, opts ...CallOption) (*identity.AccountContact, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.AccountContact)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIAddAccountContact, Method: "POST", Path: "/open/v1/account/contacts", Status: 201,
+		Credentials: 64, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// DeleteAccountContact invokes DELETE /open/v1/account/contacts/{kind}/{value}.
+func (c *Client) DeleteAccountContact(ctx context.Context, in *identity.DeleteAccountContactRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIDeleteAccountContact, Method: "DELETE", Path: "/open/v1/account/contacts/{kind}/{value}", Status: 204,
+		Credentials: 64, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// InspectAccountInvitation invokes POST /open/v1/account/invitations:inspect.
+func (c *Client) InspectAccountInvitation(ctx context.Context, in *identity.InspectAccountInvitationRequest, opts ...CallOption) (*identity.InvitationInspection, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.InvitationInspection)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIInspectAccountInvitation, Method: "POST", Path: "/open/v1/account/invitations:inspect", Status: 200,
+		Credentials: 1, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListAccountInvitations invokes GET /open/v1/account/invitations.
+func (c *Client) ListAccountInvitations(ctx context.Context, in *identity.ListAccountInvitationsRequest, opts ...CallOption) (*identity.ListAccountInvitationsReply, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.ListAccountInvitationsReply)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIListAccountInvitations, Method: "GET", Path: "/open/v1/account/invitations", Status: 200,
+		Credentials: 64, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// AcceptAccountInvitation invokes POST /open/v1/account/invitations/{invitationId}:accept.
+func (c *Client) AcceptAccountInvitation(ctx context.Context, in *identity.AcceptAccountInvitationRequest, opts ...CallOption) (*identity.AcceptedInvitation, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.AcceptedInvitation)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIAcceptAccountInvitation, Method: "POST", Path: "/open/v1/account/invitations/{invitationId}:accept", Status: 200,
+		Credentials: 64, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// DeclineAccountInvitation invokes POST /open/v1/account/invitations/{invitationId}:decline.
+func (c *Client) DeclineAccountInvitation(ctx context.Context, in *identity.DeclineAccountInvitationRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIDeclineAccountInvitation, Method: "POST", Path: "/open/v1/account/invitations/{invitationId}:decline", Status: 204,
+		Credentials: 64, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// GetPlatformSettings invokes GET /open/v1/platform/settings.
+func (c *Client) GetPlatformSettings(ctx context.Context, in *identity.GetPlatformSettingsRequest, opts ...CallOption) (*identity.PlatformSettings, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.PlatformSettings)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIGetPlatformSettings, Method: "GET", Path: "/open/v1/platform/settings", Status: 200,
+		Credentials: 64, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// UpdatePlatformSettings invokes PUT /open/v1/platform/settings.
+func (c *Client) UpdatePlatformSettings(ctx context.Context, in *identity.UpdatePlatformSettingsRequest, opts ...CallOption) (*identity.PlatformSettings, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.PlatformSettings)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIUpdatePlatformSettings, Method: "PUT", Path: "/open/v1/platform/settings", Status: 200,
+		Credentials: 64, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // StartOrganizationSignIn invokes GET /open/v1/auth/enter.
 func (c *Client) StartOrganizationSignIn(ctx context.Context, in *identity.StartOrganizationSignInRequest, opts ...CallOption) (*emptypb.Empty, error) {
 	if err := in.Validate(); err != nil {
@@ -1164,6 +1484,22 @@ func (c *Client) GetMemberSession(ctx context.Context, in *identity.GetMemberSes
 	out := new(identity.MemberSession)
 	err := c.http.Invoke(ctx, sdk.Operation{
 		RPC: identity.OperationSessionsAPIGetMemberSession, Method: "GET", Path: "/open/v1/auth/session", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// RenewMemberSession invokes POST /open/v1/auth/session:renew.
+func (c *Client) RenewMemberSession(ctx context.Context, in *identity.RenewMemberSessionRequest, opts ...CallOption) (*identity.MemberSession, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.MemberSession)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIRenewMemberSession, Method: "POST", Path: "/open/v1/auth/session:renew", Status: 200,
 		Credentials: 2, ContentType: "application/json", Accept: "application/json",
 	}, in, out, opts...)
 	if err != nil {
@@ -1260,6 +1596,358 @@ func (c *Client) ChangeOwnPassword(ctx context.Context, in *identity.ChangeOwnPa
 	out := new(emptypb.Empty)
 	err := c.http.Invoke(ctx, sdk.Operation{
 		RPC: identity.OperationSessionsAPIChangeOwnPassword, Method: "PUT", Path: "/open/v1/me/password", Status: 204,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListOwnSessions invokes GET /open/v1/me/sessions.
+func (c *Client) ListOwnSessions(ctx context.Context, in *identity.ListOwnSessionsRequest, opts ...CallOption) (*identity.ListOwnSessionsReply, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.ListOwnSessionsReply)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIListOwnSessions, Method: "GET", Path: "/open/v1/me/sessions", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// EndOwnSession invokes DELETE /open/v1/me/sessions/{sessionId}.
+func (c *Client) EndOwnSession(ctx context.Context, in *identity.EndOwnSessionRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIEndOwnSession, Method: "DELETE", Path: "/open/v1/me/sessions/{sessionId}", Status: 204,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// EndOtherOwnSessions invokes POST /open/v1/me/sessions:end-others.
+func (c *Client) EndOtherOwnSessions(ctx context.Context, in *identity.EndOtherOwnSessionsRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIEndOtherOwnSessions, Method: "POST", Path: "/open/v1/me/sessions:end-others", Status: 204,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// StartConnectionSignIn invokes GET /open/v1/auth/connections/{connectionId}:start.
+func (c *Client) StartConnectionSignIn(ctx context.Context, in *identity.StartConnectionSignInRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIStartConnectionSignIn, Method: "GET", Path: "/open/v1/auth/connections/{connectionId}:start", Status: 303,
+		Credentials: 1, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CompleteConnectionSignIn invokes GET /open/v1/auth/connections/{connectionId}/callback.
+func (c *Client) CompleteConnectionSignIn(ctx context.Context, in *identity.CompleteConnectionSignInRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPICompleteConnectionSignIn, Method: "GET", Path: "/open/v1/auth/connections/{connectionId}/callback", Status: 303,
+		Credentials: 1, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListOwnIdentityLinks invokes GET /open/v1/me/identity-links.
+func (c *Client) ListOwnIdentityLinks(ctx context.Context, in *identity.ListOwnIdentityLinksRequest, opts ...CallOption) (*identity.ListOwnIdentityLinksReply, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.ListOwnIdentityLinksReply)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIListOwnIdentityLinks, Method: "GET", Path: "/open/v1/me/identity-links", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// StartOwnIdentityLink invokes POST /open/v1/me/identity-links.
+func (c *Client) StartOwnIdentityLink(ctx context.Context, in *identity.StartOwnIdentityLinkRequest, opts ...CallOption) (*identity.ConnectionStart, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.ConnectionStart)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIStartOwnIdentityLink, Method: "POST", Path: "/open/v1/me/identity-links", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// RemoveOwnIdentityLink invokes DELETE /open/v1/me/identity-links/{connectionId}.
+func (c *Client) RemoveOwnIdentityLink(ctx context.Context, in *identity.RemoveOwnIdentityLinkRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIRemoveOwnIdentityLink, Method: "DELETE", Path: "/open/v1/me/identity-links/{connectionId}", Status: 204,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListIdentityConnections invokes GET /open/v1/tenant/identity-connections.
+func (c *Client) ListIdentityConnections(ctx context.Context, in *identity.ListIdentityConnectionsRequest, opts ...CallOption) (*identity.ListIdentityConnectionsReply, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.ListIdentityConnectionsReply)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIListIdentityConnections, Method: "GET", Path: "/open/v1/tenant/identity-connections", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CreateIdentityConnection invokes POST /open/v1/tenant/identity-connections.
+func (c *Client) CreateIdentityConnection(ctx context.Context, in *identity.CreateIdentityConnectionRequest, opts ...CallOption) (*identity.IdentityConnection, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.IdentityConnection)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPICreateIdentityConnection, Method: "POST", Path: "/open/v1/tenant/identity-connections", Status: 201,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// GetIdentityConnection invokes GET /open/v1/tenant/identity-connections/{connectionId}.
+func (c *Client) GetIdentityConnection(ctx context.Context, in *identity.GetIdentityConnectionRequest, opts ...CallOption) (*identity.IdentityConnection, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.IdentityConnection)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIGetIdentityConnection, Method: "GET", Path: "/open/v1/tenant/identity-connections/{connectionId}", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// UpdateIdentityConnection invokes PUT /open/v1/tenant/identity-connections/{connectionId}.
+func (c *Client) UpdateIdentityConnection(ctx context.Context, in *identity.UpdateIdentityConnectionRequest, opts ...CallOption) (*identity.IdentityConnection, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.IdentityConnection)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIUpdateIdentityConnection, Method: "PUT", Path: "/open/v1/tenant/identity-connections/{connectionId}", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// DeleteIdentityConnection invokes DELETE /open/v1/tenant/identity-connections/{connectionId}.
+func (c *Client) DeleteIdentityConnection(ctx context.Context, in *identity.DeleteIdentityConnectionRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIDeleteIdentityConnection, Method: "DELETE", Path: "/open/v1/tenant/identity-connections/{connectionId}", Status: 204,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// TestIdentityConnection invokes POST /open/v1/tenant/identity-connections/{connectionId}:test.
+func (c *Client) TestIdentityConnection(ctx context.Context, in *identity.TestIdentityConnectionRequest, opts ...CallOption) (*identity.ConnectionStart, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.ConnectionStart)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPITestIdentityConnection, Method: "POST", Path: "/open/v1/tenant/identity-connections/{connectionId}:test", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ActivateIdentityConnection invokes POST /open/v1/tenant/identity-connections/{connectionId}:activate.
+func (c *Client) ActivateIdentityConnection(ctx context.Context, in *identity.ActivateIdentityConnectionRequest, opts ...CallOption) (*identity.IdentityConnection, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.IdentityConnection)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIActivateIdentityConnection, Method: "POST", Path: "/open/v1/tenant/identity-connections/{connectionId}:activate", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// DisableIdentityConnection invokes POST /open/v1/tenant/identity-connections/{connectionId}:disable.
+func (c *Client) DisableIdentityConnection(ctx context.Context, in *identity.DisableIdentityConnectionRequest, opts ...CallOption) (*identity.IdentityConnection, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.IdentityConnection)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIDisableIdentityConnection, Method: "POST", Path: "/open/v1/tenant/identity-connections/{connectionId}:disable", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// GetSignInPolicy invokes GET /open/v1/tenant/sign-in-policy.
+func (c *Client) GetSignInPolicy(ctx context.Context, in *identity.GetSignInPolicyRequest, opts ...CallOption) (*identity.SignInPolicy, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.SignInPolicy)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIGetSignInPolicy, Method: "GET", Path: "/open/v1/tenant/sign-in-policy", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// UpdateSignInPolicy invokes PUT /open/v1/tenant/sign-in-policy.
+func (c *Client) UpdateSignInPolicy(ctx context.Context, in *identity.UpdateSignInPolicyRequest, opts ...CallOption) (*identity.SignInPolicy, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.SignInPolicy)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIUpdateSignInPolicy, Method: "PUT", Path: "/open/v1/tenant/sign-in-policy", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListTenantDomains invokes GET /open/v1/tenant/domains.
+func (c *Client) ListTenantDomains(ctx context.Context, in *identity.ListTenantDomainsRequest, opts ...CallOption) (*identity.ListTenantDomainsReply, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.ListTenantDomainsReply)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIListTenantDomains, Method: "GET", Path: "/open/v1/tenant/domains", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CreateTenantDomain invokes POST /open/v1/tenant/domains.
+func (c *Client) CreateTenantDomain(ctx context.Context, in *identity.CreateTenantDomainRequest, opts ...CallOption) (*identity.TenantDomain, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.TenantDomain)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPICreateTenantDomain, Method: "POST", Path: "/open/v1/tenant/domains", Status: 201,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// VerifyTenantDomain invokes POST /open/v1/tenant/domains/{domain}:verify.
+func (c *Client) VerifyTenantDomain(ctx context.Context, in *identity.VerifyTenantDomainRequest, opts ...CallOption) (*identity.TenantDomain, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(identity.TenantDomain)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIVerifyTenantDomain, Method: "POST", Path: "/open/v1/tenant/domains/{domain}:verify", Status: 200,
+		Credentials: 2, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// DeleteTenantDomain invokes DELETE /open/v1/tenant/domains/{domain}.
+func (c *Client) DeleteTenantDomain(ctx context.Context, in *identity.DeleteTenantDomainRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: identity.OperationSessionsAPIDeleteTenantDomain, Method: "DELETE", Path: "/open/v1/tenant/domains/{domain}", Status: 204,
 		Credentials: 2, ContentType: "application/json", Accept: "application/json",
 	}, in, out, opts...)
 	if err != nil {
@@ -1932,6 +2620,22 @@ func (c *Client) RestorePanoramaMetricChartFromRecycleBin(ctx context.Context, i
 	out := new(insights.MetricChartRecycleBinEntry)
 	err := c.http.Invoke(ctx, sdk.Operation{
 		RPC: insights.OperationBusinessChartsAPIRestorePanoramaMetricChartFromRecycleBin, Method: "POST", Path: "/open/v1/panorama-views/{viewId}/charts/{chartId}:restore", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// QueryFlowMetrics invokes POST /open/v1/spaces/{spaceId}/flow-metrics:query.
+func (c *Client) QueryFlowMetrics(ctx context.Context, in *insights.QueryFlowMetricsRequest, opts ...CallOption) (*insights.FlowMetrics, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(insights.FlowMetrics)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: insights.OperationBusinessChartsAPIQueryFlowMetrics, Method: "POST", Path: "/open/v1/spaces/{spaceId}/flow-metrics:query", Status: 200,
 		Credentials: 6, ContentType: "application/json", Accept: "application/json",
 	}, in, out, opts...)
 	if err != nil {
@@ -2860,6 +3564,38 @@ func (c *Client) PreviewTenantWorkCalendar(ctx context.Context, in *planning.Pre
 	out := new(planning.PreviewTenantWorkCalendarReply)
 	err := c.http.Invoke(ctx, sdk.Operation{
 		RPC: planning.OperationCalendarsAPIPreviewTenantWorkCalendar, Method: "POST", Path: "/open/v1/tenant/work-calendar:preview", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// GetMemberWorkTime invokes GET /open/v1/tenant/members/{memberId}/work-time.
+func (c *Client) GetMemberWorkTime(ctx context.Context, in *planning.GetMemberWorkTimeRequest, opts ...CallOption) (*planning.MemberWorkTime, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(planning.MemberWorkTime)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: planning.OperationCalendarsAPIGetMemberWorkTime, Method: "GET", Path: "/open/v1/tenant/members/{memberId}/work-time", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ReplaceMemberWorkTime invokes PUT /open/v1/tenant/members/{memberId}/work-time.
+func (c *Client) ReplaceMemberWorkTime(ctx context.Context, in *planning.ReplaceMemberWorkTimeRequest, opts ...CallOption) (*planning.MemberWorkTime, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(planning.MemberWorkTime)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: planning.OperationCalendarsAPIReplaceMemberWorkTime, Method: "PUT", Path: "/open/v1/tenant/members/{memberId}/work-time", Status: 200,
 		Credentials: 6, ContentType: "application/json", Accept: "application/json",
 	}, in, out, opts...)
 	if err != nil {
@@ -4084,6 +4820,38 @@ func (c *Client) CountUnreadMemberNotifications(ctx context.Context, in *project
 	return out, nil
 }
 
+// GetMemberNotificationPreferences invokes GET /open/v1/me/notification-preferences.
+func (c *Client) GetMemberNotificationPreferences(ctx context.Context, in *project.GetMemberNotificationPreferencesRequest, opts ...CallOption) (*project.MemberNotificationPreferences, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(project.MemberNotificationPreferences)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: project.OperationNotificationsAPIGetMemberNotificationPreferences, Method: "GET", Path: "/open/v1/me/notification-preferences", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// UpdateMemberNotificationPreferences invokes PUT /open/v1/me/notification-preferences.
+func (c *Client) UpdateMemberNotificationPreferences(ctx context.Context, in *project.UpdateMemberNotificationPreferencesRequest, opts ...CallOption) (*project.MemberNotificationPreferences, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(project.MemberNotificationPreferences)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: project.OperationNotificationsAPIUpdateMemberNotificationPreferences, Method: "PUT", Path: "/open/v1/me/notification-preferences", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // MarkMemberNotificationRead invokes POST /open/v1/me/notifications/{notificationId}:read.
 func (c *Client) MarkMemberNotificationRead(ctx context.Context, in *project.MarkMemberNotificationReadRequest, opts ...CallOption) (*project.MemberNotification, error) {
 	if err := in.Validate(); err != nil {
@@ -4300,6 +5068,38 @@ func (c *Client) GetProjectLifecycle(ctx context.Context, in *project.GetProject
 	out := new(project.ProjectRecycleBinEntry)
 	err := c.http.Invoke(ctx, sdk.Operation{
 		RPC: project.OperationBusinessProjectsAPIGetProjectLifecycle, Method: "GET", Path: "/open/v1/projects/{projectId}/lifecycle", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// GetProjectSettings invokes GET /open/v1/projects/{projectId}/settings.
+func (c *Client) GetProjectSettings(ctx context.Context, in *project.GetProjectSettingsRequest, opts ...CallOption) (*project.ProjectSettings, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(project.ProjectSettings)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: project.OperationBusinessProjectsAPIGetProjectSettings, Method: "GET", Path: "/open/v1/projects/{projectId}/settings", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// UpdateProjectSettings invokes PUT /open/v1/projects/{projectId}/settings.
+func (c *Client) UpdateProjectSettings(ctx context.Context, in *project.UpdateProjectSettingsRequest, opts ...CallOption) (*project.ProjectSettings, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(project.ProjectSettings)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: project.OperationBusinessProjectsAPIUpdateProjectSettings, Method: "PUT", Path: "/open/v1/projects/{projectId}/settings", Status: 200,
 		Credentials: 6, ContentType: "application/json", Accept: "application/json",
 	}, in, out, opts...)
 	if err != nil {
@@ -4716,6 +5516,22 @@ func (c *Client) SubmitSpaceAccessRequest(ctx context.Context, in *project.Submi
 	out := new(project.SpaceAccessRequest)
 	err := c.http.Invoke(ctx, sdk.Operation{
 		RPC: project.OperationSpacesAPISubmitSpaceAccessRequest, Method: "POST", Path: "/open/v1/spaces/{spaceId}/access-requests", Status: 201,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// GetSpaceAccessAvailability invokes GET /open/v1/spaces/{spaceId}/access-availability.
+func (c *Client) GetSpaceAccessAvailability(ctx context.Context, in *project.GetSpaceAccessAvailabilityRequest, opts ...CallOption) (*project.SpaceAccessAvailability, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(project.SpaceAccessAvailability)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: project.OperationSpacesAPIGetSpaceAccessAvailability, Method: "GET", Path: "/open/v1/spaces/{spaceId}/access-availability", Status: 200,
 		Credentials: 6, ContentType: "application/json", Accept: "application/json",
 	}, in, out, opts...)
 	if err != nil {
@@ -5316,6 +6132,22 @@ func (c *Client) ApplyProjectTemplateUpgrade(ctx context.Context, in *project.Ap
 	return out, nil
 }
 
+// CallMemberTools invokes POST /open/v1/mcp.
+func (c *Client) CallMemberTools(ctx context.Context, in *workitem.CallMemberToolsRequest, opts ...CallOption) (*workitem.AgentToolResponse, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.AgentToolResponse)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationAgentToolsAPICallMemberTools, Method: "POST", Path: "/open/v1/mcp", Status: 200,
+		Credentials: 4, ContentType: "application/json", Accept: "application/json, text/event-stream",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PreviewRecordBatchUpdate invokes POST /open/v1/projects/{projectId}/records/batch-update:preview.
 func (c *Client) PreviewRecordBatchUpdate(ctx context.Context, in *workitem.PreviewRecordBatchUpdateRequest, opts ...CallOption) (*workitem.RecordBatchUpdatePreview, error) {
 	if err := in.Validate(); err != nil {
@@ -5372,6 +6204,70 @@ func (c *Client) ApplyRecordBatchTransition(ctx context.Context, in *workitem.Ap
 	out := new(workitem.WorkItemBatchResult)
 	err := c.http.Invoke(ctx, sdk.Operation{
 		RPC: workitem.OperationBusinessBatchAPIApplyRecordBatchTransition, Method: "POST", Path: "/open/v1/projects/{projectId}/records/batch-transition:apply", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListRecordTransitionTargets invokes POST /open/v1/projects/{projectId}/records/batch-transition:targets.
+func (c *Client) ListRecordTransitionTargets(ctx context.Context, in *workitem.ListRecordTransitionTargetsRequest, opts ...CallOption) (*workitem.RecordTransitionTargets, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordTransitionTargets)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessBatchAPIListRecordTransitionTargets, Method: "POST", Path: "/open/v1/projects/{projectId}/records/batch-transition:targets", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListRecordCapabilities invokes POST /open/v1/projects/{projectId}/records:capabilities.
+func (c *Client) ListRecordCapabilities(ctx context.Context, in *workitem.ListRecordCapabilitiesRequest, opts ...CallOption) (*workitem.RecordCapabilities, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordCapabilities)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessBatchAPIListRecordCapabilities, Method: "POST", Path: "/open/v1/projects/{projectId}/records:capabilities", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListRecordAttachments invokes POST /open/v1/projects/{projectId}/records:attachments.
+func (c *Client) ListRecordAttachments(ctx context.Context, in *workitem.ListRecordAttachmentsRequest, opts ...CallOption) (*workitem.ListRecordAttachmentsReply, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.ListRecordAttachmentsReply)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessBatchAPIListRecordAttachments, Method: "POST", Path: "/open/v1/projects/{projectId}/records:attachments", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// RankRecords invokes POST /open/v1/projects/{projectId}/records:rank.
+func (c *Client) RankRecords(ctx context.Context, in *workitem.RankRecordsRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessBatchAPIRankRecords, Method: "POST", Path: "/open/v1/projects/{projectId}/records:rank", Status: 204,
 		Credentials: 6, ContentType: "application/json", Accept: "application/json",
 	}, in, out, opts...)
 	if err != nil {
@@ -6404,6 +7300,214 @@ func (c *Client) GetProjectWorkspace(ctx context.Context, in *workitem.GetProjec
 	return out, nil
 }
 
+// GroupRecords invokes POST /open/v1/projects/{projectId}/records:group.
+func (c *Client) GroupRecords(ctx context.Context, in *workitem.GroupRecordsRequest, opts ...CallOption) (*workitem.RecordGroupResult, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordGroupResult)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIGroupRecords, Method: "POST", Path: "/open/v1/projects/{projectId}/records:group", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// SelectRecords invokes POST /open/v1/projects/{projectId}/records:select.
+func (c *Client) SelectRecords(ctx context.Context, in *workitem.SelectRecordsRequest, opts ...CallOption) (*workitem.RecordSelection, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordSelection)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPISelectRecords, Method: "POST", Path: "/open/v1/projects/{projectId}/records:select", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListRecordChanges invokes POST /open/v1/projects/{projectId}/records:changes.
+func (c *Client) ListRecordChanges(ctx context.Context, in *workitem.ListRecordChangesRequest, opts ...CallOption) (*workitem.RecordChangePage, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordChangePage)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIListRecordChanges, Method: "POST", Path: "/open/v1/projects/{projectId}/records:changes", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CreateRecordExport invokes POST /open/v1/projects/{projectId}/record-exports.
+func (c *Client) CreateRecordExport(ctx context.Context, in *workitem.CreateRecordExportRequest, opts ...CallOption) (*workitem.RecordExport, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordExport)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPICreateRecordExport, Method: "POST", Path: "/open/v1/projects/{projectId}/record-exports", Status: 202,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListRecordExports invokes GET /open/v1/projects/{projectId}/record-exports.
+func (c *Client) ListRecordExports(ctx context.Context, in *workitem.ListRecordExportsRequest, opts ...CallOption) (*workitem.RecordExportList, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordExportList)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIListRecordExports, Method: "GET", Path: "/open/v1/projects/{projectId}/record-exports", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// GetRecordExport invokes GET /open/v1/projects/{projectId}/record-exports/{exportId}.
+func (c *Client) GetRecordExport(ctx context.Context, in *workitem.GetRecordExportRequest, opts ...CallOption) (*workitem.RecordExport, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordExport)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIGetRecordExport, Method: "GET", Path: "/open/v1/projects/{projectId}/record-exports/{exportId}", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CancelRecordExport invokes POST /open/v1/projects/{projectId}/record-exports/{exportId}:cancel.
+func (c *Client) CancelRecordExport(ctx context.Context, in *workitem.CancelRecordExportRequest, opts ...CallOption) (*workitem.RecordExport, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordExport)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPICancelRecordExport, Method: "POST", Path: "/open/v1/projects/{projectId}/record-exports/{exportId}:cancel", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// DownloadRecordExport invokes POST /open/v1/projects/{projectId}/record-exports/{exportId}:download.
+func (c *Client) DownloadRecordExport(ctx context.Context, in *workitem.DownloadRecordExportRequest, opts ...CallOption) (*workitem.RecordExportDownload, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordExportDownload)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIDownloadRecordExport, Method: "POST", Path: "/open/v1/projects/{projectId}/record-exports/{exportId}:download", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CreateRecordBatch invokes POST /open/v1/projects/{projectId}/record-batches.
+func (c *Client) CreateRecordBatch(ctx context.Context, in *workitem.CreateRecordBatchRequest, opts ...CallOption) (*workitem.RecordBatch, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordBatch)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPICreateRecordBatch, Method: "POST", Path: "/open/v1/projects/{projectId}/record-batches", Status: 202,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListRecordBatches invokes GET /open/v1/projects/{projectId}/record-batches.
+func (c *Client) ListRecordBatches(ctx context.Context, in *workitem.ListRecordBatchesRequest, opts ...CallOption) (*workitem.RecordBatchList, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordBatchList)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIListRecordBatches, Method: "GET", Path: "/open/v1/projects/{projectId}/record-batches", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// GetRecordBatch invokes GET /open/v1/projects/{projectId}/record-batches/{batchId}.
+func (c *Client) GetRecordBatch(ctx context.Context, in *workitem.GetRecordBatchRequest, opts ...CallOption) (*workitem.RecordBatch, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordBatch)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIGetRecordBatch, Method: "GET", Path: "/open/v1/projects/{projectId}/record-batches/{batchId}", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListRecordBatchRejections invokes GET /open/v1/projects/{projectId}/record-batches/{batchId}/rejections.
+func (c *Client) ListRecordBatchRejections(ctx context.Context, in *workitem.ListRecordBatchRejectionsRequest, opts ...CallOption) (*workitem.RecordBatchRejectionList, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordBatchRejectionList)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIListRecordBatchRejections, Method: "GET", Path: "/open/v1/projects/{projectId}/record-batches/{batchId}/rejections", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CancelRecordBatch invokes POST /open/v1/projects/{projectId}/record-batches/{batchId}:cancel.
+func (c *Client) CancelRecordBatch(ctx context.Context, in *workitem.CancelRecordBatchRequest, opts ...CallOption) (*workitem.RecordBatch, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordBatch)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPICancelRecordBatch, Method: "POST", Path: "/open/v1/projects/{projectId}/record-batches/{batchId}:cancel", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PreviewRecordWorkflowMigration invokes POST /open/v1/projects/{projectId}/records/workflow-migrations:preview.
 func (c *Client) PreviewRecordWorkflowMigration(ctx context.Context, in *workitem.PreviewRecordWorkflowMigrationRequest, opts ...CallOption) (*workitem.RecordWorkflowMigrationPreview, error) {
 	if err := in.Validate(); err != nil {
@@ -6492,6 +7596,198 @@ func (c *Client) RestoreRecordFromRecycleBin(ctx context.Context, in *workitem.R
 	out := new(workitem.RecordRecycleBinEntry)
 	err := c.http.Invoke(ctx, sdk.Operation{
 		RPC: workitem.OperationBusinessRecordsAPIRestoreRecordFromRecycleBin, Method: "POST", Path: "/open/v1/projects/{projectId}/record-recycle-bin/{recordId}:restore", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CopyRecord invokes POST /open/v1/projects/{projectId}/records/{recordId}:copy.
+func (c *Client) CopyRecord(ctx context.Context, in *workitem.CopyRecordRequest, opts ...CallOption) (*workitem.CopyRecordResult, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.CopyRecordResult)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPICopyRecord, Method: "POST", Path: "/open/v1/projects/{projectId}/records/{recordId}:copy", Status: 201,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// PreviewRecordTypeChange invokes POST /open/v1/projects/{projectId}/records/{recordId}:preview-type-change.
+func (c *Client) PreviewRecordTypeChange(ctx context.Context, in *workitem.PreviewRecordTypeChangeRequest, opts ...CallOption) (*workitem.RecordTypeChangePreview, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordTypeChangePreview)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIPreviewRecordTypeChange, Method: "POST", Path: "/open/v1/projects/{projectId}/records/{recordId}:preview-type-change", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ChangeRecordType invokes POST /open/v1/projects/{projectId}/records/{recordId}:change-type.
+func (c *Client) ChangeRecordType(ctx context.Context, in *workitem.ChangeRecordTypeRequest, opts ...CallOption) (*workitem.WorkItemSnapshot, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.WorkItemSnapshot)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIChangeRecordType, Method: "POST", Path: "/open/v1/projects/{projectId}/records/{recordId}:change-type", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// TerminateRecord invokes POST /open/v1/projects/{projectId}/records/{recordId}:terminate.
+func (c *Client) TerminateRecord(ctx context.Context, in *workitem.TerminateRecordRequest, opts ...CallOption) (*workitem.WorkItemSnapshot, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.WorkItemSnapshot)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPITerminateRecord, Method: "POST", Path: "/open/v1/projects/{projectId}/records/{recordId}:terminate", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ResumeRecord invokes POST /open/v1/projects/{projectId}/records/{recordId}:resume.
+func (c *Client) ResumeRecord(ctx context.Context, in *workitem.ResumeRecordRequest, opts ...CallOption) (*workitem.WorkItemSnapshot, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.WorkItemSnapshot)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIResumeRecord, Method: "POST", Path: "/open/v1/projects/{projectId}/records/{recordId}:resume", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// FreezeRecord invokes POST /open/v1/projects/{projectId}/records/{recordId}:freeze.
+func (c *Client) FreezeRecord(ctx context.Context, in *workitem.FreezeRecordRequest, opts ...CallOption) (*workitem.WorkItemSnapshot, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.WorkItemSnapshot)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIFreezeRecord, Method: "POST", Path: "/open/v1/projects/{projectId}/records/{recordId}:freeze", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// UnfreezeRecord invokes POST /open/v1/projects/{projectId}/records/{recordId}:unfreeze.
+func (c *Client) UnfreezeRecord(ctx context.Context, in *workitem.UnfreezeRecordRequest, opts ...CallOption) (*workitem.WorkItemSnapshot, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.WorkItemSnapshot)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIUnfreezeRecord, Method: "POST", Path: "/open/v1/projects/{projectId}/records/{recordId}:unfreeze", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListProjectSprints invokes GET /open/v1/projects/{projectId}/sprints.
+func (c *Client) ListProjectSprints(ctx context.Context, in *workitem.ListProjectSprintsRequest, opts ...CallOption) (*workitem.SprintPage, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.SprintPage)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIListProjectSprints, Method: "GET", Path: "/open/v1/projects/{projectId}/sprints", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// GetSprintReport invokes GET /open/v1/projects/{projectId}/records/{recordId}/sprint-report.
+func (c *Client) GetSprintReport(ctx context.Context, in *workitem.GetSprintReportRequest, opts ...CallOption) (*workitem.SprintReport, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.SprintReport)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIGetSprintReport, Method: "GET", Path: "/open/v1/projects/{projectId}/records/{recordId}/sprint-report", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// MoveSprintItems invokes POST /open/v1/projects/{projectId}/records/{recordId}:move-sprint-items.
+func (c *Client) MoveSprintItems(ctx context.Context, in *workitem.MoveSprintItemsRequest, opts ...CallOption) (*workitem.MoveSprintItemsResult, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.MoveSprintItemsResult)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIMoveSprintItems, Method: "POST", Path: "/open/v1/projects/{projectId}/records/{recordId}:move-sprint-items", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// UpdateRecordFieldGroup invokes POST /open/v1/projects/{projectId}/records/{recordId}:update-field-group.
+func (c *Client) UpdateRecordFieldGroup(ctx context.Context, in *workitem.UpdateRecordFieldGroupRequest, opts ...CallOption) (*workitem.WorkItemSnapshot, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.WorkItemSnapshot)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIUpdateRecordFieldGroup, Method: "POST", Path: "/open/v1/projects/{projectId}/records/{recordId}:update-field-group", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// QueryRecordHistory invokes POST /open/v1/projects/{projectId}/records:query-history.
+func (c *Client) QueryRecordHistory(ctx context.Context, in *workitem.QueryRecordHistoryRequest, opts ...CallOption) (*workitem.RecordHistoryQueryPage, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordHistoryQueryPage)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIQueryRecordHistory, Method: "POST", Path: "/open/v1/projects/{projectId}/records:query-history", Status: 200,
 		Credentials: 6, ContentType: "application/json", Accept: "application/json",
 	}, in, out, opts...)
 	if err != nil {

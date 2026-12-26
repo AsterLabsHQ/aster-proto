@@ -999,6 +999,286 @@ func (x *UpdateTenantPermissionGroupRequest) GetBody() *UpdateTenantPermissionGr
 	return nil
 }
 
+type ListTenantInvitationsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Cursor        *string                `protobuf:"bytes,1,opt,name=cursor,proto3,oneof" json:"cursor,omitempty"`
+	Limit         *int64                 `protobuf:"varint,2,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListTenantInvitationsRequest) Reset() {
+	*x = ListTenantInvitationsRequest{}
+	mi := &file_business_identity_v1_directory_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListTenantInvitationsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListTenantInvitationsRequest) ProtoMessage() {}
+
+func (x *ListTenantInvitationsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_identity_v1_directory_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListTenantInvitationsRequest.ProtoReflect.Descriptor instead.
+func (*ListTenantInvitationsRequest) Descriptor() ([]byte, []int) {
+	return file_business_identity_v1_directory_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *ListTenantInvitationsRequest) GetCursor() string {
+	if x != nil && x.Cursor != nil {
+		return *x.Cursor
+	}
+	return ""
+}
+
+func (x *ListTenantInvitationsRequest) GetLimit() int64 {
+	if x != nil && x.Limit != nil {
+		return *x.Limit
+	}
+	return 0
+}
+
+type ListTenantInvitationsReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*TenantInvitation    `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextCursor    *string                `protobuf:"bytes,2,opt,name=nextCursor,proto3,oneof" json:"nextCursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListTenantInvitationsReply) Reset() {
+	*x = ListTenantInvitationsReply{}
+	mi := &file_business_identity_v1_directory_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListTenantInvitationsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListTenantInvitationsReply) ProtoMessage() {}
+
+func (x *ListTenantInvitationsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_business_identity_v1_directory_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListTenantInvitationsReply.ProtoReflect.Descriptor instead.
+func (*ListTenantInvitationsReply) Descriptor() ([]byte, []int) {
+	return file_business_identity_v1_directory_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *ListTenantInvitationsReply) GetItems() []*TenantInvitation {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *ListTenantInvitationsReply) GetNextCursor() string {
+	if x != nil && x.NextCursor != nil {
+		return *x.NextCursor
+	}
+	return ""
+}
+
+type CreateTenantInvitationsRequest struct {
+	state         protoimpl.MessageState                    `protogen:"open.v1"`
+	Body          *CreateTenantInvitationsRequest_BodyValue `protobuf:"bytes,1,opt,name=body,proto3" json:"body,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateTenantInvitationsRequest) Reset() {
+	*x = CreateTenantInvitationsRequest{}
+	mi := &file_business_identity_v1_directory_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateTenantInvitationsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateTenantInvitationsRequest) ProtoMessage() {}
+
+func (x *CreateTenantInvitationsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_identity_v1_directory_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateTenantInvitationsRequest.ProtoReflect.Descriptor instead.
+func (*CreateTenantInvitationsRequest) Descriptor() ([]byte, []int) {
+	return file_business_identity_v1_directory_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *CreateTenantInvitationsRequest) GetBody() *CreateTenantInvitationsRequest_BodyValue {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
+type CreateTenantInvitationsReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*TenantInvitation    `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateTenantInvitationsReply) Reset() {
+	*x = CreateTenantInvitationsReply{}
+	mi := &file_business_identity_v1_directory_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateTenantInvitationsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateTenantInvitationsReply) ProtoMessage() {}
+
+func (x *CreateTenantInvitationsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_business_identity_v1_directory_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateTenantInvitationsReply.ProtoReflect.Descriptor instead.
+func (*CreateTenantInvitationsReply) Descriptor() ([]byte, []int) {
+	return file_business_identity_v1_directory_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *CreateTenantInvitationsReply) GetItems() []*TenantInvitation {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type ResendTenantInvitationRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	InvitationId  *string                `protobuf:"bytes,1,opt,name=invitationId,proto3,oneof" json:"invitationId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResendTenantInvitationRequest) Reset() {
+	*x = ResendTenantInvitationRequest{}
+	mi := &file_business_identity_v1_directory_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResendTenantInvitationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResendTenantInvitationRequest) ProtoMessage() {}
+
+func (x *ResendTenantInvitationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_identity_v1_directory_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResendTenantInvitationRequest.ProtoReflect.Descriptor instead.
+func (*ResendTenantInvitationRequest) Descriptor() ([]byte, []int) {
+	return file_business_identity_v1_directory_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *ResendTenantInvitationRequest) GetInvitationId() string {
+	if x != nil && x.InvitationId != nil {
+		return *x.InvitationId
+	}
+	return ""
+}
+
+type RevokeTenantInvitationRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	InvitationId  *string                `protobuf:"bytes,1,opt,name=invitationId,proto3,oneof" json:"invitationId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RevokeTenantInvitationRequest) Reset() {
+	*x = RevokeTenantInvitationRequest{}
+	mi := &file_business_identity_v1_directory_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RevokeTenantInvitationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RevokeTenantInvitationRequest) ProtoMessage() {}
+
+func (x *RevokeTenantInvitationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_identity_v1_directory_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RevokeTenantInvitationRequest.ProtoReflect.Descriptor instead.
+func (*RevokeTenantInvitationRequest) Descriptor() ([]byte, []int) {
+	return file_business_identity_v1_directory_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *RevokeTenantInvitationRequest) GetInvitationId() string {
+	if x != nil && x.InvitationId != nil {
+		return *x.InvitationId
+	}
+	return ""
+}
+
 type CreateTenantMemberRequest_BodyValue struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Kind          *TenantMemberKind      `protobuf:"bytes,1,opt,name=kind,proto3,oneof" json:"kind,omitempty"`
@@ -1011,7 +1291,7 @@ type CreateTenantMemberRequest_BodyValue struct {
 
 func (x *CreateTenantMemberRequest_BodyValue) Reset() {
 	*x = CreateTenantMemberRequest_BodyValue{}
-	mi := &file_business_identity_v1_directory_proto_msgTypes[20]
+	mi := &file_business_identity_v1_directory_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1023,7 +1303,7 @@ func (x *CreateTenantMemberRequest_BodyValue) String() string {
 func (*CreateTenantMemberRequest_BodyValue) ProtoMessage() {}
 
 func (x *CreateTenantMemberRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_directory_proto_msgTypes[20]
+	mi := &file_business_identity_v1_directory_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1076,7 +1356,7 @@ type SetTenantMemberActiveRequest_BodyValue struct {
 
 func (x *SetTenantMemberActiveRequest_BodyValue) Reset() {
 	*x = SetTenantMemberActiveRequest_BodyValue{}
-	mi := &file_business_identity_v1_directory_proto_msgTypes[21]
+	mi := &file_business_identity_v1_directory_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1088,7 +1368,7 @@ func (x *SetTenantMemberActiveRequest_BodyValue) String() string {
 func (*SetTenantMemberActiveRequest_BodyValue) ProtoMessage() {}
 
 func (x *SetTenantMemberActiveRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_directory_proto_msgTypes[21]
+	mi := &file_business_identity_v1_directory_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1120,7 +1400,7 @@ type SetTenantMemberRoleRequest_BodyValue struct {
 
 func (x *SetTenantMemberRoleRequest_BodyValue) Reset() {
 	*x = SetTenantMemberRoleRequest_BodyValue{}
-	mi := &file_business_identity_v1_directory_proto_msgTypes[22]
+	mi := &file_business_identity_v1_directory_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1132,7 +1412,7 @@ func (x *SetTenantMemberRoleRequest_BodyValue) String() string {
 func (*SetTenantMemberRoleRequest_BodyValue) ProtoMessage() {}
 
 func (x *SetTenantMemberRoleRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_directory_proto_msgTypes[22]
+	mi := &file_business_identity_v1_directory_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1164,7 +1444,7 @@ type SetTenantMemberLoginRequest_BodyValue struct {
 
 func (x *SetTenantMemberLoginRequest_BodyValue) Reset() {
 	*x = SetTenantMemberLoginRequest_BodyValue{}
-	mi := &file_business_identity_v1_directory_proto_msgTypes[23]
+	mi := &file_business_identity_v1_directory_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1176,7 +1456,7 @@ func (x *SetTenantMemberLoginRequest_BodyValue) String() string {
 func (*SetTenantMemberLoginRequest_BodyValue) ProtoMessage() {}
 
 func (x *SetTenantMemberLoginRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_directory_proto_msgTypes[23]
+	mi := &file_business_identity_v1_directory_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1209,7 +1489,7 @@ type IssueMemberAccessTokenRequest_BodyValue struct {
 
 func (x *IssueMemberAccessTokenRequest_BodyValue) Reset() {
 	*x = IssueMemberAccessTokenRequest_BodyValue{}
-	mi := &file_business_identity_v1_directory_proto_msgTypes[24]
+	mi := &file_business_identity_v1_directory_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1221,7 +1501,7 @@ func (x *IssueMemberAccessTokenRequest_BodyValue) String() string {
 func (*IssueMemberAccessTokenRequest_BodyValue) ProtoMessage() {}
 
 func (x *IssueMemberAccessTokenRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_directory_proto_msgTypes[24]
+	mi := &file_business_identity_v1_directory_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1261,7 +1541,7 @@ type UpdateTenantMemberProfileRequest_BodyValue struct {
 
 func (x *UpdateTenantMemberProfileRequest_BodyValue) Reset() {
 	*x = UpdateTenantMemberProfileRequest_BodyValue{}
-	mi := &file_business_identity_v1_directory_proto_msgTypes[25]
+	mi := &file_business_identity_v1_directory_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1273,7 +1553,7 @@ func (x *UpdateTenantMemberProfileRequest_BodyValue) String() string {
 func (*UpdateTenantMemberProfileRequest_BodyValue) ProtoMessage() {}
 
 func (x *UpdateTenantMemberProfileRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_directory_proto_msgTypes[25]
+	mi := &file_business_identity_v1_directory_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1314,7 +1594,7 @@ type CreateTenantPermissionGroupRequest_BodyValue struct {
 
 func (x *CreateTenantPermissionGroupRequest_BodyValue) Reset() {
 	*x = CreateTenantPermissionGroupRequest_BodyValue{}
-	mi := &file_business_identity_v1_directory_proto_msgTypes[26]
+	mi := &file_business_identity_v1_directory_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1326,7 +1606,7 @@ func (x *CreateTenantPermissionGroupRequest_BodyValue) String() string {
 func (*CreateTenantPermissionGroupRequest_BodyValue) ProtoMessage() {}
 
 func (x *CreateTenantPermissionGroupRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_directory_proto_msgTypes[26]
+	mi := &file_business_identity_v1_directory_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1376,7 +1656,7 @@ type UpdateTenantPermissionGroupRequest_BodyValue struct {
 
 func (x *UpdateTenantPermissionGroupRequest_BodyValue) Reset() {
 	*x = UpdateTenantPermissionGroupRequest_BodyValue{}
-	mi := &file_business_identity_v1_directory_proto_msgTypes[27]
+	mi := &file_business_identity_v1_directory_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1388,7 +1668,7 @@ func (x *UpdateTenantPermissionGroupRequest_BodyValue) String() string {
 func (*UpdateTenantPermissionGroupRequest_BodyValue) ProtoMessage() {}
 
 func (x *UpdateTenantPermissionGroupRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_business_identity_v1_directory_proto_msgTypes[27]
+	mi := &file_business_identity_v1_directory_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1435,6 +1715,58 @@ func (x *UpdateTenantPermissionGroupRequest_BodyValue) GetMemberIds() *v11.Permi
 func (x *UpdateTenantPermissionGroupRequest_BodyValue) GetDepartmentIds() *v11.PermissionGroupDepartmentIds {
 	if x != nil {
 		return x.DepartmentIds
+	}
+	return nil
+}
+
+type CreateTenantInvitationsRequest_BodyValue struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Targets       []string               `protobuf:"bytes,1,rep,name=targets,proto3" json:"targets,omitempty"`
+	RoleGrants    []*InvitationRoleGrant `protobuf:"bytes,2,rep,name=roleGrants,proto3" json:"roleGrants,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateTenantInvitationsRequest_BodyValue) Reset() {
+	*x = CreateTenantInvitationsRequest_BodyValue{}
+	mi := &file_business_identity_v1_directory_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateTenantInvitationsRequest_BodyValue) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateTenantInvitationsRequest_BodyValue) ProtoMessage() {}
+
+func (x *CreateTenantInvitationsRequest_BodyValue) ProtoReflect() protoreflect.Message {
+	mi := &file_business_identity_v1_directory_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateTenantInvitationsRequest_BodyValue.ProtoReflect.Descriptor instead.
+func (*CreateTenantInvitationsRequest_BodyValue) Descriptor() ([]byte, []int) {
+	return file_business_identity_v1_directory_proto_rawDescGZIP(), []int{22, 0}
+}
+
+func (x *CreateTenantInvitationsRequest_BodyValue) GetTargets() []string {
+	if x != nil {
+		return x.Targets
+	}
+	return nil
+}
+
+func (x *CreateTenantInvitationsRequest_BodyValue) GetRoleGrants() []*InvitationRoleGrant {
+	if x != nil {
+		return x.RoleGrants
 	}
 	return nil
 }
@@ -1501,15 +1833,15 @@ const file_business_identity_v1_directory_proto_rawDesc = "" +
 	"\bmemberId\x18\x01 \x01(\tB\x1e\xd2\xf3\x18\x1a:\x14\x12\x0eTenantMemberId\x18\x01 \x01b\x02IdH\x00R\bmemberId\x88\x01\x01B\v\n" +
 	"\t_memberId\"a\n" +
 	"\x1bListMemberAccessTokensReply\x12B\n" +
-	"\x05items\x18\x01 \x03(\v2$.aster.identity.v1.MemberAccessTokenB\x06\xd2\xf3\x18\x02\b\x01R\x05items\"\x88\x05\n" +
+	"\x05items\x18\x01 \x03(\v2$.aster.identity.v1.MemberAccessTokenB\x06\xd2\xf3\x18\x02\b\x01R\x05items\"\xf0\x05\n" +
 	"\x1dIssueMemberAccessTokenRequest\x12?\n" +
 	"\bmemberId\x18\x01 \x01(\tB\x1e\xd2\xf3\x18\x1a:\x14\x12\x0eTenantMemberId\x18\x01 \x01b\x02IdH\x00R\bmemberId\x88\x01\x01\x12\xa8\x01\n" +
 	"\n" +
 	"xCSRFToken\x18\x02 \x01(\tB\x80\x01\xd2\xf3\x18|\"\x0f{\"minLength\":1}:i\b\x02\x12\vSessionCSRF \x01*VCurrent CSRF token returned by GET /open/v1/auth/session for the same browser session.H\x01R\fX-CSRF-Token\x88\x01\x01\x12N\n" +
-	"\x04body\x18\x03 \x01(\v2:.aster.identity.v1.IssueMemberAccessTokenRequest.BodyValueR\x04body\x1a\x8e\x02\n" +
+	"\x04body\x18\x03 \x01(\v2:.aster.identity.v1.IssueMemberAccessTokenRequest.BodyValueR\x04body\x1a\xf6\x02\n" +
 	"\tBodyValue\x12?\n" +
-	"\x04name\x18\x01 \x01(\tB&\xd2\xf3\x18\"\b\x01\"\x1e{\"minLength\":1,\"maxLength\":80}H\x00R\x04name\x88\x01\x01\x12\x7f\n" +
-	"\rexpiresInDays\x18\x02 \x01(\x03BT\xd2\xf3\x18P\x1a1Omit to issue a token without an expiration date.\"\x1b{\"minimum\":1,\"maximum\":366}H\x01R\rexpiresInDays\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\a\n" +
+	"\x04name\x18\x01 \x01(\tB&\xd2\xf3\x18\"\b\x01\"\x1e{\"minLength\":1,\"maxLength\":80}H\x00R\x04name\x88\x01\x01\x12\xe6\x01\n" +
+	"\rexpiresInDays\x18\x02 \x01(\x03B\xba\x01\xd2\xf3\x18\xb5\x01\x1a\x95\x01When the sign-in policy sets tokenMaxDays, supply a lifetime no greater than that limit. Otherwise, omit to issue a token without an expiration date.\"\x1b{\"minimum\":1,\"maximum\":366}H\x01R\rexpiresInDays\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\a\n" +
 	"\x05_nameB\x10\n" +
 	"\x0e_expiresInDaysB\v\n" +
 	"\t_memberIdB\r\n" +
@@ -1559,7 +1891,33 @@ const file_business_identity_v1_directory_proto_rawDesc = "" +
 	"\x05_nameB\t\n" +
 	"\a_activeB\n" +
 	"\n" +
-	"\b_groupId2\xe7\x1c\n" +
+	"\b_groupId\"\xca\x01\n" +
+	"\x1cListTenantInvitationsRequest\x12F\n" +
+	"\x06cursor\x18\x01 \x01(\tB)\xd2\xf3\x18%\"\x1f{\"minLength\":1,\"maxLength\":512}:\x02\b\x01H\x00R\x06cursor\x88\x01\x01\x12M\n" +
+	"\x05limit\x18\x02 \x01(\x03B2\xd2\xf3\x18.\"({\"minimum\":1,\"maximum\":100,\"default\":50}:\x02\b\x01H\x01R\x05limit\x88\x01\x01B\t\n" +
+	"\a_cursorB\b\n" +
+	"\x06_limit\"\xa2\x01\n" +
+	"\x1aListTenantInvitationsReply\x12P\n" +
+	"\x05items\x18\x01 \x03(\v2#.aster.identity.v1.TenantInvitationB\x15\xd2\xf3\x18\x11\b\x01\x1a\rNewest first.R\x05items\x12#\n" +
+	"\n" +
+	"nextCursor\x18\x02 \x01(\tH\x00R\n" +
+	"nextCursor\x88\x01\x01B\r\n" +
+	"\v_nextCursor\"\x94\x04\n" +
+	"\x1eCreateTenantInvitationsRequest\x12O\n" +
+	"\x04body\x18\x01 \x01(\v2;.aster.identity.v1.CreateTenantInvitationsRequest.BodyValueR\x04body\x1a\xa0\x03\n" +
+	"\tBodyValue\x12\x85\x01\n" +
+	"\atargets\x18\x01 \x03(\tBk\xd2\xf3\x18g\b\x01\x1a\x11E-mail addresses.\"/{\"minItems\":1,\"maxItems\":50,\"uniqueItems\":true}Z\x1f{\"minLength\":3,\"maxLength\":254}R\atargets\x12\xe4\x01\n" +
+	"\n" +
+	"roleGrants\x18\x02 \x03(\v2&.aster.identity.v1.InvitationRoleGrantB\x9b\x01\xd2\xf3\x18\x96\x01\x1a\x82\x01Roles that everyone in targets gets a few seconds after accepting. The caller must be able to give each role now and at that time.\"\x0f{\"maxItems\":20}R\n" +
+	"roleGrants:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}\"a\n" +
+	"\x1cCreateTenantInvitationsReply\x12A\n" +
+	"\x05items\x18\x01 \x03(\v2#.aster.identity.v1.TenantInvitationB\x06\xd2\xf3\x18\x02\b\x01R\x05items\"v\n" +
+	"\x1dResendTenantInvitationRequest\x12D\n" +
+	"\finvitationId\x18\x01 \x01(\tB\x1b\xd2\xf3\x18\x17\"\x11{\"format\":\"uuid\"}:\x02 \x01H\x00R\finvitationId\x88\x01\x01B\x0f\n" +
+	"\r_invitationId\"v\n" +
+	"\x1dRevokeTenantInvitationRequest\x12D\n" +
+	"\finvitationId\x18\x01 \x01(\tB\x1b\xd2\xf3\x18\x17\"\x11{\"format\":\"uuid\"}:\x02 \x01H\x00R\finvitationId\x88\x01\x01B\x0f\n" +
+	"\r_invitationId2\xf3\"\n" +
 	"\x14BusinessDirectoryAPI\x12\x90\x01\n" +
 	"\n" +
 	"GetOpenAPI\x12$.aster.identity.v1.GetOpenAPIRequest\x1a\x14.google.api.HttpBody\"F\xe2\xf3\x18%\n" +
@@ -1579,7 +1937,15 @@ const file_business_identity_v1_directory_proto_rawDesc = "" +
 	"\x13SetTenantMemberRole\x12-.aster.identity.v1.SetTenantMemberRoleRequest\x1a\x1f.aster.identity.v1.TenantMember\"Q\xe2\xf3\x18\x18\n" +
 	"\x13setTenantMemberRole\x10\xc8\x01\x82\xd3\xe4\x93\x02/:\x04body\x1a'/open/v1/tenant/members/{memberId}/role\x12\xbc\x01\n" +
 	"\x14SetTenantMemberLogin\x12..aster.identity.v1.SetTenantMemberLoginRequest\x1a\x1f.aster.identity.v1.TenantMember\"S\xe2\xf3\x18\x19\n" +
-	"\x14setTenantMemberLogin\x10\xc8\x01\x82\xd3\xe4\x93\x020:\x04body\x1a(/open/v1/tenant/members/{memberId}/login\x12\xd3\x01\n" +
+	"\x14setTenantMemberLogin\x10\xc8\x01\x82\xd3\xe4\x93\x020:\x04body\x1a(/open/v1/tenant/members/{memberId}/login\x12\xba\x01\n" +
+	"\x15ListTenantInvitations\x12/.aster.identity.v1.ListTenantInvitationsRequest\x1a-.aster.identity.v1.ListTenantInvitationsReply\"A\xe2\xf3\x18\x1a\n" +
+	"\x15listTenantInvitations\x10\xc8\x01\x82\xd3\xe4\x93\x02\x1d\x12\x1b/open/v1/tenant/invitations\x12\xc8\x01\n" +
+	"\x17CreateTenantInvitations\x121.aster.identity.v1.CreateTenantInvitationsRequest\x1a/.aster.identity.v1.CreateTenantInvitationsReply\"I\xe2\xf3\x18\x1c\n" +
+	"\x17createTenantInvitations\x10\xc9\x01\x82\xd3\xe4\x93\x02#:\x04body\"\x1b/open/v1/tenant/invitations\x12\xc9\x01\n" +
+	"\x16ResendTenantInvitation\x120.aster.identity.v1.ResendTenantInvitationRequest\x1a#.aster.identity.v1.TenantInvitation\"X\xe2\xf3\x18\x1b\n" +
+	"\x16resendTenantInvitation\x10\xc8\x01\x82\xd3\xe4\x93\x023\"1/open/v1/tenant/invitations/{invitationId}:resend\x12\xb5\x01\n" +
+	"\x16RevokeTenantInvitation\x120.aster.identity.v1.RevokeTenantInvitationRequest\x1a\x16.google.protobuf.Empty\"Q\xe2\xf3\x18\x1b\n" +
+	"\x16revokeTenantInvitation\x10\xcc\x01\x82\xd3\xe4\x93\x02,**/open/v1/tenant/invitations/{invitationId}\x12\xd3\x01\n" +
 	"\x16ListMemberAccessTokens\x120.aster.identity.v1.ListMemberAccessTokensRequest\x1a..aster.identity.v1.ListMemberAccessTokensReply\"W\xe2\xf3\x18\x1b\n" +
 	"\x16listMemberAccessTokens\x10\xc8\x01\x82\xd3\xe4\x93\x022\x120/open/v1/tenant/members/{memberId}/access-tokens\x12\xd5\x01\n" +
 	"\x16IssueMemberAccessToken\x120.aster.identity.v1.IssueMemberAccessTokenRequest\x1a*.aster.identity.v1.IssuedMemberAccessToken\"]\xe2\xf3\x18\x1b\n" +
@@ -1614,7 +1980,7 @@ func file_business_identity_v1_directory_proto_rawDescGZIP() []byte {
 }
 
 var file_business_identity_v1_directory_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_business_identity_v1_directory_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
+var file_business_identity_v1_directory_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
 var file_business_identity_v1_directory_proto_goTypes = []any{
 	(SetTenantMemberRoleRequest_BodyValue_RoleKind)(0),   // 0: aster.identity.v1.SetTenantMemberRoleRequest.BodyValue.RoleKind
 	(*GetOpenAPIRequest)(nil),                            // 1: aster.identity.v1.GetOpenAPIRequest
@@ -1637,89 +2003,110 @@ var file_business_identity_v1_directory_proto_goTypes = []any{
 	(*CreateTenantPermissionGroupRequest)(nil),           // 18: aster.identity.v1.CreateTenantPermissionGroupRequest
 	(*GetTenantPermissionGroupRequest)(nil),              // 19: aster.identity.v1.GetTenantPermissionGroupRequest
 	(*UpdateTenantPermissionGroupRequest)(nil),           // 20: aster.identity.v1.UpdateTenantPermissionGroupRequest
-	(*CreateTenantMemberRequest_BodyValue)(nil),          // 21: aster.identity.v1.CreateTenantMemberRequest.BodyValue
-	(*SetTenantMemberActiveRequest_BodyValue)(nil),       // 22: aster.identity.v1.SetTenantMemberActiveRequest.BodyValue
-	(*SetTenantMemberRoleRequest_BodyValue)(nil),         // 23: aster.identity.v1.SetTenantMemberRoleRequest.BodyValue
-	(*SetTenantMemberLoginRequest_BodyValue)(nil),        // 24: aster.identity.v1.SetTenantMemberLoginRequest.BodyValue
-	(*IssueMemberAccessTokenRequest_BodyValue)(nil),      // 25: aster.identity.v1.IssueMemberAccessTokenRequest.BodyValue
-	(*UpdateTenantMemberProfileRequest_BodyValue)(nil),   // 26: aster.identity.v1.UpdateTenantMemberProfileRequest.BodyValue
-	(*CreateTenantPermissionGroupRequest_BodyValue)(nil), // 27: aster.identity.v1.CreateTenantPermissionGroupRequest.BodyValue
-	(*UpdateTenantPermissionGroupRequest_BodyValue)(nil), // 28: aster.identity.v1.UpdateTenantPermissionGroupRequest.BodyValue
-	(*TenantMember)(nil),                                 // 29: aster.identity.v1.TenantMember
-	(*MemberAccessToken)(nil),                            // 30: aster.identity.v1.MemberAccessToken
-	(*OrganizationDirectoryInput)(nil),                   // 31: aster.identity.v1.OrganizationDirectoryInput
-	(*TenantMemberKind)(nil),                             // 32: aster.identity.v1.TenantMemberKind
-	(*TenantMemberProfile)(nil),                          // 33: aster.identity.v1.TenantMemberProfile
-	(*v11.PermissionGroupMemberIds)(nil),                 // 34: aster.common.v1.PermissionGroupMemberIds
-	(*v11.PermissionGroupDepartmentIds)(nil),             // 35: aster.common.v1.PermissionGroupDepartmentIds
-	(*httpbody.HttpBody)(nil),                            // 36: google.api.HttpBody
-	(*TenantProfile)(nil),                                // 37: aster.identity.v1.TenantProfile
-	(*IssuedMemberAccessToken)(nil),                      // 38: aster.identity.v1.IssuedMemberAccessToken
-	(*emptypb.Empty)(nil),                                // 39: google.protobuf.Empty
-	(*OrganizationDirectory)(nil),                        // 40: aster.identity.v1.OrganizationDirectory
-	(*v11.PermissionGroupSummariesPayload)(nil),          // 41: aster.common.v1.PermissionGroupSummariesPayload
-	(*v11.TenantPermissionGroup)(nil),                    // 42: aster.common.v1.TenantPermissionGroup
+	(*ListTenantInvitationsRequest)(nil),                 // 21: aster.identity.v1.ListTenantInvitationsRequest
+	(*ListTenantInvitationsReply)(nil),                   // 22: aster.identity.v1.ListTenantInvitationsReply
+	(*CreateTenantInvitationsRequest)(nil),               // 23: aster.identity.v1.CreateTenantInvitationsRequest
+	(*CreateTenantInvitationsReply)(nil),                 // 24: aster.identity.v1.CreateTenantInvitationsReply
+	(*ResendTenantInvitationRequest)(nil),                // 25: aster.identity.v1.ResendTenantInvitationRequest
+	(*RevokeTenantInvitationRequest)(nil),                // 26: aster.identity.v1.RevokeTenantInvitationRequest
+	(*CreateTenantMemberRequest_BodyValue)(nil),          // 27: aster.identity.v1.CreateTenantMemberRequest.BodyValue
+	(*SetTenantMemberActiveRequest_BodyValue)(nil),       // 28: aster.identity.v1.SetTenantMemberActiveRequest.BodyValue
+	(*SetTenantMemberRoleRequest_BodyValue)(nil),         // 29: aster.identity.v1.SetTenantMemberRoleRequest.BodyValue
+	(*SetTenantMemberLoginRequest_BodyValue)(nil),        // 30: aster.identity.v1.SetTenantMemberLoginRequest.BodyValue
+	(*IssueMemberAccessTokenRequest_BodyValue)(nil),      // 31: aster.identity.v1.IssueMemberAccessTokenRequest.BodyValue
+	(*UpdateTenantMemberProfileRequest_BodyValue)(nil),   // 32: aster.identity.v1.UpdateTenantMemberProfileRequest.BodyValue
+	(*CreateTenantPermissionGroupRequest_BodyValue)(nil), // 33: aster.identity.v1.CreateTenantPermissionGroupRequest.BodyValue
+	(*UpdateTenantPermissionGroupRequest_BodyValue)(nil), // 34: aster.identity.v1.UpdateTenantPermissionGroupRequest.BodyValue
+	(*CreateTenantInvitationsRequest_BodyValue)(nil),     // 35: aster.identity.v1.CreateTenantInvitationsRequest.BodyValue
+	(*TenantMember)(nil),                                 // 36: aster.identity.v1.TenantMember
+	(*MemberAccessToken)(nil),                            // 37: aster.identity.v1.MemberAccessToken
+	(*OrganizationDirectoryInput)(nil),                   // 38: aster.identity.v1.OrganizationDirectoryInput
+	(*TenantInvitation)(nil),                             // 39: aster.identity.v1.TenantInvitation
+	(*TenantMemberKind)(nil),                             // 40: aster.identity.v1.TenantMemberKind
+	(*TenantMemberProfile)(nil),                          // 41: aster.identity.v1.TenantMemberProfile
+	(*v11.PermissionGroupMemberIds)(nil),                 // 42: aster.common.v1.PermissionGroupMemberIds
+	(*v11.PermissionGroupDepartmentIds)(nil),             // 43: aster.common.v1.PermissionGroupDepartmentIds
+	(*InvitationRoleGrant)(nil),                          // 44: aster.identity.v1.InvitationRoleGrant
+	(*httpbody.HttpBody)(nil),                            // 45: google.api.HttpBody
+	(*TenantProfile)(nil),                                // 46: aster.identity.v1.TenantProfile
+	(*emptypb.Empty)(nil),                                // 47: google.protobuf.Empty
+	(*IssuedMemberAccessToken)(nil),                      // 48: aster.identity.v1.IssuedMemberAccessToken
+	(*OrganizationDirectory)(nil),                        // 49: aster.identity.v1.OrganizationDirectory
+	(*v11.PermissionGroupSummariesPayload)(nil),          // 50: aster.common.v1.PermissionGroupSummariesPayload
+	(*v11.TenantPermissionGroup)(nil),                    // 51: aster.common.v1.TenantPermissionGroup
 }
 var file_business_identity_v1_directory_proto_depIdxs = []int32{
-	29, // 0: aster.identity.v1.ListTenantMembersReply.items:type_name -> aster.identity.v1.TenantMember
-	21, // 1: aster.identity.v1.CreateTenantMemberRequest.body:type_name -> aster.identity.v1.CreateTenantMemberRequest.BodyValue
-	22, // 2: aster.identity.v1.SetTenantMemberActiveRequest.body:type_name -> aster.identity.v1.SetTenantMemberActiveRequest.BodyValue
-	23, // 3: aster.identity.v1.SetTenantMemberRoleRequest.body:type_name -> aster.identity.v1.SetTenantMemberRoleRequest.BodyValue
-	24, // 4: aster.identity.v1.SetTenantMemberLoginRequest.body:type_name -> aster.identity.v1.SetTenantMemberLoginRequest.BodyValue
-	30, // 5: aster.identity.v1.ListMemberAccessTokensReply.items:type_name -> aster.identity.v1.MemberAccessToken
-	25, // 6: aster.identity.v1.IssueMemberAccessTokenRequest.body:type_name -> aster.identity.v1.IssueMemberAccessTokenRequest.BodyValue
-	26, // 7: aster.identity.v1.UpdateTenantMemberProfileRequest.body:type_name -> aster.identity.v1.UpdateTenantMemberProfileRequest.BodyValue
-	31, // 8: aster.identity.v1.ReplaceOrganizationDirectoryRequest.body:type_name -> aster.identity.v1.OrganizationDirectoryInput
-	27, // 9: aster.identity.v1.CreateTenantPermissionGroupRequest.body:type_name -> aster.identity.v1.CreateTenantPermissionGroupRequest.BodyValue
-	28, // 10: aster.identity.v1.UpdateTenantPermissionGroupRequest.body:type_name -> aster.identity.v1.UpdateTenantPermissionGroupRequest.BodyValue
-	32, // 11: aster.identity.v1.CreateTenantMemberRequest.BodyValue.kind:type_name -> aster.identity.v1.TenantMemberKind
-	0,  // 12: aster.identity.v1.SetTenantMemberRoleRequest.BodyValue.role:type_name -> aster.identity.v1.SetTenantMemberRoleRequest.BodyValue.RoleKind
-	33, // 13: aster.identity.v1.UpdateTenantMemberProfileRequest.BodyValue.profile:type_name -> aster.identity.v1.TenantMemberProfile
-	34, // 14: aster.identity.v1.CreateTenantPermissionGroupRequest.BodyValue.memberIds:type_name -> aster.common.v1.PermissionGroupMemberIds
-	35, // 15: aster.identity.v1.CreateTenantPermissionGroupRequest.BodyValue.departmentIds:type_name -> aster.common.v1.PermissionGroupDepartmentIds
-	34, // 16: aster.identity.v1.UpdateTenantPermissionGroupRequest.BodyValue.memberIds:type_name -> aster.common.v1.PermissionGroupMemberIds
-	35, // 17: aster.identity.v1.UpdateTenantPermissionGroupRequest.BodyValue.departmentIds:type_name -> aster.common.v1.PermissionGroupDepartmentIds
-	1,  // 18: aster.identity.v1.BusinessDirectoryAPI.GetOpenAPI:input_type -> aster.identity.v1.GetOpenAPIRequest
-	2,  // 19: aster.identity.v1.BusinessDirectoryAPI.GetCurrentTenantProfile:input_type -> aster.identity.v1.GetCurrentTenantProfileRequest
-	3,  // 20: aster.identity.v1.BusinessDirectoryAPI.ListTenantMembers:input_type -> aster.identity.v1.ListTenantMembersRequest
-	5,  // 21: aster.identity.v1.BusinessDirectoryAPI.CreateTenantMember:input_type -> aster.identity.v1.CreateTenantMemberRequest
-	6,  // 22: aster.identity.v1.BusinessDirectoryAPI.GetTenantMember:input_type -> aster.identity.v1.GetTenantMemberRequest
-	7,  // 23: aster.identity.v1.BusinessDirectoryAPI.SetTenantMemberActive:input_type -> aster.identity.v1.SetTenantMemberActiveRequest
-	8,  // 24: aster.identity.v1.BusinessDirectoryAPI.SetTenantMemberRole:input_type -> aster.identity.v1.SetTenantMemberRoleRequest
-	9,  // 25: aster.identity.v1.BusinessDirectoryAPI.SetTenantMemberLogin:input_type -> aster.identity.v1.SetTenantMemberLoginRequest
-	10, // 26: aster.identity.v1.BusinessDirectoryAPI.ListMemberAccessTokens:input_type -> aster.identity.v1.ListMemberAccessTokensRequest
-	12, // 27: aster.identity.v1.BusinessDirectoryAPI.IssueMemberAccessToken:input_type -> aster.identity.v1.IssueMemberAccessTokenRequest
-	13, // 28: aster.identity.v1.BusinessDirectoryAPI.RevokeMemberAccessToken:input_type -> aster.identity.v1.RevokeMemberAccessTokenRequest
-	14, // 29: aster.identity.v1.BusinessDirectoryAPI.UpdateTenantMemberProfile:input_type -> aster.identity.v1.UpdateTenantMemberProfileRequest
-	15, // 30: aster.identity.v1.BusinessDirectoryAPI.GetOrganizationDirectory:input_type -> aster.identity.v1.GetOrganizationDirectoryRequest
-	16, // 31: aster.identity.v1.BusinessDirectoryAPI.ReplaceOrganizationDirectory:input_type -> aster.identity.v1.ReplaceOrganizationDirectoryRequest
-	17, // 32: aster.identity.v1.BusinessDirectoryAPI.ListTenantPermissionGroups:input_type -> aster.identity.v1.ListTenantPermissionGroupsRequest
-	18, // 33: aster.identity.v1.BusinessDirectoryAPI.CreateTenantPermissionGroup:input_type -> aster.identity.v1.CreateTenantPermissionGroupRequest
-	19, // 34: aster.identity.v1.BusinessDirectoryAPI.GetTenantPermissionGroup:input_type -> aster.identity.v1.GetTenantPermissionGroupRequest
-	20, // 35: aster.identity.v1.BusinessDirectoryAPI.UpdateTenantPermissionGroup:input_type -> aster.identity.v1.UpdateTenantPermissionGroupRequest
-	36, // 36: aster.identity.v1.BusinessDirectoryAPI.GetOpenAPI:output_type -> google.api.HttpBody
-	37, // 37: aster.identity.v1.BusinessDirectoryAPI.GetCurrentTenantProfile:output_type -> aster.identity.v1.TenantProfile
-	4,  // 38: aster.identity.v1.BusinessDirectoryAPI.ListTenantMembers:output_type -> aster.identity.v1.ListTenantMembersReply
-	29, // 39: aster.identity.v1.BusinessDirectoryAPI.CreateTenantMember:output_type -> aster.identity.v1.TenantMember
-	29, // 40: aster.identity.v1.BusinessDirectoryAPI.GetTenantMember:output_type -> aster.identity.v1.TenantMember
-	29, // 41: aster.identity.v1.BusinessDirectoryAPI.SetTenantMemberActive:output_type -> aster.identity.v1.TenantMember
-	29, // 42: aster.identity.v1.BusinessDirectoryAPI.SetTenantMemberRole:output_type -> aster.identity.v1.TenantMember
-	29, // 43: aster.identity.v1.BusinessDirectoryAPI.SetTenantMemberLogin:output_type -> aster.identity.v1.TenantMember
-	11, // 44: aster.identity.v1.BusinessDirectoryAPI.ListMemberAccessTokens:output_type -> aster.identity.v1.ListMemberAccessTokensReply
-	38, // 45: aster.identity.v1.BusinessDirectoryAPI.IssueMemberAccessToken:output_type -> aster.identity.v1.IssuedMemberAccessToken
-	39, // 46: aster.identity.v1.BusinessDirectoryAPI.RevokeMemberAccessToken:output_type -> google.protobuf.Empty
-	29, // 47: aster.identity.v1.BusinessDirectoryAPI.UpdateTenantMemberProfile:output_type -> aster.identity.v1.TenantMember
-	40, // 48: aster.identity.v1.BusinessDirectoryAPI.GetOrganizationDirectory:output_type -> aster.identity.v1.OrganizationDirectory
-	40, // 49: aster.identity.v1.BusinessDirectoryAPI.ReplaceOrganizationDirectory:output_type -> aster.identity.v1.OrganizationDirectory
-	41, // 50: aster.identity.v1.BusinessDirectoryAPI.ListTenantPermissionGroups:output_type -> aster.common.v1.PermissionGroupSummariesPayload
-	42, // 51: aster.identity.v1.BusinessDirectoryAPI.CreateTenantPermissionGroup:output_type -> aster.common.v1.TenantPermissionGroup
-	42, // 52: aster.identity.v1.BusinessDirectoryAPI.GetTenantPermissionGroup:output_type -> aster.common.v1.TenantPermissionGroup
-	42, // 53: aster.identity.v1.BusinessDirectoryAPI.UpdateTenantPermissionGroup:output_type -> aster.common.v1.TenantPermissionGroup
-	36, // [36:54] is the sub-list for method output_type
-	18, // [18:36] is the sub-list for method input_type
-	18, // [18:18] is the sub-list for extension type_name
-	18, // [18:18] is the sub-list for extension extendee
-	0,  // [0:18] is the sub-list for field type_name
+	36, // 0: aster.identity.v1.ListTenantMembersReply.items:type_name -> aster.identity.v1.TenantMember
+	27, // 1: aster.identity.v1.CreateTenantMemberRequest.body:type_name -> aster.identity.v1.CreateTenantMemberRequest.BodyValue
+	28, // 2: aster.identity.v1.SetTenantMemberActiveRequest.body:type_name -> aster.identity.v1.SetTenantMemberActiveRequest.BodyValue
+	29, // 3: aster.identity.v1.SetTenantMemberRoleRequest.body:type_name -> aster.identity.v1.SetTenantMemberRoleRequest.BodyValue
+	30, // 4: aster.identity.v1.SetTenantMemberLoginRequest.body:type_name -> aster.identity.v1.SetTenantMemberLoginRequest.BodyValue
+	37, // 5: aster.identity.v1.ListMemberAccessTokensReply.items:type_name -> aster.identity.v1.MemberAccessToken
+	31, // 6: aster.identity.v1.IssueMemberAccessTokenRequest.body:type_name -> aster.identity.v1.IssueMemberAccessTokenRequest.BodyValue
+	32, // 7: aster.identity.v1.UpdateTenantMemberProfileRequest.body:type_name -> aster.identity.v1.UpdateTenantMemberProfileRequest.BodyValue
+	38, // 8: aster.identity.v1.ReplaceOrganizationDirectoryRequest.body:type_name -> aster.identity.v1.OrganizationDirectoryInput
+	33, // 9: aster.identity.v1.CreateTenantPermissionGroupRequest.body:type_name -> aster.identity.v1.CreateTenantPermissionGroupRequest.BodyValue
+	34, // 10: aster.identity.v1.UpdateTenantPermissionGroupRequest.body:type_name -> aster.identity.v1.UpdateTenantPermissionGroupRequest.BodyValue
+	39, // 11: aster.identity.v1.ListTenantInvitationsReply.items:type_name -> aster.identity.v1.TenantInvitation
+	35, // 12: aster.identity.v1.CreateTenantInvitationsRequest.body:type_name -> aster.identity.v1.CreateTenantInvitationsRequest.BodyValue
+	39, // 13: aster.identity.v1.CreateTenantInvitationsReply.items:type_name -> aster.identity.v1.TenantInvitation
+	40, // 14: aster.identity.v1.CreateTenantMemberRequest.BodyValue.kind:type_name -> aster.identity.v1.TenantMemberKind
+	0,  // 15: aster.identity.v1.SetTenantMemberRoleRequest.BodyValue.role:type_name -> aster.identity.v1.SetTenantMemberRoleRequest.BodyValue.RoleKind
+	41, // 16: aster.identity.v1.UpdateTenantMemberProfileRequest.BodyValue.profile:type_name -> aster.identity.v1.TenantMemberProfile
+	42, // 17: aster.identity.v1.CreateTenantPermissionGroupRequest.BodyValue.memberIds:type_name -> aster.common.v1.PermissionGroupMemberIds
+	43, // 18: aster.identity.v1.CreateTenantPermissionGroupRequest.BodyValue.departmentIds:type_name -> aster.common.v1.PermissionGroupDepartmentIds
+	42, // 19: aster.identity.v1.UpdateTenantPermissionGroupRequest.BodyValue.memberIds:type_name -> aster.common.v1.PermissionGroupMemberIds
+	43, // 20: aster.identity.v1.UpdateTenantPermissionGroupRequest.BodyValue.departmentIds:type_name -> aster.common.v1.PermissionGroupDepartmentIds
+	44, // 21: aster.identity.v1.CreateTenantInvitationsRequest.BodyValue.roleGrants:type_name -> aster.identity.v1.InvitationRoleGrant
+	1,  // 22: aster.identity.v1.BusinessDirectoryAPI.GetOpenAPI:input_type -> aster.identity.v1.GetOpenAPIRequest
+	2,  // 23: aster.identity.v1.BusinessDirectoryAPI.GetCurrentTenantProfile:input_type -> aster.identity.v1.GetCurrentTenantProfileRequest
+	3,  // 24: aster.identity.v1.BusinessDirectoryAPI.ListTenantMembers:input_type -> aster.identity.v1.ListTenantMembersRequest
+	5,  // 25: aster.identity.v1.BusinessDirectoryAPI.CreateTenantMember:input_type -> aster.identity.v1.CreateTenantMemberRequest
+	6,  // 26: aster.identity.v1.BusinessDirectoryAPI.GetTenantMember:input_type -> aster.identity.v1.GetTenantMemberRequest
+	7,  // 27: aster.identity.v1.BusinessDirectoryAPI.SetTenantMemberActive:input_type -> aster.identity.v1.SetTenantMemberActiveRequest
+	8,  // 28: aster.identity.v1.BusinessDirectoryAPI.SetTenantMemberRole:input_type -> aster.identity.v1.SetTenantMemberRoleRequest
+	9,  // 29: aster.identity.v1.BusinessDirectoryAPI.SetTenantMemberLogin:input_type -> aster.identity.v1.SetTenantMemberLoginRequest
+	21, // 30: aster.identity.v1.BusinessDirectoryAPI.ListTenantInvitations:input_type -> aster.identity.v1.ListTenantInvitationsRequest
+	23, // 31: aster.identity.v1.BusinessDirectoryAPI.CreateTenantInvitations:input_type -> aster.identity.v1.CreateTenantInvitationsRequest
+	25, // 32: aster.identity.v1.BusinessDirectoryAPI.ResendTenantInvitation:input_type -> aster.identity.v1.ResendTenantInvitationRequest
+	26, // 33: aster.identity.v1.BusinessDirectoryAPI.RevokeTenantInvitation:input_type -> aster.identity.v1.RevokeTenantInvitationRequest
+	10, // 34: aster.identity.v1.BusinessDirectoryAPI.ListMemberAccessTokens:input_type -> aster.identity.v1.ListMemberAccessTokensRequest
+	12, // 35: aster.identity.v1.BusinessDirectoryAPI.IssueMemberAccessToken:input_type -> aster.identity.v1.IssueMemberAccessTokenRequest
+	13, // 36: aster.identity.v1.BusinessDirectoryAPI.RevokeMemberAccessToken:input_type -> aster.identity.v1.RevokeMemberAccessTokenRequest
+	14, // 37: aster.identity.v1.BusinessDirectoryAPI.UpdateTenantMemberProfile:input_type -> aster.identity.v1.UpdateTenantMemberProfileRequest
+	15, // 38: aster.identity.v1.BusinessDirectoryAPI.GetOrganizationDirectory:input_type -> aster.identity.v1.GetOrganizationDirectoryRequest
+	16, // 39: aster.identity.v1.BusinessDirectoryAPI.ReplaceOrganizationDirectory:input_type -> aster.identity.v1.ReplaceOrganizationDirectoryRequest
+	17, // 40: aster.identity.v1.BusinessDirectoryAPI.ListTenantPermissionGroups:input_type -> aster.identity.v1.ListTenantPermissionGroupsRequest
+	18, // 41: aster.identity.v1.BusinessDirectoryAPI.CreateTenantPermissionGroup:input_type -> aster.identity.v1.CreateTenantPermissionGroupRequest
+	19, // 42: aster.identity.v1.BusinessDirectoryAPI.GetTenantPermissionGroup:input_type -> aster.identity.v1.GetTenantPermissionGroupRequest
+	20, // 43: aster.identity.v1.BusinessDirectoryAPI.UpdateTenantPermissionGroup:input_type -> aster.identity.v1.UpdateTenantPermissionGroupRequest
+	45, // 44: aster.identity.v1.BusinessDirectoryAPI.GetOpenAPI:output_type -> google.api.HttpBody
+	46, // 45: aster.identity.v1.BusinessDirectoryAPI.GetCurrentTenantProfile:output_type -> aster.identity.v1.TenantProfile
+	4,  // 46: aster.identity.v1.BusinessDirectoryAPI.ListTenantMembers:output_type -> aster.identity.v1.ListTenantMembersReply
+	36, // 47: aster.identity.v1.BusinessDirectoryAPI.CreateTenantMember:output_type -> aster.identity.v1.TenantMember
+	36, // 48: aster.identity.v1.BusinessDirectoryAPI.GetTenantMember:output_type -> aster.identity.v1.TenantMember
+	36, // 49: aster.identity.v1.BusinessDirectoryAPI.SetTenantMemberActive:output_type -> aster.identity.v1.TenantMember
+	36, // 50: aster.identity.v1.BusinessDirectoryAPI.SetTenantMemberRole:output_type -> aster.identity.v1.TenantMember
+	36, // 51: aster.identity.v1.BusinessDirectoryAPI.SetTenantMemberLogin:output_type -> aster.identity.v1.TenantMember
+	22, // 52: aster.identity.v1.BusinessDirectoryAPI.ListTenantInvitations:output_type -> aster.identity.v1.ListTenantInvitationsReply
+	24, // 53: aster.identity.v1.BusinessDirectoryAPI.CreateTenantInvitations:output_type -> aster.identity.v1.CreateTenantInvitationsReply
+	39, // 54: aster.identity.v1.BusinessDirectoryAPI.ResendTenantInvitation:output_type -> aster.identity.v1.TenantInvitation
+	47, // 55: aster.identity.v1.BusinessDirectoryAPI.RevokeTenantInvitation:output_type -> google.protobuf.Empty
+	11, // 56: aster.identity.v1.BusinessDirectoryAPI.ListMemberAccessTokens:output_type -> aster.identity.v1.ListMemberAccessTokensReply
+	48, // 57: aster.identity.v1.BusinessDirectoryAPI.IssueMemberAccessToken:output_type -> aster.identity.v1.IssuedMemberAccessToken
+	47, // 58: aster.identity.v1.BusinessDirectoryAPI.RevokeMemberAccessToken:output_type -> google.protobuf.Empty
+	36, // 59: aster.identity.v1.BusinessDirectoryAPI.UpdateTenantMemberProfile:output_type -> aster.identity.v1.TenantMember
+	49, // 60: aster.identity.v1.BusinessDirectoryAPI.GetOrganizationDirectory:output_type -> aster.identity.v1.OrganizationDirectory
+	49, // 61: aster.identity.v1.BusinessDirectoryAPI.ReplaceOrganizationDirectory:output_type -> aster.identity.v1.OrganizationDirectory
+	50, // 62: aster.identity.v1.BusinessDirectoryAPI.ListTenantPermissionGroups:output_type -> aster.common.v1.PermissionGroupSummariesPayload
+	51, // 63: aster.identity.v1.BusinessDirectoryAPI.CreateTenantPermissionGroup:output_type -> aster.common.v1.TenantPermissionGroup
+	51, // 64: aster.identity.v1.BusinessDirectoryAPI.GetTenantPermissionGroup:output_type -> aster.common.v1.TenantPermissionGroup
+	51, // 65: aster.identity.v1.BusinessDirectoryAPI.UpdateTenantPermissionGroup:output_type -> aster.common.v1.TenantPermissionGroup
+	44, // [44:66] is the sub-list for method output_type
+	22, // [22:44] is the sub-list for method input_type
+	22, // [22:22] is the sub-list for extension type_name
+	22, // [22:22] is the sub-list for extension extendee
+	0,  // [0:22] is the sub-list for field type_name
 }
 
 func init() { file_business_identity_v1_directory_proto_init() }
@@ -1740,19 +2127,23 @@ func file_business_identity_v1_directory_proto_init() {
 	file_business_identity_v1_directory_proto_msgTypes[19].OneofWrappers = []any{}
 	file_business_identity_v1_directory_proto_msgTypes[20].OneofWrappers = []any{}
 	file_business_identity_v1_directory_proto_msgTypes[21].OneofWrappers = []any{}
-	file_business_identity_v1_directory_proto_msgTypes[22].OneofWrappers = []any{}
-	file_business_identity_v1_directory_proto_msgTypes[23].OneofWrappers = []any{}
 	file_business_identity_v1_directory_proto_msgTypes[24].OneofWrappers = []any{}
 	file_business_identity_v1_directory_proto_msgTypes[25].OneofWrappers = []any{}
 	file_business_identity_v1_directory_proto_msgTypes[26].OneofWrappers = []any{}
 	file_business_identity_v1_directory_proto_msgTypes[27].OneofWrappers = []any{}
+	file_business_identity_v1_directory_proto_msgTypes[28].OneofWrappers = []any{}
+	file_business_identity_v1_directory_proto_msgTypes[29].OneofWrappers = []any{}
+	file_business_identity_v1_directory_proto_msgTypes[30].OneofWrappers = []any{}
+	file_business_identity_v1_directory_proto_msgTypes[31].OneofWrappers = []any{}
+	file_business_identity_v1_directory_proto_msgTypes[32].OneofWrappers = []any{}
+	file_business_identity_v1_directory_proto_msgTypes[33].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_business_identity_v1_directory_proto_rawDesc), len(file_business_identity_v1_directory_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   28,
+			NumMessages:   35,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

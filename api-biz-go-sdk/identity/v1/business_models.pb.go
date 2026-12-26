@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/identity/v1/models.proto sha256: b85024549658d90744328d20dbb963e239fa7be8246e392e20c83113b3cded04
+// business/identity/v1/models.proto sha256: 6d6f2dae07541c4fa9e2afbcf98d5112ba1bd24cd0a09cd82e2e2c7e1a2eff4e
 // source: api-biz-go-sdk/identity/v1/business_models.proto
 
 package identityv1
@@ -66,6 +66,29 @@ const AgentRun_MODE_EXECUTE = v1.AgentRun_MODE_EXECUTE
 
 var AgentRun_ModeKind_name = v1.AgentRun_ModeKind_name
 var AgentRun_ModeKind_value = v1.AgentRun_ModeKind_value
+
+type AgentRun_ActionKind = v1.AgentRun_ActionKind
+
+const AgentRun_ACTION_UNSPECIFIED = v1.AgentRun_ACTION_UNSPECIFIED
+const AgentRun_ACTION_ANSWER = v1.AgentRun_ACTION_ANSWER
+const AgentRun_ACTION_SUSPEND = v1.AgentRun_ACTION_SUSPEND
+const AgentRun_ACTION_RESUME = v1.AgentRun_ACTION_RESUME
+const AgentRun_ACTION_CANCEL = v1.AgentRun_ACTION_CANCEL
+
+var AgentRun_ActionKind_name = v1.AgentRun_ActionKind_name
+var AgentRun_ActionKind_value = v1.AgentRun_ActionKind_value
+
+type AgentPlanStep_StatusKind = v1.AgentPlanStep_StatusKind
+
+const AgentPlanStep_STATUS_UNSPECIFIED = v1.AgentPlanStep_STATUS_UNSPECIFIED
+const AgentPlanStep_STATUS_PENDING = v1.AgentPlanStep_STATUS_PENDING
+const AgentPlanStep_STATUS_ACTIVE = v1.AgentPlanStep_STATUS_ACTIVE
+const AgentPlanStep_STATUS_COMPLETED = v1.AgentPlanStep_STATUS_COMPLETED
+const AgentPlanStep_STATUS_FAILED = v1.AgentPlanStep_STATUS_FAILED
+const AgentPlanStep_STATUS_SKIPPED = v1.AgentPlanStep_STATUS_SKIPPED
+
+var AgentPlanStep_StatusKind_name = v1.AgentPlanStep_StatusKind_name
+var AgentPlanStep_StatusKind_value = v1.AgentPlanStep_StatusKind_value
 
 type AgentRunActivity_KindKind = v1.AgentRunActivity_KindKind
 
@@ -153,6 +176,76 @@ const ApplicationProjectRole_VALUE_EDITOR = v1.ApplicationProjectRole_VALUE_EDIT
 var ApplicationProjectRole_ValueKind_name = v1.ApplicationProjectRole_ValueKind_name
 var ApplicationProjectRole_ValueKind_value = v1.ApplicationProjectRole_ValueKind_value
 
+type IdentityConnection_StatusKind = v1.IdentityConnection_StatusKind
+
+const IdentityConnection_STATUS_UNSPECIFIED = v1.IdentityConnection_STATUS_UNSPECIFIED
+const IdentityConnection_STATUS_DRAFT = v1.IdentityConnection_STATUS_DRAFT
+const IdentityConnection_STATUS_ACTIVE = v1.IdentityConnection_STATUS_ACTIVE
+const IdentityConnection_STATUS_DISABLED = v1.IdentityConnection_STATUS_DISABLED
+
+var IdentityConnection_StatusKind_name = v1.IdentityConnection_StatusKind_name
+var IdentityConnection_StatusKind_value = v1.IdentityConnection_StatusKind_value
+
+type SignInPolicy_JoinModeKind = v1.SignInPolicy_JoinModeKind
+
+const SignInPolicy_JOIN_MODE_UNSPECIFIED = v1.SignInPolicy_JOIN_MODE_UNSPECIFIED
+const SignInPolicy_JOIN_MODE_INVITE_ONLY = v1.SignInPolicy_JOIN_MODE_INVITE_ONLY
+const SignInPolicy_JOIN_MODE_SSO = v1.SignInPolicy_JOIN_MODE_SSO
+
+var SignInPolicy_JoinModeKind_name = v1.SignInPolicy_JoinModeKind_name
+var SignInPolicy_JoinModeKind_value = v1.SignInPolicy_JoinModeKind_value
+
+type AccountContact_KindKind = v1.AccountContact_KindKind
+
+const AccountContact_KIND_UNSPECIFIED = v1.AccountContact_KIND_UNSPECIFIED
+const AccountContact_KIND_EMAIL = v1.AccountContact_KIND_EMAIL
+const AccountContact_KIND_PHONE = v1.AccountContact_KIND_PHONE
+
+var AccountContact_KindKind_name = v1.AccountContact_KindKind_name
+var AccountContact_KindKind_value = v1.AccountContact_KindKind_value
+
+type InvitationRoleGrant_RoleKind = v1.InvitationRoleGrant_RoleKind
+
+const InvitationRoleGrant_ROLE_UNSPECIFIED = v1.InvitationRoleGrant_ROLE_UNSPECIFIED
+const InvitationRoleGrant_ROLE_ADMIN = v1.InvitationRoleGrant_ROLE_ADMIN
+const InvitationRoleGrant_ROLE_MEMBER = v1.InvitationRoleGrant_ROLE_MEMBER
+const InvitationRoleGrant_ROLE_EDITOR = v1.InvitationRoleGrant_ROLE_EDITOR
+const InvitationRoleGrant_ROLE_VIEWER = v1.InvitationRoleGrant_ROLE_VIEWER
+
+var InvitationRoleGrant_RoleKind_name = v1.InvitationRoleGrant_RoleKind_name
+var InvitationRoleGrant_RoleKind_value = v1.InvitationRoleGrant_RoleKind_value
+
+type TenantInvitation_StatusKind = v1.TenantInvitation_StatusKind
+
+const TenantInvitation_STATUS_UNSPECIFIED = v1.TenantInvitation_STATUS_UNSPECIFIED
+const TenantInvitation_STATUS_PENDING = v1.TenantInvitation_STATUS_PENDING
+const TenantInvitation_STATUS_EXPIRED = v1.TenantInvitation_STATUS_EXPIRED
+const TenantInvitation_STATUS_ACCEPTED = v1.TenantInvitation_STATUS_ACCEPTED
+const TenantInvitation_STATUS_DECLINED = v1.TenantInvitation_STATUS_DECLINED
+const TenantInvitation_STATUS_REVOKED = v1.TenantInvitation_STATUS_REVOKED
+
+var TenantInvitation_StatusKind_name = v1.TenantInvitation_StatusKind_name
+var TenantInvitation_StatusKind_value = v1.TenantInvitation_StatusKind_value
+
+type PlatformSettings_OrganizationCreationKind = v1.PlatformSettings_OrganizationCreationKind
+
+const PlatformSettings_ORGANIZATION_CREATION_UNSPECIFIED = v1.PlatformSettings_ORGANIZATION_CREATION_UNSPECIFIED
+const PlatformSettings_ORGANIZATION_CREATION_ANY_ACCOUNT = v1.PlatformSettings_ORGANIZATION_CREATION_ANY_ACCOUNT
+const PlatformSettings_ORGANIZATION_CREATION_PLATFORM_ADMIN = v1.PlatformSettings_ORGANIZATION_CREATION_PLATFORM_ADMIN
+
+var PlatformSettings_OrganizationCreationKind_name = v1.PlatformSettings_OrganizationCreationKind_name
+var PlatformSettings_OrganizationCreationKind_value = v1.PlatformSettings_OrganizationCreationKind_value
+
+type PlatformSettings_MethodKind = v1.PlatformSettings_MethodKind
+
+const PlatformSettings_METHOD_UNSPECIFIED = v1.PlatformSettings_METHOD_UNSPECIFIED
+const PlatformSettings_METHOD_PASSWORD = v1.PlatformSettings_METHOD_PASSWORD
+const PlatformSettings_METHOD_CODE = v1.PlatformSettings_METHOD_CODE
+const PlatformSettings_METHOD_SSO = v1.PlatformSettings_METHOD_SSO
+
+var PlatformSettings_MethodKind_name = v1.PlatformSettings_MethodKind_name
+var PlatformSettings_MethodKind_value = v1.PlatformSettings_MethodKind_value
+
 type RuntimeUUID = v1.RuntimeUUID
 type AgentActionReceipt = v1.AgentActionReceipt
 type AgentAnswerInput = v1.AgentAnswerInput
@@ -162,6 +255,8 @@ type AgentIssueInput = v1.AgentIssueInput
 type AgentRunStatus = v1.AgentRunStatus
 type StartAgentRunInput = v1.StartAgentRunInput
 type AgentRun = v1.AgentRun
+type AgentPlanStep = v1.AgentPlanStep
+type AgentRunPlan = v1.AgentRunPlan
 type AgentRunPage = v1.AgentRunPage
 type AgentRunActivityPage = v1.AgentRunActivityPage
 type AgentRunActivity = v1.AgentRunActivity
@@ -207,6 +302,20 @@ type ApplicationInstallation = v1.ApplicationInstallation
 type ApplicationInstallationCredential = v1.ApplicationInstallationCredential
 type ApplicationProjectRole = v1.ApplicationProjectRole
 type ApplicationProjectGrant = v1.ApplicationProjectGrant
+type SignInConnection = v1.SignInConnection
+type IdentityConnection = v1.IdentityConnection
+type SignInPolicy = v1.SignInPolicy
+type ConnectionStart = v1.ConnectionStart
+type VerificationChallenge = v1.VerificationChallenge
+type AccountContact = v1.AccountContact
+type InvitationRoleGrant = v1.InvitationRoleGrant
+type TenantInvitation = v1.TenantInvitation
+type InvitationInspection = v1.InvitationInspection
+type AccountInvitation = v1.AccountInvitation
+type AcceptedInvitation = v1.AcceptedInvitation
+type PlatformSettings = v1.PlatformSettings
+type TenantDomain = v1.TenantDomain
+type AgentRun_PendingQuestionValue = v1.AgentRun_PendingQuestionValue
 type AgentRuntimeResult_Fields2Value = v1.AgentRuntimeResult_Fields2Value
 type AgentIssuedRuntime_Fields2Value = v1.AgentIssuedRuntime_Fields2Value
 type AgentRuntime_Fields2Value = v1.AgentRuntime_Fields2Value
@@ -221,6 +330,9 @@ type OrganizationDirectory_DepartmentsItemValue = v1.OrganizationDirectory_Depar
 type OrganizationDirectory_DepartmentsItemValue_Fields2Value = v1.OrganizationDirectory_DepartmentsItemValue_Fields2Value
 type IssuedMemberAccessToken_Fields2Value = v1.IssuedMemberAccessToken_Fields2Value
 type TenantMember_ProfileValue = v1.TenantMember_ProfileValue
+type TenantInvitation_InvitedByValue = v1.TenantInvitation_InvitedByValue
+type InvitationInspection_OrganizationValue = v1.InvitationInspection_OrganizationValue
+type AccountInvitation_OrganizationValue = v1.AccountInvitation_OrganizationValue
 
 var File_api_biz_go_sdk_identity_v1_business_models_proto protoreflect.FileDescriptor
 

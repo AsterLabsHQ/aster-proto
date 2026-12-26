@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/identity/v1/directory.proto sha256: be45a023a3a872690e2ef9eb2b1a31758c00be811bd516b05baec7021f97998a
+// business/identity/v1/directory.proto sha256: b7a5243ea1fee70b194bd3875d106c7420aff2d114f97bae67cb21cafc58f622
 // source: api-biz-go-sdk/identity/v1/business_directory.proto
 
 package identityv1
@@ -54,6 +54,12 @@ type ListTenantPermissionGroupsRequest = v1.ListTenantPermissionGroupsRequest
 type CreateTenantPermissionGroupRequest = v1.CreateTenantPermissionGroupRequest
 type GetTenantPermissionGroupRequest = v1.GetTenantPermissionGroupRequest
 type UpdateTenantPermissionGroupRequest = v1.UpdateTenantPermissionGroupRequest
+type ListTenantInvitationsRequest = v1.ListTenantInvitationsRequest
+type ListTenantInvitationsReply = v1.ListTenantInvitationsReply
+type CreateTenantInvitationsRequest = v1.CreateTenantInvitationsRequest
+type CreateTenantInvitationsReply = v1.CreateTenantInvitationsReply
+type ResendTenantInvitationRequest = v1.ResendTenantInvitationRequest
+type RevokeTenantInvitationRequest = v1.RevokeTenantInvitationRequest
 type CreateTenantMemberRequest_BodyValue = v1.CreateTenantMemberRequest_BodyValue
 type SetTenantMemberActiveRequest_BodyValue = v1.SetTenantMemberActiveRequest_BodyValue
 type SetTenantMemberRoleRequest_BodyValue = v1.SetTenantMemberRoleRequest_BodyValue
@@ -62,6 +68,7 @@ type IssueMemberAccessTokenRequest_BodyValue = v1.IssueMemberAccessTokenRequest_
 type UpdateTenantMemberProfileRequest_BodyValue = v1.UpdateTenantMemberProfileRequest_BodyValue
 type CreateTenantPermissionGroupRequest_BodyValue = v1.CreateTenantPermissionGroupRequest_BodyValue
 type UpdateTenantPermissionGroupRequest_BodyValue = v1.UpdateTenantPermissionGroupRequest_BodyValue
+type CreateTenantInvitationsRequest_BodyValue = v1.CreateTenantInvitationsRequest_BodyValue
 
 var File_api_biz_go_sdk_identity_v1_business_directory_proto protoreflect.FileDescriptor
 

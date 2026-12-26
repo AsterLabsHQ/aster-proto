@@ -147,3 +147,35 @@ func (x *UpdateTenantPermissionGroupRequest) Validate() error {
 func (x *UpdateTenantPermissionGroupRequest) ValidateAll() error {
 	return sdk.Validate(x, true, true)
 }
+
+func (x *ListTenantInvitationsRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *ListTenantInvitationsRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *CreateTenantInvitationsRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *CreateTenantInvitationsRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *ResendTenantInvitationRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *ResendTenantInvitationRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *RevokeTenantInvitationRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *RevokeTenantInvitationRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}

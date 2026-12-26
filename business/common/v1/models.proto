@@ -39,6 +39,14 @@ message TenantPermissionGroupSummary {
   optional int64 revision = 3 [(aster.common.v1.member) = { required: 3 alias: "Revision" }];
   optional bool active = 4 [(aster.common.v1.member) = { required: 4 }];
   optional string spaceId = 5 [(aster.common.v1.member) = { description: "Owning space for a space user group. Omission denotes a tenant-wide group." alias: "Id" }];
+  optional int64 memberCount = 6 [(aster.common.v1.member) = { description: "People who are in the group directly or through a department. Only in the user group directory of a space." rules: "{\"minimum\":0}" }];
+}
+
+message PermissionGroupDepartment {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "OrganizationDepartmentId" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
 }
 
 message TenantPermissionGroup {
@@ -47,6 +55,7 @@ message TenantPermissionGroup {
   message Fields2Value {
     PermissionGroupMemberIds memberIds = 1 [(aster.common.v1.member) = { required: 1 }];
     PermissionGroupDepartmentIds departmentIds = 2;
+    repeated PermissionGroupDepartment departments = 3 [(aster.common.v1.member) = { description: "The departments of departmentIds with their names, also inactive ones. Only for user groups of a space." }];
   }
 
   TenantPermissionGroupSummary tenantPermissionGroupSummary = 1 [(aster.common.v1.member) = { all_of: 1 }];
@@ -270,6 +279,8 @@ message ProjectWorkItemType {
   repeated ProjectDetailMetricChart detailMetricCharts = 25 [(aster.common.v1.member) = { description: "Detail charts authored in a definition draft. Chart keys are unique within this work item type. Publishing makes the charts available on readable work items of the type." rules: "{\"maxItems\":50}" }];
   ProjectWorkItemBaselinePolicy baseline = 26;
   repeated DetailFormVariantsItemValue detailFormVariants = 27 [(aster.common.v1.member) = { description: "First matching detail form wins. A selector may use a business-line routing key, any of the listed roles currently assigned to the reader, or both. Roles and routing key must both match when both are configured. Field access is still checked independently." rules: "{\"maxItems\":80}" }];
+  repeated TerminationReason terminationReasons = 28 [(aster.common.v1.member) = { description: "Reasons to choose from when a work item of this type is terminated. A reason is required while one of them is enabled. IDs are unique." rules: "{\"maxItems\":30}" }];
+  SprintSettings sprint = 29 [(aster.common.v1.member) = { description: "Present when work items of this type are sprints. The type uses status workflows only. A sprint is planned, active or completed by the category of its status." }];
 }
 
 message ProjectBusinessLineForm {
@@ -414,6 +425,7 @@ message ProjectField {
   CompoundFieldChildren children = 8;
   CompoundFieldLayout compoundLayout = 9;
   FieldFormula formula = 10;
+  NumberFormat numberFormat = 11 [(aster.common.v1.member) = { description: "For number fields and formulas with a number result." }];
 }
 
 message ProjectFieldBinding {
@@ -617,6 +629,7 @@ message ProjectWorkflowNode {
   optional int64 baseDurationWorkdays = 20 [(aster.common.v1.member) = { rules: "{\"minimum\":1,\"maximum\":366}" }];
   repeated Id returnToNodeIds = 21 [(aster.common.v1.member) = { rules: "{\"maxItems\":50,\"uniqueItems\":true}" }];
   ProjectNodeConclusion conclusion = 22 [(aster.common.v1.member) = { description: "Optional review conclusions for a manual node. A linked node resource's conclusion is authoritative." }];
+  optional string completionTips = 23 [(aster.common.v1.member) = { description: "Plain text to show to a person before they complete the node. Not for automatic nodes." rules: "{\"maxLength\":1000}" }];
 }
 
 message NodeAssigneeDefaults {
@@ -1073,11 +1086,27 @@ message ProjectTreeViewLevel {
 message ProjectViewScheduleSettings {
   option (aster.common.v1.model) = { component: true description: "Enables the schedule projection for a saved list or tree view. Omission on a replaceCriteria update removes it." rules: "{\"additionalProperties\":false}" };
 
+  enum LayoutKind {
+    LAYOUT_UNSPECIFIED = 0;
+    LAYOUT_TABLE = 1 [(aster.common.v1.spelling) = "table"];
+    LAYOUT_GANTT = 2 [(aster.common.v1.spelling) = "gantt"];
+    LAYOUT_CALENDAR = 3 [(aster.common.v1.spelling) = "calendar"];
+  }
+
   repeated Id columns = 1 [(aster.common.v1.member) = { description: "Schedule-specific display columns. Omission uses the default eligible columns and an empty array displays title only." rules: "{\"maxItems\":84,\"uniqueItems\":true}" }];
   repeated ProjectViewScheduleLevel levels = 2 [(aster.common.v1.member) = { description: "Schedule display columns for unique levels within the configured tree. List views have no level overrides." rules: "{\"maxItems\":9}" }];
   ProjectViewScheduleNodeFilter nodeFilter = 3;
   optional bool showTasks = 4 [(aster.common.v1.member) = { rules: "{\"default\":false}" }];
   optional bool showDependencies = 5 [(aster.common.v1.member) = { rules: "{\"default\":false}" }];
+  optional LayoutKind layout = 6 [(aster.common.v1.member) = { description: "Layout that opens first. table shows the list or tree. An update without replaceCriteria keeps the saved layout if this is omitted." rules: "{\"default\":\"table\"}" }];
+  ProjectViewCalendarSettings calendar = 7 [(aster.common.v1.member) = { description: "Omit to place work items by their schedule dates. An update without replaceCriteria keeps the saved calendar if this is omitted. A response omits it if the caller cannot read one of the fields." }];
+}
+
+message ProjectViewCalendarSettings {
+  option (aster.common.v1.model) = { component: true description: "Date fields of the view's work item type that place an item on the calendar: one date range field, or one or two date fields. To load a period, filter the start field with within, or combine lte and gte on two date fields." rules: "{\"additionalProperties\":false}" };
+
+  optional string startFieldId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string endFieldId = 2 [(aster.common.v1.member) = { alias: "Id" description: "Last day of the item. Omit it for a date range field or a single day." }];
 }
 
 message ProjectViewScheduleLevel {
@@ -1318,6 +1347,30 @@ message RecordNodeRevision {
   optional string value = 1 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
 }
 
+message RecordNodeSubmission {
+  option (aster.common.v1.model) = { component: true };
+
+  enum ActionKind {
+    ACTION_UNSPECIFIED = 0;
+    ACTION_CONFIRM = 1 [(aster.common.v1.spelling) = "confirm"];
+    ACTION_RETURN = 2 [(aster.common.v1.spelling) = "return"];
+    ACTION_OVERRIDE_CONFIRM = 3 [(aster.common.v1.spelling) = "override_confirm"];
+  }
+
+  enum StateKind {
+    STATE_UNSPECIFIED = 0;
+    STATE_PENDING = 1 [(aster.common.v1.spelling) = "pending"];
+    STATE_APPLIED = 2 [(aster.common.v1.spelling) = "applied"];
+    STATE_REJECTED = 3 [(aster.common.v1.spelling) = "rejected"];
+  }
+
+  optional string receiptId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional ActionKind action = 2 [(aster.common.v1.member) = { required: 2 }];
+  optional StateKind state = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional string code = 4 [(aster.common.v1.member) = { description: "What a pending submission waits for, or why it was rejected, as an error code." }];
+  optional string submittedAt = 5 [(aster.common.v1.member) = { required: 4 rules: "{\"format\":\"date-time\"}" }];
+}
+
 message RecordNodeFlowSnapshot {
   option (aster.common.v1.model) = { component: true };
 
@@ -1370,6 +1423,7 @@ message RecordNodeFlowSnapshot {
     optional string blockingReason = 24 [(aster.common.v1.member) = { description: "Advisory text when the node is waiting to start." }];
     RecordNodeConclusion conclusion = 25 [(aster.common.v1.member) = { description: "Overall conclusion of the current attempt, from a committed workflow transition." }];
     optional bool conclusionRequired = 26 [(aster.common.v1.member) = { description: "Whether the caller's confirmation must include conclusionId." }];
+    RecordNodeSubmission submission = 27 [(aster.common.v1.member) = { description: "The caller's latest submission in the current attempt." }];
   }
 
   optional string recordId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
@@ -1471,4 +1525,12 @@ message PermissionGroupSummariesPayload {
   option (aster.common.v1.model) = { response_component: "PermissionGroupSummaries" };
 
   repeated TenantPermissionGroupSummary items = 1 [(aster.common.v1.member) = { required: 1 }];
+}
+
+message ViewQuickFilter {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 description: "Unique in the view. A new filter gets its ID from the client." alias: "Id" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 description: "Unique in the view." rules: "{\"minLength\":1,\"maxLength\":60}" }];
+  RecordQueryFilter filter = 3 [(aster.common.v1.member) = { required: 3 }];
 }

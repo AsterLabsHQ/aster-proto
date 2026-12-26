@@ -10,6 +10,7 @@ import (
 	context "context"
 	v1 "github.com/AsterLabsHQ/aster-proto/common/workitem/v1"
 	http "github.com/go-kratos/kratos/v3/transport/http"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -21,17 +22,25 @@ const _ = http.SupportPackageIsVersion3
 const OperationBusinessBatchAPIApplyRecordBatchLifecycle = "/aster.workitem.v1.BatchAPI/ApplyRecordBatchLifecycle"
 const OperationBusinessBatchAPIApplyRecordBatchNodeAction = "/aster.workitem.v1.BatchAPI/ApplyRecordBatchNodeAction"
 const OperationBusinessBatchAPIApplyRecordBatchTransition = "/aster.workitem.v1.BatchAPI/ApplyRecordBatchTransition"
+const OperationBusinessBatchAPIListRecordAttachments = "/aster.workitem.v1.BatchAPI/ListRecordAttachments"
+const OperationBusinessBatchAPIListRecordCapabilities = "/aster.workitem.v1.BatchAPI/ListRecordCapabilities"
+const OperationBusinessBatchAPIListRecordTransitionTargets = "/aster.workitem.v1.BatchAPI/ListRecordTransitionTargets"
 const OperationBusinessBatchAPIPreviewRecordBatchLifecycle = "/aster.workitem.v1.BatchAPI/PreviewRecordBatchLifecycle"
 const OperationBusinessBatchAPIPreviewRecordBatchNodeAction = "/aster.workitem.v1.BatchAPI/PreviewRecordBatchNodeAction"
 const OperationBusinessBatchAPIPreviewRecordBatchTransition = "/aster.workitem.v1.BatchAPI/PreviewRecordBatchTransition"
+const OperationBusinessBatchAPIRankRecords = "/aster.workitem.v1.BatchAPI/RankRecords"
 
 type BusinessBatchAPIHTTPClient interface {
 	ApplyRecordBatchLifecycle(ctx context.Context, req *ApplyRecordBatchLifecycleRequest, opts ...http.CallOption) (rsp *RecordBatchLifecycleResult, err error)
 	ApplyRecordBatchNodeAction(ctx context.Context, req *ApplyRecordBatchNodeActionRequest, opts ...http.CallOption) (rsp *RecordNodeIntentReceipt, err error)
 	ApplyRecordBatchTransition(ctx context.Context, req *ApplyRecordBatchTransitionRequest, opts ...http.CallOption) (rsp *v1.WorkItemBatchResult, err error)
+	ListRecordAttachments(ctx context.Context, req *ListRecordAttachmentsRequest, opts ...http.CallOption) (rsp *ListRecordAttachmentsReply, err error)
+	ListRecordCapabilities(ctx context.Context, req *ListRecordCapabilitiesRequest, opts ...http.CallOption) (rsp *RecordCapabilities, err error)
+	ListRecordTransitionTargets(ctx context.Context, req *ListRecordTransitionTargetsRequest, opts ...http.CallOption) (rsp *RecordTransitionTargets, err error)
 	PreviewRecordBatchLifecycle(ctx context.Context, req *PreviewRecordBatchLifecycleRequest, opts ...http.CallOption) (rsp *RecordBatchLifecyclePreview, err error)
 	PreviewRecordBatchNodeAction(ctx context.Context, req *PreviewRecordBatchNodeActionRequest, opts ...http.CallOption) (rsp *v1.RecordBatchUpdatePreview, err error)
 	PreviewRecordBatchTransition(ctx context.Context, req *PreviewRecordBatchTransitionRequest, opts ...http.CallOption) (rsp *v1.RecordBatchUpdatePreview, err error)
+	RankRecords(ctx context.Context, req *RankRecordsRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 }
 
 type BusinessBatchAPIHTTPClientImpl struct {
@@ -93,6 +102,57 @@ func (c *BusinessBatchAPIHTTPClientImpl) ApplyRecordBatchTransition(ctx context.
 	return &out, nil
 }
 
+func (c *BusinessBatchAPIHTTPClientImpl) ListRecordAttachments(ctx context.Context, in *ListRecordAttachmentsRequest, opts ...http.CallOption) (*ListRecordAttachmentsReply, error) {
+	var out ListRecordAttachmentsReply
+	pattern := "/open/v1/projects/{projectId}/records:attachments"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessBatchAPIListRecordAttachments),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessBatchAPIHTTPClientImpl) ListRecordCapabilities(ctx context.Context, in *ListRecordCapabilitiesRequest, opts ...http.CallOption) (*RecordCapabilities, error) {
+	var out RecordCapabilities
+	pattern := "/open/v1/projects/{projectId}/records:capabilities"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessBatchAPIListRecordCapabilities),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessBatchAPIHTTPClientImpl) ListRecordTransitionTargets(ctx context.Context, in *ListRecordTransitionTargetsRequest, opts ...http.CallOption) (*RecordTransitionTargets, error) {
+	var out RecordTransitionTargets
+	pattern := "/open/v1/projects/{projectId}/records/batch-transition:targets"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessBatchAPIListRecordTransitionTargets),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *BusinessBatchAPIHTTPClientImpl) PreviewRecordBatchLifecycle(ctx context.Context, in *PreviewRecordBatchLifecycleRequest, opts ...http.CallOption) (*RecordBatchLifecyclePreview, error) {
 	var out RecordBatchLifecyclePreview
 	pattern := "/open/v1/projects/{projectId}/records/batch-lifecycle:preview"
@@ -135,6 +195,23 @@ func (c *BusinessBatchAPIHTTPClientImpl) PreviewRecordBatchTransition(ctx contex
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBusinessBatchAPIPreviewRecordBatchTransition),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessBatchAPIHTTPClientImpl) RankRecords(ctx context.Context, in *RankRecordsRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+	var out emptypb.Empty
+	pattern := "/open/v1/projects/{projectId}/records:rank"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessBatchAPIRankRecords),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)

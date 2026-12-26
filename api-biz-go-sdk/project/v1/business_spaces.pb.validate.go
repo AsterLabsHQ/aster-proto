@@ -60,6 +60,10 @@ func ValidateSubmitSpaceAccessRequestRequest(x *SubmitSpaceAccessRequestRequest)
 	return x.ValidateAll()
 }
 
+func ValidateGetSpaceAccessAvailabilityRequest(x *GetSpaceAccessAvailabilityRequest) error {
+	return x.ValidateAll()
+}
+
 func ValidateGetSpaceAccessRequestDetailRequest(x *GetSpaceAccessRequestDetailRequest) error {
 	return x.ValidateAll()
 }

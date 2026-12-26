@@ -27,6 +27,7 @@ const (
 	BusinessChartsAPI_UpdatePanoramaMetricChart_FullMethodName                   = "/aster.insights.v1.ChartsAPI/UpdatePanoramaMetricChart"
 	BusinessChartsAPI_DeletePanoramaMetricChart_FullMethodName                   = "/aster.insights.v1.ChartsAPI/DeletePanoramaMetricChart"
 	BusinessChartsAPI_RestorePanoramaMetricChartFromRecycleBin_FullMethodName    = "/aster.insights.v1.ChartsAPI/RestorePanoramaMetricChartFromRecycleBin"
+	BusinessChartsAPI_QueryFlowMetrics_FullMethodName                            = "/aster.insights.v1.ChartsAPI/QueryFlowMetrics"
 	BusinessChartsAPI_CreateProjectViewMetricChart_FullMethodName                = "/aster.insights.v1.ChartsAPI/CreateProjectViewMetricChart"
 	BusinessChartsAPI_ListProjectViewMetricChartRecycleBin_FullMethodName        = "/aster.insights.v1.ChartsAPI/ListProjectViewMetricChartRecycleBin"
 	BusinessChartsAPI_UpdateProjectViewMetricChart_FullMethodName                = "/aster.insights.v1.ChartsAPI/UpdateProjectViewMetricChart"
@@ -46,6 +47,7 @@ type BusinessChartsAPIClient interface {
 	UpdatePanoramaMetricChart(ctx context.Context, in *UpdatePanoramaMetricChartRequest, opts ...grpc.CallOption) (*v1.MetricChart, error)
 	DeletePanoramaMetricChart(ctx context.Context, in *DeletePanoramaMetricChartRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	RestorePanoramaMetricChartFromRecycleBin(ctx context.Context, in *RestorePanoramaMetricChartFromRecycleBinRequest, opts ...grpc.CallOption) (*MetricChartRecycleBinEntry, error)
+	QueryFlowMetrics(ctx context.Context, in *QueryFlowMetricsRequest, opts ...grpc.CallOption) (*FlowMetrics, error)
 	CreateProjectViewMetricChart(ctx context.Context, in *CreateProjectViewMetricChartRequest, opts ...grpc.CallOption) (*v1.MetricChart, error)
 	ListProjectViewMetricChartRecycleBin(ctx context.Context, in *ListProjectViewMetricChartRecycleBinRequest, opts ...grpc.CallOption) (*MetricChartRecycleBinPage, error)
 	UpdateProjectViewMetricChart(ctx context.Context, in *UpdateProjectViewMetricChartRequest, opts ...grpc.CallOption) (*v1.MetricChart, error)
@@ -126,6 +128,16 @@ func (c *businessChartsAPIClient) RestorePanoramaMetricChartFromRecycleBin(ctx c
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(MetricChartRecycleBinEntry)
 	err := c.cc.Invoke(ctx, BusinessChartsAPI_RestorePanoramaMetricChartFromRecycleBin_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessChartsAPIClient) QueryFlowMetrics(ctx context.Context, in *QueryFlowMetricsRequest, opts ...grpc.CallOption) (*FlowMetrics, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FlowMetrics)
+	err := c.cc.Invoke(ctx, BusinessChartsAPI_QueryFlowMetrics_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

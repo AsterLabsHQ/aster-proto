@@ -50,6 +50,22 @@ func ValidateMemberCommentMentionNotification(x *MemberCommentMentionNotificatio
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateMemberReviewIssueNotification(x *MemberReviewIssueNotification) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateMemberWorkItemAssignedNotification(x *MemberWorkItemAssignedNotification) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateMemberWorkItemNodeAssignedNotification(x *MemberWorkItemNodeAssignedNotification) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateMemberWorkItemDueNotification(x *MemberWorkItemDueNotification) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateMemberMetricDigestNotification(x *MemberMetricDigestNotification) error {
 	return sdk.Validate(x, false, true)
 }
@@ -76,6 +92,20 @@ func ValidateMemberNotificationRule(x *MemberNotificationRule) error {
 
 func ValidateNotificationContent(x *NotificationContent) error { return sdk.Validate(x, false, true) }
 
+func ValidateNotificationNode(x *NotificationNode) error { return sdk.Validate(x, false, true) }
+
+func ValidateNotificationDue(x *NotificationDue) error { return sdk.Validate(x, false, true) }
+
+func ValidateNotificationWorkItem(x *NotificationWorkItem) error { return sdk.Validate(x, false, true) }
+
+func ValidateNotificationStatusChange(x *NotificationStatusChange) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateNotificationImportResult(x *NotificationImportResult) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateNotificationMetricDigest(x *NotificationMetricDigest) error {
 	return sdk.Validate(x, false, true)
 }
@@ -87,6 +117,30 @@ func ValidateNotificationMetricDigestChart(x *NotificationMetricDigestChart) err
 func ValidateNotificationAction(x *NotificationAction) error { return sdk.Validate(x, false, true) }
 
 func ValidateNotificationLink(x *NotificationLink) error { return sdk.Validate(x, false, true) }
+
+func ValidateMutableNotificationKind(x *MutableNotificationKind) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateEmailNotificationKind(x *EmailNotificationKind) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateEmailNotificationPreferences(x *EmailNotificationPreferences) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateUpdateEmailNotificationPreferences(x *UpdateEmailNotificationPreferences) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateMemberNotificationPreferences(x *MemberNotificationPreferences) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateUpdateMemberNotificationPreferences(x *UpdateMemberNotificationPreferences) error {
+	return sdk.Validate(x, false, true)
+}
 
 func ValidateMemberNotificationPage(x *MemberNotificationPage) error {
 	return sdk.Validate(x, false, true)
@@ -150,6 +204,10 @@ func ValidateSpaceAccessRequestStatus(x *SpaceAccessRequestStatus) error {
 
 func ValidateSpaceAccessRequest(x *SpaceAccessRequest) error { return sdk.Validate(x, false, true) }
 
+func ValidateSpaceAccessAvailability(x *SpaceAccessAvailability) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateSpaceAccessRequestPage(x *SpaceAccessRequestPage) error {
 	return sdk.Validate(x, false, true)
 }
@@ -188,6 +246,12 @@ func ValidateSpaceSettings(x *SpaceSettings) error { return sdk.Validate(x, fals
 
 func ValidateUpdateSpaceSettings(x *UpdateSpaceSettings) error { return sdk.Validate(x, false, true) }
 
+func ValidateProjectSettings(x *ProjectSettings) error { return sdk.Validate(x, false, true) }
+
+func ValidateUpdateProjectSettings(x *UpdateProjectSettings) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateReplaceBusinessLineDirectory(x *ReplaceBusinessLineDirectory) error {
 	return sdk.Validate(x, false, true)
 }
@@ -201,6 +265,10 @@ func ValidateReplaceBusinessLineNodeGrants(x *ReplaceBusinessLineNodeGrants) err
 }
 
 func ValidateBusinessLineNodeGrantEntries(x *BusinessLineNodeGrantEntries) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateSpaceMemberDepartment(x *SpaceMemberDepartment) error {
 	return sdk.Validate(x, false, true)
 }
 
@@ -262,6 +330,10 @@ func ValidateAutomationDeadlineRecurrence(x *AutomationDeadlineRecurrence) error
 
 func ValidateAutomationDwell(x *AutomationDwell) error { return sdk.Validate(x, false, true) }
 
+func ValidateAutomationConditionMatch(x *AutomationConditionMatch) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateAutomationConditions(x *AutomationConditions) error { return sdk.Validate(x, false, true) }
 
 func ValidateAutomationAction(x *AutomationAction) error { return sdk.Validate(x, false, true) }
@@ -286,11 +358,17 @@ func ValidateAutomationPreviewInput(x *AutomationPreviewInput) error {
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateAutomationPreviewStep(x *AutomationPreviewStep) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateAutomationPreview(x *AutomationPreview) error { return sdk.Validate(x, false, true) }
 
 func ValidateAutomationNotificationRecipientResolution(x *AutomationNotificationRecipientResolution) error {
 	return sdk.Validate(x, false, true)
 }
+
+func ValidateAutomationRunStep(x *AutomationRunStep) error { return sdk.Validate(x, false, true) }
 
 func ValidateAutomationRun(x *AutomationRun) error { return sdk.Validate(x, false, true) }
 

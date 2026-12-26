@@ -29,6 +29,58 @@ service BusinessRecordsAPI {
     option (google.api.http) = { get: "/open/v1/projects/{projectId}/workspace" };
     option (aster.common.v1.operation) = { id: "getProjectWorkspace" status: 200 };
   }
+  rpc GroupRecords(GroupRecordsRequest) returns (RecordGroupResult) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records:group" body: "body" };
+    option (aster.common.v1.operation) = { id: "groupRecords" status: 200 };
+  }
+  rpc SelectRecords(SelectRecordsRequest) returns (RecordSelection) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records:select" body: "body" };
+    option (aster.common.v1.operation) = { id: "selectRecords" status: 200 };
+  }
+  rpc ListRecordChanges(ListRecordChangesRequest) returns (RecordChangePage) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records:changes" body: "body" };
+    option (aster.common.v1.operation) = { id: "listRecordChanges" status: 200 };
+  }
+  rpc CreateRecordExport(CreateRecordExportRequest) returns (RecordExport) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/record-exports" body: "body" };
+    option (aster.common.v1.operation) = { id: "createRecordExport" status: 202 };
+  }
+  rpc ListRecordExports(ListRecordExportsRequest) returns (RecordExportList) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/record-exports" };
+    option (aster.common.v1.operation) = { id: "listRecordExports" status: 200 };
+  }
+  rpc GetRecordExport(GetRecordExportRequest) returns (RecordExport) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/record-exports/{exportId}" };
+    option (aster.common.v1.operation) = { id: "getRecordExport" status: 200 };
+  }
+  rpc CancelRecordExport(CancelRecordExportRequest) returns (RecordExport) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/record-exports/{exportId}:cancel" };
+    option (aster.common.v1.operation) = { id: "cancelRecordExport" status: 200 };
+  }
+  rpc DownloadRecordExport(DownloadRecordExportRequest) returns (RecordExportDownload) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/record-exports/{exportId}:download" };
+    option (aster.common.v1.operation) = { id: "downloadRecordExport" status: 200 };
+  }
+  rpc CreateRecordBatch(CreateRecordBatchRequest) returns (RecordBatch) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/record-batches" body: "body" };
+    option (aster.common.v1.operation) = { id: "createRecordBatch" status: 202 };
+  }
+  rpc ListRecordBatches(ListRecordBatchesRequest) returns (RecordBatchList) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/record-batches" };
+    option (aster.common.v1.operation) = { id: "listRecordBatches" status: 200 };
+  }
+  rpc GetRecordBatch(GetRecordBatchRequest) returns (RecordBatch) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/record-batches/{batchId}" };
+    option (aster.common.v1.operation) = { id: "getRecordBatch" status: 200 };
+  }
+  rpc ListRecordBatchRejections(ListRecordBatchRejectionsRequest) returns (RecordBatchRejectionList) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/record-batches/{batchId}/rejections" };
+    option (aster.common.v1.operation) = { id: "listRecordBatchRejections" status: 200 };
+  }
+  rpc CancelRecordBatch(CancelRecordBatchRequest) returns (RecordBatch) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/record-batches/{batchId}:cancel" };
+    option (aster.common.v1.operation) = { id: "cancelRecordBatch" status: 200 };
+  }
   rpc PreviewRecordWorkflowMigration(PreviewRecordWorkflowMigrationRequest) returns (RecordWorkflowMigrationPreview) {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/workflow-migrations:preview" body: "body" };
     option (aster.common.v1.operation) = { id: "previewRecordWorkflowMigration" status: 200 };
@@ -53,6 +105,54 @@ service BusinessRecordsAPI {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/record-recycle-bin/{recordId}:restore" body: "body" };
     option (aster.common.v1.operation) = { id: "restoreRecordFromRecycleBin" status: 200 };
   }
+  rpc CopyRecord(CopyRecordRequest) returns (CopyRecordResult) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:copy" body: "body" };
+    option (aster.common.v1.operation) = { id: "copyRecord" status: 201 };
+  }
+  rpc PreviewRecordTypeChange(PreviewRecordTypeChangeRequest) returns (RecordTypeChangePreview) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:preview-type-change" body: "body" };
+    option (aster.common.v1.operation) = { id: "previewRecordTypeChange" status: 200 };
+  }
+  rpc ChangeRecordType(ChangeRecordTypeRequest) returns (WorkItemSnapshot) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:change-type" body: "body" };
+    option (aster.common.v1.operation) = { id: "changeRecordType" status: 200 response_component: "WorkItemResult" };
+  }
+  rpc TerminateRecord(TerminateRecordRequest) returns (WorkItemSnapshot) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:terminate" body: "body" };
+    option (aster.common.v1.operation) = { id: "terminateRecord" status: 200 response_component: "WorkItemResult" };
+  }
+  rpc ResumeRecord(ResumeRecordRequest) returns (WorkItemSnapshot) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:resume" body: "body" };
+    option (aster.common.v1.operation) = { id: "resumeRecord" status: 200 response_component: "WorkItemResult" };
+  }
+  rpc FreezeRecord(FreezeRecordRequest) returns (WorkItemSnapshot) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:freeze" body: "body" };
+    option (aster.common.v1.operation) = { id: "freezeRecord" status: 200 response_component: "WorkItemResult" };
+  }
+  rpc UnfreezeRecord(UnfreezeRecordRequest) returns (WorkItemSnapshot) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:unfreeze" body: "body" };
+    option (aster.common.v1.operation) = { id: "unfreezeRecord" status: 200 response_component: "WorkItemResult" };
+  }
+  rpc ListProjectSprints(ListProjectSprintsRequest) returns (SprintPage) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/sprints" };
+    option (aster.common.v1.operation) = { id: "listProjectSprints" status: 200 };
+  }
+  rpc GetSprintReport(GetSprintReportRequest) returns (SprintReport) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/records/{recordId}/sprint-report" };
+    option (aster.common.v1.operation) = { id: "getSprintReport" status: 200 };
+  }
+  rpc MoveSprintItems(MoveSprintItemsRequest) returns (MoveSprintItemsResult) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:move-sprint-items" body: "body" };
+    option (aster.common.v1.operation) = { id: "moveSprintItems" status: 200 };
+  }
+  rpc UpdateRecordFieldGroup(UpdateRecordFieldGroupRequest) returns (WorkItemSnapshot) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:update-field-group" body: "body" };
+    option (aster.common.v1.operation) = { id: "updateRecordFieldGroup" status: 200 response_component: "WorkItemResult" };
+  }
+  rpc QueryRecordHistory(QueryRecordHistoryRequest) returns (RecordHistoryQueryPage) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/records:query-history" body: "body" };
+    option (aster.common.v1.operation) = { id: "queryRecordHistory" status: 200 };
+  }
   rpc ArchiveRecord(ArchiveRecordRequest) returns (WorkItemSnapshot) {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records/{recordId}:archive" body: "body" };
     option (aster.common.v1.operation) = { id: "archiveRecord" status: 200 request_component: "ScopedWorkItemRevision" response_component: "WorkItemResult" };
@@ -76,8 +176,16 @@ service BusinessRecordsAPI {
 }
 
 message ListMyWorkRequest {
+  enum SortKind {
+    SORT_UNSPECIFIED = 0;
+    SORT_PROJECT = 1 [(aster.common.v1.spelling) = "project"];
+    SORT_DUE_DATE = 2 [(aster.common.v1.spelling) = "dueDate"];
+  }
+
   optional int64 limit = 1 [(aster.common.v1.member) = { parameter: { location: QUERY } rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
-  optional string cursor = 2 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Opaque continuation value from the previous page." } rules: "{\"maxLength\":512}" }];
+  optional string cursor = 2 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Opaque continuation value from the previous page, for the same sort and includeCompleted." } rules: "{\"maxLength\":512}" }];
+  optional SortKind sort = 3 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Orders the work items by project, or by due date with items without a date last." } rules: "{\"default\":\"project\"}" }];
+  optional bool includeCompleted = 4 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Include work items whose status has the category done." } rules: "{\"default\":false}" }];
 }
 
 message GetProjectRoleDefaultBindingsRequest {
@@ -99,6 +207,69 @@ message ReplaceProjectRoleDefaultBindingsRequest {
 
 message GetProjectWorkspaceRequest {
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+}
+
+message GroupRecordsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  RecordGroupInput body = 2;
+}
+
+message SelectRecordsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  RecordSelectionInput body = 2;
+}
+
+message ListRecordChangesRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  RecordChangeInput body = 2;
+}
+
+message CreateRecordExportRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  RecordExportInput body = 2;
+}
+
+message ListRecordExportsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+}
+
+message GetRecordExportRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string exportId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+}
+
+message CancelRecordExportRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string exportId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+}
+
+message DownloadRecordExportRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string exportId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+}
+
+message CreateRecordBatchRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  RecordBatchInput body = 2;
+}
+
+message ListRecordBatchesRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+}
+
+message GetRecordBatchRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string batchId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+}
+
+message ListRecordBatchRejectionsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string batchId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+}
+
+message CancelRecordBatchRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string batchId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
 }
 
 message PreviewRecordWorkflowMigrationRequest {
@@ -135,6 +306,13 @@ message RestoreRecordFromRecycleBinRequest {
   RecordRecycleBinRestoreInput body = 3;
 }
 
+message CopyRecordRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  optional string idempotencyKey = 3 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER description: "Retry identifier scoped to the acting member and the project. Reuse the same payload for retries." } alias: "Id" }];
+  CopyRecordInput body = 4;
+}
+
 message ArchiveRecordRequest {
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
   optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
@@ -164,4 +342,77 @@ message UnfollowWorkItemRequest {
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
   optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
   optional string memberId = 3 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true description: "Specify me for the current member. A project administrator may specify another project member's ID." } alias: "Id" }];
+}
+
+message PreviewRecordTypeChangeRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  RecordTypeChangeInput body = 3;
+}
+
+message ChangeRecordTypeRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  RecordTypeChangeCommit body = 3;
+}
+
+message TerminateRecordRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  RecordTerminationInput body = 3;
+}
+
+message ResumeRecordRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  RecordLifecycleInput body = 3;
+}
+
+message FreezeRecordRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  RecordLifecycleInput body = 3;
+}
+
+message UnfreezeRecordRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  RecordLifecycleInput body = 3;
+}
+
+message ListProjectSprintsRequest {
+  enum StateKind {
+    STATE_UNSPECIFIED = 0;
+    STATE_PLANNED = 1 [(aster.common.v1.spelling) = "planned"];
+    STATE_ACTIVE = 2 [(aster.common.v1.spelling) = "active"];
+    STATE_COMPLETED = 3 [(aster.common.v1.spelling) = "completed"];
+  }
+
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string typeId = 2 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Return the sprints of one type." } alias: "Id" }];
+  optional StateKind state = 3 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Return the sprints in one state." } }];
+  optional int64 limit = 4 [(aster.common.v1.member) = { parameter: { location: QUERY reference: "RecordPageLimit" } rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
+  optional string cursor = 5 [(aster.common.v1.member) = { parameter: { location: QUERY reference: "RecordPageCursor" description: "Opaque nextCursor returned by the previous page of this query." } rules: "{\"maxLength\":512}" }];
+}
+
+message GetSprintReportRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+}
+
+message MoveSprintItemsRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  MoveSprintItemsInput body = 3;
+}
+
+message UpdateRecordFieldGroupRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  UpdateRecordFieldGroupInput body = 3;
+}
+
+message QueryRecordHistoryRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  RecordHistoryQueryInput body = 2;
 }

@@ -18,6 +18,12 @@ func ValidateGetAccountSessionReply(x *GetAccountSessionReply) error {
 	return sdk.Validate(x, false, true)
 }
 
+func ValidateRenewAccountSessionRequest(x *RenewAccountSessionRequest) error { return x.ValidateAll() }
+
+func ValidateRenewAccountSessionReply(x *RenewAccountSessionReply) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateDeleteAccountSessionRequest(x *DeleteAccountSessionRequest) error {
 	return x.ValidateAll()
 }
@@ -66,6 +72,8 @@ func ValidateGetSignInMethodsReply(x *GetSignInMethodsReply) error {
 
 func ValidateGetMemberSessionRequest(x *GetMemberSessionRequest) error { return x.ValidateAll() }
 
+func ValidateRenewMemberSessionRequest(x *RenewMemberSessionRequest) error { return x.ValidateAll() }
+
 func ValidateCreatePasswordSessionRequest(x *CreatePasswordSessionRequest) error {
 	return x.ValidateAll()
 }
@@ -83,3 +91,155 @@ func ValidateCompletePasswordSetupRequest(x *CompletePasswordSetupRequest) error
 func ValidateIssuePasswordSetupRequest(x *IssuePasswordSetupRequest) error { return x.ValidateAll() }
 
 func ValidateChangeOwnPasswordRequest(x *ChangeOwnPasswordRequest) error { return x.ValidateAll() }
+
+func ValidateListOwnSessionsRequest(x *ListOwnSessionsRequest) error { return x.ValidateAll() }
+
+func ValidateListOwnSessionsReply(x *ListOwnSessionsReply) error { return sdk.Validate(x, false, true) }
+
+func ValidateEndOwnSessionRequest(x *EndOwnSessionRequest) error { return x.ValidateAll() }
+
+func ValidateEndOtherOwnSessionsRequest(x *EndOtherOwnSessionsRequest) error { return x.ValidateAll() }
+
+func ValidateStartConnectionSignInRequest(x *StartConnectionSignInRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateCompleteConnectionSignInRequest(x *CompleteConnectionSignInRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateListOwnIdentityLinksRequest(x *ListOwnIdentityLinksRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateListOwnIdentityLinksReply(x *ListOwnIdentityLinksReply) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateStartOwnIdentityLinkRequest(x *StartOwnIdentityLinkRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateRemoveOwnIdentityLinkRequest(x *RemoveOwnIdentityLinkRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateListIdentityConnectionsRequest(x *ListIdentityConnectionsRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateListIdentityConnectionsReply(x *ListIdentityConnectionsReply) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateCreateIdentityConnectionRequest(x *CreateIdentityConnectionRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateGetIdentityConnectionRequest(x *GetIdentityConnectionRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateUpdateIdentityConnectionRequest(x *UpdateIdentityConnectionRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateDeleteIdentityConnectionRequest(x *DeleteIdentityConnectionRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateTestIdentityConnectionRequest(x *TestIdentityConnectionRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateActivateIdentityConnectionRequest(x *ActivateIdentityConnectionRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateDisableIdentityConnectionRequest(x *DisableIdentityConnectionRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateGetSignInPolicyRequest(x *GetSignInPolicyRequest) error { return x.ValidateAll() }
+
+func ValidateUpdateSignInPolicyRequest(x *UpdateSignInPolicyRequest) error { return x.ValidateAll() }
+
+func ValidateRequestVerificationCodeRequest(x *RequestVerificationCodeRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateCreateAccountSessionByCodeRequest(x *CreateAccountSessionByCodeRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateResetAccountPasswordRequest(x *ResetAccountPasswordRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateListAccountContactsRequest(x *ListAccountContactsRequest) error { return x.ValidateAll() }
+
+func ValidateListAccountContactsReply(x *ListAccountContactsReply) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateAddAccountContactRequest(x *AddAccountContactRequest) error { return x.ValidateAll() }
+
+func ValidateDeleteAccountContactRequest(x *DeleteAccountContactRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateInspectAccountInvitationRequest(x *InspectAccountInvitationRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateListAccountInvitationsRequest(x *ListAccountInvitationsRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateListAccountInvitationsReply(x *ListAccountInvitationsReply) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateAcceptAccountInvitationRequest(x *AcceptAccountInvitationRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateDeclineAccountInvitationRequest(x *DeclineAccountInvitationRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateGetAccountSignInOptionsRequest(x *GetAccountSignInOptionsRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateGetAccountSignInOptionsReply(x *GetAccountSignInOptionsReply) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateCreateAccountOrganizationRequest(x *CreateAccountOrganizationRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateCreateAccountOrganizationReply(x *CreateAccountOrganizationReply) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRegisterAccountRequest(x *RegisterAccountRequest) error { return x.ValidateAll() }
+
+func ValidateGetPlatformSettingsRequest(x *GetPlatformSettingsRequest) error { return x.ValidateAll() }
+
+func ValidateUpdatePlatformSettingsRequest(x *UpdatePlatformSettingsRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateListTenantDomainsRequest(x *ListTenantDomainsRequest) error { return x.ValidateAll() }
+
+func ValidateListTenantDomainsReply(x *ListTenantDomainsReply) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateCreateTenantDomainRequest(x *CreateTenantDomainRequest) error { return x.ValidateAll() }
+
+func ValidateVerifyTenantDomainRequest(x *VerifyTenantDomainRequest) error { return x.ValidateAll() }
+
+func ValidateDeleteTenantDomainRequest(x *DeleteTenantDomainRequest) error { return x.ValidateAll() }

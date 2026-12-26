@@ -361,7 +361,7 @@
       "Records"
     ],
     "summary": "Reserve a private multipart upload",
-    "description": "Requires current project write access. Supply a display name without a path, byte count and whole-file SHA-256. Reuse the same key and input to recover this session. The server sets a fixed expiresAt at creation (default 24 hours, maximum 7 days). Finish verification and bind the file before that deadline. Poll until uploading before requesting part URLs.",
+    "description": "Requires current project write access. Supply a display name without a path, and byte count. The whole-file SHA-256 is optional. Reuse the same key and input to recover this session. The server sets a fixed expiresAt at creation (default 24 hours, maximum 7 days). Finish verification and bind the file before that deadline. Poll until uploading before requesting part URLs.",
     "security": [
       {
         "bearerAuth": []

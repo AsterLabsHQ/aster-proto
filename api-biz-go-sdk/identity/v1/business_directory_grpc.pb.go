@@ -29,6 +29,10 @@ const (
 	BusinessDirectoryAPI_SetTenantMemberActive_FullMethodName        = "/aster.identity.v1.DirectoryAPI/SetTenantMemberActive"
 	BusinessDirectoryAPI_SetTenantMemberRole_FullMethodName          = "/aster.identity.v1.DirectoryAPI/SetTenantMemberRole"
 	BusinessDirectoryAPI_SetTenantMemberLogin_FullMethodName         = "/aster.identity.v1.DirectoryAPI/SetTenantMemberLogin"
+	BusinessDirectoryAPI_ListTenantInvitations_FullMethodName        = "/aster.identity.v1.DirectoryAPI/ListTenantInvitations"
+	BusinessDirectoryAPI_CreateTenantInvitations_FullMethodName      = "/aster.identity.v1.DirectoryAPI/CreateTenantInvitations"
+	BusinessDirectoryAPI_ResendTenantInvitation_FullMethodName       = "/aster.identity.v1.DirectoryAPI/ResendTenantInvitation"
+	BusinessDirectoryAPI_RevokeTenantInvitation_FullMethodName       = "/aster.identity.v1.DirectoryAPI/RevokeTenantInvitation"
 	BusinessDirectoryAPI_ListMemberAccessTokens_FullMethodName       = "/aster.identity.v1.DirectoryAPI/ListMemberAccessTokens"
 	BusinessDirectoryAPI_IssueMemberAccessToken_FullMethodName       = "/aster.identity.v1.DirectoryAPI/IssueMemberAccessToken"
 	BusinessDirectoryAPI_RevokeMemberAccessToken_FullMethodName      = "/aster.identity.v1.DirectoryAPI/RevokeMemberAccessToken"
@@ -53,6 +57,10 @@ type BusinessDirectoryAPIClient interface {
 	SetTenantMemberActive(ctx context.Context, in *SetTenantMemberActiveRequest, opts ...grpc.CallOption) (*TenantMember, error)
 	SetTenantMemberRole(ctx context.Context, in *SetTenantMemberRoleRequest, opts ...grpc.CallOption) (*TenantMember, error)
 	SetTenantMemberLogin(ctx context.Context, in *SetTenantMemberLoginRequest, opts ...grpc.CallOption) (*TenantMember, error)
+	ListTenantInvitations(ctx context.Context, in *ListTenantInvitationsRequest, opts ...grpc.CallOption) (*ListTenantInvitationsReply, error)
+	CreateTenantInvitations(ctx context.Context, in *CreateTenantInvitationsRequest, opts ...grpc.CallOption) (*CreateTenantInvitationsReply, error)
+	ResendTenantInvitation(ctx context.Context, in *ResendTenantInvitationRequest, opts ...grpc.CallOption) (*TenantInvitation, error)
+	RevokeTenantInvitation(ctx context.Context, in *RevokeTenantInvitationRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	ListMemberAccessTokens(ctx context.Context, in *ListMemberAccessTokensRequest, opts ...grpc.CallOption) (*ListMemberAccessTokensReply, error)
 	IssueMemberAccessToken(ctx context.Context, in *IssueMemberAccessTokenRequest, opts ...grpc.CallOption) (*IssuedMemberAccessToken, error)
 	RevokeMemberAccessToken(ctx context.Context, in *RevokeMemberAccessTokenRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
@@ -147,6 +155,46 @@ func (c *businessDirectoryAPIClient) SetTenantMemberLogin(ctx context.Context, i
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(TenantMember)
 	err := c.cc.Invoke(ctx, BusinessDirectoryAPI_SetTenantMemberLogin_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessDirectoryAPIClient) ListTenantInvitations(ctx context.Context, in *ListTenantInvitationsRequest, opts ...grpc.CallOption) (*ListTenantInvitationsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListTenantInvitationsReply)
+	err := c.cc.Invoke(ctx, BusinessDirectoryAPI_ListTenantInvitations_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessDirectoryAPIClient) CreateTenantInvitations(ctx context.Context, in *CreateTenantInvitationsRequest, opts ...grpc.CallOption) (*CreateTenantInvitationsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateTenantInvitationsReply)
+	err := c.cc.Invoke(ctx, BusinessDirectoryAPI_CreateTenantInvitations_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessDirectoryAPIClient) ResendTenantInvitation(ctx context.Context, in *ResendTenantInvitationRequest, opts ...grpc.CallOption) (*TenantInvitation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TenantInvitation)
+	err := c.cc.Invoke(ctx, BusinessDirectoryAPI_ResendTenantInvitation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessDirectoryAPIClient) RevokeTenantInvitation(ctx context.Context, in *RevokeTenantInvitationRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, BusinessDirectoryAPI_RevokeTenantInvitation_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
