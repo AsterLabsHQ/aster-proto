@@ -158,6 +158,8 @@ type ListRecordCommentsRequest struct {
 	RecordId      *string                `protobuf:"bytes,2,opt,name=recordId,proto3,oneof" json:"recordId,omitempty"`
 	Limit         *int64                 `protobuf:"varint,3,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
 	Cursor        *string                `protobuf:"bytes,4,opt,name=cursor,proto3,oneof" json:"cursor,omitempty"`
+	ParentId      *string                `protobuf:"bytes,5,opt,name=parentId,proto3,oneof" json:"parentId,omitempty"`
+	TopLevel      *bool                  `protobuf:"varint,6,opt,name=topLevel,proto3,oneof" json:"topLevel,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -218,6 +220,20 @@ func (x *ListRecordCommentsRequest) GetCursor() string {
 		return *x.Cursor
 	}
 	return ""
+}
+
+func (x *ListRecordCommentsRequest) GetParentId() string {
+	if x != nil && x.ParentId != nil {
+		return *x.ParentId
+	}
+	return ""
+}
+
+func (x *ListRecordCommentsRequest) GetTopLevel() bool {
+	if x != nil && x.TopLevel != nil {
+		return *x.TopLevel
+	}
+	return false
 }
 
 type CreateRecordCommentRequest struct {
@@ -484,6 +500,142 @@ func (x *DeleteRecordCommentRequest) GetRevision() int64 {
 	return 0
 }
 
+type AddRecordCommentReactionRequest struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	ProjectId     *string                   `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
+	RecordId      *string                   `protobuf:"bytes,2,opt,name=recordId,proto3,oneof" json:"recordId,omitempty"`
+	CommentId     *string                   `protobuf:"bytes,3,opt,name=commentId,proto3,oneof" json:"commentId,omitempty"`
+	Key           *RecordCommentReactionKey `protobuf:"bytes,4,opt,name=key,proto3" json:"key,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddRecordCommentReactionRequest) Reset() {
+	*x = AddRecordCommentReactionRequest{}
+	mi := &file_business_workitem_v1_collaboration_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddRecordCommentReactionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddRecordCommentReactionRequest) ProtoMessage() {}
+
+func (x *AddRecordCommentReactionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_collaboration_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddRecordCommentReactionRequest.ProtoReflect.Descriptor instead.
+func (*AddRecordCommentReactionRequest) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_collaboration_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *AddRecordCommentReactionRequest) GetProjectId() string {
+	if x != nil && x.ProjectId != nil {
+		return *x.ProjectId
+	}
+	return ""
+}
+
+func (x *AddRecordCommentReactionRequest) GetRecordId() string {
+	if x != nil && x.RecordId != nil {
+		return *x.RecordId
+	}
+	return ""
+}
+
+func (x *AddRecordCommentReactionRequest) GetCommentId() string {
+	if x != nil && x.CommentId != nil {
+		return *x.CommentId
+	}
+	return ""
+}
+
+func (x *AddRecordCommentReactionRequest) GetKey() *RecordCommentReactionKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+type RemoveRecordCommentReactionRequest struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	ProjectId     *string                   `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
+	RecordId      *string                   `protobuf:"bytes,2,opt,name=recordId,proto3,oneof" json:"recordId,omitempty"`
+	CommentId     *string                   `protobuf:"bytes,3,opt,name=commentId,proto3,oneof" json:"commentId,omitempty"`
+	Key           *RecordCommentReactionKey `protobuf:"bytes,4,opt,name=key,proto3" json:"key,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveRecordCommentReactionRequest) Reset() {
+	*x = RemoveRecordCommentReactionRequest{}
+	mi := &file_business_workitem_v1_collaboration_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveRecordCommentReactionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveRecordCommentReactionRequest) ProtoMessage() {}
+
+func (x *RemoveRecordCommentReactionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_business_workitem_v1_collaboration_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveRecordCommentReactionRequest.ProtoReflect.Descriptor instead.
+func (*RemoveRecordCommentReactionRequest) Descriptor() ([]byte, []int) {
+	return file_business_workitem_v1_collaboration_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *RemoveRecordCommentReactionRequest) GetProjectId() string {
+	if x != nil && x.ProjectId != nil {
+		return *x.ProjectId
+	}
+	return ""
+}
+
+func (x *RemoveRecordCommentReactionRequest) GetRecordId() string {
+	if x != nil && x.RecordId != nil {
+		return *x.RecordId
+	}
+	return ""
+}
+
+func (x *RemoveRecordCommentReactionRequest) GetCommentId() string {
+	if x != nil && x.CommentId != nil {
+		return *x.CommentId
+	}
+	return ""
+}
+
+func (x *RemoveRecordCommentReactionRequest) GetKey() *RecordCommentReactionKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
 var File_business_workitem_v1_collaboration_proto protoreflect.FileDescriptor
 
 const file_business_workitem_v1_collaboration_proto_rawDesc = "" +
@@ -507,23 +659,27 @@ const file_business_workitem_v1_collaboration_proto_rawDesc = "" +
 	"_projectIdB\v\n" +
 	"\t_recordIdB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_cursor\"\xb9\x03\n" +
+	"\a_cursor\"\xa1\x06\n" +
 	"\x19ListRecordCommentsRequest\x12<\n" +
 	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12A\n" +
 	"\brecordId\x18\x02 \x01(\tB \xd2\xf3\x18\x1c:\x0e\x12\bRecordId\x18\x01 \x01b\n" +
 	"WorkItemIdH\x01R\brecordId\x88\x01\x01\x12^\n" +
 	"\x05limit\x18\x03 \x01(\x03BC\xd2\xf3\x18?\"({\"minimum\":1,\"maximum\":100,\"default\":50}:\x13\b\x01\x12\x0fRecordPageLimitH\x02R\x05limit\x88\x01\x01\x12\x8a\x01\n" +
-	"\x06cursor\x18\x04 \x01(\tBm\xd2\xf3\x18i\"\x11{\"maxLength\":512}:T\b\x01\x12\x10RecordPageCursor*>Opaque nextCursor returned by the previous page of this query.H\x03R\x06cursor\x88\x01\x01B\f\n" +
+	"\x06cursor\x18\x04 \x01(\tBm\xd2\xf3\x18i\"\x11{\"maxLength\":512}:T\b\x01\x12\x10RecordPageCursor*>Opaque nextCursor returned by the previous page of this query.H\x03R\x06cursor\x88\x01\x01\x12\xaa\x01\n" +
+	"\bparentId\x18\x05 \x01(\tB\x88\x01\xd2\xf3\x18\x83\x01:p\b\x01*lList only this root's live replies, oldest first. A valid ID with no matching replies returns an empty page.b\x0fRecordCommentIdH\x04R\bparentId\x88\x01\x01\x12\x9e\x01\n" +
+	"\btopLevel\x18\x06 \x01(\bB}\xd2\xf3\x18y\"\x11{\"default\":false}:d\b\x01*`Set to true for roots only, newest first. With parentId, omit this parameter or set it to false.H\x05R\btopLevel\x88\x01\x01B\f\n" +
 	"\n" +
 	"_projectIdB\v\n" +
 	"\t_recordIdB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_cursor\"\xd8\x03\n" +
+	"\a_cursorB\v\n" +
+	"\t_parentIdB\v\n" +
+	"\t_topLevel\"\xf7\x03\n" +
 	"\x1aCreateRecordCommentRequest\x12<\n" +
 	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12A\n" +
 	"\brecordId\x18\x02 \x01(\tB \xd2\xf3\x18\x1c:\x0e\x12\bRecordId\x18\x01 \x01b\n" +
-	"WorkItemIdH\x01R\brecordId\x88\x01\x01\x12\xc9\x01\n" +
-	"\x0eidempotencyKey\x18\x03 \x01(\tB\x9a\x01\xd2\xf3\x18\x95\x01:\x8e\x01\b\x02*\x89\x01Retry the same comment body and mention set on the same work item under the current permissions. Each work item has a separate key scope.b\x02IdH\x02R\x0fIdempotency-Key\x88\x01\x01\x12?\n" +
+	"WorkItemIdH\x01R\brecordId\x88\x01\x01\x12\xe8\x01\n" +
+	"\x0eidempotencyKey\x18\x03 \x01(\tB\xb9\x01\xd2\xf3\x18\xb4\x01:\xad\x01\b\x02*\xa8\x01Retry key scoped to the caller, project and work item. Reuse it with the same trimmed body, mention set, parent and ordered file IDs. Retries check current permissions.b\x02IdH\x02R\x0fIdempotency-Key\x88\x01\x01\x12?\n" +
 	"\x04body\x18\x04 \x01(\v2+.aster.workitem.v1.CreateRecordCommentInputR\x04bodyB\f\n" +
 	"\n" +
 	"_projectIdB\v\n" +
@@ -561,7 +717,31 @@ const file_business_workitem_v1_collaboration_proto_rawDesc = "" +
 	"\t_recordIdB\f\n" +
 	"\n" +
 	"_commentIdB\v\n" +
-	"\t_revision2\x9f\v\n" +
+	"\t_revision\"\xd6\x02\n" +
+	"\x1fAddRecordCommentReactionRequest\x12<\n" +
+	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12A\n" +
+	"\brecordId\x18\x02 \x01(\tB \xd2\xf3\x18\x1c:\x0e\x12\bRecordId\x18\x01 \x01b\n" +
+	"WorkItemIdH\x01R\brecordId\x88\x01\x01\x12>\n" +
+	"\tcommentId\x18\x03 \x01(\tB\x1b\xd2\xf3\x18\x17:\x04\x18\x01 \x01b\x0fRecordCommentIdH\x02R\tcommentId\x88\x01\x01\x12I\n" +
+	"\x03key\x18\x04 \x01(\v2+.aster.workitem.v1.RecordCommentReactionKeyB\n" +
+	"\xd2\xf3\x18\x06:\x04\x18\x01 \x01R\x03keyB\f\n" +
+	"\n" +
+	"_projectIdB\v\n" +
+	"\t_recordIdB\f\n" +
+	"\n" +
+	"_commentId\"\xd9\x02\n" +
+	"\"RemoveRecordCommentReactionRequest\x12<\n" +
+	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12A\n" +
+	"\brecordId\x18\x02 \x01(\tB \xd2\xf3\x18\x1c:\x0e\x12\bRecordId\x18\x01 \x01b\n" +
+	"WorkItemIdH\x01R\brecordId\x88\x01\x01\x12>\n" +
+	"\tcommentId\x18\x03 \x01(\tB\x1b\xd2\xf3\x18\x17:\x04\x18\x01 \x01b\x0fRecordCommentIdH\x02R\tcommentId\x88\x01\x01\x12I\n" +
+	"\x03key\x18\x04 \x01(\v2+.aster.workitem.v1.RecordCommentReactionKeyB\n" +
+	"\xd2\xf3\x18\x06:\x04\x18\x01 \x01R\x03keyB\f\n" +
+	"\n" +
+	"_projectIdB\v\n" +
+	"\t_recordIdB\f\n" +
+	"\n" +
+	"_commentId2\xa1\x0f\n" +
 	"\x10CollaborationAPI\x12\xb6\x01\n" +
 	"\x15ListFollowedWorkItems\x12/.aster.workitem.v1.ListFollowedWorkItemsRequest\x1a%.aster.workitem.v1.FollowedRecordPage\"E\xe2\xf3\x18\x1a\n" +
 	"\x15listFollowedWorkItems\x10\xc8\x01\x82\xd3\xe4\x93\x02!\x12\x1f/open/v1/me/followed-work-items\x12\xcb\x01\n" +
@@ -576,7 +756,11 @@ const file_business_workitem_v1_collaboration_proto_rawDesc = "" +
 	"\x13UpdateRecordComment\x12-.aster.workitem.v1.UpdateRecordCommentRequest\x1a .aster.workitem.v1.RecordComment\"o\xe2\xf3\x18\x18\n" +
 	"\x13updateRecordComment\x10\xc8\x01\x82\xd3\xe4\x93\x02M:\x04body2E/open/v1/projects/{projectId}/records/{recordId}/comments/{commentId}\x12\xc7\x01\n" +
 	"\x13DeleteRecordComment\x12-.aster.workitem.v1.DeleteRecordCommentRequest\x1a\x16.google.protobuf.Empty\"i\xe2\xf3\x18\x18\n" +
-	"\x13deleteRecordComment\x10\xcc\x01\x82\xd3\xe4\x93\x02G*E/open/v1/projects/{projectId}/records/{recordId}/comments/{commentId}BDZBgithub.com/AsterLabsHQ/aster-proto/business/workitem/v1;workitemv1b\x06proto3"
+	"\x13deleteRecordComment\x10\xcc\x01\x82\xd3\xe4\x93\x02G*E/open/v1/projects/{projectId}/records/{recordId}/comments/{commentId}\x12\xf9\x01\n" +
+	"\x18AddRecordCommentReaction\x122.aster.workitem.v1.AddRecordCommentReactionRequest\x1a).aster.workitem.v1.RecordCommentReactions\"~\xe2\xf3\x18\x1d\n" +
+	"\x18addRecordCommentReaction\x10\xc8\x01\x82\xd3\xe4\x93\x02W\x1aU/open/v1/projects/{projectId}/records/{recordId}/comments/{commentId}/reactions/{key}\x12\x83\x02\n" +
+	"\x1bRemoveRecordCommentReaction\x125.aster.workitem.v1.RemoveRecordCommentReactionRequest\x1a).aster.workitem.v1.RecordCommentReactions\"\x81\x01\xe2\xf3\x18 \n" +
+	"\x1bremoveRecordCommentReaction\x10\xc8\x01\x82\xd3\xe4\x93\x02W*U/open/v1/projects/{projectId}/records/{recordId}/comments/{commentId}/reactions/{key}BDZBgithub.com/AsterLabsHQ/aster-proto/business/workitem/v1;workitemv1b\x06proto3"
 
 var (
 	file_business_workitem_v1_collaboration_proto_rawDescOnce sync.Once
@@ -590,45 +774,55 @@ func file_business_workitem_v1_collaboration_proto_rawDescGZIP() []byte {
 	return file_business_workitem_v1_collaboration_proto_rawDescData
 }
 
-var file_business_workitem_v1_collaboration_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_business_workitem_v1_collaboration_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_business_workitem_v1_collaboration_proto_goTypes = []any{
-	(*ListFollowedWorkItemsRequest)(nil), // 0: aster.workitem.v1.ListFollowedWorkItemsRequest
-	(*ListRecordFollowersRequest)(nil),   // 1: aster.workitem.v1.ListRecordFollowersRequest
-	(*ListRecordCommentsRequest)(nil),    // 2: aster.workitem.v1.ListRecordCommentsRequest
-	(*CreateRecordCommentRequest)(nil),   // 3: aster.workitem.v1.CreateRecordCommentRequest
-	(*GetRecordCommentRequest)(nil),      // 4: aster.workitem.v1.GetRecordCommentRequest
-	(*UpdateRecordCommentRequest)(nil),   // 5: aster.workitem.v1.UpdateRecordCommentRequest
-	(*DeleteRecordCommentRequest)(nil),   // 6: aster.workitem.v1.DeleteRecordCommentRequest
-	(*CreateRecordCommentInput)(nil),     // 7: aster.workitem.v1.CreateRecordCommentInput
-	(*UpdateRecordCommentInput)(nil),     // 8: aster.workitem.v1.UpdateRecordCommentInput
-	(*FollowedRecordPage)(nil),           // 9: aster.workitem.v1.FollowedRecordPage
-	(*RecordFollowerPage)(nil),           // 10: aster.workitem.v1.RecordFollowerPage
-	(*RecordCommentPage)(nil),            // 11: aster.workitem.v1.RecordCommentPage
-	(*RecordComment)(nil),                // 12: aster.workitem.v1.RecordComment
-	(*emptypb.Empty)(nil),                // 13: google.protobuf.Empty
+	(*ListFollowedWorkItemsRequest)(nil),       // 0: aster.workitem.v1.ListFollowedWorkItemsRequest
+	(*ListRecordFollowersRequest)(nil),         // 1: aster.workitem.v1.ListRecordFollowersRequest
+	(*ListRecordCommentsRequest)(nil),          // 2: aster.workitem.v1.ListRecordCommentsRequest
+	(*CreateRecordCommentRequest)(nil),         // 3: aster.workitem.v1.CreateRecordCommentRequest
+	(*GetRecordCommentRequest)(nil),            // 4: aster.workitem.v1.GetRecordCommentRequest
+	(*UpdateRecordCommentRequest)(nil),         // 5: aster.workitem.v1.UpdateRecordCommentRequest
+	(*DeleteRecordCommentRequest)(nil),         // 6: aster.workitem.v1.DeleteRecordCommentRequest
+	(*AddRecordCommentReactionRequest)(nil),    // 7: aster.workitem.v1.AddRecordCommentReactionRequest
+	(*RemoveRecordCommentReactionRequest)(nil), // 8: aster.workitem.v1.RemoveRecordCommentReactionRequest
+	(*CreateRecordCommentInput)(nil),           // 9: aster.workitem.v1.CreateRecordCommentInput
+	(*UpdateRecordCommentInput)(nil),           // 10: aster.workitem.v1.UpdateRecordCommentInput
+	(*RecordCommentReactionKey)(nil),           // 11: aster.workitem.v1.RecordCommentReactionKey
+	(*FollowedRecordPage)(nil),                 // 12: aster.workitem.v1.FollowedRecordPage
+	(*RecordFollowerPage)(nil),                 // 13: aster.workitem.v1.RecordFollowerPage
+	(*RecordCommentPage)(nil),                  // 14: aster.workitem.v1.RecordCommentPage
+	(*RecordComment)(nil),                      // 15: aster.workitem.v1.RecordComment
+	(*emptypb.Empty)(nil),                      // 16: google.protobuf.Empty
+	(*RecordCommentReactions)(nil),             // 17: aster.workitem.v1.RecordCommentReactions
 }
 var file_business_workitem_v1_collaboration_proto_depIdxs = []int32{
-	7,  // 0: aster.workitem.v1.CreateRecordCommentRequest.body:type_name -> aster.workitem.v1.CreateRecordCommentInput
-	8,  // 1: aster.workitem.v1.UpdateRecordCommentRequest.body:type_name -> aster.workitem.v1.UpdateRecordCommentInput
-	0,  // 2: aster.workitem.v1.CollaborationAPI.ListFollowedWorkItems:input_type -> aster.workitem.v1.ListFollowedWorkItemsRequest
-	1,  // 3: aster.workitem.v1.CollaborationAPI.ListRecordFollowers:input_type -> aster.workitem.v1.ListRecordFollowersRequest
-	2,  // 4: aster.workitem.v1.CollaborationAPI.ListRecordComments:input_type -> aster.workitem.v1.ListRecordCommentsRequest
-	3,  // 5: aster.workitem.v1.CollaborationAPI.CreateRecordComment:input_type -> aster.workitem.v1.CreateRecordCommentRequest
-	4,  // 6: aster.workitem.v1.CollaborationAPI.GetRecordComment:input_type -> aster.workitem.v1.GetRecordCommentRequest
-	5,  // 7: aster.workitem.v1.CollaborationAPI.UpdateRecordComment:input_type -> aster.workitem.v1.UpdateRecordCommentRequest
-	6,  // 8: aster.workitem.v1.CollaborationAPI.DeleteRecordComment:input_type -> aster.workitem.v1.DeleteRecordCommentRequest
-	9,  // 9: aster.workitem.v1.CollaborationAPI.ListFollowedWorkItems:output_type -> aster.workitem.v1.FollowedRecordPage
-	10, // 10: aster.workitem.v1.CollaborationAPI.ListRecordFollowers:output_type -> aster.workitem.v1.RecordFollowerPage
-	11, // 11: aster.workitem.v1.CollaborationAPI.ListRecordComments:output_type -> aster.workitem.v1.RecordCommentPage
-	12, // 12: aster.workitem.v1.CollaborationAPI.CreateRecordComment:output_type -> aster.workitem.v1.RecordComment
-	12, // 13: aster.workitem.v1.CollaborationAPI.GetRecordComment:output_type -> aster.workitem.v1.RecordComment
-	12, // 14: aster.workitem.v1.CollaborationAPI.UpdateRecordComment:output_type -> aster.workitem.v1.RecordComment
-	13, // 15: aster.workitem.v1.CollaborationAPI.DeleteRecordComment:output_type -> google.protobuf.Empty
-	9,  // [9:16] is the sub-list for method output_type
-	2,  // [2:9] is the sub-list for method input_type
-	2,  // [2:2] is the sub-list for extension type_name
-	2,  // [2:2] is the sub-list for extension extendee
-	0,  // [0:2] is the sub-list for field type_name
+	9,  // 0: aster.workitem.v1.CreateRecordCommentRequest.body:type_name -> aster.workitem.v1.CreateRecordCommentInput
+	10, // 1: aster.workitem.v1.UpdateRecordCommentRequest.body:type_name -> aster.workitem.v1.UpdateRecordCommentInput
+	11, // 2: aster.workitem.v1.AddRecordCommentReactionRequest.key:type_name -> aster.workitem.v1.RecordCommentReactionKey
+	11, // 3: aster.workitem.v1.RemoveRecordCommentReactionRequest.key:type_name -> aster.workitem.v1.RecordCommentReactionKey
+	0,  // 4: aster.workitem.v1.CollaborationAPI.ListFollowedWorkItems:input_type -> aster.workitem.v1.ListFollowedWorkItemsRequest
+	1,  // 5: aster.workitem.v1.CollaborationAPI.ListRecordFollowers:input_type -> aster.workitem.v1.ListRecordFollowersRequest
+	2,  // 6: aster.workitem.v1.CollaborationAPI.ListRecordComments:input_type -> aster.workitem.v1.ListRecordCommentsRequest
+	3,  // 7: aster.workitem.v1.CollaborationAPI.CreateRecordComment:input_type -> aster.workitem.v1.CreateRecordCommentRequest
+	4,  // 8: aster.workitem.v1.CollaborationAPI.GetRecordComment:input_type -> aster.workitem.v1.GetRecordCommentRequest
+	5,  // 9: aster.workitem.v1.CollaborationAPI.UpdateRecordComment:input_type -> aster.workitem.v1.UpdateRecordCommentRequest
+	6,  // 10: aster.workitem.v1.CollaborationAPI.DeleteRecordComment:input_type -> aster.workitem.v1.DeleteRecordCommentRequest
+	7,  // 11: aster.workitem.v1.CollaborationAPI.AddRecordCommentReaction:input_type -> aster.workitem.v1.AddRecordCommentReactionRequest
+	8,  // 12: aster.workitem.v1.CollaborationAPI.RemoveRecordCommentReaction:input_type -> aster.workitem.v1.RemoveRecordCommentReactionRequest
+	12, // 13: aster.workitem.v1.CollaborationAPI.ListFollowedWorkItems:output_type -> aster.workitem.v1.FollowedRecordPage
+	13, // 14: aster.workitem.v1.CollaborationAPI.ListRecordFollowers:output_type -> aster.workitem.v1.RecordFollowerPage
+	14, // 15: aster.workitem.v1.CollaborationAPI.ListRecordComments:output_type -> aster.workitem.v1.RecordCommentPage
+	15, // 16: aster.workitem.v1.CollaborationAPI.CreateRecordComment:output_type -> aster.workitem.v1.RecordComment
+	15, // 17: aster.workitem.v1.CollaborationAPI.GetRecordComment:output_type -> aster.workitem.v1.RecordComment
+	15, // 18: aster.workitem.v1.CollaborationAPI.UpdateRecordComment:output_type -> aster.workitem.v1.RecordComment
+	16, // 19: aster.workitem.v1.CollaborationAPI.DeleteRecordComment:output_type -> google.protobuf.Empty
+	17, // 20: aster.workitem.v1.CollaborationAPI.AddRecordCommentReaction:output_type -> aster.workitem.v1.RecordCommentReactions
+	17, // 21: aster.workitem.v1.CollaborationAPI.RemoveRecordCommentReaction:output_type -> aster.workitem.v1.RecordCommentReactions
+	13, // [13:22] is the sub-list for method output_type
+	4,  // [4:13] is the sub-list for method input_type
+	4,  // [4:4] is the sub-list for extension type_name
+	4,  // [4:4] is the sub-list for extension extendee
+	0,  // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_business_workitem_v1_collaboration_proto_init() }
@@ -644,13 +838,15 @@ func file_business_workitem_v1_collaboration_proto_init() {
 	file_business_workitem_v1_collaboration_proto_msgTypes[4].OneofWrappers = []any{}
 	file_business_workitem_v1_collaboration_proto_msgTypes[5].OneofWrappers = []any{}
 	file_business_workitem_v1_collaboration_proto_msgTypes[6].OneofWrappers = []any{}
+	file_business_workitem_v1_collaboration_proto_msgTypes[7].OneofWrappers = []any{}
+	file_business_workitem_v1_collaboration_proto_msgTypes[8].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_business_workitem_v1_collaboration_proto_rawDesc), len(file_business_workitem_v1_collaboration_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

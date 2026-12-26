@@ -17,3 +17,11 @@ func ValidateGetRecordCommentRequest(x *GetRecordCommentRequest) error { return 
 func ValidateUpdateRecordCommentRequest(x *UpdateRecordCommentRequest) error { return x.ValidateAll() }
 
 func ValidateDeleteRecordCommentRequest(x *DeleteRecordCommentRequest) error { return x.ValidateAll() }
+
+func ValidateAddRecordCommentReactionRequest(x *AddRecordCommentReactionRequest) error {
+	return x.ValidateAll()
+}
+
+func ValidateRemoveRecordCommentReactionRequest(x *RemoveRecordCommentReactionRequest) error {
+	return x.ValidateAll()
+}

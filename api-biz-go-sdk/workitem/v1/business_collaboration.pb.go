@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/collaboration.proto sha256: f11265144e4d0cee5cd9ee8181e1ca3021c700ca2a7c1ce067fb4fefd445b503
+// business/workitem/v1/collaboration.proto sha256: ca0a282a49fa03bff2d1775b953d686176761b33ebb13d739aa3682dc9a89699
 // source: api-biz-go-sdk/workitem/v1/business_collaboration.proto
 
 package workitemv1
@@ -31,6 +31,8 @@ type CreateRecordCommentRequest = v1.CreateRecordCommentRequest
 type GetRecordCommentRequest = v1.GetRecordCommentRequest
 type UpdateRecordCommentRequest = v1.UpdateRecordCommentRequest
 type DeleteRecordCommentRequest = v1.DeleteRecordCommentRequest
+type AddRecordCommentReactionRequest = v1.AddRecordCommentReactionRequest
+type RemoveRecordCommentReactionRequest = v1.RemoveRecordCommentReactionRequest
 
 var File_api_biz_go_sdk_workitem_v1_business_collaboration_proto protoreflect.FileDescriptor
 

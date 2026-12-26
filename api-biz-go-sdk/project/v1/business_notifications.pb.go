@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/project/v1/notifications.proto sha256: 1149b9b754b016dc3c611412f05f1648f2cbb30e703fdaf840ad3a89b5b2ea9b
+// business/project/v1/notifications.proto sha256: 16a8ec8f21d351a19968c8a15fddfbfca407280103193c8b2434f47e6f46940d
 // source: api-biz-go-sdk/project/v1/business_notifications.proto
 
 package projectv1
@@ -42,6 +42,7 @@ const ListMemberNotificationsRequest_KIND_AGENT_FAILED = v1.ListMemberNotificati
 const ListMemberNotificationsRequest_KIND_WORK_ITEM_ASSIGNED = v1.ListMemberNotificationsRequest_KIND_WORK_ITEM_ASSIGNED
 const ListMemberNotificationsRequest_KIND_WORK_ITEM_NODE_ASSIGNED = v1.ListMemberNotificationsRequest_KIND_WORK_ITEM_NODE_ASSIGNED
 const ListMemberNotificationsRequest_KIND_WORK_ITEM_DUE = v1.ListMemberNotificationsRequest_KIND_WORK_ITEM_DUE
+const ListMemberNotificationsRequest_KIND_COMMENT_REPLY = v1.ListMemberNotificationsRequest_KIND_COMMENT_REPLY
 
 var ListMemberNotificationsRequest_KindKind_name = v1.ListMemberNotificationsRequest_KindKind_name
 var ListMemberNotificationsRequest_KindKind_value = v1.ListMemberNotificationsRequest_KindKind_value
@@ -64,6 +65,7 @@ const CountUnreadMemberNotificationsRequest_KIND_AGENT_FAILED = v1.CountUnreadMe
 const CountUnreadMemberNotificationsRequest_KIND_WORK_ITEM_ASSIGNED = v1.CountUnreadMemberNotificationsRequest_KIND_WORK_ITEM_ASSIGNED
 const CountUnreadMemberNotificationsRequest_KIND_WORK_ITEM_NODE_ASSIGNED = v1.CountUnreadMemberNotificationsRequest_KIND_WORK_ITEM_NODE_ASSIGNED
 const CountUnreadMemberNotificationsRequest_KIND_WORK_ITEM_DUE = v1.CountUnreadMemberNotificationsRequest_KIND_WORK_ITEM_DUE
+const CountUnreadMemberNotificationsRequest_KIND_COMMENT_REPLY = v1.CountUnreadMemberNotificationsRequest_KIND_COMMENT_REPLY
 
 var CountUnreadMemberNotificationsRequest_KindKind_name = v1.CountUnreadMemberNotificationsRequest_KindKind_name
 var CountUnreadMemberNotificationsRequest_KindKind_value = v1.CountUnreadMemberNotificationsRequest_KindKind_value

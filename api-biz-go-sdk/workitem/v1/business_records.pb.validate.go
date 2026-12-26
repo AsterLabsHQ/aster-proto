@@ -105,3 +105,13 @@ func ValidateQueryRecordHistoryRequest(x *QueryRecordHistoryRequest) error { ret
 func ValidatePreviewRecordMoveRequest(x *PreviewRecordMoveRequest) error { return x.ValidateAll() }
 
 func ValidateMoveRecordRequest(x *MoveRecordRequest) error { return x.ValidateAll() }
+
+func ValidateListRecordPresetsRequest(x *ListRecordPresetsRequest) error { return x.ValidateAll() }
+
+func ValidateGetRecordPresetRequest(x *GetRecordPresetRequest) error { return x.ValidateAll() }
+
+func ValidateCreateRecordPresetRequest(x *CreateRecordPresetRequest) error { return x.ValidateAll() }
+
+func ValidateUpdateRecordPresetRequest(x *UpdateRecordPresetRequest) error { return x.ValidateAll() }
+
+func ValidateDeleteRecordPresetRequest(x *DeleteRecordPresetRequest) error { return x.ValidateAll() }

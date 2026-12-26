@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: e896975ce0f39a81cabee6e49424100d8ad9192ab4a57a05a20b3466c5038d56
+// business/workitem/v1/models.proto sha256: 144cc7cf7c8ca3b7db0ba3485da607ee0245fdaf1beeea3fb83fbf4e66aa0f3b
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -429,6 +429,21 @@ const FollowedRecord_STATUS_COLOR_BROWN = v1.FollowedRecord_STATUS_COLOR_BROWN
 var FollowedRecord_StatusColorKind_name = v1.FollowedRecord_StatusColorKind_name
 var FollowedRecord_StatusColorKind_value = v1.FollowedRecord_StatusColorKind_value
 
+type RecordCommentReactionKey_ValueKind = v1.RecordCommentReactionKey_ValueKind
+
+const RecordCommentReactionKey_VALUE_UNSPECIFIED = v1.RecordCommentReactionKey_VALUE_UNSPECIFIED
+const RecordCommentReactionKey_VALUE_THUMBS_UP = v1.RecordCommentReactionKey_VALUE_THUMBS_UP
+const RecordCommentReactionKey_VALUE_THUMBS_DOWN = v1.RecordCommentReactionKey_VALUE_THUMBS_DOWN
+const RecordCommentReactionKey_VALUE_HEART = v1.RecordCommentReactionKey_VALUE_HEART
+const RecordCommentReactionKey_VALUE_LAUGH = v1.RecordCommentReactionKey_VALUE_LAUGH
+const RecordCommentReactionKey_VALUE_CELEBRATE = v1.RecordCommentReactionKey_VALUE_CELEBRATE
+const RecordCommentReactionKey_VALUE_CONFUSED = v1.RecordCommentReactionKey_VALUE_CONFUSED
+const RecordCommentReactionKey_VALUE_EYES = v1.RecordCommentReactionKey_VALUE_EYES
+const RecordCommentReactionKey_VALUE_ROCKET = v1.RecordCommentReactionKey_VALUE_ROCKET
+
+var RecordCommentReactionKey_ValueKind_name = v1.RecordCommentReactionKey_ValueKind_name
+var RecordCommentReactionKey_ValueKind_value = v1.RecordCommentReactionKey_ValueKind_value
+
 type RecordHistoryActor_KindKind = v1.RecordHistoryActor_KindKind
 
 const RecordHistoryActor_KIND_UNSPECIFIED = v1.RecordHistoryActor_KIND_UNSPECIFIED
@@ -591,12 +606,17 @@ type RecordRecycleBinEntry = v1.RecordRecycleBinEntry
 type RecordRecycleBinRestoreInput = v1.RecordRecycleBinRestoreInput
 type RecordCommentBody = v1.RecordCommentBody
 type RecordCommentMentionMemberIds = v1.RecordCommentMentionMemberIds
+type RecordCommentFileIds = v1.RecordCommentFileIds
 type CreateRecordCommentInput = v1.CreateRecordCommentInput
 type UpdateRecordCommentInput = v1.UpdateRecordCommentInput
 type RecordFollower = v1.RecordFollower
 type RecordFollowerPage = v1.RecordFollowerPage
 type FollowedRecord = v1.FollowedRecord
 type FollowedRecordPage = v1.FollowedRecordPage
+type RecordCommentFile = v1.RecordCommentFile
+type RecordCommentReactionKey = v1.RecordCommentReactionKey
+type RecordCommentReaction = v1.RecordCommentReaction
+type RecordCommentReactions = v1.RecordCommentReactions
 type RecordComment = v1.RecordComment
 type RecordCommentPage = v1.RecordCommentPage
 type RecordHistoryPage = v1.RecordHistoryPage
@@ -631,6 +651,18 @@ type UpdateRecordFieldGroupInput = v1.UpdateRecordFieldGroupInput
 type RecordHistoryQueryInput = v1.RecordHistoryQueryInput
 type RecordHistoryQueryEntry = v1.RecordHistoryQueryEntry
 type RecordHistoryQueryPage = v1.RecordHistoryQueryPage
+type RecordMoveOptionMapping = v1.RecordMoveOptionMapping
+type RecordMoveInput = v1.RecordMoveInput
+type RecordMoveCommit = v1.RecordMoveCommit
+type RecordMoveTargetType = v1.RecordMoveTargetType
+type RecordMoveDroppedOption = v1.RecordMoveDroppedOption
+type RecordMoveStaysBehind = v1.RecordMoveStaysBehind
+type RecordMovePreview = v1.RecordMovePreview
+type RecordPresetSummary = v1.RecordPresetSummary
+type RecordPreset = v1.RecordPreset
+type RecordPresetPage = v1.RecordPresetPage
+type CreateRecordPresetInput = v1.CreateRecordPresetInput
+type UpdateRecordPresetInput = v1.UpdateRecordPresetInput
 type CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue = v1.CrossSpaceNodeSyncCatalogItem_TargetRolesItemValue
 type CrossSpaceNodeSyncDirection_GrantValue = v1.CrossSpaceNodeSyncDirection_GrantValue
 type CrossSpaceNodeSyncDirection_RuleValue = v1.CrossSpaceNodeSyncDirection_RuleValue

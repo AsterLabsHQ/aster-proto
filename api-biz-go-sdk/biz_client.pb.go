@@ -6452,6 +6452,38 @@ func (c *Client) DeleteRecordComment(ctx context.Context, in *workitem.DeleteRec
 	return out, nil
 }
 
+// AddRecordCommentReaction invokes PUT /open/v1/projects/{projectId}/records/{recordId}/comments/{commentId}/reactions/{key}.
+func (c *Client) AddRecordCommentReaction(ctx context.Context, in *workitem.AddRecordCommentReactionRequest, opts ...CallOption) (*workitem.RecordCommentReactions, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordCommentReactions)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationCollaborationAPIAddRecordCommentReaction, Method: "PUT", Path: "/open/v1/projects/{projectId}/records/{recordId}/comments/{commentId}/reactions/{key}", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// RemoveRecordCommentReaction invokes DELETE /open/v1/projects/{projectId}/records/{recordId}/comments/{commentId}/reactions/{key}.
+func (c *Client) RemoveRecordCommentReaction(ctx context.Context, in *workitem.RemoveRecordCommentReactionRequest, opts ...CallOption) (*workitem.RecordCommentReactions, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordCommentReactions)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationCollaborationAPIRemoveRecordCommentReaction, Method: "DELETE", Path: "/open/v1/projects/{projectId}/records/{recordId}/comments/{commentId}/reactions/{key}", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ListCrossSpaceFieldCandidates invokes GET /open/v1/projects/{projectId}/record-types/{typeId}/cross-space-fields/{fieldId}/candidates.
 func (c *Client) ListCrossSpaceFieldCandidates(ctx context.Context, in *workitem.ListCrossSpaceFieldCandidatesRequest, opts ...CallOption) (*workitem.CrossSpaceCandidatePage, error) {
 	if err := in.Validate(); err != nil {
@@ -7612,6 +7644,86 @@ func (c *Client) CopyRecord(ctx context.Context, in *workitem.CopyRecordRequest,
 	out := new(workitem.CopyRecordResult)
 	err := c.http.Invoke(ctx, sdk.Operation{
 		RPC: workitem.OperationBusinessRecordsAPICopyRecord, Method: "POST", Path: "/open/v1/projects/{projectId}/records/{recordId}:copy", Status: 201,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ListRecordPresets invokes GET /open/v1/projects/{projectId}/record-presets.
+func (c *Client) ListRecordPresets(ctx context.Context, in *workitem.ListRecordPresetsRequest, opts ...CallOption) (*workitem.RecordPresetPage, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordPresetPage)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIListRecordPresets, Method: "GET", Path: "/open/v1/projects/{projectId}/record-presets", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// GetRecordPreset invokes GET /open/v1/projects/{projectId}/record-presets/{presetId}.
+func (c *Client) GetRecordPreset(ctx context.Context, in *workitem.GetRecordPresetRequest, opts ...CallOption) (*workitem.RecordPreset, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordPreset)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIGetRecordPreset, Method: "GET", Path: "/open/v1/projects/{projectId}/record-presets/{presetId}", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CreateRecordPreset invokes POST /open/v1/projects/{projectId}/record-presets.
+func (c *Client) CreateRecordPreset(ctx context.Context, in *workitem.CreateRecordPresetRequest, opts ...CallOption) (*workitem.RecordPreset, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordPreset)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPICreateRecordPreset, Method: "POST", Path: "/open/v1/projects/{projectId}/record-presets", Status: 201,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// UpdateRecordPreset invokes PATCH /open/v1/projects/{projectId}/record-presets/{presetId}.
+func (c *Client) UpdateRecordPreset(ctx context.Context, in *workitem.UpdateRecordPresetRequest, opts ...CallOption) (*workitem.RecordPreset, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordPreset)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIUpdateRecordPreset, Method: "PATCH", Path: "/open/v1/projects/{projectId}/record-presets/{presetId}", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// DeleteRecordPreset invokes DELETE /open/v1/projects/{projectId}/record-presets/{presetId}.
+func (c *Client) DeleteRecordPreset(ctx context.Context, in *workitem.DeleteRecordPresetRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIDeleteRecordPreset, Method: "DELETE", Path: "/open/v1/projects/{projectId}/record-presets/{presetId}", Status: 204,
 		Credentials: 6, ContentType: "application/json", Accept: "application/json",
 	}, in, out, opts...)
 	if err != nil {

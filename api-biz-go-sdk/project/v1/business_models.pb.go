@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/project/v1/models.proto sha256: 4aa2116b51e591bde7d35ad974b5129649dbe62b02b971b94094997d58a0f040
+// business/project/v1/models.proto sha256: a58582ed6411d7a3fb596c06b3dc46bdae542977f157b74c60ebcf86e6907c46
 // source: api-biz-go-sdk/project/v1/business_models.proto
 
 package projectv1
@@ -237,6 +237,7 @@ const EmailNotificationKind_VALUE_AGENT_FAILED = v1.EmailNotificationKind_VALUE_
 const EmailNotificationKind_VALUE_WORK_ITEM_ASSIGNED = v1.EmailNotificationKind_VALUE_WORK_ITEM_ASSIGNED
 const EmailNotificationKind_VALUE_WORK_ITEM_NODE_ASSIGNED = v1.EmailNotificationKind_VALUE_WORK_ITEM_NODE_ASSIGNED
 const EmailNotificationKind_VALUE_WORK_ITEM_DUE = v1.EmailNotificationKind_VALUE_WORK_ITEM_DUE
+const EmailNotificationKind_VALUE_COMMENT_REPLY = v1.EmailNotificationKind_VALUE_COMMENT_REPLY
 
 var EmailNotificationKind_ValueKind_name = v1.EmailNotificationKind_ValueKind_name
 var EmailNotificationKind_ValueKind_value = v1.EmailNotificationKind_ValueKind_value
@@ -955,10 +956,12 @@ type MemberNotification_MemberReviewIssueNotification = v1.MemberNotification_Me
 type MemberNotification_MemberWorkItemAssignedNotification = v1.MemberNotification_MemberWorkItemAssignedNotification
 type MemberNotification_MemberWorkItemNodeAssignedNotification = v1.MemberNotification_MemberWorkItemNodeAssignedNotification
 type MemberNotification_MemberWorkItemDueNotification = v1.MemberNotification_MemberWorkItemDueNotification
+type MemberNotification_MemberCommentReplyNotification = v1.MemberNotification_MemberCommentReplyNotification
 type MemberSpaceAccessNotification = v1.MemberSpaceAccessNotification
 type MemberAutomationWorkItemNotification = v1.MemberAutomationWorkItemNotification
 type MemberFollowedWorkItemNotification = v1.MemberFollowedWorkItemNotification
 type MemberCommentMentionNotification = v1.MemberCommentMentionNotification
+type MemberCommentReplyNotification = v1.MemberCommentReplyNotification
 type MemberReviewIssueNotification = v1.MemberReviewIssueNotification
 type MemberWorkItemAssignedNotification = v1.MemberWorkItemAssignedNotification
 type MemberWorkItemNodeAssignedNotification = v1.MemberWorkItemNodeAssignedNotification

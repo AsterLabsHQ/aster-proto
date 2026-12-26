@@ -59,3 +59,19 @@ func (x *DeleteRecordCommentRequest) Validate() error {
 func (x *DeleteRecordCommentRequest) ValidateAll() error {
 	return sdk.Validate(x, false, true)
 }
+
+func (x *AddRecordCommentReactionRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *AddRecordCommentReactionRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *RemoveRecordCommentReactionRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *RemoveRecordCommentReactionRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
