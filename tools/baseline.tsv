@@ -466,7 +466,7 @@ POST	/open/v1/projects/{projectId}/records:query-history	queryRecordHistory	work
 POST	/open/v1/projects/{projectId}/records/{recordId}:archive	archiveRecord	workitem	true	false	6	[]	a787106140e8b4f493dff05120c73e1de1af564bcfeb404e89da0b7142ce0880
 POST	/open/v1/projects/{projectId}/records/{recordId}:restore	restoreRecord	workitem	true	false	6	[]	1d48af2c4e9f3f213be077c9de7bef30c64d1eba727e746e3381a514a983008e
 GET	/open/v1/projects/{projectId}/records/{recordId}/history	listRecordHistory	workitem	true	false	6	[]	73cd9a6946e5685d9d5a6ab6226aab89b8d84ea4117975d0fdf595b95dc14b49
-GET	/open/v1/projects/{projectId}/records/{recordId}/comments	listRecordComments	workitem	true	false	6	[]	bb80341cc6771bd89d12166518ccc4f7e12ebc8a83e7e078807dfa2731c5eb84
+GET	/open/v1/projects/{projectId}/records/{recordId}/comments	listRecordComments	workitem	true	false	6	[]	17473b949534e86b66b99c9e2d1b77662594e73668a5b37697af5a983009fff2
 GET	/open/v1/projects/{projectId}/records/{recordId}/followers	listRecordFollowers	workitem	true	false	6	[]	deec394449393a4dfd60d950a4b6851382baf8b289acbb512cb4d94ee6b3db52
 PUT	/open/v1/projects/{projectId}/records/{recordId}/followers/{memberId}	followWorkItem	workitem	true	false	6	[]	8d30264a712a2903e2c3ee8ce49cbc36dda6026dd92266cab4b1d2c83c733f12
 DELETE	/open/v1/projects/{projectId}/records/{recordId}/followers/{memberId}	unfollowWorkItem	workitem	true	false	6	[]	21e105f3e753ce6a42558aaaffafce2cdba4488fb6a84ad962436854eec5f5da
