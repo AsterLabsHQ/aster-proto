@@ -1800,7 +1800,10 @@
       "Records"
     ],
     "summary": "Preview a move to another project",
-    "description": "Shows what a move would carry over and what stays behind. Nothing is changed. The caller needs write access to both projects, the right to archive the source and to create items of the target type; a project that the caller cannot open returns 404 project_not_found.",
+    "description": "Shows what a move would carry over without changing either project. The caller needs write access to both projects, permission to archive the source and permission to create items of the target type. An inaccessible project returns 404 project_not_found. An unpublished project returns 409 project_unpublished. Check canMove even when the preview includes a hash.\nBy default the move considers the newest live comments first and reserves space for each reply's root. Each root, including a deleted root shown as a placeholder, counts once toward the 1,000-comment limit. staysBehind.omittedCommentCount counts live comments skipped by the limit and is zero when includeComments is false. staysBehind.fileCount includes files in readable fields and all files on live comments, even when comments are excluded.",
+    "requestBody": {
+      "description": "One JSON object, up to 64 KiB."
+    },
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -1841,7 +1844,10 @@
       "Records"
     ],
     "summary": "Move a work item to another project",
-    "description": "Creates a new item in the target project with the mapped title, values, assignees and comments, with the rules, defaults and events of createRecord, and terminates the original in the same transaction. The new item has its own identifier and display code; movedFrom and movedTo link the two. Relations, work time, files, the plan and the history stay with the original, which cannot be resumed (409 record_was_moved). A changed item or configuration returns 409 stale_record_move_preview.",
+    "description": "Creates an item in the target project with the mapped title, values and assignees under the rules, defaults and events of createRecord. The same transaction terminates the original. The new item has its own identifier and display code. movedFrom and movedTo link the items when the caller can read both.\nUnless includeComments is false, the move copies up to 1,000 comments as described by previewRecordMove. It assigns new IDs, links each reply to its copied root and keeps deleted roots as redacted placeholders. Only mentions of active members who can read the new item carry over. Copying comments emits no comment events. Reactions, comment files, field attachments, relations, work time, the plan and history stay with the original, which cannot be resumed (409 record_was_moved).\nThe server checks for blockers before comparing the preview hash. If the move is still allowed, changes to the selected comments or the counts in staysBehind return 409 stale_record_move_preview. Reactions alone do not invalidate a preview.",
+    "requestBody": {
+      "description": "One JSON object, up to 64 KiB. Supply the current item revision and the preview hash for the same input."
+    },
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"

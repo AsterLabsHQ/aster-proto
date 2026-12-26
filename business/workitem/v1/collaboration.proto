@@ -38,6 +38,14 @@ service CollaborationAPI {
     option (google.api.http) = { delete: "/open/v1/projects/{projectId}/records/{recordId}/comments/{commentId}" };
     option (aster.common.v1.operation) = { id: "deleteRecordComment" status: 204 };
   }
+  rpc AddRecordCommentReaction(AddRecordCommentReactionRequest) returns (RecordCommentReactions) {
+    option (google.api.http) = { put: "/open/v1/projects/{projectId}/records/{recordId}/comments/{commentId}/reactions/{key}" };
+    option (aster.common.v1.operation) = { id: "addRecordCommentReaction" status: 200 };
+  }
+  rpc RemoveRecordCommentReaction(RemoveRecordCommentReactionRequest) returns (RecordCommentReactions) {
+    option (google.api.http) = { delete: "/open/v1/projects/{projectId}/records/{recordId}/comments/{commentId}/reactions/{key}" };
+    option (aster.common.v1.operation) = { id: "removeRecordCommentReaction" status: 200 };
+  }
 }
 
 message ListFollowedWorkItemsRequest {
@@ -58,12 +66,14 @@ message ListRecordCommentsRequest {
   optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
   optional int64 limit = 3 [(aster.common.v1.member) = { parameter: { location: QUERY reference: "RecordPageLimit" } rules: "{\"minimum\":1,\"maximum\":100,\"default\":50}" }];
   optional string cursor = 4 [(aster.common.v1.member) = { parameter: { location: QUERY reference: "RecordPageCursor" description: "Opaque nextCursor returned by the previous page of this query." } rules: "{\"maxLength\":512}" }];
+  optional string parentId = 5 [(aster.common.v1.member) = { parameter: { location: QUERY description: "List only this root's live replies, oldest first. A valid ID with no matching replies returns an empty page." } alias: "RecordCommentId" }];
+  optional bool topLevel = 6 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Set to true for roots only, newest first. With parentId, omit this parameter or set it to false." } rules: "{\"default\":false}" }];
 }
 
 message CreateRecordCommentRequest {
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
   optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
-  optional string idempotencyKey = 3 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER description: "Retry the same comment body and mention set on the same work item under the current permissions. Each work item has a separate key scope." } alias: "Id" }];
+  optional string idempotencyKey = 3 [json_name = "Idempotency-Key", (aster.common.v1.member) = { parameter: { location: HEADER description: "Retry key scoped to the caller, project and work item. Reuse it with the same trimmed body, mention set, parent and ordered file IDs. Retries check current permissions." } alias: "Id" }];
   CreateRecordCommentInput body = 4;
 }
 
@@ -85,4 +95,18 @@ message DeleteRecordCommentRequest {
   optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
   optional string commentId = 3 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "RecordCommentId" }];
   optional int64 revision = 4 [(aster.common.v1.member) = { parameter: { location: QUERY required: true } alias: "Revision" }];
+}
+
+message AddRecordCommentReactionRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  optional string commentId = 3 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "RecordCommentId" }];
+  RecordCommentReactionKey key = 4 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } }];
+}
+
+message RemoveRecordCommentReactionRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  optional string commentId = 3 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "RecordCommentId" }];
+  RecordCommentReactionKey key = 4 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } }];
 }

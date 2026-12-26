@@ -1371,7 +1371,7 @@ message RecordRecycleBinRestoreInput {
 }
 
 message RecordCommentBody {
-  option (aster.common.v1.model) = { component: true description: "Markdown source, 1 to 16000 UTF-8 bytes after trimming outer whitespace. Internal line breaks and tabs are retained. The NUL character is disallowed. The syntax and the object links are those of a rich_text field value. Write a mention as the Markdown link [name](aster:member/<member ID>) and list the same member in mentionMemberIds. The server does not read mentions from the text, and it notifies only the listed members." layout: VALUE };
+  option (aster.common.v1.model) = { component: true description: "Markdown source, 1 to 16000 UTF-8 bytes after trimming outer whitespace, required even with files. Internal line breaks and tabs are retained. The NUL character is disallowed. The syntax and the object links are those of a rich_text field value. Write a mention as the Markdown link [name](aster:member/<member ID>) and list the same member in mentionMemberIds. Only the list determines explicit mentions. Thread participants and followers may also receive notifications." layout: VALUE };
 
   optional string value = 1 [(aster.common.v1.member) = { rules: "{\"minLength\":1}" }];
 }
@@ -1382,11 +1382,19 @@ message RecordCommentMentionMemberIds {
   repeated aster.common.v1.Id value = 1 [(aster.common.v1.member) = { rules: "{\"maxItems\":20,\"uniqueItems\":true}" }];
 }
 
+message RecordCommentFileIds {
+  option (aster.common.v1.model) = { component: true layout: VALUE };
+
+  repeated FileUploadId value = 1 [(aster.common.v1.member) = { rules: "{\"maxItems\":10,\"uniqueItems\":true}" }];
+}
+
 message CreateRecordCommentInput {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
 
   optional string body = 1 [(aster.common.v1.member) = { required: 1 alias: "RecordCommentBody" }];
   RecordCommentMentionMemberIds mentionMemberIds = 2 [(aster.common.v1.member) = { description: "Supply active project member IDs other than the author. Recipients must be able to read the work item, except for configured agents mentioned by a human. A denied agent consultation records a failed run. Omission and an empty list create a comment without mentions." }];
+  optional string parentCommentId = 3 [(aster.common.v1.member) = { description: "Omit to start a thread. To reply, supply the ID of a live top-level comment on this work item." alias: "RecordCommentId" }];
+  RecordCommentFileIds fileIds = 4 [(aster.common.v1.member) = { description: "Claim the caller's unused, verified, unexpired uploads in this project in the supplied order. Omit or send an empty array for no files." }];
 }
 
 message UpdateRecordCommentInput {
@@ -1395,6 +1403,7 @@ message UpdateRecordCommentInput {
   optional string body = 1 [(aster.common.v1.member) = { required: 1 alias: "RecordCommentBody" }];
   optional int64 revision = 2 [(aster.common.v1.member) = { required: 2 alias: "Revision" }];
   RecordCommentMentionMemberIds mentionMemberIds = 3 [(aster.common.v1.member) = { description: "Omit to preserve the existing mentions. Supply an empty array to clear them. A supplied list replaces the existing mentions and uses the same eligibility rules as creation." }];
+  RecordCommentFileIds fileIds = 4 [(aster.common.v1.member) = { description: "Omit to keep the files. An array replaces them in order, and an empty array removes them all. Retained files can change position without a new claim. New uploads must meet the same requirements as on creation." }];
 }
 
 message RecordFollower {
@@ -1459,17 +1468,64 @@ message FollowedRecordPage {
   optional string nextCursor = 2 [(aster.common.v1.member) = { rules: "{\"minLength\":1,\"maxLength\":512}" }];
 }
 
-message RecordComment {
+message RecordCommentFile {
   option (aster.common.v1.model) = { component: true };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 description: "Use this upload ID as attachmentId in getWorkItemAttachmentDownload." alias: "FileUploadId" }];
+  optional string name = 2 [(aster.common.v1.member) = { required: 2 description: "Original single-component file name, 1 to 255 UTF-8 bytes. Uploads reject surrounding whitespace, control characters and dot segments." rules: "{\"minLength\":1,\"maxLength\":255}" }];
+  optional int64 size = 3 [(aster.common.v1.member) = { required: 3 description: "Size in bytes. Upload limits default to 20 GiB per file and 100 GiB per project. Multipart uploads cannot exceed 10000 GiB." rules: "{\"format\":\"int64\",\"minimum\":1,\"maximum\":10737418240000}" }];
+  optional string contentType = 4 [(aster.common.v1.member) = { required: 4 description: "Media type inferred from the file extension, or application/octet-stream. The server does not verify the content type." }];
+}
+
+message RecordCommentReactionKey {
+  option (aster.common.v1.model) = { component: true layout: VALUE };
+
+  enum ValueKind {
+    VALUE_UNSPECIFIED = 0;
+    VALUE_THUMBS_UP = 1 [(aster.common.v1.spelling) = "thumbs_up"];
+    VALUE_THUMBS_DOWN = 2 [(aster.common.v1.spelling) = "thumbs_down"];
+    VALUE_HEART = 3 [(aster.common.v1.spelling) = "heart"];
+    VALUE_LAUGH = 4 [(aster.common.v1.spelling) = "laugh"];
+    VALUE_CELEBRATE = 5 [(aster.common.v1.spelling) = "celebrate"];
+    VALUE_CONFUSED = 6 [(aster.common.v1.spelling) = "confused"];
+    VALUE_EYES = 7 [(aster.common.v1.spelling) = "eyes"];
+    VALUE_ROCKET = 8 [(aster.common.v1.spelling) = "rocket"];
+  }
+
+  optional ValueKind value = 1;
+}
+
+message RecordCommentReaction {
+  option (aster.common.v1.model) = { component: true };
+
+  RecordCommentReactionKey key = 1 [(aster.common.v1.member) = { required: 1 }];
+  optional int64 count = 2 [(aster.common.v1.member) = { required: 2 description: "Total members who reacted with this key, including those outside the preview." rules: "{\"minimum\":1}" }];
+  optional bool reactedByMe = 3 [(aster.common.v1.member) = { required: 3 description: "Whether the caller reacted with this key, even if absent from memberIds." }];
+  repeated aster.common.v1.Id memberIds = 4 [(aster.common.v1.member) = { required: 4 description: "First 20 members in ascending order of reaction time, then member ID." rules: "{\"minItems\":1,\"maxItems\":20,\"uniqueItems\":true}" }];
+}
+
+message RecordCommentReactions {
+  option (aster.common.v1.model) = { component: true };
+
+  repeated RecordCommentReaction reactions = 1 [(aster.common.v1.member) = { required: 1 description: "One entry per nonempty key in ascending key order after the change. Empty if no reactions remain." rules: "{\"maxItems\":8}" }];
+}
+
+message RecordComment {
+  option (aster.common.v1.model) = { component: true rules: "{\"if\":{\"required\":[\"parentCommentId\"]},\"then\":{\"properties\":{\"replyCount\":false,\"deleted\":false}},\"else\":{\"required\":[\"replyCount\"]},\"allOf\":[{\"if\":{\"required\":[\"deleted\"]},\"then\":{\"properties\":{\"body\":{\"const\":\"\"},\"authorMemberId\":false,\"replyCount\":{\"minimum\":1},\"mentionMemberIds\":{\"maxItems\":0},\"files\":{\"maxItems\":0},\"reactions\":{\"maxItems\":0}}},\"else\":{\"properties\":{\"body\":{\"$ref\":\"#/components/schemas/RecordCommentBody\"}}}}]}" };
 
   optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "RecordCommentId" }];
   optional string recordId = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemId" }];
-  optional string body = 3 [(aster.common.v1.member) = { required: 3 alias: "RecordCommentBody" }];
+  optional string body = 3 [(aster.common.v1.member) = { required: 3 description: "Markdown source. Only a deleted root has an empty body." }];
   optional string authorMemberId = 4 [(aster.common.v1.member) = { alias: "Id" }];
   optional int64 revision = 5 [(aster.common.v1.member) = { required: 4 alias: "Revision" }];
   optional string createdAt = 6 [(aster.common.v1.member) = { required: 5 rules: "{\"format\":\"date-time\"}" }];
   optional string updatedAt = 7 [(aster.common.v1.member) = { required: 6 rules: "{\"format\":\"date-time\"}" }];
   RecordCommentMentionMemberIds mentionMemberIds = 8 [(aster.common.v1.member) = { required: 7 description: "Current mention member identifiers in ascending order. An empty list represents zero mentions." }];
+  optional string parentCommentId = 9 [(aster.common.v1.member) = { description: "Root comment ID, present only on replies." alias: "RecordCommentId" }];
+  optional int64 replyCount = 10 [(aster.common.v1.member) = { description: "Number of live direct replies. Every root includes this count, even when it is zero." rules: "{\"minimum\":0}" }];
+  optional bool deleted = 11 [(aster.common.v1.member) = { description: "Present only in lists for a deleted root with live replies. The author is omitted and the body, mentions, files and reactions are empty." rules: "{\"const\":true}" }];
+  repeated RecordCommentFile files = 12 [(aster.common.v1.member) = { required: 8 description: "Files in binding order. Field values and listRecordAttachments exclude comment files." rules: "{\"maxItems\":10}" }];
+  repeated RecordCommentReaction reactions = 13 [(aster.common.v1.member) = { required: 9 description: "One entry per nonempty key in ascending key order." rules: "{\"maxItems\":8}" }];
 }
 
 message RecordCommentPage {
@@ -1863,7 +1919,7 @@ message RecordMoveInput {
   optional string typeId = 2 [(aster.common.v1.member) = { description: "A type of the target project. When omitted, the type with the same key." alias: "Id" }];
   repeated RecordTypeChangeFieldMapping fieldMapping = 3 [(aster.common.v1.member) = { description: "Fields without a mapping go to the target field with the same key and kind." rules: "{\"maxItems\":200}" }];
   repeated RecordMoveOptionMapping optionMapping = 4 [(aster.common.v1.member) = { description: "Options without a mapping go to the option with the same ID, then to the one with the same name." rules: "{\"maxItems\":500}" }];
-  optional bool includeComments = 5 [(aster.common.v1.member) = { description: "Copy up to 1000 of the newest comments." rules: "{\"default\":true}" }];
+  optional bool includeComments = 5 [(aster.common.v1.member) = { description: "Copy up to 1000 comments, newest live comments first. Each selected reply needs its root, which counts once even if it is a deleted placeholder. Files and reactions stay behind." rules: "{\"default\":true}" }];
 }
 
 message RecordMoveCommit {
@@ -1873,7 +1929,7 @@ message RecordMoveCommit {
   optional string typeId = 2 [(aster.common.v1.member) = { description: "A type of the target project. When omitted, the type with the same key." alias: "Id" }];
   repeated RecordTypeChangeFieldMapping fieldMapping = 3 [(aster.common.v1.member) = { description: "Fields without a mapping go to the target field with the same key and kind." rules: "{\"maxItems\":200}" }];
   repeated RecordMoveOptionMapping optionMapping = 4 [(aster.common.v1.member) = { description: "Options without a mapping go to the option with the same ID, then to the one with the same name." rules: "{\"maxItems\":500}" }];
-  optional bool includeComments = 5 [(aster.common.v1.member) = { description: "Copy up to 1000 of the newest comments." rules: "{\"default\":true}" }];
+  optional bool includeComments = 5 [(aster.common.v1.member) = { description: "Copy up to 1000 comments, newest live comments first. Each selected reply needs its root, which counts once even if it is a deleted placeholder. Files and reactions stay behind." rules: "{\"default\":true}" }];
   optional string previewHash = 6 [(aster.common.v1.member) = { required: 2 description: "From the preview of the same input." rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
   optional string revision = 7 [(aster.common.v1.member) = { required: 3 alias: "WorkItemRevision" }];
 }
@@ -1901,14 +1957,14 @@ message RecordMoveStaysBehind {
   optional int64 relationCount = 1 [(aster.common.v1.member) = { required: 1 description: "Links that the caller can see." rules: "{\"minimum\":0}" }];
   optional int64 workTimeEntryCount = 2 [(aster.common.v1.member) = { required: 2 description: "Entries that the caller can see." rules: "{\"minimum\":0}" }];
   optional bool hasPlan = 3 [(aster.common.v1.member) = { required: 3 }];
-  optional int64 fileCount = 4 [(aster.common.v1.member) = { required: 4 description: "Files in fields that the caller can read." rules: "{\"minimum\":0}" }];
-  optional int64 omittedCommentCount = 5 [(aster.common.v1.member) = { required: 5 description: "Comments over the limit of the copy." rules: "{\"minimum\":0}" }];
+  optional int64 fileCount = 4 [(aster.common.v1.member) = { required: 4 description: "Files in readable fields plus all files on live comments, even when comments are excluded." rules: "{\"minimum\":0}" }];
+  optional int64 omittedCommentCount = 5 [(aster.common.v1.member) = { required: 5 description: "Live comments left out by the copy limit. Zero when includeComments is false." rules: "{\"minimum\":0}" }];
 }
 
 message RecordMovePreview {
   option (aster.common.v1.model) = { component: true };
 
-  optional string previewHash = 1 [(aster.common.v1.member) = { required: 1 description: "Empty when the move is blocked." }];
+  optional string previewHash = 1 [(aster.common.v1.member) = { required: 1 description: "Digest of the preview, including selected comments and counts. Check canMove before using it." }];
   optional bool canMove = 2 [(aster.common.v1.member) = { required: 2 }];
   RecordMoveTargetType targetType = 3 [(aster.common.v1.member) = { description: "Absent when no type fits." }];
   repeated RecordTypeChangeFieldResult mappedFields = 4 [(aster.common.v1.member) = { required: 3 description: "The custom fields of the item that have a value." }];

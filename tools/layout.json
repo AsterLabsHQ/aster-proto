@@ -1420,6 +1420,7 @@
       "MemberAutomationWorkItemNotification",
       "MemberFollowedWorkItemNotification",
       "MemberCommentMentionNotification",
+      "MemberCommentReplyNotification",
       "MemberReviewIssueNotification",
       "MemberWorkItemAssignedNotification",
       "MemberWorkItemNodeAssignedNotification",
@@ -2114,12 +2115,17 @@
       "RecordRecycleBinRestoreInput",
       "RecordCommentBody",
       "RecordCommentMentionMemberIds",
+      "RecordCommentFileIds",
       "CreateRecordCommentInput",
       "UpdateRecordCommentInput",
       "RecordFollower",
       "RecordFollowerPage",
       "FollowedRecord",
       "FollowedRecordPage",
+      "RecordCommentFile",
+      "RecordCommentReactionKey",
+      "RecordCommentReaction",
+      "RecordCommentReactions",
       "RecordComment",
       "RecordCommentPage",
       "RecordHistoryPage",
@@ -2245,7 +2251,9 @@
       "CreateRecordComment",
       "GetRecordComment",
       "UpdateRecordComment",
-      "DeleteRecordComment"
+      "DeleteRecordComment",
+      "AddRecordCommentReaction",
+      "RemoveRecordCommentReaction"
     ],
     "messages": [
       "ListFollowedWorkItemsRequest",
@@ -2254,7 +2262,9 @@
       "CreateRecordCommentRequest",
       "GetRecordCommentRequest",
       "UpdateRecordCommentRequest",
-      "DeleteRecordCommentRequest"
+      "DeleteRecordCommentRequest",
+      "AddRecordCommentReactionRequest",
+      "RemoveRecordCommentReactionRequest"
     ]
   },
   "api/workitem/v1/cross_space.proto": {

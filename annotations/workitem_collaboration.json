@@ -58,7 +58,7 @@
       "Records"
     ],
     "summary": "List comments on a visible work item",
-    "description": "Project members can read comments on a visible active or archived work item. The list excludes deleted comments and orders entries by creation time and ID, newest first. Use a cursor from the same work item and caller.",
+    "description": "Project members can read comments on a visible work item, including an archived one. The default list mixes roots and replies, newest first by creation time and ID. Use topLevel=true for roots only or parentId for one root's live replies, oldest first. Both the flat and roots-only lists show a redacted placeholder for a deleted root while it has live replies.\nA malformed parentId or combining it with topLevel=true returns 400 invalid_comment_parent. Use lowercase true or false for topLevel. Repeated list parameters, an invalid boolean or a cursor over 512 bytes return 400 invalid_query. A limit outside 1 to 100 returns 400 invalid_limit. Reuse nextCursor only for the same caller, item and filter, including the parent and sort direction. An empty cursor starts the first page. A malformed or mismatched nonempty cursor returns 400 invalid_cursor.",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -84,8 +84,11 @@
     "tags": [
       "Records"
     ],
-    "summary": "Add a comment to an active work item",
-    "description": "Project editors and administrators can comment on visible active work items.\nMention recipients must be active project members. Each recipient with current\nwork item read access is notified once. A human's structured mention of a configured\nagent requests a consult run. If the agent cannot read the work item, the mention\nstays, grants no access, sends no notification and the run fails with trigger_denied.\nOther ineligible recipients and malformed lists reject the entire creation.\nCreating a comment leaves the work item revision unchanged. An archived\nwork item returns record_archived (409).\n",
+    "summary": "Add a comment or reply to a work item",
+    "description": "Project editors and administrators can comment on visible work items, including frozen and terminated items. The work item revision stays unchanged. Omit parentCommentId for a root. A reply requires a live root on this item in the same project and tenant. A malformed parent ID or a parent that is missing, deleted, itself a reply or outside this item returns 400 invalid_comment_parent.\nA reply can notify the root author and authors of live replies who still have access, excluding the sender. An explicit mention takes priority over a reply notice, which takes priority over a follow notice. Only an explicit mention by a human can request an agent consultation. If the configured agent cannot read the item, the mention stays, grants no access, sends no notice and the run fails with trigger_denied.\nText is required even with files. Invalid text, mentions or file IDs return 400 invalid_record_comment_body, invalid_record_comment_mentions or invalid_record_comment_files. The server claims uploads in the same transaction. An upload already committed by the caller in this project returns 409 upload_consumed. Other unavailable uploads, including retired ones, return 400 invalid_attachment_reference. A malformed or repeated retry key returns 400 invalid_idempotency_key. A matching retry reads the current comment. Reusing the key with different content returns 409 idempotency_conflict. Archived items and unpublished projects return 409 record_archived and 409 project_unpublished respectively.",
+    "requestBody": {
+      "description": "Send one UTF-8 JSON object. A wrong shape or null, duplicate or unknown properties return 400 invalid_json. Bodies over 128 KiB return 413 body_too_large. A missing or unsupported Content-Type returns 415 unsupported_media_type."
+    },
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -148,7 +151,10 @@
       "Records"
     ],
     "summary": "Edit an authored comment",
-    "description": "The author needs current project write access and visibility of the active\nwork item. Use the current comment revision. A revision mismatch returns\nstale_revision (409). The same eligibility and notification rules as creation\napply to the supplied list. Only newly added mentions, including members added\nback after removal, can trigger notifications or new consult runs. Removing a\nmention cancels active runs from that mention. Omit the list to keep existing mentions.\nThe work item revision stays unchanged.\n",
+    "description": "Only the author with current project write access can edit a comment on a visible item. Another member with write access receives 403 record_comment_forbidden. Send the body and current comment revision. A missing or nonpositive revision returns 400 invalid_revision. The parent cannot change. Supplying parentCommentId returns 400 invalid_json.\nOmit mentionMemberIds or fileIds to keep that list. An array replaces the list and an empty array clears it. New mentions follow the creation rules. Removing a mention cancels its active consultations. Adding it back can start a new consultation. Editing a reply cannot send a second notice for that reply to the same recipient.\nRetained files can be reordered. New uploads follow the creation rules, including 400 invalid_record_comment_files, 400 invalid_attachment_reference and 409 upload_consumed. Changing the trimmed text, mention set or ordered file list increments only the comment revision. A no-op preserves it. Other conflicts return 409 stale_revision, record_archived or project_unpublished.",
+    "requestBody": {
+      "description": "Send one UTF-8 JSON object. A wrong shape or null, duplicate or unknown properties return 400 invalid_json. Bodies over 128 KiB return 413 body_too_large. A missing or unsupported Content-Type returns 415 unsupported_media_type."
+    },
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -184,7 +190,7 @@
       "Records"
     ],
     "summary": "Delete a work item comment",
-    "description": "The author with current project write access or a project administrator can delete the comment on a visible active work item. A revision mismatch returns stale_revision (409). Deletion cancels active runs from mentions on this comment and leaves the work item revision unchanged.",
+    "description": "The author with current project write access or a project administrator can delete the comment on a visible work item. Other editors receive 403 record_comment_forbidden. Supply only the current positive revision in the query. An invalid query returns 400 invalid_revision and a body returns 400 unexpected_request_body. Conflicts return 409 stale_revision, record_archived or project_unpublished.\nDeletion releases files, removes reactions and cancels active consultations from mentions on this comment. The work item revision stays unchanged. A deleted reply disappears immediately. A deleted root is closed to new replies and appears only as a list placeholder until its last live reply disappears.",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -207,6 +213,66 @@
     },
     "success": {
       "description": "The comment was deleted."
+    }
+  },
+  "addRecordCommentReaction": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Add a reaction to a comment",
+    "description": "Requires the same member credentials, project write access and item visibility as creating a comment. The caller can add each key once to a live root or reply. Repeating the request succeeds without adding another reaction. Other keys and members are unaffected. Reactions leave revisions and timestamps unchanged and create no history, notifications or webhooks.\nSupply the case-sensitive key in the path. Send no body, query or revision. The server ignores Idempotency-Key. Malformed path segments return 400 invalid_path. After path validation, an invalid comment UUID returns 400 invalid_identifier and an unsupported key returns 400 invalid_comment_reaction. Query parameters return 400 invalid_query and a body returns 400 unexpected_request_body.\nViewers receive 403 project_read_only. An unavailable project, item or comment returns 404 project_not_found, record_not_found or record_comment_not_found respectively. Archived items and unpublished projects return 409 record_archived and 409 project_unpublished respectively.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "All reactions on the comment after the addition."
+    }
+  },
+  "removeRecordCommentReaction": {
+    "tags": [
+      "Records"
+    ],
+    "summary": "Remove a reaction from a comment",
+    "description": "Requires the same member credentials, project write access and item visibility as creating a comment. Removes only the caller's chosen key on a live root or reply. If absent, the request still succeeds. Reactions leave revisions and timestamps unchanged and create no history, notifications or webhooks.\nSupply the case-sensitive key in the path. Send no body, query or revision. The server ignores Idempotency-Key. Malformed path segments return 400 invalid_path. After path validation, an invalid comment UUID returns 400 invalid_identifier and an unsupported key returns 400 invalid_comment_reaction. Query parameters return 400 invalid_query and a body returns 400 unexpected_request_body.\nViewers receive 403 project_read_only. An unavailable project, item or comment returns 404 project_not_found, record_not_found or record_comment_not_found respectively. Archived items and unpublished projects return 409 record_archived and 409 project_unpublished respectively.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "All remaining reactions on the comment, with an empty reactions array if none remain."
     }
   }
 }
