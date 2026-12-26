@@ -8324,6 +8324,54 @@ func (c *Client) DeleteLink(ctx context.Context, in *workitem.DeleteLinkRequest,
 	return out, nil
 }
 
+// ListDevelopmentLinks invokes GET /open/v1/projects/{projectId}/records/{recordId}/development-links.
+func (c *Client) ListDevelopmentLinks(ctx context.Context, in *workitem.ListDevelopmentLinksRequest, opts ...CallOption) (*workitem.DevelopmentLinkList, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.DevelopmentLinkList)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationRelationsAPIListDevelopmentLinks, Method: "GET", Path: "/open/v1/projects/{projectId}/records/{recordId}/development-links", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ReportDevelopmentLink invokes POST /open/v1/projects/{projectId}/development-links:report.
+func (c *Client) ReportDevelopmentLink(ctx context.Context, in *workitem.ReportDevelopmentLinkRequest, opts ...CallOption) (*workitem.DevelopmentLinkReport, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.DevelopmentLinkReport)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationRelationsAPIReportDevelopmentLink, Method: "POST", Path: "/open/v1/projects/{projectId}/development-links:report", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// DeleteDevelopmentLink invokes DELETE /open/v1/projects/{projectId}/records/{recordId}/development-links/{linkId}.
+func (c *Client) DeleteDevelopmentLink(ctx context.Context, in *workitem.DeleteDevelopmentLinkRequest, opts ...CallOption) (*emptypb.Empty, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(emptypb.Empty)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationRelationsAPIDeleteDevelopmentLink, Method: "DELETE", Path: "/open/v1/projects/{projectId}/records/{recordId}/development-links/{linkId}", Status: 204,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ListRecordReviewIssues invokes GET /open/v1/projects/{projectId}/records/{recordId}/node-flow/nodes/{nodeId}/review-issues.
 func (c *Client) ListRecordReviewIssues(ctx context.Context, in *workitem.ListRecordReviewIssuesRequest, opts ...CallOption) (*workitem.RecordReviewIssuePage, error) {
 	if err := in.Validate(); err != nil {

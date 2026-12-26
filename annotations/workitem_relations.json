@@ -500,5 +500,142 @@
         }
       }
     }
+  },
+  "listDevelopmentLinks": {
+    "tags": [
+      "Relations"
+    ],
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      },
+      {
+        "applicationOAuth": [
+          "work_items:read"
+        ]
+      }
+    ],
+    "summary": "List the branches, commits and pull requests of a work item",
+    "description": "Needs the right to read the work item. A work item has at most 100 links.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The links of the work item."
+    }
+  },
+  "reportDevelopmentLink": {
+    "tags": [
+      "Relations"
+    ],
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      },
+      {
+        "applicationOAuth": [
+          "work_items:write"
+        ]
+      }
+    ],
+    "summary": "Add or update a branch, commit or pull request on work items",
+    "description": "For a script or an integration of a code host, which sends the address, title and state and the codes it found. The caller needs write access to the project and must see each work item. Applications need an editor grant. The service does not open the address.\n\nThe address identifies the link in the project. A repeated report changes nothing. A report with a new kind, title or state changes the link on every work item of the project that has it, including those that the request does not name. Work items that the request no longer names keep their link.\n\nEach named work item is accepted or rejected by itself. A rejected item does not stop the others.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
+      "415": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The accepted and the rejected work items."
+    }
+  },
+  "deleteDevelopmentLink": {
+    "tags": [
+      "Relations"
+    ],
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      },
+      {
+        "applicationOAuth": [
+          "work_items:write"
+        ]
+      }
+    ],
+    "summary": "Remove a branch, commit or pull request from a work item",
+    "description": "Needs write access to the project and a visible active work item. Other work items keep their link to the same address.",
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The work item no longer has the link. A repeated removal returns the same result.",
+      "headers": {
+        "X-Request-ID": {
+          "$ref": "#/components/headers/RequestId"
+        }
+      }
+    }
   }
 }

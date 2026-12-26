@@ -98,6 +98,16 @@ func ValidateRecordSchemaWorkflow(x *RecordSchemaWorkflow) error { return sdk.Va
 
 func ValidateLink(x *Link) error { return sdk.Validate(x, false, true) }
 
+func ValidateDevelopmentLinkInput(x *DevelopmentLinkInput) error { return sdk.Validate(x, false, true) }
+
+func ValidateDevelopmentLink(x *DevelopmentLink) error { return sdk.Validate(x, false, true) }
+
+func ValidateDevelopmentLinkList(x *DevelopmentLinkList) error { return sdk.Validate(x, false, true) }
+
+func ValidateDevelopmentLinkReport(x *DevelopmentLinkReport) error {
+	return sdk.Validate(x, false, true)
+}
+
 func ValidateReplaceLink(x *ReplaceLink) error { return sdk.Validate(x, false, true) }
 
 func ValidateRecordRelatedViewQuery(x *RecordRelatedViewQuery) error {

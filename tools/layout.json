@@ -2028,6 +2028,10 @@
       "RecordSchemaField",
       "RecordSchemaWorkflow",
       "Link",
+      "DevelopmentLinkInput",
+      "DevelopmentLink",
+      "DevelopmentLinkList",
+      "DevelopmentLinkReport",
       "ReplaceLink",
       "RecordRelatedViewQuery",
       "RecordRelatedViewColumn",
@@ -2560,7 +2564,10 @@
       "ListRecordLinkCandidates",
       "CreateLink",
       "ReplaceLink",
-      "DeleteLink"
+      "DeleteLink",
+      "ListDevelopmentLinks",
+      "ReportDevelopmentLink",
+      "DeleteDevelopmentLink"
     ],
     "messages": [
       "ListRecordLinksRequest",
@@ -2574,7 +2581,10 @@
       "ListRecordLinkCandidatesRequest",
       "CreateLinkRequest",
       "ReplaceLinkRequest",
-      "DeleteLinkRequest"
+      "DeleteLinkRequest",
+      "ListDevelopmentLinksRequest",
+      "ReportDevelopmentLinkRequest",
+      "DeleteDevelopmentLinkRequest"
     ]
   },
   "api/workitem/v1/workflow.proto": {

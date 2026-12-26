@@ -91,3 +91,27 @@ func (x *DeleteLinkRequest) Validate() error {
 func (x *DeleteLinkRequest) ValidateAll() error {
 	return sdk.Validate(x, false, true)
 }
+
+func (x *ListDevelopmentLinksRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *ListDevelopmentLinksRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}
+
+func (x *ReportDevelopmentLinkRequest) Validate() error {
+	return sdk.Validate(x, true, false)
+}
+
+func (x *ReportDevelopmentLinkRequest) ValidateAll() error {
+	return sdk.Validate(x, true, true)
+}
+
+func (x *DeleteDevelopmentLinkRequest) Validate() error {
+	return sdk.Validate(x, false, false)
+}
+
+func (x *DeleteDevelopmentLinkRequest) ValidateAll() error {
+	return sdk.Validate(x, false, true)
+}

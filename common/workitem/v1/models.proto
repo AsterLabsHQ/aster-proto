@@ -515,6 +515,79 @@ message Link {
   optional string targetId = 3 [(aster.common.v1.member) = { required: 3 alias: "WorkItemId" }];
 }
 
+message DevelopmentLinkInput {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"anyOf\":[{\"required\":[\"displayCodes\"]},{\"required\":[\"recordIds\"]}]}" };
+
+  enum Kind {
+    KIND_UNSPECIFIED = 0;
+    KIND_BRANCH = 1 [(aster.common.v1.spelling) = "branch"];
+    KIND_COMMIT = 2 [(aster.common.v1.spelling) = "commit"];
+    KIND_PULL_REQUEST = 3 [(aster.common.v1.spelling) = "pull_request"];
+  }
+
+  enum StateKind {
+    STATE_UNSPECIFIED = 0;
+    STATE_DRAFT = 1 [(aster.common.v1.spelling) = "draft"];
+    STATE_OPEN = 2 [(aster.common.v1.spelling) = "open"];
+    STATE_MERGED = 3 [(aster.common.v1.spelling) = "merged"];
+    STATE_CLOSED = 4 [(aster.common.v1.spelling) = "closed"];
+  }
+
+  optional Kind kind = 1 [(aster.common.v1.member) = { required: 1 description: "pull_request also stands for a merge request." }];
+  optional string url = 2 [(aster.common.v1.member) = { required: 2 description: "HTTP or HTTPS address without credentials. It identifies the link in the project: a later report with the same address updates it." rules: "{\"format\":\"uri\",\"minLength\":1,\"maxLength\":2048}" }];
+  optional string title = 3 [(aster.common.v1.member) = { required: 3 description: "The name of the branch, the first line of the commit message or the title of the pull request." rules: "{\"minLength\":1,\"maxLength\":300}" }];
+  optional StateKind state = 4 [(aster.common.v1.member) = { description: "Required for a pull request and not accepted for other kinds." }];
+  repeated string displayCodes = 5 [(aster.common.v1.member) = { description: "Codes of work items, such as those found in a commit message. Codes and IDs together name at most 20 items." rules: "{\"minItems\":1,\"maxItems\":20,\"uniqueItems\":true}" }];
+  repeated aster.common.v1.WorkItemId recordIds = 6 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":20,\"uniqueItems\":true}" }];
+}
+
+message DevelopmentLink {
+  option (aster.common.v1.model) = { component: true };
+
+  enum Kind {
+    KIND_UNSPECIFIED = 0;
+    KIND_BRANCH = 1 [(aster.common.v1.spelling) = "branch"];
+    KIND_COMMIT = 2 [(aster.common.v1.spelling) = "commit"];
+    KIND_PULL_REQUEST = 3 [(aster.common.v1.spelling) = "pull_request"];
+  }
+
+  enum StateKind {
+    STATE_UNSPECIFIED = 0;
+    STATE_DRAFT = 1 [(aster.common.v1.spelling) = "draft"];
+    STATE_OPEN = 2 [(aster.common.v1.spelling) = "open"];
+    STATE_MERGED = 3 [(aster.common.v1.spelling) = "merged"];
+    STATE_CLOSED = 4 [(aster.common.v1.spelling) = "closed"];
+  }
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemId" }];
+  optional Kind kind = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional string url = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"format\":\"uri\"}" }];
+  optional string title = 5 [(aster.common.v1.member) = { required: 5 }];
+  optional StateKind state = 6 [(aster.common.v1.member) = { description: "Present for a pull request." }];
+  optional string createdAt = 7 [(aster.common.v1.member) = { required: 6 rules: "{\"format\":\"date-time\"}" }];
+  optional string updatedAt = 8 [(aster.common.v1.member) = { required: 7 rules: "{\"format\":\"date-time\"}" }];
+}
+
+message DevelopmentLinkList {
+  option (aster.common.v1.model) = { component: true };
+
+  repeated DevelopmentLink items = 1 [(aster.common.v1.member) = { required: 1 description: "The last updated link comes first." rules: "{\"maxItems\":100}" }];
+}
+
+message DevelopmentLinkReport {
+  option (aster.common.v1.model) = { component: true };
+
+  message RejectionsItemValue {
+    optional string displayCode = 1 [(aster.common.v1.member) = { description: "Present when the request named the item by its code." }];
+    optional string recordId = 2 [(aster.common.v1.member) = { description: "Present when the request named the item by its ID." alias: "WorkItemId" }];
+    optional string code = 3 [(aster.common.v1.member) = { required: 1 description: "record_not_found for an item that is missing, archived or not visible to the caller. development_link_limit for an item that already has 100 links." }];
+  }
+
+  repeated DevelopmentLink items = 1 [(aster.common.v1.member) = { required: 1 description: "One link for each accepted item." rules: "{\"maxItems\":20}" }];
+  repeated RejectionsItemValue rejections = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"maxItems\":20}" }];
+}
+
 message ReplaceLink {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
 
