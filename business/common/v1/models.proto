@@ -1534,3 +1534,15 @@ message ViewQuickFilter {
   optional string name = 2 [(aster.common.v1.member) = { required: 2 description: "Unique in the view." rules: "{\"minLength\":1,\"maxLength\":60}" }];
   RecordQueryFilter filter = 3 [(aster.common.v1.member) = { required: 3 }];
 }
+
+message BoardSwimlaneBy {
+  option (aster.common.v1.model) = { component: true description: "Group a board by assignee or by one field. Items without a value have their own lane." rules: "{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]}]}" };
+
+  enum PropertyKind {
+    PROPERTY_UNSPECIFIED = 0;
+    PROPERTY_ASSIGNEE = 1 [(aster.common.v1.spelling) = "assignee"];
+  }
+
+  optional string fieldId = 1 [(aster.common.v1.member) = { description: "A single-select field with flat options on one effective work item type. Formula fields are excluded." alias: "Id" }];
+  optional PropertyKind property = 2 [(aster.common.v1.member) = { description: "An item with several assignees appears in each assignee's lane." }];
+}

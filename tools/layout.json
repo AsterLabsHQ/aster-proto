@@ -213,7 +213,8 @@
       "RecordRevisionBody",
       "PermissionGroupSummariesPayload",
       "OAuthErrorPayload",
-      "ViewQuickFilter"
+      "ViewQuickFilter",
+      "BoardSwimlaneBy"
     ]
   },
   "api/identity/v1/models.proto": {
@@ -703,6 +704,8 @@
       "SavedViewInput",
       "ProjectViewEditInput",
       "SavedViewWritableFields",
+      "ProjectBoardViewSettings",
+      "BoardColumnLimit",
       "ViewRecycleBinPage",
       "ViewRecycleBinEntry",
       "ViewRecycleBinRestoreInput",
@@ -2099,6 +2102,8 @@
       "RecordGroupBy",
       "RecordGroupResult",
       "RecordGroup",
+      "RecordGroupCell",
+      "RecordColumnLimit",
       "CrossProjectRecordQueryInput",
       "CrossProjectRecordSort",
       "CrossProjectRecordSharedCriteria",
