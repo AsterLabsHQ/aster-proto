@@ -6552,7 +6552,7 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\a_columnB\v\n" +
 	"\t_rowCount\"\xa2\x01\n" +
 	"\x0fRecordTreeQuery\x12f\n" +
-	"\x15recordTreeQueryFields\x18\x01 \x01(\v2(.aster.insights.v1.RecordTreeQueryFieldsB\x06\xd2\xf3\x18\x02(\x01R\x15recordTreeQueryFields:'\xca\xf3\x18#\b\x01*\x1f{\"unevaluatedProperties\":false}\"\xfd\x12\n" +
+	"\x15recordTreeQueryFields\x18\x01 \x01(\v2(.aster.insights.v1.RecordTreeQueryFieldsB\x06\xd2\xf3\x18\x02(\x01R\x15recordTreeQueryFields:'\xca\xf3\x18#\b\x01*\x1f{\"unevaluatedProperties\":false}\"\xd8\x12\n" +
 	"\x15RecordTreeQueryFields\x12\xee\x01\n" +
 	"\x05limit\x18\x01 \x01(\x03B\xd2\x01\xd2\xf3\x18\xcd\x01\x1a\xa0\x01Sibling count at the requested page level. The expansion has a separate overall row limit. With offset or positionOf, the number of displayed rows of any level.\"({\"minimum\":1,\"maximum\":100,\"default\":50}H\x00R\x05limit\x88\x01\x01\x12\xb4\x01\n" +
 	"\x06cursor\x18\x02 \x01(\tB\x96\x01\xd2\xf3\x18\x91\x01\x1a{Continuation bound to the caller, authorized view, search, and parent coordinate. Page size and expansion depth can change.\"\x12{\"maxLength\":2048}H\x01R\x06cursor\x88\x01\x01\x121\n" +
@@ -6568,9 +6568,9 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"positionOf\x88\x01\x01\x12\xbc\x02\n" +
 	"\n" +
 	"toggledIds\x18\t \x03(\v2\x1b.aster.common.v1.WorkItemIdB\xfe\x01\xd2\xf3\x18\xf9\x01\x1a\xd0\x01Items whose expansion differs from expandDepth: closed ones at the levels that expandDepth opens, open ones below. Only together with offset or positionOf. A list schedule has a single level and ignores them.\"${\"maxItems\":1000,\"uniqueItems\":true}R\n" +
-	"toggledIds\x12\x8f\x02\n" +
+	"toggledIds\x12\xea\x01\n" +
 	"\x0equickFilterIds\x18\n" +
-	" \x03(\v2\x13.aster.common.v1.IdB\xd1\x01\xd2\xf3\x18\xcc\x01\x1a\xa5\x01Quick filters of the view to switch on. An item has to match all of them. An unknown ID, or one that the caller cannot read, returns 400 view_quick_filter_not_found.\"\"{\"maxItems\":10,\"uniqueItems\":true}R\x0equickFilterIds:\x94\x02\xca\xf3\x18\x8f\x02\b\x01*\x8a\x02{\"dependentRequired\":{\"parentId\":[\"parentLevel\"],\"parentLevel\":[\"parentId\"]},\"if\":{\"anyOf\":[{\"required\":[\"offset\"]},{\"required\":[\"positionOf\"]}]},\"then\":{\"not\":{\"anyOf\":[{\"required\":[\"cursor\"]},{\"required\":[\"parentId\"]}]}},\"else\":{\"not\":{\"required\":[\"toggledIds\"]}}}B\b\n" +
+	" \x03(\v2\x13.aster.common.v1.IdB\xac\x01\xd2\xf3\x18\xa7\x01\x1a\x80\x01Quick filters of the view to switch on. An item has to match all of them. An unknown ID returns 400 view_quick_filter_not_found.\"\"{\"maxItems\":10,\"uniqueItems\":true}R\x0equickFilterIds:\x94\x02\xca\xf3\x18\x8f\x02\b\x01*\x8a\x02{\"dependentRequired\":{\"parentId\":[\"parentLevel\"],\"parentLevel\":[\"parentId\"]},\"if\":{\"anyOf\":[{\"required\":[\"offset\"]},{\"required\":[\"positionOf\"]}]},\"then\":{\"not\":{\"anyOf\":[{\"required\":[\"cursor\"]},{\"required\":[\"parentId\"]}]}},\"else\":{\"not\":{\"required\":[\"toggledIds\"]}}}B\b\n" +
 	"\x06_limitB\t\n" +
 	"\a_cursorB\v\n" +
 	"\t_parentIdB\x0e\n" +

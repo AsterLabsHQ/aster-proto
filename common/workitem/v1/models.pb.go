@@ -12295,7 +12295,7 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\vFORMAT_XLSX\x10\x02\x1a\b\xda\xf3\x18\x04xlsx:\x86\x01\xca\xf3\x18\x81\x01\b\x01*}{\"additionalProperties\":false,\"not\":{\"required\":[\"query\",\"recordIds\"]},\"dependentRequired\":{\"omitUnavailable\":[\"recordIds\"]}}B\x12\n" +
 	"\x10_omitUnavailableB\t\n" +
 	"\a_formatB\r\n" +
-	"\v_importable\"\x8e\"\n" +
+	"\v_importable\"\xe9!\n" +
 	"\x10RecordQueryInput\x12D\n" +
 	"\atypeIds\x18\x01 \x03(\v2\x13.aster.common.v1.IdB\x15\xd2\xf3\x18\x11\"\x0f{\"maxItems\":80}R\atypeIds\x12H\n" +
 	"\tstatusIds\x18\x02 \x03(\v2\x13.aster.common.v1.IdB\x15\xd2\xf3\x18\x11\"\x0f{\"maxItems\":80}R\tstatusIds\x124\n" +
@@ -12327,8 +12327,8 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"positionOf\x88\x01\x01\x12]\n" +
 	"\n" +
 	"unassigned\x18\x14 \x01(\bB8\xd2\xf3\x184\x1a\"Only work items without assignees.\"\x0e{\"const\":true}H\vR\n" +
-	"unassigned\x88\x01\x01\x12\x99\x02\n" +
-	"\x0equickFilterIds\x18\x15 \x03(\v2\x13.aster.common.v1.IdB\xdb\x01\xd2\xf3\x18\xd6\x01\x1a\xaf\x01Quick filters of the view in viewId to switch on. An item has to match all of them. An unknown ID, or one that the caller cannot read, returns 400 view_quick_filter_not_found.\"\"{\"maxItems\":10,\"uniqueItems\":true}R\x0equickFilterIds:\x93\x06\xca\xf3\x18\x8e\x06\b\x01\"\xf6\x03Formula predicates and formulaSort require a single effective type, which\n" +
+	"unassigned\x88\x01\x01\x12\xf4\x01\n" +
+	"\x0equickFilterIds\x18\x15 \x03(\v2\x13.aster.common.v1.IdB\xb6\x01\xd2\xf3\x18\xb1\x01\x1a\x8a\x01Quick filters of the view in viewId to switch on. An item has to match all of them. An unknown ID returns 400 view_quick_filter_not_found.\"\"{\"maxItems\":10,\"uniqueItems\":true}R\x0equickFilterIds:\x93\x06\xca\xf3\x18\x8e\x06\b\x01\"\xf6\x03Formula predicates and formulaSort require a single effective type, which\n" +
 	"can come from the query or the selected saved view. When using a formula\n" +
 	"predicate or formulaSort, the service computes values for at most 2000\n" +
 	"visible candidates after applying eligible stored-field filters. Encoded\n" +
