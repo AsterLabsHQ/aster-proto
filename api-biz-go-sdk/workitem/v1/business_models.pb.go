@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: 29881ac54eaefa21a70040c4784930f35cbf5b05aa87001bb674e1290b7db372
+// business/workitem/v1/models.proto sha256: 2f4f1ee30a481ab1fa955629c47e4a18024577212f9a54ef8253889a8b5bccf2
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -656,6 +656,7 @@ type SprintPage = v1.SprintPage
 type SprintScopeTotals = v1.SprintScopeTotals
 type SprintReportItem = v1.SprintReportItem
 type SprintReport = v1.SprintReport
+type SprintReportDay = v1.SprintReportDay
 type MoveSprintItemsInput = v1.MoveSprintItemsInput
 type MoveSprintItemsSkipped = v1.MoveSprintItemsSkipped
 type MoveSprintItemsResult = v1.MoveSprintItemsResult

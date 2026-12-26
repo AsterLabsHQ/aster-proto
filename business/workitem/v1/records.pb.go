@@ -2206,11 +2206,12 @@ func (x *ListProjectSprintsRequest) GetCursor() string {
 }
 
 type GetSprintReportRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ProjectId     *string                `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
-	RecordId      *string                `protobuf:"bytes,2,opt,name=recordId,proto3,oneof" json:"recordId,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	ProjectId         *string                `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
+	RecordId          *string                `protobuf:"bytes,2,opt,name=recordId,proto3,oneof" json:"recordId,omitempty"`
+	IncludeDailyTrend *bool                  `protobuf:"varint,3,opt,name=includeDailyTrend,proto3,oneof" json:"includeDailyTrend,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *GetSprintReportRequest) Reset() {
@@ -2255,6 +2256,13 @@ func (x *GetSprintReportRequest) GetRecordId() string {
 		return *x.RecordId
 	}
 	return ""
+}
+
+func (x *GetSprintReportRequest) GetIncludeDailyTrend() bool {
+	if x != nil && x.IncludeDailyTrend != nil {
+		return *x.IncludeDailyTrend
+	}
+	return false
 }
 
 type MoveSprintItemsRequest struct {
@@ -3197,14 +3205,16 @@ const file_business_workitem_v1_records_proto_rawDesc = "" +
 	"\a_typeIdB\b\n" +
 	"\x06_stateB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_cursor\"\xb4\x01\n" +
+	"\a_cursor\"\xde\x02\n" +
 	"\x16GetSprintReportRequest\x12<\n" +
 	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12A\n" +
 	"\brecordId\x18\x02 \x01(\tB \xd2\xf3\x18\x1c:\x0e\x12\bRecordId\x18\x01 \x01b\n" +
-	"WorkItemIdH\x01R\brecordId\x88\x01\x01B\f\n" +
+	"WorkItemIdH\x01R\brecordId\x88\x01\x01\x12\x91\x01\n" +
+	"\x11includeDailyTrend\x18\x03 \x01(\bB^\xd2\xf3\x18Z\"\x11{\"default\":false}:E\b\x01*AInclude daily item counts and the coverage of the status history.H\x02R\x11includeDailyTrend\x88\x01\x01B\f\n" +
 	"\n" +
 	"_projectIdB\v\n" +
-	"\t_recordId\"\xf1\x01\n" +
+	"\t_recordIdB\x14\n" +
+	"\x12_includeDailyTrend\"\xf1\x01\n" +
 	"\x16MoveSprintItemsRequest\x12<\n" +
 	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12A\n" +
 	"\brecordId\x18\x02 \x01(\tB \xd2\xf3\x18\x1c:\x0e\x12\bRecordId\x18\x01 \x01b\n" +

@@ -432,6 +432,7 @@ message ListProjectSprintsRequest {
 message GetSprintReportRequest {
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
   optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  optional bool includeDailyTrend = 3 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Include daily item counts and the coverage of the status history." } rules: "{\"default\":false}" }];
 }
 
 message MoveSprintItemsRequest {

@@ -2179,6 +2179,7 @@
       "SprintScopeTotals",
       "SprintReportItem",
       "SprintReport",
+      "SprintReportDay",
       "MoveSprintItemsInput",
       "MoveSprintItemsSkipped",
       "MoveSprintItemsResult",
