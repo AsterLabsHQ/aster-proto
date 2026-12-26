@@ -7636,6 +7636,38 @@ func (c *Client) CancelRecordBatch(ctx context.Context, in *workitem.CancelRecor
 	return out, nil
 }
 
+// PreviewMemberHandover invokes POST /open/v1/projects/{projectId}/member-handovers:preview.
+func (c *Client) PreviewMemberHandover(ctx context.Context, in *workitem.PreviewMemberHandoverRequest, opts ...CallOption) (*workitem.MemberHandoverPreview, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.MemberHandoverPreview)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPIPreviewMemberHandover, Method: "POST", Path: "/open/v1/projects/{projectId}/member-handovers:preview", Status: 200,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CreateMemberHandover invokes POST /open/v1/projects/{projectId}/member-handovers.
+func (c *Client) CreateMemberHandover(ctx context.Context, in *workitem.CreateMemberHandoverRequest, opts ...CallOption) (*workitem.RecordBatch, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(workitem.RecordBatch)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: workitem.OperationBusinessRecordsAPICreateMemberHandover, Method: "POST", Path: "/open/v1/projects/{projectId}/member-handovers", Status: 202,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PreviewRecordWorkflowMigration invokes POST /open/v1/projects/{projectId}/records/workflow-migrations:preview.
 func (c *Client) PreviewRecordWorkflowMigration(ctx context.Context, in *workitem.PreviewRecordWorkflowMigrationRequest, opts ...CallOption) (*workitem.RecordWorkflowMigrationPreview, error) {
 	if err := in.Validate(); err != nil {
