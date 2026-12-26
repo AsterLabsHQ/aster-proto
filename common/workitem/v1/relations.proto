@@ -54,6 +54,18 @@ service RelationsAPI {
     option (google.api.http) = { delete: "/open/v1/projects/{projectId}/links/{relationId}/{sourceId}/{targetId}" };
     option (aster.common.v1.operation) = { id: "deleteLink" status: 204 };
   }
+  rpc ListDevelopmentLinks(ListDevelopmentLinksRequest) returns (DevelopmentLinkList) {
+    option (google.api.http) = { get: "/open/v1/projects/{projectId}/records/{recordId}/development-links" };
+    option (aster.common.v1.operation) = { id: "listDevelopmentLinks" status: 200 };
+  }
+  rpc ReportDevelopmentLink(ReportDevelopmentLinkRequest) returns (DevelopmentLinkReport) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/development-links:report" body: "body" };
+    option (aster.common.v1.operation) = { id: "reportDevelopmentLink" status: 200 };
+  }
+  rpc DeleteDevelopmentLink(DeleteDevelopmentLinkRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { delete: "/open/v1/projects/{projectId}/records/{recordId}/development-links/{linkId}" };
+    option (aster.common.v1.operation) = { id: "deleteDevelopmentLink" status: 204 };
+  }
 }
 
 message ListRecordLinksRequest {
@@ -172,4 +184,20 @@ message DeleteLinkRequest {
   optional string relationId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "Id" }];
   optional string sourceId = 3 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
   optional string targetId = 4 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+}
+
+message ListDevelopmentLinksRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+}
+
+message ReportDevelopmentLinkRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  DevelopmentLinkInput body = 2;
+}
+
+message DeleteDevelopmentLinkRequest {
+  optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
+  optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "RecordId" path_item: true required: true } alias: "WorkItemId" }];
+  optional string linkId = 3 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
 }
