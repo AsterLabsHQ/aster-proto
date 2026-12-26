@@ -7,6 +7,7 @@ import "business/common/v1/models.proto";
 import "business/workitem/v1/models.proto";
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
+import "common/v1/models.proto";
 import "common/workitem/v1/models.proto";
 import "common/v1/options.proto";
 
@@ -214,6 +215,11 @@ message ListMyWorkRequest {
   optional string cursor = 2 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Opaque continuation value from the previous page, for the same sort and includeCompleted." } rules: "{\"maxLength\":512}" }];
   optional SortKind sort = 3 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Orders the work items by project, or by due date with items without a date last." } rules: "{\"default\":\"project\"}" }];
   optional bool includeCompleted = 4 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Include work items whose status has the category done." } rules: "{\"default\":false}" }];
+  repeated MyWorkPage.HandlingStateKind handlingStates = 5 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Keep reasons in any of these states." style: "form" explode: true } rules: "{\"minItems\":1,\"maxItems\":5,\"uniqueItems\":true}" }];
+  repeated aster.common.v1.Id projectIds = 6 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Only work items in these accessible projects." style: "form" explode: true } rules: "{\"minItems\":1,\"maxItems\":100,\"uniqueItems\":true}" }];
+  optional string dueDateFrom = 7 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Keep reasons due on or after this date. Excludes undated reasons." } rules: "{\"format\":\"date\"}" }];
+  optional string dueDateTo = 8 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Keep reasons due on or before this date. Excludes undated reasons." } rules: "{\"format\":\"date\"}" }];
+  repeated aster.common.v1.Id typeIds = 9 [(aster.common.v1.member) = { parameter: { location: QUERY description: "Only work items of these types in each project." style: "form" explode: true } rules: "{\"minItems\":1,\"maxItems\":100,\"uniqueItems\":true}" }];
 }
 
 message GetProjectRoleDefaultBindingsRequest {

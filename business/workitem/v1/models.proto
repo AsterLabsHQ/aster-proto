@@ -471,6 +471,15 @@ message CrossSpaceCandidateField {
 message MyWorkPage {
   option (aster.common.v1.model) = { component: true };
 
+  enum HandlingStateKind {
+    HANDLING_STATE_UNSPECIFIED = 0;
+    HANDLING_STATE_WAITING_FOR_ME = 1 [(aster.common.v1.spelling) = "waiting_for_me"];
+    HANDLING_STATE_WAITING_FOR_OTHERS = 2 [(aster.common.v1.spelling) = "waiting_for_others"];
+    HANDLING_STATE_PENDING_EXECUTION = 3 [(aster.common.v1.spelling) = "pending_execution"];
+    HANDLING_STATE_FROZEN = 4 [(aster.common.v1.spelling) = "frozen"];
+    HANDLING_STATE_IN_PROGRESS = 5 [(aster.common.v1.spelling) = "in_progress"];
+  }
+
   message ReasonsItemValue {
     option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
 
@@ -484,6 +493,7 @@ message MyWorkPage {
     optional string nodeId = 2 [(aster.common.v1.member) = { description: "Present for a node." alias: "Id" }];
     optional string nodeName = 3 [(aster.common.v1.member) = { description: "Present for a node." }];
     optional string dueDate = 4 [(aster.common.v1.member) = { description: "Planned due date of the node or of the work item. A node without its own date has the date of the work item. Absent when neither has one." rules: "{\"format\":\"date\"}" }];
+    optional HandlingStateKind handlingState = 5 [(aster.common.v1.member) = { description: "waiting_for_me means the node needs the caller's confirmation. waiting_for_others means the caller's submission awaits other confirmations. pending_execution means the caller's submission awaits execution. frozen takes precedence for all reasons. in_progress denotes an ordinary assignment. Node commands still check permissions and prerequisites." }];
   }
 
   message DueDatesItemValue {
@@ -525,9 +535,20 @@ message MyWorkPage {
     repeated ReasonsItemValue reasons = 8 [(aster.common.v1.member) = { required: 4 description: "Why the work item waits for the caller." rules: "{\"minItems\":1}" }];
   }
 
+  message SummaryValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional int64 waitingForMe = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":0}" }];
+    optional int64 waitingForOthers = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":0}" }];
+    optional int64 pendingExecution = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minimum\":0}" }];
+    optional int64 frozen = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"minimum\":0}" }];
+    optional int64 inProgress = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"minimum\":0}" }];
+  }
+
   repeated ItemsItemValue items = 1 [(aster.common.v1.member) = { required: 1 }];
   optional string nextCursor = 2;
   repeated DueDatesItemValue dueDates = 3 [(aster.common.v1.member) = { description: "Number of work items for each due date on all pages, the earliest date first and items without a date last. Present on the first page when sort is dueDate, unless there are no items." }];
+  SummaryValue summary = 4 [(aster.common.v1.member) = { description: "First page only, in either order. Counts distinct work items per state across all pages using every filter except handlingStates. An item with different reasons can count in multiple states." }];
 }
 
 message RecordBatchTransitionInput {
