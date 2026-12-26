@@ -50,7 +50,7 @@ reply, err := client.SuggestSearch(ctx,
 | --- | ---: | ---: | --- |
 | `*.pb.go`（排除下方三个带下划线后缀） | 55 | 25 | protoc-gen-go 为各源文件的 public import 视图生成独有文件描述符、消息和枚举别名 |
 | `*.pb.validate.go` | 55 | 25 | 每个顶层消息的类型化校验函数，RPC 请求方法另生成在唯一的原定义包 |
-| `*_client.pb.go` | 1 | 1 | 聚合客户端，直接提供 512 或 109 个方法，调用前执行请求校验 |
+| `*_client.pb.go` | 1 | 1 | 聚合客户端，直接提供 517 或 109 个方法，调用前执行请求校验 |
 | `*_grpc.pb.go` | 42 | 17 | protoc-gen-go-grpc 的客户端绑定，可配合 grpc.ClientConnInterface 使用 |
 | `*_http.pb.go` | 42 | 17 | protoc-gen-go-http 的 Kratos 客户端接口、实现和 operation 常量 |
 
