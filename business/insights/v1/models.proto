@@ -122,6 +122,21 @@ message SavedViewWritableFields {
   optional string groupFieldId = 17 [(aster.common.v1.member) = { description: "Optional select field to group the board of a single work item type." alias: "Id" }];
   repeated aster.common.v1.RecordQueryFieldSort fieldSorts = 18 [(aster.common.v1.member) = { description: "Saved ordering for list and board views, not combined with formulaSort. An explicit sort, formulaSort or fieldSorts in a query or query export takes precedence. Tree and schedule queries keep their own order." rules: "{\"minItems\":1,\"maxItems\":3}" }];
   repeated aster.common.v1.ViewQuickFilter quickFilters = 19 [(aster.common.v1.member) = { description: "Named filters that readers of the view switch on and off. A filter on fields that the caller cannot read is left out." rules: "{\"maxItems\":10}" }];
+  ProjectBoardViewSettings board = 20 [(aster.common.v1.member) = { description: "Omission on update preserves the saved settings, even with replaceCriteria. Supply the complete object to replace them or {} to clear them. Changing a shared board requires a direct project administrator. Set replaceCriteria to true for an administrator-only audience or when editing your own private board as a non-administrator." }];
+}
+
+message ProjectBoardViewSettings {
+  option (aster.common.v1.model) = { component: true description: "Settings for mode board with workflow status columns. A board with groupFieldId cannot use these settings." rules: "{\"additionalProperties\":false}" };
+
+  aster.common.v1.BoardSwimlaneBy swimlaneBy = 1 [(aster.common.v1.member) = { description: "Omit for a board without lanes. A field lane requires typeId on the view." }];
+  repeated BoardColumnLimit columnLimits = 2 [(aster.common.v1.member) = { description: "At most one limit per status ID, including empty columns. Omit a status for no limit. Removal from the published workflow keeps the saved limit. A workflow still used by an active item can supply the status. Unresolved settings can make the view stale." rules: "{\"maxItems\":1000,\"uniqueItems\":true}" }];
+}
+
+message BoardColumnLimit {
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+
+  optional string statusId = 1 [(aster.common.v1.member) = { required: 1 description: "Workflow status ID used as the column key by groupRecords." alias: "Id" }];
+  optional int64 limit = 2 [(aster.common.v1.member) = { required: 2 description: "Warn when the visible item count exceeds this value. A warning never blocks a transition." rules: "{\"minimum\":1,\"maximum\":2147483647}" }];
 }
 
 message ViewRecycleBinPage {
@@ -260,6 +275,7 @@ message SavedViewMetadata {
   optional bool stale = 24 [(aster.common.v1.member) = { description: "Some saved filters, formula ordering, columns, or grouping settings need review after project configuration changes." }];
   repeated aster.common.v1.RecordQueryFieldSort fieldSorts = 25;
   repeated aster.common.v1.ViewQuickFilter quickFilters = 26 [(aster.common.v1.member) = { description: "Named filters available to this reader. Conditions on unreadable fields, types or sprints are removed. Filters with no remaining conditions are omitted. Pass the IDs of the selected filters in quickFilterIds." rules: "{\"maxItems\":10}" }];
+  ProjectBoardViewSettings board = 27 [(aster.common.v1.member) = { description: "A lane based on an unreadable field is omitted. For an all-types board, non-administrators only see limits for statuses in their visible workflows. Pass board.swimlaneBy to groupRecords to request the lanes and query.viewId to get the column warnings." }];
 }
 
 message ViewAccessMode {

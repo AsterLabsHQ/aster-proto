@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: 2f4f1ee30a481ab1fa955629c47e4a18024577212f9a54ef8253889a8b5bccf2
+// business/workitem/v1/models.proto sha256: 6acbf789b31e469b8633d577e1c78de52850c86025c1ef38faea938b59f8a751
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -577,6 +577,8 @@ type RecordGroupInput = v1.RecordGroupInput
 type RecordGroupBy = v1.RecordGroupBy
 type RecordGroupResult = v1.RecordGroupResult
 type RecordGroup = v1.RecordGroup
+type RecordGroupCell = v1.RecordGroupCell
+type RecordColumnLimit = v1.RecordColumnLimit
 type CopyRecordInput = v1.CopyRecordInput
 type CopyRecordResult = v1.CopyRecordResult
 type RecordCapabilitiesInput = v1.RecordCapabilitiesInput

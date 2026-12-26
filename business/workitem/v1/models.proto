@@ -744,12 +744,13 @@ message RecordExportDownload {
 }
 
 message RecordGroupInput {
-  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"dependentSchemas\":{\"swimlaneBy\":{\"properties\":{\"groupBy\":{\"required\":[\"property\"],\"properties\":{\"property\":{\"const\":\"status\"}}}}}}}" };
 
   RecordSetQuery query = 1 [(aster.common.v1.member) = { description: "The items to group. Omit to group every active item. The sort has no effect." }];
   RecordGroupBy groupBy = 2 [(aster.common.v1.member) = { required: 1 }];
   optional string search = 3 [(aster.common.v1.member) = { description: "Return only the tags that contain this text, ignoring case. Only for a tags field. The total still counts every matching item." rules: "{\"maxLength\":200}" }];
   optional int64 limit = 4 [(aster.common.v1.member) = { description: "Return only the first groups. hasMore tells whether there are others." rules: "{\"minimum\":1,\"maximum\":1000}" }];
+  aster.common.v1.BoardSwimlaneBy swimlaneBy = 5 [(aster.common.v1.member) = { description: "Use with groupBy.property set to status. Pass the view's board.swimlaneBy or choose a lane dimension for this query. Omit for one-dimensional grouping even when the view has lanes." }];
 }
 
 message RecordGroupBy {
@@ -767,7 +768,7 @@ message RecordGroupBy {
 }
 
 message RecordGroupResult {
-  option (aster.common.v1.model) = { component: true };
+  option (aster.common.v1.model) = { component: true description: "With swimlaneBy, groups are status columns. Each column and each lane counts distinct items across the whole query. Items with unreadable lane values count towards total, their column and unreadable. They have no lane or cell.\nWithout a limit, the server returns too_many_record_groups if columns, lanes or nonempty cells exceed 1000. With limit N, the response includes the first N columns, the first N lanes and up to N nonempty cells at their intersections. hasMore signals any truncation. Counts and warnings always use the full matching set." };
 
   optional int64 configRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
   optional string viewRevision = 2 [(aster.common.v1.member) = { alias: "ProjectViewReadRevision" }];
@@ -775,6 +776,9 @@ message RecordGroupResult {
   optional int64 unreadable = 4 [(aster.common.v1.member) = { required: 3 description: "Matching items whose value of the field the caller cannot read. They are in no group." rules: "{\"minimum\":0}" }];
   repeated RecordGroup groups = 5 [(aster.common.v1.member) = { required: 4 description: "Groups that have items, in the order of the statuses, types or options, or by member name. Tags are ordered by their number of items, the most used first. The group without a value comes last." rules: "{\"maxItems\":1000}" }];
   optional bool hasMore = 6 [(aster.common.v1.member) = { description: "True when the limit left out groups. Omitted otherwise." }];
+  repeated RecordGroup swimlanes = 7 [(aster.common.v1.member) = { description: "Nonempty lanes in member name or field option order. The lane without a value has no key and comes last." rules: "{\"maxItems\":1000}" }];
+  repeated RecordGroupCell cells = 8 [(aster.common.v1.member) = { description: "Nonempty intersections in column order, then lane order. When hasMore is absent, omitted cells count as zero." rules: "{\"maxItems\":1000}" }];
+  repeated RecordColumnLimit columnLimits = 9 [(aster.common.v1.member) = { description: "When grouping by status with query.viewId, every visible limit on that board, including empty columns, regardless of limit or swimlaneBy. Counts use the caller's visible items after the saved criteria, selected quickFilterIds and query filters. Members can see different counts and warnings." rules: "{\"maxItems\":1000}" }];
 }
 
 message RecordGroup {
@@ -806,6 +810,23 @@ message RecordGroup {
   optional string statusName = 3 [(aster.common.v1.member) = { description: "Name of the status when grouping by status. Different types and workflow versions can give one ID several names; the latest version that has an item with this status decides." }];
   optional StatusCategoryKind statusCategory = 4 [(aster.common.v1.member) = { description: "Category of the status, from the same workflow as statusName." }];
   optional StatusColorKind statusColor = 5 [(aster.common.v1.member) = { description: "Named color of the status in the published version of that workflow. Absent when no color was chosen." }];
+}
+
+message RecordGroupCell {
+  option (aster.common.v1.model) = { component: true description: "Read a cell with queryRecords using the same query, statusIds containing only this status and an offset starting at 0. For assignees, use assigneeId or unassigned=true. To retain an existing assigneeId, add a filter on property assignee with operator any_of and the lane ID in a one-element array. For a field, filter on fieldId with operator eq and the option ID as value, or is_empty without a value. Combine extra conditions with existing filters using all." };
+
+  optional string statusId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional string laneKey = 2 [(aster.common.v1.member) = { description: "Member or option ID. Absent for the lane without a value." alias: "Id" }];
+  optional int64 count = 3 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":1}" }];
+}
+
+message RecordColumnLimit {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string statusId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+  optional int64 limit = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":1,\"maximum\":2147483647}" }];
+  optional int64 count = 3 [(aster.common.v1.member) = { required: 3 description: "Distinct visible items in the column, counting each item once across all lanes." rules: "{\"minimum\":0}" }];
+  optional bool overLimit = 4 [(aster.common.v1.member) = { required: 4 description: "True only when count exceeds limit. Transitions remain available." }];
 }
 
 message CopyRecordInput {
