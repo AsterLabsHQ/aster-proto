@@ -47,6 +47,9 @@ type ListRecordLinkCandidatesRequest = v1.ListRecordLinkCandidatesRequest
 type CreateLinkRequest = v1.CreateLinkRequest
 type ReplaceLinkRequest = v1.ReplaceLinkRequest
 type DeleteLinkRequest = v1.DeleteLinkRequest
+type ListDevelopmentLinksRequest = v1.ListDevelopmentLinksRequest
+type ReportDevelopmentLinkRequest = v1.ReportDevelopmentLinkRequest
+type DeleteDevelopmentLinkRequest = v1.DeleteDevelopmentLinkRequest
 type CreateRecordLinkFromViewRequest_BodyValue = v1.CreateRecordLinkFromViewRequest_BodyValue
 type PreviewRecordRelatedViewAttachRequest_BodyValue = v1.PreviewRecordRelatedViewAttachRequest_BodyValue
 

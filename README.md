@@ -4,9 +4,9 @@
 
 | 目录 | 唯一定义 | 客户端可见操作 |
 | --- | --- | ---: |
-| [common/v1](common/v1) 和 [common 下各领域](common) | 基础类型、扩展注解、跨域值、共享方法和依赖 | 108 |
-| [business](business) | 419 项业务专用操作 | 527 |
-| [openapi](openapi) | [POST /oauth/token](openapi/oauth/v1/applications.proto) 及专用请求和成功响应 | 109 |
+| [common/v1](common/v1) 和 [common 下各领域](common) | 基础类型、扩展注解、跨域值、共享方法和依赖 | 111 |
+| [business](business) | 419 项业务专用操作 | 530 |
+| [openapi](openapi) | [POST /oauth/token](openapi/oauth/v1/applications.proto) 及专用请求和成功响应 | 112 |
 | [business/support](business/support) | 13 项 Agent 专用操作及内部 mTLS 身份 RPC | 两个网关均不可见 |
 
 [归属表](ownership.tsv)逐项记录 541 个 HTTP 操作的源文件、领域、受众、凭据位集、scope 组、线上 RPC 全名和输入输出。两个网关合计 528 个不同操作。受众取自[原始授权顺序表](tools/baseline.tsv)，不能按路径前缀推断。内部 Identity.Authenticate 单独使用 gRPC，不计入 HTTP 操作。
@@ -50,7 +50,7 @@ reply, err := client.SuggestSearch(ctx,
 | --- | ---: | ---: | --- |
 | `*.pb.go`（排除下方三个带下划线后缀） | 55 | 25 | protoc-gen-go 为各源文件的 public import 视图生成独有文件描述符、消息和枚举别名 |
 | `*.pb.validate.go` | 55 | 25 | 每个顶层消息的类型化校验函数，RPC 请求方法另生成在唯一的原定义包 |
-| `*_client.pb.go` | 1 | 1 | 聚合客户端，直接提供 527 或 109 个方法，调用前执行请求校验 |
+| `*_client.pb.go` | 1 | 1 | 聚合客户端，直接提供 530 或 112 个方法，调用前执行请求校验 |
 | `*_grpc.pb.go` | 42 | 17 | protoc-gen-go-grpc 的客户端绑定，可配合 grpc.ClientConnInterface 使用 |
 | `*_http.pb.go` | 42 | 17 | protoc-gen-go-http 的 Kratos 客户端接口、实现和 operation 常量 |
 

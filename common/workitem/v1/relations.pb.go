@@ -972,6 +972,170 @@ func (x *DeleteLinkRequest) GetTargetId() string {
 	return ""
 }
 
+type ListDevelopmentLinksRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProjectId     *string                `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
+	RecordId      *string                `protobuf:"bytes,2,opt,name=recordId,proto3,oneof" json:"recordId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDevelopmentLinksRequest) Reset() {
+	*x = ListDevelopmentLinksRequest{}
+	mi := &file_common_workitem_v1_relations_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDevelopmentLinksRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDevelopmentLinksRequest) ProtoMessage() {}
+
+func (x *ListDevelopmentLinksRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_common_workitem_v1_relations_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDevelopmentLinksRequest.ProtoReflect.Descriptor instead.
+func (*ListDevelopmentLinksRequest) Descriptor() ([]byte, []int) {
+	return file_common_workitem_v1_relations_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *ListDevelopmentLinksRequest) GetProjectId() string {
+	if x != nil && x.ProjectId != nil {
+		return *x.ProjectId
+	}
+	return ""
+}
+
+func (x *ListDevelopmentLinksRequest) GetRecordId() string {
+	if x != nil && x.RecordId != nil {
+		return *x.RecordId
+	}
+	return ""
+}
+
+type ReportDevelopmentLinkRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProjectId     *string                `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
+	Body          *DevelopmentLinkInput  `protobuf:"bytes,2,opt,name=body,proto3" json:"body,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReportDevelopmentLinkRequest) Reset() {
+	*x = ReportDevelopmentLinkRequest{}
+	mi := &file_common_workitem_v1_relations_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReportDevelopmentLinkRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReportDevelopmentLinkRequest) ProtoMessage() {}
+
+func (x *ReportDevelopmentLinkRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_common_workitem_v1_relations_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReportDevelopmentLinkRequest.ProtoReflect.Descriptor instead.
+func (*ReportDevelopmentLinkRequest) Descriptor() ([]byte, []int) {
+	return file_common_workitem_v1_relations_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ReportDevelopmentLinkRequest) GetProjectId() string {
+	if x != nil && x.ProjectId != nil {
+		return *x.ProjectId
+	}
+	return ""
+}
+
+func (x *ReportDevelopmentLinkRequest) GetBody() *DevelopmentLinkInput {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
+type DeleteDevelopmentLinkRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProjectId     *string                `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
+	RecordId      *string                `protobuf:"bytes,2,opt,name=recordId,proto3,oneof" json:"recordId,omitempty"`
+	LinkId        *string                `protobuf:"bytes,3,opt,name=linkId,proto3,oneof" json:"linkId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteDevelopmentLinkRequest) Reset() {
+	*x = DeleteDevelopmentLinkRequest{}
+	mi := &file_common_workitem_v1_relations_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteDevelopmentLinkRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteDevelopmentLinkRequest) ProtoMessage() {}
+
+func (x *DeleteDevelopmentLinkRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_common_workitem_v1_relations_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteDevelopmentLinkRequest.ProtoReflect.Descriptor instead.
+func (*DeleteDevelopmentLinkRequest) Descriptor() ([]byte, []int) {
+	return file_common_workitem_v1_relations_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *DeleteDevelopmentLinkRequest) GetProjectId() string {
+	if x != nil && x.ProjectId != nil {
+		return *x.ProjectId
+	}
+	return ""
+}
+
+func (x *DeleteDevelopmentLinkRequest) GetRecordId() string {
+	if x != nil && x.RecordId != nil {
+		return *x.RecordId
+	}
+	return ""
+}
+
+func (x *DeleteDevelopmentLinkRequest) GetLinkId() string {
+	if x != nil && x.LinkId != nil {
+		return *x.LinkId
+	}
+	return ""
+}
+
 type CreateRecordLinkFromViewRequest_BodyValue struct {
 	state                  protoimpl.MessageState `protogen:"open.v1"`
 	ViewId                 *string                `protobuf:"bytes,1,opt,name=viewId,proto3,oneof" json:"viewId,omitempty"`
@@ -986,7 +1150,7 @@ type CreateRecordLinkFromViewRequest_BodyValue struct {
 
 func (x *CreateRecordLinkFromViewRequest_BodyValue) Reset() {
 	*x = CreateRecordLinkFromViewRequest_BodyValue{}
-	mi := &file_common_workitem_v1_relations_proto_msgTypes[12]
+	mi := &file_common_workitem_v1_relations_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -998,7 +1162,7 @@ func (x *CreateRecordLinkFromViewRequest_BodyValue) String() string {
 func (*CreateRecordLinkFromViewRequest_BodyValue) ProtoMessage() {}
 
 func (x *CreateRecordLinkFromViewRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_common_workitem_v1_relations_proto_msgTypes[12]
+	mi := &file_common_workitem_v1_relations_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1065,7 +1229,7 @@ type PreviewRecordRelatedViewAttachRequest_BodyValue struct {
 
 func (x *PreviewRecordRelatedViewAttachRequest_BodyValue) Reset() {
 	*x = PreviewRecordRelatedViewAttachRequest_BodyValue{}
-	mi := &file_common_workitem_v1_relations_proto_msgTypes[13]
+	mi := &file_common_workitem_v1_relations_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1077,7 +1241,7 @@ func (x *PreviewRecordRelatedViewAttachRequest_BodyValue) String() string {
 func (*PreviewRecordRelatedViewAttachRequest_BodyValue) ProtoMessage() {}
 
 func (x *PreviewRecordRelatedViewAttachRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_common_workitem_v1_relations_proto_msgTypes[13]
+	mi := &file_common_workitem_v1_relations_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1283,7 +1447,29 @@ const file_common_workitem_v1_relations_proto_rawDesc = "" +
 	"_projectIdB\r\n" +
 	"\v_relationIdB\v\n" +
 	"\t_sourceIdB\v\n" +
-	"\t_targetId2\xd1\x13\n" +
+	"\t_targetId\"\xb9\x01\n" +
+	"\x1bListDevelopmentLinksRequest\x12<\n" +
+	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12A\n" +
+	"\brecordId\x18\x02 \x01(\tB \xd2\xf3\x18\x1c:\x0e\x12\bRecordId\x18\x01 \x01b\n" +
+	"WorkItemIdH\x01R\brecordId\x88\x01\x01B\f\n" +
+	"\n" +
+	"_projectIdB\v\n" +
+	"\t_recordId\"\xa7\x01\n" +
+	"\x1cReportDevelopmentLinkRequest\x12<\n" +
+	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12;\n" +
+	"\x04body\x18\x02 \x01(\v2'.aster.workitem.v1.DevelopmentLinkInputR\x04bodyB\f\n" +
+	"\n" +
+	"_projectId\"\xfa\x01\n" +
+	"\x1cDeleteDevelopmentLinkRequest\x12<\n" +
+	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12A\n" +
+	"\brecordId\x18\x02 \x01(\tB \xd2\xf3\x18\x1c:\x0e\x12\bRecordId\x18\x01 \x01b\n" +
+	"WorkItemIdH\x01R\brecordId\x88\x01\x01\x123\n" +
+	"\x06linkId\x18\x03 \x01(\tB\x16\xd2\xf3\x18\x12:\x04\x18\x01 \x01b\n" +
+	"WorkItemIdH\x02R\x06linkId\x88\x01\x01B\f\n" +
+	"\n" +
+	"_projectIdB\v\n" +
+	"\t_recordIdB\t\n" +
+	"\a_linkId2\xda\x18\n" +
 	"\fRelationsAPI\x12\xb7\x01\n" +
 	"\x0fListRecordLinks\x12).aster.workitem.v1.ListRecordLinksRequest\x1a!.aster.workitem.v1.RecordLinkPage\"V\xe2\xf3\x18\x14\n" +
 	"\x0flistRecordLinks\x10\xc8\x01\x82\xd3\xe4\x93\x028\x126/open/v1/projects/{projectId}/records/{recordId}/links\x12\xce\x01\n" +
@@ -1310,7 +1496,13 @@ const file_common_workitem_v1_relations_proto_rawDesc = "" +
 	"\n" +
 	"DeleteLink\x12$.aster.workitem.v1.DeleteLinkRequest\x1a\x16.google.protobuf.Empty\"a\xe2\xf3\x18\x0f\n" +
 	"\n" +
-	"deleteLink\x10\xcc\x01\x82\xd3\xe4\x93\x02H*F/open/v1/projects/{projectId}/links/{relationId}/{sourceId}/{targetId}BBZ@github.com/AsterLabsHQ/aster-proto/common/workitem/v1;workitemv1b\x06proto3"
+	"deleteLink\x10\xcc\x01\x82\xd3\xe4\x93\x02H*F/open/v1/projects/{projectId}/links/{relationId}/{sourceId}/{targetId}\x12\xd7\x01\n" +
+	"\x14ListDevelopmentLinks\x12..aster.workitem.v1.ListDevelopmentLinksRequest\x1a&.aster.workitem.v1.DevelopmentLinkList\"g\xe2\xf3\x18\x19\n" +
+	"\x14listDevelopmentLinks\x10\xc8\x01\x82\xd3\xe4\x93\x02D\x12B/open/v1/projects/{projectId}/records/{recordId}/development-links\x12\xd6\x01\n" +
+	"\x15ReportDevelopmentLink\x12/.aster.workitem.v1.ReportDevelopmentLinkRequest\x1a(.aster.workitem.v1.DevelopmentLinkReport\"b\xe2\xf3\x18\x1a\n" +
+	"\x15reportDevelopmentLink\x10\xc8\x01\x82\xd3\xe4\x93\x02>:\x04body\"6/open/v1/projects/{projectId}/development-links:report\x12\xd3\x01\n" +
+	"\x15DeleteDevelopmentLink\x12/.aster.workitem.v1.DeleteDevelopmentLinkRequest\x1a\x16.google.protobuf.Empty\"q\xe2\xf3\x18\x1a\n" +
+	"\x15deleteDevelopmentLink\x10\xcc\x01\x82\xd3\xe4\x93\x02M*K/open/v1/projects/{projectId}/records/{recordId}/development-links/{linkId}BBZ@github.com/AsterLabsHQ/aster-proto/common/workitem/v1;workitemv1b\x06proto3"
 
 var (
 	file_common_workitem_v1_relations_proto_rawDescOnce sync.Once
@@ -1325,7 +1517,7 @@ func file_common_workitem_v1_relations_proto_rawDescGZIP() []byte {
 }
 
 var file_common_workitem_v1_relations_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_common_workitem_v1_relations_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_common_workitem_v1_relations_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
 var file_common_workitem_v1_relations_proto_goTypes = []any{
 	(ListRecordLinksRequest_DirectionKind)(0),               // 0: aster.workitem.v1.ListRecordLinksRequest.DirectionKind
 	(*ListRecordLinksRequest)(nil),                          // 1: aster.workitem.v1.ListRecordLinksRequest
@@ -1340,60 +1532,73 @@ var file_common_workitem_v1_relations_proto_goTypes = []any{
 	(*CreateLinkRequest)(nil),                               // 10: aster.workitem.v1.CreateLinkRequest
 	(*ReplaceLinkRequest)(nil),                              // 11: aster.workitem.v1.ReplaceLinkRequest
 	(*DeleteLinkRequest)(nil),                               // 12: aster.workitem.v1.DeleteLinkRequest
-	(*CreateRecordLinkFromViewRequest_BodyValue)(nil),       // 13: aster.workitem.v1.CreateRecordLinkFromViewRequest.BodyValue
-	(*PreviewRecordRelatedViewAttachRequest_BodyValue)(nil), // 14: aster.workitem.v1.PreviewRecordRelatedViewAttachRequest.BodyValue
-	(*RecordRelatedViewQuery)(nil),                          // 15: aster.workitem.v1.RecordRelatedViewQuery
-	(*QueriedRecordRelatedViewPage)(nil),                    // 16: aster.workitem.v1.QueriedRecordRelatedViewPage
-	(*RecordRelatedTreeViewPage)(nil),                       // 17: aster.workitem.v1.RecordRelatedTreeViewPage
-	(*RecordRelatedViewAttachInput)(nil),                    // 18: aster.workitem.v1.RecordRelatedViewAttachInput
-	(*Link)(nil),                                            // 19: aster.workitem.v1.Link
-	(*ReplaceLink)(nil),                                     // 20: aster.workitem.v1.ReplaceLink
-	(*RecordLinkPage)(nil),                                  // 21: aster.workitem.v1.RecordLinkPage
-	(*RecordRelatedViewPage)(nil),                           // 22: aster.workitem.v1.RecordRelatedViewPage
-	(*RecordLinkViewCreateOptions)(nil),                     // 23: aster.workitem.v1.RecordLinkViewCreateOptions
-	(*RecordRelatedViewAttachments)(nil),                    // 24: aster.workitem.v1.RecordRelatedViewAttachments
-	(*RecordRelatedViewAttachPreview)(nil),                  // 25: aster.workitem.v1.RecordRelatedViewAttachPreview
-	(*RecordLinkCandidatePage)(nil),                         // 26: aster.workitem.v1.RecordLinkCandidatePage
-	(*emptypb.Empty)(nil),                                   // 27: google.protobuf.Empty
+	(*ListDevelopmentLinksRequest)(nil),                     // 13: aster.workitem.v1.ListDevelopmentLinksRequest
+	(*ReportDevelopmentLinkRequest)(nil),                    // 14: aster.workitem.v1.ReportDevelopmentLinkRequest
+	(*DeleteDevelopmentLinkRequest)(nil),                    // 15: aster.workitem.v1.DeleteDevelopmentLinkRequest
+	(*CreateRecordLinkFromViewRequest_BodyValue)(nil),       // 16: aster.workitem.v1.CreateRecordLinkFromViewRequest.BodyValue
+	(*PreviewRecordRelatedViewAttachRequest_BodyValue)(nil), // 17: aster.workitem.v1.PreviewRecordRelatedViewAttachRequest.BodyValue
+	(*RecordRelatedViewQuery)(nil),                          // 18: aster.workitem.v1.RecordRelatedViewQuery
+	(*QueriedRecordRelatedViewPage)(nil),                    // 19: aster.workitem.v1.QueriedRecordRelatedViewPage
+	(*RecordRelatedTreeViewPage)(nil),                       // 20: aster.workitem.v1.RecordRelatedTreeViewPage
+	(*RecordRelatedViewAttachInput)(nil),                    // 21: aster.workitem.v1.RecordRelatedViewAttachInput
+	(*Link)(nil),                                            // 22: aster.workitem.v1.Link
+	(*ReplaceLink)(nil),                                     // 23: aster.workitem.v1.ReplaceLink
+	(*DevelopmentLinkInput)(nil),                            // 24: aster.workitem.v1.DevelopmentLinkInput
+	(*RecordLinkPage)(nil),                                  // 25: aster.workitem.v1.RecordLinkPage
+	(*RecordRelatedViewPage)(nil),                           // 26: aster.workitem.v1.RecordRelatedViewPage
+	(*RecordLinkViewCreateOptions)(nil),                     // 27: aster.workitem.v1.RecordLinkViewCreateOptions
+	(*RecordRelatedViewAttachments)(nil),                    // 28: aster.workitem.v1.RecordRelatedViewAttachments
+	(*RecordRelatedViewAttachPreview)(nil),                  // 29: aster.workitem.v1.RecordRelatedViewAttachPreview
+	(*RecordLinkCandidatePage)(nil),                         // 30: aster.workitem.v1.RecordLinkCandidatePage
+	(*emptypb.Empty)(nil),                                   // 31: google.protobuf.Empty
+	(*DevelopmentLinkList)(nil),                             // 32: aster.workitem.v1.DevelopmentLinkList
+	(*DevelopmentLinkReport)(nil),                           // 33: aster.workitem.v1.DevelopmentLinkReport
 }
 var file_common_workitem_v1_relations_proto_depIdxs = []int32{
 	0,  // 0: aster.workitem.v1.ListRecordLinksRequest.direction:type_name -> aster.workitem.v1.ListRecordLinksRequest.DirectionKind
-	13, // 1: aster.workitem.v1.CreateRecordLinkFromViewRequest.body:type_name -> aster.workitem.v1.CreateRecordLinkFromViewRequest.BodyValue
-	15, // 2: aster.workitem.v1.QueryRecordRelatedViewRequest.body:type_name -> aster.workitem.v1.RecordRelatedViewQuery
-	16, // 3: aster.workitem.v1.QueryRecordRelatedViewReply.queriedRecordRelatedViewPage:type_name -> aster.workitem.v1.QueriedRecordRelatedViewPage
-	17, // 4: aster.workitem.v1.QueryRecordRelatedViewReply.recordRelatedTreeViewPage:type_name -> aster.workitem.v1.RecordRelatedTreeViewPage
-	18, // 5: aster.workitem.v1.AttachRecordRelatedViewItemsRequest.body:type_name -> aster.workitem.v1.RecordRelatedViewAttachInput
-	14, // 6: aster.workitem.v1.PreviewRecordRelatedViewAttachRequest.body:type_name -> aster.workitem.v1.PreviewRecordRelatedViewAttachRequest.BodyValue
-	19, // 7: aster.workitem.v1.CreateLinkRequest.body:type_name -> aster.workitem.v1.Link
-	20, // 8: aster.workitem.v1.ReplaceLinkRequest.body:type_name -> aster.workitem.v1.ReplaceLink
-	18, // 9: aster.workitem.v1.PreviewRecordRelatedViewAttachRequest.BodyValue.recordRelatedViewAttachInput:type_name -> aster.workitem.v1.RecordRelatedViewAttachInput
-	1,  // 10: aster.workitem.v1.RelationsAPI.ListRecordLinks:input_type -> aster.workitem.v1.ListRecordLinksRequest
-	2,  // 11: aster.workitem.v1.RelationsAPI.CreateRecordLinkFromView:input_type -> aster.workitem.v1.CreateRecordLinkFromViewRequest
-	3,  // 12: aster.workitem.v1.RelationsAPI.ReadRecordRelatedView:input_type -> aster.workitem.v1.ReadRecordRelatedViewRequest
-	4,  // 13: aster.workitem.v1.RelationsAPI.QueryRecordRelatedView:input_type -> aster.workitem.v1.QueryRecordRelatedViewRequest
-	6,  // 14: aster.workitem.v1.RelationsAPI.LocalRelatedViewCreateOptions:input_type -> aster.workitem.v1.LocalRelatedViewCreateOptionsRequest
-	7,  // 15: aster.workitem.v1.RelationsAPI.AttachRecordRelatedViewItems:input_type -> aster.workitem.v1.AttachRecordRelatedViewItemsRequest
-	8,  // 16: aster.workitem.v1.RelationsAPI.PreviewRecordRelatedViewAttach:input_type -> aster.workitem.v1.PreviewRecordRelatedViewAttachRequest
-	9,  // 17: aster.workitem.v1.RelationsAPI.ListRecordLinkCandidates:input_type -> aster.workitem.v1.ListRecordLinkCandidatesRequest
-	10, // 18: aster.workitem.v1.RelationsAPI.CreateLink:input_type -> aster.workitem.v1.CreateLinkRequest
-	11, // 19: aster.workitem.v1.RelationsAPI.ReplaceLink:input_type -> aster.workitem.v1.ReplaceLinkRequest
-	12, // 20: aster.workitem.v1.RelationsAPI.DeleteLink:input_type -> aster.workitem.v1.DeleteLinkRequest
-	21, // 21: aster.workitem.v1.RelationsAPI.ListRecordLinks:output_type -> aster.workitem.v1.RecordLinkPage
-	19, // 22: aster.workitem.v1.RelationsAPI.CreateRecordLinkFromView:output_type -> aster.workitem.v1.Link
-	22, // 23: aster.workitem.v1.RelationsAPI.ReadRecordRelatedView:output_type -> aster.workitem.v1.RecordRelatedViewPage
-	5,  // 24: aster.workitem.v1.RelationsAPI.QueryRecordRelatedView:output_type -> aster.workitem.v1.QueryRecordRelatedViewReply
-	23, // 25: aster.workitem.v1.RelationsAPI.LocalRelatedViewCreateOptions:output_type -> aster.workitem.v1.RecordLinkViewCreateOptions
-	24, // 26: aster.workitem.v1.RelationsAPI.AttachRecordRelatedViewItems:output_type -> aster.workitem.v1.RecordRelatedViewAttachments
-	25, // 27: aster.workitem.v1.RelationsAPI.PreviewRecordRelatedViewAttach:output_type -> aster.workitem.v1.RecordRelatedViewAttachPreview
-	26, // 28: aster.workitem.v1.RelationsAPI.ListRecordLinkCandidates:output_type -> aster.workitem.v1.RecordLinkCandidatePage
-	19, // 29: aster.workitem.v1.RelationsAPI.CreateLink:output_type -> aster.workitem.v1.Link
-	19, // 30: aster.workitem.v1.RelationsAPI.ReplaceLink:output_type -> aster.workitem.v1.Link
-	27, // 31: aster.workitem.v1.RelationsAPI.DeleteLink:output_type -> google.protobuf.Empty
-	21, // [21:32] is the sub-list for method output_type
-	10, // [10:21] is the sub-list for method input_type
-	10, // [10:10] is the sub-list for extension type_name
-	10, // [10:10] is the sub-list for extension extendee
-	0,  // [0:10] is the sub-list for field type_name
+	16, // 1: aster.workitem.v1.CreateRecordLinkFromViewRequest.body:type_name -> aster.workitem.v1.CreateRecordLinkFromViewRequest.BodyValue
+	18, // 2: aster.workitem.v1.QueryRecordRelatedViewRequest.body:type_name -> aster.workitem.v1.RecordRelatedViewQuery
+	19, // 3: aster.workitem.v1.QueryRecordRelatedViewReply.queriedRecordRelatedViewPage:type_name -> aster.workitem.v1.QueriedRecordRelatedViewPage
+	20, // 4: aster.workitem.v1.QueryRecordRelatedViewReply.recordRelatedTreeViewPage:type_name -> aster.workitem.v1.RecordRelatedTreeViewPage
+	21, // 5: aster.workitem.v1.AttachRecordRelatedViewItemsRequest.body:type_name -> aster.workitem.v1.RecordRelatedViewAttachInput
+	17, // 6: aster.workitem.v1.PreviewRecordRelatedViewAttachRequest.body:type_name -> aster.workitem.v1.PreviewRecordRelatedViewAttachRequest.BodyValue
+	22, // 7: aster.workitem.v1.CreateLinkRequest.body:type_name -> aster.workitem.v1.Link
+	23, // 8: aster.workitem.v1.ReplaceLinkRequest.body:type_name -> aster.workitem.v1.ReplaceLink
+	24, // 9: aster.workitem.v1.ReportDevelopmentLinkRequest.body:type_name -> aster.workitem.v1.DevelopmentLinkInput
+	21, // 10: aster.workitem.v1.PreviewRecordRelatedViewAttachRequest.BodyValue.recordRelatedViewAttachInput:type_name -> aster.workitem.v1.RecordRelatedViewAttachInput
+	1,  // 11: aster.workitem.v1.RelationsAPI.ListRecordLinks:input_type -> aster.workitem.v1.ListRecordLinksRequest
+	2,  // 12: aster.workitem.v1.RelationsAPI.CreateRecordLinkFromView:input_type -> aster.workitem.v1.CreateRecordLinkFromViewRequest
+	3,  // 13: aster.workitem.v1.RelationsAPI.ReadRecordRelatedView:input_type -> aster.workitem.v1.ReadRecordRelatedViewRequest
+	4,  // 14: aster.workitem.v1.RelationsAPI.QueryRecordRelatedView:input_type -> aster.workitem.v1.QueryRecordRelatedViewRequest
+	6,  // 15: aster.workitem.v1.RelationsAPI.LocalRelatedViewCreateOptions:input_type -> aster.workitem.v1.LocalRelatedViewCreateOptionsRequest
+	7,  // 16: aster.workitem.v1.RelationsAPI.AttachRecordRelatedViewItems:input_type -> aster.workitem.v1.AttachRecordRelatedViewItemsRequest
+	8,  // 17: aster.workitem.v1.RelationsAPI.PreviewRecordRelatedViewAttach:input_type -> aster.workitem.v1.PreviewRecordRelatedViewAttachRequest
+	9,  // 18: aster.workitem.v1.RelationsAPI.ListRecordLinkCandidates:input_type -> aster.workitem.v1.ListRecordLinkCandidatesRequest
+	10, // 19: aster.workitem.v1.RelationsAPI.CreateLink:input_type -> aster.workitem.v1.CreateLinkRequest
+	11, // 20: aster.workitem.v1.RelationsAPI.ReplaceLink:input_type -> aster.workitem.v1.ReplaceLinkRequest
+	12, // 21: aster.workitem.v1.RelationsAPI.DeleteLink:input_type -> aster.workitem.v1.DeleteLinkRequest
+	13, // 22: aster.workitem.v1.RelationsAPI.ListDevelopmentLinks:input_type -> aster.workitem.v1.ListDevelopmentLinksRequest
+	14, // 23: aster.workitem.v1.RelationsAPI.ReportDevelopmentLink:input_type -> aster.workitem.v1.ReportDevelopmentLinkRequest
+	15, // 24: aster.workitem.v1.RelationsAPI.DeleteDevelopmentLink:input_type -> aster.workitem.v1.DeleteDevelopmentLinkRequest
+	25, // 25: aster.workitem.v1.RelationsAPI.ListRecordLinks:output_type -> aster.workitem.v1.RecordLinkPage
+	22, // 26: aster.workitem.v1.RelationsAPI.CreateRecordLinkFromView:output_type -> aster.workitem.v1.Link
+	26, // 27: aster.workitem.v1.RelationsAPI.ReadRecordRelatedView:output_type -> aster.workitem.v1.RecordRelatedViewPage
+	5,  // 28: aster.workitem.v1.RelationsAPI.QueryRecordRelatedView:output_type -> aster.workitem.v1.QueryRecordRelatedViewReply
+	27, // 29: aster.workitem.v1.RelationsAPI.LocalRelatedViewCreateOptions:output_type -> aster.workitem.v1.RecordLinkViewCreateOptions
+	28, // 30: aster.workitem.v1.RelationsAPI.AttachRecordRelatedViewItems:output_type -> aster.workitem.v1.RecordRelatedViewAttachments
+	29, // 31: aster.workitem.v1.RelationsAPI.PreviewRecordRelatedViewAttach:output_type -> aster.workitem.v1.RecordRelatedViewAttachPreview
+	30, // 32: aster.workitem.v1.RelationsAPI.ListRecordLinkCandidates:output_type -> aster.workitem.v1.RecordLinkCandidatePage
+	22, // 33: aster.workitem.v1.RelationsAPI.CreateLink:output_type -> aster.workitem.v1.Link
+	22, // 34: aster.workitem.v1.RelationsAPI.ReplaceLink:output_type -> aster.workitem.v1.Link
+	31, // 35: aster.workitem.v1.RelationsAPI.DeleteLink:output_type -> google.protobuf.Empty
+	32, // 36: aster.workitem.v1.RelationsAPI.ListDevelopmentLinks:output_type -> aster.workitem.v1.DevelopmentLinkList
+	33, // 37: aster.workitem.v1.RelationsAPI.ReportDevelopmentLink:output_type -> aster.workitem.v1.DevelopmentLinkReport
+	31, // 38: aster.workitem.v1.RelationsAPI.DeleteDevelopmentLink:output_type -> google.protobuf.Empty
+	25, // [25:39] is the sub-list for method output_type
+	11, // [11:25] is the sub-list for method input_type
+	11, // [11:11] is the sub-list for extension type_name
+	11, // [11:11] is the sub-list for extension extendee
+	0,  // [0:11] is the sub-list for field type_name
 }
 
 func init() { file_common_workitem_v1_relations_proto_init() }
@@ -1418,13 +1623,16 @@ func file_common_workitem_v1_relations_proto_init() {
 	file_common_workitem_v1_relations_proto_msgTypes[10].OneofWrappers = []any{}
 	file_common_workitem_v1_relations_proto_msgTypes[11].OneofWrappers = []any{}
 	file_common_workitem_v1_relations_proto_msgTypes[12].OneofWrappers = []any{}
+	file_common_workitem_v1_relations_proto_msgTypes[13].OneofWrappers = []any{}
+	file_common_workitem_v1_relations_proto_msgTypes[14].OneofWrappers = []any{}
+	file_common_workitem_v1_relations_proto_msgTypes[15].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_common_workitem_v1_relations_proto_rawDesc), len(file_common_workitem_v1_relations_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   14,
+			NumMessages:   17,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

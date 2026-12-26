@@ -30,6 +30,9 @@ const (
 	RelationsAPI_CreateLink_FullMethodName                     = "/aster.workitem.v1.RelationsAPI/CreateLink"
 	RelationsAPI_ReplaceLink_FullMethodName                    = "/aster.workitem.v1.RelationsAPI/ReplaceLink"
 	RelationsAPI_DeleteLink_FullMethodName                     = "/aster.workitem.v1.RelationsAPI/DeleteLink"
+	RelationsAPI_ListDevelopmentLinks_FullMethodName           = "/aster.workitem.v1.RelationsAPI/ListDevelopmentLinks"
+	RelationsAPI_ReportDevelopmentLink_FullMethodName          = "/aster.workitem.v1.RelationsAPI/ReportDevelopmentLink"
+	RelationsAPI_DeleteDevelopmentLink_FullMethodName          = "/aster.workitem.v1.RelationsAPI/DeleteDevelopmentLink"
 )
 
 // RelationsAPIClient is the client API for RelationsAPI service.
@@ -47,6 +50,9 @@ type RelationsAPIClient interface {
 	CreateLink(ctx context.Context, in *CreateLinkRequest, opts ...grpc.CallOption) (*Link, error)
 	ReplaceLink(ctx context.Context, in *ReplaceLinkRequest, opts ...grpc.CallOption) (*Link, error)
 	DeleteLink(ctx context.Context, in *DeleteLinkRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	ListDevelopmentLinks(ctx context.Context, in *ListDevelopmentLinksRequest, opts ...grpc.CallOption) (*DevelopmentLinkList, error)
+	ReportDevelopmentLink(ctx context.Context, in *ReportDevelopmentLinkRequest, opts ...grpc.CallOption) (*DevelopmentLinkReport, error)
+	DeleteDevelopmentLink(ctx context.Context, in *DeleteDevelopmentLinkRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 }
 
 type relationsAPIClient struct {
@@ -161,6 +167,36 @@ func (c *relationsAPIClient) DeleteLink(ctx context.Context, in *DeleteLinkReque
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(emptypb.Empty)
 	err := c.cc.Invoke(ctx, RelationsAPI_DeleteLink_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *relationsAPIClient) ListDevelopmentLinks(ctx context.Context, in *ListDevelopmentLinksRequest, opts ...grpc.CallOption) (*DevelopmentLinkList, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DevelopmentLinkList)
+	err := c.cc.Invoke(ctx, RelationsAPI_ListDevelopmentLinks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *relationsAPIClient) ReportDevelopmentLink(ctx context.Context, in *ReportDevelopmentLinkRequest, opts ...grpc.CallOption) (*DevelopmentLinkReport, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DevelopmentLinkReport)
+	err := c.cc.Invoke(ctx, RelationsAPI_ReportDevelopmentLink_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *relationsAPIClient) DeleteDevelopmentLink(ctx context.Context, in *DeleteDevelopmentLinkRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, RelationsAPI_DeleteDevelopmentLink_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/workitem/v1/models.proto sha256: 40a54d1c2a2f61fd6a4546a4cfe6c226f382d69b69772fa8e1ce35645a6e8667
+// common/workitem/v1/models.proto sha256: 5c192698889be2cf676b24e09eed2aa1e78e14be14454a5bb91cd80e2bac22c2
 // source: api-biz-go-sdk/workitem/v1/common_models.proto
 
 package workitemv1
@@ -135,6 +135,48 @@ const RecordSchemaType_VISIBILITY_PARTICIPANTS = v1.RecordSchemaType_VISIBILITY_
 
 var RecordSchemaType_VisibilityKind_name = v1.RecordSchemaType_VisibilityKind_name
 var RecordSchemaType_VisibilityKind_value = v1.RecordSchemaType_VisibilityKind_value
+
+type DevelopmentLinkInput_Kind = v1.DevelopmentLinkInput_Kind
+
+const DevelopmentLinkInput_KIND_UNSPECIFIED = v1.DevelopmentLinkInput_KIND_UNSPECIFIED
+const DevelopmentLinkInput_KIND_BRANCH = v1.DevelopmentLinkInput_KIND_BRANCH
+const DevelopmentLinkInput_KIND_COMMIT = v1.DevelopmentLinkInput_KIND_COMMIT
+const DevelopmentLinkInput_KIND_PULL_REQUEST = v1.DevelopmentLinkInput_KIND_PULL_REQUEST
+
+var DevelopmentLinkInput_Kind_name = v1.DevelopmentLinkInput_Kind_name
+var DevelopmentLinkInput_Kind_value = v1.DevelopmentLinkInput_Kind_value
+
+type DevelopmentLinkInput_StateKind = v1.DevelopmentLinkInput_StateKind
+
+const DevelopmentLinkInput_STATE_UNSPECIFIED = v1.DevelopmentLinkInput_STATE_UNSPECIFIED
+const DevelopmentLinkInput_STATE_DRAFT = v1.DevelopmentLinkInput_STATE_DRAFT
+const DevelopmentLinkInput_STATE_OPEN = v1.DevelopmentLinkInput_STATE_OPEN
+const DevelopmentLinkInput_STATE_MERGED = v1.DevelopmentLinkInput_STATE_MERGED
+const DevelopmentLinkInput_STATE_CLOSED = v1.DevelopmentLinkInput_STATE_CLOSED
+
+var DevelopmentLinkInput_StateKind_name = v1.DevelopmentLinkInput_StateKind_name
+var DevelopmentLinkInput_StateKind_value = v1.DevelopmentLinkInput_StateKind_value
+
+type DevelopmentLink_Kind = v1.DevelopmentLink_Kind
+
+const DevelopmentLink_KIND_UNSPECIFIED = v1.DevelopmentLink_KIND_UNSPECIFIED
+const DevelopmentLink_KIND_BRANCH = v1.DevelopmentLink_KIND_BRANCH
+const DevelopmentLink_KIND_COMMIT = v1.DevelopmentLink_KIND_COMMIT
+const DevelopmentLink_KIND_PULL_REQUEST = v1.DevelopmentLink_KIND_PULL_REQUEST
+
+var DevelopmentLink_Kind_name = v1.DevelopmentLink_Kind_name
+var DevelopmentLink_Kind_value = v1.DevelopmentLink_Kind_value
+
+type DevelopmentLink_StateKind = v1.DevelopmentLink_StateKind
+
+const DevelopmentLink_STATE_UNSPECIFIED = v1.DevelopmentLink_STATE_UNSPECIFIED
+const DevelopmentLink_STATE_DRAFT = v1.DevelopmentLink_STATE_DRAFT
+const DevelopmentLink_STATE_OPEN = v1.DevelopmentLink_STATE_OPEN
+const DevelopmentLink_STATE_MERGED = v1.DevelopmentLink_STATE_MERGED
+const DevelopmentLink_STATE_CLOSED = v1.DevelopmentLink_STATE_CLOSED
+
+var DevelopmentLink_StateKind_name = v1.DevelopmentLink_StateKind_name
+var DevelopmentLink_StateKind_value = v1.DevelopmentLink_StateKind_value
 
 type ReplaceLink_DirectionKind = v1.ReplaceLink_DirectionKind
 
@@ -350,6 +392,10 @@ type RecordSchemaType = v1.RecordSchemaType
 type RecordSchemaField = v1.RecordSchemaField
 type RecordSchemaWorkflow = v1.RecordSchemaWorkflow
 type Link = v1.Link
+type DevelopmentLinkInput = v1.DevelopmentLinkInput
+type DevelopmentLink = v1.DevelopmentLink
+type DevelopmentLinkList = v1.DevelopmentLinkList
+type DevelopmentLinkReport = v1.DevelopmentLinkReport
 type ReplaceLink = v1.ReplaceLink
 type RecordRelatedViewQuery = v1.RecordRelatedViewQuery
 type RecordRelatedViewColumn = v1.RecordRelatedViewColumn
@@ -426,6 +472,7 @@ type RecordDetailRelatedView_ColumnsItemValue = v1.RecordDetailRelatedView_Colum
 type CreateRecordTaskTemplate_ExpectedTemplateIdValue = v1.CreateRecordTaskTemplate_ExpectedTemplateIdValue
 type CreateRecordTaskTemplate_ExpectedTemplateIdValue_Id = v1.CreateRecordTaskTemplate_ExpectedTemplateIdValue_Id
 type CreateRecordTaskTemplate_ExpectedTemplateIdValue_Case2 = v1.CreateRecordTaskTemplate_ExpectedTemplateIdValue_Case2
+type DevelopmentLinkReport_RejectionsItemValue = v1.DevelopmentLinkReport_RejectionsItemValue
 type QueriedRecordRelatedViewPage_Fields2Value = v1.QueriedRecordRelatedViewPage_Fields2Value
 type RecordRelatedTreeViewPage_Fields2Value = v1.RecordRelatedTreeViewPage_Fields2Value
 type RecordLinkViewCreateOptions_WorkflowsItemValue = v1.RecordLinkViewCreateOptions_WorkflowsItemValue
