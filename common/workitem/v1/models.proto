@@ -304,6 +304,8 @@ message RecordForm {
       optional bool readOnly = 1 [(aster.common.v1.member) = { required: 1 }];
       aster.common.v1.FieldValue defaultValue = 2 [(aster.common.v1.member) = { description: "A readable default for a creation form field." }];
       aster.common.v1.ProjectFormCondition requiredWhen = 3;
+      aster.common.v1.ProjectFormCondition visibleWhen = 4 [(aster.common.v1.member) = { description: "Show the field only on a match. While hidden, ignore required and requiredWhen. This is a form rule. The value stays stored, remains readable with the usual permissions and reappears when the field is visible again." }];
+      aster.common.v1.ProjectFormCondition readOnlyWhen = 5 [(aster.common.v1.member) = { description: "Lock the field on a match. A true readOnly always takes precedence. Start with conditionValues and reevaluate conditions after applying all proposed changes together. Changing a hidden or locked field returns form_field_hidden or form_field_read_only respectively. Resubmitting an unchanged value is allowed subject to field permissions." }];
     }
 
     aster.common.v1.Field field = 1 [(aster.common.v1.member) = { all_of: 1 }];
