@@ -17049,7 +17049,7 @@ const file_business_workitem_v1_models_proto_rawDesc = "" +
 	"candidates\x18\x05 \x03(\v2\x17.aster.common.v1.MemberB5\xd2\xf3\x181\b\x05\x1a-Active project members available for binding.R\n" +
 	"candidates:\x06\xca\xf3\x18\x02\b\x01B\v\n" +
 	"\t_revisionB\x11\n" +
-	"\x0f_configRevision\"\xc7\x02\n" +
+	"\x0f_configRevision\"\xc6\x03\n" +
 	"\x1dProjectCrossSpaceFieldBinding\x12'\n" +
 	"\x06typeId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x06typeId\x88\x01\x01\x12)\n" +
@@ -17058,8 +17058,8 @@ const file_business_workitem_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"relationId\x18\x03 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x03b\x02IdH\x02R\n" +
-	"relationId\x88\x01\x01\x12S\n" +
-	"\x0ecandidateScope\x18\x04 \x01(\v2+.aster.workitem.v1.CrossSpaceCandidateScopeR\x0ecandidateScope:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\t\n" +
+	"relationId\x88\x01\x01\x12\xd1\x01\n" +
+	"\x0ecandidateScope\x18\x04 \x01(\v2+.aster.workitem.v1.CrossSpaceCandidateScopeB|\xd2\xf3\x18x\x1avRestricts new links. On replacement, an omitted or empty candidateScope leaves the binding with no scope restrictions.R\x0ecandidateScope:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\t\n" +
 	"\a_typeIdB\n" +
 	"\n" +
 	"\b_fieldIdB\r\n" +
@@ -18248,12 +18248,12 @@ const file_business_workitem_v1_models_proto_rawDesc = "" +
 	"\x0fparentCommentId\x18\x03 \x01(\tBu\xd2\xf3\x18q\x1a^Omit to start a thread. To reply, supply the ID of a live top-level comment on this work item.b\x0fRecordCommentIdH\x01R\x0fparentCommentId\x88\x01\x01\x12\xd3\x01\n" +
 	"\afileIds\x18\x04 \x01(\v2'.aster.workitem.v1.RecordCommentFileIdsB\x8f\x01\xd2\xf3\x18\x8a\x01\x1a\x87\x01Claim the caller's unused, verified, unexpired uploads in this project in the supplied order. Omit or send an empty array for no files.R\afileIds:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\a\n" +
 	"\x05_bodyB\x12\n" +
-	"\x10_parentCommentId\"\xf5\x05\n" +
+	"\x10_parentCommentId\"\x83\x06\n" +
 	"\x18UpdateRecordCommentInput\x122\n" +
 	"\x04body\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15\b\x01b\x11RecordCommentBodyH\x00R\x04body\x88\x01\x01\x121\n" +
 	"\brevision\x18\x02 \x01(\x03B\x10\xd2\xf3\x18\f\b\x02b\bRevisionH\x01R\brevision\x88\x01\x01\x12\x93\x02\n" +
-	"\x10mentionMemberIds\x18\x03 \x01(\v20.aster.workitem.v1.RecordCommentMentionMemberIdsB\xb4\x01\xd2\xf3\x18\xaf\x01\x1a\xac\x01Omit to preserve the existing mentions. Supply an empty array to clear them. A supplied list replaces the existing mentions and uses the same eligibility rules as creation.R\x10mentionMemberIds\x12\x9d\x02\n" +
-	"\afileIds\x18\x04 \x01(\v2'.aster.workitem.v1.RecordCommentFileIdsB\xd9\x01\xd2\xf3\x18\xd4\x01\x1a\xd1\x01Omit to keep the files. An array replaces them in order, and an empty array removes them all. Retained files can change position without a new claim. New uploads must meet the same requirements as on creation.R\afileIds:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\a\n" +
+	"\x10mentionMemberIds\x18\x03 \x01(\v20.aster.workitem.v1.RecordCommentMentionMemberIdsB\xb4\x01\xd2\xf3\x18\xaf\x01\x1a\xac\x01Omit to preserve the existing mentions. Supply an empty array to clear them. A supplied list replaces the existing mentions and uses the same eligibility rules as creation.R\x10mentionMemberIds\x12\xab\x02\n" +
+	"\afileIds\x18\x04 \x01(\v2'.aster.workitem.v1.RecordCommentFileIdsB\xe7\x01\xd2\xf3\x18\xe2\x01\x1a\xdf\x01If omitted, the files stay unchanged. An array replaces them in order, and an empty array removes them all. Retained files can change position without a new claim. New uploads must meet the same requirements as on creation.R\afileIds:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\a\n" +
 	"\x05_bodyB\v\n" +
 	"\t_revision\"\xf0\x01\n" +
 	"\x0eRecordFollower\x12+\n" +

@@ -2021,10 +2021,9 @@ func (x *ProjectViewMetricResult) GetSnapshot() *v1.MetricChartSnapshotSummary {
 
 type PanoramaMetricBucket struct {
 	state         protoimpl.MessageState                                 `protogen:"open.v1"`
-	Key           *string                                                `protobuf:"bytes,1,opt,name=key,proto3,oneof" json:"key,omitempty"`
-	Keys          []*PanoramaMetricBucket_KeysItemValue                  `protobuf:"bytes,2,rep,name=keys,proto3" json:"keys,omitempty"`
-	RowCount      *int64                                                 `protobuf:"varint,3,opt,name=rowCount,proto3,oneof" json:"rowCount,omitempty"`
-	Values        map[string]*PanoramaMetricBucket_ValuesEntryValueValue `protobuf:"bytes,4,rep,name=values,proto3" json:"values,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Keys          []*PanoramaMetricBucket_KeysItemValue                  `protobuf:"bytes,1,rep,name=keys,proto3" json:"keys,omitempty"`
+	RowCount      *int64                                                 `protobuf:"varint,2,opt,name=rowCount,proto3,oneof" json:"rowCount,omitempty"`
+	Values        map[string]*PanoramaMetricBucket_ValuesEntryValueValue `protobuf:"bytes,3,rep,name=values,proto3" json:"values,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2057,13 +2056,6 @@ func (x *PanoramaMetricBucket) ProtoReflect() protoreflect.Message {
 // Deprecated: Use PanoramaMetricBucket.ProtoReflect.Descriptor instead.
 func (*PanoramaMetricBucket) Descriptor() ([]byte, []int) {
 	return file_common_insights_v1_models_proto_rawDescGZIP(), []int{16}
-}
-
-func (x *PanoramaMetricBucket) GetKey() string {
-	if x != nil && x.Key != nil {
-		return *x.Key
-	}
-	return ""
 }
 
 func (x *PanoramaMetricBucket) GetKeys() []*PanoramaMetricBucket_KeysItemValue {
@@ -6125,32 +6117,31 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\v_statusNameB\x11\n" +
 	"\x0f_statusCategoryB\x0e\n" +
 	"\f_statusColorB\r\n" +
-	"\v_groupValue\"\xe8\x06\n" +
+	"\v_groupValue\"\xee\x06\n" +
 	"\x14PanoramaMetricResult\x12E\n" +
 	"\fviewRevision\x18\x01 \x01(\tB\x1c\xd2\xf3\x18\x18\b\x01b\x14PanoramaReadRevisionH\x00R\fviewRevision\x88\x01\x01\x12e\n" +
 	"\rchartRevision\x18\x02 \x01(\x03B:\xd2\xf3\x186\x1a*Present when running a saved metric chart.b\bRevisionH\x01R\rchartRevision\x88\x01\x01\x12\xc9\x01\n" +
-	"\x12permissionFiltered\x18\x03 \x01(\bB\x93\x01\xd2\xf3\x18\x8e\x01\x1a\x8b\x01True for public snapshots. Live responses report limited row access in the caller-visible source set or an application querying a panorama.H\x02R\x12permissionFiltered\x88\x01\x01\x12\x9c\x01\n" +
-	"\abuckets\x18\x04 \x03(\v2'.aster.insights.v1.PanoramaMetricBucketBY\xd2\xf3\x18U\b\x02\x1a?A query without a dimension returns one bucket with a null key.\"\x10{\"maxItems\":200}R\abuckets\x12\x8b\x01\n" +
+	"\x12permissionFiltered\x18\x03 \x01(\bB\x93\x01\xd2\xf3\x18\x8e\x01\x1a\x8b\x01True for public snapshots. Live responses report limited row access in the caller-visible source set or an application querying a panorama.H\x02R\x12permissionFiltered\x88\x01\x01\x12\xa2\x01\n" +
+	"\abuckets\x18\x04 \x03(\v2'.aster.insights.v1.PanoramaMetricBucketB_\xd2\xf3\x18[\b\x02\x1aEAn ungrouped query returns one total bucket with an empty keys array.\"\x10{\"maxItems\":200}R\abuckets\x12\x8b\x01\n" +
 	"\x05pivot\x18\x05 \x01(\v2).aster.insights.v1.MetricChartPivotResultBJ\xd2\xf3\x18F\x1aDPresent for saved pivot charts alongside the original query buckets.R\x05pivot\x12G\n" +
 	"\bsnapshot\x18\x06 \x01(\v2+.aster.common.v1.MetricChartSnapshotSummaryR\bsnapshot:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x0f\n" +
 	"\r_viewRevisionB\x10\n" +
 	"\x0e_chartRevisionB\x15\n" +
-	"\x13_permissionFiltered\"\xf2\x06\n" +
+	"\x13_permissionFiltered\"\xf8\x06\n" +
 	"\x17ProjectViewMetricResult\x12H\n" +
 	"\fviewRevision\x18\x01 \x01(\tB\x1f\xd2\xf3\x18\x1b\b\x01b\x17ProjectViewReadRevisionH\x00R\fviewRevision\x88\x01\x01\x12e\n" +
 	"\rchartRevision\x18\x02 \x01(\x03B:\xd2\xf3\x186\x1a*Present when running a saved metric chart.b\bRevisionH\x01R\rchartRevision\x88\x01\x01\x12\xcd\x01\n" +
-	"\x12permissionFiltered\x18\x03 \x01(\bB\x97\x01\xd2\xf3\x18\x92\x01\x1a\x8f\x01True for public snapshots. Live responses report limited row access in the caller-visible source set or an application querying a project view.H\x02R\x12permissionFiltered\x88\x01\x01\x12\x9c\x01\n" +
-	"\abuckets\x18\x04 \x03(\v2'.aster.insights.v1.PanoramaMetricBucketBY\xd2\xf3\x18U\b\x02\x1a?A query without a dimension returns one bucket with a null key.\"\x10{\"maxItems\":200}R\abuckets\x12\x8b\x01\n" +
+	"\x12permissionFiltered\x18\x03 \x01(\bB\x97\x01\xd2\xf3\x18\x92\x01\x1a\x8f\x01True for public snapshots. Live responses report limited row access in the caller-visible source set or an application querying a project view.H\x02R\x12permissionFiltered\x88\x01\x01\x12\xa2\x01\n" +
+	"\abuckets\x18\x04 \x03(\v2'.aster.insights.v1.PanoramaMetricBucketB_\xd2\xf3\x18[\b\x02\x1aEAn ungrouped query returns one total bucket with an empty keys array.\"\x10{\"maxItems\":200}R\abuckets\x12\x8b\x01\n" +
 	"\x05pivot\x18\x05 \x01(\v2).aster.insights.v1.MetricChartPivotResultBJ\xd2\xf3\x18F\x1aDPresent for saved pivot charts alongside the original query buckets.R\x05pivot\x12G\n" +
 	"\bsnapshot\x18\x06 \x01(\v2+.aster.common.v1.MetricChartSnapshotSummaryR\bsnapshot:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x0f\n" +
 	"\r_viewRevisionB\x10\n" +
 	"\x0e_chartRevisionB\x15\n" +
-	"\x13_permissionFiltered\"\xc8\v\n" +
-	"\x14PanoramaMetricBucket\x12\xe9\x01\n" +
-	"\x03key\x18\x01 \x01(\tB\xd1\x01\xd2\xf3\x18\xcc\x01\b\x01\x10\x01\x1a\xb1\x01Project ID or mapped column group key for the single-dimension form. A grand total or an empty mapped value has a null key. Null is also returned with the dimensions array form.\"\x12{\"maxLength\":4096}H\x00R\x03key\x88\x01\x01\x12\xe3\x01\n" +
-	"\x04keys\x18\x02 \x03(\v25.aster.insights.v1.PanoramaMetricBucket.KeysItemValueB\x97\x01\xd2\xf3\x18\x92\x01\x1asReturned only for the dimensions array form. Values match the dimension order, with null for an empty mapped value.\"\x1b{\"minItems\":1,\"maxItems\":4}R\x04keys\x12\xb0\x01\n" +
-	"\browCount\x18\x03 \x01(\x03B\x8e\x01\xd2\xf3\x18\x89\x01\b\x02\x1aeNumber of readable objects matching the common query and grouping before any measure-specific filter.\"\x1e{\"format\":\"int64\",\"minimum\":0}H\x01R\browCount\x88\x01\x01\x12\xf4\x02\n" +
-	"\x06values\x18\x04 \x03(\v23.aster.insights.v1.PanoramaMetricBucket.ValuesEntryB\xa6\x02\xd2\xf3\x18\xa1\x02\b\x03\x1a\xd4\x01Results keyed by measure ID. Counts and other numeric values are decimal text up to 4096 bytes. A numeric aggregate with no readable numeric values, a formula with a null operand, or division by zero yields null.\"F{\"maxProperties\":8,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}R\x06values\x1aX\n" +
+	"\x13_permissionFiltered\"\xcc\t\n" +
+	"\x14PanoramaMetricBucket\x12\xdf\x01\n" +
+	"\x04keys\x18\x01 \x03(\v25.aster.insights.v1.PanoramaMetricBucket.KeysItemValueB\x93\x01\xd2\xf3\x18\x8e\x01\b\x01\x1azOne entry per query dimension, in order. A missing grouping value has a null entry. An ungrouped total has an empty array.\"\x0e{\"maxItems\":4}R\x04keys\x12\xb0\x01\n" +
+	"\browCount\x18\x02 \x01(\x03B\x8e\x01\xd2\xf3\x18\x89\x01\b\x02\x1aeNumber of readable objects matching the common query and grouping before any measure-specific filter.\"\x1e{\"format\":\"int64\",\"minimum\":0}H\x00R\browCount\x88\x01\x01\x12\xf4\x02\n" +
+	"\x06values\x18\x03 \x03(\v23.aster.insights.v1.PanoramaMetricBucket.ValuesEntryB\xa6\x02\xd2\xf3\x18\xa1\x02\b\x03\x1a\xd4\x01Results keyed by measure ID. Counts and other numeric values are decimal text up to 4096 bytes. A numeric aggregate with no readable numeric values, a formula with a null operand, or division by zero yields null.\"F{\"maxProperties\":8,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}R\x06values\x1aX\n" +
 	"\rKeysItemValue\x125\n" +
 	"\x05value\x18\x01 \x01(\tB\x1a\xd2\xf3\x18\x16\x10\x01\"\x12{\"maxLength\":4096}H\x00R\x05value\x88\x01\x01:\x06\xca\xf3\x18\x02\x10\x01B\b\n" +
 	"\x06_value\x1a`\n" +
@@ -6159,12 +6150,11 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\x06_value\x1ax\n" +
 	"\vValuesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12S\n" +
-	"\x05value\x18\x02 \x01(\v2=.aster.insights.v1.PanoramaMetricBucket.ValuesEntryValueValueR\x05value:\x028\x01:i\xca\xf3\x18e\b\x01*a{\"additionalProperties\":false,\"dependentSchemas\":{\"keys\":{\"properties\":{\"key\":{\"type\":\"null\"}}}}}B\x06\n" +
-	"\x04_keyB\v\n" +
-	"\t_rowCount\"\x85\b\n" +
+	"\x05value\x18\x02 \x01(\v2=.aster.insights.v1.PanoramaMetricBucket.ValuesEntryValueValueR\x05value:\x028\x01:e\xca\xf3\x18a\b\x01*]{\"additionalProperties\":false,\"examples\":[{\"keys\":[],\"rowCount\":12,\"values\":{\"items\":\"12\"}}]}B\v\n" +
+	"\t_rowCount\"\xe3\a\n" +
 	"\x1cPanoramaMetricDrilldownInput\x12?\n" +
-	"\x05query\x18\x01 \x01(\v2).aster.common.v1.PanoramaMetricQueryInputR\x05query\x12\xd1\x02\n" +
-	"\x04keys\x18\x02 \x03(\v2=.aster.insights.v1.PanoramaMetricDrilldownInput.KeysItemValueB\xfd\x01\xd2\xf3\x18\xf8\x01\b\x01\x1a\xe3\x01Full ordered bucket keys from the aggregate. Wrap a single key in an array, including a null key for an empty mapped value. Supply an empty array for an ungrouped grand total. Text keys are nonempty and at most 4096 bytes each.\"\x0e{\"maxItems\":4}R\x04keys\x12-\n" +
+	"\x05query\x18\x01 \x01(\v2).aster.common.v1.PanoramaMetricQueryInputR\x05query\x12\xaf\x02\n" +
+	"\x04keys\x18\x02 \x03(\v2=.aster.insights.v1.PanoramaMetricDrilldownInput.KeysItemValueB\xdb\x01\xd2\xf3\x18\xd6\x01\b\x01\x1a\xc1\x01Copy the keys array from the selected aggregate bucket, including null entries for missing values. Use an empty array for an ungrouped total. Text keys are nonempty and at most 4096 bytes each.\"\x0e{\"maxItems\":4}R\x04keys\x12-\n" +
 	"\tmeasureId\x18\x03 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x02b\x02IdH\x00R\tmeasureId\x88\x01\x01\x12E\n" +
 	"\fviewRevision\x18\x04 \x01(\tB\x1c\xd2\xf3\x18\x18\b\x03b\x14PanoramaReadRevisionH\x01R\fviewRevision\x88\x01\x01\x129\n" +
@@ -6180,10 +6170,10 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\r_viewRevisionB\x10\n" +
 	"\x0e_chartRevisionB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_cursor\"\x8e\b\n" +
+	"\a_cursor\"\xec\a\n" +
 	"\x1fProjectViewMetricDrilldownInput\x12?\n" +
-	"\x05query\x18\x01 \x01(\v2).aster.common.v1.PanoramaMetricQueryInputR\x05query\x12\xd4\x02\n" +
-	"\x04keys\x18\x02 \x03(\v2@.aster.insights.v1.ProjectViewMetricDrilldownInput.KeysItemValueB\xfd\x01\xd2\xf3\x18\xf8\x01\b\x01\x1a\xe3\x01Full ordered bucket keys from the aggregate. Wrap a single key in an array, including a null key for an empty mapped value. Supply an empty array for an ungrouped grand total. Text keys are nonempty and at most 4096 bytes each.\"\x0e{\"maxItems\":4}R\x04keys\x12-\n" +
+	"\x05query\x18\x01 \x01(\v2).aster.common.v1.PanoramaMetricQueryInputR\x05query\x12\xb2\x02\n" +
+	"\x04keys\x18\x02 \x03(\v2@.aster.insights.v1.ProjectViewMetricDrilldownInput.KeysItemValueB\xdb\x01\xd2\xf3\x18\xd6\x01\b\x01\x1a\xc1\x01Copy the keys array from the selected aggregate bucket, including null entries for missing values. Use an empty array for an ungrouped total. Text keys are nonempty and at most 4096 bytes each.\"\x0e{\"maxItems\":4}R\x04keys\x12-\n" +
 	"\tmeasureId\x18\x03 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x02b\x02IdH\x00R\tmeasureId\x88\x01\x01\x12H\n" +
 	"\fviewRevision\x18\x04 \x01(\tB\x1f\xd2\xf3\x18\x1b\b\x03b\x17ProjectViewReadRevisionH\x01R\fviewRevision\x88\x01\x01\x129\n" +
@@ -6352,15 +6342,15 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"ValueEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12,\n" +
-	"\x05value\x18\x02 \x01(\v2\x16.google.protobuf.ValueR\x05value:\x028\x01:\xa4\x01\xca\xf3\x18\x9f\x01\b\x01\x10\x01\"\x98\x01Opaque chart placement and size settings. The server stores the JSON object without interpreting its properties. The encoded layout is limited to 8 KiB.\"\x83\b\n" +
+	"\x05value\x18\x02 \x01(\v2\x16.google.protobuf.ValueR\x05value:\x028\x01:\xa4\x01\xca\xf3\x18\x9f\x01\b\x01\x10\x01\"\x98\x01Opaque chart placement and size settings. The server stores the JSON object without interpreting its properties. The encoded layout is limited to 8 KiB.\"\xe0\b\n" +
 	"\x10MetricBoardChart\x122\n" +
 	"\x02id\x18\x01 \x01(\tB\x1d\xd2\xf3\x18\x19\b\x01b\x15MetricChartIdentifierH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\x04name\x18\x02 \x01(\tB\x06\xd2\xf3\x18\x02\b\x02H\x01R\x04name\x88\x01\x01\x12L\n" +
 	"\x05owner\x18\x03 \x01(\v2..aster.insights.v1.MetricBoardChart.OwnerValueB\x06\xd2\xf3\x18\x02\b\x03R\x05owner\x121\n" +
 	"\brevision\x18\x04 \x01(\x03B\x10\xd2\xf3\x18\f\b\x04b\bRevisionH\x02R\brevision\x88\x01\x01\x12)\n" +
 	"\tavailable\x18\x05 \x01(\bB\x06\xd2\xf3\x18\x02\b\x05H\x03R\tavailable\x88\x01\x01\x12A\n" +
-	"\x06source\x18\x06 \x01(\v2).aster.insights.v1.MetricBoardChartSourceR\x06source\x12?\n" +
-	"\x05query\x18\a \x01(\v2).aster.common.v1.PanoramaMetricQueryInputR\x05query\x12=\n" +
+	"\x06source\x18\x06 \x01(\v2).aster.insights.v1.MetricBoardChartSourceR\x06source\x12\x9b\x01\n" +
+	"\x05query\x18\a \x01(\v2).aster.common.v1.PanoramaMetricQueryInputBZ\xd2\xf3\x18V\x1a;When visible, the saved query includes its resolved object.\"\x17{\"required\":[\"object\"]}R\x05query\x12=\n" +
 	"\adisplay\x18\b \x01(\v2#.aster.common.v1.MetricChartDisplayR\adisplay\x12A\n" +
 	"\x06layout\x18\t \x01(\v2).aster.insights.v1.MetricBoardChartLayoutR\x06layout\x12N\n" +
 	"\n" +
@@ -6485,7 +6475,7 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\x05_kindB\x05\n" +
 	"\x03_idB\f\n" +
 	"\n" +
-	"_projectId\"\xeb\a\n" +
+	"_projectId\"\x93\b\n" +
 	"\vMetricChart\x122\n" +
 	"\x02id\x18\x01 \x01(\tB\x1d\xd2\xf3\x18\x19\b\x01b\x15MetricChartIdentifierH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\x04name\x18\x02 \x01(\tB\x06\xd2\xf3\x18\x02\b\x02H\x01R\x04name\x88\x01\x01\x12A\n" +
@@ -6494,8 +6484,8 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\tavailable\x18\x05 \x01(\bBW\xd2\xf3\x18S\b\x05\x1aOThe saved query can run under the caller's current view and source permissions.H\x03R\tavailable\x88\x01\x01\x12N\n" +
 	"\n" +
 	"updateMode\x18\x06 \x01(\v2&.aster.common.v1.MetricChartUpdateModeB\x06\xd2\xf3\x18\x02\b\x06R\n" +
-	"updateMode\x12\xcc\x01\n" +
-	"\x05query\x18\a \x01(\v2).aster.common.v1.PanoramaMetricQueryInputB\x8a\x01\xd2\xf3\x18\x85\x01\x1a\x82\x01The saved query is included only for callers who can edit the owner view and currently access the configured criteria and metrics.R\x05query\x12\x98\x01\n" +
+	"updateMode\x12\xf4\x01\n" +
+	"\x05query\x18\a \x01(\v2).aster.common.v1.PanoramaMetricQueryInputB\xb2\x01\xd2\xf3\x18\xad\x01\x1a\x91\x01The saved query includes its resolved object. Only callers who can edit the owner view and access the configured criteria and metrics can see it.\"\x17{\"required\":[\"object\"]}R\x05query\x12\x98\x01\n" +
 	"\adisplay\x18\b \x01(\v2#.aster.common.v1.MetricChartDisplayBY\xd2\xf3\x18U\x1aSIncluded when the chart is available, including for readers without editing access.R\adisplay:\xaf\x01\xca\xf3\x18\xaa\x01\b\x01*\xa5\x01{\"additionalProperties\":false,\"if\":{\"properties\":{\"available\":{\"const\":true}}},\"then\":{\"required\":[\"display\"]},\"else\":{\"properties\":{\"query\":false,\"display\":false}}}B\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\v\n" +

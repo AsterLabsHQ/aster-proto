@@ -654,14 +654,14 @@ const file_business_identity_v1_applications_proto_rawDesc = "" +
 	"\x0einstallationId\x18\x01 \x01(\tB\x1e\xd2\xf3\x18\x1a:\x14\x12\x0eInstallationId\x18\x01 \x01b\x02IdH\x00R\x0einstallationId\x88\x01\x01B\x11\n" +
 	"\x0f_installationId\"m\n" +
 	"!ListApplicationProjectGrantsReply\x12H\n" +
-	"\x05items\x18\x01 \x03(\v2*.aster.identity.v1.ApplicationProjectGrantB\x06\xd2\xf3\x18\x02\b\x01R\x05items\"\xe9\x05\n" +
+	"\x05items\x18\x01 \x03(\v2*.aster.identity.v1.ApplicationProjectGrantB\x06\xd2\xf3\x18\x02\b\x01R\x05items\"\xaa\x06\n" +
 	"!SetApplicationProjectGrantRequest\x12K\n" +
 	"\x0einstallationId\x18\x01 \x01(\tB\x1e\xd2\xf3\x18\x1a:\x14\x12\x0eInstallationId\x18\x01 \x01b\x02IdH\x00R\x0einstallationId\x88\x01\x01\x12<\n" +
 	"\tprojectId\x18\x02 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x01R\tprojectId\x88\x01\x01\x12R\n" +
-	"\x04body\x18\x03 \x01(\v2>.aster.identity.v1.SetApplicationProjectGrantRequest.BodyValueR\x04body\x1a\xc3\x03\n" +
+	"\x04body\x18\x03 \x01(\v2>.aster.identity.v1.SetApplicationProjectGrantRequest.BodyValueR\x04body\x1a\x84\x04\n" +
 	"\tBodyValue\x12E\n" +
-	"\x04role\x18\x01 \x01(\v2).aster.identity.v1.ApplicationProjectRoleB\x06\xd2\xf3\x18\x02\b\x01R\x04role\x12\xa6\x01\n" +
-	"\x10automationAssign\x18\x02 \x01(\bBu\xd2\xf3\x18q\x1a\\Allow set_assignees in project automation rules. Only an editor can receive this permission.\"\x11{\"default\":false}H\x00R\x10automationAssign\x88\x01\x01:\xb0\x01\xca\xf3\x18\xab\x01*\xa8\x01{\"additionalProperties\":false,\"if\":{\"required\":[\"automationAssign\"],\"properties\":{\"automationAssign\":{\"const\":true}}},\"then\":{\"properties\":{\"role\":{\"const\":\"editor\"}}}}B\x13\n" +
+	"\x04role\x18\x01 \x01(\v2).aster.identity.v1.ApplicationProjectRoleB\x06\xd2\xf3\x18\x02\b\x01R\x04role\x12\xe7\x01\n" +
+	"\x10automationAssign\x18\x02 \x01(\bB\xb5\x01\xd2\xf3\x18\xb0\x01\x1a\x9a\x01Allow set_assignees in project automation rules. Only an editor can receive this permission. Omitting it sets it to false, including on an existing grant.\"\x11{\"default\":false}H\x00R\x10automationAssign\x88\x01\x01:\xb0\x01\xca\xf3\x18\xab\x01*\xa8\x01{\"additionalProperties\":false,\"if\":{\"required\":[\"automationAssign\"],\"properties\":{\"automationAssign\":{\"const\":true}}},\"then\":{\"properties\":{\"role\":{\"const\":\"editor\"}}}}B\x13\n" +
 	"\x11_automationAssignB\x11\n" +
 	"\x0f_installationIdB\f\n" +
 	"\n" +

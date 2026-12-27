@@ -13389,16 +13389,16 @@ const file_common_workitem_v1_models_proto_rawDesc = "" +
 	"\a_viewIdB\v\n" +
 	"\t_sourceIdB\x11\n" +
 	"\x0f_expectedFormIdB\x19\n" +
-	"\x17_expectedAnchorRevision\"\xab\x15\n" +
+	"\x17_expectedAnchorRevision\"\xc3\x15\n" +
 	"\fUpdateRecord\x12\xa9\x01\n" +
 	"\x16expectedConfigRevision\x18\x01 \x01(\x03Bl\xd2\xf3\x18h\x1a\\Optional configuration revision from the detail form to check before updating the work item.b\bRevisionH\x00R\x16expectedConfigRevision\x88\x01\x01\x129\n" +
 	"\brevision\x18\x02 \x01(\tB\x18\xd2\xf3\x18\x14\b\x01b\x10WorkItemRevisionH\x01R\brevision\x88\x01\x01\x12\xfd\x01\n" +
-	"\x0ebusinessLineId\x18\x03 \x01(\v23.aster.workitem.v1.UpdateRecord.BusinessLineIdValueB\x9f\x01\xd2\xf3\x18\x9a\x01\x1a\x97\x01Assign an effectively active business line from the project's space. An empty string clears the assignment. Omission preserves the existing assignment.R\x0ebusinessLineId\x125\n" +
+	"\x0ebusinessLineId\x18\x03 \x01(\v23.aster.workitem.v1.UpdateRecord.BusinessLineIdValueB\x9f\x01\xd2\xf3\x18\x9a\x01\x1a\x97\x01Assign an effectively active business line from the project's space. An empty string clears the assignment. If omitted, the assignment stays unchanged.R\x0ebusinessLineId\x125\n" +
 	"\x06status\x18\x04 \x01(\v2\x1d.aster.common.v1.RecordStatusR\x06status\x12\xb2\x01\n" +
 	"\x0froleAssignments\x18\x05 \x01(\v2&.aster.common.v1.RecordRoleAssignmentsB`\xd2\xf3\x18\\\x1aZFull replacement, performed by a project administrator. An empty object clears all grants.R\x0froleAssignments\x12\xc9\x02\n" +
 	"\x17roleAppearanceOverrides\x18\x06 \x01(\v2(.aster.common.v1.RoleAppearanceOverridesB\xe4\x01\xd2\xf3\x18\xdf\x01\x1a\xc7\x01Set appearance for the listed roles on an active work item. Omitted roles retain their current state. Requires a member identity, ordinary edit permission and a pinned role policy allowing overrides.\"\x13{\"minProperties\":1}R\x17roleAppearanceOverrides\x12\xf2\x01\n" +
-	"\x10transitionValues\x18\a \x03(\v25.aster.workitem.v1.UpdateRecord.TransitionValuesEntryB\x8e\x01\xd2\xf3\x18\x89\x01\x1aQValues required by the pinned transition form. Keys identify fields on that form.\"4{\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}R\x10transitionValues\x12\x7f\n" +
-	"\bschedule\x18\b \x01(\v2\x19.aster.common.v1.ScheduleBH\xd2\xf3\x18D\x1aBReplaces the schedule. Omit to keep it. An empty object clears it.R\bschedule\x12@\n" +
+	"\x10transitionValues\x18\a \x03(\v25.aster.workitem.v1.UpdateRecord.TransitionValuesEntryB\x8e\x01\xd2\xf3\x18\x89\x01\x1aQValues required by the pinned transition form. Keys identify fields on that form.\"4{\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}R\x10transitionValues\x12\x96\x01\n" +
+	"\bschedule\x18\b \x01(\v2\x19.aster.common.v1.ScheduleB_\xd2\xf3\x18[\x1aYAn omitted schedule stays unchanged. An empty object clears it. Other objects replace it.R\bschedule\x12@\n" +
 	"\x05title\x18\t \x01(\tB%\xd2\xf3\x18!\"\x1f{\"minLength\":1,\"maxLength\":200}H\x02R\x05title\x88\x01\x01\x12\xbc\x01\n" +
 	"\x06values\x18\n" +
 	" \x03(\v2+.aster.workitem.v1.UpdateRecord.ValuesEntryBw\xd2\xf3\x18s\x1aqField values keyed by stable field ID. Null clears an individual field. Omitted keys retain their current values.R\x06values\x12\x8a\x01\n" +

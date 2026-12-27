@@ -5222,9 +5222,9 @@ const file_business_planning_v1_models_proto_rawDesc = "" +
 	"\b_workingB\x12\n" +
 	"\x10_repeatEveryDaysB\f\n" +
 	"\n" +
-	"_untilDate\"\xd6\x01\n" +
+	"_untilDate\"\xb5\x01\n" +
 	"\x14StandardDailyMinutes\x12=\n" +
-	"\x05value\x18\x01 \x01(\x03B\"\xd2\xf3\x18\x1e\"\x1c{\"minimum\":1,\"maximum\":1440}H\x00R\x05value\x88\x01\x01:u\xca\xf3\x18q\b\x01\x10\x01\"kStandard minutes per working day. The fallback for an unconfigured tenant or older revision is 480 minutes.B\b\n" +
+	"\x05value\x18\x01 \x01(\x03B\"\xd2\xf3\x18\x1e\"\x1c{\"minimum\":1,\"maximum\":1440}H\x00R\x05value\x88\x01\x01:T\xca\xf3\x18P\b\x01\x10\x01\"JStandard minutes per working day. An unconfigured tenant uses 480 minutes.B\b\n" +
 	"\x06_value\"\xde\x01\n" +
 	"\x19DailyWorkTimeLimitMinutes\x12=\n" +
 	"\x05value\x18\x01 \x01(\x03B\"\xd2\xf3\x18\x1e\"\x1c{\"minimum\":1,\"maximum\":1440}H\x00R\x05value\x88\x01\x01:x\xca\xf3\x18t\b\x01\x10\x01\"nConfigured limit for total minutes per member and work date across all tenant projects. Omitted when uncapped.B\b\n" +
@@ -5264,12 +5264,12 @@ const file_business_planning_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"_updatedAt\"\x9a\x01\n" +
 	"\x1bReplaceHolidayCalendarInput\x12S\n" +
-	"\x04days\x18\x01 \x03(\v2%.aster.planning.v1.HolidayCalendarDayB\x18\xd2\xf3\x18\x14\b\x01\"\x10{\"maxItems\":366}R\x04days:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xc2\x05\n" +
+	"\x04days\x18\x01 \x03(\v2%.aster.planning.v1.HolidayCalendarDayB\x18\xd2\xf3\x18\x14\b\x01\"\x10{\"maxItems\":366}R\x04days:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xc4\x05\n" +
 	"\x1aTenantWorkCalendarSettings\x12=\n" +
-	"\brevision\x18\x01 \x01(\x03B\x1c\xd2\xf3\x18\x18\b\x01b\x14WorkCalendarRevisionH\x00R\brevision\x88\x01\x01\x12S\n" +
-	"\x14standardDailyMinutes\x18\x02 \x01(\x03B\x1a\xd2\xf3\x18\x16b\x14StandardDailyMinutesH\x01R\x14standardDailyMinutes\x88\x01\x01\x12x\n" +
+	"\brevision\x18\x01 \x01(\x03B\x1c\xd2\xf3\x18\x18\b\x01b\x14WorkCalendarRevisionH\x00R\brevision\x88\x01\x01\x12U\n" +
+	"\x14standardDailyMinutes\x18\x02 \x01(\x03B\x1c\xd2\xf3\x18\x18\b\x02b\x14StandardDailyMinutesH\x01R\x14standardDailyMinutes\x88\x01\x01\x12x\n" +
 	"\rholidayRegion\x18\x03 \x01(\tBM\xd2\xf3\x18I\x1aGOptional platform holiday region code (empty string clears the region).H\x02R\rholidayRegion\x88\x01\x01\x12\xac\x01\n" +
-	"\x0fworkingWeekdays\x18\x04 \x03(\x03B\x81\x01\xd2\xf3\x18}\b\x02\x1a.ISO weekdays, Monday as 1 through Sunday as 7.\".{\"minItems\":1,\"maxItems\":7,\"uniqueItems\":true}Z\x19{\"minimum\":1,\"maximum\":7}R\x0fworkingWeekdays\x12\xa6\x01\n" +
+	"\x0fworkingWeekdays\x18\x04 \x03(\x03B\x81\x01\xd2\xf3\x18}\b\x03\x1a.ISO weekdays, Monday as 1 through Sunday as 7.\".{\"minItems\":1,\"maxItems\":7,\"uniqueItems\":true}Z\x19{\"minimum\":1,\"maximum\":7}R\x0fworkingWeekdays\x12\xa6\x01\n" +
 	"\x05rules\x18\x05 \x03(\v2#.aster.planning.v1.WorkCalendarRuleBk\xd2\xf3\x18g\x1aSThe first rule matching a date overrides regional holidays and the weekly baseline.\"\x10{\"maxItems\":100}R\x05rules:\x06\xca\xf3\x18\x02\b\x01B\v\n" +
 	"\t_revisionB\x17\n" +
 	"\x15_standardDailyMinutesB\x10\n" +
@@ -5319,11 +5319,11 @@ const file_business_planning_v1_models_proto_rawDesc = "" +
 	"\x06active\x18\a \x01(\bH\x02R\x06active\x88\x01\x01:\xc4\x01\xca\xf3\x18\xbf\x01\b\x01*\xba\x01{\"additionalProperties\":false,\"anyOf\":[{\"required\":[\"memberIds\"],\"properties\":{\"memberIds\":{\"minItems\":1}}},{\"required\":[\"departmentIds\"],\"properties\":{\"departmentIds\":{\"minItems\":1}}}]}B\a\n" +
 	"\x05_nameB\v\n" +
 	"\t_revisionB\t\n" +
-	"\a_active\"\xab\x03\n" +
+	"\a_active\"\x87\x03\n" +
 	"\x12TenantWorkCalendar\x12I\n" +
 	"\x04base\x18\x01 \x01(\v2-.aster.planning.v1.TenantWorkCalendarSettingsB\x06\xd2\xf3\x18\x020\x01R\x04base\x12b\n" +
 	"\x19dailyWorkTimeLimitMinutes\x18\x02 \x01(\x03B\x1f\xd2\xf3\x18\x1bb\x19DailyWorkTimeLimitMinutesH\x00R\x19dailyWorkTimeLimitMinutes\x88\x01\x01\x12m\n" +
-	"\acanEdit\x18\x03 \x01(\bBN\xd2\xf3\x18J\x1a5Whether the current member is a tenant administrator.\"\x11{\"readOnly\":true}H\x01R\acanEdit\x88\x01\x01:M\xca\xf3\x18I\b\x01\x18\x01*C{\"unevaluatedProperties\":false,\"required\":[\"standardDailyMinutes\"]}B\x1c\n" +
+	"\acanEdit\x18\x03 \x01(\bBN\xd2\xf3\x18J\x1a5Whether the current member is a tenant administrator.\"\x11{\"readOnly\":true}H\x01R\acanEdit\x88\x01\x01:)\xca\xf3\x18%\b\x01\x18\x01*\x1f{\"unevaluatedProperties\":false}B\x1c\n" +
 	"\x1a_dailyWorkTimeLimitMinutesB\n" +
 	"\n" +
 	"\b_canEdit\"\xf2\x02\n" +

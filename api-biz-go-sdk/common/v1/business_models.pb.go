@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/common/v1/models.proto sha256: c86d2ea218889018408545fbfa68484167f9855206e85e5a14cf5da6d6745fad
+// business/common/v1/models.proto sha256: 9268eeabeb057cc397b9dde3f63f8ffeb47bd1e26830b62e039ed6a4e51b72e7
 // source: api-biz-go-sdk/common/v1/business_models.proto
 
 package commonv1
@@ -221,7 +221,6 @@ var ProjectWorkflowNode_CompletionKind_value = v1.ProjectWorkflowNode_Completion
 type ProjectWorkflowNode_AssigneeModeKind = v1.ProjectWorkflowNode_AssigneeModeKind
 
 const ProjectWorkflowNode_ASSIGNEE_MODE_UNSPECIFIED = v1.ProjectWorkflowNode_ASSIGNEE_MODE_UNSPECIFIED
-const ProjectWorkflowNode_ASSIGNEE_MODE_EMPTY = v1.ProjectWorkflowNode_ASSIGNEE_MODE_EMPTY
 const ProjectWorkflowNode_ASSIGNEE_MODE_ROLE_LINKED = v1.ProjectWorkflowNode_ASSIGNEE_MODE_ROLE_LINKED
 const ProjectWorkflowNode_ASSIGNEE_MODE_DIRECT = v1.ProjectWorkflowNode_ASSIGNEE_MODE_DIRECT
 const ProjectWorkflowNode_ASSIGNEE_MODE_ROLE_SCOPE = v1.ProjectWorkflowNode_ASSIGNEE_MODE_ROLE_SCOPE

@@ -24980,11 +24980,11 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\x1cSpaceAccessApproverMemberIds\x12S\n" +
 	"\x05value\x18\x01 \x03(\v2\x13.aster.common.v1.IdB(\xd2\xf3\x18$\"\"{\"maxItems\":50,\"uniqueItems\":true}R\x05value:\b\xca\xf3\x18\x04\b\x01\x10\x01\"\xf7\x01\n" +
 	"\x11SpaceAccessPolicy\x12G\n" +
-	"\brevision\x18\x01 \x01(\x03B&\xd2\xf3\x18\"\b\x01\"\x1e{\"format\":\"int64\",\"minimum\":0}H\x00R\brevision\x88\x01\x01\x12d\n" +
+	"\brevision\x18\x01 \x01(\x03B&\xd2\xf3\x18\"\b\x01\"\x1e{\"format\":\"int64\",\"minimum\":1}H\x00R\brevision\x88\x01\x01\x12d\n" +
 	"\x11approverMemberIds\x18\x02 \x01(\v2..aster.project.v1.SpaceAccessApproverMemberIdsB\x06\xd2\xf3\x18\x02\b\x02R\x11approverMemberIds:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
 	"\t_revision\"\x96\x02\n" +
 	"\x18ReplaceSpaceAccessPolicy\x12W\n" +
-	"\x10expectedRevision\x18\x01 \x01(\x03B&\xd2\xf3\x18\"\b\x01\"\x1e{\"format\":\"int64\",\"minimum\":0}H\x00R\x10expectedRevision\x88\x01\x01\x12d\n" +
+	"\x10expectedRevision\x18\x01 \x01(\x03B&\xd2\xf3\x18\"\b\x01\"\x1e{\"format\":\"int64\",\"minimum\":1}H\x00R\x10expectedRevision\x88\x01\x01\x12d\n" +
 	"\x11approverMemberIds\x18\x02 \x01(\v2..aster.project.v1.SpaceAccessApproverMemberIdsB\x06\xd2\xf3\x18\x02\b\x02R\x11approverMemberIds:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x13\n" +
 	"\x11_expectedRevision\"\xae\x02\n" +
 	"\x18SpaceAccessRequestStatus\x12O\n" +
@@ -25253,11 +25253,11 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"_projectIdB\a\n" +
 	"\x05_nameB\x18\n" +
-	"\x16_accessRequestsEnabled\"\x9e\x03\n" +
+	"\x16_accessRequestsEnabled\"\xef\x03\n" +
 	"\x15UpdateProjectSettings\x12@\n" +
 	"\x04name\x18\x01 \x01(\tB'\xd2\xf3\x18#\b\x01\"\x1f{\"minLength\":1,\"maxLength\":120}H\x00R\x04name\x88\x01\x01\x12t\n" +
-	"\fexpectedName\x18\x02 \x01(\tBK\xd2\xf3\x18G\b\x02\x1a\"The name that the caller has read.\"\x1f{\"minLength\":1,\"maxLength\":120}H\x01R\fexpectedName\x88\x01\x01\x12q\n" +
-	"\x15accessRequestsEnabled\x18\x03 \x01(\bB6\xd2\xf3\x182\x1a0Omit to keep the current access request setting.H\x02R\x15accessRequestsEnabled\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\a\n" +
+	"\fexpectedName\x18\x02 \x01(\tBK\xd2\xf3\x18G\b\x02\x1a\"The name that the caller has read.\"\x1f{\"minLength\":1,\"maxLength\":120}H\x01R\fexpectedName\x88\x01\x01\x12\xc1\x01\n" +
+	"\x15accessRequestsEnabled\x18\x03 \x01(\bB\x85\x01\xd2\xf3\x18\x80\x01\b\x03\x1a|Whether eligible home-space members can submit new project access requests. Disabling requests leaves pending requests open.H\x02R\x15accessRequestsEnabled\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\a\n" +
 	"\x05_nameB\x0f\n" +
 	"\r_expectedNameB\x18\n" +
 	"\x16_accessRequestsEnabled\"\xb4\x05\n" +
@@ -25351,15 +25351,15 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\x10KIND_CROSS_SPACE\x10\x03\x1a\x0f\xda\xf3\x18\vcross_space:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\a\n" +
 	"\x05_kindB\v\n" +
 	"\t_memberIdB\a\n" +
-	"\x05_name\"\xab\x03\n" +
+	"\x05_name\"\x93\x03\n" +
 	"\x12SpaceAuditResource\x12#\n" +
 	"\x04type\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x04type\x88\x01\x01\x12\x1f\n" +
 	"\x02id\x18\x02 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x02b\x02IdH\x01R\x02id\x88\x01\x01\x12/\n" +
 	"\brevision\x18\x03 \x01(\x03B\x0e\xd2\xf3\x18\n" +
-	"b\bRevisionH\x02R\brevision\x88\x01\x01\x12\xcf\x01\n" +
-	"\x04name\x18\x04 \x01(\tB\xb5\x01\xd2\xf3\x18\xb0\x01\x1a\xad\x01The name when the event happened. For space_member and space_access_request the name of the member or applicant. Missing for older events and for settings that have no name.H\x03R\x04name\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\a\n" +
+	"b\bRevisionH\x02R\brevision\x88\x01\x01\x12\xb7\x01\n" +
+	"\x04name\x18\x04 \x01(\tB\x9d\x01\xd2\xf3\x18\x98\x01\x1a\x95\x01The name when the event happened. For space_member and space_access_request the name of the member or applicant. Omitted for settings without a name.H\x03R\x04name\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\a\n" +
 	"\x05_typeB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_revisionB\a\n" +
@@ -25382,12 +25382,12 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"nextCursor\x18\x02 \x01(\tB%\xd2\xf3\x18!\"\x1f{\"minLength\":1,\"maxLength\":512}H\x00R\n" +
 	"nextCursor\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\r\n" +
-	"\v_nextCursor\"\x93\v\n" +
+	"\v_nextCursor\"\x97\v\n" +
 	"\x10SpaceAuditDetail\x12S\n" +
 	"\x0fspaceAuditEntry\x18\x01 \x01(\v2!.aster.project.v1.SpaceAuditEntryB\x06\xd2\xf3\x18\x02(\x01R\x0fspaceAuditEntry\x12Q\n" +
-	"\afields2\x18\x02 \x01(\v2/.aster.project.v1.SpaceAuditDetail.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1a\xab\t\n" +
-	"\fFields2Value\x12\xc6\b\n" +
-	"\adetails\x18\x01 \x03(\v2<.aster.project.v1.SpaceAuditDetail.Fields2Value.DetailsEntryB\xed\a\xd2\xf3\x18\xe8\a\b\x01\x1a\xc2\aApproved metadata varies by event. Older or unknown events may return an empty object. Settings changes list changedFields. The before and after snapshots can include revision and settings (spaceId, name, iconKey, baseTimeZone, showLateNodes), user group fields (id, spaceId, name, active, memberIds, departmentIds), department grants (adminDepartmentIds, memberDepartmentIds) or access policy (approverMemberIds). Grants and policy changes also report revision. Membership changes report memberId, action, previousRole and role when applicable. Access requests report status. Template events can include templateId, draftRevision and templateRevision. Deletion and restoration of a space, project or template report lifecycleRevision and the corresponding spaceId, projectId or templateId. Panorama views, metric boards and charts report revision with viewId, boardId or chartId. Charts also identify ownerKind and ownerId. Notification channels report enabled.\"\x1d{\"additionalProperties\":true}p\x01R\adetails\x1aR\n" +
+	"\afields2\x18\x02 \x01(\v2/.aster.project.v1.SpaceAuditDetail.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1a\xaf\t\n" +
+	"\fFields2Value\x12\xca\b\n" +
+	"\adetails\x18\x01 \x03(\v2<.aster.project.v1.SpaceAuditDetail.Fields2Value.DetailsEntryB\xf1\a\xd2\xf3\x18\xec\a\b\x01\x1a\xc6\aApproved metadata varies by event. Events without approved details return an empty object. Settings changes list changedFields. The before and after snapshots can include revision and settings (spaceId, name, iconKey, baseTimeZone, showLateNodes), user group fields (id, spaceId, name, active, memberIds, departmentIds), department grants (adminDepartmentIds, memberDepartmentIds) or access policy (approverMemberIds). Grants and policy changes also report revision. Membership changes report memberId, action, previousRole and role when applicable. Access requests report status. Template events can include templateId, draftRevision and templateRevision. Deletion and restoration of a space, project or template report lifecycleRevision and the corresponding spaceId, projectId or templateId. Panorama views, metric boards and charts report revision with viewId, boardId or chartId. Charts also identify ownerKind and ownerId. Notification channels report enabled.\"\x1d{\"additionalProperties\":true}p\x01R\adetails\x1aR\n" +
 	"\fDetailsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12,\n" +
 	"\x05value\x18\x02 \x01(\v2\x16.google.protobuf.ValueR\x05value:\x028\x01:)\xca\xf3\x18%\b\x01\x18\x01*\x1f{\"unevaluatedProperties\":false}\"\xe3\x02\n" +
@@ -25430,16 +25430,16 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\adetails\x18\x01 \x03(\v2K.aster.project.v1.ProjectConfigurationAuditDetail.Fields2Value.DetailsEntryB_\xd2\xf3\x18[\b\x01\x1a6Approved metadata specific to the configuration event.\"\x1d{\"additionalProperties\":true}p\x01R\adetails\x1aR\n" +
 	"\fDetailsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12,\n" +
-	"\x05value\x18\x02 \x01(\v2\x16.google.protobuf.ValueR\x05value:\x028\x01:)\xca\xf3\x18%\b\x01\x18\x01*\x1f{\"unevaluatedProperties\":false}\"\xe3'\n" +
+	"\x05value\x18\x02 \x01(\v2\x16.google.protobuf.ValueR\x05value:\x028\x01:)\xca\xf3\x18%\b\x01\x18\x01*\x1f{\"unevaluatedProperties\":false}\"\xc7+\n" +
 	"\x11AutomationTrigger\x12\xb9\x01\n" +
 	"\teventType\x18\x01 \x01(\x0e21.aster.project.v1.AutomationTrigger.EventTypeKindBc\xd2\xf3\x18_\b\x01\x1aYDate, dwell, collection and recurring triggers are evaluated by the automation scheduler.h\x01H\x00R\teventType\x88\x01\x01\x12%\n" +
 	"\x06typeId\x18\x02 \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x01R\x06typeId\x88\x01\x01\x12\xc0\x01\n" +
 	"\afieldId\x18\x03 \x01(\tB\xa0\x01\xd2\xf3\x18\x9b\x01\x1a\x94\x01Optional stored field selector for work_item.updated. Required for a date_field deadline and identifies a stored date field readable by the project.b\x02IdH\x02R\afieldId\x88\x01\x01\x12\xd3\x01\n" +
-	"\bstatusId\x18\x04 \x01(\tB\xb1\x01\xd2\xf3\x18\xac\x01\x1a\xa5\x01Optional destination status selector for work_item.status_changed. Required for a status dwell trigger and identifies a nonterminal status in a status-only workflow.b\x02IdH\x03R\bstatusId\x88\x01\x01\x12\x8f\x02\n" +
-	"\x06nodeId\x18\x05 \x01(\tB\xf1\x01\xd2\xf3\x18\xec\x01\x1a\xe5\x01Optional node selector for work_item.node_activated or work_item.node_completed. For a node-date or node-dwell trigger, selects one node in workflowId. Omit both nodeId and nodeIds to consider all eligible nodes in that workflow.b\x02IdH\x04R\x06nodeId\x88\x01\x01\x12\x84\x02\n" +
-	"\anodeIds\x18\x06 \x03(\v2\x13.aster.common.v1.IdB\xd4\x01\xd2\xf3\x18\xcf\x01\x1a\x9b\x01Select specific nodes in workflowId for a node-date or node-dwell trigger. Mutually exclusive with nodeId. Each selected node must belong to that workflow.\"/{\"minItems\":1,\"maxItems\":50,\"uniqueItems\":true}R\anodeIds\x12\x91\x02\n" +
+	"\bstatusId\x18\x04 \x01(\tB\xb1\x01\xd2\xf3\x18\xac\x01\x1a\xa5\x01Optional destination status selector for work_item.status_changed. Required for a status dwell trigger and identifies a nonterminal status in a status-only workflow.b\x02IdH\x03R\bstatusId\x88\x01\x01\x12\xe0\x01\n" +
+	"\x06nodeId\x18\x05 \x01(\tB\xc2\x01\xd2\xf3\x18\xbd\x01\x1a\xb6\x01Select one node for work_item.node_activated or work_item.node_completed only. When notifying trigger_node_assignees, node completion requires nodeId and node activation may omit it.b\x02IdH\x04R\x06nodeId\x88\x01\x01\x12\xa7\x02\n" +
+	"\anodeIds\x18\x06 \x03(\v2\x13.aster.common.v1.IdB\xf7\x01\xd2\xf3\x18\xf2\x01\x1a\xbe\x01For node date and node dwell triggers only, select 1 to 50 distinct nodes in workflowId. Omit to consider all eligible nodes in that workflow. Required when notifying trigger_node_assignees.\"/{\"minItems\":1,\"maxItems\":50,\"uniqueItems\":true}R\anodeIds\x12\xfd\x01\n" +
 	"\n" +
-	"workflowId\x18\a \x01(\tB\xeb\x01\xd2\xf3\x18\xe6\x01\x1a\xdf\x01Optional workflow selector for work_item.node_activated, work_item.node_completed or a status dwell trigger. Required for node-date and node-dwell triggers and identifies a node workflow bound to the trigger work item type.b\x02IdH\x05R\n" +
+	"workflowId\x18\a \x01(\tB\xd7\x01\xd2\xf3\x18\xd2\x01\x1a\xcb\x01Required for node date and node dwell triggers and for trigger_node_assignees. Optional for other node activation or completion events and for status dwell. Select a workflow bound to the work item type.b\x02IdH\x05R\n" +
 	"workflowId\x88\x01\x01\x12\xc7\x01\n" +
 	"\x0fincludeImported\x18\b \x01(\bB\x97\x01\xd2\xf3\x18\x92\x01\x1a\x8f\x01Optional flag for work_item.created triggers. Defaults to false so bulk-imported work items do not trigger the rule unless explicitly opted in.H\x06R\x0fincludeImported\x88\x01\x01\x12v\n" +
 	"\bdeadline\x18\t \x01(\v2$.aster.project.v1.AutomationDeadlineB4\xd2\xf3\x180\x1a.Scheduler settings for work_item.date_reached.R\bdeadline\x12q\n" +
@@ -25461,7 +25461,7 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\"EVENT_TYPE_WORK_ITEM_DWELL_ELAPSED\x10\b\x1a\x1b\xda\xf3\x18\x17work_item.dwell_elapsed\x12S\n" +
 	"*EVENT_TYPE_AUTOMATION_COLLECTION_SCHEDULED\x10\t\x1a#\xda\xf3\x18\x1fautomation.collection_scheduled\x12Q\n" +
 	")EVENT_TYPE_AUTOMATION_RECURRING_SCHEDULED\x10\n" +
-	"\x1a\"\xda\xf3\x18\x1eautomation.recurring_scheduled:\x84\x10\xca\xf3\x18\xff\x0f\b\x01*\xfa\x0f{\"additionalProperties\":false,\"if\":{\"properties\":{\"eventType\":{\"const\":\"work_item.date_reached\"}}},\"then\":{\"required\":[\"deadline\"],\"not\":{\"required\":[\"statusId\"]},\"allOf\":[{\"if\":{\"properties\":{\"deadline\":{\"properties\":{\"source\":{\"const\":\"date_field\"}}}}},\"then\":{\"required\":[\"fieldId\"]},\"else\":{\"not\":{\"required\":[\"fieldId\"]}}},{\"if\":{\"properties\":{\"deadline\":{\"properties\":{\"source\":{\"enum\":[\"node_planned_start\",\"node_planned_due\"]}}}}},\"then\":{\"required\":[\"workflowId\"]},\"else\":{\"not\":{\"anyOf\":[{\"required\":[\"nodeId\"]},{\"required\":[\"nodeIds\"]},{\"required\":[\"workflowId\"]}]}}}]},\"else\":{\"not\":{\"required\":[\"deadline\"]},\"if\":{\"required\":[\"fieldId\"]},\"then\":{\"properties\":{\"eventType\":{\"const\":\"work_item.updated\"}}}},\"allOf\":[{\"not\":{\"required\":[\"nodeId\",\"nodeIds\"]}},{\"if\":{\"required\":[\"nodeIds\"]},\"then\":{\"properties\":{\"eventType\":{\"enum\":[\"work_item.date_reached\",\"work_item.dwell_elapsed\"]}}}},{\"if\":{\"properties\":{\"eventType\":{\"const\":\"work_item.dwell_elapsed\"}}},\"then\":{\"required\":[\"dwell\"],\"not\":{\"anyOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"deadline\"]}]},\"if\":{\"properties\":{\"dwell\":{\"properties\":{\"source\":{\"const\":\"status\"}}}}},\"then\":{\"required\":[\"statusId\"],\"not\":{\"anyOf\":[{\"required\":[\"nodeId\"]},{\"required\":[\"nodeIds\"]}]}},\"else\":{\"required\":[\"workflowId\"],\"not\":{\"required\":[\"statusId\"]}}},\"else\":{\"not\":{\"required\":[\"dwell\"]}}},{\"if\":{\"properties\":{\"eventType\":{\"const\":\"automation.collection_scheduled\"}}},\"then\":{\"required\":[\"collection\"],\"not\":{\"anyOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"statusId\"]},{\"required\":[\"nodeId\"]},{\"required\":[\"nodeIds\"]},{\"required\":[\"workflowId\"]},{\"required\":[\"deadline\"]},{\"required\":[\"dwell\"]}]}},\"else\":{\"not\":{\"required\":[\"collection\"]}}},{\"if\":{\"properties\":{\"eventType\":{\"const\":\"automation.recurring_scheduled\"}}},\"then\":{\"required\":[\"schedule\"],\"properties\":{\"typeId\":false,\"fieldId\":false,\"statusId\":false,\"nodeId\":false,\"nodeIds\":false,\"workflowId\":false,\"deadline\":false,\"dwell\":false,\"collection\":false}},\"else\":{\"required\":[\"typeId\"],\"properties\":{\"schedule\":false}}}]}B\f\n" +
+	"\x1a\"\xda\xf3\x18\x1eautomation.recurring_scheduled:\x88\x14\xca\xf3\x18\x83\x14\b\x01*\xfe\x13{\"additionalProperties\":false,\"if\":{\"properties\":{\"eventType\":{\"const\":\"work_item.date_reached\"}}},\"then\":{\"required\":[\"deadline\"],\"not\":{\"required\":[\"statusId\"]},\"allOf\":[{\"if\":{\"properties\":{\"deadline\":{\"properties\":{\"source\":{\"const\":\"date_field\"}}}}},\"then\":{\"required\":[\"fieldId\"]},\"else\":{\"not\":{\"required\":[\"fieldId\"]}}},{\"if\":{\"properties\":{\"deadline\":{\"properties\":{\"source\":{\"enum\":[\"node_planned_start\",\"node_planned_due\"]}}}}},\"then\":{\"required\":[\"workflowId\"]},\"else\":{\"not\":{\"anyOf\":[{\"required\":[\"nodeId\"]},{\"required\":[\"nodeIds\"]},{\"required\":[\"workflowId\"]}]}}}]},\"else\":{\"not\":{\"required\":[\"deadline\"]},\"if\":{\"required\":[\"fieldId\"]},\"then\":{\"properties\":{\"eventType\":{\"const\":\"work_item.updated\"}}}},\"allOf\":[{\"if\":{\"required\":[\"nodeId\"]},\"then\":{\"properties\":{\"eventType\":{\"enum\":[\"work_item.node_activated\",\"work_item.node_completed\"]}}}},{\"if\":{\"required\":[\"workflowId\"]},\"then\":{\"properties\":{\"eventType\":{\"enum\":[\"work_item.node_activated\",\"work_item.node_completed\",\"work_item.date_reached\",\"work_item.dwell_elapsed\"]}}}},{\"if\":{\"required\":[\"statusId\"]},\"then\":{\"properties\":{\"eventType\":{\"enum\":[\"work_item.status_changed\",\"work_item.dwell_elapsed\"]}}}},{\"if\":{\"required\":[\"includeImported\"]},\"then\":{\"properties\":{\"eventType\":{\"const\":\"work_item.created\"}}}},{\"if\":{\"required\":[\"nodeIds\"]},\"then\":{\"properties\":{\"eventType\":{\"enum\":[\"work_item.date_reached\",\"work_item.dwell_elapsed\"]}}}},{\"if\":{\"properties\":{\"eventType\":{\"const\":\"work_item.dwell_elapsed\"}}},\"then\":{\"required\":[\"dwell\"],\"not\":{\"anyOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"deadline\"]}]},\"if\":{\"properties\":{\"dwell\":{\"properties\":{\"source\":{\"const\":\"status\"}}}}},\"then\":{\"required\":[\"statusId\"],\"not\":{\"anyOf\":[{\"required\":[\"nodeId\"]},{\"required\":[\"nodeIds\"]}]}},\"else\":{\"required\":[\"workflowId\"],\"not\":{\"required\":[\"statusId\"]}}},\"else\":{\"not\":{\"required\":[\"dwell\"]}}},{\"if\":{\"properties\":{\"eventType\":{\"const\":\"automation.collection_scheduled\"}}},\"then\":{\"required\":[\"collection\"],\"not\":{\"anyOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"statusId\"]},{\"required\":[\"nodeId\"]},{\"required\":[\"nodeIds\"]},{\"required\":[\"workflowId\"]},{\"required\":[\"deadline\"]},{\"required\":[\"dwell\"]}]}},\"else\":{\"not\":{\"required\":[\"collection\"]}}},{\"if\":{\"properties\":{\"eventType\":{\"const\":\"automation.recurring_scheduled\"}}},\"then\":{\"required\":[\"schedule\"],\"properties\":{\"typeId\":false,\"fieldId\":false,\"statusId\":false,\"nodeId\":false,\"nodeIds\":false,\"workflowId\":false,\"deadline\":false,\"dwell\":false,\"collection\":false}},\"else\":{\"required\":[\"typeId\"],\"properties\":{\"schedule\":false}}}]}B\f\n" +
 	"\n" +
 	"_eventTypeB\t\n" +
 	"\a_typeIdB\n" +
@@ -25503,17 +25503,17 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"_localTimeB\v\n" +
 	"\t_timeZoneB\n" +
 	"\n" +
-	"\b_weekday\"\x9a\x13\n" +
+	"\b_weekday\"\xfa\x13\n" +
 	"\x1aAutomationCollectionFilter\x12R\n" +
 	"\x06status\x18\x01 \x01(\v28.aster.project.v1.AutomationCollectionFilter.StatusValueH\x00R\x06status\x12l\n" +
 	"\x0fstatus_category\x18\x02 \x01(\v2@.aster.project.v1.AutomationCollectionFilter.StatusCategoryValueH\x00R\x0fstatus_category\x12L\n" +
 	"\x04kind\x18\x03 \x01(\v26.aster.project.v1.AutomationCollectionFilter.KindValueH\x00R\x04kind\x12\x8c\x01\n" +
-	"$automationCollectionDateWindowFilter\x18\x04 \x01(\v26.aster.project.v1.AutomationCollectionDateWindowFilterH\x00R$automationCollectionDateWindowFilter\x1a\xab\x04\n" +
+	"$automationCollectionDateWindowFilter\x18\x04 \x01(\v26.aster.project.v1.AutomationCollectionDateWindowFilterH\x00R$automationCollectionDateWindowFilter\x1a\x8b\x05\n" +
 	"\vStatusValue\x125\n" +
 	"\x04kind\x18\x01 \x01(\tB\x1c\xd2\xf3\x18\x18\b\x01\"\x12{\"const\":\"status\"}h\x01H\x00R\x04kind\x88\x01\x01\x12p\n" +
-	"\boperator\x18\x02 \x01(\x0e2E.aster.project.v1.AutomationCollectionFilter.StatusValue.OperatorKindB\b\xd2\xf3\x18\x04\b\x02h\x01H\x01R\boperator\x88\x01\x01\x12m\n" +
+	"\boperator\x18\x02 \x01(\x0e2E.aster.project.v1.AutomationCollectionFilter.StatusValue.OperatorKindB\b\xd2\xf3\x18\x04\b\x02h\x01H\x01R\boperator\x88\x01\x01\x12\xcc\x01\n" +
 	"\n" +
-	"workflowId\x18\x03 \x01(\tBH\xd2\xf3\x18D\x1a>Required for a work item type with authored workflow bindings.b\x02IdH\x02R\n" +
+	"workflowId\x18\x03 \x01(\tB\xa6\x01\xd2\xf3\x18\xa1\x01\x1a\x9a\x01Required when the type has a bound workflow. Select the workflow containing the statuses. Omit workflowId when the type uses the unnamed default workflow.b\x02IdH\x02R\n" +
 	"workflowId\x88\x01\x01\x12U\n" +
 	"\tstatusIds\x18\x04 \x01(\v2/.aster.project.v1.AutomationCollectionFilterIdsB\x06\xd2\xf3\x18\x02\b\x03R\tstatusIds\"b\n" +
 	"\fOperatorKind\x12\x18\n" +
@@ -25613,10 +25613,10 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\v_offsetDaysB\f\n" +
 	"\n" +
 	"_localTimeB\v\n" +
-	"\t_timeZone\"\xa8\x03\n" +
+	"\t_timeZone\"\xdb\x03\n" +
 	"\x1cAutomationDeadlineRecurrence\x12\x8b\x01\n" +
-	"\teveryDays\x18\x01 \x01(\x03Bh\xd2\xf3\x18d\b\x01\x1aCRepeat interval in calendar days, preserving the rule's local time.\"\x1b{\"minimum\":1,\"maximum\":365}H\x00R\teveryDays\x88\x01\x01\x12\xc3\x01\n" +
-	"\bstopWhen\x18\x02 \x01(\v2&.aster.project.v1.AutomationConditionsB\x7f\xd2\xf3\x18{\x1aiStop the recurrence when all supplied conditions match. Only public scalar work item fields are eligible.\"\x0e{\"minItems\":1}R\bstopWhen:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\f\n" +
+	"\teveryDays\x18\x01 \x01(\x03Bh\xd2\xf3\x18d\b\x01\x1aCRepeat interval in calendar days, preserving the rule's local time.\"\x1b{\"minimum\":1,\"maximum\":365}H\x00R\teveryDays\x88\x01\x01\x12\xf6\x01\n" +
+	"\bstopWhen\x18\x02 \x01(\v2&.aster.project.v1.AutomationConditionsB\xb1\x01\xd2\xf3\x18\xac\x01\x1a\x99\x01Stop the recurrence when all supplied conditions match. Use publicly readable fields or supported built-in properties. Requests may omit operator for eq.\"\x0e{\"minItems\":1}R\bstopWhen:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\f\n" +
 	"\n" +
 	"_everyDays\"\x98\x04\n" +
 	"\x0fAutomationDwell\x12\xae\x01\n" +
@@ -25636,14 +25636,14 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\x11VALUE_UNSPECIFIED\x10\x00\x12\x16\n" +
 	"\tVALUE_ALL\x10\x01\x1a\a\xda\xf3\x18\x03all\x12\x16\n" +
 	"\tVALUE_ANY\x10\x02\x1a\a\xda\xf3\x18\x03any:\b\xca\xf3\x18\x04\b\x01\x10\x01B\b\n" +
-	"\x06_value\"\xa8\x12\n" +
+	"\x06_value\"\x93\x14\n" +
 	"\x14AutomationConditions\x12b\n" +
-	"\x05value\x18\x01 \x03(\v25.aster.project.v1.AutomationConditions.ValueItemValueB\x15\xd2\xf3\x18\x11\"\x0f{\"maxItems\":20}R\x05value\x1a\xb2\x10\n" +
+	"\x05value\x18\x01 \x03(\v25.aster.project.v1.AutomationConditions.ValueItemValueB\x15\xd2\xf3\x18\x11\"\x0f{\"maxItems\":20}R\x05value\x1a\x9d\x12\n" +
 	"\x0eValueItemValue\x12'\n" +
-	"\afieldId\x18\x01 \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x00R\afieldId\x88\x01\x01\x12\x93\x03\n" +
-	"\boperator\x18\x03 \x01(\x0e2B.aster.project.v1.AutomationConditions.ValueItemValue.OperatorKindB\xad\x02\xd2\xf3\x18\xa8\x02\x1a\x93\x02Named as in RecordQueryFilter. gt and lt compare numbers, percentages and calendar dates. contains searches a text without regard to case. any_of and none_of take a list of IDs or, for tags, up to 20 tag labels. Missing values match neither eq nor ne, and they match none_of.\"\x10{\"default\":\"eq\"}H\x01R\boperator\x88\x01\x01\x12\x8f\x02\n" +
-	"\bproperty\x18\x04 \x01(\x0e2B.aster.project.v1.AutomationConditions.ValueItemValue.PropertyKindB\xa9\x01\xd2\xf3\x18\xa4\x01\x1a\xa1\x01A built-in property in place of fieldId. Values are status IDs, member IDs, type IDs and a calendar date. assignee supports any_of, none_of, is_empty and is_set.H\x02R\bproperty\x88\x01\x01\x12{\n" +
-	"\x05value\x18\x05 \x01(\v2@.aster.project.v1.AutomationConditions.ValueItemValue.ValueValueB#\xd2\xf3\x18\x1f\x1a\x1dOmit for is_empty and is_set.R\x05value\x1a\xdf\x02\n" +
+	"\afieldId\x18\x01 \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x00R\afieldId\x88\x01\x01\x12\xb9\x03\n" +
+	"\boperator\x18\x03 \x01(\x0e2B.aster.project.v1.AutomationConditions.ValueItemValue.OperatorKindB\xd3\x02\xd2\xf3\x18\xce\x02\x1a\xb9\x02Defaults to eq in requests. Stored rules and templates always return the operator, including in stopWhen. gt and lt compare numbers, percentages and calendar dates. contains ignores case. any_of and none_of take a list of IDs or up to 20 tag labels. Missing values match neither eq nor ne, and they match none_of.\"\x10{\"default\":\"eq\"}H\x01R\boperator\x88\x01\x01\x12\x8f\x02\n" +
+	"\bproperty\x18\x04 \x01(\x0e2B.aster.project.v1.AutomationConditions.ValueItemValue.PropertyKindB\xa9\x01\xd2\xf3\x18\xa4\x01\x1a\xa1\x01A built-in property in place of fieldId. Values are status IDs, member IDs, type IDs and a calendar date. assignee supports any_of, none_of, is_empty and is_set.H\x02R\bproperty\x88\x01\x01\x12\xc9\x01\n" +
+	"\x05value\x18\x05 \x01(\v2@.aster.project.v1.AutomationConditions.ValueItemValue.ValueValueBq\xd2\xf3\x18m\x1akOmit for is_empty and is_set. Supply a string array for any_of or none_of and a scalar for other operators.R\x05value\x1a\xdf\x02\n" +
 	"\n" +
 	"ValueValue\x122\n" +
 	"\x06string\x18\x01 \x01(\tB\x18\xd2\xf3\x18\x14\"\x12{\"maxLength\":1000}H\x00R\x06string\x12\x1a\n" +
@@ -25673,17 +25673,17 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\x10OPERATOR_NONE_OF\x10\a\x1a\v\xda\xf3\x18\anone_of\x12#\n" +
 	"\x11OPERATOR_IS_EMPTY\x10\b\x1a\f\xda\xf3\x18\bis_empty\x12\x1f\n" +
 	"\x0fOPERATOR_IS_SET\x10\t\x1a\n" +
-	"\xda\xf3\x18\x06is_set:\xd8\x02\xca\xf3\x18\xd3\x02*\xd0\x02{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]}],\"not\":{\"required\":[\"equals\",\"value\"]},\"if\":{\"required\":[\"operator\"],\"properties\":{\"operator\":{\"enum\":[\"is_empty\",\"is_set\"]}}},\"then\":{\"properties\":{\"equals\":false,\"value\":false}},\"else\":{\"anyOf\":[{\"required\":[\"equals\"]},{\"required\":[\"value\"]}]}}B\n" +
+	"\xda\xf3\x18\x06is_set:\xce\x03\xca\xf3\x18\xc9\x03*\xc6\x03{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]}],\"if\":{\"required\":[\"operator\"],\"properties\":{\"operator\":{\"enum\":[\"is_empty\",\"is_set\"]}}},\"then\":{\"properties\":{\"value\":false}},\"else\":{\"required\":[\"value\"],\"if\":{\"required\":[\"operator\"],\"properties\":{\"operator\":{\"enum\":[\"any_of\",\"none_of\"]}}},\"then\":{\"properties\":{\"value\":{\"type\":\"array\"}}},\"else\":{\"properties\":{\"value\":{\"type\":[\"string\",\"number\",\"boolean\"]}}}}}B\n" +
 	"\n" +
 	"\b_fieldIdB\v\n" +
 	"\t_operatorB\v\n" +
-	"\t_property:w\xca\xf3\x18s\b\x01\x10\x01\"mCompared with the work item values at execution time. All conditions must match unless conditionMatch is any.\"\xfc,\n" +
+	"\t_property:w\xca\xf3\x18s\b\x01\x10\x01\"mCompared with the work item values at execution time. All conditions must match unless conditionMatch is any.\"\x9c-\n" +
 	"\x10AutomationAction\x12N\n" +
 	"\x04kind\x18\x01 \x01(\x0e2+.aster.project.v1.AutomationAction.KindKindB\b\xd2\xf3\x18\x04\b\x01h\x01H\x00R\x04kind\x88\x01\x01\x12H\n" +
 	"\x06typeId\x18\x02 \x01(\tB+\xd2\xf3\x18'\x1a!Work item type for create_record.b\x02IdH\x01R\x06typeId\x88\x01\x01\x12@\n" +
-	"\x05title\x18\x03 \x01(\tB%\xd2\xf3\x18!\"\x1f{\"minLength\":1,\"maxLength\":200}H\x02R\x05title\x88\x01\x01\x12\xbc\x01\n" +
+	"\x05title\x18\x03 \x01(\tB%\xd2\xf3\x18!\"\x1f{\"minLength\":1,\"maxLength\":200}H\x02R\x05title\x88\x01\x01\x12\xdc\x01\n" +
 	"\n" +
-	"workflowId\x18\x04 \x01(\tB\x96\x01\xd2\xf3\x18\x91\x01\x1a\x8a\x01Named status workflow for transition_status. Omit for types using the project or built-in default status workflow without a named binding.b\x02IdH\x03R\n" +
+	"workflowId\x18\x04 \x01(\tB\xb6\x01\xd2\xf3\x18\xb1\x01\x1a\xaa\x01For transition_status, select the workflow containing both statuses. Required when the type has a bound workflow. Omit it when the type uses the unnamed default workflow.b\x02IdH\x03R\n" +
 	"workflowId\x88\x01\x01\x12\xa1\x01\n" +
 	"\ffromStatusId\x18\x05 \x01(\tBx\xd2\xf3\x18t\x1anCurrent status required for transition_status. A different active status or pinned workflow skips this action.b\x02IdH\x04R\ffromStatusId\x88\x01\x01\x12\xa2\x01\n" +
 	"\n" +
@@ -25787,7 +25787,7 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\x12KIND_TRIGGER_ACTOR\x10\b\x1a\x11\xda\xf3\x18\rtrigger_actor:\xb2\x03\xca\xf3\x18\xad\x03\b\x01*\xa8\x03{\"additionalProperties\":false,\"allOf\":[{\"if\":{\"required\":[\"addedOnly\"],\"properties\":{\"addedOnly\":{\"const\":true}}},\"then\":{\"properties\":{\"kind\":{\"const\":\"record_assignees\"}}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"members\"}}},\"then\":{\"required\":[\"memberIds\"]},\"else\":{\"not\":{\"required\":[\"memberIds\"]}}},{\"if\":{\"properties\":{\"kind\":{\"const\":\"roles\"}}},\"then\":{\"required\":[\"roleIds\"]},\"else\":{\"not\":{\"required\":[\"roleIds\"]}}}]}B\a\n" +
 	"\x05_kindB\f\n" +
 	"\n" +
-	"_addedOnly\"\xfd\b\n" +
+	"_addedOnly\"\xa9\t\n" +
 	"\x18AutomationTemplateFields\x12\x1f\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x02id\x88\x01\x01\x12@\n" +
@@ -25795,14 +25795,14 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\atrigger\x18\x03 \x01(\v2#.aster.project.v1.AutomationTriggerBW\xd2\xf3\x18S\b\x03\"O{\"properties\":{\"eventType\":{\"not\":{\"const\":\"automation.recurring_scheduled\"}}}}R\atrigger\x12F\n" +
 	"\n" +
 	"conditions\x18\x04 \x01(\v2&.aster.project.v1.AutomationConditionsR\n" +
-	"conditions\x12\xa2\x01\n" +
-	"\x0econditionMatch\x18\x06 \x01(\v2*.aster.project.v1.AutomationConditionMatchBI\xd2\xf3\x18E\x1aCall when omitted. Does not apply to collection filters or stopWhen.H\x02R\x0econditionMatch\x88\x01\x01\x12\xb0\x03\n" +
-	"\aactions\x18\a \x03(\v2\".aster.project.v1.AutomationActionB\xf1\x02\xd2\xf3\x18\xec\x02\b\x04\x1a\xf1\x01Run in this order. The steps of a run are saved together: when one fails, none has an effect. A step without work to do, such as a notification without recipients, is skipped alone. At most one send_notification and one send_channel_message.\"\x1c{\"minItems\":1,\"maxItems\":10}ZV{\"properties\":{\"kind\":{\"not\":{\"enum\":[\"send_channel_message\",\"send_metric_digest\"]}}}}R\aactions:\xa1\x01\xca\xf3\x18\x9c\x01\b\x01*\x97\x01{\"allOf\":[{\"$ref\":\"#/components/schemas/AutomationCollectionConditionsRequired\"},{\"$ref\":\"#/components/schemas/AutomationNotificationTriggerAllowed\"}]}B\x05\n" +
+	"conditions\x12\xc0\x01\n" +
+	"\x0econditionMatch\x18\x06 \x01(\v2*.aster.project.v1.AutomationConditionMatchBg\xd2\xf3\x18c\x1aNDefaults to all in requests. Does not apply to collection filters or stopWhen.\"\x11{\"default\":\"all\"}H\x02R\x0econditionMatch\x88\x01\x01\x12\xbe\x03\n" +
+	"\aactions\x18\a \x03(\v2\".aster.project.v1.AutomationActionB\xff\x02\xd2\xf3\x18\xfa\x02\b\x04\x1a\xff\x01Run in this order. If any step fails, the entire run rolls back. A step without work to do, such as a notification without recipients, is skipped alone. Templates allow at most one send_notification and exclude send_channel_message and send_metric_digest.\"\x1c{\"minItems\":1,\"maxItems\":10}ZV{\"properties\":{\"kind\":{\"not\":{\"enum\":[\"send_channel_message\",\"send_metric_digest\"]}}}}R\aactions:\xa1\x01\xca\xf3\x18\x9c\x01\b\x01*\x97\x01{\"allOf\":[{\"$ref\":\"#/components/schemas/AutomationCollectionConditionsRequired\"},{\"$ref\":\"#/components/schemas/AutomationNotificationTriggerAllowed\"}]}B\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\x11\n" +
 	"\x0f_conditionMatch\"\x8f\x03\n" +
 	"\x12AutomationTemplate\x12n\n" +
-	"\x18automationTemplateFields\x18\x01 \x01(\v2*.aster.project.v1.AutomationTemplateFieldsB\x06\xd2\xf3\x18\x02(\x01R\x18automationTemplateFields:\x88\x02\xca\xf3\x18\x83\x02\b\x01\x18\x01\"\xdb\x01Portable rule definition. A copied rule requires activation with an eligible application installation in the destination project. Channel messages and scheduled metric digests are configured on individual project rules.*\x1f{\"unevaluatedProperties\":false}\"\xb6\v\n" +
+	"\x18automationTemplateFields\x18\x01 \x01(\v2*.aster.project.v1.AutomationTemplateFieldsB\x06\xd2\xf3\x18\x02(\x01R\x18automationTemplateFields:\x88\x02\xca\xf3\x18\x83\x02\b\x01\x18\x01\"\xdb\x01Portable rule definition. A copied rule requires activation with an eligible application installation in the destination project. Channel messages and scheduled metric digests are configured on individual project rules.*\x1f{\"unevaluatedProperties\":false}\"\xd2\v\n" +
 	"\x13AutomationRuleInput\x12\x95\x01\n" +
 	"\x10expectedRevision\x18\x01 \x01(\x03Bd\xd2\xf3\x18`\x1aCZero creates a new rule. Replacement requires its current revision.\"\x19{\"minimum\":0,\"default\":0}H\x00R\x10expectedRevision\x88\x01\x01\x12@\n" +
 	"\x04name\x18\x02 \x01(\tB'\xd2\xf3\x18#\b\x01\"\x1f{\"minLength\":1,\"maxLength\":120}H\x01R\x04name\x88\x01\x01\x12\xbd\x01\n" +
@@ -25811,15 +25811,16 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\atrigger\x18\x05 \x01(\v2#.aster.project.v1.AutomationTriggerB\x06\xd2\xf3\x18\x02\b\x04R\atrigger\x12F\n" +
 	"\n" +
 	"conditions\x18\x06 \x01(\v2&.aster.project.v1.AutomationConditionsR\n" +
-	"conditions\x12\xa2\x01\n" +
-	"\x0econditionMatch\x18\b \x01(\v2*.aster.project.v1.AutomationConditionMatchBI\xd2\xf3\x18E\x1aCall when omitted. Does not apply to collection filters or stopWhen.H\x04R\x0econditionMatch\x88\x01\x01\x12\xd8\x02\n" +
-	"\aactions\x18\t \x03(\v2\".aster.project.v1.AutomationActionB\x99\x02\xd2\xf3\x18\x94\x02\b\x05\x1a\xf1\x01Run in this order. The steps of a run are saved together: when one fails, none has an effect. A step without work to do, such as a notification without recipients, is skipped alone. At most one send_notification and one send_channel_message.\"\x1c{\"minItems\":1,\"maxItems\":10}R\aactions:\xfe\x01\xca\xf3\x18\xf9\x01\b\x01*\xf4\x01{\"additionalProperties\":false,\"allOf\":[{\"$ref\":\"#/components/schemas/AutomationCollectionConditionsRequired\"},{\"$ref\":\"#/components/schemas/AutomationNotificationTriggerAllowed\"},{\"$ref\":\"#/components/schemas/AutomationMetricDigestRuleShape\"}]}B\x13\n" +
+	"conditions\x12\xc0\x01\n" +
+	"\x0econditionMatch\x18\b \x01(\v2*.aster.project.v1.AutomationConditionMatchBg\xd2\xf3\x18c\x1aNDefaults to all in requests. Does not apply to collection filters or stopWhen.\"\x11{\"default\":\"all\"}H\x04R\x0econditionMatch\x88\x01\x01\x12\xd6\x02\n" +
+	"\aactions\x18\t \x03(\v2\".aster.project.v1.AutomationActionB\x97\x02\xd2\xf3\x18\x92\x02\b\x05\x1a\xef\x01Run 1 to 10 steps in order. A failed step rolls back the run. A skipped step leaves the other steps unaffected. Use at most one send_notification and one send_channel_message. A recurring schedule requires a single send_metric_digest step.\"\x1c{\"minItems\":1,\"maxItems\":10}R\aactions:\xfe\x01\xca\xf3\x18\xf9\x01\b\x01*\xf4\x01{\"additionalProperties\":false,\"allOf\":[{\"$ref\":\"#/components/schemas/AutomationCollectionConditionsRequired\"},{\"$ref\":\"#/components/schemas/AutomationNotificationTriggerAllowed\"},{\"$ref\":\"#/components/schemas/AutomationMetricDigestRuleShape\"}]}B\x13\n" +
 	"\x11_expectedRevisionB\a\n" +
 	"\x05_nameB\x11\n" +
 	"\x0f_installationIdB\n" +
 	"\n" +
 	"\b_enabledB\x11\n" +
-	"\x0f_conditionMatch\"\xf9\t\n" +
+	"\x0f_conditionMatch\"\xcf\n" +
+	"\n" +
 	"\x0eAutomationRule\x12\x1f\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x02id\x88\x01\x01\x12-\n" +
@@ -25836,9 +25837,9 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"conditions\x12A\n" +
 	"\tupdatedAt\x18\n" +
 	" \x01(\tB\x1e\xd2\xf3\x18\x1a\b\v\"\x16{\"format\":\"date-time\"}H\x06R\tupdatedAt\x88\x01\x01\x12_\n" +
-	"\x0econditionMatch\x18\v \x01(\v2*.aster.project.v1.AutomationConditionMatchB\x06\xd2\xf3\x18\x02\b\tH\aR\x0econditionMatch\x88\x01\x01\x12\xd8\x02\n" +
-	"\aactions\x18\f \x03(\v2\".aster.project.v1.AutomationActionB\x99\x02\xd2\xf3\x18\x94\x02\b\n" +
-	"\x1a\xf1\x01Run in this order. The steps of a run are saved together: when one fails, none has an effect. A step without work to do, such as a notification without recipients, is skipped alone. At most one send_notification and one send_channel_message.\"\x1c{\"minItems\":1,\"maxItems\":10}R\aactions:\xe1\x01\xca\xf3\x18\xdc\x01\b\x01*\xd7\x01{\"allOf\":[{\"$ref\":\"#/components/schemas/AutomationCollectionConditionsRequired\"},{\"$ref\":\"#/components/schemas/AutomationNotificationTriggerAllowed\"},{\"$ref\":\"#/components/schemas/AutomationMetricDigestRuleShape\"}]}B\x05\n" +
+	"\x0econditionMatch\x18\v \x01(\v2*.aster.project.v1.AutomationConditionMatchB\x06\xd2\xf3\x18\x02\b\tH\aR\x0econditionMatch\x88\x01\x01\x12\xd6\x02\n" +
+	"\aactions\x18\f \x03(\v2\".aster.project.v1.AutomationActionB\x97\x02\xd2\xf3\x18\x92\x02\b\n" +
+	"\x1a\xef\x01Run 1 to 10 steps in order. A failed step rolls back the run. A skipped step leaves the other steps unaffected. Use at most one send_notification and one send_channel_message. A recurring schedule requires a single send_metric_digest step.\"\x1c{\"minItems\":1,\"maxItems\":10}R\aactions:\xb9\x02\xca\xf3\x18\xb4\x02\b\x01*\xaf\x02{\"additionalProperties\":false,\"allOf\":[{\"$ref\":\"#/components/schemas/AutomationCollectionConditionsRequired\"},{\"$ref\":\"#/components/schemas/AutomationNotificationTriggerAllowed\"},{\"$ref\":\"#/components/schemas/AutomationMetricDigestRuleShape\"},{\"$ref\":\"#/components/schemas/AutomationStoredConditions\"}]}B\x05\n" +
 	"\x03_idB\f\n" +
 	"\n" +
 	"_projectIdB\v\n" +
@@ -26012,7 +26013,7 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\x05_kindB\t\n" +
 	"\a_statusB\r\n" +
 	"\v_reasonCodeB\x11\n" +
-	"\x0f_resultRecordId\"\xb0\x1d\n" +
+	"\x0f_resultRecordId\"\x91\x1d\n" +
 	"\rAutomationRun\x12\x1f\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x02id\x88\x01\x01\x12'\n" +
@@ -26042,8 +26043,8 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"reasonCode\x18\x11 \x01(\tH\x10R\n" +
 	"reasonCode\x88\x01\x01\x12E\n" +
 	"\vprocessedAt\x18\x12 \x01(\tB\x1e\xd2\xf3\x18\x1a\b\x06\"\x16{\"format\":\"date-time\"}H\x11R\vprocessedAt\x88\x01\x01\x12\xde\x01\n" +
-	"\x0fchannelDelivery\x18\x13 \x01(\v24.aster.project.v1.NotificationChannelDeliveryReceiptB~\xd2\xf3\x18z\x1axCurrent external delivery outcome for a queued channel message. The automation run's success records that it was queued.R\x0fchannelDelivery\x12\xdd\x01\n" +
-	"\x05steps\x18\x14 \x03(\v2#.aster.project.v1.AutomationRunStepB\xa1\x01\xd2\xf3\x18\x9c\x01\x1a\x99\x01One entry for each step of the rule, in order. A failed run names the failing step, and no step has an effect. Absent for runs from before this property.R\x05steps\"\x89\x01\n" +
+	"\x0fchannelDelivery\x18\x13 \x01(\v24.aster.project.v1.NotificationChannelDeliveryReceiptB~\xd2\xf3\x18z\x1axCurrent external delivery outcome for a queued channel message. The automation run's success records that it was queued.R\x0fchannelDelivery\x12\xbe\x01\n" +
+	"\x05steps\x18\x14 \x03(\v2#.aster.project.v1.AutomationRunStepB\x82\x01\xd2\xf3\x18~\x1a|Ordered step results. A failed step rolls back the entire run. Runs that stop before executing actions may omit the results.R\x05steps\"\x89\x01\n" +
 	"\x0eOriginKindKind\x12\x1b\n" +
 	"\x17ORIGIN_KIND_UNSPECIFIED\x10\x00\x12(\n" +
 	"\x15ORIGIN_KIND_WORK_ITEM\x10\x01\x1a\r\xda\xf3\x18\twork_item\x120\n" +
@@ -26396,16 +26397,16 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\b_spaceIdB\v\n" +
 	"\t_revisionB\x14\n" +
 	"\x12_lifecycleRevisionB\x16\n" +
-	"\x14_sampleDataAvailable\"\x8e\r\n" +
+	"\x14_sampleDataAvailable\"\xd2\r\n" +
 	"\x0eCreateTemplate\x12+\n" +
-	"\tprojectId\x18\x01 \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x00R\tprojectId\x88\x01\x01\x12\x9e\x01\n" +
-	"\x12capturePreviewHash\x18\x02 \x01(\tBi\xd2\xf3\x18e\x1aGConfirmation hash from a preview of the source project for this member.b\x1aTemplateCapturePreviewHashH\x01R\x12capturePreviewHash\x88\x01\x01\x12}\n" +
+	"\tprojectId\x18\x01 \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x00R\tprojectId\x88\x01\x01\x12\xbf\x01\n" +
+	"\x12capturePreviewHash\x18\x02 \x01(\tB\x89\x01\xd2\xf3\x18\x84\x01\x1afRequired with projectId. Use the previewHash returned to this member by previewProjectTemplateCapture.b\x1aTemplateCapturePreviewHashH\x01R\x12capturePreviewHash\x88\x01\x01\x12}\n" +
 	"\aspaceId\x18\x03 \x01(\tB^\xd2\xf3\x18Z\x1aTHome space for a blank or derived draft. A project capture uses the project's space.b\x02IdH\x02R\aspaceId\x88\x01\x01\x12\x86\x01\n" +
 	"\x10sourceTemplateId\x18\x04 \x01(\tBU\xd2\xf3\x18Q\x1aKCustom template in spaceId whose published revision seeds a separate draft.b\x02IdH\x03R\x10sourceTemplateId\x88\x01\x01\x12\x9e\x01\n" +
 	"\x16sourceTemplateRevision\x18\x05 \x01(\x03Ba\xd2\xf3\x18]\x1aQExact published revision to copy. Later source edits do not update the new draft.b\bRevisionH\x04R\x16sourceTemplateRevision\x88\x01\x01\x12@\n" +
 	"\x04name\x18\x06 \x01(\tB'\xd2\xf3\x18#\b\x01\"\x1f{\"minLength\":1,\"maxLength\":120}H\x05R\x04name\x88\x01\x01\x12>\n" +
 	"\vdescription\x18\a \x01(\tB\x17\xd2\xf3\x18\x13\"\x11{\"maxLength\":500}H\x06R\vdescription\x88\x01\x01\x12\x8e\x01\n" +
-	"\tdraftOnly\x18\b \x01(\bBk\xd2\xf3\x18g\x1aRSave an initial draft that becomes available to create projects after publication.\"\x11{\"default\":false}H\aR\tdraftOnly\x88\x01\x01:\xe9\x04\xca\xf3\x18\xe4\x04\b\x01*\xdf\x04{\"additionalProperties\":false,\"dependentRequired\":{\"sourceTemplateId\":[\"sourceTemplateRevision\"],\"sourceTemplateRevision\":[\"sourceTemplateId\"],\"capturePreviewHash\":[\"projectId\"]},\"oneOf\":[{\"required\":[\"projectId\"],\"not\":{\"anyOf\":[{\"required\":[\"spaceId\"]},{\"required\":[\"sourceTemplateId\"]}]}},{\"required\":[\"spaceId\",\"draftOnly\"],\"not\":{\"anyOf\":[{\"required\":[\"projectId\"]},{\"required\":[\"sourceTemplateId\"]}]},\"properties\":{\"draftOnly\":{\"const\":true}}},{\"required\":[\"spaceId\",\"sourceTemplateId\",\"sourceTemplateRevision\",\"draftOnly\"],\"not\":{\"required\":[\"projectId\"]},\"properties\":{\"draftOnly\":{\"const\":true}}}]}B\f\n" +
+	"\tdraftOnly\x18\b \x01(\bBk\xd2\xf3\x18g\x1aRSave an initial draft that becomes available to create projects after publication.\"\x11{\"default\":false}H\aR\tdraftOnly\x88\x01\x01:\x8c\x05\xca\xf3\x18\x87\x05\b\x01*\x82\x05{\"additionalProperties\":false,\"dependentRequired\":{\"sourceTemplateId\":[\"sourceTemplateRevision\"],\"sourceTemplateRevision\":[\"sourceTemplateId\"],\"projectId\":[\"capturePreviewHash\"],\"capturePreviewHash\":[\"projectId\"]},\"oneOf\":[{\"required\":[\"projectId\"],\"not\":{\"anyOf\":[{\"required\":[\"spaceId\"]},{\"required\":[\"sourceTemplateId\"]}]}},{\"required\":[\"spaceId\",\"draftOnly\"],\"not\":{\"anyOf\":[{\"required\":[\"projectId\"]},{\"required\":[\"sourceTemplateId\"]}]},\"properties\":{\"draftOnly\":{\"const\":true}}},{\"required\":[\"spaceId\",\"sourceTemplateId\",\"sourceTemplateRevision\",\"draftOnly\"],\"not\":{\"required\":[\"projectId\"]},\"properties\":{\"draftOnly\":{\"const\":true}}}]}B\f\n" +
 	"\n" +
 	"_projectIdB\x15\n" +
 	"\x13_capturePreviewHashB\n" +
@@ -26454,21 +26455,21 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\x0e_draftRevisionB\f\n" +
 	"\n" +
 	"_projectIdB\x1e\n" +
-	"\x1c_sourceProjectConfigRevision:\b\xca\xf3\x18\x04\b\x01\x18\x01\"\xd0\x02\n" +
+	"\x1c_sourceProjectConfigRevision:\b\xca\xf3\x18\x04\b\x01\x18\x01\"\x89\x03\n" +
 	"\x19ProjectTemplateDefinition\x12\x82\x01\n" +
-	"\x1fbusinessDefinitionConfiguration\x18\x01 \x01(\v20.aster.common.v1.BusinessDefinitionConfigurationB\x06\xd2\xf3\x18\x02(\x01R\x1fbusinessDefinitionConfiguration:\xad\x01\xca\xf3\x18\xa8\x01\b\x01\x18\x01*\xa1\x01{\"allOf\":[{\"type\":\"object\",\"required\":[\"revision\"],\"properties\":{\"revision\":{\"const\":0,\"description\":\"The enclosing template or draft carries the revision.\"}}}]}\"\xd5\x04\n" +
+	"\x1fbusinessDefinitionConfiguration\x18\x01 \x01(\v20.aster.common.v1.BusinessDefinitionConfigurationB\x06\xd2\xf3\x18\x02(\x01R\x1fbusinessDefinitionConfiguration:\xe6\x01\xca\xf3\x18\xe1\x01\b\x01\x18\x01*\xda\x01{\"allOf\":[{\"$ref\":\"#/components/schemas/StoredDefinitionDefaults\"},{\"type\":\"object\",\"required\":[\"revision\"],\"properties\":{\"revision\":{\"const\":0,\"description\":\"The enclosing template or draft carries the revision.\"}}}]}\"\xed\x04\n" +
 	"\x14ProjectTemplateDraft\x12w\n" +
 	"\x1bprojectTemplateDraftSummary\x18\x01 \x01(\v2-.aster.project.v1.ProjectTemplateDraftSummaryB\x06\xd2\xf3\x18\x02(\x01R\x1bprojectTemplateDraftSummary\x12U\n" +
-	"\afields2\x18\x02 \x01(\v23.aster.project.v1.ProjectTemplateDraft.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1a\xe2\x02\n" +
+	"\afields2\x18\x02 \x01(\v23.aster.project.v1.ProjectTemplateDraft.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1a\xfa\x02\n" +
 	"\fFields2Value\x12\xa5\x01\n" +
 	"\rconfiguration\x18\x01 \x01(\v2&.aster.project.v1.ProjectConfigurationBW\xd2\xf3\x18S\b\x01\x1aOPreview of the configuration for a newly created project at initial revision 1.R\rconfiguration\x12S\n" +
 	"\n" +
 	"definition\x18\x02 \x01(\v2+.aster.project.v1.ProjectTemplateDefinitionB\x06\xd2\xf3\x18\x02\b\x02R\n" +
-	"definition\x12U\n" +
-	"\vsharedViews\x18\x03 \x03(\v2+.aster.project.v1.ProjectTemplateSharedViewB\x06\xd2\xf3\x18\x02\b\x03R\vsharedViews:\b\xca\xf3\x18\x04\b\x01\x18\x01\"o\n" +
+	"definition\x12m\n" +
+	"\vsharedViews\x18\x03 \x03(\v2+.aster.project.v1.ProjectTemplateSharedViewB\x1e\xd2\xf3\x18\x1a\b\x03Z\x16{\"required\":[\"scope\"]}R\vsharedViews:\b\xca\xf3\x18\x04\b\x01\x18\x01\"o\n" +
 	"\x1aTemplateCapturePreviewHash\x12=\n" +
 	"\x05value\x18\x01 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[0-9a-f]{64}$\"}H\x00R\x05value\x88\x01\x01:\b\xca\xf3\x18\x04\b\x01\x10\x01B\b\n" +
-	"\x06_value\"\xdf\x05\n" +
+	"\x06_value\"\xf7\x05\n" +
 	"\x1dProjectTemplateCapturePreview\x12-\n" +
 	"\tprojectId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12W\n" +
@@ -26479,8 +26480,8 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\rconfiguration\x18\x05 \x01(\v2&.aster.project.v1.ProjectConfigurationBS\xd2\xf3\x18O\b\x05\x1aKPortable configuration that would seed a project created from the template.R\rconfiguration\x12S\n" +
 	"\n" +
 	"definition\x18\x06 \x01(\v2+.aster.project.v1.ProjectTemplateDefinitionB\x06\xd2\xf3\x18\x02\b\x06R\n" +
-	"definition\x12U\n" +
-	"\vsharedViews\x18\a \x03(\v2+.aster.project.v1.ProjectTemplateSharedViewB\x06\xd2\xf3\x18\x02\b\aR\vsharedViews:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\f\n" +
+	"definition\x12m\n" +
+	"\vsharedViews\x18\a \x03(\v2+.aster.project.v1.ProjectTemplateSharedViewB\x1e\xd2\xf3\x18\x1a\b\aZ\x16{\"required\":[\"scope\"]}R\vsharedViews:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\f\n" +
 	"\n" +
 	"_projectIdB\x1e\n" +
 	"\x1c_sourceProjectConfigRevisionB\x0e\n" +
@@ -26683,11 +26684,11 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\v_workflowIdB\x11\n" +
 	"\x0f_taskTemplateIdB\a\n" +
 	"\x05_modeB\v\n" +
-	"\t_archived\"\x94\n" +
+	"\t_archived\"\xac\n" +
 	"\n" +
 	"\x16ProjectTemplateRelease\x12k\n" +
 	"\x17projectTemplateRevision\x18\x01 \x01(\v2).aster.project.v1.ProjectTemplateRevisionB\x06\xd2\xf3\x18\x02(\x01R\x17projectTemplateRevision\x12W\n" +
-	"\afields2\x18\x02 \x01(\v25.aster.project.v1.ProjectTemplateRelease.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1a\xa9\b\n" +
+	"\afields2\x18\x02 \x01(\v25.aster.project.v1.ProjectTemplateRelease.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1a\xc1\b\n" +
 	"\fFields2Value\x129\n" +
 	"\rdraftRevision\x18\x01 \x01(\x03B\x0e\xd2\xf3\x18\n" +
 	"b\bRevisionH\x00R\rdraftRevision\x88\x01\x01\x129\n" +
@@ -26698,8 +26699,8 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\rconfiguration\x18\x06 \x01(\v2&.aster.project.v1.ProjectConfigurationB\x06\xd2\xf3\x18\x02\b\x01R\rconfiguration\x12S\n" +
 	"\n" +
 	"definition\x18\a \x01(\v2+.aster.project.v1.ProjectTemplateDefinitionB\x06\xd2\xf3\x18\x02\b\x02R\n" +
-	"definition\x12U\n" +
-	"\vsharedViews\x18\b \x03(\v2+.aster.project.v1.ProjectTemplateSharedViewB\x06\xd2\xf3\x18\x02\b\x03R\vsharedViewsB\x10\n" +
+	"definition\x12m\n" +
+	"\vsharedViews\x18\b \x03(\v2+.aster.project.v1.ProjectTemplateSharedViewB\x1e\xd2\xf3\x18\x1a\b\x03Z\x16{\"required\":[\"scope\"]}R\vsharedViewsB\x10\n" +
 	"\x0e_draftRevisionB\x18\n" +
 	"\x16_autoUpgradeUnfinishedB\x12\n" +
 	"\x10_sourceProjectIdB\x1e\n" +
@@ -26959,15 +26960,15 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\f_previewHash\"n\n" +
 	"\x19ProjectTemplateImportHash\x12=\n" +
 	"\x05value\x18\x01 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[0-9a-f]{64}$\"}H\x00R\x05value\x88\x01\x01:\b\xca\xf3\x18\x04\b\x01\x10\x01B\b\n" +
-	"\x06_value\"\xac\x1c\n" +
+	"\x06_value\"\x84\x1d\n" +
 	"\x19ProjectTemplateSharedView\x12\x9a\x01\n" +
 	"\bsourceId\x18\x01 \x01(\tBy\xd2\xf3\x18u\b\x01\x1amStable key used by the template's module defaultViewId. An instantiated view receives a new project-local ID.b\x02IdH\x00R\bsourceId\x88\x01\x01\x120\n" +
 	"\x04name\x18\x02 \x01(\tB\x17\xd2\xf3\x18\x13\b\x02\"\x0f{\"minLength\":1}H\x01R\x04name\x88\x01\x01\x12A\n" +
 	"\n" +
 	"visibility\x18\x03 \x01(\tB\x1c\xd2\xf3\x18\x18\b\x03\"\x12{\"const\":\"shared\"}h\x01H\x02R\n" +
 	"visibility\x88\x01\x01\x12\xe5\x01\n" +
-	"\x10criteriaAudience\x18\x04 \x01(\x0e2@.aster.project.v1.ProjectTemplateSharedView.CriteriaAudienceKindBr\xd2\xf3\x18n\x1alStored query audience carried into the destination project. Omission defaults to view_readers for new views.H\x03R\x10criteriaAudience\x88\x01\x01\x128\n" +
-	"\x05scope\x18\x05 \x01(\tB\x1d\xd2\xf3\x18\x19\"\x15{\"const\":\"condition\"}h\x01H\x04R\x05scope\x88\x01\x01\x12%\n" +
+	"\x10criteriaAudience\x18\x04 \x01(\x0e2@.aster.project.v1.ProjectTemplateSharedView.CriteriaAudienceKindBr\xd2\xf3\x18n\x1alStored query audience carried into the destination project. Omission defaults to view_readers for new views.H\x03R\x10criteriaAudience\x88\x01\x01\x12\x8f\x01\n" +
+	"\x05scope\x18\x05 \x01(\tBt\xd2\xf3\x18p\x1a?Template views always return condition. A draft may omit scope.\"+{\"const\":\"condition\",\"default\":\"condition\"}h\x01H\x04R\x05scope\x88\x01\x01\x12%\n" +
 	"\x06typeId\x18\x06 \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x05R\x06typeId\x88\x01\x01\x12U\n" +
 	"\x04mode\x18\a \x01(\x0e24.aster.project.v1.ProjectTemplateSharedView.ModeKindB\x06\xd2\xf3\x18\x02\b\x04H\x06R\x04mode\x88\x01\x01\x12<\n" +
 	"\x04tree\x18\b \x01(\v2(.aster.common.v1.ProjectTreeViewSettingsR\x04tree\x12H\n" +
@@ -27010,13 +27011,13 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\a_searchB\v\n" +
 	"\t_statusIdB\r\n" +
 	"\v_descendingB\x0f\n" +
-	"\r_groupFieldId\"\xf7\x0e\n" +
+	"\r_groupFieldId\"\xbe\x0f\n" +
 	"\x18SaveProjectTemplateDraft\x12;\n" +
 	"\rdraftRevision\x18\x01 \x01(\x03B\x10\xd2\xf3\x18\f\b\x01b\bRevisionH\x00R\rdraftRevision\x88\x01\x01\x12@\n" +
 	"\x04name\x18\x02 \x01(\tB'\xd2\xf3\x18#\b\x02\"\x1f{\"minLength\":1,\"maxLength\":120}H\x01R\x04name\x88\x01\x01\x12>\n" +
-	"\vdescription\x18\x03 \x01(\tB\x17\xd2\xf3\x18\x13\"\x11{\"maxLength\":500}H\x02R\vdescription\x88\x01\x01\x12\xbb\x01\n" +
-	"\tprojectId\x18\x04 \x01(\tB\x97\x01\xd2\xf3\x18\x92\x01\x1a\x8b\x01Optionally capture a project in the template's home space. Capturing requires administration of both the source project and the home space.b\x02IdH\x03R\tprojectId\x88\x01\x01\x12\xad\x01\n" +
-	"\x12capturePreviewHash\x18\x05 \x01(\tBx\xd2\xf3\x18t\x1aVConfirmation hash for the source snapshot, checked before applying edits to the draft.b\x1aTemplateCapturePreviewHashH\x04R\x12capturePreviewHash\x88\x01\x01\x12\x80\x03\n" +
+	"\vdescription\x18\x03 \x01(\tB\x17\xd2\xf3\x18\x13\"\x11{\"maxLength\":500}H\x02R\vdescription\x88\x01\x01\x12\xc7\x01\n" +
+	"\tprojectId\x18\x04 \x01(\tB\xa3\x01\xd2\xf3\x18\x9e\x01\x1a\x97\x01To recapture a project in the template's home space, send its ID and capturePreviewHash together. The caller must administer the project and the space.b\x02IdH\x03R\tprojectId\x88\x01\x01\x12\xc4\x01\n" +
+	"\x12capturePreviewHash\x18\x05 \x01(\tB\x8e\x01\xd2\xf3\x18\x89\x01\x1akRequired with projectId. The server checks the requesting member's previewHash before applying draft edits.b\x1aTemplateCapturePreviewHashH\x04R\x12capturePreviewHash\x88\x01\x01\x12\x80\x03\n" +
 	"\n" +
 	"definition\x18\x06 \x01(\v20.aster.common.v1.BusinessDefinitionConfigurationB\xad\x02\xd2\xf3\x18\xa8\x02\x1a\xa5\x02Complete replacement of the draft definition. During project capture, omission keeps the captured definition. During other edits, omission keeps the draft definition. Publication validates the relationship between project sections and definitions. The outer draftRevision controls concurrency.R\n" +
 	"definition\x12P\n" +
@@ -27025,7 +27026,7 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\vsharedViews\x18\t \x03(\v2+.aster.project.v1.ProjectTemplateSharedViewB\x16\xd2\xf3\x18\x12\"\x10{\"maxItems\":160}R\vsharedViews\x12\xd3\x01\n" +
 	"\x13automationTemplates\x18\n" +
 	" \x03(\v2$.aster.project.v1.AutomationTemplateB{\xd2\xf3\x18w\x1adReplace portable automation definitions. Omit to preserve them or pass an empty array to clear them.\"\x0f{\"maxItems\":80}R\x13automationTemplates\x12\x8e\x02\n" +
-	"\x12recordNumberSeries\x18\v \x03(\v2$.aster.project.v1.RecordNumberSeriesB\xb7\x01\xd2\xf3\x18\xb2\x01\x1a\x9e\x01Replace the template's numbering definitions. Omit to preserve them or pass an empty array to clear them. Each work item type can occur in at most one series.\"\x0f{\"maxItems\":50}R\x12recordNumberSeries:_\xca\xf3\x18[\b\x01*W{\"additionalProperties\":false,\"dependentRequired\":{\"capturePreviewHash\":[\"projectId\"]}}B\x10\n" +
+	"\x12recordNumberSeries\x18\v \x03(\v2$.aster.project.v1.RecordNumberSeriesB\xb7\x01\xd2\xf3\x18\xb2\x01\x1a\x9e\x01Replace the template's numbering definitions. Omit to preserve them or pass an empty array to clear them. Each work item type can occur in at most one series.\"\x0f{\"maxItems\":50}R\x12recordNumberSeries:\x82\x01\xca\xf3\x18~\b\x01*z{\"additionalProperties\":false,\"dependentRequired\":{\"projectId\":[\"capturePreviewHash\"],\"capturePreviewHash\":[\"projectId\"]}}B\x10\n" +
 	"\x0e_draftRevisionB\a\n" +
 	"\x05_nameB\x0e\n" +
 	"\f_descriptionB\f\n" +
@@ -27101,7 +27102,7 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"_createdAtB\f\n" +
 	"\n" +
 	"_updatedAtB\r\n" +
-	"\v_detachedAt\"\x83\b\n" +
+	"\v_detachedAt\"\xbc\b\n" +
 	"\x16ProjectDefinitionDraft\x12-\n" +
 	"\tprojectId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x12\x96\x01\n" +
@@ -27109,9 +27110,9 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\x13baseProjectRevision\x18\x03 \x01(\x03BX\xd2\xf3\x18T\b\x03\x1aFPublished project configuration revision on which this draft is based.b\bRevisionH\x02R\x13baseProjectRevision\x88\x01\x01\x12\x86\x01\n" +
 	"\x14restoredFromRevision\x18\x04 \x01(\x03BM\xd2\xf3\x18I\x1a=Project definition release from which the draft was restored.b\bRevisionH\x03R\x14restoredFromRevision\x88\x01\x01\x12i\n" +
 	"\rconfiguration\x18\x05 \x01(\v2;.aster.project.v1.ProjectDefinitionDraft.ConfigurationValueB\x06\xd2\xf3\x18\x02\b\x04R\rconfiguration\x12\\\n" +
-	"\x0ftemplateUpgrade\x18\x06 \x01(\v22.aster.project.v1.ProjectDefinitionTemplateUpgradeR\x0ftemplateUpgrade\x1a\xc8\x01\n" +
+	"\x0ftemplateUpgrade\x18\x06 \x01(\v22.aster.project.v1.ProjectDefinitionTemplateUpgradeR\x0ftemplateUpgrade\x1a\x81\x02\n" +
 	"\x12ConfigurationValue\x12\x82\x01\n" +
-	"\x1fbusinessDefinitionConfiguration\x18\x01 \x01(\v20.aster.common.v1.BusinessDefinitionConfigurationB\x06\xd2\xf3\x18\x02(\x01R\x1fbusinessDefinitionConfiguration:-\xca\xf3\x18)\x18\x01*%{\"allOf\":[{\"required\":[\"revision\"]}]}:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\f\n" +
+	"\x1fbusinessDefinitionConfiguration\x18\x01 \x01(\v20.aster.common.v1.BusinessDefinitionConfigurationB\x06\xd2\xf3\x18\x02(\x01R\x1fbusinessDefinitionConfiguration:f\xca\xf3\x18b\x18\x01*^{\"allOf\":[{\"$ref\":\"#/components/schemas/StoredDefinitionDefaults\"},{\"required\":[\"revision\"]}]}:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\f\n" +
 	"\n" +
 	"_projectIdB\v\n" +
 	"\t_revisionB\x16\n" +
@@ -27363,15 +27364,14 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\rtaskTemplates\x18\x03 \x03(\v2\x1d.aster.common.v1.TaskTemplateB4\xd2\xf3\x180\x1a\x1dSend an empty array to clear.\"\x0f{\"maxItems\":40}R\rtaskTemplates\x12\xe1\x01\n" +
 	"\x13automationTemplates\x18\x04 \x03(\v2$.aster.project.v1.AutomationTemplateB\x88\x01\xd2\xf3\x18\x83\x01\x1apPortable rules adopted into the project configuration. The project automation API manages activation separately.\"\x0f{\"maxItems\":80}R\x13automationTemplates\x12\xd1\x01\n" +
 	"\x12recordNumberSeries\x18\x05 \x03(\v2$.aster.project.v1.RecordNumberSeriesB{\xd2\xf3\x18w\x1adNumbering definitions for newly created work items. Pass an empty array to disable future numbering.\"\x0f{\"maxItems\":50}R\x12recordNumberSeries:\x8a\x01\xca\xf3\x18\x85\x01\b\x01\"aProject content published without changing the project definition. Omit a section to preserve it.*\x1e{\"additionalProperties\":false}B\v\n" +
-	"\t_revision\"\xcf\n" +
-	"\n" +
+	"\t_revision\"\xc0\v\n" +
 	"\x14ProjectConfiguration\x121\n" +
 	"\brevision\x18\x01 \x01(\x03B\x10\xd2\xf3\x18\f\b\x01b\bRevisionH\x00R\brevision\x88\x01\x01\x12J\n" +
 	"\x05types\x18\x02 \x03(\v2\x1b.aster.common.v1.RecordTypeB\x17\xd2\xf3\x18\x13\b\x02\"\x0f{\"maxItems\":80}R\x05types\x12\xa8\x01\n" +
 	"\amodules\x18\x03 \x03(\v2\x1e.aster.common.v1.ProjectModuleBn\xd2\xf3\x18j\x1aVPublished navigation entries in display order. Multiple entries may use the same type.\"\x10{\"maxItems\":160}R\amodules\x12Q\n" +
 	"\trelations\x18\x04 \x03(\v2\x19.aster.common.v1.RelationB\x18\xd2\xf3\x18\x14\b\x03\"\x10{\"maxItems\":150}R\trelations\x12\xa9\x01\n" +
-	"\rtaskTemplates\x18\x05 \x03(\v2\x1d.aster.common.v1.TaskTemplateBd\xd2\xf3\x18`\x1aMOmit on publish to preserve existing templates. Send an empty array to clear.\"\x0f{\"maxItems\":40}R\rtaskTemplates\x12\xe1\x01\n" +
-	"\x13automationTemplates\x18\x06 \x03(\v2$.aster.project.v1.AutomationTemplateB\x88\x01\xd2\xf3\x18\x83\x01\x1apPortable rules adopted into the project configuration. The project automation API manages activation separately.\"\x0f{\"maxItems\":80}R\x13automationTemplates\x12\x80\x03\n" +
+	"\rtaskTemplates\x18\x05 \x03(\v2\x1d.aster.common.v1.TaskTemplateBd\xd2\xf3\x18`\x1aMOmit on publish to preserve existing templates. Send an empty array to clear.\"\x0f{\"maxItems\":40}R\rtaskTemplates\x12\xd2\x02\n" +
+	"\x13automationTemplates\x18\x06 \x03(\v2$.aster.project.v1.AutomationTemplateB\xf9\x01\xd2\xf3\x18\xf4\x01\x1a\x98\x01Stored templates always include conditions, conditionMatch and an operator for each condition. The project automation API manages activation separately.\"\x0f{\"maxItems\":80}ZF{\"allOf\":[{\"$ref\":\"#/components/schemas/AutomationStoredConditions\"}]}R\x13automationTemplates\x12\x80\x03\n" +
 	"\x12recordNumberSeries\x18\a \x03(\v2$.aster.project.v1.RecordNumberSeriesB\xa9\x02\xd2\xf3\x18\xa4\x02\x1a\x90\x02Numbering definitions for newly created work items. Omit on publish to preserve existing definitions, or pass an empty array to disable future numbering. Each work item type can occur in at most one series. Assigned codes and reserved prefixes survive removal of a series.\"\x0f{\"maxItems\":50}R\x12recordNumberSeries:\x99\x01\xca\xf3\x18\x94\x01\b\x01\"pThe project's runtime configuration. Types and relations are materialized from the published project definition.*\x1e{\"additionalProperties\":false}B\v\n" +
 	"\t_revision\"\xfd\x02\n" +
 	"\x12RecordNumberSeries\x12\x1f\n" +
@@ -27489,11 +27489,12 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"ValueEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12b\n" +
-	"\x05value\x18\x02 \x01(\v2L.aster.project.v1.TemplateSimulationDeliverableOutcomes.ValueEntryValueValueR\x05value:\x028\x01:\xb7\x01\xca\xf3\x18\xb2\x01\b\x01\x10\x01\"\xab\x01Conclusion outcomes keyed by binding ID. A deliverable that requires a conclusion and has no outcome here is unconcluded and blocks with plan_deliverable_conclusion_unmet.B\x84\x19\xc2\xf3\x18\x84\x03\n" +
-	"\x1fAutomationMetricDigestRuleShape\x12\xe0\x02{\"if\":{\"properties\":{\"trigger\":{\"properties\":{\"eventType\":{\"const\":\"automation.recurring_scheduled\"}}}}},\"then\":{\"properties\":{\"conditions\":{\"maxItems\":0},\"actions\":{\"maxItems\":1,\"items\":{\"properties\":{\"kind\":{\"const\":\"send_metric_digest\"}}}}}},\"else\":{\"properties\":{\"actions\":{\"items\":{\"properties\":{\"kind\":{\"not\":{\"const\":\"send_metric_digest\"}}}}}}}}\xc2\xf3\x18\xcb\x06\n" +
-	"!AutomationNodeNotificationTrigger\x12\xa5\x06{\"type\":\"object\",\"required\":[\"workflowId\"],\"oneOf\":[{\"required\":[\"eventType\",\"nodeId\"],\"not\":{\"required\":[\"nodeIds\"]},\"properties\":{\"eventType\":{\"const\":\"work_item.node_completed\"}}},{\"required\":[\"eventType\"],\"not\":{\"required\":[\"nodeIds\"]},\"properties\":{\"eventType\":{\"const\":\"work_item.node_activated\"}}},{\"required\":[\"eventType\",\"deadline\"],\"oneOf\":[{\"required\":[\"nodeId\"]},{\"required\":[\"nodeIds\"]}],\"properties\":{\"eventType\":{\"const\":\"work_item.date_reached\"},\"deadline\":{\"required\":[\"source\"],\"properties\":{\"source\":{\"enum\":[\"node_planned_start\",\"node_planned_due\"]}}}}},{\"required\":[\"eventType\",\"dwell\"],\"oneOf\":[{\"required\":[\"nodeId\"]},{\"required\":[\"nodeIds\"]}],\"properties\":{\"eventType\":{\"const\":\"work_item.dwell_elapsed\"},\"dwell\":{\"required\":[\"source\"],\"properties\":{\"source\":{\"const\":\"node\"}}}}}]}\xc2\xf3\x18\xb5\b\n" +
+	"\x05value\x18\x02 \x01(\v2L.aster.project.v1.TemplateSimulationDeliverableOutcomes.ValueEntryValueValueR\x05value:\x028\x01:\xb7\x01\xca\xf3\x18\xb2\x01\b\x01\x10\x01\"\xab\x01Conclusion outcomes keyed by binding ID. A deliverable that requires a conclusion and has no outcome here is unconcluded and blocks with plan_deliverable_conclusion_unmet.B\x93\x1b\xc2\xf3\x18\xa5\x03\n" +
+	"\x1fAutomationMetricDigestRuleShape\x12\x81\x03{\"if\":{\"properties\":{\"trigger\":{\"properties\":{\"eventType\":{\"const\":\"automation.recurring_scheduled\"}}}}},\"then\":{\"properties\":{\"conditionMatch\":{\"const\":\"all\"},\"conditions\":{\"maxItems\":0},\"actions\":{\"maxItems\":1,\"items\":{\"properties\":{\"kind\":{\"const\":\"send_metric_digest\"}}}}}},\"else\":{\"properties\":{\"actions\":{\"items\":{\"properties\":{\"kind\":{\"not\":{\"const\":\"send_metric_digest\"}}}}}}}}\xc2\xf3\x18\xa5\x06\n" +
+	"!AutomationNodeNotificationTrigger\x12\xff\x05{\"type\":\"object\",\"required\":[\"workflowId\"],\"oneOf\":[{\"required\":[\"eventType\",\"nodeId\"],\"not\":{\"required\":[\"nodeIds\"]},\"properties\":{\"eventType\":{\"const\":\"work_item.node_completed\"}}},{\"required\":[\"eventType\"],\"not\":{\"required\":[\"nodeIds\"]},\"properties\":{\"eventType\":{\"const\":\"work_item.node_activated\"}}},{\"required\":[\"eventType\",\"deadline\",\"nodeIds\"],\"properties\":{\"eventType\":{\"const\":\"work_item.date_reached\"},\"deadline\":{\"required\":[\"source\"],\"properties\":{\"source\":{\"enum\":[\"node_planned_start\",\"node_planned_due\"]}}}},\"not\":{\"required\":[\"nodeId\"]}},{\"required\":[\"eventType\",\"dwell\",\"nodeIds\"],\"properties\":{\"eventType\":{\"const\":\"work_item.dwell_elapsed\"},\"dwell\":{\"required\":[\"source\"],\"properties\":{\"source\":{\"const\":\"node\"}}}},\"not\":{\"required\":[\"nodeId\"]}}]}\xc2\xf3\x18\xb5\b\n" +
 	"$AutomationNotificationTriggerAllowed\x12\x8c\b{\"allOf\":[{\"if\":{\"required\":[\"actions\"],\"properties\":{\"actions\":{\"contains\":{\"required\":[\"recipients\"],\"properties\":{\"recipients\":{\"contains\":{\"required\":[\"addedOnly\"],\"properties\":{\"addedOnly\":{\"const\":true}}}}}}}}},\"then\":{\"properties\":{\"trigger\":{\"properties\":{\"eventType\":{\"const\":\"work_item.assignees_changed\"}}}}}},{\"if\":{\"required\":[\"actions\"],\"properties\":{\"actions\":{\"contains\":{\"required\":[\"recipients\"],\"properties\":{\"recipients\":{\"contains\":{\"required\":[\"kind\"],\"properties\":{\"kind\":{\"const\":\"trigger_node_assignees\"}}}}}}}}},\"then\":{\"properties\":{\"trigger\":{\"$ref\":\"#/components/schemas/AutomationNodeNotificationTrigger\"}}}},{\"if\":{\"required\":[\"actions\"],\"properties\":{\"actions\":{\"contains\":{\"required\":[\"recipients\"],\"properties\":{\"recipients\":{\"contains\":{\"required\":[\"kind\"],\"properties\":{\"kind\":{\"const\":\"trigger_actor\"}}}}}}}}},\"then\":{\"properties\":{\"trigger\":{\"properties\":{\"eventType\":{\"not\":{\"enum\":[\"work_item.created\",\"work_item.date_reached\",\"work_item.dwell_elapsed\",\"automation.collection_scheduled\"]}}}}}}}]}\xc2\xf3\x18\xb4\x04\n" +
-	"&AutomationCollectionConditionsRequired\x12\x89\x04{\"if\":{\"required\":[\"trigger\"],\"properties\":{\"trigger\":{\"required\":[\"eventType\"],\"properties\":{\"eventType\":{\"const\":\"automation.collection_scheduled\"}}}}},\"then\":{\"description\":\"Structured filters must all match. conditionMatch applies to the conditions. The combined count must be 1 to 20.\",\"anyOf\":[{\"required\":[\"conditions\"],\"properties\":{\"conditions\":{\"minItems\":1}}},{\"properties\":{\"trigger\":{\"required\":[\"collection\"],\"properties\":{\"collection\":{\"required\":[\"filters\"],\"properties\":{\"filters\":{\"minItems\":1}}}}}}}]}}\xc2\xf3\x18\xf1\x01\n" +
+	"&AutomationCollectionConditionsRequired\x12\x89\x04{\"if\":{\"required\":[\"trigger\"],\"properties\":{\"trigger\":{\"required\":[\"eventType\"],\"properties\":{\"eventType\":{\"const\":\"automation.collection_scheduled\"}}}}},\"then\":{\"description\":\"Structured filters must all match. conditionMatch applies to the conditions. The combined count must be 1 to 20.\",\"anyOf\":[{\"required\":[\"conditions\"],\"properties\":{\"conditions\":{\"minItems\":1}}},{\"properties\":{\"trigger\":{\"required\":[\"collection\"],\"properties\":{\"collection\":{\"required\":[\"filters\"],\"properties\":{\"filters\":{\"minItems\":1}}}}}}}]}}\xc2\xf3\x18\x8f\x02\n" +
+	"\x1aAutomationStoredConditions\x12\xf0\x01{\"required\":[\"conditions\",\"conditionMatch\"],\"properties\":{\"conditions\":{\"items\":{\"required\":[\"operator\"]}},\"trigger\":{\"properties\":{\"deadline\":{\"properties\":{\"recurrence\":{\"properties\":{\"stopWhen\":{\"items\":{\"required\":[\"operator\"]}}}}}}}}}}\xc2\xf3\x18\xf1\x01\n" +
 	"!MemberWorkItemNotificationActions\x12\xcb\x01{\"if\":{\"required\":[\"actionable\"],\"properties\":{\"actionable\":{\"const\":true}}},\"then\":{\"properties\":{\"content\":{\"required\":[\"actions\"]}}},\"else\":{\"properties\":{\"content\":{\"not\":{\"required\":[\"actions\"]}}}}}Z@github.com/AsterLabsHQ/aster-proto/business/project/v1;projectv1b\x06proto3"
 
 var (

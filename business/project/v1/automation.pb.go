@@ -1224,10 +1224,10 @@ const file_business_project_v1_automation_proto_rawDesc = "" +
 	"%ListProjectAutomationTemplatesRequest\x12<\n" +
 	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01B\f\n" +
 	"\n" +
-	"_projectId\"\xba\x05\n" +
+	"_projectId\"\xff\x05\n" +
 	"#ListProjectAutomationTemplatesReply\x12=\n" +
 	"\x0econfigRevision\x18\x01 \x01(\x03B\x10\xd2\xf3\x18\f\b\x02b\bRevisionH\x00R\x0econfigRevision\x88\x01\x01\x12b\n" +
-	"\x05items\x18\x02 \x03(\v2D.aster.project.v1.ListProjectAutomationTemplatesReply.ItemsItemValueB\x06\xd2\xf3\x18\x02\b\x01R\x05items\x1a\xdc\x03\n" +
+	"\x05items\x18\x02 \x03(\v2D.aster.project.v1.ListProjectAutomationTemplatesReply.ItemsItemValueB\x06\xd2\xf3\x18\x02\b\x01R\x05items\x1a\xa1\x04\n" +
 	"\x0eItemsItemValue\x12n\n" +
 	"\x18automationTemplateFields\x18\x01 \x01(\v2*.aster.project.v1.AutomationTemplateFieldsB\x06\xd2\xf3\x18\x02(\x01R\x18automationTemplateFields\x12s\n" +
 	"\afields2\x18\x02 \x01(\v2Q.aster.project.v1.ListProjectAutomationTemplatesReply.ItemsItemValue.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1a\xbb\x01\n" +
@@ -1235,19 +1235,19 @@ const file_business_project_v1_automation_proto_rawDesc = "" +
 	"\x04rule\x18\x01 \x01(\v2 .aster.project.v1.AutomationRuleR\x04rule\x12U\n" +
 	"\x1bactivatedFromConfigRevision\x18\x02 \x01(\x03B\x0e\xd2\xf3\x18\n" +
 	"b\bRevisionH\x00R\x1bactivatedFromConfigRevision\x88\x01\x01B\x1e\n" +
-	"\x1c_activatedFromConfigRevision:'\xca\xf3\x18#\x18\x01*\x1f{\"unevaluatedProperties\":false}B\x11\n" +
+	"\x1c_activatedFromConfigRevision:l\xca\xf3\x18h\x18\x01*d{\"unevaluatedProperties\":false,\"allOf\":[{\"$ref\":\"#/components/schemas/AutomationStoredConditions\"}]}B\x11\n" +
 	"\x0f_configRevision\"s\n" +
 	"%ListProjectAutomationExecutorsRequest\x12<\n" +
 	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01B\f\n" +
 	"\n" +
-	"_projectId\"\x80\x03\n" +
+	"_projectId\"\x82\x03\n" +
 	"#ListProjectAutomationExecutorsReply\x12b\n" +
-	"\x05items\x18\x01 \x03(\v2D.aster.project.v1.ListProjectAutomationExecutorsReply.ItemsItemValueB\x06\xd2\xf3\x18\x02\b\x01R\x05items\x1a\xf4\x01\n" +
+	"\x05items\x18\x01 \x03(\v2D.aster.project.v1.ListProjectAutomationExecutorsReply.ItemsItemValueB\x06\xd2\xf3\x18\x02\b\x01R\x05items\x1a\xf6\x01\n" +
 	"\x0eItemsItemValue\x12\x1f\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
-	"\x04name\x18\x02 \x01(\tB\x06\xd2\xf3\x18\x02\b\x02H\x01R\x04name\x88\x01\x01\x12{\n" +
-	"\x10automationAssign\x18\x03 \x01(\bBJ\xd2\xf3\x18F\x1aDWhether this installation can execute set_assignees on this project.H\x02R\x10automationAssign\x88\x01\x01B\x05\n" +
+	"\x04name\x18\x02 \x01(\tB\x06\xd2\xf3\x18\x02\b\x02H\x01R\x04name\x88\x01\x01\x12}\n" +
+	"\x10automationAssign\x18\x03 \x01(\bBL\xd2\xf3\x18H\b\x03\x1aDWhether this installation can execute set_assignees on this project.H\x02R\x10automationAssign\x88\x01\x01B\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\x13\n" +
 	"\x11_automationAssign\"\xf8\x03\n" +
