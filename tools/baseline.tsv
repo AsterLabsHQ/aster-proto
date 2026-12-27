@@ -114,7 +114,7 @@ POST	/open/v1/application-installations	installApplication	identity	true	false	6
 POST	/open/v1/application-installations/{installationId}:rotate-secret	rotateApplicationSecret	identity	true	false	6	[]	a576e063e59dbd700fd55f106964c2a375e7c7c8ed5f1ea7b865c814478ce922
 DELETE	/open/v1/application-installations/{installationId}	uninstallApplication	identity	true	false	6	[]	4319643ce8bfa645b0b5576a2af767041df28ebc7c041abdb2a6daf0b47906d9
 GET	/open/v1/application-installations/{installationId}/projects	listApplicationProjectGrants	identity	true	false	6	[]	a76af96af2249b16f3630288f168d10b5c2fd395557b5c2c4e3be3d5f4c1d5ce
-PUT	/open/v1/application-installations/{installationId}/projects/{projectId}	setApplicationProjectGrant	identity	true	false	6	[]	95c76cb3923a98bb5424675117e75c1197e5a9cbf1acbb9c615414ec624aa85b
+PUT	/open/v1/application-installations/{installationId}/projects/{projectId}	setApplicationProjectGrant	identity	true	false	6	[]	fb57bf1d1e392a55fad59eba5ae5a84cc3514acb63dd5697e80c7cb26fe3da00
 DELETE	/open/v1/application-installations/{installationId}/projects/{projectId}	removeApplicationProjectGrant	identity	true	false	6	[]	b722b5aba6fb868f335522f23f690b4b8452a770837677ae4e3bc878a3e58116
 GET	/open/v1/event-types	listEventTypes	identity	true	true	14	[[]]	c5ee63dfa3804a983255f810d11bdb5ffe8f478ef15f556ab826ac6822dcc2a0
 GET	/open/v1/subscriptions	listEventSubscriptions	identity	true	true	14	[["events:manage"]]	a68abbcabd6112bdc9bff69ae9957834736b7ec3068bc6f054009ae380c1bf6a
