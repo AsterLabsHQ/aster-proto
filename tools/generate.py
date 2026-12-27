@@ -158,9 +158,21 @@ def load_options(protoc, work):
     return annotations_pb2, options_pb2
 
 
-def build(work, out, args):
+def check_protoc():
     if run("protoc", "--version") != "libprotoc 36.1":
         raise ValueError("protoc 36.1 required")
+
+
+def plugin(name, out):
+    tool = "protoc-gen-" + name
+    return [
+        f"--plugin={tool}=" + run("go", "tool", "-n", tool),
+        f"--{name}_out=paths=source_relative:{out}",
+    ]
+
+
+def build(work, out, args):
+    check_protoc()
     kratos = json.loads(
         run("go", "mod", "download", "-json", "github.com/go-kratos/kratos/v3")
     )["Dir"]
@@ -181,15 +193,7 @@ def build(work, out, args):
         closure = compile(ROOT, entries, "--include_imports")
         selected = validate(root, closure, options_pb2, annotations_pb2)
 
-    plugins = []
-    for name in ("go", "go-http"):
-        tool = "protoc-gen-" + name
-        plugins.extend(
-            [
-                f"--plugin={tool}=" + run("go", "tool", "-n", tool),
-                f"--{name}_out=paths=source_relative:{out}",
-            ]
-        )
+    plugins = [*plugin("go", out), *plugin("go-http", out)]
     if args.surface:
         files = compile(ROOT, selected, *plugins)
         expected = {
@@ -213,11 +217,9 @@ def build(work, out, args):
         return
     files = compile(ROOT, sources, *plugins)
     check_imports(files)
-    tool = "protoc-gen-go-grpc"
     run(
         *protoc,
-        f"--plugin={tool}=" + run("go", "tool", "-n", tool),
-        f"--go-grpc_out=paths=source_relative:{out}",
+        *plugin("go-grpc", out),
         "business/support/identity/v1/identity.proto",
     )
     forward_http(out, files)
@@ -273,7 +275,7 @@ def main():
             existing = {
                 p
                 for p in Path(".").rglob("*.pb.go")
-                if p.parts[0] not in sdk.SDKS.values()
+                if p.parts[0] != "events" and p.parts[0] not in sdk.SDKS.values()
             }
         if args.sdk and not args.check:
             for path in sorted(existing - generated):

@@ -11,6 +11,24 @@
 
 [归属表](ownership.tsv)逐项记录 541 个 HTTP 操作的源文件、领域、受众、凭据位集、scope 组、线上 RPC 全名和输入输出。两个网关合计 528 个不同操作。受众取自[原始授权顺序表](tools/baseline.tsv)，不能按路径前缀推断。内部 Identity.Authenticate 单独使用 gRPC，不计入 HTTP 操作。
 
+## 内部事件契约
+
+[events](events) 与两套 HTTP SDK 共用根 Go 模块，单独生成和提交绑定。以 `events/` 为导入根，跨文件引用写成 `<领域>/v1/<文件>.proto`。事件不导入 common、business 或 openapi，两个 SDK 也不得直接或间接依赖事件。
+
+[工作项](events/workitem/v1/events.proto)正文只记录标识和变更事实。租户、项目、事件 ID、发生时间、聚合标识和序号由信封提供。资源修订号与消息序号独立，同一次修订可以产生多条事件。[项目流](events/projectstream/v1/fact.proto)只保留事件名和资源引用。删除字段时用 `reserved` 保留原名和编号，改变字段含义须另开主版。
+
+按[本地生成](#本地生成)准备环境，另装 Buf 1.50.0。在仓库根目录运行以下命令。
+
+```sh
+python3 -B tools/events.py
+python3 -B tools/events.py --check
+python3 -B tools/events_test.py
+(cd events && buf format --diff --exit-code && buf lint && buf build)
+go build -mod=readonly ./events/...
+```
+
+[事件检查](.github/workflows/events.yml)按 WIRE_JSON 与 PR 目标提交或 master 推送前的提交比较。基准提交尚无事件目录时跳过该项。生成器从空目录重建并逐文件比对，移除或改名后需一并清理旧绑定。SDK 同步流程不回写事件绑定。
+
 ## 使用 Go SDK
 
 [业务 SDK](api-biz-go-sdk) 和 [开放 SDK](api-open-go-sdk) 是同一 Go 模块中的两个包。用已同步生成物的完整提交锁定版本，两个入口可以和原来的 Go 路径一起导入。无需在下游运行 protoc 或配置 replace。

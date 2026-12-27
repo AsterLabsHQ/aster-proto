@@ -1,3 +1,4 @@
 *.pb.go linguist-generated=true
 *.pb.validate.go linguist-generated=true
 ownership.tsv linguist-generated=true
+events/** text eol=lf

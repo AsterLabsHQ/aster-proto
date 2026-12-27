@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package projectstream.v1;
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/events/projectstream/v1;projectstreamv1";
+
+// Minimal project copy. The resource belongs to the originating domain.
+message ProjectFactV1 {
+  // Domain event name, for example work_item.updated.
+  string event_name = 1;
+  string resource_type = 2;
+  string resource_id = 3;
+  // Resource revision when available, independent of stream ordering.
+  optional int64 revision = 4;
+}

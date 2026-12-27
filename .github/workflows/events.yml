@@ -1,0 +1,68 @@
+name: Events
+
+"on":
+  pull_request:
+    paths: ["events/**", "tools/**", ".github/workflows/events.yml"]
+  push:
+    branches: [master]
+    paths: ["events/**", "tools/**", ".github/workflows/events.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+      GOWORK: "off"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.BASE_SHA != '0000000000000000000000000000000000000000'
+        with:
+          ref: ${{ env.BASE_SHA }}
+          path: baseline
+          sparse-checkout: events
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.26.12"
+          cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13.9"
+      - name: Install locked build tools
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          release=https://github.com/bufbuild/buf/releases/download/v1.50.0
+          curl -fsSL --retry 3 "$release/buf-Linux-x86_64" -o buf-Linux-x86_64
+          echo "154ea883ce098eac4fa106ff9ee4e4964bb97f809dd8ec9c34a432b466ce1494  buf-Linux-x86_64" | sha256sum -c -
+          curl -fsSL --retry 3 https://github.com/protocolbuffers/protobuf/releases/download/v36.1/protoc-36.1-linux-x86_64.zip -o protoc.zip
+          echo "c4bc672d9d49214dc8cafdceadf4df92182d6ca8e3ec65a56b2d7de5602669b4  protoc.zip" | sha256sum -c -
+          unzip -q protoc.zip -d protoc
+          install -m 755 buf-Linux-x86_64 protoc/bin/buf
+          echo "$RUNNER_TEMP/protoc/bin" >> "$GITHUB_PATH"
+          python -m pip install --no-cache-dir --only-binary=:all: -r "$GITHUB_WORKSPACE/tools/requirements.txt"
+      - name: Check event contracts
+        working-directory: events
+        run: |
+          set -euo pipefail
+          buf format --diff --exit-code
+          buf lint
+          buf build
+          if [[ -d ../baseline/events ]]; then
+            buf breaking --against ../baseline/events
+          else
+            echo "No event contracts on the base revision"
+          fi
+      - name: Verify and compile event bindings
+        run: |
+          python -B tools/events_test.py
+          python -B tools/events.py --check
+          go build -mod=readonly ./events/...
