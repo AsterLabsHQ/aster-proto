@@ -8288,7 +8288,7 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\afields2\x18\x02 \x01(\v2..aster.insights.v1.SavedViewInput.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1a\xc8\x04\n" +
 	"\fFields2Value\x12\xb0\x01\n" +
 	"\x06access\x18\x01 \x01(\v2%.aster.insights.v1.ViewAccessSettingsBq\xd2\xf3\x18m\x1akCreate-only access settings for shared views. Omission uses project-wide access with an empty grant roster.R\x06access\x12\xdd\x01\n" +
-	"\trecordIds\x18\x02 \x03(\v2\x1b.aster.common.v1.WorkItemIdB\xa1\x01\xd2\xf3\x18\x9c\x01\x1auCreate-only seed for a fixed view. IDs must identify active readable work items of the selected type in this project.\"#{\"maxItems\":500,\"uniqueItems\":true}R\trecordIds:\xa4\x01\xca\xf3\x18\x9f\x01*\x9c\x01{\"dependentSchemas\":{\"recordIds\":{\"required\":[\"scope\"],\"properties\":{\"scope\":{\"const\":\"fixed\"}}},\"access\":{\"properties\":{\"visibility\":{\"const\":\"shared\"}}}}}:)\xca\xf3\x18%\b\x01\x18\x01*\x1f{\"unevaluatedProperties\":false}\"\xb2\x04\n" +
+	"\trecordIds\x18\x02 \x03(\v2\x1b.aster.common.v1.WorkItemIdB\xa1\x01\xd2\xf3\x18\x9c\x01\x1auCreate-only seed for a fixed view. IDs must identify active readable work items of the selected type in this project.\"#{\"maxItems\":500,\"uniqueItems\":true}R\trecordIds:\xa4\x01\xca\xf3\x18\x9f\x01*\x9c\x01{\"dependentSchemas\":{\"recordIds\":{\"required\":[\"scope\"],\"properties\":{\"scope\":{\"const\":\"fixed\"}}},\"access\":{\"properties\":{\"visibility\":{\"const\":\"shared\"}}}}}:)\xca\xf3\x18%\b\x01\x18\x01*\x1f{\"unevaluatedProperties\":false}\"\x96\x05\n" +
 	"\x14ProjectViewEditInput\x12l\n" +
 	"\x17savedViewWritableFields\x18\x01 \x01(\v2*.aster.insights.v1.SavedViewWritableFieldsB\x06\xd2\xf3\x18\x02(\x01R\x17savedViewWritableFields\x12V\n" +
 	"\afields2\x18\x02 \x01(\v24.aster.insights.v1.ProjectViewEditInput.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1a\xa8\x02\n" +
@@ -8296,14 +8296,14 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\brevision\x18\x01 \x01(\tB#\xd2\xf3\x18\x1f\b\x01b\x1bProjectViewSettingsRevisionH\x00R\brevision\x88\x01\x01\x12\xb0\x01\n" +
 	"\x0freplaceCriteria\x18\x02 \x01(\bB\x80\x01\xd2\xf3\x18|\x1azExplicitly replace query criteria or change a shared view audience. A shared view requires a direct project administrator.H\x01R\x0freplaceCriteria\x88\x01\x01B\v\n" +
 	"\t_revisionB\x12\n" +
-	"\x10_replaceCriteria:)\xca\xf3\x18%\b\x01\x18\x01*\x1f{\"unevaluatedProperties\":false}\"\xed&\n" +
+	"\x10_replaceCriteria:\x8c\x01\xca\xf3\x18\x87\x01\b\x01\x18\x01*\x80\x01{\"unevaluatedProperties\":false,\"if\":{\"required\":[\"mode\"],\"properties\":{\"mode\":{\"const\":\"board\"}}},\"then\":{\"required\":[\"board\"]}}\"\x8c(\n" +
 	"\x17SavedViewWritableFields\x120\n" +
 	"\x04name\x18\x01 \x01(\tB\x17\xd2\xf3\x18\x13\b\x01\"\x0f{\"minLength\":1}H\x00R\x04name\x88\x01\x01\x12f\n" +
 	"\n" +
 	"visibility\x18\x02 \x01(\x0e29.aster.insights.v1.SavedViewWritableFields.VisibilityKindB\x06\xd2\xf3\x18\x02\b\x02H\x01R\n" +
-	"visibility\x88\x01\x01\x12\xe8\x02\n" +
-	"\x10criteriaAudience\x18\x03 \x01(\x0e2?.aster.insights.v1.SavedViewWritableFields.CriteriaAudienceKindB\xf5\x01\xd2\xf3\x18\xf0\x01\x1a\xed\x01Shared views default to view_readers on create. On update, omission preserves the current audience. A direct project administrator can change it with replaceCriteria. The view_readers audience requires readable criteria and dependencies.H\x02R\x10criteriaAudience\x88\x01\x01\x12\xa7\x01\n" +
-	"\x05scope\x18\x04 \x01(\x0e24.aster.insights.v1.SavedViewWritableFields.ScopeKindBV\xd2\xf3\x18R\x1aPDefaults to condition on create. On update, omission preserves the stored scope.H\x03R\x05scope\x88\x01\x01\x12%\n" +
+	"visibility\x88\x01\x01\x12\xf5\x02\n" +
+	"\x10criteriaAudience\x18\x03 \x01(\x0e2?.aster.insights.v1.SavedViewWritableFields.CriteriaAudienceKindB\x82\x02\xd2\xf3\x18\xfd\x01\x1a\xfa\x01Shared views default to view_readers on create. Updates retain the current audience unless you supply a new one. A direct project administrator can change it with replaceCriteria. The view_readers audience requires readable criteria and dependencies.H\x02R\x10criteriaAudience\x88\x01\x01\x12\xe3\x01\n" +
+	"\x05scope\x18\x04 \x01(\x0e24.aster.insights.v1.SavedViewWritableFields.ScopeKindB\x91\x01\xd2\xf3\x18\x8c\x01\x1aqDefaults to condition on create and update. For a fixed view, send fixed and the original typeId on every update.\"\x17{\"default\":\"condition\"}H\x03R\x05scope\x88\x01\x01\x12%\n" +
 	"\x06typeId\x18\x05 \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x04R\x06typeId\x88\x01\x01\x12T\n" +
 	"\x04mode\x18\x06 \x01(\x0e23.aster.insights.v1.SavedViewWritableFields.ModeKindB\x06\xd2\xf3\x18\x02\b\x03H\x05R\x04mode\x88\x01\x01\x12<\n" +
 	"\x04tree\x18\a \x01(\v2(.aster.common.v1.ProjectTreeViewSettingsR\x04tree\x12H\n" +
@@ -8326,8 +8326,8 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"fieldSorts\x18\x12 \x03(\v2%.aster.common.v1.RecordQueryFieldSortB\xf5\x01\xd2\xf3\x18\xf0\x01\x1a\xd0\x01Saved ordering for list and board views, not combined with formulaSort. An explicit sort, formulaSort or fieldSorts in a query or query export takes precedence. Tree and schedule queries keep their own order.\"\x1b{\"minItems\":1,\"maxItems\":3}R\n" +
 	"fieldSorts\x12\xd4\x01\n" +
-	"\fquickFilters\x18\x13 \x03(\v2 .aster.common.v1.ViewQuickFilterB\x8d\x01\xd2\xf3\x18\x88\x01\x1auNamed filters that readers of the view switch on and off. A filter on fields that the caller cannot read is left out.\"\x0f{\"maxItems\":10}R\fquickFilters\x12\x96\x03\n" +
-	"\x05board\x18\x14 \x01(\v2+.aster.insights.v1.ProjectBoardViewSettingsB\xd2\x02\xd2\xf3\x18\xcd\x02\x1a\xca\x02Omission on update preserves the saved settings, even with replaceCriteria. Supply the complete object to replace them or {} to clear them. Changing a shared board requires a direct project administrator. Set replaceCriteria to true for an administrator-only audience or when editing your own private board as a non-administrator.R\x05board\x12\xfe\x02\n" +
+	"\fquickFilters\x18\x13 \x03(\v2 .aster.common.v1.ViewQuickFilterB\x8d\x01\xd2\xf3\x18\x88\x01\x1auNamed filters that readers of the view switch on and off. A filter on fields that the caller cannot read is left out.\"\x0f{\"maxItems\":10}R\fquickFilters\x12\xec\x03\n" +
+	"\x05board\x18\x14 \x01(\v2+.aster.insights.v1.ProjectBoardViewSettingsB\xa8\x03\xd2\xf3\x18\xa3\x03\x1a\xa0\x03Required when editing a view with mode board. An empty object means no board settings. A direct project administrator can replace the entire board. Set replaceCriteria to true for an administrator-only audience or to replace your own private board as a non-administrator. Other edits must echo the complete visible board, or send an empty object when none is visible. Hidden settings remain unchanged on those edits.R\x05board\x12\xfe\x02\n" +
 	"\agroupBy\x18\x15 \x01(\v2\x1c.aster.common.v1.ViewGroupByB\xc5\x02\xd2\xf3\x18\xc0\x02\x1a\xbd\x02What the client groups by when the view opens, for list and board views. Pass it to groupRecords. A field has the kind select, multi_select, member, multi_member, boolean or tags. Not combined with groupFieldId. A board with lanes or limits groups by status only. Omission on update follows the rules of groupFieldId.R\agroupBy\"t\n" +
 	"\x0eVisibilityKind\x12\x1a\n" +
 	"\x16VISIBILITY_UNSPECIFIED\x10\x00\x12#\n" +
@@ -8448,7 +8448,7 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\x13_membershipRevisionB\x15\n" +
 	"\x13_canAddFixedMembersB\x14\n" +
 	"\x12_lifecycleRevisionB\x15\n" +
-	"\x13_canReplaceCriteria:\b\xca\xf3\x18\x04\b\x01\x18\x01\"\xc8\x1f\n" +
+	"\x13_canReplaceCriteria:\b\xca\xf3\x18\x04\b\x01\x18\x01\"\xa8\x1f\n" +
 	"\x11SavedViewMetadata\x12\x1f\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
@@ -8459,8 +8459,9 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\x10criteriaAudience\x18\x04 \x01(\x0e29.aster.insights.v1.SavedViewMetadata.CriteriaAudienceKindBN\xd2\xf3\x18J\x1aHVisible query audience for a shared view. Private views omit this field.H\x03R\x10criteriaAudience\x88\x01\x01\x12\xa9\x01\n" +
 	"\n" +
 	"accessMode\x18\x05 \x01(\v2!.aster.insights.v1.ViewAccessModeBf\xd2\xf3\x18b\x1a`Access mode for a shared view. The access endpoint returns the roster to project administrators.R\n" +
-	"accessMode\x12\x98\x01\n" +
-	"\x05scope\x18\x06 \x01(\x0e2..aster.insights.v1.SavedViewMetadata.ScopeKindBM\xd2\xf3\x18I\x1aGThe fixed value identifies a fixed view. Omitted scope means condition.H\x04R\x05scope\x88\x01\x01\x12%\n" +
+	"accessMode\x12y\n" +
+	"\x05scope\x18\x06 \x01(\x0e2..aster.insights.v1.SavedViewMetadata.ScopeKindB.\xd2\xf3\x18*\b\n" +
+	"\x1a&The saved scope is condition or fixed.H\x04R\x05scope\x88\x01\x01\x12%\n" +
 	"\x06typeId\x18\a \x01(\tB\b\xd2\xf3\x18\x04b\x02IdH\x05R\x06typeId\x88\x01\x01\x12N\n" +
 	"\x04mode\x18\b \x01(\x0e2-.aster.insights.v1.SavedViewMetadata.ModeKindB\x06\xd2\xf3\x18\x02\b\x04H\x06R\x04mode\x88\x01\x01\x12<\n" +
 	"\x04tree\x18\t \x01(\v2(.aster.common.v1.ProjectTreeViewSettingsR\x04tree\x12H\n" +
@@ -8568,15 +8569,15 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\x12ViewAccessSettings\x12=\n" +
 	"\x04mode\x18\x01 \x01(\v2!.aster.insights.v1.ViewAccessModeB\x06\xd2\xf3\x18\x02\b\x01R\x04mode\x12C\n" +
 	"\x06grants\x18\x02 \x01(\v2#.aster.insights.v1.ViewAccessGrantsB\x06\xd2\xf3\x18\x02\b\x02R\x06grants\x12\xa4\x01\n" +
-	"\vgroupGrants\x18\x03 \x01(\v2(.aster.insights.v1.ViewAccessGroupGrantsBX\xd2\xf3\x18T\x1aROptional permission group grants at creation. Omission starts with an empty array.R\vgroupGrants:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xa5\x03\n" +
+	"\vgroupGrants\x18\x03 \x01(\v2(.aster.insights.v1.ViewAccessGroupGrantsBX\xd2\xf3\x18T\x1aROptional permission group grants at creation. Omission starts with an empty array.R\vgroupGrants:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xac\x03\n" +
 	"\x0fViewAccessInput\x12=\n" +
 	"\x04mode\x18\x01 \x01(\v2!.aster.insights.v1.ViewAccessModeB\x06\xd2\xf3\x18\x02\b\x01R\x04mode\x12C\n" +
-	"\x06grants\x18\x02 \x01(\v2#.aster.insights.v1.ViewAccessGrantsB\x06\xd2\xf3\x18\x02\b\x02R\x06grants\x12\xa5\x01\n" +
-	"\vgroupGrants\x18\x03 \x01(\v2(.aster.insights.v1.ViewAccessGroupGrantsBY\xd2\xf3\x18U\x1aSOmission preserves the current permission group grants. An empty array clears them.R\vgroupGrants\x121\n" +
-	"\brevision\x18\x04 \x01(\x03B\x10\xd2\xf3\x18\f\b\x03b\bRevisionH\x00R\brevision\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
-	"\t_revision\"\x9e\x01\n" +
+	"\x06grants\x18\x02 \x01(\v2#.aster.insights.v1.ViewAccessGrantsB\x06\xd2\xf3\x18\x02\b\x02R\x06grants\x12\xac\x01\n" +
+	"\vgroupGrants\x18\x03 \x01(\v2(.aster.insights.v1.ViewAccessGroupGrantsB`\xd2\xf3\x18\\\b\x03\x1aXComplete list of permission group grants. Send an empty array to clear all group grants.R\vgroupGrants\x121\n" +
+	"\brevision\x18\x04 \x01(\x03B\x10\xd2\xf3\x18\f\b\x04b\bRevisionH\x00R\brevision\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
+	"\t_revision\"t\n" +
 	"\x12ViewAccessResponse\x12T\n" +
-	"\x0fviewAccessInput\x18\x01 \x01(\v2\".aster.insights.v1.ViewAccessInputB\x06\xd2\xf3\x18\x02(\x01R\x0fviewAccessInput:2\xca\xf3\x18.\b\x01\x18\x01*({\"allOf\":[{\"required\":[\"groupGrants\"]}]}\"\xf9\x04\n" +
+	"\x0fviewAccessInput\x18\x01 \x01(\v2\".aster.insights.v1.ViewAccessInputB\x06\xd2\xf3\x18\x02(\x01R\x0fviewAccessInput:\b\xca\xf3\x18\x04\b\x01\x18\x01\"\xf9\x04\n" +
 	"\x18FixedViewMembershipInput\x12F\n" +
 	"\brevision\x18\x01 \x01(\tB%\xd2\xf3\x18!\b\x01b\x1dProjectViewMembershipRevisionH\x00R\brevision\x88\x01\x01\x12j\n" +
 	"\faddRecordIds\x18\x02 \x03(\v2\x1b.aster.common.v1.WorkItemIdB)\xd2\xf3\x18%\"#{\"maxItems\":500,\"uniqueItems\":true}R\faddRecordIds\x12p\n" +
@@ -8616,15 +8617,15 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\t_revisionB\n" +
 	"\n" +
 	"\b_canEditB\x0e\n" +
-	"\f_hasOverride\"\x8b\x11\n" +
+	"\f_hasOverride\"\xc8\x11\n" +
 	"\x11PanoramaViewInput\x12@\n" +
 	"\x04name\x18\x01 \x01(\tB'\xd2\xf3\x18#\b\x01\"\x1f{\"minLength\":1,\"maxLength\":120}H\x00R\x04name\x88\x01\x01\x12)\n" +
 	"\aspaceId\x18\x02 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x02b\x02IdH\x01R\aspaceId\x88\x01\x01\x12`\n" +
 	"\n" +
 	"visibility\x18\x03 \x01(\x0e23.aster.insights.v1.PanoramaViewInput.VisibilityKindB\x06\xd2\xf3\x18\x02\b\x03H\x02R\n" +
-	"visibility\x88\x01\x01\x12a\n" +
-	"\x05scope\x18\x04 \x01(\v2$.aster.insights.v1.PanoramaViewScopeB%\xd2\xf3\x18!\x1a\x1fOmission means condition scope.R\x05scope\x12\xb9\x01\n" +
+	"visibility\x88\x01\x01\x12\x9d\x01\n" +
+	"\x05scope\x18\x04 \x01(\v2$.aster.insights.v1.PanoramaViewScopeBa\xd2\xf3\x18]\x1aBDefaults to condition. Send fixed to select work items explicitly.\"\x17{\"default\":\"condition\"}R\x05scope\x12\xb9\x01\n" +
 	"\x06access\x18\x05 \x01(\v2-.aster.insights.v1.PanoramaViewAccessSettingsBr\xd2\xf3\x18n\x1alCreate-only access settings for a shared panorama view. Omission uses space access with empty grant rosters.R\x06access\x12\xe6\x01\n" +
 	"\arecords\x18\x06 \x03(\v2(.aster.insights.v1.PanoramaViewRecordRefB\xa1\x01\xd2\xf3\x18\x9c\x01\x1auCreate-only seed for a fixed panorama view. References must name active, readable work items from configured sources.\"#{\"maxItems\":500,\"uniqueItems\":true}R\arecords\x124\n" +
 	"\x04sort\x18\a \x01(\v2 .aster.common.v1.RecordQuerySortR\x04sort\x12\xb7\x01\n" +
@@ -8676,7 +8677,7 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\x05_name:\xa2\x01\xca\xf3\x18\x9d\x01\b\x01*\x98\x01{\"additionalProperties\":false,\"if\":{\"required\":[\"rebindFields\"],\"properties\":{\"rebindFields\":{\"const\":true}}},\"then\":{\"required\":[\"defaultOperations\"]}}B\v\n" +
 	"\t_revisionB\x0f\n" +
 	"\r_rebindFieldsB\a\n" +
-	"\x05_name\"\xff\x10\n" +
+	"\x05_name\"\xf0\x10\n" +
 	"\fPanoramaView\x12\x1f\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
@@ -8685,8 +8686,8 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\xd2\xf3\x18\x06\b\x03b\x02IdH\x02R\aspaceId\x88\x01\x01\x12[\n" +
 	"\n" +
 	"visibility\x18\x04 \x01(\x0e2..aster.insights.v1.PanoramaView.VisibilityKindB\x06\xd2\xf3\x18\x02\b\x04H\x03R\n" +
-	"visibility\x88\x01\x01\x12y\n" +
-	"\x05scope\x18\x05 \x01(\v2$.aster.insights.v1.PanoramaViewScopeB=\xd2\xf3\x189\x1a7Fixed scope is explicit. Omitted scope means condition.R\x05scope\x12I\n" +
+	"visibility\x88\x01\x01\x12j\n" +
+	"\x05scope\x18\x05 \x01(\v2$.aster.insights.v1.PanoramaViewScopeB.\xd2\xf3\x18*\b\t\x1a&The saved scope is condition or fixed.R\x05scope\x12I\n" +
 	"\n" +
 	"accessMode\x18\x06 \x01(\v2).aster.insights.v1.PanoramaViewAccessModeR\n" +
 	"accessMode\x124\n" +
@@ -8753,15 +8754,15 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\x1aPanoramaViewAccessSettings\x12E\n" +
 	"\x04mode\x18\x01 \x01(\v2).aster.insights.v1.PanoramaViewAccessModeB\x06\xd2\xf3\x18\x02\b\x01R\x04mode\x12C\n" +
 	"\x06grants\x18\x02 \x01(\v2#.aster.insights.v1.ViewAccessGrantsB\x06\xd2\xf3\x18\x02\b\x02R\x06grants\x12\xa4\x01\n" +
-	"\vgroupGrants\x18\x03 \x01(\v2(.aster.insights.v1.ViewAccessGroupGrantsBX\xd2\xf3\x18T\x1aROptional permission group grants at creation. Omission starts with an empty array.R\vgroupGrants:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xc9\x03\n" +
+	"\vgroupGrants\x18\x03 \x01(\v2(.aster.insights.v1.ViewAccessGroupGrantsBX\xd2\xf3\x18T\x1aROptional permission group grants at creation. Omission starts with an empty array.R\vgroupGrants:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xd0\x03\n" +
 	"\x17PanoramaViewAccessInput\x12E\n" +
 	"\x04mode\x18\x01 \x01(\v2).aster.insights.v1.PanoramaViewAccessModeB\x06\xd2\xf3\x18\x02\b\x01R\x04mode\x12C\n" +
-	"\x06grants\x18\x02 \x01(\v2#.aster.insights.v1.ViewAccessGrantsB\x06\xd2\xf3\x18\x02\b\x02R\x06grants\x12\xa5\x01\n" +
-	"\vgroupGrants\x18\x03 \x01(\v2(.aster.insights.v1.ViewAccessGroupGrantsBY\xd2\xf3\x18U\x1aSOmission preserves the current permission group grants. An empty array clears them.R\vgroupGrants\x12E\n" +
-	"\brevision\x18\x04 \x01(\tB$\xd2\xf3\x18 \b\x03\"\x1c{\"pattern\":\"^[0-9a-f]{64}$\"}H\x00R\brevision\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
-	"\t_revision\"\xbe\x01\n" +
+	"\x06grants\x18\x02 \x01(\v2#.aster.insights.v1.ViewAccessGrantsB\x06\xd2\xf3\x18\x02\b\x02R\x06grants\x12\xac\x01\n" +
+	"\vgroupGrants\x18\x03 \x01(\v2(.aster.insights.v1.ViewAccessGroupGrantsB`\xd2\xf3\x18\\\b\x03\x1aXComplete list of permission group grants. Send an empty array to clear all group grants.R\vgroupGrants\x12E\n" +
+	"\brevision\x18\x04 \x01(\tB$\xd2\xf3\x18 \b\x04\"\x1c{\"pattern\":\"^[0-9a-f]{64}$\"}H\x00R\brevision\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
+	"\t_revision\"\x94\x01\n" +
 	"\x1aPanoramaViewAccessResponse\x12l\n" +
-	"\x17panoramaViewAccessInput\x18\x01 \x01(\v2*.aster.insights.v1.PanoramaViewAccessInputB\x06\xd2\xf3\x18\x02(\x01R\x17panoramaViewAccessInput:2\xca\xf3\x18.\b\x01\x18\x01*({\"allOf\":[{\"required\":[\"groupGrants\"]}]}\"\xe9\x01\n" +
+	"\x17panoramaViewAccessInput\x18\x01 \x01(\v2*.aster.insights.v1.PanoramaViewAccessInputB\x06\xd2\xf3\x18\x02(\x01R\x17panoramaViewAccessInput:\b\xca\xf3\x18\x04\b\x01\x18\x01\"\xe9\x01\n" +
 	"\x10PanoramaViewPage\x12E\n" +
 	"\fviewRevision\x18\x01 \x01(\tB\x1c\xd2\xf3\x18\x18\b\x02b\x14PanoramaReadRevisionH\x00R\fviewRevision\x88\x01\x01\x12#\n" +
 	"\n" +
@@ -9137,12 +9138,12 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\afilters\x18\x02 \x01(\v2%.aster.insights.v1.MetricBoardFiltersR\afilters\x121\n" +
 	"\brevision\x18\x03 \x01(\x03B\x10\xd2\xf3\x18\f\b\x02b\bRevisionH\x01R\brevision\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\a\n" +
 	"\x05_nameB\v\n" +
-	"\t_revision\"\xf0\x03\n" +
+	"\t_revision\"\xd3\x04\n" +
 	"\x16MetricBoardAccessInput\x12S\n" +
 	"\x04mode\x18\x01 \x01(\x0e22.aster.insights.v1.MetricBoardAccessInput.ModeKindB\x06\xd2\xf3\x18\x02\b\x01H\x00R\x04mode\x88\x01\x01\x12C\n" +
-	"\x06grants\x18\x02 \x01(\v2#.aster.insights.v1.ViewAccessGrantsB\x06\xd2\xf3\x18\x02\b\x02R\x06grants\x12J\n" +
-	"\vgroupGrants\x18\x03 \x01(\v2(.aster.insights.v1.ViewAccessGroupGrantsR\vgroupGrants\x121\n" +
-	"\brevision\x18\x04 \x01(\x03B\x10\xd2\xf3\x18\f\b\x03b\bRevisionH\x01R\brevision\x88\x01\x01\"\x7f\n" +
+	"\x06grants\x18\x02 \x01(\v2#.aster.insights.v1.ViewAccessGrantsB\x06\xd2\xf3\x18\x02\b\x02R\x06grants\x12\xac\x01\n" +
+	"\vgroupGrants\x18\x03 \x01(\v2(.aster.insights.v1.ViewAccessGroupGrantsB`\xd2\xf3\x18\\\b\x03\x1aXComplete list of permission group grants. Send an empty array to clear all group grants.R\vgroupGrants\x121\n" +
+	"\brevision\x18\x04 \x01(\x03B\x10\xd2\xf3\x18\f\b\x04b\bRevisionH\x01R\brevision\x88\x01\x01\"\x7f\n" +
 	"\bModeKind\x12\x14\n" +
 	"\x10MODE_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\n" +

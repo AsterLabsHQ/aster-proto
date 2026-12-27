@@ -1822,7 +1822,6 @@ type ProjectWorkflowNode_AssigneeModeKind int32
 
 const (
 	ProjectWorkflowNode_ASSIGNEE_MODE_UNSPECIFIED ProjectWorkflowNode_AssigneeModeKind = 0
-	ProjectWorkflowNode_ASSIGNEE_MODE_EMPTY       ProjectWorkflowNode_AssigneeModeKind = 1
 	ProjectWorkflowNode_ASSIGNEE_MODE_ROLE_LINKED ProjectWorkflowNode_AssigneeModeKind = 2
 	ProjectWorkflowNode_ASSIGNEE_MODE_DIRECT      ProjectWorkflowNode_AssigneeModeKind = 3
 	ProjectWorkflowNode_ASSIGNEE_MODE_ROLE_SCOPE  ProjectWorkflowNode_AssigneeModeKind = 4
@@ -1832,14 +1831,12 @@ const (
 var (
 	ProjectWorkflowNode_AssigneeModeKind_name = map[int32]string{
 		0: "ASSIGNEE_MODE_UNSPECIFIED",
-		1: "ASSIGNEE_MODE_EMPTY",
 		2: "ASSIGNEE_MODE_ROLE_LINKED",
 		3: "ASSIGNEE_MODE_DIRECT",
 		4: "ASSIGNEE_MODE_ROLE_SCOPE",
 	}
 	ProjectWorkflowNode_AssigneeModeKind_value = map[string]int32{
 		"ASSIGNEE_MODE_UNSPECIFIED": 0,
-		"ASSIGNEE_MODE_EMPTY":       1,
 		"ASSIGNEE_MODE_ROLE_LINKED": 2,
 		"ASSIGNEE_MODE_DIRECT":      3,
 		"ASSIGNEE_MODE_ROLE_SCOPE":  4,
@@ -12978,13 +12975,13 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\fFields2Value\x12O\n" +
 	"\tmemberIds\x18\x01 \x01(\v2).aster.common.v1.PermissionGroupMemberIdsB\x06\xd2\xf3\x18\x02\b\x01R\tmemberIds\x12S\n" +
 	"\rdepartmentIds\x18\x02 \x01(\v2-.aster.common.v1.PermissionGroupDepartmentIdsR\rdepartmentIds\x12\xbb\x01\n" +
-	"\vdepartments\x18\x03 \x03(\v2*.aster.common.v1.PermissionGroupDepartmentBm\xd2\xf3\x18i\x1agThe departments of departmentIds with their names, also inactive ones. Only for user groups of a space.R\vdepartments:\b\xca\xf3\x18\x04\b\x01\x18\x01\"\xe8\x02\n" +
+	"\vdepartments\x18\x03 \x03(\v2*.aster.common.v1.PermissionGroupDepartmentBm\xd2\xf3\x18i\x1agThe departments of departmentIds with their names, also inactive ones. Only for user groups of a space.R\vdepartments:\b\xca\xf3\x18\x04\b\x01\x18\x01\"\xae\x03\n" +
 	"\x11ProjectDefinition\x12\x82\x01\n" +
 	"\x1fbusinessDefinitionConfiguration\x18\x01 \x01(\v20.aster.common.v1.BusinessDefinitionConfigurationB\x06\xd2\xf3\x18\x02(\x01R\x1fbusinessDefinitionConfiguration\x12Q\n" +
 	"\afields2\x18\x02 \x01(\v2/.aster.common.v1.ProjectDefinition.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1aq\n" +
 	"\fFields2Value\x12T\n" +
 	"\brevision\x18\x01 \x01(\x03B3\xd2\xf3\x18/\b\x01\x1a!Source draft or release revision.b\bRevisionH\x00R\brevision\x88\x01\x01B\v\n" +
-	"\t_revision:\b\xca\xf3\x18\x04\b\x01\x18\x01\"\xbb\r\n" +
+	"\t_revision:N\xca\xf3\x18J\b\x01\x18\x01*D{\"allOf\":[{\"$ref\":\"#/components/schemas/StoredDefinitionDefaults\"}]}\"\xbb\r\n" +
 	"\x1fBusinessDefinitionConfiguration\x12E\n" +
 	"\brevision\x18\x01 \x01(\x03B$\xd2\xf3\x18 \"\x1e{\"format\":\"int64\",\"minimum\":0}H\x00R\brevision\x88\x01\x01\x12S\n" +
 	"\x05types\x18\x02 \x03(\v2$.aster.common.v1.ProjectWorkItemTypeB\x17\xd2\xf3\x18\x13\b\x01\"\x0f{\"maxItems\":80}R\x05types\x12O\n" +
@@ -13203,7 +13200,7 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\v_visibilityB\x14\n" +
 	"\x12_defaultWorkflowIdB\x0f\n" +
 	"\r_createFormIdB\x0f\n" +
-	"\r_detailFormId\"\xc2\t\n" +
+	"\r_detailFormId\"\xae\t\n" +
 	"\x17ProjectBusinessLineForm\x12\x9b\x02\n" +
 	"\n" +
 	"createMode\x18\x01 \x01(\x0e27.aster.common.v1.ProjectBusinessLineForm.CreateModeKindB\xbc\x01\xd2\xf3\x18\xb7\x01\b\x01\x1a\xb2\x01Optional permits an unassigned record unless a condition requires a line. Required always needs a line. Hidden prevents an explicit choice and can still use a configured default.H\x00R\n" +
@@ -13215,7 +13212,7 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\x14CREATE_MODE_OPTIONAL\x10\x01\x1a\f\xda\xf3\x18\boptional\x12&\n" +
 	"\x14CREATE_MODE_REQUIRED\x10\x02\x1a\f\xda\xf3\x18\brequired\x12\"\n" +
 	"\x12CREATE_MODE_HIDDEN\x10\x03\x1a\n" +
-	"\xda\xf3\x18\x06hidden:\x88\x02\xca\xf3\x18\x83\x02\b\x01\"oPortable work item creation policy. Omission preserves the existing optional business line assignment behavior.*\x8d\x01{\"additionalProperties\":false,\"if\":{\"properties\":{\"createMode\":{\"enum\":[\"required\",\"hidden\"]}}},\"then\":{\"not\":{\"required\":[\"requiredWhen\"]}}}B\r\n" +
+	"\xda\xf3\x18\x06hidden:\xf4\x01\xca\xf3\x18\xef\x01\b\x01\"[Portable work item creation policy. Without a policy, business line assignment is optional.*\x8d\x01{\"additionalProperties\":false,\"if\":{\"properties\":{\"createMode\":{\"enum\":[\"required\",\"hidden\"]}}},\"then\":{\"not\":{\"required\":[\"requiredWhen\"]}}}B\r\n" +
 	"\v_createModeB\x14\n" +
 	"\x12_defaultRoutingKey\"\xb3\x03\n" +
 	"\x17WorkItemVisibilityRules\x12T\n" +
@@ -13296,7 +13293,7 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\x15OPERATOR_IS_NOT_EMPTY\x10\x04\x1a\x10\xda\xf3\x18\fis_not_empty:\xae\x01\xca\xf3\x18\xa9\x01\b\x01*\xa4\x01{\"additionalProperties\":false,\"if\":{\"properties\":{\"operator\":{\"enum\":[\"equals\",\"not_equals\"]}}},\"then\":{\"required\":[\"value\"]},\"else\":{\"not\":{\"required\":[\"value\"]}}}B\n" +
 	"\n" +
 	"\b_fieldIdB\v\n" +
-	"\t_operator\"\x84\x18\n" +
+	"\t_operator\"\x8d\x19\n" +
 	"\x14WorkItemActionPolicy\x12\x87\x01\n" +
 	"\x06create\x18\x01 \x01(\v2#.aster.common.v1.WorkItemActionRuleBJ\xd2\xf3\x18F\x1aDCreate accepts projectEditors, applications, and groupIds as grants.R\x06create\x12\x9f\x01\n" +
 	"\x06update\x18\x02 \x01(\v2#.aster.common.v1.WorkItemActionRuleBb\xd2\xf3\x18^\x1a\\Applies to ordinary edits including title, values, schedule, assignees and role assignments.R\x06update\x12\xbd\x01\n" +
@@ -13311,8 +13308,9 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\arestore\x18\t \x01(\v2#.aster.common.v1.WorkItemActionRuleBD\xd2\xf3\x18@\x1a>Member operation. Applications may not be granted this action.R\arestore\x12\xa7\x02\n" +
 	"\x06delete\x18\n" +
 	" \x01(\v2#.aster.common.v1.WorkItemActionRuleB\xe9\x01\xd2\xf3\x18\xe4\x01\x1a\xb0\x01Moves a work item to the recycle bin. The rule can grant the action to project editors with current work item visibility. Omission restricts deletion to project administrators.\"/{\"properties\":{\"applications\":{\"const\":false}}}R\x06delete\x12\xc3\x02\n" +
-	"\arecover\x18\v \x01(\v2#.aster.common.v1.WorkItemActionRuleB\x83\x02\xd2\xf3\x18\xfe\x01\x1a\xca\x01Restores a deleted work item from the recycle bin. The rule can grant project editors both recovery and visibility of eligible recycle bin entries. Omission restricts recovery to project administrators.\"/{\"properties\":{\"applications\":{\"const\":false}}}R\arecover:\xc2\x04\xca\xf3\x18\xbd\x04\b\x01\"\x98\x04Additional permissions for actions on this work item type. The project applies the policy from its current published definition, including to existing records.\n" +
+	"\arecover\x18\v \x01(\v2#.aster.common.v1.WorkItemActionRuleB\x83\x02\xd2\xf3\x18\xfe\x01\x1a\xca\x01Restores a deleted work item from the recycle bin. The rule can grant project editors both recovery and visibility of eligible recycle bin entries. Omission restricts recovery to project administrators.\"/{\"properties\":{\"applications\":{\"const\":false}}}R\arecover:\xcb\x05\xca\xf3\x18\xc6\x05\b\x01\"\xa1\x05Additional permissions for actions on this work item type. The project applies the policy from its current published definition, including to existing records.\n" +
 	"Team work time and team workload require explicit rules. Deletion and recovery from the recycle bin default to project administrators. Other actions use the workspace's ordinary authorization when their rule is omitted. An empty rule grants only project administrators.\n" +
+	"Use the exact property names. Each supplied rule must be an object. Duplicate names and null rules or selectors return 400 invalid_json.\n" +
 	"Every rule is cumulative with the operation's project, row, workflow, field, and application permissions.\n" +
 	"*\x1e{\"additionalProperties\":false}\"\xcc\b\n" +
 	"\x12WorkItemActionRule\x12c\n" +
@@ -13519,7 +13517,7 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"_decidedAtB\x14\n" +
 	"\x12_decidedByMemberIdB\n" +
 	"\n" +
-	"\b_blocked\"\xaf<\n" +
+	"\b_blocked\"\xe5<\n" +
 	"\x13ProjectWorkflowNode\x12\x81\x01\n" +
 	"\x10scheduleRequired\x18\x01 \x01(\bBP\xd2\xf3\x18L\x1a7Display and filter flag pinned to the workflow version.\"\x11{\"default\":false}H\x00R\x10scheduleRequired\x88\x01\x01\x12`\n" +
 	"\x10planDeliverables\x18\x02 \x01(\v24.aster.common.v1.ProjectWorkflowNodePlanDeliverablesR\x10planDeliverables\x12@\n" +
@@ -13538,11 +13536,11 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"resourceId\x88\x01\x01\x12\xb5\x01\n" +
 	"\n" +
 	"completion\x18\f \x01(\x0e23.aster.common.v1.ProjectWorkflowNode.CompletionKindB[\xd2\xf3\x18W\x1aBAutomatic nodes use the configured trigger for the active attempt.\"\x11{\"default\":\"any\"}H\bR\n" +
-	"completion\x88\x01\x01\x12\xe4\x02\n" +
-	"\x1aautoCompleteOnDeliverables\x18\r \x01(\bB\x9e\x02\xd2\xf3\x18\x99\x02\x1a\x83\x02Enables automatic completion when this active node has satisfied its configured predecessors and every required work item generated by the pinned definition and workflow epoch is active and completed. Omission preserves linkage-triggered automatic completion.\"\x11{\"default\":false}H\tR\x1aautoCompleteOnDeliverables\x88\x01\x01\x12\x97\x02\n" +
-	"\fassigneeMode\x18\x0e \x01(\x0e25.aster.common.v1.ProjectWorkflowNode.AssigneeModeKindB\xb6\x01\xd2\xf3\x18\xb1\x01\x1a\xae\x01Role-linked nodes use the populated work item roles. Direct nodes use an explicit member set. Role-scoped nodes use an explicit member set selected from the configured roles.H\n" +
-	"R\fassigneeMode\x88\x01\x01\x12\xbd\x01\n" +
-	"\x13defaultScheduleMode\x18\x0f \x01(\v2!.aster.common.v1.NodeScheduleModeBh\xd2\xf3\x18d\x1abOptional default for new instances using this node definition. Omission keeps node-total planning.R\x13defaultScheduleMode\x12\xd6\x02\n" +
+	"completion\x88\x01\x01\x12\xd9\x02\n" +
+	"\x1aautoCompleteOnDeliverables\x18\r \x01(\bB\x93\x02\xd2\xf3\x18\x8e\x02\x1a\xf8\x01Enables automatic completion when this active node has satisfied its configured predecessors and every required work item generated by the pinned definition and workflow epoch is active and completed. By default, links trigger automatic completion.\"\x11{\"default\":false}H\tR\x1aautoCompleteOnDeliverables\x88\x01\x01\x12\xe5\x02\n" +
+	"\fassigneeMode\x18\x0e \x01(\x0e25.aster.common.v1.ProjectWorkflowNode.AssigneeModeKindB\x84\x02\xd2\xf3\x18\xff\x01\x1a\xe1\x01Role-linked nodes use the populated work item roles. Direct nodes use an explicit member set. Role-scoped nodes use members selected from the configured roles. Drafts default to role_linked. Responses always include the mode.\"\x19{\"default\":\"role_linked\"}H\n" +
+	"R\fassigneeMode\x88\x01\x01\x12\xd7\x01\n" +
+	"\x13defaultScheduleMode\x18\x0f \x01(\v2!.aster.common.v1.NodeScheduleModeB\x81\x01\xd2\xf3\x18}\x1aaPlanning mode for new instances. Drafts default to node_total. Responses always include the mode.\"\x18{\"default\":\"node_total\"}R\x13defaultScheduleMode\x12\xd6\x02\n" +
 	"\x10assigneeDefaults\x18\x10 \x01(\v2%.aster.common.v1.NodeAssigneeDefaultsB\x82\x02\xd2\xf3\x18\xfd\x01\x1a\xfa\x01Default assignee rules for direct or role-scoped nodes. Direct sources use project keys and role-scoped sources use a subset of the node's candidate roles. Rules run on creation and can fill eligible empty rosters when their referenced inputs change.R\x10assigneeDefaults\x12\xd4\x01\n" +
 	"\n" +
 	"restricted\x18\x11 \x01(\bB\xae\x01\xd2\xf3\x18\xa9\x01\x1a\x93\x01Only business line super administrators can act under delegated authority on this node. Ordinary responsible-role actions use their existing rules.\"\x11{\"default\":false}H\vR\n" +
@@ -13559,15 +13557,14 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\x16COMPLETION_UNSPECIFIED\x10\x00\x12\x1b\n" +
 	"\x0eCOMPLETION_ANY\x10\x01\x1a\a\xda\xf3\x18\x03any\x12\x1b\n" +
 	"\x0eCOMPLETION_ALL\x10\x02\x1a\a\xda\xf3\x18\x03all\x12'\n" +
-	"\x14COMPLETION_AUTOMATIC\x10\x03\x1a\r\xda\xf3\x18\tautomatic\"\xd4\x01\n" +
+	"\x14COMPLETION_AUTOMATIC\x10\x03\x1a\r\xda\xf3\x18\tautomatic\"\xb5\x01\n" +
 	"\x10AssigneeModeKind\x12\x1d\n" +
-	"\x19ASSIGNEE_MODE_UNSPECIFIED\x10\x00\x12\x1d\n" +
-	"\x13ASSIGNEE_MODE_EMPTY\x10\x01\x1a\x04\xda\xf3\x18\x00\x12.\n" +
+	"\x19ASSIGNEE_MODE_UNSPECIFIED\x10\x00\x12.\n" +
 	"\x19ASSIGNEE_MODE_ROLE_LINKED\x10\x02\x1a\x0f\xda\xf3\x18\vrole_linked\x12$\n" +
 	"\x14ASSIGNEE_MODE_DIRECT\x10\x03\x1a\n" +
 	"\xda\xf3\x18\x06direct\x12,\n" +
 	"\x18ASSIGNEE_MODE_ROLE_SCOPE\x10\x04\x1a\x0e\xda\xf3\x18\n" +
-	"role_scope:\x87\x15\xca\xf3\x18\x82\x15\b\x01*\xfd\x14{\"additionalProperties\":false,\"anyOf\":[{\"required\":[\"roleIds\"]},{\"required\":[\"resourceId\"]},{\"required\":[\"assigneeMode\"],\"properties\":{\"assigneeMode\":{\"const\":\"direct\"}}},{\"required\":[\"completion\"],\"properties\":{\"completion\":{\"const\":\"automatic\"}}}],\"if\":{\"required\":[\"completion\"],\"properties\":{\"completion\":{\"const\":\"automatic\"}}},\"then\":{\"properties\":{\"roleIds\":{\"maxItems\":0},\"assigneeMode\":{\"enum\":[\"\",\"role_linked\"]},\"defaultScheduleMode\":{\"const\":\"node_total\"},\"restricted\":{\"const\":false}},\"not\":{\"anyOf\":[{\"required\":[\"resourceId\"]},{\"required\":[\"formId\"]},{\"required\":[\"conclusion\"]}]}},\"allOf\":[{\"if\":{\"required\":[\"requireActualWorkTime\"],\"properties\":{\"requireActualWorkTime\":{\"const\":true}}},\"then\":{\"properties\":{\"completion\":{\"enum\":[\"any\",\"all\"]},\"milestone\":{\"const\":false},\"timeTrackingDisabled\":{\"const\":false}}}},{\"if\":{\"required\":[\"trackUnscheduled\"],\"properties\":{\"trackUnscheduled\":{\"const\":true}}},\"then\":{\"properties\":{\"completion\":{\"enum\":[\"any\",\"all\"]},\"milestone\":{\"const\":false}}}},{\"if\":{\"required\":[\"autoCompleteOnDeliverables\"],\"properties\":{\"autoCompleteOnDeliverables\":{\"const\":true}}},\"then\":{\"required\":[\"completion\",\"planDeliverables\"],\"properties\":{\"completion\":{\"const\":\"automatic\"},\"milestone\":{\"const\":false},\"planDeliverables\":{\"required\":[\"generate\"],\"properties\":{\"fieldIds\":{\"maxItems\":0},\"relations\":{\"maxItems\":0},\"generate\":{\"contains\":{\"anyOf\":[{\"required\":[\"requireCompletion\"],\"properties\":{\"requireCompletion\":{\"const\":true}}},{\"required\":[\"elementKey\"],\"not\":{\"required\":[\"overrides\"],\"properties\":{\"overrides\":{\"required\":[\"requireCompletion\"],\"properties\":{\"requireCompletion\":{\"const\":false}}}}}}]}}}}}}},{\"if\":{\"required\":[\"milestone\"],\"properties\":{\"milestone\":{\"const\":true}}},\"then\":{\"properties\":{\"completion\":{\"enum\":[\"any\",\"all\"]},\"defaultScheduleMode\":{\"const\":\"node_total\"}},\"not\":{\"required\":[\"baseDurationWorkdays\"]}}},{\"if\":{\"required\":[\"assigneeMode\"],\"properties\":{\"assigneeMode\":{\"const\":\"direct\"}}},\"then\":{\"properties\":{\"roleIds\":{\"maxItems\":0},\"assigneeDefaults\":{\"properties\":{\"rules\":{\"items\":{\"required\":[\"bindingKey\"]}},\"fallback\":{\"required\":[\"bindingKey\"]}}}}}},{\"if\":{\"required\":[\"assigneeMode\"],\"properties\":{\"assigneeMode\":{\"const\":\"role_scope\"}}},\"then\":{\"properties\":{\"assigneeDefaults\":{\"properties\":{\"rules\":{\"items\":{\"required\":[\"roleIds\"]}},\"fallback\":{\"required\":[\"roleIds\"]}}}}}},{\"if\":{\"required\":[\"resourceId\"]},\"then\":{\"properties\":{\"assigneeMode\":{\"enum\":[\"\",\"role_linked\"]}}}},{\"if\":{\"required\":[\"assigneeDefaults\"]},\"then\":{\"required\":[\"assigneeMode\"],\"properties\":{\"assigneeMode\":{\"enum\":[\"direct\",\"role_scope\"]},\"completion\":{\"enum\":[\"any\",\"all\"]}},\"not\":{\"required\":[\"resourceId\"]}}}]}B\x13\n" +
+	"role_scope:\xff\x14\xca\xf3\x18\xfa\x14\b\x01*\xf5\x14{\"additionalProperties\":false,\"anyOf\":[{\"required\":[\"roleIds\"]},{\"required\":[\"resourceId\"]},{\"required\":[\"assigneeMode\"],\"properties\":{\"assigneeMode\":{\"const\":\"direct\"}}},{\"required\":[\"completion\"],\"properties\":{\"completion\":{\"const\":\"automatic\"}}}],\"if\":{\"required\":[\"completion\"],\"properties\":{\"completion\":{\"const\":\"automatic\"}}},\"then\":{\"properties\":{\"roleIds\":{\"maxItems\":0},\"assigneeMode\":{\"const\":\"role_linked\"},\"defaultScheduleMode\":{\"const\":\"node_total\"},\"restricted\":{\"const\":false}},\"not\":{\"anyOf\":[{\"required\":[\"resourceId\"]},{\"required\":[\"formId\"]},{\"required\":[\"conclusion\"]}]}},\"allOf\":[{\"if\":{\"required\":[\"requireActualWorkTime\"],\"properties\":{\"requireActualWorkTime\":{\"const\":true}}},\"then\":{\"properties\":{\"completion\":{\"enum\":[\"any\",\"all\"]},\"milestone\":{\"const\":false},\"timeTrackingDisabled\":{\"const\":false}}}},{\"if\":{\"required\":[\"trackUnscheduled\"],\"properties\":{\"trackUnscheduled\":{\"const\":true}}},\"then\":{\"properties\":{\"completion\":{\"enum\":[\"any\",\"all\"]},\"milestone\":{\"const\":false}}}},{\"if\":{\"required\":[\"autoCompleteOnDeliverables\"],\"properties\":{\"autoCompleteOnDeliverables\":{\"const\":true}}},\"then\":{\"required\":[\"completion\",\"planDeliverables\"],\"properties\":{\"completion\":{\"const\":\"automatic\"},\"milestone\":{\"const\":false},\"planDeliverables\":{\"required\":[\"generate\"],\"properties\":{\"fieldIds\":{\"maxItems\":0},\"relations\":{\"maxItems\":0},\"generate\":{\"contains\":{\"anyOf\":[{\"required\":[\"requireCompletion\"],\"properties\":{\"requireCompletion\":{\"const\":true}}},{\"required\":[\"elementKey\"],\"not\":{\"required\":[\"overrides\"],\"properties\":{\"overrides\":{\"required\":[\"requireCompletion\"],\"properties\":{\"requireCompletion\":{\"const\":false}}}}}}]}}}}}}},{\"if\":{\"required\":[\"milestone\"],\"properties\":{\"milestone\":{\"const\":true}}},\"then\":{\"properties\":{\"completion\":{\"enum\":[\"any\",\"all\"]},\"defaultScheduleMode\":{\"const\":\"node_total\"}},\"not\":{\"required\":[\"baseDurationWorkdays\"]}}},{\"if\":{\"required\":[\"assigneeMode\"],\"properties\":{\"assigneeMode\":{\"const\":\"direct\"}}},\"then\":{\"properties\":{\"roleIds\":{\"maxItems\":0},\"assigneeDefaults\":{\"properties\":{\"rules\":{\"items\":{\"required\":[\"bindingKey\"]}},\"fallback\":{\"required\":[\"bindingKey\"]}}}}}},{\"if\":{\"required\":[\"assigneeMode\"],\"properties\":{\"assigneeMode\":{\"const\":\"role_scope\"}}},\"then\":{\"properties\":{\"assigneeDefaults\":{\"properties\":{\"rules\":{\"items\":{\"required\":[\"roleIds\"]}},\"fallback\":{\"required\":[\"roleIds\"]}}}}}},{\"if\":{\"required\":[\"resourceId\"]},\"then\":{\"properties\":{\"assigneeMode\":{\"const\":\"role_linked\"}}}},{\"if\":{\"required\":[\"assigneeDefaults\"]},\"then\":{\"required\":[\"assigneeMode\"],\"properties\":{\"assigneeMode\":{\"enum\":[\"direct\",\"role_scope\"]},\"completion\":{\"enum\":[\"any\",\"all\"]}},\"not\":{\"required\":[\"resourceId\"]}}}]}B\x13\n" +
 	"\x11_scheduleRequiredB\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\f\n" +
@@ -13929,7 +13926,7 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\xda\xf3\x18\x06editor\x12\x1c\n" +
 	"\fVALUE_VIEWER\x10\x03\x1a\n" +
 	"\xda\xf3\x18\x06viewer:\b\xca\xf3\x18\x04\b\x01\x10\x01B\b\n" +
-	"\x06_value\"\xbb\x11\n" +
+	"\x06_value\"\xb1\x11\n" +
 	"\n" +
 	"RecordType\x12\x1f\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
@@ -13937,9 +13934,9 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\x03key\x18\x02 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x02b\x02IdH\x01R\x03key\x88\x01\x01\x12@\n" +
 	"\x04name\x18\x03 \x01(\tB'\xd2\xf3\x18#\b\x03\"\x1f{\"minLength\":1,\"maxLength\":120}H\x02R\x04name\x88\x01\x01\x12_\n" +
-	"\x06isTask\x18\x04 \x01(\bBB\xd2\xf3\x18>\b\x04\x1a:Records of this type can have an optional owner work item.H\x03R\x06isTask\x88\x01\x01\x12\x9b\x02\n" +
-	"\bdisabled\x18\x05 \x01(\bB\xf9\x01\xd2\xf3\x18\xf4\x01\x1a\xf1\x01Creation is disabled in this project revision when true. On direct project publication, omission preserves an existing type's value and defaults a new type to enabled. The type and existing records remain readable under regular access rules.H\x04R\bdisabled\x88\x01\x01\x12\xe1\x01\n" +
-	"\x10workTimeTracking\x18\x06 \x01(\v2%.aster.common.v1.WorkTimeTrackingModeB\x8d\x01\xd2\xf3\x18\x88\x01\x1a\x85\x01On direct project publication, omission preserves the existing policy. Changes to managed types are published from their definitions.R\x10workTimeTracking\x12\xbb\x02\n" +
+	"\x06isTask\x18\x04 \x01(\bBB\xd2\xf3\x18>\b\x04\x1a:Records of this type can have an optional owner work item.H\x03R\x06isTask\x88\x01\x01\x12\x95\x02\n" +
+	"\bdisabled\x18\x05 \x01(\bB\xf3\x01\xd2\xf3\x18\xee\x01\x1a\xeb\x01Creation is disabled in this project revision when true. On direct project publication, an omitted flag leaves an existing type unchanged and enables a new type. The type and existing records remain readable under regular access rules.H\x04R\bdisabled\x88\x01\x01\x12\xdd\x01\n" +
+	"\x10workTimeTracking\x18\x06 \x01(\v2%.aster.common.v1.WorkTimeTrackingModeB\x89\x01\xd2\xf3\x18\x84\x01\x1a\x81\x01Direct project publication leaves the policy unchanged if omitted. Changes to managed types are published from their definitions.R\x10workTimeTracking\x12\xbb\x02\n" +
 	"\x0foverallSchedule\x18\a \x01(\v2(.aster.common.v1.WorkItemOverallScheduleB\xe6\x01\xd2\xf3\x18\xe1\x01\x1a\xde\x01Materialized binding from the published definition for non-task types. Task types use the built-in schedule. Direct project configuration writes may retain the matching binding or omit it. Author changes in the definition.R\x0foverallSchedule\x12\xcd\x01\n" +
 	"\n" +
 	"visibility\x18\b \x01(\x0e2*.aster.common.v1.RecordType.VisibilityKindB|\xd2\xf3\x18x\x1a_Record visibility supplied by the published definition. Omission represents project visibility.\"\x15{\"default\":\"project\"}H\x05R\n" +
@@ -13981,12 +13978,12 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"*U{\"additionalProperties\":false,\"dependentRequired\":{\"sortDirection\":[\"sortColumnId\"]}}B\x0f\n" +
 	"\r_sortColumnIdB\x10\n" +
 	"\x0e_sortDirectionB\x10\n" +
-	"\x0e_groupColumnId\"\x96\f\n" +
+	"\x0e_groupColumnId\"\xcc\f\n" +
 	"\x18ProjectDetailMetricChart\x12\x94\x01\n" +
 	"\x03key\x18\x01 \x01(\tB}\xd2\xf3\x18y\b\x01\x1aqPortable key within the work item type. Publishing assigns a stable runtime UUIDv7 for the project, type and key.b\x02IdH\x00R\x03key\x88\x01\x01\x12@\n" +
 	"\x04name\x18\x02 \x01(\tB'\xd2\xf3\x18#\b\x02\"\x1f{\"minLength\":1,\"maxLength\":120}H\x01R\x04name\x88\x01\x01\x12J\n" +
-	"\x06source\x18\x03 \x01(\v2*.aster.common.v1.ProjectDetailMetricSourceB\x06\xd2\xf3\x18\x02\b\x03R\x06source\x12\xd4\x05\n" +
-	"\x05query\x18\x04 \x01(\v24.aster.common.v1.ProjectDetailMetricChart.QueryValueB\x87\x05\xd2\xf3\x18\x82\x05\b\x04\x1a\xfd\x04Work item metrics over the related work items selected by the source. Column IDs refer to field IDs of the source type. For hierarchy or node subtasks, specify the source type when using custom fields. A relation selects its opposite endpoint type.\n" +
+	"\x06source\x18\x03 \x01(\v2*.aster.common.v1.ProjectDetailMetricSourceB\x06\xd2\xf3\x18\x02\b\x03R\x06source\x12\x8a\x06\n" +
+	"\x05query\x18\x04 \x01(\v24.aster.common.v1.ProjectDetailMetricChart.QueryValueB\xbd\x05\xd2\xf3\x18\xb8\x05\b\x04\x1a\xb3\x05Work item metrics over the related work items selected by the source. Saved queries always include object set to work_item. Column IDs refer to field IDs of the source type. For hierarchy or node subtasks, specify the source type when using custom fields. A relation selects its opposite endpoint type.\n" +
 	"Publication binds select filter values to option IDs within the project. Republishing the same chart key and source type preserves each unchanged operand across label changes and other query edits. New operands bind to the current options. A missing bound option makes the chart unavailable until the filter is changed or removed. Bindings are private and stay in the publishing project.\n" +
 	"R\x05query\x12E\n" +
 	"\adisplay\x18\x05 \x01(\v2#.aster.common.v1.MetricChartDisplayB\x06\xd2\xf3\x18\x02\b\x05R\adisplay\x12`\n" +
@@ -14288,7 +14285,7 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\a_actionB\b\n" +
 	"\x06_stateB\a\n" +
 	"\x05_codeB\x0e\n" +
-	"\f_submittedAt\"\xc7)\n" +
+	"\f_submittedAt\"\x8a*\n" +
 	"\x16RecordNodeFlowSnapshot\x12+\n" +
 	"\brecordId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\brecordId\x88\x01\x01\x12/\n" +
@@ -14297,8 +14294,8 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\xd2\xf3\x18\x06\b\x02b\x02IdH\x01R\n" +
 	"workflowId\x88\x01\x01\x12=\n" +
 	"\x06status\x18\x03 \x01(\v2\x1d.aster.common.v1.RecordStatusB\x06\xd2\xf3\x18\x02\b\x03R\x06status\x12T\n" +
-	"\x05state\x18\x04 \x01(\x0e21.aster.common.v1.RecordNodeFlowSnapshot.StateKindB\x06\xd2\xf3\x18\x02\b\x04H\x02R\x05state\x88\x01\x01\x12\xef\x01\n" +
-	"\bnodeFlow\x18\x05 \x01(\v2 .aster.common.v1.ProjectNodeFlowB\xb0\x01\xd2\xf3\x18\xab\x01\b\x05\x1a\xa6\x01Pinned definition, or the draft definition in simulation. Authored defaults remain here after instance edits. Read the plan for the instance's effective dependencies.R\bnodeFlow\x12\x86\x01\n" +
+	"\x05state\x18\x04 \x01(\x0e21.aster.common.v1.RecordNodeFlowSnapshot.StateKindB\x06\xd2\xf3\x18\x02\b\x04H\x02R\x05state\x88\x01\x01\x12\xb2\x02\n" +
+	"\bnodeFlow\x18\x05 \x01(\v2 .aster.common.v1.ProjectNodeFlowB\xf3\x01\xd2\xf3\x18\xee\x01\b\x05\x1a\xa6\x01Pinned definition, or the draft definition in simulation. Authored defaults remain here after instance edits. Read the plan for the instance's effective dependencies.\"A{\"allOf\":[{\"$ref\":\"#/components/schemas/StoredProjectNodeFlow\"}]}R\bnodeFlow\x12\x86\x01\n" +
 	"\x05forms\x18\x06 \x03(\v22.aster.common.v1.RecordNodeFlowSnapshot.FormsEntryB<\xd2\xf3\x188\b\x06\"4{\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}R\x05forms\x12T\n" +
 	"\x05nodes\x18\a \x03(\v26.aster.common.v1.RecordNodeFlowSnapshot.NodesItemValueB\x06\xd2\xf3\x18\x02\b\aR\x05nodes\x12X\n" +
 	"\battempts\x18\b \x03(\v2\".aster.common.v1.RecordNodeAttemptB\x18\xd2\xf3\x18\x14\b\b\"\x10{\"maxItems\":100}R\battempts\x127\n" +
@@ -14461,9 +14458,9 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\x12_returningMemberIdB\x15\n" +
 	"\x13_returnTargetNodeIdB\x0f\n" +
 	"\r_returnReasonB\x1e\n" +
-	"\x1c_archivedByWorkflowMigration\"\x8a\x02\n" +
-	"\x0fRecordCommentId\x12\xb7\x01\n" +
-	"\x05value\x18\x01 \x01(\tB\x9b\x01\xd2\xf3\x18\x96\x01\"\x93\x01{\"format\":\"uuid\",\"pattern\":\"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$\",\"not\":{\"const\":\"00000000-0000-0000-0000-000000000000\"}}H\x00R\x05value\x88\x01\x01:3\xca\xf3\x18/\b\x01\x10\x01\")Nonzero UUID in canonical lowercase form.B\b\n" +
+	"\x1c_archivedByWorkflowMigration\"\xe0\x01\n" +
+	"\x0fRecordCommentId\x12\x84\x01\n" +
+	"\x05value\x18\x01 \x01(\tBi\xd2\xf3\x18e\"c{\"format\":\"uuid\",\"pattern\":\"^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$\"}H\x00R\x05value\x88\x01\x01:<\xca\xf3\x188\b\x01\x10\x01\"2Canonical lowercase UUIDv7 of a work item comment.B\b\n" +
 	"\x06_value\"\xbe\x01\n" +
 	" CrossSpaceRelationTransitionBody\x12A\n" +
 	"\x10expectedRevision\x18\x01 \x01(\x03B\x10\xd2\xf3\x18\f\b\x01b\bRevisionH\x00R\x10expectedRevision\x88\x01\x01:B\xca\xf3\x18>*\x1e{\"additionalProperties\":false}2\x1cCrossSpaceRelationTransitionB\x13\n" +
@@ -14502,7 +14499,9 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\x11PROPERTY_ASSIGNEE\x10\x01\x1a\f\xda\xf3\x18\bassignee:\xbb\x01\xca\xf3\x18\xb6\x01\b\x01\"UGroup a board by assignee or by one field. Items without a value have their own lane.*[{\"additionalProperties\":false,\"oneOf\":[{\"required\":[\"fieldId\"]},{\"required\":[\"property\"]}]}B\n" +
 	"\n" +
 	"\b_fieldIdB\v\n" +
-	"\t_propertyB@Z>github.com/AsterLabsHQ/aster-proto/business/common/v1;commonv1P\x00b\x06proto3"
+	"\t_propertyB\xc0\x03\xc2\xf3\x18o\n" +
+	"\x15StoredProjectNodeFlow\x12V{\"properties\":{\"nodes\":{\"items\":{\"required\":[\"assigneeMode\",\"defaultScheduleMode\"]}}}}\xc2\xf3\x18\x88\x02\n" +
+	"\x18StoredDefinitionDefaults\x12\xeb\x01{\"properties\":{\"workflows\":{\"items\":{\"properties\":{\"nodeFlow\":{\"$ref\":\"#/components/schemas/StoredProjectNodeFlow\"}}}},\"types\":{\"items\":{\"properties\":{\"detailMetricCharts\":{\"items\":{\"properties\":{\"query\":{\"required\":[\"object\"]}}}}}}}}}Z>github.com/AsterLabsHQ/aster-proto/business/common/v1;commonv1P\x00b\x06proto3"
 
 var (
 	file_business_common_v1_models_proto_rawDescOnce sync.Once

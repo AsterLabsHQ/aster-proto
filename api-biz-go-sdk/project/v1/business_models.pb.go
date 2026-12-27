@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/project/v1/models.proto sha256: 858e344e00c92312182716f0fa9c03f6981a3a352d8c7dc2327698a57cb7a091
+// business/project/v1/models.proto sha256: 20e1792486c0d9eda764563f70abf5f6b59834771680bbe23dcb4922d4825956
 // source: api-biz-go-sdk/project/v1/business_models.proto
 
 package projectv1
@@ -1244,10 +1244,6 @@ type AutomationCollectionFilter_StatusCategoryValue = v1.AutomationCollectionFil
 type AutomationCollectionFilter_KindValue = v1.AutomationCollectionFilter_KindValue
 type AutomationCollectionFilter_StatusCategoryValue_CategoriesItemValue = v1.AutomationCollectionFilter_StatusCategoryValue_CategoriesItemValue
 type AutomationConditions_ValueItemValue = v1.AutomationConditions_ValueItemValue
-type AutomationConditions_ValueItemValue_EqualsValue = v1.AutomationConditions_ValueItemValue_EqualsValue
-type AutomationConditions_ValueItemValue_EqualsValue_Boolean = v1.AutomationConditions_ValueItemValue_EqualsValue_Boolean
-type AutomationConditions_ValueItemValue_EqualsValue_Number = v1.AutomationConditions_ValueItemValue_EqualsValue_Number
-type AutomationConditions_ValueItemValue_EqualsValue_String_ = v1.AutomationConditions_ValueItemValue_EqualsValue_String_
 type AutomationConditions_ValueItemValue_ValueValue = v1.AutomationConditions_ValueItemValue_ValueValue
 type AutomationConditions_ValueItemValue_ValueValue_String_ = v1.AutomationConditions_ValueItemValue_ValueValue_String_
 type AutomationConditions_ValueItemValue_ValueValue_Boolean = v1.AutomationConditions_ValueItemValue_ValueValue_Boolean

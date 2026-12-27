@@ -10,7 +10,7 @@
       }
     },
     "success": {
-      "description": "Automation templates from the specified project configuration revision."
+      "description": "Templates from the specified project configuration revision. Each template includes conditionMatch and an operator for every condition, including those in stopWhen."
     }
   },
   "listProjectAutomationExecutors": {
@@ -61,7 +61,7 @@
       "Automation"
     ],
     "summary": "Read the current automation rule revision",
-    "description": "The ordered actions include the target and mode for each set_assignees step.",
+    "description": "Each revision includes conditionMatch and an operator for every condition, including those in stopWhen. The ordered actions include the target and mode for each set_assignees step.",
     "responses": {
       "default": {
         "$ref": "#/components/responses/Error"
@@ -73,10 +73,56 @@
       "Automation"
     ],
     "summary": "Publish a project automation rule revision",
-    "description": "An enabled event-triggered revision starts after the current project event position.\nScheduled triggers use the configured calendar date or elapsed time in a status or node.\nThe installation must hold a current editor grant and approved events and work item scopes.\nRules with set_assignees also require automationAssign on the project grant. Select one to ten distinct human members of this project, the work item's creator, or one role on the item. At execution the rule rechecks the publisher's authority and the grant, then excludes ineligible candidates. If no eligible candidates remain, the step fails and the work item keeps its previous assignees.\nA channel message requires an enabled channel in this project's space.\nA recurring metric digest uses saved project view, panorama view or metric board charts. Choose active members of this project or one enabled channel in its space.\nA deleted rule ID cannot be reused.\nA rule with several steps can be replaced only with actions. A request with action gets automation_multi_step_requires_actions, so that an older client does not remove steps it cannot show.\n",
+    "description": "An enabled event-triggered revision starts after the current project event position.\nSend 1 to 10 ordered actions. A recurring metric digest requires exactly one send_metric_digest action. Omitted conditionMatch and operator default to all and eq.\nNode date and node dwell triggers require workflowId. Use nodeIds to select nodes, even for one node. Omit nodeIds to consider all eligible nodes unless notifying trigger_node_assignees. Node activation and completion events use nodeId.\nA transition_status action and a collection status filter require workflowId for a bound workflow. Omit it for the unnamed default workflow.\nThe installation must hold a current editor grant and approved events and work item scopes.\nRules with set_assignees also require automationAssign on the project grant. Select one to ten distinct human members of this project, the work item's creator, or one role on the item. At execution the rule rechecks the publisher's authority and the grant, then excludes ineligible candidates. If no eligible candidates remain, the step fails and the work item keeps its previous assignees.\nA channel message requires an enabled channel in this project's space.\nA recurring metric digest uses saved project view, panorama view or metric board charts. Choose active members of this project or one enabled channel in its space.\nA deleted rule ID cannot be reused.\n",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "example": {
+            "name": "Remind reviewers of high-priority tasks",
+            "installationId": "0196a45e-e080-7711-825d-aea28ac98e18",
+            "enabled": true,
+            "trigger": {
+              "eventType": "work_item.date_reached",
+              "typeId": "task",
+              "workflowId": "delivery",
+              "nodeIds": [
+                "review"
+              ],
+              "deadline": {
+                "source": "node_planned_due",
+                "offsetDays": -1,
+                "localTime": "09:00",
+                "timeZone": "UTC"
+              }
+            },
+            "conditionMatch": "all",
+            "conditions": [
+              {
+                "fieldId": "priority",
+                "operator": "eq",
+                "value": "high"
+              }
+            ],
+            "actions": [
+              {
+                "kind": "send_notification",
+                "recipients": [
+                  {
+                    "kind": "trigger_node_assignees"
+                  }
+                ],
+                "notificationTemplate": {
+                  "title": "Review due tomorrow"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
     "responses": {
       "400": {
-        "description": "Invalid rule settings or an unavailable assignee, digest recipient or channel.",
+        "description": "A missing or malformed actions array or an invalid selector format returns invalid_json. Invalid rule settings or an unavailable assignee, digest recipient or channel also return 400.",
         "content": {
           "application/json": {
             "schema": {
@@ -166,7 +212,7 @@
       "Automation"
     ],
     "summary": "Preview an automation rule",
-    "description": "A read-only trial using the installation's current permissions. A date or dwell trial\nevaluates the selected work item and resolves the trigger time, including future times.\nFor a rule based on nodes, omit nodeId to use the earliest eligible node. An enabled\ndwell rule reports skipped with timing details if the threshold was reached before this\nrule revision was enabled. A channel trial checks whether the destination is available.\nEach set_assignees step reports the projected assignment and excluded count. Later steps, including notifications, see that projection. automation_already_assigned and automation_assignees_unchanged skip just that step. automation_no_eligible_assignees and automation_assignment_forbidden fail the rule.\nUse the collection-preview operation for collection rules.\nFor a recurring metric digest, send an empty object or only expectedRevision. The trial checks the schedule and destination without evaluating chart data for other recipients.\n",
+    "description": "A read-only trial using the installation's current permissions. A date or dwell trial\nevaluates the selected work item and resolves the trigger time, including future times.\nFor a node date or node dwell preview, use nodeId to test one selected node or omit it for the earliest eligible node. An enabled\ndwell rule reports skipped with timing details if the threshold was reached before this\nrule revision was enabled. A channel trial checks whether the destination is available.\nEach set_assignees step reports the projected assignment and excluded count. Later steps, including notifications, see that projection. automation_already_assigned and automation_assignees_unchanged skip just that step. automation_no_eligible_assignees and automation_assignment_forbidden fail the rule.\nUse the collection-preview operation for collection rules.\nFor a recurring metric digest, send an empty object or only expectedRevision. The trial checks the schedule and destination without evaluating chart data for other recipients.\n",
     "responses": {
       "default": {
         "$ref": "#/components/responses/Error"

@@ -7401,14 +7401,14 @@ const file_common_planning_v1_models_proto_rawDesc = "" +
 	"\x15KIND_FINISH_TO_FINISH\x10\x02\x1a\x14\xda\xf3\x18\x10finish_to_finish:\x96\x01\xca\xf3\x18\x91\x01\b\x01\"mA dependency endpoint uses the top-level plan root for a task or the record that owns a pinned workflow node.*\x1e{\"additionalProperties\":false}B\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_kindB\x11\n" +
-	"\x0f_scheduleLinked\"\xcc\b\n" +
+	"\x0f_scheduleLinked\"\xd5\b\n" +
 	"%UpdateCrossProjectPlanDependencyInput\x12m\n" +
 	"\brevision\x18\x01 \x01(\tBL\xd2\xf3\x18H\b\x01\x1a.Current target activityRevision from the plan.b\x14PlanActivityRevisionH\x00R\brevision\x88\x01\x01\x127\n" +
 	"\btargetId\x18\x02 \x01(\tB\x16\xd2\xf3\x18\x12\b\x02b\x0ePlanActivityIdH\x01R\btargetId\x88\x01\x01\x12\xae\x01\n" +
 	"\vpredecessor\x18\x03 \x01(\v2+.aster.planning.v1.CrossProjectPlanEndpointB_\xd2\xf3\x18[\b\x03\x1aWUses the top-level plan root for a task or the record that owns a pinned workflow node.R\vpredecessor\x12Z\n" +
 	"\x04kind\x18\x04 \x01(\x0e2A.aster.planning.v1.UpdateCrossProjectPlanDependencyInput.KindKindH\x02R\x04kind\x88\x01\x01\x124\n" +
-	"\x06remove\x18\x05 \x01(\bB\x17\xd2\xf3\x18\x13\"\x11{\"default\":false}H\x03R\x06remove\x88\x01\x01\x12\x96\x01\n" +
-	"\x0escheduleLinked\x18\x06 \x01(\bBi\xd2\xf3\x18e\x1acControls date linkage. Omission preserves the existing setting or leaves a new dependency unlinked.H\x04R\x0escheduleLinked\x88\x01\x01\"\x80\x01\n" +
+	"\x06remove\x18\x05 \x01(\bB\x17\xd2\xf3\x18\x13\"\x11{\"default\":false}H\x03R\x06remove\x88\x01\x01\x12\x9f\x01\n" +
+	"\x0escheduleLinked\x18\x06 \x01(\bBr\xd2\xf3\x18n\x1alControls date linkage. If omitted, an existing setting stays unchanged and a new dependency starts unlinked.H\x04R\x0escheduleLinked\x88\x01\x01\"\x80\x01\n" +
 	"\bKindKind\x12\x14\n" +
 	"\x10KIND_UNSPECIFIED\x10\x00\x12-\n" +
 	"\x14KIND_FINISH_TO_START\x10\x01\x1a\x13\xda\xf3\x18\x0ffinish_to_start\x12/\n" +
@@ -7509,23 +7509,23 @@ const file_common_planning_v1_models_proto_rawDesc = "" +
 	"\fchangedCount\x18\x03 \x01(\x03B\"\xd2\xf3\x18\x1e\b\x03\"\x1a{\"minimum\":0,\"maximum\":80}H\x02R\fchangedCount\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
 	"\t_recordIdB\v\n" +
 	"\t_revisionB\x0f\n" +
-	"\r_changedCount\"\xf0\x04\n" +
+	"\r_changedCount\"\x83\x05\n" +
 	"\x16PlanActivityDependency\x12A\n" +
 	"\rpredecessorId\x18\x01 \x01(\tB\x16\xd2\xf3\x18\x12\b\x01b\x0ePlanActivityIdH\x00R\rpredecessorId\x88\x01\x01\x12S\n" +
-	"\x04kind\x18\x02 \x01(\x0e22.aster.planning.v1.PlanActivityDependency.KindKindB\x06\xd2\xf3\x18\x02\b\x02H\x01R\x04kind\x88\x01\x01\x12\xe4\x01\n" +
-	"\x0escheduleLinked\x18\x03 \x01(\bB\xb6\x01\xd2\xf3\x18\xb1\x01\x1a\xae\x01Whether the edge participates in plan date calculations. Plan reads return this value. On update, omission preserves the existing value or enables date linkage on a new edge.H\x02R\x0escheduleLinked\x88\x01\x01\"\x80\x01\n" +
+	"\x04kind\x18\x02 \x01(\x0e22.aster.planning.v1.PlanActivityDependency.KindKindB\x06\xd2\xf3\x18\x02\b\x02H\x01R\x04kind\x88\x01\x01\x12\xf7\x01\n" +
+	"\x0escheduleLinked\x18\x03 \x01(\bB\xc9\x01\xd2\xf3\x18\xc4\x01\x1a\xc1\x01Whether the edge participates in plan date calculations. Plan reads return this value. If omitted on update, an existing setting stays unchanged and a new edge starts with date linkage enabled.H\x02R\x0escheduleLinked\x88\x01\x01\"\x80\x01\n" +
 	"\bKindKind\x12\x14\n" +
 	"\x10KIND_UNSPECIFIED\x10\x00\x12-\n" +
 	"\x14KIND_FINISH_TO_START\x10\x01\x1a\x13\xda\xf3\x18\x0ffinish_to_start\x12/\n" +
 	"\x15KIND_FINISH_TO_FINISH\x10\x02\x1a\x14\xda\xf3\x18\x10finish_to_finish:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x10\n" +
 	"\x0e_predecessorIdB\a\n" +
 	"\x05_kindB\x11\n" +
-	"\x0f_scheduleLinked\"\xc5\x05\n" +
+	"\x0f_scheduleLinked\"\xd8\x05\n" +
 	"\x12PlanTaskDependency\x12=\n" +
 	"\rpredecessorId\x18\x01 \x01(\tB\x12\xd2\xf3\x18\x0e\b\x01b\n" +
 	"WorkItemIdH\x00R\rpredecessorId\x88\x01\x01\x12\xaf\x01\n" +
-	"\x04kind\x18\x02 \x01(\x0e2..aster.planning.v1.PlanTaskDependency.KindKindBf\xd2\xf3\x18b\b\x02\x1a^Requires the predecessor to finish before the dependent task starts or finishes, respectively.H\x01R\x04kind\x88\x01\x01\x12\xe4\x01\n" +
-	"\x0escheduleLinked\x18\x03 \x01(\bB\xb6\x01\xd2\xf3\x18\xb1\x01\x1a\xae\x01Whether the edge participates in plan date calculations. Plan reads return this value. On update, omission preserves the existing value or enables date linkage on a new edge.H\x02R\x0escheduleLinked\x88\x01\x01\"\x80\x01\n" +
+	"\x04kind\x18\x02 \x01(\x0e2..aster.planning.v1.PlanTaskDependency.KindKindBf\xd2\xf3\x18b\b\x02\x1a^Requires the predecessor to finish before the dependent task starts or finishes, respectively.H\x01R\x04kind\x88\x01\x01\x12\xf7\x01\n" +
+	"\x0escheduleLinked\x18\x03 \x01(\bB\xc9\x01\xd2\xf3\x18\xc4\x01\x1a\xc1\x01Whether the edge participates in plan date calculations. Plan reads return this value. If omitted on update, an existing setting stays unchanged and a new edge starts with date linkage enabled.H\x02R\x0escheduleLinked\x88\x01\x01\"\x80\x01\n" +
 	"\bKindKind\x12\x14\n" +
 	"\x10KIND_UNSPECIFIED\x10\x00\x12-\n" +
 	"\x14KIND_FINISH_TO_START\x10\x01\x1a\x13\xda\xf3\x18\x0ffinish_to_start\x12/\n" +

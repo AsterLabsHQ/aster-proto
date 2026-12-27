@@ -420,7 +420,7 @@ message OrganizationDirectoryInput {
 
   optional int64 revision = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
   repeated OrganizationDepartmentDefinition departments = 2 [(aster.common.v1.member) = { required: 2 description: "All departments, with unique keys." item_rules: "{\"unevaluatedProperties\":false}" rules: "{\"maxItems\":1000}" }];
-  OrganizationReportingLines reportingLines = 3 [(aster.common.v1.member) = { description: "Omission preserves the current reporting graph. An empty array clears it." }];
+  OrganizationReportingLines reportingLines = 3 [(aster.common.v1.member) = { description: "If omitted, the current reporting graph stays unchanged. An empty array clears it." }];
 }
 
 message OrganizationDirectory {
@@ -547,9 +547,9 @@ message TenantProfile {
 
   optional string id = 1 [(aster.common.v1.member) = { required: 1 description: "Stable tenant identifier from the authenticated scope." alias: "Id" }];
   optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
-  optional string slug = 3 [(aster.common.v1.member) = { description: "Optional human-readable identifier. Omitted when not assigned." rules: "{\"pattern\":\"^[a-z][a-z0-9-]{0,62}$\"}" }];
-  optional string createdAt = 4 [(aster.common.v1.member) = { required: 3 description: "Tenant creation time or null when historically unknown." nullable: true rules: "{\"format\":\"date-time\"}" }];
-  optional string updatedAt = 5 [(aster.common.v1.member) = { required: 4 description: "Last profile change or null when historically unknown." nullable: true rules: "{\"format\":\"date-time\"}" }];
+  optional string slug = 3 [(aster.common.v1.member) = { required: 3 description: "Tenant subdomain label." rules: "{\"pattern\":\"^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$\"}" }];
+  optional string createdAt = 4 [(aster.common.v1.member) = { required: 4 description: "Tenant creation time." rules: "{\"format\":\"date-time\"}" }];
+  optional string updatedAt = 5 [(aster.common.v1.member) = { required: 5 description: "Time of the last tenant profile change." rules: "{\"format\":\"date-time\"}" }];
 }
 
 message TenantMember {
@@ -584,9 +584,9 @@ message TenantMember {
   optional int64 revision = 7 [(aster.common.v1.member) = { required: 7 alias: "Revision" }];
   optional bool tenantAdmin = 8 [(aster.common.v1.member) = { required: 8 }];
   optional TenantRoleKind tenantRole = 9 [(aster.common.v1.member) = { required: 9 }];
-  optional string createdAt = 10 [(aster.common.v1.member) = { required: 10 description: "Membership creation time. Legacy memberships whose original creation time is unavailable return null." nullable: true rules: "{\"format\":\"date-time\"}" }];
-  optional string updatedAt = 11 [(aster.common.v1.member) = { required: 11 description: "Time of provisioning or the latest membership profile or state change, when known." nullable: true rules: "{\"format\":\"date-time\"}" }];
-  optional string joinedAt = 12 [(aster.common.v1.member) = { required: 12 description: "Admission time when known." nullable: true rules: "{\"format\":\"date-time\"}" }];
+  optional string createdAt = 10 [(aster.common.v1.member) = { required: 10 description: "Membership creation time." rules: "{\"format\":\"date-time\"}" }];
+  optional string updatedAt = 11 [(aster.common.v1.member) = { required: 11 description: "Time of provisioning or the latest membership profile or state change." rules: "{\"format\":\"date-time\"}" }];
+  optional string joinedAt = 12 [(aster.common.v1.member) = { required: 12 description: "Time the member joined the tenant." rules: "{\"format\":\"date-time\"}" }];
   optional string disabledAt = 13 [(aster.common.v1.member) = { required: 13 description: "Time at which the membership entered its current disabled state. Active memberships return null." nullable: true rules: "{\"format\":\"date-time\"}" }];
   optional string leftAt = 14 [(aster.common.v1.member) = { required: 14 description: "Departure time for a member who left." nullable: true rules: "{\"format\":\"date-time\"}" }];
   optional string lastLoginAt = 15 [(aster.common.v1.member) = { required: 15 description: "Latest successful login to this tenant when observed." nullable: true rules: "{\"format\":\"date-time\"}" }];
@@ -683,7 +683,7 @@ message ApplicationProjectGrant {
   optional string installationId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
   optional string projectId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
   ApplicationProjectRole role = 3 [(aster.common.v1.member) = { required: 3 }];
-  optional bool automationAssign = 4 [(aster.common.v1.member) = { description: "Whether project rules can use this installation for set_assignees. Direct application writes cannot change assignees." }];
+  optional bool automationAssign = 4 [(aster.common.v1.member) = { required: 4 description: "Whether project rules can use this installation for set_assignees. Direct application writes cannot change assignees." }];
 }
 
 message SignInConnection {

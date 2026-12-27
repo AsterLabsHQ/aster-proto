@@ -1391,12 +1391,12 @@ message UpdateRecord {
 
   optional int64 expectedConfigRevision = 1 [(aster.common.v1.member) = { description: "Optional configuration revision from the detail form to check before updating the work item." alias: "Revision" }];
   optional string revision = 2 [(aster.common.v1.member) = { required: 1 alias: "WorkItemRevision" }];
-  BusinessLineIdValue businessLineId = 3 [(aster.common.v1.member) = { description: "Assign an effectively active business line from the project's space. An empty string clears the assignment. Omission preserves the existing assignment." }];
+  BusinessLineIdValue businessLineId = 3 [(aster.common.v1.member) = { description: "Assign an effectively active business line from the project's space. An empty string clears the assignment. If omitted, the assignment stays unchanged." }];
   aster.common.v1.RecordStatus status = 4;
   aster.common.v1.RecordRoleAssignments roleAssignments = 5 [(aster.common.v1.member) = { description: "Full replacement, performed by a project administrator. An empty object clears all grants." }];
   aster.common.v1.RoleAppearanceOverrides roleAppearanceOverrides = 6 [(aster.common.v1.member) = { description: "Set appearance for the listed roles on an active work item. Omitted roles retain their current state. Requires a member identity, ordinary edit permission and a pinned role policy allowing overrides." rules: "{\"minProperties\":1}" }];
   map<string, aster.common.v1.NullableFieldValue> transitionValues = 7 [(aster.common.v1.member) = { description: "Values required by the pinned transition form. Keys identify fields on that form." rules: "{\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
-  aster.common.v1.Schedule schedule = 8 [(aster.common.v1.member) = { description: "Replaces the schedule. Omit to keep it. An empty object clears it." }];
+  aster.common.v1.Schedule schedule = 8 [(aster.common.v1.member) = { description: "An omitted schedule stays unchanged. An empty object clears it. Other objects replace it." }];
   optional string title = 9 [(aster.common.v1.member) = { rules: "{\"minLength\":1,\"maxLength\":200}" }];
   map<string, aster.common.v1.NullableFieldValue> values = 10 [(aster.common.v1.member) = { description: "Field values keyed by stable field ID. Null clears an individual field. Omitted keys retain their current values." }];
   repeated aster.common.v1.Id assigneeIds = 11 [(aster.common.v1.member) = { description: "Replace the current assignments. An empty array clears them." rules: "{\"maxItems\":50}" }];

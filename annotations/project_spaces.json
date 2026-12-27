@@ -335,7 +335,7 @@
       "Spaces"
     ],
     "summary": "Read a space's access request policy",
-    "description": "Requires a member identity and current space administrator access.",
+    "description": "Requires a member identity and current space administrator access. Policies start at revision 1. An empty approver list closes new submissions.",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -362,7 +362,17 @@
       "Spaces"
     ],
     "summary": "Replace a space's designated access request approvers",
-    "description": "Requires a member identity and current space administrator access. Submit the\ncurrent revision and the full list of approver members. Approvers need active\naccess to the space. An empty array clears the list and closes new submissions.\n",
+    "description": "Requires a member identity and current space administrator access. Submit the\ncurrent positive expectedRevision and the full list of approver members.\nA nonpositive revision returns 400 invalid_space_access_policy. A stale revision\nreturns 409 stale_space_access_policy_revision. Approvers need active access\nto the space. An empty array clears the list and closes new submissions.\n",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "example": {
+            "expectedRevision": 1,
+            "approverMemberIds": ["reviewer"]
+          }
+        }
+      }
+    },
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -671,7 +681,7 @@
       "Spaces"
     ],
     "summary": "Replace a custom group at its current revision",
-    "description": "Space administrators submit the name, active flag and full list of direct member IDs. Send departmentIds to replace department bindings. An empty array clears them and omission preserves them. The group stops granting access while inactive and retains its ID for referenced policies.\nRoster and directory changes take effect for existing references on commit. Removing a space member revokes their custom group access in that space.\n",
+    "description": "Space administrators submit the name, active flag and full list of direct member IDs. Send departmentIds to replace department bindings. An empty array clears them. If omitted, the bindings stay unchanged. The group stops granting access while inactive and retains its ID for referenced policies.\nRoster and directory changes take effect for existing references on commit. Removing a space member revokes their custom group access in that space.\n",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"

@@ -20,7 +20,7 @@ message WorkCalendarRule {
 }
 
 message StandardDailyMinutes {
-  option (aster.common.v1.model) = { component: true description: "Standard minutes per working day. The fallback for an unconfigured tenant or older revision is 480 minutes." layout: VALUE };
+  option (aster.common.v1.model) = { component: true description: "Standard minutes per working day. An unconfigured tenant uses 480 minutes." layout: VALUE };
 
   optional int64 value = 1 [(aster.common.v1.member) = { rules: "{\"minimum\":1,\"maximum\":1440}" }];
 }
@@ -75,9 +75,9 @@ message TenantWorkCalendarSettings {
   option (aster.common.v1.model) = { component: true };
 
   optional int64 revision = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkCalendarRevision" }];
-  optional int64 standardDailyMinutes = 2 [(aster.common.v1.member) = { alias: "StandardDailyMinutes" }];
+  optional int64 standardDailyMinutes = 2 [(aster.common.v1.member) = { required: 2 alias: "StandardDailyMinutes" }];
   optional string holidayRegion = 3 [(aster.common.v1.member) = { description: "Optional platform holiday region code (empty string clears the region)." }];
-  repeated int64 workingWeekdays = 4 [(aster.common.v1.member) = { required: 2 description: "ISO weekdays, Monday as 1 through Sunday as 7." item_rules: "{\"minimum\":1,\"maximum\":7}" rules: "{\"minItems\":1,\"maxItems\":7,\"uniqueItems\":true}" }];
+  repeated int64 workingWeekdays = 4 [(aster.common.v1.member) = { required: 3 description: "ISO weekdays, Monday as 1 through Sunday as 7." item_rules: "{\"minimum\":1,\"maximum\":7}" rules: "{\"minItems\":1,\"maxItems\":7,\"uniqueItems\":true}" }];
   repeated WorkCalendarRule rules = 5 [(aster.common.v1.member) = { description: "The first rule matching a date overrides regional holidays and the weekly baseline." rules: "{\"maxItems\":100}" }];
 }
 
@@ -133,7 +133,7 @@ message PlanningTeamInput {
 }
 
 message TenantWorkCalendar {
-  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"unevaluatedProperties\":false,\"required\":[\"standardDailyMinutes\"]}" };
+  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"unevaluatedProperties\":false}" };
 
   TenantWorkCalendarSettings base = 1 [(aster.common.v1.member) = { base: true }];
   optional int64 dailyWorkTimeLimitMinutes = 2 [(aster.common.v1.member) = { alias: "DailyWorkTimeLimitMinutes" }];

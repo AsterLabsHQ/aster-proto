@@ -7,6 +7,10 @@ import "common/v1/options.proto";
 
 option go_package = "github.com/AsterLabsHQ/aster-proto/business/common/v1;commonv1";
 
+option (aster.common.v1.constraint) = { name: "StoredProjectNodeFlow" rules: "{\"properties\":{\"nodes\":{\"items\":{\"required\":[\"assigneeMode\",\"defaultScheduleMode\"]}}}}" };
+
+option (aster.common.v1.constraint) = { name: "StoredDefinitionDefaults" rules: "{\"properties\":{\"workflows\":{\"items\":{\"properties\":{\"nodeFlow\":{\"$ref\":\"#/components/schemas/StoredProjectNodeFlow\"}}}},\"types\":{\"items\":{\"properties\":{\"detailMetricCharts\":{\"items\":{\"properties\":{\"query\":{\"required\":[\"object\"]}}}}}}}}}" };
+
 message AgentRunId {
   option (aster.common.v1.model) = { component: true layout: VALUE };
 
@@ -63,7 +67,7 @@ message TenantPermissionGroup {
 }
 
 message ProjectDefinition {
-  option (aster.common.v1.model) = { component: true implicit_object: true };
+  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"allOf\":[{\"$ref\":\"#/components/schemas/StoredDefinitionDefaults\"}]}" };
 
   message Fields2Value {
     optional int64 revision = 1 [(aster.common.v1.member) = { required: 1 description: "Source draft or release revision." alias: "Revision" }];
@@ -284,7 +288,7 @@ message ProjectWorkItemType {
 }
 
 message ProjectBusinessLineForm {
-  option (aster.common.v1.model) = { component: true description: "Portable work item creation policy. Omission preserves the existing optional business line assignment behavior." rules: "{\"additionalProperties\":false,\"if\":{\"properties\":{\"createMode\":{\"enum\":[\"required\",\"hidden\"]}}},\"then\":{\"not\":{\"required\":[\"requiredWhen\"]}}}" };
+  option (aster.common.v1.model) = { component: true description: "Portable work item creation policy. Without a policy, business line assignment is optional." rules: "{\"additionalProperties\":false,\"if\":{\"properties\":{\"createMode\":{\"enum\":[\"required\",\"hidden\"]}}},\"then\":{\"not\":{\"required\":[\"requiredWhen\"]}}}" };
 
   enum CreateModeKind {
     CREATE_MODE_UNSPECIFIED = 0;
@@ -386,7 +390,7 @@ message WorkItemVisibilityCondition {
 }
 
 message WorkItemActionPolicy {
-  option (aster.common.v1.model) = { component: true description: "Additional permissions for actions on this work item type. The project applies the policy from its current published definition, including to existing records.\nTeam work time and team workload require explicit rules. Deletion and recovery from the recycle bin default to project administrators. Other actions use the workspace's ordinary authorization when their rule is omitted. An empty rule grants only project administrators.\nEvery rule is cumulative with the operation's project, row, workflow, field, and application permissions.\n" rules: "{\"additionalProperties\":false}" };
+  option (aster.common.v1.model) = { component: true description: "Additional permissions for actions on this work item type. The project applies the policy from its current published definition, including to existing records.\nTeam work time and team workload require explicit rules. Deletion and recovery from the recycle bin default to project administrators. Other actions use the workspace's ordinary authorization when their rule is omitted. An empty rule grants only project administrators.\nUse the exact property names. Each supplied rule must be an object. Duplicate names and null rules or selectors return 400 invalid_json.\nEvery rule is cumulative with the operation's project, row, workflow, field, and application permissions.\n" rules: "{\"additionalProperties\":false}" };
 
   WorkItemActionRule create = 1 [(aster.common.v1.member) = { description: "Create accepts projectEditors, applications, and groupIds as grants." }];
   WorkItemActionRule update = 2 [(aster.common.v1.member) = { description: "Applies to ordinary edits including title, values, schedule, assignees and role assignments." }];
@@ -590,7 +594,7 @@ message RecordNodeConclusion {
 }
 
 message ProjectWorkflowNode {
-  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"anyOf\":[{\"required\":[\"roleIds\"]},{\"required\":[\"resourceId\"]},{\"required\":[\"assigneeMode\"],\"properties\":{\"assigneeMode\":{\"const\":\"direct\"}}},{\"required\":[\"completion\"],\"properties\":{\"completion\":{\"const\":\"automatic\"}}}],\"if\":{\"required\":[\"completion\"],\"properties\":{\"completion\":{\"const\":\"automatic\"}}},\"then\":{\"properties\":{\"roleIds\":{\"maxItems\":0},\"assigneeMode\":{\"enum\":[\"\",\"role_linked\"]},\"defaultScheduleMode\":{\"const\":\"node_total\"},\"restricted\":{\"const\":false}},\"not\":{\"anyOf\":[{\"required\":[\"resourceId\"]},{\"required\":[\"formId\"]},{\"required\":[\"conclusion\"]}]}},\"allOf\":[{\"if\":{\"required\":[\"requireActualWorkTime\"],\"properties\":{\"requireActualWorkTime\":{\"const\":true}}},\"then\":{\"properties\":{\"completion\":{\"enum\":[\"any\",\"all\"]},\"milestone\":{\"const\":false},\"timeTrackingDisabled\":{\"const\":false}}}},{\"if\":{\"required\":[\"trackUnscheduled\"],\"properties\":{\"trackUnscheduled\":{\"const\":true}}},\"then\":{\"properties\":{\"completion\":{\"enum\":[\"any\",\"all\"]},\"milestone\":{\"const\":false}}}},{\"if\":{\"required\":[\"autoCompleteOnDeliverables\"],\"properties\":{\"autoCompleteOnDeliverables\":{\"const\":true}}},\"then\":{\"required\":[\"completion\",\"planDeliverables\"],\"properties\":{\"completion\":{\"const\":\"automatic\"},\"milestone\":{\"const\":false},\"planDeliverables\":{\"required\":[\"generate\"],\"properties\":{\"fieldIds\":{\"maxItems\":0},\"relations\":{\"maxItems\":0},\"generate\":{\"contains\":{\"anyOf\":[{\"required\":[\"requireCompletion\"],\"properties\":{\"requireCompletion\":{\"const\":true}}},{\"required\":[\"elementKey\"],\"not\":{\"required\":[\"overrides\"],\"properties\":{\"overrides\":{\"required\":[\"requireCompletion\"],\"properties\":{\"requireCompletion\":{\"const\":false}}}}}}]}}}}}}},{\"if\":{\"required\":[\"milestone\"],\"properties\":{\"milestone\":{\"const\":true}}},\"then\":{\"properties\":{\"completion\":{\"enum\":[\"any\",\"all\"]},\"defaultScheduleMode\":{\"const\":\"node_total\"}},\"not\":{\"required\":[\"baseDurationWorkdays\"]}}},{\"if\":{\"required\":[\"assigneeMode\"],\"properties\":{\"assigneeMode\":{\"const\":\"direct\"}}},\"then\":{\"properties\":{\"roleIds\":{\"maxItems\":0},\"assigneeDefaults\":{\"properties\":{\"rules\":{\"items\":{\"required\":[\"bindingKey\"]}},\"fallback\":{\"required\":[\"bindingKey\"]}}}}}},{\"if\":{\"required\":[\"assigneeMode\"],\"properties\":{\"assigneeMode\":{\"const\":\"role_scope\"}}},\"then\":{\"properties\":{\"assigneeDefaults\":{\"properties\":{\"rules\":{\"items\":{\"required\":[\"roleIds\"]}},\"fallback\":{\"required\":[\"roleIds\"]}}}}}},{\"if\":{\"required\":[\"resourceId\"]},\"then\":{\"properties\":{\"assigneeMode\":{\"enum\":[\"\",\"role_linked\"]}}}},{\"if\":{\"required\":[\"assigneeDefaults\"]},\"then\":{\"required\":[\"assigneeMode\"],\"properties\":{\"assigneeMode\":{\"enum\":[\"direct\",\"role_scope\"]},\"completion\":{\"enum\":[\"any\",\"all\"]}},\"not\":{\"required\":[\"resourceId\"]}}}]}" };
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"anyOf\":[{\"required\":[\"roleIds\"]},{\"required\":[\"resourceId\"]},{\"required\":[\"assigneeMode\"],\"properties\":{\"assigneeMode\":{\"const\":\"direct\"}}},{\"required\":[\"completion\"],\"properties\":{\"completion\":{\"const\":\"automatic\"}}}],\"if\":{\"required\":[\"completion\"],\"properties\":{\"completion\":{\"const\":\"automatic\"}}},\"then\":{\"properties\":{\"roleIds\":{\"maxItems\":0},\"assigneeMode\":{\"const\":\"role_linked\"},\"defaultScheduleMode\":{\"const\":\"node_total\"},\"restricted\":{\"const\":false}},\"not\":{\"anyOf\":[{\"required\":[\"resourceId\"]},{\"required\":[\"formId\"]},{\"required\":[\"conclusion\"]}]}},\"allOf\":[{\"if\":{\"required\":[\"requireActualWorkTime\"],\"properties\":{\"requireActualWorkTime\":{\"const\":true}}},\"then\":{\"properties\":{\"completion\":{\"enum\":[\"any\",\"all\"]},\"milestone\":{\"const\":false},\"timeTrackingDisabled\":{\"const\":false}}}},{\"if\":{\"required\":[\"trackUnscheduled\"],\"properties\":{\"trackUnscheduled\":{\"const\":true}}},\"then\":{\"properties\":{\"completion\":{\"enum\":[\"any\",\"all\"]},\"milestone\":{\"const\":false}}}},{\"if\":{\"required\":[\"autoCompleteOnDeliverables\"],\"properties\":{\"autoCompleteOnDeliverables\":{\"const\":true}}},\"then\":{\"required\":[\"completion\",\"planDeliverables\"],\"properties\":{\"completion\":{\"const\":\"automatic\"},\"milestone\":{\"const\":false},\"planDeliverables\":{\"required\":[\"generate\"],\"properties\":{\"fieldIds\":{\"maxItems\":0},\"relations\":{\"maxItems\":0},\"generate\":{\"contains\":{\"anyOf\":[{\"required\":[\"requireCompletion\"],\"properties\":{\"requireCompletion\":{\"const\":true}}},{\"required\":[\"elementKey\"],\"not\":{\"required\":[\"overrides\"],\"properties\":{\"overrides\":{\"required\":[\"requireCompletion\"],\"properties\":{\"requireCompletion\":{\"const\":false}}}}}}]}}}}}}},{\"if\":{\"required\":[\"milestone\"],\"properties\":{\"milestone\":{\"const\":true}}},\"then\":{\"properties\":{\"completion\":{\"enum\":[\"any\",\"all\"]},\"defaultScheduleMode\":{\"const\":\"node_total\"}},\"not\":{\"required\":[\"baseDurationWorkdays\"]}}},{\"if\":{\"required\":[\"assigneeMode\"],\"properties\":{\"assigneeMode\":{\"const\":\"direct\"}}},\"then\":{\"properties\":{\"roleIds\":{\"maxItems\":0},\"assigneeDefaults\":{\"properties\":{\"rules\":{\"items\":{\"required\":[\"bindingKey\"]}},\"fallback\":{\"required\":[\"bindingKey\"]}}}}}},{\"if\":{\"required\":[\"assigneeMode\"],\"properties\":{\"assigneeMode\":{\"const\":\"role_scope\"}}},\"then\":{\"properties\":{\"assigneeDefaults\":{\"properties\":{\"rules\":{\"items\":{\"required\":[\"roleIds\"]}},\"fallback\":{\"required\":[\"roleIds\"]}}}}}},{\"if\":{\"required\":[\"resourceId\"]},\"then\":{\"properties\":{\"assigneeMode\":{\"const\":\"role_linked\"}}}},{\"if\":{\"required\":[\"assigneeDefaults\"]},\"then\":{\"required\":[\"assigneeMode\"],\"properties\":{\"assigneeMode\":{\"enum\":[\"direct\",\"role_scope\"]},\"completion\":{\"enum\":[\"any\",\"all\"]}},\"not\":{\"required\":[\"resourceId\"]}}}]}" };
 
   enum CompletionKind {
     COMPLETION_UNSPECIFIED = 0;
@@ -601,7 +605,6 @@ message ProjectWorkflowNode {
 
   enum AssigneeModeKind {
     ASSIGNEE_MODE_UNSPECIFIED = 0;
-    ASSIGNEE_MODE_EMPTY = 1 [(aster.common.v1.spelling) = ""];
     ASSIGNEE_MODE_ROLE_LINKED = 2 [(aster.common.v1.spelling) = "role_linked"];
     ASSIGNEE_MODE_DIRECT = 3 [(aster.common.v1.spelling) = "direct"];
     ASSIGNEE_MODE_ROLE_SCOPE = 4 [(aster.common.v1.spelling) = "role_scope"];
@@ -619,9 +622,9 @@ message ProjectWorkflowNode {
   optional bool trackUnscheduled = 10 [(aster.common.v1.member) = { description: "Includes the active pinned node in the workload timeline for its current owners when they have no effective plan and includeUnscheduled is true. Applies to manual, non-milestone nodes and affects reporting only. Invalid automatic or milestone configurations return invalid_project_node_unscheduled_tracking." rules: "{\"default\":false}" }];
   optional string resourceId = 11 [(aster.common.v1.member) = { description: "Link a node resource from the same definition. Its completion, roles, form and baseline duration are authoritative. The node keeps its local ID, name and graph position." alias: "Id" }];
   optional CompletionKind completion = 12 [(aster.common.v1.member) = { description: "Automatic nodes use the configured trigger for the active attempt." rules: "{\"default\":\"any\"}" }];
-  optional bool autoCompleteOnDeliverables = 13 [(aster.common.v1.member) = { description: "Enables automatic completion when this active node has satisfied its configured predecessors and every required work item generated by the pinned definition and workflow epoch is active and completed. Omission preserves linkage-triggered automatic completion." rules: "{\"default\":false}" }];
-  optional AssigneeModeKind assigneeMode = 14 [(aster.common.v1.member) = { description: "Role-linked nodes use the populated work item roles. Direct nodes use an explicit member set. Role-scoped nodes use an explicit member set selected from the configured roles." }];
-  NodeScheduleMode defaultScheduleMode = 15 [(aster.common.v1.member) = { description: "Optional default for new instances using this node definition. Omission keeps node-total planning." }];
+  optional bool autoCompleteOnDeliverables = 13 [(aster.common.v1.member) = { description: "Enables automatic completion when this active node has satisfied its configured predecessors and every required work item generated by the pinned definition and workflow epoch is active and completed. By default, links trigger automatic completion." rules: "{\"default\":false}" }];
+  optional AssigneeModeKind assigneeMode = 14 [(aster.common.v1.member) = { description: "Role-linked nodes use the populated work item roles. Direct nodes use an explicit member set. Role-scoped nodes use members selected from the configured roles. Drafts default to role_linked. Responses always include the mode." rules: "{\"default\":\"role_linked\"}" }];
+  NodeScheduleMode defaultScheduleMode = 15 [(aster.common.v1.member) = { description: "Planning mode for new instances. Drafts default to node_total. Responses always include the mode." rules: "{\"default\":\"node_total\"}" }];
   NodeAssigneeDefaults assigneeDefaults = 16 [(aster.common.v1.member) = { description: "Default assignee rules for direct or role-scoped nodes. Direct sources use project keys and role-scoped sources use a subset of the node's candidate roles. Rules run on creation and can fill eligible empty rosters when their referenced inputs change." }];
   optional bool restricted = 17 [(aster.common.v1.member) = { description: "Only business line super administrators can act under delegated authority on this node. Ordinary responsible-role actions use their existing rules." rules: "{\"default\":false}" }];
   repeated Id roleIds = 18 [(aster.common.v1.member) = { description: "Responsible roles for role-linked nodes or candidate roles for role-scoped nodes. Automatic and direct nodes use an empty list." rules: "{\"maxItems\":80,\"uniqueItems\":true}" }];
@@ -998,8 +1001,8 @@ message RecordType {
   optional string key = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
   optional string name = 3 [(aster.common.v1.member) = { required: 3 rules: "{\"minLength\":1,\"maxLength\":120}" }];
   optional bool isTask = 4 [(aster.common.v1.member) = { required: 4 description: "Records of this type can have an optional owner work item." }];
-  optional bool disabled = 5 [(aster.common.v1.member) = { description: "Creation is disabled in this project revision when true. On direct project publication, omission preserves an existing type's value and defaults a new type to enabled. The type and existing records remain readable under regular access rules." }];
-  WorkTimeTrackingMode workTimeTracking = 6 [(aster.common.v1.member) = { description: "On direct project publication, omission preserves the existing policy. Changes to managed types are published from their definitions." }];
+  optional bool disabled = 5 [(aster.common.v1.member) = { description: "Creation is disabled in this project revision when true. On direct project publication, an omitted flag leaves an existing type unchanged and enables a new type. The type and existing records remain readable under regular access rules." }];
+  WorkTimeTrackingMode workTimeTracking = 6 [(aster.common.v1.member) = { description: "Direct project publication leaves the policy unchanged if omitted. Changes to managed types are published from their definitions." }];
   WorkItemOverallSchedule overallSchedule = 7 [(aster.common.v1.member) = { description: "Materialized binding from the published definition for non-task types. Task types use the built-in schedule. Direct project configuration writes may retain the matching binding or omit it. Author changes in the definition." }];
   optional VisibilityKind visibility = 8 [(aster.common.v1.member) = { description: "Record visibility supplied by the published definition. Omission represents project visibility." rules: "{\"default\":\"project\"}" }];
   PermissionGroupIds readGroupIds = 9 [(aster.common.v1.member) = { description: "Read gate supplied by the published definition." }];
@@ -1036,7 +1039,7 @@ message ProjectDetailMetricChart {
   optional string key = 1 [(aster.common.v1.member) = { required: 1 description: "Portable key within the work item type. Publishing assigns a stable runtime UUIDv7 for the project, type and key." alias: "Id" }];
   optional string name = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minLength\":1,\"maxLength\":120}" }];
   ProjectDetailMetricSource source = 3 [(aster.common.v1.member) = { required: 3 }];
-  QueryValue query = 4 [(aster.common.v1.member) = { required: 4 description: "Work item metrics over the related work items selected by the source. Column IDs refer to field IDs of the source type. For hierarchy or node subtasks, specify the source type when using custom fields. A relation selects its opposite endpoint type.\nPublication binds select filter values to option IDs within the project. Republishing the same chart key and source type preserves each unchanged operand across label changes and other query edits. New operands bind to the current options. A missing bound option makes the chart unavailable until the filter is changed or removed. Bindings are private and stay in the publishing project.\n" }];
+  QueryValue query = 4 [(aster.common.v1.member) = { required: 4 description: "Work item metrics over the related work items selected by the source. Saved queries always include object set to work_item. Column IDs refer to field IDs of the source type. For hierarchy or node subtasks, specify the source type when using custom fields. A relation selects its opposite endpoint type.\nPublication binds select filter values to option IDs within the project. Republishing the same chart key and source type preserves each unchanged operand across label changes and other query edits. New operands bind to the current options. A missing bound option makes the chart unavailable until the filter is changed or removed. Bindings are private and stay in the publishing project.\n" }];
   MetricChartDisplay display = 5 [(aster.common.v1.member) = { required: 5 }];
   MetricChartUpdateMode updateMode = 6 [(aster.common.v1.member) = { rules: "{\"default\":\"live\"}" }];
 }
@@ -1443,7 +1446,7 @@ message RecordNodeFlowSnapshot {
   optional string workflowId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
   RecordStatus status = 3 [(aster.common.v1.member) = { required: 3 }];
   optional StateKind state = 4 [(aster.common.v1.member) = { required: 4 }];
-  ProjectNodeFlow nodeFlow = 5 [(aster.common.v1.member) = { required: 5 description: "Pinned definition, or the draft definition in simulation. Authored defaults remain here after instance edits. Read the plan for the instance's effective dependencies." }];
+  ProjectNodeFlow nodeFlow = 5 [(aster.common.v1.member) = { required: 5 description: "Pinned definition, or the draft definition in simulation. Authored defaults remain here after instance edits. Read the plan for the instance's effective dependencies." rules: "{\"allOf\":[{\"$ref\":\"#/components/schemas/StoredProjectNodeFlow\"}]}" }];
   map<string, RecordTransitionForm> forms = 6 [(aster.common.v1.member) = { required: 6 rules: "{\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
   repeated NodesItemValue nodes = 7 [(aster.common.v1.member) = { required: 7 }];
   repeated RecordNodeAttempt attempts = 8 [(aster.common.v1.member) = { required: 8 rules: "{\"maxItems\":100}" }];
@@ -1511,9 +1514,9 @@ message RecordNodeAttempt {
 }
 
 message RecordCommentId {
-  option (aster.common.v1.model) = { component: true description: "Nonzero UUID in canonical lowercase form." layout: VALUE };
+  option (aster.common.v1.model) = { component: true description: "Canonical lowercase UUIDv7 of a work item comment." layout: VALUE };
 
-  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"format\":\"uuid\",\"pattern\":\"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$\",\"not\":{\"const\":\"00000000-0000-0000-0000-000000000000\"}}" }];
+  optional string value = 1 [(aster.common.v1.member) = { rules: "{\"format\":\"uuid\",\"pattern\":\"^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$\"}" }];
 }
 
 message CrossSpaceRelationTransitionBody {

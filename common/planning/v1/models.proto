@@ -638,7 +638,7 @@ message UpdateCrossProjectPlanDependencyInput {
   CrossProjectPlanEndpoint predecessor = 3 [(aster.common.v1.member) = { required: 3 description: "Uses the top-level plan root for a task or the record that owns a pinned workflow node." }];
   optional KindKind kind = 4;
   optional bool remove = 5 [(aster.common.v1.member) = { rules: "{\"default\":false}" }];
-  optional bool scheduleLinked = 6 [(aster.common.v1.member) = { description: "Controls date linkage. Omission preserves the existing setting or leaves a new dependency unlinked." }];
+  optional bool scheduleLinked = 6 [(aster.common.v1.member) = { description: "Controls date linkage. If omitted, an existing setting stays unchanged and a new dependency starts unlinked." }];
 }
 
 message CrossProjectPlanDateRule {
@@ -733,7 +733,7 @@ message PlanActivityDependency {
 
   optional string predecessorId = 1 [(aster.common.v1.member) = { required: 1 alias: "PlanActivityId" }];
   optional KindKind kind = 2 [(aster.common.v1.member) = { required: 2 }];
-  optional bool scheduleLinked = 3 [(aster.common.v1.member) = { description: "Whether the edge participates in plan date calculations. Plan reads return this value. On update, omission preserves the existing value or enables date linkage on a new edge." }];
+  optional bool scheduleLinked = 3 [(aster.common.v1.member) = { description: "Whether the edge participates in plan date calculations. Plan reads return this value. If omitted on update, an existing setting stays unchanged and a new edge starts with date linkage enabled." }];
 }
 
 message PlanTaskDependency {
@@ -747,7 +747,7 @@ message PlanTaskDependency {
 
   optional string predecessorId = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
   optional KindKind kind = 2 [(aster.common.v1.member) = { required: 2 description: "Requires the predecessor to finish before the dependent task starts or finishes, respectively." }];
-  optional bool scheduleLinked = 3 [(aster.common.v1.member) = { description: "Whether the edge participates in plan date calculations. Plan reads return this value. On update, omission preserves the existing value or enables date linkage on a new edge." }];
+  optional bool scheduleLinked = 3 [(aster.common.v1.member) = { description: "Whether the edge participates in plan date calculations. Plan reads return this value. If omitted on update, an existing setting stays unchanged and a new edge starts with date linkage enabled." }];
 }
 
 message RecordPlan {

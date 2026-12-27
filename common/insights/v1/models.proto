@@ -240,7 +240,7 @@ message PanoramaMetricResult {
   optional string viewRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "PanoramaReadRevision" }];
   optional int64 chartRevision = 2 [(aster.common.v1.member) = { description: "Present when running a saved metric chart." alias: "Revision" }];
   optional bool permissionFiltered = 3 [(aster.common.v1.member) = { description: "True for public snapshots. Live responses report limited row access in the caller-visible source set or an application querying a panorama." }];
-  repeated PanoramaMetricBucket buckets = 4 [(aster.common.v1.member) = { required: 2 description: "A query without a dimension returns one bucket with a null key." rules: "{\"maxItems\":200}" }];
+  repeated PanoramaMetricBucket buckets = 4 [(aster.common.v1.member) = { required: 2 description: "An ungrouped query returns one total bucket with an empty keys array." rules: "{\"maxItems\":200}" }];
   MetricChartPivotResult pivot = 5 [(aster.common.v1.member) = { description: "Present for saved pivot charts alongside the original query buckets." }];
   aster.common.v1.MetricChartSnapshotSummary snapshot = 6;
 }
@@ -251,13 +251,13 @@ message ProjectViewMetricResult {
   optional string viewRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "ProjectViewReadRevision" }];
   optional int64 chartRevision = 2 [(aster.common.v1.member) = { description: "Present when running a saved metric chart." alias: "Revision" }];
   optional bool permissionFiltered = 3 [(aster.common.v1.member) = { description: "True for public snapshots. Live responses report limited row access in the caller-visible source set or an application querying a project view." }];
-  repeated PanoramaMetricBucket buckets = 4 [(aster.common.v1.member) = { required: 2 description: "A query without a dimension returns one bucket with a null key." rules: "{\"maxItems\":200}" }];
+  repeated PanoramaMetricBucket buckets = 4 [(aster.common.v1.member) = { required: 2 description: "An ungrouped query returns one total bucket with an empty keys array." rules: "{\"maxItems\":200}" }];
   MetricChartPivotResult pivot = 5 [(aster.common.v1.member) = { description: "Present for saved pivot charts alongside the original query buckets." }];
   aster.common.v1.MetricChartSnapshotSummary snapshot = 6;
 }
 
 message PanoramaMetricBucket {
-  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"dependentSchemas\":{\"keys\":{\"properties\":{\"key\":{\"type\":\"null\"}}}}}" };
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"examples\":[{\"keys\":[],\"rowCount\":12,\"values\":{\"items\":\"12\"}}]}" };
 
   message KeysItemValue {
     option (aster.common.v1.model) = { layout: VALUE };
@@ -271,10 +271,9 @@ message PanoramaMetricBucket {
     optional string value = 1 [(aster.common.v1.member) = { nullable: true rules: "{\"maxLength\":4096}" }];
   }
 
-  optional string key = 1 [(aster.common.v1.member) = { required: 1 description: "Project ID or mapped column group key for the single-dimension form. A grand total or an empty mapped value has a null key. Null is also returned with the dimensions array form." nullable: true rules: "{\"maxLength\":4096}" }];
-  repeated KeysItemValue keys = 2 [(aster.common.v1.member) = { description: "Returned only for the dimensions array form. Values match the dimension order, with null for an empty mapped value." rules: "{\"minItems\":1,\"maxItems\":4}" }];
-  optional int64 rowCount = 3 [(aster.common.v1.member) = { required: 2 description: "Number of readable objects matching the common query and grouping before any measure-specific filter." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
-  map<string, ValuesEntryValueValue> values = 4 [(aster.common.v1.member) = { required: 3 description: "Results keyed by measure ID. Counts and other numeric values are decimal text up to 4096 bytes. A numeric aggregate with no readable numeric values, a formula with a null operand, or division by zero yields null." rules: "{\"maxProperties\":8,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
+  repeated KeysItemValue keys = 1 [(aster.common.v1.member) = { required: 1 description: "One entry per query dimension, in order. A missing grouping value has a null entry. An ungrouped total has an empty array." rules: "{\"maxItems\":4}" }];
+  optional int64 rowCount = 2 [(aster.common.v1.member) = { required: 2 description: "Number of readable objects matching the common query and grouping before any measure-specific filter." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  map<string, ValuesEntryValueValue> values = 3 [(aster.common.v1.member) = { required: 3 description: "Results keyed by measure ID. Counts and other numeric values are decimal text up to 4096 bytes. A numeric aggregate with no readable numeric values, a formula with a null operand, or division by zero yields null." rules: "{\"maxProperties\":8,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
 }
 
 message PanoramaMetricDrilldownInput {
@@ -287,7 +286,7 @@ message PanoramaMetricDrilldownInput {
   }
 
   aster.common.v1.PanoramaMetricQueryInput query = 1;
-  repeated KeysItemValue keys = 2 [(aster.common.v1.member) = { required: 1 description: "Full ordered bucket keys from the aggregate. Wrap a single key in an array, including a null key for an empty mapped value. Supply an empty array for an ungrouped grand total. Text keys are nonempty and at most 4096 bytes each." rules: "{\"maxItems\":4}" }];
+  repeated KeysItemValue keys = 2 [(aster.common.v1.member) = { required: 1 description: "Copy the keys array from the selected aggregate bucket, including null entries for missing values. Use an empty array for an ungrouped total. Text keys are nonempty and at most 4096 bytes each." rules: "{\"maxItems\":4}" }];
   optional string measureId = 3 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
   optional string viewRevision = 4 [(aster.common.v1.member) = { required: 3 alias: "PanoramaReadRevision" }];
   optional int64 chartRevision = 5 [(aster.common.v1.member) = { alias: "Revision" }];
@@ -305,7 +304,7 @@ message ProjectViewMetricDrilldownInput {
   }
 
   aster.common.v1.PanoramaMetricQueryInput query = 1;
-  repeated KeysItemValue keys = 2 [(aster.common.v1.member) = { required: 1 description: "Full ordered bucket keys from the aggregate. Wrap a single key in an array, including a null key for an empty mapped value. Supply an empty array for an ungrouped grand total. Text keys are nonempty and at most 4096 bytes each." rules: "{\"maxItems\":4}" }];
+  repeated KeysItemValue keys = 2 [(aster.common.v1.member) = { required: 1 description: "Copy the keys array from the selected aggregate bucket, including null entries for missing values. Use an empty array for an ungrouped total. Text keys are nonempty and at most 4096 bytes each." rules: "{\"maxItems\":4}" }];
   optional string measureId = 3 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
   optional string viewRevision = 4 [(aster.common.v1.member) = { required: 3 alias: "ProjectViewReadRevision" }];
   optional int64 chartRevision = 5 [(aster.common.v1.member) = { alias: "Revision" }];
@@ -467,7 +466,7 @@ message MetricBoardChart {
   optional int64 revision = 4 [(aster.common.v1.member) = { required: 4 alias: "Revision" }];
   optional bool available = 5 [(aster.common.v1.member) = { required: 5 }];
   MetricBoardChartSource source = 6;
-  aster.common.v1.PanoramaMetricQueryInput query = 7;
+  aster.common.v1.PanoramaMetricQueryInput query = 7 [(aster.common.v1.member) = { description: "When visible, the saved query includes its resolved object." rules: "{\"required\":[\"object\"]}" }];
   aster.common.v1.MetricChartDisplay display = 8;
   MetricBoardChartLayout layout = 9;
   aster.common.v1.MetricChartUpdateMode updateMode = 10 [(aster.common.v1.member) = { required: 6 }];
@@ -598,7 +597,7 @@ message MetricChart {
   optional int64 revision = 4 [(aster.common.v1.member) = { required: 4 alias: "Revision" }];
   optional bool available = 5 [(aster.common.v1.member) = { required: 5 description: "The saved query can run under the caller's current view and source permissions." }];
   aster.common.v1.MetricChartUpdateMode updateMode = 6 [(aster.common.v1.member) = { required: 6 }];
-  aster.common.v1.PanoramaMetricQueryInput query = 7 [(aster.common.v1.member) = { description: "The saved query is included only for callers who can edit the owner view and currently access the configured criteria and metrics." }];
+  aster.common.v1.PanoramaMetricQueryInput query = 7 [(aster.common.v1.member) = { description: "The saved query includes its resolved object. Only callers who can edit the owner view and access the configured criteria and metrics can see it." rules: "{\"required\":[\"object\"]}" }];
   aster.common.v1.MetricChartDisplay display = 8 [(aster.common.v1.member) = { description: "Included when the chart is available, including for readers without editing access." }];
 }
 

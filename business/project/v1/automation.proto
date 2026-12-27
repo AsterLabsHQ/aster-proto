@@ -70,7 +70,7 @@ message ListProjectAutomationTemplatesRequest {
 
 message ListProjectAutomationTemplatesReply {
   message ItemsItemValue {
-    option (aster.common.v1.model) = { implicit_object: true rules: "{\"unevaluatedProperties\":false}" };
+    option (aster.common.v1.model) = { implicit_object: true rules: "{\"unevaluatedProperties\":false,\"allOf\":[{\"$ref\":\"#/components/schemas/AutomationStoredConditions\"}]}" };
 
     message Fields2Value {
       AutomationRule rule = 1;
@@ -93,7 +93,7 @@ message ListProjectAutomationExecutorsReply {
   message ItemsItemValue {
     optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
     optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
-    optional bool automationAssign = 3 [(aster.common.v1.member) = { description: "Whether this installation can execute set_assignees on this project." }];
+    optional bool automationAssign = 3 [(aster.common.v1.member) = { required: 3 description: "Whether this installation can execute set_assignees on this project." }];
   }
 
   repeated ItemsItemValue items = 1 [(aster.common.v1.member) = { required: 1 }];

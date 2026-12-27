@@ -4,7 +4,7 @@
       "Templates"
     ],
     "summary": "Preview saving a project's published configuration as a template",
-    "description": "Requires a member identity with administration of the project and its home\nspace. The template is created in the project's home space, where current\nspace administrators manage it. This read-only preview returns the portable\nconfiguration, the project's published definition and a hash for the\nrequesting member. Takes no query parameters. Use the preview when creating a\ntemplate or recapturing a draft.\n",
+    "description": "Requires a member identity with administration of the project and its home\nspace. The template is created in the project's home space, where current\nspace administrators manage it. This read-only preview returns the portable\nconfiguration, the project's published definition and a hash for the\nrequesting member. Takes no query parameters. For project capture or recapture, send projectId\nand the returned previewHash as capturePreviewHash.\n",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -16,10 +16,7 @@
         "$ref": "#/components/responses/Error"
       },
       "404": {
-        "$ref": "#/components/responses/Error"
-      },
-      "409": {
-        "description": "The source project is unpublished (project_unpublished), its managed definition is unavailable (template_source_definition_missing), or its legacy definitions cannot be retained in independent mode (space_import_field_conflict or template_capture_legacy_access_incompatible).",
+        "description": "The project is missing or inaccessible (project_not_found), or its configuration revision is unavailable (project_config_not_found).",
         "headers": {
           "X-Request-ID": {
             "$ref": "#/components/headers/RequestId"
@@ -83,7 +80,18 @@
       "Templates"
     ],
     "summary": "Create a template draft or capture a project",
-    "description": "A space administrator can start a blank template draft or derive an editable\ndraft from a published template revision in the same space. Capturing a\nproject requires administration of the project and its home space, and the\ntemplate is created in that space. Any current home-space administrator can\nedit and publish the draft. An optional capturePreviewHash confirms the\nreviewed portable source for the requesting member.\n",
+    "description": "A space administrator can start a blank template draft or derive an editable\ndraft from a published template revision in the same space. Capturing a\nproject requires administration of the project and its home space, and the\ntemplate is created in that space. Any current home-space administrator can\nedit and publish the draft. To capture a project, send projectId together\nwith capturePreviewHash from this member's preview. Omit both for a blank\nor derived draft. A missing partner returns 400 invalid_template_capture_preview.\nAn empty projectId or malformed hash returns 400 invalid_json.\n",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "example": {
+            "name": "Release workflow",
+            "projectId": "launch",
+            "capturePreviewHash": "a16e66e215d2976197aa1f3056c68e5cb1c5d9857d9d7c99789007bf7c9e9fed"
+          }
+        }
+      }
+    },
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -259,7 +267,19 @@
       "Templates"
     ],
     "summary": "Update an editable project template draft",
-    "description": "Supply the current draft revision. A current home-space administrator can\nedit the draft. Recapture replaces the draft from a project in the same\nspace, and the member must administer both the project and the space. An\noptional capturePreviewHash confirms the reviewed snapshot for the requesting\nmember. The server applies optional edits after confirmation, including full\ndefinition replacement. A recapture with no replacement sections saves the\nreviewed definition and settings. In other edits, omitted sections retain\ntheir draft values. An empty array clears a portable section. Publication\nchecks all references in the draft.\n",
+    "description": "Supply the current draft revision. A current home-space administrator can\nedit the draft. Recapture replaces the draft from a project in the same\nspace, and the member must administer both the project and the space. Send\nprojectId and capturePreviewHash from this member's preview together for a\nrecapture. Omit both for other edits. A missing partner returns 400\ninvalid_template_capture_preview. An empty projectId or malformed hash returns\n400 invalid_json. After confirmation the server applies any edits, including\nfull definition replacement. A recapture with no replacement sections saves the\nreviewed definition and settings. In other edits, omitted sections retain\ntheir draft values. An empty array clears a portable section. Shared views\nalways return scope condition. Each returned workflow node definition includes\nassigneeMode and defaultScheduleMode. Publication checks all references in the draft.\n",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "example": {
+            "draftRevision": 3,
+            "name": "Release workflow",
+            "projectId": "launch",
+            "capturePreviewHash": "a16e66e215d2976197aa1f3056c68e5cb1c5d9857d9d7c99789007bf7c9e9fed"
+          }
+        }
+      }
+    },
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"

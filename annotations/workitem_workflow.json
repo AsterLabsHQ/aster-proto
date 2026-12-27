@@ -4,7 +4,7 @@
       "Records"
     ],
     "summary": "Read a work item's pinned node flow and current attempts",
-    "description": "Authorized project members may read the pinned graph, permitted form fields, current state, and a bounded window of recent attempts, including for archived work items.",
+    "description": "Authorized project members may read the pinned graph, permitted form fields, current state, and a bounded window of recent attempts, including for archived work items. Each node definition in nodeFlow.nodes includes assigneeMode and defaultScheduleMode.",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"

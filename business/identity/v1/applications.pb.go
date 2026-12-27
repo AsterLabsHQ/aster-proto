@@ -654,14 +654,14 @@ const file_business_identity_v1_applications_proto_rawDesc = "" +
 	"\x0einstallationId\x18\x01 \x01(\tB\x1e\xd2\xf3\x18\x1a:\x14\x12\x0eInstallationId\x18\x01 \x01b\x02IdH\x00R\x0einstallationId\x88\x01\x01B\x11\n" +
 	"\x0f_installationId\"m\n" +
 	"!ListApplicationProjectGrantsReply\x12H\n" +
-	"\x05items\x18\x01 \x03(\v2*.aster.identity.v1.ApplicationProjectGrantB\x06\xd2\xf3\x18\x02\b\x01R\x05items\"\xb5\x06\n" +
+	"\x05items\x18\x01 \x03(\v2*.aster.identity.v1.ApplicationProjectGrantB\x06\xd2\xf3\x18\x02\b\x01R\x05items\"\xb8\x05\n" +
 	"!SetApplicationProjectGrantRequest\x12K\n" +
 	"\x0einstallationId\x18\x01 \x01(\tB\x1e\xd2\xf3\x18\x1a:\x14\x12\x0eInstallationId\x18\x01 \x01b\x02IdH\x00R\x0einstallationId\x88\x01\x01\x12<\n" +
 	"\tprojectId\x18\x02 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x01R\tprojectId\x88\x01\x01\x12R\n" +
-	"\x04body\x18\x03 \x01(\v2>.aster.identity.v1.SetApplicationProjectGrantRequest.BodyValueR\x04body\x1a\x8f\x04\n" +
+	"\x04body\x18\x03 \x01(\v2>.aster.identity.v1.SetApplicationProjectGrantRequest.BodyValueR\x04body\x1a\x92\x03\n" +
 	"\tBodyValue\x12E\n" +
-	"\x04role\x18\x01 \x01(\v2).aster.identity.v1.ApplicationProjectRoleB\x06\xd2\xf3\x18\x02\b\x01R\x04role\x12\xf2\x01\n" +
-	"\x10automationAssign\x18\x02 \x01(\bB\xc0\x01\xd2\xf3\x18\xbb\x01\x1a\xb8\x01Allow set_assignees in project automation rules. Only an editor can receive this permission. Omission preserves it on an existing editor grant. New grants and viewer grants disable it.H\x00R\x10automationAssign\x88\x01\x01:\xb0\x01\xca\xf3\x18\xab\x01*\xa8\x01{\"additionalProperties\":false,\"if\":{\"required\":[\"automationAssign\"],\"properties\":{\"automationAssign\":{\"const\":true}}},\"then\":{\"properties\":{\"role\":{\"const\":\"editor\"}}}}B\x13\n" +
+	"\x04role\x18\x01 \x01(\v2).aster.identity.v1.ApplicationProjectRoleB\x06\xd2\xf3\x18\x02\b\x01R\x04role\x12\x95\x01\n" +
+	"\x10automationAssign\x18\x02 \x01(\bBd\xd2\xf3\x18`\b\x02\x1a\\Allow set_assignees in project automation rules. Only an editor can receive this permission.H\x00R\x10automationAssign\x88\x01\x01:\x90\x01\xca\xf3\x18\x8b\x01*\x88\x01{\"additionalProperties\":false,\"if\":{\"properties\":{\"automationAssign\":{\"const\":true}}},\"then\":{\"properties\":{\"role\":{\"const\":\"editor\"}}}}B\x13\n" +
 	"\x11_automationAssignB\x11\n" +
 	"\x0f_installationIdB\f\n" +
 	"\n" +

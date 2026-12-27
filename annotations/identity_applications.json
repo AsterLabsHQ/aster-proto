@@ -127,10 +127,24 @@
       "Applications"
     ],
     "summary": "Set the installation's role in a project that the tenant administrator also administers",
-    "description": "Rechecks the caller's current tenant and direct project authority under the write locks. Only an editor may receive automationAssign. It defaults to false on a new grant and is cleared on downgrade. Omitting it on an existing editor grant preserves the current setting. After revocation and regrant, publish a new revision of each rule using set_assignees. This permission does not allow direct application changes to assignees.",
+    "description": "Rechecks the caller's current tenant and direct project authority under the write locks. Only an editor may receive automationAssign. Send role and automationAssign on every write. A missing field returns 400 invalid_json. After revocation and regrant, publish a new revision of each rule using set_assignees. This permission does not allow direct application changes to assignees.",
     "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error",
+        "description": "A role other than viewer or editor returns invalid_application_project_role. Setting automationAssign to true for a viewer returns invalid_automation_assignment_grant."
+      },
       "default": {
         "$ref": "#/components/responses/Error"
+      }
+    },
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "example": {
+            "role": "editor",
+            "automationAssign": true
+          }
+        }
       }
     },
     "success": {
@@ -157,7 +171,7 @@
       "Events"
     ],
     "summary": "List the event types exposed to customers",
-    "description": "Includes work_item.deleted and work_item.recovered. Their public data contains only deletedAt or previousDeletedAt, respectively, along with the standard event envelope and work item ID. Delivery requires an emission-time public snapshot and current project and work-item access. Review element and issue signals carry only the workflow, node, and generated work item identifiers.",
+    "description": "Includes work_item.deleted and work_item.recovered. Their public data contains only deletedAt or previousDeletedAt, respectively, along with the standard event envelope and work item ID. Delivery requires an emission-time public snapshot and current project and work-item access. Review element and issue signals carry only the workflow, node, and generated work item identifiers. Webhooks and subscription feeds deliver work_item.import_completed with importId, mode, typeId, status, totalRows, createdRows, updatedRows, unchangedRows, failedRows and skippedRows. Both create and update imports include every count, even when it is zero.",
     "security": [
       {
         "bearerAuth": []
@@ -265,7 +279,7 @@
       "Events"
     ],
     "summary": "Pull the next page of subscription events",
-    "description": "Save the opaque nextCursor after processing each page, including an empty final page.\nOrdinary pulls resume after the explicit start or checkpoint floor, or the last delivered event when later. An empty page preserves that position.\nFeed and checkpoint cursors have a fixed size independent of their anchors.\nA valid cursor from the immediately preceding format can resume on the same project stream.\nAn unsupported feed cursor returns 400 invalid_cursor. Reconcile the project from a new checkpoint.\nContinuations belong to the member or installation that read the page. Authorized readers may use the subscription's start cursor.\nIf the last event delivered to the reader is missing or its position now refers to a different event,\nthe API returns 410 event_cursor_history_changed. An old checkpoint whose stream position\ncannot be resolved also returns this error. Reconcile the project from a new checkpoint.\nEvents at or before the continuation position remain skipped. A currently filtered event after that position may become eligible later.\nCross-space link events require continuous project grants for both endpoints on the subscription's installation, as well as an active relation with currently visible endpoints.\nA member inspecting a subscription must also belong to both endpoint projects to read cross-space events.\nWhen the cursor falls outside the replay window, reconcile the project and start at a new checkpoint.\n",
+    "description": "Save the opaque nextCursor after processing each page, including an empty final page.\nOrdinary pulls resume after the explicit start or checkpoint floor, or the last delivered event when later. An empty page preserves that position.\nFeed and checkpoint cursors have a fixed size independent of their anchors.\nAn invalid feed cursor returns 400 invalid_cursor.\nContinuations belong to the member or installation that read the page. Authorized readers may use the subscription's start cursor.\nIf the last event delivered to the reader is missing or its position now refers to a different event, the API returns 410 event_cursor_history_changed.\nIf a visible event after the cursor is more than seven days old, the API returns 410 event_cursor_expired. For any of these cursor errors, obtain a new checkpoint, reconcile the project and resume from that checkpoint.\nEvents at or before the continuation position remain skipped. A currently filtered event after that position may become eligible later.\nCross-space link events require continuous project grants for both endpoints on the subscription's installation, as well as an active relation with currently visible endpoints.\nA member inspecting a subscription must also belong to both endpoint projects to read cross-space events.\n",
     "security": [
       {
         "bearerAuth": []
@@ -361,7 +375,7 @@
       "Events"
     ],
     "summary": "List webhook delivery outcomes for the subscription",
-    "description": "Continue with the opaque nextCursor issued on the previous page for this subscription.",
+    "description": "Continue with the opaque nextCursor issued on the previous page for this subscription. An invalid delivery cursor returns 400 invalid_cursor.",
     "security": [
       {
         "bearerAuth": []

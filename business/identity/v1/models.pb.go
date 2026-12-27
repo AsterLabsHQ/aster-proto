@@ -7151,11 +7151,11 @@ const file_business_identity_v1_models_proto_rawDesc = "" +
 	"\avariant:\x06\xca\xf3\x18\x02\b\x01B\x06\n" +
 	"\x04_keyB\a\n" +
 	"\x05_nameB\t\n" +
-	"\a_active\"\xfb\x03\n" +
+	"\a_active\"\x84\x04\n" +
 	"\x1aOrganizationDirectoryInput\x12G\n" +
 	"\brevision\x18\x01 \x01(\x03B&\xd2\xf3\x18\"\b\x01\"\x1e{\"format\":\"int64\",\"minimum\":0}H\x00R\brevision\x88\x01\x01\x12\xb5\x01\n" +
-	"\vdepartments\x18\x02 \x03(\v23.aster.identity.v1.OrganizationDepartmentDefinitionB^\xd2\xf3\x18Z\b\x02\x1a\"All departments, with unique keys.\"\x11{\"maxItems\":1000}Z\x1f{\"unevaluatedProperties\":false}R\vdepartments\x12\xa6\x01\n" +
-	"\x0ereportingLines\x18\x03 \x01(\v2-.aster.identity.v1.OrganizationReportingLinesBO\xd2\xf3\x18K\x1aIOmission preserves the current reporting graph. An empty array clears it.R\x0ereportingLines:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
+	"\vdepartments\x18\x02 \x03(\v23.aster.identity.v1.OrganizationDepartmentDefinitionB^\xd2\xf3\x18Z\b\x02\x1a\"All departments, with unique keys.\"\x11{\"maxItems\":1000}Z\x1f{\"unevaluatedProperties\":false}R\vdepartments\x12\xaf\x01\n" +
+	"\x0ereportingLines\x18\x03 \x01(\v2-.aster.identity.v1.OrganizationReportingLinesBX\xd2\xf3\x18T\x1aRIf omitted, the current reporting graph stays unchanged. An empty array clears it.R\x0ereportingLines:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
 	"\t_revision\"\xd8\x05\n" +
 	"\x15OrganizationDirectory\x12G\n" +
 	"\brevision\x18\x01 \x01(\x03B&\xd2\xf3\x18\"\b\x01\"\x1e{\"format\":\"int64\",\"minimum\":0}H\x00R\brevision\x88\x01\x01\x12z\n" +
@@ -7273,20 +7273,20 @@ const file_business_identity_v1_models_proto_rawDesc = "" +
 	"\x11VALUE_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\vVALUE_HUMAN\x10\x01\x1a\t\xda\xf3\x18\x05human\x12\x1a\n" +
 	"\vVALUE_AGENT\x10\x02\x1a\t\xda\xf3\x18\x05agent:\b\xca\xf3\x18\x04\b\x01\x10\x01B\b\n" +
-	"\x06_value\"\xc7\x04\n" +
+	"\x06_value\"\xf7\x03\n" +
 	"\rTenantProfile\x12W\n" +
 	"\x02id\x18\x01 \x01(\tBB\xd2\xf3\x18>\b\x01\x1a6Stable tenant identifier from the authenticated scope.b\x02IdH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
-	"\x04name\x18\x02 \x01(\tB\x06\xd2\xf3\x18\x02\b\x02H\x01R\x04name\x88\x01\x01\x12\x83\x01\n" +
-	"\x04slug\x18\x03 \x01(\tBj\xd2\xf3\x18f\x1a>Optional human-readable identifier. Omitted when not assigned.\"${\"pattern\":\"^[a-z][a-z0-9-]{0,62}$\"}H\x02R\x04slug\x88\x01\x01\x12|\n" +
-	"\tcreatedAt\x18\x04 \x01(\tBY\xd2\xf3\x18U\b\x03\x10\x01\x1a7Tenant creation time or null when historically unknown.\"\x16{\"format\":\"date-time\"}H\x03R\tcreatedAt\x88\x01\x01\x12{\n" +
-	"\tupdatedAt\x18\x05 \x01(\tBX\xd2\xf3\x18T\b\x04\x10\x01\x1a6Last profile change or null when historically unknown.\"\x16{\"format\":\"date-time\"}H\x04R\tupdatedAt\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\x05\n" +
+	"\x04name\x18\x02 \x01(\tB\x06\xd2\xf3\x18\x02\b\x02H\x01R\x04name\x88\x01\x01\x12i\n" +
+	"\x04slug\x18\x03 \x01(\tBP\xd2\xf3\x18L\b\x03\x1a\x17Tenant subdomain label.\"/{\"pattern\":\"^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$\"}H\x02R\x04slug\x88\x01\x01\x12X\n" +
+	"\tcreatedAt\x18\x04 \x01(\tB5\xd2\xf3\x181\b\x04\x1a\x15Tenant creation time.\"\x16{\"format\":\"date-time\"}H\x03R\tcreatedAt\x88\x01\x01\x12j\n" +
+	"\tupdatedAt\x18\x05 \x01(\tBG\xd2\xf3\x18C\b\x05\x1a'Time of the last tenant profile change.\"\x16{\"format\":\"date-time\"}H\x04R\tupdatedAt\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_nameB\a\n" +
 	"\x05_slugB\f\n" +
 	"\n" +
 	"_createdAtB\f\n" +
 	"\n" +
-	"_updatedAt\"\xc0\x13\n" +
+	"_updatedAt\"\xe7\x12\n" +
 	"\fTenantMember\x12\x1f\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x02id\x88\x01\x01\x12+\n" +
@@ -7300,13 +7300,13 @@ const file_business_identity_v1_models_proto_rawDesc = "" +
 	"\vtenantAdmin\x18\b \x01(\bB\x06\xd2\xf3\x18\x02\b\bH\aR\vtenantAdmin\x88\x01\x01\x12[\n" +
 	"\n" +
 	"tenantRole\x18\t \x01(\x0e2..aster.identity.v1.TenantMember.TenantRoleKindB\x06\xd2\xf3\x18\x02\b\tH\bR\n" +
-	"tenantRole\x88\x01\x01\x12\xac\x01\n" +
+	"tenantRole\x88\x01\x01\x12\\\n" +
 	"\tcreatedAt\x18\n" +
-	" \x01(\tB\x88\x01\xd2\xf3\x18\x83\x01\b\n" +
-	"\x10\x01\x1aeMembership creation time. Legacy memberships whose original creation time is unavailable return null.\"\x16{\"format\":\"date-time\"}H\tR\tcreatedAt\x88\x01\x01\x12\x97\x01\n" +
-	"\tupdatedAt\x18\v \x01(\tBt\xd2\xf3\x18p\b\v\x10\x01\x1aRTime of provisioning or the latest membership profile or state change, when known.\"\x16{\"format\":\"date-time\"}H\n" +
-	"R\tupdatedAt\x88\x01\x01\x12]\n" +
-	"\bjoinedAt\x18\f \x01(\tB<\xd2\xf3\x188\b\f\x10\x01\x1a\x1aAdmission time when known.\"\x16{\"format\":\"date-time\"}H\vR\bjoinedAt\x88\x01\x01\x12\xa8\x01\n" +
+	" \x01(\tB9\xd2\xf3\x185\b\n" +
+	"\x1a\x19Membership creation time.\"\x16{\"format\":\"date-time\"}H\tR\tcreatedAt\x88\x01\x01\x12\x89\x01\n" +
+	"\tupdatedAt\x18\v \x01(\tBf\xd2\xf3\x18b\b\v\x1aFTime of provisioning or the latest membership profile or state change.\"\x16{\"format\":\"date-time\"}H\n" +
+	"R\tupdatedAt\x88\x01\x01\x12c\n" +
+	"\bjoinedAt\x18\f \x01(\tBB\xd2\xf3\x18>\b\f\x1a\"Time the member joined the tenant.\"\x16{\"format\":\"date-time\"}H\vR\bjoinedAt\x88\x01\x01\x12\xa8\x01\n" +
 	"\n" +
 	"disabledAt\x18\r \x01(\tB\x82\x01\xd2\xf3\x18~\b\r\x10\x01\x1a`Time at which the membership entered its current disabled state. Active memberships return null.\"\x16{\"format\":\"date-time\"}H\fR\n" +
 	"disabledAt\x88\x01\x01\x12d\n" +
@@ -7438,14 +7438,14 @@ const file_business_identity_v1_models_proto_rawDesc = "" +
 	"\xda\xf3\x18\x06viewer\x12\x1c\n" +
 	"\fVALUE_EDITOR\x10\x02\x1a\n" +
 	"\xda\xf3\x18\x06editor:\b\xca\xf3\x18\x04\b\x01\x10\x01B\b\n" +
-	"\x06_value\"\xb5\x03\n" +
+	"\x06_value\"\xb7\x03\n" +
 	"\x17ApplicationProjectGrant\x127\n" +
 	"\x0einstallationId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x0einstallationId\x88\x01\x01\x12-\n" +
 	"\tprojectId\x18\x02 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x02b\x02IdH\x01R\tprojectId\x88\x01\x01\x12E\n" +
-	"\x04role\x18\x03 \x01(\v2).aster.identity.v1.ApplicationProjectRoleB\x06\xd2\xf3\x18\x02\b\x03R\x04role\x12\xac\x01\n" +
-	"\x10automationAssign\x18\x04 \x01(\bB{\xd2\xf3\x18w\x1auWhether project rules can use this installation for set_assignees. Direct application writes cannot change assignees.H\x02R\x10automationAssign\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\x11\n" +
+	"\x04role\x18\x03 \x01(\v2).aster.identity.v1.ApplicationProjectRoleB\x06\xd2\xf3\x18\x02\b\x03R\x04role\x12\xae\x01\n" +
+	"\x10automationAssign\x18\x04 \x01(\bB}\xd2\xf3\x18y\b\x04\x1auWhether project rules can use this installation for set_assignees. Direct application writes cannot change assignees.H\x02R\x10automationAssign\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\x11\n" +
 	"\x0f_installationIdB\f\n" +
 	"\n" +
 	"_projectIdB\x13\n" +
