@@ -49,6 +49,10 @@ service BusinessChartsAPI {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/views/{viewId}/charts" body: "body" };
     option (aster.common.v1.operation) = { id: "createProjectViewMetricChart" status: 201 };
   }
+  rpc PreviewProjectViewMetricChart(CreateProjectViewMetricChartRequest) returns (ProjectViewMetricResult) {
+    option (google.api.http) = { post: "/open/v1/projects/{projectId}/views/{viewId}/charts:preview" body: "body" };
+    option (aster.common.v1.operation) = { id: "previewProjectViewMetricChart" status: 200 };
+  }
   rpc ListProjectViewMetricChartRecycleBin(ListProjectViewMetricChartRecycleBinRequest) returns (MetricChartRecycleBinPage) {
     option (google.api.http) = { get: "/open/v1/projects/{projectId}/views/{viewId}/charts/recycle-bin" };
     option (aster.common.v1.operation) = { id: "listProjectViewMetricChartRecycleBin" status: 200 };

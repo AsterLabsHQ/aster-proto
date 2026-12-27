@@ -39,9 +39,9 @@ service RecordsAPI {
     option (google.api.http) = { post: "/open/v1/projects/{projectId}/records:export" body: "body" };
     option (aster.common.v1.operation) = { id: "exportRecords" status: 200 adapter: ATTACHMENT response_media: { media_type: "text/csv" } response_media : { media_type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" binary: true } };
   }
-  rpc GetRecord(GetRecordRequest) returns (WorkItemSnapshot) {
+  rpc GetRecord(GetRecordRequest) returns (GetRecordReply) {
     option (google.api.http) = { get: "/open/v1/projects/{projectId}/records/{recordId}" };
-    option (aster.common.v1.operation) = { id: "getRecord" status: 200 response_component: "WorkItemResult" };
+    option (aster.common.v1.operation) = { id: "getRecord" status: 200 };
   }
   rpc UpdateRecord(UpdateRecordRequest) returns (WorkItemSnapshot) {
     option (google.api.http) = { patch: "/open/v1/projects/{projectId}/records/{recordId}" body: "body" };
@@ -102,6 +102,13 @@ message ExportRecordsRequest {
 message GetRecordRequest {
   optional string projectId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "ProjectId" path_item: true required: true } alias: "Id" }];
   optional string recordId = 2 [(aster.common.v1.member) = { parameter: { location: PATH path_item: true required: true } alias: "WorkItemId" }];
+}
+
+message GetRecordReply {
+  option (aster.common.v1.model) = { implicit_object: true };
+
+  WorkItemSnapshot workItemSnapshot = 1 [(aster.common.v1.member) = { all_of: 1 }];
+  repeated RecordAttachment attachments = 2 [(aster.common.v1.member) = { required: 1 description: "Committed files in readable attachment fields. Match fieldId and id to the upload IDs in values. The order within each field comes from values. Empty when there are no readable files." }];
 }
 
 message UpdateRecordRequest {

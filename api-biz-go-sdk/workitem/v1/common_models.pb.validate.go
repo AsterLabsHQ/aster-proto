@@ -188,6 +188,16 @@ func ValidateWorkItemAttachmentDownload(x *WorkItemAttachmentDownload) error {
 
 func ValidateFileSignedRequest(x *FileSignedRequest) error { return sdk.Validate(x, false, true) }
 
+func ValidateRecordBatchFieldChange(x *RecordBatchFieldChange) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordBatchAssigneeChange(x *RecordBatchAssigneeChange) error {
+	return sdk.Validate(x, false, true)
+}
+
+func ValidateRecordBatchSprint(x *RecordBatchSprint) error { return sdk.Validate(x, false, true) }
+
 func ValidateRecordBatchUpdateInput(x *RecordBatchUpdateInput) error {
 	return sdk.Validate(x, false, true)
 }
@@ -253,6 +263,8 @@ func ValidateCrossProjectRecordQueryPage(x *CrossProjectRecordQueryPage) error {
 }
 
 func ValidateRecordQueryPage(x *RecordQueryPage) error { return sdk.Validate(x, false, true) }
+
+func ValidateRecordAttachment(x *RecordAttachment) error { return sdk.Validate(x, false, true) }
 
 func ValidateWorkItemSnapshot(x *WorkItemSnapshot) error { return sdk.Validate(x, false, true) }
 

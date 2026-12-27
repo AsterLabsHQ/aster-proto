@@ -355,6 +355,10 @@ const PanoramaMetricDimension_PropertyValue_PROPERTY_CREATED_AT = v1.PanoramaMet
 const PanoramaMetricDimension_PropertyValue_PROPERTY_UPDATED_AT = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_UPDATED_AT
 const PanoramaMetricDimension_PropertyValue_PROPERTY_START_DATE = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_START_DATE
 const PanoramaMetricDimension_PropertyValue_PROPERTY_DUE_DATE = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_DUE_DATE
+const PanoramaMetricDimension_PropertyValue_PROPERTY_STATUS = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_STATUS
+const PanoramaMetricDimension_PropertyValue_PROPERTY_STATUS_CATEGORY = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_STATUS_CATEGORY
+const PanoramaMetricDimension_PropertyValue_PROPERTY_TYPE = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_TYPE
+const PanoramaMetricDimension_PropertyValue_PROPERTY_ASSIGNEE = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_ASSIGNEE
 
 var PanoramaMetricDimension_PropertyValue_PropertyKind_name = v1.PanoramaMetricDimension_PropertyValue_PropertyKind_name
 var PanoramaMetricDimension_PropertyValue_PropertyKind_value = v1.PanoramaMetricDimension_PropertyValue_PropertyKind_value
@@ -2515,6 +2519,8 @@ const (
 	ProjectViewScheduleSettings_ZOOM_MONTH       ProjectViewScheduleSettings_ZoomKind = 3
 	ProjectViewScheduleSettings_ZOOM_QUARTER     ProjectViewScheduleSettings_ZoomKind = 4
 	ProjectViewScheduleSettings_ZOOM_YEAR        ProjectViewScheduleSettings_ZoomKind = 5
+	ProjectViewScheduleSettings_ZOOM_TWO_MONTHS  ProjectViewScheduleSettings_ZoomKind = 6
+	ProjectViewScheduleSettings_ZOOM_HALF_YEAR   ProjectViewScheduleSettings_ZoomKind = 7
 )
 
 // Enum value maps for ProjectViewScheduleSettings_ZoomKind.
@@ -2526,6 +2532,8 @@ var (
 		3: "ZOOM_MONTH",
 		4: "ZOOM_QUARTER",
 		5: "ZOOM_YEAR",
+		6: "ZOOM_TWO_MONTHS",
+		7: "ZOOM_HALF_YEAR",
 	}
 	ProjectViewScheduleSettings_ZoomKind_value = map[string]int32{
 		"ZOOM_UNSPECIFIED": 0,
@@ -2534,6 +2542,8 @@ var (
 		"ZOOM_MONTH":       3,
 		"ZOOM_QUARTER":     4,
 		"ZOOM_YEAR":        5,
+		"ZOOM_TWO_MONTHS":  6,
+		"ZOOM_HALF_YEAR":   7,
 	}
 )
 
@@ -14038,7 +14048,7 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\x04sort\x18\x03 \x01(\v2\x1f.aster.common.v1.RecordTreeSortB[\xd2\xf3\x18W\x1aUExplicit ordinary ordering for rows at this level. Omit when formulaSort is provided.R\x04sort\x12I\n" +
 	"\vformulaSort\x18\x04 \x01(\v2'.aster.common.v1.RecordQueryFormulaSortR\vformulaSort\x12W\n" +
 	"\acolumns\x18\x05 \x03(\v2\x13.aster.common.v1.IdB(\xd2\xf3\x18$\"\"{\"maxItems\":84,\"uniqueItems\":true}R\acolumns:P\xca\xf3\x18L\b\x01*H{\"additionalProperties\":false,\"not\":{\"required\":[\"sort\",\"formulaSort\"]}}B\b\n" +
-	"\x06_level\"\xb3\x11\n" +
+	"\x06_level\"\xfb\x11\n" +
 	"\x1bProjectViewScheduleSettings\x12\xd0\x01\n" +
 	"\acolumns\x18\x01 \x03(\v2\x13.aster.common.v1.IdB\xa0\x01\xd2\xf3\x18\x9b\x01\x1auSchedule-specific display columns. Omission uses the default eligible columns and an empty array displays title only.\"\"{\"maxItems\":84,\"uniqueItems\":true}R\acolumns\x12\xc4\x01\n" +
 	"\x06levels\x18\x02 \x03(\v2).aster.common.v1.ProjectViewScheduleLevelB\x80\x01\xd2\xf3\x18|\x1ajSchedule display columns for unique levels within the configured tree. List views have no level overrides.\"\x0e{\"maxItems\":9}R\x06levels\x12N\n" +
@@ -14056,7 +14066,7 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\x12LAYOUT_UNSPECIFIED\x10\x00\x12\x1b\n" +
 	"\fLAYOUT_TABLE\x10\x01\x1a\t\xda\xf3\x18\x05table\x12\x1b\n" +
 	"\fLAYOUT_GANTT\x10\x02\x1a\t\xda\xf3\x18\x05gantt\x12!\n" +
-	"\x0fLAYOUT_CALENDAR\x10\x03\x1a\f\xda\xf3\x18\bcalendar\"\xa3\x01\n" +
+	"\x0fLAYOUT_CALENDAR\x10\x03\x1a\f\xda\xf3\x18\bcalendar\"\xeb\x01\n" +
 	"\bZoomKind\x12\x14\n" +
 	"\x10ZOOM_UNSPECIFIED\x10\x00\x12\x15\n" +
 	"\bZOOM_DAY\x10\x01\x1a\a\xda\xf3\x18\x03day\x12\x17\n" +
@@ -14064,7 +14074,10 @@ const file_business_common_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"ZOOM_MONTH\x10\x03\x1a\t\xda\xf3\x18\x05month\x12\x1d\n" +
 	"\fZOOM_QUARTER\x10\x04\x1a\v\xda\xf3\x18\aquarter\x12\x17\n" +
-	"\tZOOM_YEAR\x10\x05\x1a\b\xda\xf3\x18\x04year:\x98\x01\xca\xf3\x18\x93\x01\b\x01\"oEnables the schedule projection for a saved list or tree view. Omission on a replaceCriteria update removes it.*\x1e{\"additionalProperties\":false}B\f\n" +
+	"\tZOOM_YEAR\x10\x05\x1a\b\xda\xf3\x18\x04year\x12#\n" +
+	"\x0fZOOM_TWO_MONTHS\x10\x06\x1a\x0e\xda\xf3\x18\n" +
+	"two_months\x12!\n" +
+	"\x0eZOOM_HALF_YEAR\x10\a\x1a\r\xda\xf3\x18\thalf_year:\x98\x01\xca\xf3\x18\x93\x01\b\x01\"oEnables the schedule projection for a saved list or tree view. Omission on a replaceCriteria update removes it.*\x1e{\"additionalProperties\":false}B\f\n" +
 	"\n" +
 	"_showTasksB\x13\n" +
 	"\x11_showDependenciesB\t\n" +

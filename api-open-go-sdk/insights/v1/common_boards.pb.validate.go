@@ -2,6 +2,8 @@
 
 package insightsv1
 
+import sdk "github.com/AsterLabsHQ/aster-proto/internal/sdk"
+
 func ValidateListProjectMetricBoardsRequest(x *ListProjectMetricBoardsRequest) error {
 	return x.ValidateAll()
 }
@@ -16,6 +18,10 @@ func ValidateGetMetricBoardChartRequest(x *GetMetricBoardChartRequest) error { r
 
 func ValidateQueryMetricBoardChartRequest(x *QueryMetricBoardChartRequest) error {
 	return x.ValidateAll()
+}
+
+func ValidateQueryMetricBoardChartReply(x *QueryMetricBoardChartReply) error {
+	return sdk.Validate(x, false, true)
 }
 
 func ValidateDrilldownMetricBoardChartRequest(x *DrilldownMetricBoardChartRequest) error {

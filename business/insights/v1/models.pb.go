@@ -8948,7 +8948,7 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\fviewRevision\x18\x01 \x01(\tB\x1c\xd2\xf3\x18\x18\b\x01b\x14PanoramaReadRevisionH\x00R\fviewRevision\x88\x01\x01:\x06\xca\xf3\x18\x02\x18\x01B\x0f\n" +
 	"\r_viewRevision:)\xca\xf3\x18%\b\x01\x18\x01*\x1f{\"unevaluatedProperties\":false}\"\xab\x01\n" +
 	"\x19SpaceWorkloadTimelinePage\x12c\n" +
-	"\x14workloadTimelinePage\x18\x01 \x01(\v2'.aster.insights.v1.WorkloadTimelinePageB\x06\xd2\xf3\x18\x02(\x01R\x14workloadTimelinePage:)\xca\xf3\x18%\b\x01\x18\x01*\x1f{\"unevaluatedProperties\":false}\"\xe4\t\n" +
+	"\x14workloadTimelinePage\x18\x01 \x01(\v2'.aster.insights.v1.WorkloadTimelinePageB\x06\xd2\xf3\x18\x02(\x01R\x14workloadTimelinePage:)\xca\xf3\x18%\b\x01\x18\x01*\x1f{\"unevaluatedProperties\":false}\"\xa1\t\n" +
 	"\x14WorkloadTimelinePage\x12W\n" +
 	"\x10calendarRevision\x18\x01 \x01(\x03B&\xd2\xf3\x18\"\b\x01\"\x1e{\"format\":\"int64\",\"minimum\":0}H\x00R\x10calendarRevision\x88\x01\x01\x12Z\n" +
 	"\tdateRange\x18\x02 \x01(\v24.aster.insights.v1.PanoramaWorkloadTimelineDateRangeB\x06\xd2\xf3\x18\x02\b\x02R\tdateRange\x12\xaf\x01\n" +
@@ -8957,17 +8957,17 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\x05items\x18\x05 \x03(\v2/.aster.insights.v1.PanoramaWorkloadTimelineItemB\x18\xd2\xf3\x18\x14\b\x05\"\x10{\"maxItems\":200}R\x05items\x12<\n" +
 	"\n" +
 	"nextCursor\x18\x06 \x01(\tB\x17\xd2\xf3\x18\x13\"\x11{\"maxLength\":512}H\x01R\n" +
-	"nextCursor\x88\x01\x01\x1a\xd7\x03\n" +
+	"nextCursor\x88\x01\x01\x1a\x94\x03\n" +
 	"\rDaysItemValue\x122\n" +
 	"\x04date\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15\b\x01\"\x11{\"format\":\"date\"}H\x00R\x04date\x88\x01\x01\x12%\n" +
-	"\aworking\x18\x02 \x01(\bB\x06\xd2\xf3\x18\x02\b\x02H\x01R\aworking\x88\x01\x01\x12\x9a\x02\n" +
-	"\x10availableMinutes\x18\x03 \x01(\x03B\xe8\x01\xd2\xf3\x18\xe3\x01\b\x03\x1a\xc0\x01Minutes that one person can work on this date: the standard daily minutes of the tenant calendar on a workday, otherwise 0. It is the same for everyone, because personal leave is not recorded.\"\x1c{\"minimum\":0,\"maximum\":1440}H\x02R\x10availableMinutes\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\a\n" +
+	"\aworking\x18\x02 \x01(\bB\x06\xd2\xf3\x18\x02\b\x02H\x01R\aworking\x88\x01\x01\x12\xd7\x01\n" +
+	"\x10availableMinutes\x18\x03 \x01(\x03B\xa5\x01\xd2\xf3\x18\xa0\x01\b\x03\x1a~Organization calendar minutes for this date. A member's own availableMinutes accounts for their working weekdays and absences.\"\x1c{\"minimum\":0,\"maximum\":1440}H\x02R\x10availableMinutes\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\a\n" +
 	"\x05_dateB\n" +
 	"\n" +
 	"\b_workingB\x13\n" +
 	"\x11_availableMinutes:\x06\xca\xf3\x18\x02\b\x01B\x13\n" +
 	"\x11_calendarRevisionB\r\n" +
-	"\v_nextCursor\"\xb9\f\n" +
+	"\v_nextCursor\"\xdf\f\n" +
 	"\x1ePanoramaWorkloadTimelineMember\x12+\n" +
 	"\bmemberId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\bmemberId\x88\x01\x01\x12^\n" +
@@ -8977,8 +8977,8 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\x0fincompleteCount\x18\x05 \x01(\x03B\x15\xd2\xf3\x18\x11\b\x05\"\r{\"minimum\":0}H\x04R\x0fincompleteCount\x88\x01\x01\x12\x9a\x01\n" +
 	"\x10unscheduledCount\x18\x06 \x01(\x03Bi\xd2\xf3\x18e\b\x06\x1aRCount of actionable items with blank plans in the filtered result for this member.\"\r{\"minimum\":0}H\x05R\x10unscheduledCount\x88\x01\x01\x12\xa2\x01\n" +
 	"\x10allocatedMinutes\x18\a \x01(\tBq\xd2\xf3\x18m\x1akDecimal total of known planned minutes in the filtered window. Omitted when no item has a known allocation.H\x06R\x10allocatedMinutes\x88\x01\x01\x12\x9c\x02\n" +
-	"\fdailyMinutes\x18\b \x03(\x03B\xf7\x01\xd2\xf3\x18\xf2\x01\x1a\xc1\x01The same planned minutes for each date of days, in the same order, rounded to whole minutes. Compare them with availableMinutes to find an overload. Omitted when no item has a known allocation.\"\x1d{\"minItems\":1,\"maxItems\":366}Z\r{\"minimum\":0}R\fdailyMinutes\x12\xe4\x01\n" +
-	"\x10availableMinutes\x18\t \x03(\x03B\xb7\x01\xd2\xf3\x18\xb2\x01\x1a\x81\x01The minutes that this member can work on each date of days, in the same order. Omitted when they equal those of the organization.\"\x1d{\"minItems\":1,\"maxItems\":366}Z\r{\"minimum\":0}R\x10availableMinutes:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
+	"\fdailyMinutes\x18\b \x03(\x03B\xf7\x01\xd2\xf3\x18\xf2\x01\x1a\xc1\x01The same planned minutes for each date of days, in the same order, rounded to whole minutes. Compare them with availableMinutes to find an overload. Omitted when no item has a known allocation.\"\x1d{\"minItems\":1,\"maxItems\":366}Z\r{\"minimum\":0}R\fdailyMinutes\x12\x8a\x02\n" +
+	"\x10availableMinutes\x18\t \x03(\x03B\xdd\x01\xd2\xf3\x18\xd8\x01\x1a\xa7\x01Minutes available after applying the member's working weekdays and absences to each date in days, in the same order. Omitted when they equal those of the organization.\"\x1d{\"minItems\":1,\"maxItems\":366}Z\r{\"minimum\":0}R\x10availableMinutes:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
 	"\t_memberIdB\a\n" +
 	"\x05_nameB\x11\n" +
 	"\x0f_scheduledCountB\x19\n" +

@@ -575,7 +575,7 @@ message MyWorkTimeDay {
   optional int64 standardMinutes = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"format\":\"int64\",\"minimum\":0,\"maximum\":1440}" }];
   optional int64 entryCount = 5 [(aster.common.v1.member) = { required: 5 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
   optional string saturationPercent = 6 [(aster.common.v1.member) = { alias: "WorkTimeSaturationPercent" }];
-  optional int64 availableMinutes = 7 [(aster.common.v1.member) = { description: "Working time of this member on the day, after personal daily time and absences. The standard applies to a member without personal working time." rules: "{\"format\":\"int64\",\"minimum\":0,\"maximum\":1440}" }];
+  optional int64 availableMinutes = 7 [(aster.common.v1.member) = { description: "Working minutes for this weekday after the organization calendar and the member's absences are applied." rules: "{\"format\":\"int64\",\"minimum\":0,\"maximum\":1440}" }];
   optional string availableSaturationPercent = 8 [(aster.common.v1.member) = { description: "Actual minutes against availableMinutes, in the format of saturationPercent. Omitted when no time is available." rules: "{\"pattern\":\"^[0-9]+(\\\\.[0-9]+)?$\"}" }];
 }
 
@@ -591,6 +591,8 @@ message MyWorkTimeEntry {
   WorkTimeEntryFields base = 1 [(aster.common.v1.member) = { base: true }];
   optional string projectName = 2 [(aster.common.v1.member) = { required: 1 }];
   optional string recordTitle = 3 [(aster.common.v1.member) = { required: 2 }];
+  optional string spaceId = 4 [(aster.common.v1.member) = { required: 3 description: "Space of the project containing the work item." alias: "Id" }];
+  optional string displayCode = 5 [(aster.common.v1.member) = { description: "Project-local code, including on archived items. Omitted for an unnumbered item." alias: "RecordDisplayCode" }];
 }
 
 message WorkTimeSummary {
@@ -621,11 +623,21 @@ message WorkTimeSummaryGroup {
 message MemberWorkTime {
   option (aster.common.v1.model) = { component: true };
 
+  reserved 2;
+  reserved "dailyMinutes";
+
+  message Weekday {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional int64 weekday = 1 [(aster.common.v1.member) = { required: 1 description: "ISO weekday, Monday 1 through Sunday 7." rules: "{\"minimum\":1,\"maximum\":7}" }];
+    optional int64 minutes = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":1,\"maximum\":1440}" }];
+  }
+
   optional string memberId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
-  optional int64 dailyMinutes = 2 [(aster.common.v1.member) = { description: "Minutes on each working day of the organization. Omitted when the member uses the standard of the organization." rules: "{\"minimum\":1,\"maximum\":1440}" }];
   repeated MemberWorkTimeAbsence absences = 3 [(aster.common.v1.member) = { required: 2 description: "Periods with other working time, such as leave, in date order. They do not overlap." rules: "{\"maxItems\":200}" }];
   optional int64 revision = 4 [(aster.common.v1.member) = { required: 3 description: "0 until the working time was saved for the first time." rules: "{\"minimum\":0}" }];
   optional string updatedAt = 5 [(aster.common.v1.member) = { rules: "{\"format\":\"date-time\"}" }];
+  repeated Weekday workingWeekdays = 6 [(aster.common.v1.member) = { required: 4 description: "Each weekday occurs once at most. An empty list uses the organization calendar. With a nonempty list, unlisted weekdays have zero minutes. Organization days off always have zero minutes. Returned in weekday order." rules: "{\"maxItems\":7,\"uniqueItems\":true}" }];
 }
 
 message MemberWorkTimeAbsence {
@@ -633,5 +645,5 @@ message MemberWorkTimeAbsence {
 
   optional string startDate = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"date\"}" }];
   optional string endDate = 2 [(aster.common.v1.member) = { required: 2 description: "Inclusive, at most 366 days in one period." rules: "{\"format\":\"date\"}" }];
-  optional int64 minutes = 3 [(aster.common.v1.member) = { required: 3 description: "Minutes that remain on each working day of the period, 0 for a whole day off. Never more than the daily minutes count." rules: "{\"minimum\":0,\"maximum\":1440}" }];
+  optional int64 minutes = 3 [(aster.common.v1.member) = { required: 3 description: "Minutes available on each date in this period, capped at that day's working minutes. Zero means a full day off." rules: "{\"minimum\":0,\"maximum\":1440}" }];
 }

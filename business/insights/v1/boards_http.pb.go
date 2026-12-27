@@ -29,6 +29,7 @@ const OperationBusinessBoardsAPIListMetricBoardChartRecycleBin = "/aster.insight
 const OperationBusinessBoardsAPIListProjectMetricBoardRecycleBin = "/aster.insights.v1.BoardsAPI/ListProjectMetricBoardRecycleBin"
 const OperationBusinessBoardsAPIListSpaceMetricBoardRecycleBin = "/aster.insights.v1.BoardsAPI/ListSpaceMetricBoardRecycleBin"
 const OperationBusinessBoardsAPIListSpaceMetricBoards = "/aster.insights.v1.BoardsAPI/ListSpaceMetricBoards"
+const OperationBusinessBoardsAPIPreviewMetricBoardChart = "/aster.insights.v1.BoardsAPI/PreviewMetricBoardChart"
 const OperationBusinessBoardsAPIRestoreMetricBoardChartFromRecycleBin = "/aster.insights.v1.BoardsAPI/RestoreMetricBoardChartFromRecycleBin"
 const OperationBusinessBoardsAPIRestoreMetricBoardFromRecycleBin = "/aster.insights.v1.BoardsAPI/RestoreMetricBoardFromRecycleBin"
 const OperationBusinessBoardsAPIUpdateMetricBoard = "/aster.insights.v1.BoardsAPI/UpdateMetricBoard"
@@ -46,6 +47,7 @@ type BusinessBoardsAPIHTTPServer interface {
 	ListProjectMetricBoardRecycleBin(context.Context, *ListProjectMetricBoardRecycleBinRequest) (*MetricBoardRecycleBinPage, error)
 	ListSpaceMetricBoardRecycleBin(context.Context, *ListSpaceMetricBoardRecycleBinRequest) (*MetricBoardRecycleBinPage, error)
 	ListSpaceMetricBoards(context.Context, *ListSpaceMetricBoardsRequest) (*v1.MetricBoardList, error)
+	PreviewMetricBoardChart(context.Context, *CreateMetricBoardChartRequest) (*v1.MetricBoardChartResult, error)
 	RestoreMetricBoardChartFromRecycleBin(context.Context, *RestoreMetricBoardChartFromRecycleBinRequest) (*MetricChartRecycleBinEntry, error)
 	RestoreMetricBoardFromRecycleBin(context.Context, *RestoreMetricBoardFromRecycleBinRequest) (*MetricBoardRecycleBinEntry, error)
 	UpdateMetricBoard(context.Context, *UpdateMetricBoardRequest) (*v1.MetricBoard, error)
@@ -66,6 +68,7 @@ func RegisterBusinessBoardsAPIHTTPServer(s *http.Server, srv BusinessBoardsAPIHT
 	r.Handle("GET", "/open/v1/metric-boards/{boardId}/access", _BusinessBoardsAPI_GetMetricBoardAccess0_HTTP_Handler(srv))
 	r.Handle("PUT", "/open/v1/metric-boards/{boardId}/access", _BusinessBoardsAPI_UpdateMetricBoardAccess0_HTTP_Handler(srv))
 	r.Handle("POST", "/open/v1/metric-boards/{boardId}/charts", _BusinessBoardsAPI_CreateMetricBoardChart0_HTTP_Handler(srv))
+	r.Handle("POST", "/open/v1/metric-boards/{boardId}/charts:preview", _BusinessBoardsAPI_PreviewMetricBoardChart0_HTTP_Handler(srv))
 	r.Handle("GET", "/open/v1/metric-boards/{boardId}/charts/recycle-bin", _BusinessBoardsAPI_ListMetricBoardChartRecycleBin0_HTTP_Handler(srv))
 	r.Handle("PUT", "/open/v1/metric-boards/{boardId}/charts/{chartId}", _BusinessBoardsAPI_UpdateMetricBoardChart0_HTTP_Handler(srv))
 	r.Handle("DELETE", "/open/v1/metric-boards/{boardId}/charts/{chartId}", _BusinessBoardsAPI_DeleteMetricBoardChart0_HTTP_Handler(srv))
@@ -332,6 +335,31 @@ func _BusinessBoardsAPI_CreateMetricBoardChart0_HTTP_Handler(srv BusinessBoardsA
 	}
 }
 
+func _BusinessBoardsAPI_PreviewMetricBoardChart0_HTTP_Handler(srv BusinessBoardsAPIHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in CreateMetricBoardChartRequest
+		if err := ctx.Bind(&in.Body); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBusinessBoardsAPIPreviewMetricBoardChart)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewMetricBoardChart(ctx, req.(*CreateMetricBoardChartRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.MetricBoardChartResult)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BusinessBoardsAPI_ListMetricBoardChartRecycleBin0_HTTP_Handler(srv BusinessBoardsAPIHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListMetricBoardChartRecycleBinRequest
@@ -437,6 +465,7 @@ type BusinessBoardsAPIHTTPClient interface {
 	ListProjectMetricBoardRecycleBin(ctx context.Context, req *ListProjectMetricBoardRecycleBinRequest, opts ...http.CallOption) (rsp *MetricBoardRecycleBinPage, err error)
 	ListSpaceMetricBoardRecycleBin(ctx context.Context, req *ListSpaceMetricBoardRecycleBinRequest, opts ...http.CallOption) (rsp *MetricBoardRecycleBinPage, err error)
 	ListSpaceMetricBoards(ctx context.Context, req *ListSpaceMetricBoardsRequest, opts ...http.CallOption) (rsp *v1.MetricBoardList, err error)
+	PreviewMetricBoardChart(ctx context.Context, req *CreateMetricBoardChartRequest, opts ...http.CallOption) (rsp *v1.MetricBoardChartResult, err error)
 	RestoreMetricBoardChartFromRecycleBin(ctx context.Context, req *RestoreMetricBoardChartFromRecycleBinRequest, opts ...http.CallOption) (rsp *MetricChartRecycleBinEntry, err error)
 	RestoreMetricBoardFromRecycleBin(ctx context.Context, req *RestoreMetricBoardFromRecycleBinRequest, opts ...http.CallOption) (rsp *MetricBoardRecycleBinEntry, err error)
 	UpdateMetricBoard(ctx context.Context, req *UpdateMetricBoardRequest, opts ...http.CallOption) (rsp *v1.MetricBoard, err error)
@@ -609,6 +638,23 @@ func (c *BusinessBoardsAPIHTTPClientImpl) ListSpaceMetricBoards(ctx context.Cont
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessBoardsAPIHTTPClientImpl) PreviewMetricBoardChart(ctx context.Context, in *CreateMetricBoardChartRequest, opts ...http.CallOption) (*v1.MetricBoardChartResult, error) {
+	var out v1.MetricBoardChartResult
+	pattern := "/open/v1/metric-boards/{boardId}/charts:preview"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessBoardsAPIPreviewMetricBoardChart),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

@@ -1547,11 +1547,15 @@ func (PanoramaMetricDimension_GranularityKind) EnumDescriptor() ([]byte, []int) 
 type PanoramaMetricDimension_PropertyValue_PropertyKind int32
 
 const (
-	PanoramaMetricDimension_PropertyValue_PROPERTY_UNSPECIFIED PanoramaMetricDimension_PropertyValue_PropertyKind = 0
-	PanoramaMetricDimension_PropertyValue_PROPERTY_CREATED_AT  PanoramaMetricDimension_PropertyValue_PropertyKind = 1
-	PanoramaMetricDimension_PropertyValue_PROPERTY_UPDATED_AT  PanoramaMetricDimension_PropertyValue_PropertyKind = 2
-	PanoramaMetricDimension_PropertyValue_PROPERTY_START_DATE  PanoramaMetricDimension_PropertyValue_PropertyKind = 3
-	PanoramaMetricDimension_PropertyValue_PROPERTY_DUE_DATE    PanoramaMetricDimension_PropertyValue_PropertyKind = 4
+	PanoramaMetricDimension_PropertyValue_PROPERTY_UNSPECIFIED     PanoramaMetricDimension_PropertyValue_PropertyKind = 0
+	PanoramaMetricDimension_PropertyValue_PROPERTY_CREATED_AT      PanoramaMetricDimension_PropertyValue_PropertyKind = 1
+	PanoramaMetricDimension_PropertyValue_PROPERTY_UPDATED_AT      PanoramaMetricDimension_PropertyValue_PropertyKind = 2
+	PanoramaMetricDimension_PropertyValue_PROPERTY_START_DATE      PanoramaMetricDimension_PropertyValue_PropertyKind = 3
+	PanoramaMetricDimension_PropertyValue_PROPERTY_DUE_DATE        PanoramaMetricDimension_PropertyValue_PropertyKind = 4
+	PanoramaMetricDimension_PropertyValue_PROPERTY_STATUS          PanoramaMetricDimension_PropertyValue_PropertyKind = 5
+	PanoramaMetricDimension_PropertyValue_PROPERTY_STATUS_CATEGORY PanoramaMetricDimension_PropertyValue_PropertyKind = 6
+	PanoramaMetricDimension_PropertyValue_PROPERTY_TYPE            PanoramaMetricDimension_PropertyValue_PropertyKind = 7
+	PanoramaMetricDimension_PropertyValue_PROPERTY_ASSIGNEE        PanoramaMetricDimension_PropertyValue_PropertyKind = 8
 )
 
 // Enum value maps for PanoramaMetricDimension_PropertyValue_PropertyKind.
@@ -1562,13 +1566,21 @@ var (
 		2: "PROPERTY_UPDATED_AT",
 		3: "PROPERTY_START_DATE",
 		4: "PROPERTY_DUE_DATE",
+		5: "PROPERTY_STATUS",
+		6: "PROPERTY_STATUS_CATEGORY",
+		7: "PROPERTY_TYPE",
+		8: "PROPERTY_ASSIGNEE",
 	}
 	PanoramaMetricDimension_PropertyValue_PropertyKind_value = map[string]int32{
-		"PROPERTY_UNSPECIFIED": 0,
-		"PROPERTY_CREATED_AT":  1,
-		"PROPERTY_UPDATED_AT":  2,
-		"PROPERTY_START_DATE":  3,
-		"PROPERTY_DUE_DATE":    4,
+		"PROPERTY_UNSPECIFIED":     0,
+		"PROPERTY_CREATED_AT":      1,
+		"PROPERTY_UPDATED_AT":      2,
+		"PROPERTY_START_DATE":      3,
+		"PROPERTY_DUE_DATE":        4,
+		"PROPERTY_STATUS":          5,
+		"PROPERTY_STATUS_CATEGORY": 6,
+		"PROPERTY_TYPE":            7,
+		"PROPERTY_ASSIGNEE":        8,
 	}
 )
 
@@ -11793,9 +11805,9 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"\x06_value\"\xc8\x01\n" +
 	"\fWorkTimeDate\x12[\n" +
 	"\x05value\x18\x01 \x01(\tB@\xd2\xf3\x18<\":{\"format\":\"date\",\"pattern\":\"^[0-9]{4}-[0-9]{2}-[0-9]{2}$\"}H\x00R\x05value\x88\x01\x01:Q\xca\xf3\x18M\b\x01\x10\x01\"GValid calendar date in YYYY-MM-DD form, within years 0001 through 9999.B\b\n" +
-	"\x06_value\"\xb0\x01\n" +
+	"\x06_value\"\xe6\x01\n" +
 	"\x10WorkItemRevision\x12=\n" +
-	"\x05value\x18\x01 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[0-9a-f]{64}$\"}H\x00R\x05value\x88\x01\x01:S\xca\xf3\x18O\b\x01\x10\x01\"IAn opaque update precondition scoped to the current caller and work item.B\b\n" +
+	"\x05value\x18\x01 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[0-9a-f]{64}$\"}H\x00R\x05value\x88\x01\x01:\x88\x01\xca\xf3\x18\x83\x01\b\x01\x10\x01\"}An opaque update precondition scoped to the current caller and work item. Changes to visible sprint membership invalidate it.B\b\n" +
 	"\x06_value\"`\n" +
 	"\x02Id\x12F\n" +
 	"\x05value\x18\x01 \x01(\tB+\xd2\xf3\x18'\"%{\"pattern\":\"^[a-zA-Z0-9_.-]{1,128}$\"}H\x00R\x05value\x88\x01\x01:\b\xca\xf3\x18\x04\b\x01\x10\x01B\b\n" +
@@ -12615,9 +12627,9 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"ValueEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x121\n" +
-	"\x05value\x18\x02 \x01(\v2\x1b.aster.common.v1.FieldValueR\x05value:\x028\x01:6\xca\xf3\x182\b\x01\x10\x01\",Typed field values keyed by stable field ID.\"\xc67\n" +
-	"\x18PanoramaMetricQueryInput\x12\xc3\x18\n" +
-	"\x06object\x18\x01 \x01(\x0e24.aster.common.v1.PanoramaMetricQueryInput.ObjectKindB\xef\x17\xd2\xf3\x18\xea\x17\x1a\xce\x17The object to aggregate defaults to work_item. Work item metrics use readable panorama mappings.\n" +
+	"\x05value\x18\x02 \x01(\v2\x1b.aster.common.v1.FieldValueR\x05value:\x028\x01:6\xca\xf3\x182\b\x01\x10\x01\",Typed field values keyed by stable field ID.\"\x9b9\n" +
+	"\x18PanoramaMetricQueryInput\x12\xec\x18\n" +
+	"\x06object\x18\x01 \x01(\x0e24.aster.common.v1.PanoramaMetricQueryInput.ObjectKindB\x98\x18\xd2\xf3\x18\x93\x18\x1a\xf7\x17The object to aggregate defaults to work_item. Work item metrics use readable project fields or logical column mappings for their source.\n" +
 	"Node metrics use readable current nodes from the parent's pinned workflow, with available estimates from published plans. Subtask metrics use readable active direct tasks of the selected parents.\n" +
 	"Node and subtask metrics support name, status, estimatedMinutes, allocatedMinutes and actualMinutes as column identifiers. The minute columns support numeric filters, grouping and aggregations. Undefined minute values are ignored by numeric aggregations.\n" +
 	"actualMinutes is defined only when the caller has current team work-time access and the object is eligible. Node values use the exact current pinned workflow and epoch, with current node visibility. Subtask values use entries logged directly against the readable subtask. An authorized eligible object with no matching entries has zero actual minutes.\n" +
@@ -12654,7 +12666,7 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"\x19OBJECT_NODE_TEAM_WORKLOAD\x10\b\x1a\x16\xda\xf3\x18\x12node_team_workload\x12G\n" +
 	"\"OBJECT_WORK_ITEM_PERSONAL_WORKLOAD\x10\t\x1a\x1f\xda\xf3\x18\x1bwork_item_personal_workload\x12?\n" +
 	"\x1eOBJECT_WORK_ITEM_TEAM_WORKLOAD\x10\n" +
-	"\x1a\x1b\xda\xf3\x18\x17work_item_team_workload:\xe7\x05\xca\xf3\x18\xe2\x05\b\x01*\xdd\x05{\"additionalProperties\":false,\"if\":{\"required\":[\"includeDirectSubtasks\"],\"properties\":{\"includeDirectSubtasks\":{\"const\":true}}},\"then\":{\"required\":[\"object\"],\"properties\":{\"object\":{\"enum\":[\"work_item_personal_workload\",\"work_item_team_workload\"]}}},\"dependentSchemas\":{\"teamIds\":{\"required\":[\"object\"],\"properties\":{\"object\":{\"enum\":[\"node_team_workload\",\"work_item_team_workload\"]}}},\"dateRange\":{\"required\":[\"object\"],\"properties\":{\"object\":{\"enum\":[\"node\",\"subtask\",\"node_personal_plan\",\"node_personal_workload\",\"node_team_workload\",\"work_item_personal_workload\",\"work_item_team_workload\"]}}},\"actualDateRange\":{\"required\":[\"object\"],\"properties\":{\"object\":{\"enum\":[\"node\",\"subtask\",\"node_contributor\",\"subtask_contributor\"]}}}}}B\t\n" +
+	"\x1a\x1b\xda\xf3\x18\x17work_item_team_workload:\x93\a\xca\xf3\x18\x8e\a\b\x01*\x89\a{\"additionalProperties\":false,\"if\":{\"required\":[\"includeDirectSubtasks\"],\"properties\":{\"includeDirectSubtasks\":{\"const\":true}}},\"then\":{\"required\":[\"object\"],\"properties\":{\"object\":{\"enum\":[\"work_item_personal_workload\",\"work_item_team_workload\"]}}},\"dependentSchemas\":{\"teamIds\":{\"required\":[\"object\"],\"properties\":{\"object\":{\"enum\":[\"node_team_workload\",\"work_item_team_workload\"]}}},\"dateRange\":{\"required\":[\"object\"],\"properties\":{\"object\":{\"enum\":[\"node\",\"subtask\",\"node_personal_plan\",\"node_personal_workload\",\"node_team_workload\",\"work_item_personal_workload\",\"work_item_team_workload\"]}}},\"actualDateRange\":{\"required\":[\"object\"],\"properties\":{\"object\":{\"enum\":[\"node\",\"subtask\",\"node_contributor\",\"subtask_contributor\"]}}},\"object\":{\"if\":{\"properties\":{\"object\":{\"not\":{\"const\":\"work_item\"}}}},\"then\":{\"properties\":{\"dimensions\":{\"items\":{\"properties\":{\"kind\":{\"not\":{\"const\":\"property\"}}}}}}}}}}B\t\n" +
 	"\a_objectB\x18\n" +
 	"\x16_includeDirectSubtasksB\t\n" +
 	"\a_search\"\xa2\x0e\n" +
@@ -12680,26 +12692,25 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"_startDateB\n" +
 	"\n" +
-	"\b_endDate\"\xd3\x0f\n" +
+	"\b_endDate\"\xe1\x15\n" +
 	"\x17PanoramaMetricDimension\x12Q\n" +
 	"\aproject\x18\x01 \x01(\v25.aster.common.v1.PanoramaMetricDimension.ProjectValueH\x00R\aproject\x12N\n" +
 	"\x06column\x18\x02 \x01(\v24.aster.common.v1.PanoramaMetricDimension.ColumnValueH\x00R\x06column\x12T\n" +
 	"\bproperty\x18\x03 \x01(\v26.aster.common.v1.PanoramaMetricDimension.PropertyValueH\x00R\bproperty\x1au\n" +
 	"\fProjectValue\x126\n" +
 	"\x04kind\x18\x01 \x01(\tB\x1d\xd2\xf3\x18\x19\b\x01\"\x13{\"const\":\"project\"}h\x01H\x00R\x04kind\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\a\n" +
-	"\x05_kind\x1a\xa7\x03\n" +
+	"\x05_kind\x1a\x86\x05\n" +
 	"\vColumnValue\x125\n" +
-	"\x04kind\x18\x01 \x01(\tB\x1c\xd2\xf3\x18\x18\b\x01\"\x12{\"const\":\"column\"}h\x01H\x00R\x04kind\x88\x01\x01\x12+\n" +
-	"\bcolumnId\x18\x02 \x01(\tB\n" +
-	"\xd2\xf3\x18\x06\b\x02b\x02IdH\x01R\bcolumnId\x88\x01\x01\x12\xe7\x01\n" +
+	"\x04kind\x18\x01 \x01(\tB\x1c\xd2\xf3\x18\x18\b\x01\"\x12{\"const\":\"column\"}h\x01H\x00R\x04kind\x88\x01\x01\x12\x89\x02\n" +
+	"\bcolumnId\x18\x02 \x01(\tB\xe7\x01\xd2\xf3\x18\xe2\x01\b\x02\x1a\xd9\x01Project field ID or mapped logical column ID. For work items, member and multi_member use member IDs, select and multi_select use current option labels, and tags use exact labels. Priority is an ordinary select field.b\x02IdH\x01R\bcolumnId\x88\x01\x01\x12\xe7\x01\n" +
 	"\vgranularity\x18\x03 \x01(\x0e28.aster.common.v1.PanoramaMetricDimension.GranularityKindB\x85\x01\xd2\xf3\x18\x80\x01\x1a~Groups dates by period. The corresponding entry in keys is the first day of the period. Weeks start on Monday. Only for dates.H\x02R\vgranularity\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\a\n" +
 	"\x05_kindB\v\n" +
 	"\t_columnIdB\x0e\n" +
-	"\f_granularity\x1a\xa9\x06\n" +
+	"\f_granularity\x1a\x82\t\n" +
 	"\rPropertyValue\x127\n" +
-	"\x04kind\x18\x01 \x01(\tB\x1e\xd2\xf3\x18\x1a\b\x01\"\x14{\"const\":\"property\"}h\x01H\x00R\x04kind\x88\x01\x01\x12\xd8\x01\n" +
-	"\bproperty\x18\x02 \x01(\x0e2C.aster.common.v1.PanoramaMetricDimension.PropertyValue.PropertyKindBr\xd2\xf3\x18n\b\x02\x1ajA built-in date of work items. Points in time use the time zone of the space that holds the view or board.H\x01R\bproperty\x88\x01\x01\x12\xec\x01\n" +
-	"\vgranularity\x18\x03 \x01(\x0e28.aster.common.v1.PanoramaMetricDimension.GranularityKindB\x8a\x01\xd2\xf3\x18\x85\x01\x1a\x82\x01Groups dates by period. The corresponding entry in keys is the first day of the period. Weeks start on Monday. The default is day.H\x02R\vgranularity\x88\x01\x01\"\xc8\x01\n" +
+	"\x04kind\x18\x01 \x01(\tB\x1e\xd2\xf3\x18\x1a\b\x01\"\x14{\"const\":\"property\"}h\x01H\x00R\x04kind\x88\x01\x01\x12\xcb\x02\n" +
+	"\bproperty\x18\x02 \x01(\x0e2C.aster.common.v1.PanoramaMetricDimension.PropertyValue.PropertyKindB\xe4\x01\xd2\xf3\x18\xdf\x01\b\x02\x1a\xda\x01Only for work_item. Keys are the status ID, pinned status category (todo, in_progress or done), type ID, or each distinct assignee member ID. Date properties use the time zone of the space that holds the view or board.H\x01R\bproperty\x88\x01\x01\x12\xbe\x01\n" +
+	"\vgranularity\x18\x03 \x01(\x0e28.aster.common.v1.PanoramaMetricDimension.GranularityKindB]\xd2\xf3\x18Y\x1aWOnly for dates. Keys are period start dates. Weeks start on Monday. The default is day.H\x02R\vgranularity\x88\x01\x01\"\xdd\x02\n" +
 	"\fPropertyKind\x12\x18\n" +
 	"\x14PROPERTY_UNSPECIFIED\x10\x00\x12'\n" +
 	"\x13PROPERTY_CREATED_AT\x10\x01\x1a\x0e\xda\xf3\x18\n" +
@@ -12708,7 +12719,12 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"updated_at\x12'\n" +
 	"\x13PROPERTY_START_DATE\x10\x03\x1a\x0e\xda\xf3\x18\n" +
 	"start_date\x12#\n" +
-	"\x11PROPERTY_DUE_DATE\x10\x04\x1a\f\xda\xf3\x18\bdue_date:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\a\n" +
+	"\x11PROPERTY_DUE_DATE\x10\x04\x1a\f\xda\xf3\x18\bdue_date\x12\x1f\n" +
+	"\x0fPROPERTY_STATUS\x10\x05\x1a\n" +
+	"\xda\xf3\x18\x06status\x120\n" +
+	"\x18PROPERTY_STATUS_CATEGORY\x10\x06\x1a\x12\xda\xf3\x18\x0estatusCategory\x12\x1b\n" +
+	"\rPROPERTY_TYPE\x10\a\x1a\b\xda\xf3\x18\x04type\x12#\n" +
+	"\x11PROPERTY_ASSIGNEE\x10\b\x1a\f\xda\xf3\x18\bassignee:\xa2\x01\xca\xf3\x18\x9d\x01*\x9a\x01{\"additionalProperties\":false,\"dependentSchemas\":{\"granularity\":{\"properties\":{\"property\":{\"enum\":[\"created_at\",\"updated_at\",\"start_date\",\"due_date\"]}}}}}B\a\n" +
 	"\x05_kindB\v\n" +
 	"\t_propertyB\x0e\n" +
 	"\f_granularity\"\xb4\x01\n" +
@@ -12717,7 +12733,7 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"\x0fGRANULARITY_DAY\x10\x01\x1a\a\xda\xf3\x18\x03day\x12\x1e\n" +
 	"\x10GRANULARITY_WEEK\x10\x02\x1a\b\xda\xf3\x18\x04week\x12 \n" +
 	"\x11GRANULARITY_MONTH\x10\x03\x1a\t\xda\xf3\x18\x05month\x12$\n" +
-	"\x13GRANULARITY_QUARTER\x10\x04\x1a\v\xda\xf3\x18\aquarter:\xaf\x01\xca\xf3\x18\xaa\x01\b\x01\x10\x02\"\xa3\x01Optional grouping by source project, by one readable column of the selected object kind, or by a built-in date of work items. Periods without items have no bucket.B\t\n" +
+	"\x13GRANULARITY_QUARTER\x10\x04\x1a\v\xda\xf3\x18\aquarter:\x85\x03\xca\xf3\x18\x80\x03\b\x01\x10\x02\"\xf9\x02Group by project, a readable column or a built-in work_item property. Each visible work item contributes once per distinct key. Multiple dimensions produce each distinct combination of keys once per item. Counts and sums across buckets can exceed the ungrouped total. A missing value or an empty list produces a null key in that dimension. Periods without items have no bucket.B\t\n" +
 	"\avariant\"\x8e\x0e\n" +
 	"\x15PanoramaMetricMeasure\x12@\n" +
 	"\x02id\x18\x01 \x01(\v2..aster.common.v1.PanoramaMetricMeasure.IdValueH\x00R\x02id\x12C\n" +
@@ -12778,14 +12794,14 @@ const file_common_v1_models_proto_rawDesc = "" +
 	"\vValue2Value\x12\x97\x02\n" +
 	"\x05value\x18\x01 \x01(\tB\xfb\x01\xd2\xf3\x18\xf6\x01\b\x01\x1a\x8b\x01Exact decimal constant in decimal or exponent notation, sent as a string. The 4096-byte metric value limit applies to the expanded decimal.\"d{\"minLength\":1,\"maxLength\":4096,\"pattern\":\"^-?(?:0|[1-9][0-9]*)(?:\\\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?$\"}H\x00R\x05value\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\b\n" +
 	"\x06_value:\b\xca\xf3\x18\x04\b\x01\x10\x02B\t\n" +
-	"\avariant\"\xbf\x02\n" +
+	"\avariant\"\x85\x03\n" +
 	"\x15MetricChartUpdateMode\x12K\n" +
 	"\x05value\x18\x01 \x01(\x0e20.aster.common.v1.MetricChartUpdateMode.ValueKindH\x00R\x05value\x88\x01\x01\"^\n" +
 	"\tValueKind\x12\x15\n" +
 	"\x11VALUE_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\n" +
 	"VALUE_LIVE\x10\x01\x1a\b\xda\xf3\x18\x04live\x12 \n" +
-	"\x0eVALUE_SNAPSHOT\x10\x02\x1a\f\xda\xf3\x18\bsnapshot:o\xca\xf3\x18k\b\x01\x10\x01\"eLive mode calculates the saved query at read time. Snapshot mode returns the latest eligible capture.B\b\n" +
+	"\x0eVALUE_SNAPSHOT\x10\x02\x1a\f\xda\xf3\x18\bsnapshot:\xb4\x01\xca\xf3\x18\xaf\x01\b\x01\x10\x01\"\xa8\x01For a saved chart, live mode calculates at read time and snapshot mode returns the latest eligible capture. Previews evaluate the definition immediately in either mode.B\b\n" +
 	"\x06_value\"\x99\t\n" +
 	"\x0eMetricChartRef\x12I\n" +
 	"\x04kind\x18\x01 \x01(\x0e2(.aster.common.v1.MetricChartRef.KindKindB\x06\xd2\xf3\x18\x02\b\x01H\x00R\x04kind\x88\x01\x01\x12<\n" +

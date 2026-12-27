@@ -31,6 +31,7 @@ const (
 	BusinessBoardsAPI_GetMetricBoardAccess_FullMethodName                  = "/aster.insights.v1.BoardsAPI/GetMetricBoardAccess"
 	BusinessBoardsAPI_UpdateMetricBoardAccess_FullMethodName               = "/aster.insights.v1.BoardsAPI/UpdateMetricBoardAccess"
 	BusinessBoardsAPI_CreateMetricBoardChart_FullMethodName                = "/aster.insights.v1.BoardsAPI/CreateMetricBoardChart"
+	BusinessBoardsAPI_PreviewMetricBoardChart_FullMethodName               = "/aster.insights.v1.BoardsAPI/PreviewMetricBoardChart"
 	BusinessBoardsAPI_ListMetricBoardChartRecycleBin_FullMethodName        = "/aster.insights.v1.BoardsAPI/ListMetricBoardChartRecycleBin"
 	BusinessBoardsAPI_UpdateMetricBoardChart_FullMethodName                = "/aster.insights.v1.BoardsAPI/UpdateMetricBoardChart"
 	BusinessBoardsAPI_DeleteMetricBoardChart_FullMethodName                = "/aster.insights.v1.BoardsAPI/DeleteMetricBoardChart"
@@ -52,6 +53,7 @@ type BusinessBoardsAPIClient interface {
 	GetMetricBoardAccess(ctx context.Context, in *GetMetricBoardAccessRequest, opts ...grpc.CallOption) (*MetricBoardAccessInput, error)
 	UpdateMetricBoardAccess(ctx context.Context, in *UpdateMetricBoardAccessRequest, opts ...grpc.CallOption) (*MetricBoardAccessInput, error)
 	CreateMetricBoardChart(ctx context.Context, in *CreateMetricBoardChartRequest, opts ...grpc.CallOption) (*v1.MetricBoardChart, error)
+	PreviewMetricBoardChart(ctx context.Context, in *CreateMetricBoardChartRequest, opts ...grpc.CallOption) (*v1.MetricBoardChartResult, error)
 	ListMetricBoardChartRecycleBin(ctx context.Context, in *ListMetricBoardChartRecycleBinRequest, opts ...grpc.CallOption) (*MetricChartRecycleBinPage, error)
 	UpdateMetricBoardChart(ctx context.Context, in *UpdateMetricBoardChartRequest, opts ...grpc.CallOption) (*v1.MetricBoardChart, error)
 	DeleteMetricBoardChart(ctx context.Context, in *DeleteMetricBoardChartRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
@@ -170,6 +172,16 @@ func (c *businessBoardsAPIClient) CreateMetricBoardChart(ctx context.Context, in
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.MetricBoardChart)
 	err := c.cc.Invoke(ctx, BusinessBoardsAPI_CreateMetricBoardChart_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessBoardsAPIClient) PreviewMetricBoardChart(ctx context.Context, in *CreateMetricBoardChartRequest, opts ...grpc.CallOption) (*v1.MetricBoardChartResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.MetricBoardChartResult)
+	err := c.cc.Invoke(ctx, BusinessBoardsAPI_PreviewMetricBoardChart_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

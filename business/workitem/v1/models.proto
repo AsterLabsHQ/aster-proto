@@ -581,6 +581,8 @@ message RecordBatchTransitionItem {
   optional string revision = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemRevision" }];
   aster.common.v1.RecordStatus status = 3 [(aster.common.v1.member) = { required: 3 }];
   map<string, aster.common.v1.NullableFieldValue> transitionValues = 4 [(aster.common.v1.member) = { description: "Field values for this item's pinned transition form." rules: "{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
+  map<string, aster.common.v1.NullableFieldValue> values = 5 [(aster.common.v1.member) = { description: "Ordinary edits by field ID, as in updateRecord. Null clears an optional field. A field may occur in only one of values and transitionValues." rules: "{\"minProperties\":1,\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
+  repeated aster.common.v1.Id assigneeIds = 6 [(aster.common.v1.member) = { description: "Replace this item's assignees. An empty list clears them. Omission keeps the current assignments." rules: "{\"maxItems\":50,\"uniqueItems\":true}" }];
 }
 
 message RecordSetQuery {
@@ -624,7 +626,7 @@ message RecordChangePage {
 }
 
 message RecordBatchInput {
-  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
+  option (aster.common.v1.model) = { component: true description: "One action and one set of changes for all selected work items." rules: "{\"additionalProperties\":false,\"oneOf\":[{\"properties\":{\"action\":{\"const\":\"update\"},\"status\":false,\"transitionValues\":false},\"anyOf\":[{\"required\":[\"values\"]},{\"required\":[\"assigneeIds\"]},{\"required\":[\"schedule\"]},{\"required\":[\"sprintId\"]}]},{\"properties\":{\"action\":{\"const\":\"transition\"},\"values\":false,\"assigneeIds\":false,\"schedule\":false,\"sprintId\":false},\"required\":[\"status\"]},{\"properties\":{\"action\":{\"enum\":[\"archive\",\"delete\"]},\"values\":false,\"assigneeIds\":false,\"schedule\":false,\"sprintId\":false,\"status\":false,\"transitionValues\":false}}]}" };
 
   enum ActionKind {
     ACTION_UNSPECIFIED = 0;
@@ -634,14 +636,15 @@ message RecordBatchInput {
     ACTION_DELETE = 4 [(aster.common.v1.spelling) = "delete"];
   }
 
-  optional ActionKind action = 1 [(aster.common.v1.member) = { required: 1 description: "update needs values, assigneeIds or schedule. transition needs status and accepts transitionValues. archive and delete accept no other member." }];
+  optional ActionKind action = 1 [(aster.common.v1.member) = { required: 1 description: "update needs at least one of values, assigneeIds, schedule or sprintId. transition needs status and accepts transitionValues. archive and delete accept no changes." }];
   optional int64 expectedConfigRevision = 2 [(aster.common.v1.member) = { required: 2 alias: "Revision" }];
   repeated WorkItemBatchItem items = 3 [(aster.common.v1.member) = { required: 3 description: "The work items with the revisions that the member saw, for example from the selection of a query. Each ID may occur once." rules: "{\"minItems\":1,\"maxItems\":5000}" }];
-  map<string, aster.common.v1.NullableFieldValue> values = 4 [(aster.common.v1.member) = { description: "Field values for every item. A null value clears an optional field. Attachments can only be cleared." rules: "{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
-  repeated aster.common.v1.Id assigneeIds = 5 [(aster.common.v1.member) = { description: "Replace the assignees of every item. An empty array clears them." }];
+  map<string, RecordBatchFieldChange> values = 4 [(aster.common.v1.member) = { description: "One change per field ID. Omitted fields keep their values." rules: "{\"minProperties\":1,\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
+  RecordBatchAssigneeChange assigneeIds = 5;
   aster.common.v1.Schedule schedule = 6 [(aster.common.v1.member) = { description: "Replace the schedule of every item. An empty object clears it." }];
   aster.common.v1.RecordStatus status = 7 [(aster.common.v1.member) = { description: "The status to move every item to." }];
   map<string, aster.common.v1.NullableFieldValue> transitionValues = 8 [(aster.common.v1.member) = { description: "Field values for the transition form of every item." rules: "{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
+  RecordBatchSprint sprintId = 9;
 }
 
 message RecordBatch {
@@ -776,13 +779,24 @@ message RecordExportDownload {
 }
 
 message RecordGroupInput {
-  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"dependentSchemas\":{\"swimlaneBy\":{\"properties\":{\"groupBy\":{\"required\":[\"property\"],\"properties\":{\"property\":{\"const\":\"status\"}}}}}}}" };
+  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"dependentSchemas\":{\"swimlaneBy\":{\"properties\":{\"groupBy\":{\"required\":[\"property\"],\"properties\":{\"property\":{\"const\":\"status\"}}}}},\"windows\":{\"properties\":{\"groupBy\":{\"required\":[\"property\"],\"properties\":{\"property\":{\"const\":\"status\"}}},\"search\":false},\"if\":{\"not\":{\"required\":[\"swimlaneBy\"]}},\"then\":{\"properties\":{\"windows\":{\"items\":{\"properties\":{\"laneKey\":false}}}}}}},\"dependentRequired\":{\"fieldIds\":[\"windows\"]}}" };
 
-  RecordSetQuery query = 1 [(aster.common.v1.member) = { description: "The items to group. Omit to group every active item. The sort has no effect." }];
+  message Window {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    optional string statusId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+    optional string laneKey = 2 [(aster.common.v1.member) = { description: "Member or option ID. With swimlaneBy, omit for the lane without a value. Without swimlaneBy, omit to read the entire column." alias: "Id" }];
+    optional int64 offset = 3 [(aster.common.v1.member) = { description: "Zero-based position in this cell." rules: "{\"minimum\":0,\"maximum\":1000000,\"default\":0}" }];
+    optional int64 limit = 4 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":1,\"maximum\":50}" }];
+  }
+
+  RecordSetQuery query = 1 [(aster.common.v1.member) = { description: "The items to group. Omit to group every active item. Sorting applies to cards within each window. It does not affect group order or counts." }];
   RecordGroupBy groupBy = 2 [(aster.common.v1.member) = { required: 1 }];
   optional string search = 3 [(aster.common.v1.member) = { description: "Return only the tags that contain this text, ignoring case. Only for a tags field. The total still counts every matching item." rules: "{\"maxLength\":200}" }];
   optional int64 limit = 4 [(aster.common.v1.member) = { description: "Return only the first groups. hasMore tells whether there are others." rules: "{\"minimum\":1,\"maximum\":1000}" }];
   aster.common.v1.BoardSwimlaneBy swimlaneBy = 5 [(aster.common.v1.member) = { description: "Use with groupBy.property set to status. Pass the view's board.swimlaneBy or choose a lane dimension for this query. Omit for one-dimensional grouping even when the view has lanes." }];
+  repeated Window windows = 6 [(aster.common.v1.member) = { description: "Only for status groups. One window per distinct (statusId, laneKey). The sum of limits cannot exceed 200, including cards repeated across lanes." rules: "{\"minItems\":1,\"maxItems\":25,\"uniqueItems\":true}" }];
+  repeated aster.common.v1.Id fieldIds = 7 [(aster.common.v1.member) = { description: "Projection for all windows, as in queryRecords. Omit for the view columns or all readable fields. An empty list selects no custom fields." rules: "{\"maxItems\":84}" }];
 }
 
 message RecordGroupBy {
@@ -802,6 +816,20 @@ message RecordGroupBy {
 message RecordGroupResult {
   option (aster.common.v1.model) = { component: true description: "With swimlaneBy, groups are status columns. Each column and each lane counts distinct items across the whole query. Items with unreadable lane values count towards total, their column and unreadable. They have no lane or cell.\nWithout a limit, the server returns too_many_record_groups if columns, lanes or nonempty cells exceed 1000. With limit N, the response includes the first N columns, the first N lanes and up to N nonempty cells at their intersections. hasMore signals any truncation. Counts and warnings always use the full matching set." };
 
+  message Card {
+    aster.common.v1.WorkItemQuerySnapshot record = 1 [(aster.common.v1.member) = { required: 1 }];
+    RecordCapabilityItem capabilities = 2 [(aster.common.v1.member) = { required: 2 description: "The caller's actions and writable fields for this record." }];
+    RecordTransitionTargetItem transitionTargets = 3 [(aster.common.v1.member) = { required: 3 description: "Direct transitions or node actions for this record, as in listRecordTransitionTargets." }];
+  }
+
+  message Window {
+    optional string statusId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
+    optional string laneKey = 2 [(aster.common.v1.member) = { description: "Member or option ID. Absent for the lane without a value or a column requested without swimlaneBy." alias: "Id" }];
+    optional int64 offset = 3 [(aster.common.v1.member) = { required: 2 rules: "{\"minimum\":0,\"maximum\":1000000}" }];
+    optional int64 count = 4 [(aster.common.v1.member) = { required: 3 description: "All matching cards in this cell before paging, including zero." rules: "{\"minimum\":0}" }];
+    repeated Card items = 5 [(aster.common.v1.member) = { required: 4 description: "Cards in query order. Continue at offset plus the length of items while that sum is below count." rules: "{\"maxItems\":50}" }];
+  }
+
   optional int64 configRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
   optional string viewRevision = 2 [(aster.common.v1.member) = { alias: "ProjectViewReadRevision" }];
   optional int64 total = 3 [(aster.common.v1.member) = { required: 2 description: "The number of matching items. An item with several assignees or options counts once here and once in each of its groups." rules: "{\"minimum\":0}" }];
@@ -811,6 +839,7 @@ message RecordGroupResult {
   repeated RecordGroup swimlanes = 7 [(aster.common.v1.member) = { description: "Nonempty lanes in member name or field option order. The lane without a value has no key and comes last." rules: "{\"maxItems\":1000}" }];
   repeated RecordGroupCell cells = 8 [(aster.common.v1.member) = { description: "Nonempty intersections in column order, then lane order. When hasMore is absent, omitted cells count as zero." rules: "{\"maxItems\":1000}" }];
   repeated RecordColumnLimit columnLimits = 9 [(aster.common.v1.member) = { description: "When grouping by status with query.viewId, every visible limit on that board, including empty columns, regardless of limit or swimlaneBy. Counts use the caller's visible items after the saved criteria, selected quickFilterIds and query filters. Members can see different counts and warnings." rules: "{\"maxItems\":1000}" }];
+  repeated Window windows = 10 [(aster.common.v1.member) = { description: "Present exactly when requested. One window per request in input order, including empty and past-end pages. Group truncation does not truncate these pages." rules: "{\"minItems\":1,\"maxItems\":25}" }];
 }
 
 message RecordGroup {
@@ -845,7 +874,7 @@ message RecordGroup {
 }
 
 message RecordGroupCell {
-  option (aster.common.v1.model) = { component: true description: "Read a cell with queryRecords using the same query, statusIds containing only this status and an offset starting at 0. For assignees, use assigneeId or unassigned=true. To retain an existing assigneeId, add a filter on property assignee with operator any_of and the lane ID in a one-element array. For a field, filter on fieldId with operator eq and the option ID as value, or is_empty without a value. Combine extra conditions with existing filters using all." };
+  option (aster.common.v1.model) = { component: true description: "A nonempty intersection. Use its statusId and laneKey in groupRecords windows to read the cards." };
 
   optional string statusId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
   optional string laneKey = 2 [(aster.common.v1.member) = { description: "Member or option ID. Absent for the lane without a value." alias: "Id" }];
@@ -892,17 +921,6 @@ message RecordAttachments {
 
   optional string recordId = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
   repeated RecordAttachment attachments = 2 [(aster.common.v1.member) = { required: 2 description: "In upload order. The value of the field has the order that people see." }];
-}
-
-message RecordAttachment {
-  option (aster.common.v1.model) = { component: true };
-
-  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "FileUploadId" }];
-  optional string fieldId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
-  optional string fileName = 3 [(aster.common.v1.member) = { required: 3 }];
-  optional int64 sizeBytes = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"format\":\"int64\",\"minimum\":1}" }];
-  optional string contentType = 5 [(aster.common.v1.member) = { required: 5 description: "The usual media type of the file name, for an icon or a viewer. It was not checked against the content." }];
-  optional string uploadedAt = 6 [(aster.common.v1.member) = { required: 6 rules: "{\"format\":\"date-time\"}" }];
 }
 
 message RecordCapabilities {
@@ -977,7 +995,7 @@ message RecordNodeReference {
 
 // What one action on an active node would do.
 message RecordNodeTarget {
-  option (aster.common.v1.model) = { component: true };
+  option (aster.common.v1.model) = { component: true rules: "{\"dependentSchemas\":{\"completionTips\":{\"properties\":{\"action\":{\"const\":\"confirm\"}}}}}" };
 
   enum ActionKind {
     ACTION_UNSPECIFIED = 0;
@@ -999,6 +1017,7 @@ message RecordNodeTarget {
   optional bool requiresConclusion = 12 [(aster.common.v1.member) = { description: "The confirmation needs a conclusion, so it cannot be part of a batch." }];
   optional string code = 13 [(aster.common.v1.member) = { description: "Why the action is not allowed, or what it waits for." }];
   optional string message = 14;
+  optional string completionTips = 15 [(aster.common.v1.member) = { description: "Plain text from the active node in the pinned workflow. Show before confirmation. Present only for a manual confirm target with a configured tip." rules: "{\"minLength\":1,\"maxLength\":1000,\"examples\":[\"Check the release notes before confirming.\"]}" }];
 }
 
 message RecordTransitionTarget {

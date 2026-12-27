@@ -4,7 +4,7 @@
       "Records"
     ],
     "summary": "Preflight edits to selected work items",
-    "description": "A read-only check of revisions, visibility, the ordinary edit and batch edit grants, and the requested data. All items take the same changes, or each item brings its own. Each item evaluates the caller's selected detail form visibleWhen and readOnlyWhen rules against the values after the item's changes; changing a hidden or locked field reports form_field_hidden or form_field_read_only. A blocked item prevents the batch from being confirmed and names the changes that fail on their own.",
+    "description": "Preview 1 to 500 distinct items in a body of at most 2 MiB. Submit changes once for the entire batch or on every item individually. An omitted property is unchanged. Up to 80 field IDs may change per item. Each values entry and assigneeIds accepts either set or a nonempty change with add, remove or both. Each supplied add or remove list must be nonempty and contain distinct values. A value cannot appear in both lists. Invalid combinations return 400 invalid_record_batch_update. A stale configuration returns 409 stale_config_revision.\nApply changes to the stored lists after checking each caller-bound revision. Missing lists start empty. Removing an absent value or adding an existing value has no effect. Keep retained field values in order, then append new ones in request order. For multi_select and multi_member use up to 100 IDs, for tags up to 50 exact, case-sensitive labels of 1 to 64 characters, and for assignees up to 50 member IDs. These limits apply to each list and the result (invalid_field_value or too_many_assignees). Only these kinds allow add and remove. Validate configured options, new members, required values and the final field kinds. An attachment field accepts only set to null (batch_attachment_reference for new files).\nEach item requires visibility, mutability, Update, BatchUpdate and access to the affected fields. Evaluate visibleWhen and readOnlyWhen on the proposed values. A hidden or locked edit reports form_field_hidden or form_field_read_only. Applications require work_items:read and work_items:write and an editor grant. Assignee and sprint changes are member-only (403 application_operation_forbidden).\nA sprintId assigns the item through the published sprint relation for its type. Null removes the link. Check both the current and proposed endpoints for visibility and mutability. Respect the configured direction, selector, deliverable rules and link limits. A hidden membership cannot be replaced or cleared. A bounded endpoint requires a project administrator unless its capacity is proven, for example by releasing the item's current link (record_link_capacity_forbidden or relation_limit).\nThe target must be an eligible sprint in this project in todo or in_progress. An unavailable sprint reports sprint_target_unavailable without disclosing its identity. Check the combined result against the 1000-item active sprint limit (sprint_too_large). Keeping the same sprint or removing an absent membership has no effect after authorization.\nThe preview writes nothing. It reports rejected changes per item, including property sprint for a sprint error. Only a fully allowed batch gets a previewHash. Browser sessions require the CSRF header.",
     "security": [
       {
         "bearerAuth": []
@@ -20,12 +20,116 @@
       }
     ],
     "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
+      "415": {
+        "$ref": "#/components/responses/Error"
+      },
       "default": {
         "$ref": "#/components/responses/Error"
       }
     },
     "success": {
       "description": "Per-record decisions and a confirmation digest when every record passed."
+    },
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "shared": {
+              "value": {
+                "expectedConfigRevision": 7,
+                "items": [
+                  {
+                    "id": "019568c3-d4e5-7011-8a22-000000000001",
+                    "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  {
+                    "id": "019568c3-d4e5-7011-8a22-000000000002",
+                    "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                  }
+                ],
+                "values": {
+                  "labels": {
+                    "add": [
+                      "release"
+                    ],
+                    "remove": [
+                      "triage"
+                    ]
+                  },
+                  "platforms": {
+                    "set": [
+                      "web",
+                      "mobile"
+                    ]
+                  }
+                },
+                "assigneeIds": {
+                  "add": [
+                    "alex"
+                  ],
+                  "remove": [
+                    "jo"
+                  ]
+                },
+                "sprintId": "019568c3-d4e5-7011-8a22-000000000004"
+              }
+            },
+            "perItem": {
+              "value": {
+                "expectedConfigRevision": 7,
+                "items": [
+                  {
+                    "id": "019568c3-d4e5-7011-8a22-000000000001",
+                    "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "values": {
+                      "reviewers": {
+                        "add": [
+                          "alex"
+                        ]
+                      }
+                    },
+                    "assigneeIds": {
+                      "set": []
+                    },
+                    "sprintId": null
+                  },
+                  {
+                    "id": "019568c3-d4e5-7011-8a22-000000000002",
+                    "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                    "values": {
+                      "notes": {
+                        "set": null
+                      },
+                      "estimate": {
+                        "set": 5
+                      }
+                    },
+                    "sprintId": "019568c3-d4e5-7011-8a22-000000000004"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
     }
   },
   "applyRecordBatchUpdate": {
@@ -33,7 +137,7 @@
       "Records"
     ],
     "summary": "Confirm and commit a batch edit",
-    "description": "Uses the same input and its previewHash. The project transaction rechecks permissions and revisions. Any rejected item rolls back the whole batch and its events.",
+    "description": "Send the same input and its previewHash. The hash covers the caller and project, configuration and item revisions, and all requested changes including set, add, remove and explicit clears. The order of items does not matter. A mismatched hash returns 409 invalid_record_batch_preview.\nUnder the project write lock, lock affected items and sprint endpoints in stable ID order. Recheck the original graph, visibility, permissions, revisions and final sprint capacities before writing. Resolve changes against the locked values. A stale configuration or item returns 409 stale_config_revision or stale_revision. A change to the item's visible sprint membership, including a link edit outside this batch, invalidates its revision. A sprint conflict returns 409 sprint_target_unavailable, relation_limit or sprint_too_large. Commit the edits, sprint links, scope history, item revisions, events and optional receipt together. Any failure rolls back the whole batch.\nAn authorized retry with the same Idempotency-Key, caller, project, operation and confirmed input returns the original result after access checks. Different input returns 409 idempotency_conflict. Browser sessions require the CSRF header.",
     "security": [
       {
         "bearerAuth": []
@@ -49,12 +153,78 @@
       }
     ],
     "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
+      "415": {
+        "$ref": "#/components/responses/Error"
+      },
       "default": {
         "$ref": "#/components/responses/Error"
       }
     },
     "success": {
       "description": "Committed revisions of the selected records."
+    },
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "example": {
+            "expectedConfigRevision": 7,
+            "items": [
+              {
+                "id": "019568c3-d4e5-7011-8a22-000000000001",
+                "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              {
+                "id": "019568c3-d4e5-7011-8a22-000000000002",
+                "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              }
+            ],
+            "values": {
+              "labels": {
+                "add": [
+                  "release"
+                ],
+                "remove": [
+                  "triage"
+                ]
+              },
+              "platforms": {
+                "set": [
+                  "web",
+                  "mobile"
+                ]
+              }
+            },
+            "assigneeIds": {
+              "add": [
+                "alex"
+              ],
+              "remove": [
+                "jo"
+              ]
+            },
+            "sprintId": "019568c3-d4e5-7011-8a22-000000000004",
+            "previewHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          }
+        }
+      }
     }
   },
   "previewRecordBatchTransition": {
@@ -62,7 +232,7 @@
       "Records"
     ],
     "summary": "Preview status transitions for selected work items",
-    "description": "Checks each item against the project's current configuration and the original state of the work items and their dependencies. Each item requires visibility, BatchUpdate permission, and permission for the requested transition on its pinned status workflow. Each transition must change the item's status through a configured edge. Node workflows use their own node commands. The preview checks any transition form and upload references, including archive-on-enter permissions and dependencies where applicable, and evaluates the caller's selected detail form visibleWhen and readOnlyWhen rules against the proposed values (fields hidden by visibleWhen are not required; changing a hidden or locked field reports form_field_hidden or form_field_read_only). A transition into an automatic archive status also needs the archive permission. One upload cannot be used on multiple items in the same request. The preview makes no changes, claims no uploads, and returns no form answers. The confirmation hash is available when every item passes. Browser session requests require the current CSRF token.\n",
+    "description": "Members can preview 1 to 50 distinct items in a body of up to 256 KiB. The server checks the current project configuration, visibility, scoped revision, mutability, BatchUpdate and Transition on the original items and dependencies. Each item must follow a pinned edge to a different status. An unchanged status reports record_already_in_status. Node workflows report record_uses_node_flow. Automatic archive requires archive permission and all archive checks.\nAn item with values or assigneeIds also requires Update and the ordinary field and assignment permissions of updateRecord. Each field map accepts up to 80 keys. A key in both maps fails with duplicate_transition_field. Check the pinned transition form, required fields, visibleWhen and readOnlyWhen against the combined proposed values. A hidden field is not required. A change to a hidden or locked field reports form_field_hidden or form_field_read_only. One upload cannot be claimed by several items.\nA stale project configuration returns 409 stale_config_revision. A stale item reports stale_revision. The preview claims no uploads, returns no form answers and changes nothing. Only a fully allowed batch gets a previewHash. Browser sessions require the CSRF header.",
     "security": [
       {
         "bearerAuth": []
@@ -114,6 +284,40 @@
           }
         }
       }
+    },
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "example": {
+            "expectedConfigRevision": 7,
+            "items": [
+              {
+                "id": "019568c3-d4e5-7011-8a22-000000000001",
+                "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "status": "review",
+                "values": {
+                  "requirement_priority": "high"
+                },
+                "assigneeIds": [
+                  "alex"
+                ],
+                "transitionValues": {
+                  "ready": true
+                }
+              },
+              {
+                "id": "019568c3-d4e5-7011-8a22-000000000002",
+                "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "status": "review",
+                "values": {
+                  "requirement_priority": "high"
+                },
+                "assigneeIds": []
+              }
+            ]
+          }
+        }
+      }
     }
   },
   "applyRecordBatchTransition": {
@@ -121,7 +325,7 @@
       "Records"
     ],
     "summary": "Confirm and commit a batch of status transitions",
-    "description": "Send the same work item IDs, revisions, target statuses, and transition form answers as the preview, along with the returned hash. The order of items does not affect confirmation or idempotent retries. The project transaction rechecks the transitions, including the archive permission for automatic archive, and commits their changes, upload claims, and events together. Any failure rolls back the batch. The result contains the resulting item revisions and no form answers. Browser session requests require the current CSRF token.\n",
+    "description": "Send the preview input with its previewHash. Confirmation covers the caller, project, configuration, IDs, revisions, statuses, transitionValues, values, assigneeIds and placement. Omitted and cleared assignments are distinct. Item order matters only for placement.\nUnder the tenant directory guard and project write lock, recheck every item on the original graph before writing. Commit status, ordinary edits, assignments, placement, automatic archive, upload claims, events and the optional receipt together. Stale configuration and item revisions return 409 stale_config_revision and stale_revision respectively. A failure rolls back the entire batch. Each changed item gets one new revision.\nAn authorized retry with the same Idempotency-Key, caller, operation, project and confirmed input returns the original revisions after current access checks, including Update for ordinary edits. Different input under the same key returns 409 idempotency_conflict. A mismatched previewHash returns 409 invalid_record_batch_preview. Browser sessions require the CSRF header.",
     "security": [
       {
         "bearerAuth": []
@@ -179,8 +383,8 @@
     "tags": [
       "Records"
     ],
-    "summary": "List the statuses that selected work items can move to",
-    "description": "Checks every direct transition of each item with the rules of a single status change, without form values. A board can call this when a drag starts, to mark the columns that accept the cards. The answer changes nothing and reserves nothing; the preview and the apply command check again. Items with a node workflow return the code record_uses_node_flow, because node commands move them. Browser session requests require the current CSRF token.\n",
+    "summary": "List direct transitions and active node actions",
+    "description": "Checks 1 to 50 items without changing them. The caller needs project edit access. Each item uses current visibility, transition permissions and the pinned workflow. A status workflow returns the direct transitions checked without form values. A node workflow returns the visible active node actions in nodeTargets.\nA manual confirm target includes completionTips when configured on that pinned node. Show the plain text before confirmation. Return targets and automatic nodes omit it. A tip changes neither allowed nor the required form or conclusion. The preview and apply commands recheck eligibility. Browser sessions require the CSRF header.",
     "security": [
       {
         "bearerAuth": []
@@ -195,7 +399,46 @@
       }
     },
     "success": {
-      "description": "The direct transitions of each requested item."
+      "description": "One decision per selected item in input order.",
+      "content": {
+        "application/json": {
+          "example": {
+            "configRevision": 7,
+            "items": [
+              {
+                "id": "019568c3-d4e5-7011-8a22-000000000001",
+                "status": "review",
+                "batchAllowed": true,
+                "targets": [],
+                "nodeTargets": [
+                  {
+                    "node": {
+                      "id": "check",
+                      "name": "Review"
+                    },
+                    "attempt": 1,
+                    "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                    "action": "confirm",
+                    "allowed": true,
+                    "completionTips": "Check the release notes before confirming."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "example": {
+            "recordIds": [
+              "019568c3-d4e5-7011-8a22-000000000001"
+            ]
+          }
+        }
+      }
     }
   },
   "listRecordCapabilities": {

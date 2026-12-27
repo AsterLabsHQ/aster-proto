@@ -28,6 +28,7 @@ type GetMetricBoardRequest = v1.GetMetricBoardRequest
 type ListMetricBoardChartsRequest = v1.ListMetricBoardChartsRequest
 type GetMetricBoardChartRequest = v1.GetMetricBoardChartRequest
 type QueryMetricBoardChartRequest = v1.QueryMetricBoardChartRequest
+type QueryMetricBoardChartReply = v1.QueryMetricBoardChartReply
 type DrilldownMetricBoardChartRequest = v1.DrilldownMetricBoardChartRequest
 type QueryMetricBoardChartRequest_BodyValue = v1.QueryMetricBoardChartRequest_BodyValue
 

@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/workitem/v1/models.proto sha256: 54de0b2b4f72a386fa34d5e418e233df35a07ff1f05c7182c5e7190c5d4b888d
+// common/workitem/v1/models.proto sha256: bb4cd1e08428eec15977b2efdb00677827e741f69cb8d82adab9d53b00b4ea2a
 // source: api-biz-go-sdk/workitem/v1/common_models.proto
 
 package workitemv1
@@ -250,6 +250,7 @@ const RecordBatchFieldError_PROPERTY_UNSPECIFIED = v1.RecordBatchFieldError_PROP
 const RecordBatchFieldError_PROPERTY_TITLE = v1.RecordBatchFieldError_PROPERTY_TITLE
 const RecordBatchFieldError_PROPERTY_ASSIGNEES = v1.RecordBatchFieldError_PROPERTY_ASSIGNEES
 const RecordBatchFieldError_PROPERTY_SCHEDULE = v1.RecordBatchFieldError_PROPERTY_SCHEDULE
+const RecordBatchFieldError_PROPERTY_SPRINT = v1.RecordBatchFieldError_PROPERTY_SPRINT
 
 var RecordBatchFieldError_PropertyKind_name = v1.RecordBatchFieldError_PropertyKind_name
 var RecordBatchFieldError_PropertyKind_value = v1.RecordBatchFieldError_PropertyKind_value
@@ -421,6 +422,15 @@ type SignedFileParts = v1.SignedFileParts
 type FileCompletionInput = v1.FileCompletionInput
 type WorkItemAttachmentDownload = v1.WorkItemAttachmentDownload
 type FileSignedRequest = v1.FileSignedRequest
+type RecordBatchFieldChange = v1.RecordBatchFieldChange
+type RecordBatchFieldChange_Assignment = v1.RecordBatchFieldChange_Assignment
+type RecordBatchFieldChange_Delta_ = v1.RecordBatchFieldChange_Delta_
+type RecordBatchAssigneeChange = v1.RecordBatchAssigneeChange
+type RecordBatchAssigneeChange_Assignment = v1.RecordBatchAssigneeChange_Assignment
+type RecordBatchAssigneeChange_Delta_ = v1.RecordBatchAssigneeChange_Delta_
+type RecordBatchSprint = v1.RecordBatchSprint
+type RecordBatchSprint_Id = v1.RecordBatchSprint_Id
+type RecordBatchSprint_Null = v1.RecordBatchSprint_Null
 type RecordBatchUpdateInput = v1.RecordBatchUpdateInput
 type RecordBatchUpdateItem = v1.RecordBatchUpdateItem
 type WorkItemBatchItem = v1.WorkItemBatchItem
@@ -440,6 +450,7 @@ type CrossProjectRecordOptionMapping = v1.CrossProjectRecordOptionMapping
 type CrossRecordProjectCriteria = v1.CrossRecordProjectCriteria
 type CrossProjectRecordQueryPage = v1.CrossProjectRecordQueryPage
 type RecordQueryPage = v1.RecordQueryPage
+type RecordAttachment = v1.RecordAttachment
 type WorkItemSnapshot = v1.WorkItemSnapshot
 type RecordReviewIssue = v1.RecordReviewIssue
 type RecordReviewIssuePage = v1.RecordReviewIssuePage
@@ -492,6 +503,10 @@ type FileUploadBatchResult_ItemsItemValue = v1.FileUploadBatchResult_ItemsItemVa
 type FilePartSigningInput_PartsItemValue = v1.FilePartSigningInput_PartsItemValue
 type SignedFileParts_PartsItemValue = v1.SignedFileParts_PartsItemValue
 type FileCompletionInput_PartsItemValue = v1.FileCompletionInput_PartsItemValue
+type RecordBatchFieldChange_SetValue = v1.RecordBatchFieldChange_SetValue
+type RecordBatchFieldChange_Delta = v1.RecordBatchFieldChange_Delta
+type RecordBatchAssigneeChange_SetValue = v1.RecordBatchAssigneeChange_SetValue
+type RecordBatchAssigneeChange_Delta = v1.RecordBatchAssigneeChange_Delta
 type RecordBatchUpdatePreview_ItemsItemValue = v1.RecordBatchUpdatePreview_ItemsItemValue
 type RecordExportInput_QueryValue = v1.RecordExportInput_QueryValue
 type CrossProjectRecordTypeQuery_QueryValue = v1.CrossProjectRecordTypeQuery_QueryValue

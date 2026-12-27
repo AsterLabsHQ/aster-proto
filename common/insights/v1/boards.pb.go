@@ -267,6 +267,50 @@ func (x *QueryMetricBoardChartRequest) GetBody() *QueryMetricBoardChartRequest_B
 	return nil
 }
 
+type QueryMetricBoardChartReply struct {
+	state                  protoimpl.MessageState  `protogen:"open.v1"`
+	MetricBoardChartResult *MetricBoardChartResult `protobuf:"bytes,1,opt,name=metricBoardChartResult,proto3" json:"metricBoardChartResult,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *QueryMetricBoardChartReply) Reset() {
+	*x = QueryMetricBoardChartReply{}
+	mi := &file_common_insights_v1_boards_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryMetricBoardChartReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryMetricBoardChartReply) ProtoMessage() {}
+
+func (x *QueryMetricBoardChartReply) ProtoReflect() protoreflect.Message {
+	mi := &file_common_insights_v1_boards_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryMetricBoardChartReply.ProtoReflect.Descriptor instead.
+func (*QueryMetricBoardChartReply) Descriptor() ([]byte, []int) {
+	return file_common_insights_v1_boards_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *QueryMetricBoardChartReply) GetMetricBoardChartResult() *MetricBoardChartResult {
+	if x != nil {
+		return x.MetricBoardChartResult
+	}
+	return nil
+}
+
 type DrilldownMetricBoardChartRequest struct {
 	state         protoimpl.MessageState          `protogen:"open.v1"`
 	BoardId       *string                         `protobuf:"bytes,1,opt,name=boardId,proto3,oneof" json:"boardId,omitempty"`
@@ -278,7 +322,7 @@ type DrilldownMetricBoardChartRequest struct {
 
 func (x *DrilldownMetricBoardChartRequest) Reset() {
 	*x = DrilldownMetricBoardChartRequest{}
-	mi := &file_common_insights_v1_boards_proto_msgTypes[5]
+	mi := &file_common_insights_v1_boards_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -290,7 +334,7 @@ func (x *DrilldownMetricBoardChartRequest) String() string {
 func (*DrilldownMetricBoardChartRequest) ProtoMessage() {}
 
 func (x *DrilldownMetricBoardChartRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_common_insights_v1_boards_proto_msgTypes[5]
+	mi := &file_common_insights_v1_boards_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -303,7 +347,7 @@ func (x *DrilldownMetricBoardChartRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DrilldownMetricBoardChartRequest.ProtoReflect.Descriptor instead.
 func (*DrilldownMetricBoardChartRequest) Descriptor() ([]byte, []int) {
-	return file_common_insights_v1_boards_proto_rawDescGZIP(), []int{5}
+	return file_common_insights_v1_boards_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *DrilldownMetricBoardChartRequest) GetBoardId() string {
@@ -335,7 +379,7 @@ type QueryMetricBoardChartRequest_BodyValue struct {
 
 func (x *QueryMetricBoardChartRequest_BodyValue) Reset() {
 	*x = QueryMetricBoardChartRequest_BodyValue{}
-	mi := &file_common_insights_v1_boards_proto_msgTypes[6]
+	mi := &file_common_insights_v1_boards_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -347,7 +391,7 @@ func (x *QueryMetricBoardChartRequest_BodyValue) String() string {
 func (*QueryMetricBoardChartRequest_BodyValue) ProtoMessage() {}
 
 func (x *QueryMetricBoardChartRequest_BodyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_common_insights_v1_boards_proto_msgTypes[6]
+	mi := &file_common_insights_v1_boards_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -395,7 +439,9 @@ const file_common_insights_v1_boards_proto_rawDesc = "" +
 	"\n" +
 	"\b_boardIdB\n" +
 	"\n" +
-	"\b_chartId\"\xa3\x02\n" +
+	"\b_chartId\"\xbb\x01\n" +
+	"\x1aQueryMetricBoardChartReply\x12i\n" +
+	"\x16metricBoardChartResult\x18\x01 \x01(\v2).aster.insights.v1.MetricBoardChartResultB\x06\xd2\xf3\x18\x02(\x01R\x16metricBoardChartResult:2\xca\xf3\x18.\x18\x01**{\"allOf\":[{\"required\":[\"chartRevision\"]}]}\"\xa3\x02\n" +
 	" DrilldownMetricBoardChartRequest\x12O\n" +
 	"\aboardId\x18\x01 \x01(\tB0\xd2\xf3\x18,:\x13\x12\rMetricBoardId\x18\x01 \x01b\x15MetricBoardIdentifierH\x00R\aboardId\x88\x01\x01\x12O\n" +
 	"\achartId\x18\x02 \x01(\tB0\xd2\xf3\x18,:\x13\x12\rMetricChartId\x18\x01 \x01b\x15MetricChartIdentifierH\x01R\achartId\x88\x01\x01\x12E\n" +
@@ -403,7 +449,7 @@ const file_common_insights_v1_boards_proto_rawDesc = "" +
 	"\n" +
 	"\b_boardIdB\n" +
 	"\n" +
-	"\b_chartId2\xc6\t\n" +
+	"\b_chartId2\xca\t\n" +
 	"\tBoardsAPI\x12\xc5\x01\n" +
 	"\x17ListProjectMetricBoards\x121.aster.insights.v1.ListProjectMetricBoardsRequest\x1a\".aster.insights.v1.MetricBoardList\"S\xe2\xf3\x18\x1c\n" +
 	"\x17listProjectMetricBoards\x10\xc8\x01\x82\xd3\xe4\x93\x02-\x12+/open/v1/projects/{projectId}/metric-boards\x12\x9b\x01\n" +
@@ -412,8 +458,8 @@ const file_common_insights_v1_boards_proto_rawDesc = "" +
 	"\x15ListMetricBoardCharts\x12/.aster.insights.v1.ListMetricBoardChartsRequest\x1a'.aster.insights.v1.MetricBoardChartList\"M\xe2\xf3\x18\x1a\n" +
 	"\x15listMetricBoardCharts\x10\xc8\x01\x82\xd3\xe4\x93\x02)\x12'/open/v1/metric-boards/{boardId}/charts\x12\xc0\x01\n" +
 	"\x13GetMetricBoardChart\x12-.aster.insights.v1.GetMetricBoardChartRequest\x1a#.aster.insights.v1.MetricBoardChart\"U\xe2\xf3\x18\x18\n" +
-	"\x13getMetricBoardChart\x10\xc8\x01\x82\xd3\xe4\x93\x023\x121/open/v1/metric-boards/{boardId}/charts/{chartId}\x12\xda\x01\n" +
-	"\x15QueryMetricBoardChart\x12/.aster.insights.v1.QueryMetricBoardChartRequest\x1a).aster.insights.v1.MetricBoardChartResult\"e\xe2\xf3\x18\x1c\n" +
+	"\x13getMetricBoardChart\x10\xc8\x01\x82\xd3\xe4\x93\x023\x121/open/v1/metric-boards/{boardId}/charts/{chartId}\x12\xde\x01\n" +
+	"\x15QueryMetricBoardChart\x12/.aster.insights.v1.QueryMetricBoardChartRequest\x1a-.aster.insights.v1.QueryMetricBoardChartReply\"e\xe2\xf3\x18\x1c\n" +
 	"\x15queryMetricBoardChart\x10\xc8\x01 \x01\x82\xd3\xe4\x93\x02?:\x04body\"7/open/v1/metric-boards/{boardId}/charts/{chartId}:query\x12\xef\x01\n" +
 	"\x19DrilldownMetricBoardChart\x123.aster.insights.v1.DrilldownMetricBoardChartRequest\x1a0.aster.insights.v1.MetricBoardChartDrilldownPage\"k\xe2\xf3\x18\x1e\n" +
 	"\x19drilldownMetricBoardChart\x10\xc8\x01\x82\xd3\xe4\x93\x02C:\x04body\";/open/v1/metric-boards/{boardId}/charts/{chartId}:drilldownBBZ@github.com/AsterLabsHQ/aster-proto/common/insights/v1;insightsv1b\x06proto3"
@@ -430,43 +476,45 @@ func file_common_insights_v1_boards_proto_rawDescGZIP() []byte {
 	return file_common_insights_v1_boards_proto_rawDescData
 }
 
-var file_common_insights_v1_boards_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_common_insights_v1_boards_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_common_insights_v1_boards_proto_goTypes = []any{
 	(*ListProjectMetricBoardsRequest)(nil),         // 0: aster.insights.v1.ListProjectMetricBoardsRequest
 	(*GetMetricBoardRequest)(nil),                  // 1: aster.insights.v1.GetMetricBoardRequest
 	(*ListMetricBoardChartsRequest)(nil),           // 2: aster.insights.v1.ListMetricBoardChartsRequest
 	(*GetMetricBoardChartRequest)(nil),             // 3: aster.insights.v1.GetMetricBoardChartRequest
 	(*QueryMetricBoardChartRequest)(nil),           // 4: aster.insights.v1.QueryMetricBoardChartRequest
-	(*DrilldownMetricBoardChartRequest)(nil),       // 5: aster.insights.v1.DrilldownMetricBoardChartRequest
-	(*QueryMetricBoardChartRequest_BodyValue)(nil), // 6: aster.insights.v1.QueryMetricBoardChartRequest.BodyValue
-	(*MetricBoardChartDrilldownInput)(nil),         // 7: aster.insights.v1.MetricBoardChartDrilldownInput
-	(*MetricBoardList)(nil),                        // 8: aster.insights.v1.MetricBoardList
-	(*MetricBoard)(nil),                            // 9: aster.insights.v1.MetricBoard
-	(*MetricBoardChartList)(nil),                   // 10: aster.insights.v1.MetricBoardChartList
-	(*MetricBoardChart)(nil),                       // 11: aster.insights.v1.MetricBoardChart
-	(*MetricBoardChartResult)(nil),                 // 12: aster.insights.v1.MetricBoardChartResult
-	(*MetricBoardChartDrilldownPage)(nil),          // 13: aster.insights.v1.MetricBoardChartDrilldownPage
+	(*QueryMetricBoardChartReply)(nil),             // 5: aster.insights.v1.QueryMetricBoardChartReply
+	(*DrilldownMetricBoardChartRequest)(nil),       // 6: aster.insights.v1.DrilldownMetricBoardChartRequest
+	(*QueryMetricBoardChartRequest_BodyValue)(nil), // 7: aster.insights.v1.QueryMetricBoardChartRequest.BodyValue
+	(*MetricBoardChartResult)(nil),                 // 8: aster.insights.v1.MetricBoardChartResult
+	(*MetricBoardChartDrilldownInput)(nil),         // 9: aster.insights.v1.MetricBoardChartDrilldownInput
+	(*MetricBoardList)(nil),                        // 10: aster.insights.v1.MetricBoardList
+	(*MetricBoard)(nil),                            // 11: aster.insights.v1.MetricBoard
+	(*MetricBoardChartList)(nil),                   // 12: aster.insights.v1.MetricBoardChartList
+	(*MetricBoardChart)(nil),                       // 13: aster.insights.v1.MetricBoardChart
+	(*MetricBoardChartDrilldownPage)(nil),          // 14: aster.insights.v1.MetricBoardChartDrilldownPage
 }
 var file_common_insights_v1_boards_proto_depIdxs = []int32{
-	6,  // 0: aster.insights.v1.QueryMetricBoardChartRequest.body:type_name -> aster.insights.v1.QueryMetricBoardChartRequest.BodyValue
-	7,  // 1: aster.insights.v1.DrilldownMetricBoardChartRequest.body:type_name -> aster.insights.v1.MetricBoardChartDrilldownInput
-	0,  // 2: aster.insights.v1.BoardsAPI.ListProjectMetricBoards:input_type -> aster.insights.v1.ListProjectMetricBoardsRequest
-	1,  // 3: aster.insights.v1.BoardsAPI.GetMetricBoard:input_type -> aster.insights.v1.GetMetricBoardRequest
-	2,  // 4: aster.insights.v1.BoardsAPI.ListMetricBoardCharts:input_type -> aster.insights.v1.ListMetricBoardChartsRequest
-	3,  // 5: aster.insights.v1.BoardsAPI.GetMetricBoardChart:input_type -> aster.insights.v1.GetMetricBoardChartRequest
-	4,  // 6: aster.insights.v1.BoardsAPI.QueryMetricBoardChart:input_type -> aster.insights.v1.QueryMetricBoardChartRequest
-	5,  // 7: aster.insights.v1.BoardsAPI.DrilldownMetricBoardChart:input_type -> aster.insights.v1.DrilldownMetricBoardChartRequest
-	8,  // 8: aster.insights.v1.BoardsAPI.ListProjectMetricBoards:output_type -> aster.insights.v1.MetricBoardList
-	9,  // 9: aster.insights.v1.BoardsAPI.GetMetricBoard:output_type -> aster.insights.v1.MetricBoard
-	10, // 10: aster.insights.v1.BoardsAPI.ListMetricBoardCharts:output_type -> aster.insights.v1.MetricBoardChartList
-	11, // 11: aster.insights.v1.BoardsAPI.GetMetricBoardChart:output_type -> aster.insights.v1.MetricBoardChart
-	12, // 12: aster.insights.v1.BoardsAPI.QueryMetricBoardChart:output_type -> aster.insights.v1.MetricBoardChartResult
-	13, // 13: aster.insights.v1.BoardsAPI.DrilldownMetricBoardChart:output_type -> aster.insights.v1.MetricBoardChartDrilldownPage
-	8,  // [8:14] is the sub-list for method output_type
-	2,  // [2:8] is the sub-list for method input_type
-	2,  // [2:2] is the sub-list for extension type_name
-	2,  // [2:2] is the sub-list for extension extendee
-	0,  // [0:2] is the sub-list for field type_name
+	7,  // 0: aster.insights.v1.QueryMetricBoardChartRequest.body:type_name -> aster.insights.v1.QueryMetricBoardChartRequest.BodyValue
+	8,  // 1: aster.insights.v1.QueryMetricBoardChartReply.metricBoardChartResult:type_name -> aster.insights.v1.MetricBoardChartResult
+	9,  // 2: aster.insights.v1.DrilldownMetricBoardChartRequest.body:type_name -> aster.insights.v1.MetricBoardChartDrilldownInput
+	0,  // 3: aster.insights.v1.BoardsAPI.ListProjectMetricBoards:input_type -> aster.insights.v1.ListProjectMetricBoardsRequest
+	1,  // 4: aster.insights.v1.BoardsAPI.GetMetricBoard:input_type -> aster.insights.v1.GetMetricBoardRequest
+	2,  // 5: aster.insights.v1.BoardsAPI.ListMetricBoardCharts:input_type -> aster.insights.v1.ListMetricBoardChartsRequest
+	3,  // 6: aster.insights.v1.BoardsAPI.GetMetricBoardChart:input_type -> aster.insights.v1.GetMetricBoardChartRequest
+	4,  // 7: aster.insights.v1.BoardsAPI.QueryMetricBoardChart:input_type -> aster.insights.v1.QueryMetricBoardChartRequest
+	6,  // 8: aster.insights.v1.BoardsAPI.DrilldownMetricBoardChart:input_type -> aster.insights.v1.DrilldownMetricBoardChartRequest
+	10, // 9: aster.insights.v1.BoardsAPI.ListProjectMetricBoards:output_type -> aster.insights.v1.MetricBoardList
+	11, // 10: aster.insights.v1.BoardsAPI.GetMetricBoard:output_type -> aster.insights.v1.MetricBoard
+	12, // 11: aster.insights.v1.BoardsAPI.ListMetricBoardCharts:output_type -> aster.insights.v1.MetricBoardChartList
+	13, // 12: aster.insights.v1.BoardsAPI.GetMetricBoardChart:output_type -> aster.insights.v1.MetricBoardChart
+	5,  // 13: aster.insights.v1.BoardsAPI.QueryMetricBoardChart:output_type -> aster.insights.v1.QueryMetricBoardChartReply
+	14, // 14: aster.insights.v1.BoardsAPI.DrilldownMetricBoardChart:output_type -> aster.insights.v1.MetricBoardChartDrilldownPage
+	9,  // [9:15] is the sub-list for method output_type
+	3,  // [3:9] is the sub-list for method input_type
+	3,  // [3:3] is the sub-list for extension type_name
+	3,  // [3:3] is the sub-list for extension extendee
+	0,  // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_common_insights_v1_boards_proto_init() }
@@ -480,14 +528,14 @@ func file_common_insights_v1_boards_proto_init() {
 	file_common_insights_v1_boards_proto_msgTypes[2].OneofWrappers = []any{}
 	file_common_insights_v1_boards_proto_msgTypes[3].OneofWrappers = []any{}
 	file_common_insights_v1_boards_proto_msgTypes[4].OneofWrappers = []any{}
-	file_common_insights_v1_boards_proto_msgTypes[5].OneofWrappers = []any{}
+	file_common_insights_v1_boards_proto_msgTypes[6].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_common_insights_v1_boards_proto_rawDesc), len(file_common_insights_v1_boards_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

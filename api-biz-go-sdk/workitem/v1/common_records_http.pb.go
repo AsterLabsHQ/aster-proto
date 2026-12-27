@@ -35,7 +35,7 @@ type RecordsAPIHTTPClient interface {
 	ExportRecords(ctx context.Context, req *ExportRecordsRequest, opts ...http.CallOption) (rsp *httpbody.HttpBody, err error)
 	GetCreateRecordForm(ctx context.Context, req *GetCreateRecordFormRequest, opts ...http.CallOption) (rsp *RecordForm, err error)
 	GetProjectRecordSchema(ctx context.Context, req *GetProjectRecordSchemaRequest, opts ...http.CallOption) (rsp *ProjectRecordSchema, err error)
-	GetRecord(ctx context.Context, req *GetRecordRequest, opts ...http.CallOption) (rsp *WorkItemSnapshot, err error)
+	GetRecord(ctx context.Context, req *GetRecordRequest, opts ...http.CallOption) (rsp *GetRecordReply, err error)
 	GetRecordDetailForm(ctx context.Context, req *GetRecordDetailFormRequest, opts ...http.CallOption) (rsp *RecordForm, err error)
 	GetRecordRollups(ctx context.Context, req *GetRecordRollupsRequest, opts ...http.CallOption) (rsp *RecordRollups, err error)
 	ListRecords(ctx context.Context, req *ListRecordsRequest, opts ...http.CallOption) (rsp *RecordQueryPage, err error)
@@ -118,8 +118,8 @@ func (c *RecordsAPIHTTPClientImpl) GetProjectRecordSchema(ctx context.Context, i
 	return &out, nil
 }
 
-func (c *RecordsAPIHTTPClientImpl) GetRecord(ctx context.Context, in *GetRecordRequest, opts ...http.CallOption) (*WorkItemSnapshot, error) {
-	var out WorkItemSnapshot
+func (c *RecordsAPIHTTPClientImpl) GetRecord(ctx context.Context, in *GetRecordRequest, opts ...http.CallOption) (*GetRecordReply, error) {
+	var out GetRecordReply
 	pattern := "/open/v1/projects/{projectId}/records/{recordId}"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{

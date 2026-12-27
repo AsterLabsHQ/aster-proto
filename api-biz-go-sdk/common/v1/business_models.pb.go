@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/common/v1/models.proto sha256: 9268eeabeb057cc397b9dde3f63f8ffeb47bd1e26830b62e039ed6a4e51b72e7
+// business/common/v1/models.proto sha256: 005ae637734ac6ed4552bba41d55a99f200fd31376858e3886647d01aadefb63
 // source: api-biz-go-sdk/common/v1/business_models.proto
 
 package commonv1
@@ -360,6 +360,8 @@ const ProjectViewScheduleSettings_ZOOM_WEEK = v1.ProjectViewScheduleSettings_ZOO
 const ProjectViewScheduleSettings_ZOOM_MONTH = v1.ProjectViewScheduleSettings_ZOOM_MONTH
 const ProjectViewScheduleSettings_ZOOM_QUARTER = v1.ProjectViewScheduleSettings_ZOOM_QUARTER
 const ProjectViewScheduleSettings_ZOOM_YEAR = v1.ProjectViewScheduleSettings_ZOOM_YEAR
+const ProjectViewScheduleSettings_ZOOM_TWO_MONTHS = v1.ProjectViewScheduleSettings_ZOOM_TWO_MONTHS
+const ProjectViewScheduleSettings_ZOOM_HALF_YEAR = v1.ProjectViewScheduleSettings_ZOOM_HALF_YEAR
 
 var ProjectViewScheduleSettings_ZoomKind_name = v1.ProjectViewScheduleSettings_ZoomKind_name
 var ProjectViewScheduleSettings_ZoomKind_value = v1.ProjectViewScheduleSettings_ZoomKind_value

@@ -29,6 +29,7 @@ const (
 	BusinessChartsAPI_RestorePanoramaMetricChartFromRecycleBin_FullMethodName    = "/aster.insights.v1.ChartsAPI/RestorePanoramaMetricChartFromRecycleBin"
 	BusinessChartsAPI_QueryFlowMetrics_FullMethodName                            = "/aster.insights.v1.ChartsAPI/QueryFlowMetrics"
 	BusinessChartsAPI_CreateProjectViewMetricChart_FullMethodName                = "/aster.insights.v1.ChartsAPI/CreateProjectViewMetricChart"
+	BusinessChartsAPI_PreviewProjectViewMetricChart_FullMethodName               = "/aster.insights.v1.ChartsAPI/PreviewProjectViewMetricChart"
 	BusinessChartsAPI_ListProjectViewMetricChartRecycleBin_FullMethodName        = "/aster.insights.v1.ChartsAPI/ListProjectViewMetricChartRecycleBin"
 	BusinessChartsAPI_UpdateProjectViewMetricChart_FullMethodName                = "/aster.insights.v1.ChartsAPI/UpdateProjectViewMetricChart"
 	BusinessChartsAPI_DeleteProjectViewMetricChart_FullMethodName                = "/aster.insights.v1.ChartsAPI/DeleteProjectViewMetricChart"
@@ -49,6 +50,7 @@ type BusinessChartsAPIClient interface {
 	RestorePanoramaMetricChartFromRecycleBin(ctx context.Context, in *RestorePanoramaMetricChartFromRecycleBinRequest, opts ...grpc.CallOption) (*MetricChartRecycleBinEntry, error)
 	QueryFlowMetrics(ctx context.Context, in *QueryFlowMetricsRequest, opts ...grpc.CallOption) (*FlowMetrics, error)
 	CreateProjectViewMetricChart(ctx context.Context, in *CreateProjectViewMetricChartRequest, opts ...grpc.CallOption) (*v1.MetricChart, error)
+	PreviewProjectViewMetricChart(ctx context.Context, in *CreateProjectViewMetricChartRequest, opts ...grpc.CallOption) (*v1.ProjectViewMetricResult, error)
 	ListProjectViewMetricChartRecycleBin(ctx context.Context, in *ListProjectViewMetricChartRecycleBinRequest, opts ...grpc.CallOption) (*MetricChartRecycleBinPage, error)
 	UpdateProjectViewMetricChart(ctx context.Context, in *UpdateProjectViewMetricChartRequest, opts ...grpc.CallOption) (*v1.MetricChart, error)
 	DeleteProjectViewMetricChart(ctx context.Context, in *DeleteProjectViewMetricChartRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
@@ -148,6 +150,16 @@ func (c *businessChartsAPIClient) CreateProjectViewMetricChart(ctx context.Conte
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.MetricChart)
 	err := c.cc.Invoke(ctx, BusinessChartsAPI_CreateProjectViewMetricChart_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *businessChartsAPIClient) PreviewProjectViewMetricChart(ctx context.Context, in *CreateProjectViewMetricChartRequest, opts ...grpc.CallOption) (*v1.ProjectViewMetricResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.ProjectViewMetricResult)
+	err := c.cc.Invoke(ctx, BusinessChartsAPI_PreviewProjectViewMetricChart_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}

@@ -36,6 +36,7 @@ type ListRecordsRequest = v1.ListRecordsRequest
 type CreateRecordRequest = v1.CreateRecordRequest
 type ExportRecordsRequest = v1.ExportRecordsRequest
 type GetRecordRequest = v1.GetRecordRequest
+type GetRecordReply = v1.GetRecordReply
 type UpdateRecordRequest = v1.UpdateRecordRequest
 type GetRecordDetailFormRequest = v1.GetRecordDetailFormRequest
 type GetRecordRollupsRequest = v1.GetRecordRollupsRequest

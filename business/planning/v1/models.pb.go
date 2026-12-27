@@ -3976,6 +3976,8 @@ type MyWorkTimeEntry struct {
 	Base          *WorkTimeEntryFields   `protobuf:"bytes,1,opt,name=base,proto3" json:"base,omitempty"`
 	ProjectName   *string                `protobuf:"bytes,2,opt,name=projectName,proto3,oneof" json:"projectName,omitempty"`
 	RecordTitle   *string                `protobuf:"bytes,3,opt,name=recordTitle,proto3,oneof" json:"recordTitle,omitempty"`
+	SpaceId       *string                `protobuf:"bytes,4,opt,name=spaceId,proto3,oneof" json:"spaceId,omitempty"`
+	DisplayCode   *string                `protobuf:"bytes,5,opt,name=displayCode,proto3,oneof" json:"displayCode,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4027,6 +4029,20 @@ func (x *MyWorkTimeEntry) GetProjectName() string {
 func (x *MyWorkTimeEntry) GetRecordTitle() string {
 	if x != nil && x.RecordTitle != nil {
 		return *x.RecordTitle
+	}
+	return ""
+}
+
+func (x *MyWorkTimeEntry) GetSpaceId() string {
+	if x != nil && x.SpaceId != nil {
+		return *x.SpaceId
+	}
+	return ""
+}
+
+func (x *MyWorkTimeEntry) GetDisplayCode() string {
+	if x != nil && x.DisplayCode != nil {
+		return *x.DisplayCode
 	}
 	return ""
 }
@@ -4224,14 +4240,14 @@ func (x *WorkTimeSummaryGroup) GetEntryCount() int64 {
 }
 
 type MemberWorkTime struct {
-	state         protoimpl.MessageState   `protogen:"open.v1"`
-	MemberId      *string                  `protobuf:"bytes,1,opt,name=memberId,proto3,oneof" json:"memberId,omitempty"`
-	DailyMinutes  *int64                   `protobuf:"varint,2,opt,name=dailyMinutes,proto3,oneof" json:"dailyMinutes,omitempty"`
-	Absences      []*MemberWorkTimeAbsence `protobuf:"bytes,3,rep,name=absences,proto3" json:"absences,omitempty"`
-	Revision      *int64                   `protobuf:"varint,4,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
-	UpdatedAt     *string                  `protobuf:"bytes,5,opt,name=updatedAt,proto3,oneof" json:"updatedAt,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state           protoimpl.MessageState    `protogen:"open.v1"`
+	MemberId        *string                   `protobuf:"bytes,1,opt,name=memberId,proto3,oneof" json:"memberId,omitempty"`
+	Absences        []*MemberWorkTimeAbsence  `protobuf:"bytes,3,rep,name=absences,proto3" json:"absences,omitempty"`
+	Revision        *int64                    `protobuf:"varint,4,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
+	UpdatedAt       *string                   `protobuf:"bytes,5,opt,name=updatedAt,proto3,oneof" json:"updatedAt,omitempty"`
+	WorkingWeekdays []*MemberWorkTime_Weekday `protobuf:"bytes,6,rep,name=workingWeekdays,proto3" json:"workingWeekdays,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *MemberWorkTime) Reset() {
@@ -4271,13 +4287,6 @@ func (x *MemberWorkTime) GetMemberId() string {
 	return ""
 }
 
-func (x *MemberWorkTime) GetDailyMinutes() int64 {
-	if x != nil && x.DailyMinutes != nil {
-		return *x.DailyMinutes
-	}
-	return 0
-}
-
 func (x *MemberWorkTime) GetAbsences() []*MemberWorkTimeAbsence {
 	if x != nil {
 		return x.Absences
@@ -4297,6 +4306,13 @@ func (x *MemberWorkTime) GetUpdatedAt() string {
 		return *x.UpdatedAt
 	}
 	return ""
+}
+
+func (x *MemberWorkTime) GetWorkingWeekdays() []*MemberWorkTime_Weekday {
+	if x != nil {
+		return x.WorkingWeekdays
+	}
+	return nil
 }
 
 type MemberWorkTimeAbsence struct {
@@ -5207,6 +5223,58 @@ func (x *CrossProjectPlanScheduleApplyResult_PlansItemValue_Fields2Value) GetCha
 	return 0
 }
 
+type MemberWorkTime_Weekday struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Weekday       *int64                 `protobuf:"varint,1,opt,name=weekday,proto3,oneof" json:"weekday,omitempty"`
+	Minutes       *int64                 `protobuf:"varint,2,opt,name=minutes,proto3,oneof" json:"minutes,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MemberWorkTime_Weekday) Reset() {
+	*x = MemberWorkTime_Weekday{}
+	mi := &file_business_planning_v1_models_proto_msgTypes[73]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MemberWorkTime_Weekday) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MemberWorkTime_Weekday) ProtoMessage() {}
+
+func (x *MemberWorkTime_Weekday) ProtoReflect() protoreflect.Message {
+	mi := &file_business_planning_v1_models_proto_msgTypes[73]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MemberWorkTime_Weekday.ProtoReflect.Descriptor instead.
+func (*MemberWorkTime_Weekday) Descriptor() ([]byte, []int) {
+	return file_business_planning_v1_models_proto_rawDescGZIP(), []int{55, 0}
+}
+
+func (x *MemberWorkTime_Weekday) GetWeekday() int64 {
+	if x != nil && x.Weekday != nil {
+		return *x.Weekday
+	}
+	return 0
+}
+
+func (x *MemberWorkTime_Weekday) GetMinutes() int64 {
+	if x != nil && x.Minutes != nil {
+		return *x.Minutes
+	}
+	return 0
+}
+
 var File_business_planning_v1_models_proto protoreflect.FileDescriptor
 
 const file_business_planning_v1_models_proto_rawDesc = "" +
@@ -5726,7 +5794,7 @@ const file_business_planning_v1_models_proto_rawDesc = "" +
 	"\x12_saturationPercentB\r\n" +
 	"\v_nextCursorB\x18\n" +
 	"\x16_totalAvailableMinutesB\x1d\n" +
-	"\x1b_availableSaturationPercent\"\xe5\b\n" +
+	"\x1b_availableSaturationPercent\"\xbc\b\n" +
 	"\rMyWorkTimeDay\x125\n" +
 	"\bworkDate\x18\x01 \x01(\tB\x14\xd2\xf3\x18\x10\b\x01b\fWorkTimeDateH\x00R\bworkDate\x88\x01\x01\x12%\n" +
 	"\aworking\x18\x02 \x01(\bB\x06\xd2\xf3\x18\x02\b\x02H\x01R\aworking\x88\x01\x01\x12Q\n" +
@@ -5735,8 +5803,8 @@ const file_business_planning_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"entryCount\x18\x05 \x01(\x03B&\xd2\xf3\x18\"\b\x05\"\x1e{\"format\":\"int64\",\"minimum\":0}H\x04R\n" +
 	"entryCount\x88\x01\x01\x12R\n" +
-	"\x11saturationPercent\x18\x06 \x01(\tB\x1f\xd2\xf3\x18\x1bb\x19WorkTimeSaturationPercentH\x05R\x11saturationPercent\x88\x01\x01\x12\xf8\x01\n" +
-	"\x10availableMinutes\x18\a \x01(\x03B\xc6\x01\xd2\xf3\x18\xc1\x01\x1a\x8f\x01Working time of this member on the day, after personal daily time and absences. The standard applies to a member without personal working time.\"-{\"format\":\"int64\",\"minimum\":0,\"maximum\":1440}H\x06R\x10availableMinutes\x88\x01\x01\x12\xe0\x01\n" +
+	"\x11saturationPercent\x18\x06 \x01(\tB\x1f\xd2\xf3\x18\x1bb\x19WorkTimeSaturationPercentH\x05R\x11saturationPercent\x88\x01\x01\x12\xcf\x01\n" +
+	"\x10availableMinutes\x18\a \x01(\x03B\x9d\x01\xd2\xf3\x18\x98\x01\x1agWorking minutes for this weekday after the organization calendar and the member's absences are applied.\"-{\"format\":\"int64\",\"minimum\":0,\"maximum\":1440}H\x06R\x10availableMinutes\x88\x01\x01\x12\xe0\x01\n" +
 	"\x1aavailableSaturationPercent\x18\b \x01(\tB\x9a\x01\xd2\xf3\x18\x95\x01\x1aoActual minutes against availableMinutes, in the format of saturationPercent. Omitted when no time is available.\"\"{\"pattern\":\"^[0-9]+(\\\\.[0-9]+)?$\"}H\aR\x1aavailableSaturationPercent\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\v\n" +
 	"\t_workDateB\n" +
 	"\n" +
@@ -5749,13 +5817,18 @@ const file_business_planning_v1_models_proto_rawDesc = "" +
 	"\x1b_availableSaturationPercent\"\xbd\x02\n" +
 	"\x19WorkTimeSaturationPercent\x12C\n" +
 	"\x05value\x18\x01 \x01(\tB(\xd2\xf3\x18$\"\"{\"pattern\":\"^[0-9]+(\\\\.[0-9]+)?$\"}H\x00R\x05value\x88\x01\x01:\xd0\x01\xca\xf3\x18\xcb\x01\b\x01\x10\x01\"\xc4\x01Actual minutes multiplied by 100 and divided by standard minutes. Finite decimals remain exact. Nonterminating decimals are rounded to 12 fractional digits. Omitted when standard minutes are zero.B\b\n" +
-	"\x06_value\"\x9e\x02\n" +
+	"\x06_value\"\xa8\x04\n" +
 	"\x0fMyWorkTimeEntry\x12B\n" +
 	"\x04base\x18\x01 \x01(\v2&.aster.planning.v1.WorkTimeEntryFieldsB\x06\xd2\xf3\x18\x020\x01R\x04base\x12-\n" +
 	"\vprojectName\x18\x02 \x01(\tB\x06\xd2\xf3\x18\x02\b\x01H\x00R\vprojectName\x88\x01\x01\x12-\n" +
-	"\vrecordTitle\x18\x03 \x01(\tB\x06\xd2\xf3\x18\x02\b\x02H\x01R\vrecordTitle\x88\x01\x01:I\xca\xf3\x18E\b\x01\x18\x01*?{\"unevaluatedProperties\":false,\"not\":{\"required\":[\"voidedAt\"]}}B\x0e\n" +
+	"\vrecordTitle\x18\x03 \x01(\tB\x06\xd2\xf3\x18\x02\b\x02H\x01R\vrecordTitle\x88\x01\x01\x12Y\n" +
+	"\aspaceId\x18\x04 \x01(\tB:\xd2\xf3\x186\b\x03\x1a.Space of the project containing the work item.b\x02IdH\x02R\aspaceId\x88\x01\x01\x12\x90\x01\n" +
+	"\vdisplayCode\x18\x05 \x01(\tBi\xd2\xf3\x18e\x1aPProject-local code, including on archived items. Omitted for an unnumbered item.b\x11RecordDisplayCodeH\x03R\vdisplayCode\x88\x01\x01:I\xca\xf3\x18E\b\x01\x18\x01*?{\"unevaluatedProperties\":false,\"not\":{\"required\":[\"voidedAt\"]}}B\x0e\n" +
 	"\f_projectNameB\x0e\n" +
-	"\f_recordTitle\"\xe4\n" +
+	"\f_recordTitleB\n" +
+	"\n" +
+	"\b_spaceIdB\x0e\n" +
+	"\f_displayCode\"\xe4\n" +
 	"\n" +
 	"\x0fWorkTimeSummary\x12-\n" +
 	"\tprojectId\x18\x01 \x01(\tB\n" +
@@ -5798,23 +5871,29 @@ const file_business_planning_v1_models_proto_rawDesc = "" +
 	"\t_memberIdB\v\n" +
 	"\t_workDateB\x0f\n" +
 	"\r_totalMinutesB\r\n" +
-	"\v_entryCount\"\xa6\x05\n" +
+	"\v_entryCount\"\xbd\b\n" +
 	"\x0eMemberWorkTime\x12+\n" +
 	"\bmemberId\x18\x01 \x01(\tB\n" +
-	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\bmemberId\x88\x01\x01\x12\xbe\x01\n" +
-	"\fdailyMinutes\x18\x02 \x01(\x03B\x94\x01\xd2\xf3\x18\x8f\x01\x1aoMinutes on each working day of the organization. Omitted when the member uses the standard of the organization.\"\x1c{\"minimum\":1,\"maximum\":1440}H\x01R\fdailyMinutes\x88\x01\x01\x12\xb3\x01\n" +
+	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\bmemberId\x88\x01\x01\x12\xb3\x01\n" +
 	"\babsences\x18\x03 \x03(\v2(.aster.planning.v1.MemberWorkTimeAbsenceBm\xd2\xf3\x18i\b\x02\x1aSPeriods with other working time, such as leave, in date order. They do not overlap.\"\x10{\"maxItems\":200}R\babsences\x12n\n" +
-	"\brevision\x18\x04 \x01(\x03BM\xd2\xf3\x18I\b\x03\x1a60 until the working time was saved for the first time.\"\r{\"minimum\":0}H\x02R\brevision\x88\x01\x01\x12?\n" +
-	"\tupdatedAt\x18\x05 \x01(\tB\x1c\xd2\xf3\x18\x18\"\x16{\"format\":\"date-time\"}H\x03R\tupdatedAt\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\v\n" +
-	"\t_memberIdB\x0f\n" +
-	"\r_dailyMinutesB\v\n" +
+	"\brevision\x18\x04 \x01(\x03BM\xd2\xf3\x18I\b\x03\x1a60 until the working time was saved for the first time.\"\r{\"minimum\":0}H\x01R\brevision\x88\x01\x01\x12?\n" +
+	"\tupdatedAt\x18\x05 \x01(\tB\x1c\xd2\xf3\x18\x18\"\x16{\"format\":\"date-time\"}H\x02R\tupdatedAt\x88\x01\x01\x12\xd8\x02\n" +
+	"\x0fworkingWeekdays\x18\x06 \x03(\v2).aster.planning.v1.MemberWorkTime.WeekdayB\x82\x02\xd2\xf3\x18\xfd\x01\b\x04\x1a\xd5\x01Each weekday occurs once at most. An empty list uses the organization calendar. With a nonempty list, unlisted weekdays have zero minutes. Organization days off always have zero minutes. Returned in weekday order.\"!{\"maxItems\":7,\"uniqueItems\":true}R\x0fworkingWeekdays\x1a\xf7\x01\n" +
+	"\aWeekday\x12i\n" +
+	"\aweekday\x18\x01 \x01(\x03BJ\xd2\xf3\x18F\b\x01\x1a'ISO weekday, Monday 1 through Sunday 7.\"\x19{\"minimum\":1,\"maximum\":7}H\x00R\aweekday\x88\x01\x01\x12C\n" +
+	"\aminutes\x18\x02 \x01(\x03B$\xd2\xf3\x18 \b\x02\"\x1c{\"minimum\":1,\"maximum\":1440}H\x01R\aminutes\x88\x01\x01:$\xca\xf3\x18 *\x1e{\"additionalProperties\":false}B\n" +
+	"\n" +
+	"\b_weekdayB\n" +
+	"\n" +
+	"\b_minutes:\x06\xca\xf3\x18\x02\b\x01B\v\n" +
+	"\t_memberIdB\v\n" +
 	"\t_revisionB\f\n" +
 	"\n" +
-	"_updatedAt\"\xa9\x03\n" +
+	"_updatedAtJ\x04\b\x02\x10\x03R\fdailyMinutes\"\xa2\x03\n" +
 	"\x15MemberWorkTimeAbsence\x12<\n" +
 	"\tstartDate\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15\b\x01\"\x11{\"format\":\"date\"}H\x00R\tstartDate\x88\x01\x01\x12d\n" +
-	"\aendDate\x18\x02 \x01(\tBE\xd2\xf3\x18A\b\x02\x1a*Inclusive, at most 366 days in one period.\"\x11{\"format\":\"date\"}H\x01R\aendDate\x88\x01\x01\x12\xbd\x01\n" +
-	"\aminutes\x18\x03 \x01(\x03B\x9d\x01\xd2\xf3\x18\x98\x01\b\x03\x1avMinutes that remain on each working day of the period, 0 for a whole day off. Never more than the daily minutes count.\"\x1c{\"minimum\":0,\"maximum\":1440}H\x02R\aminutes\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\f\n" +
+	"\aendDate\x18\x02 \x01(\tBE\xd2\xf3\x18A\b\x02\x1a*Inclusive, at most 366 days in one period.\"\x11{\"format\":\"date\"}H\x01R\aendDate\x88\x01\x01\x12\xb6\x01\n" +
+	"\aminutes\x18\x03 \x01(\x03B\x96\x01\xd2\xf3\x18\x91\x01\b\x03\x1aoMinutes available on each date in this period, capped at that day's working minutes. Zero means a full day off.\"\x1c{\"minimum\":0,\"maximum\":1440}H\x02R\aminutes\x88\x01\x01:\x06\xca\xf3\x18\x02\b\x01B\f\n" +
 	"\n" +
 	"_startDateB\n" +
 	"\n" +
@@ -5835,7 +5914,7 @@ func file_business_planning_v1_models_proto_rawDescGZIP() []byte {
 }
 
 var file_business_planning_v1_models_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_business_planning_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 73)
+var file_business_planning_v1_models_proto_msgTypes = make([]protoimpl.MessageInfo, 74)
 var file_business_planning_v1_models_proto_goTypes = []any{
 	(PlanningTeamVisibility_ValueKind)(0),                                           // 0: aster.planning.v1.PlanningTeamVisibility.ValueKind
 	(RecordPlanScheduleOptions_DirectionKind)(0),                                    // 1: aster.planning.v1.RecordPlanScheduleOptions.DirectionKind
@@ -5914,23 +5993,24 @@ var file_business_planning_v1_models_proto_goTypes = []any{
 	(*CrossProjectPlanScheduleItem_Fields2Value)(nil),                               // 74: aster.planning.v1.CrossProjectPlanScheduleItem.Fields2Value
 	(*CrossProjectPlanScheduleApplyResult_PlansItemValue)(nil),                      // 75: aster.planning.v1.CrossProjectPlanScheduleApplyResult.PlansItemValue
 	(*CrossProjectPlanScheduleApplyResult_PlansItemValue_Fields2Value)(nil),         // 76: aster.planning.v1.CrossProjectPlanScheduleApplyResult.PlansItemValue.Fields2Value
-	(*v11.Id)(nil),                                     // 77: aster.common.v1.Id
-	(*v11.PlanningTeamUUID)(nil),                       // 78: aster.common.v1.PlanningTeamUUID
-	(*v1.RecordPlanNodeSchedule)(nil),                  // 79: aster.planning.v1.RecordPlanNodeSchedule
-	(*v1.RecordPlanMilestone)(nil),                     // 80: aster.planning.v1.RecordPlanMilestone
-	(*v11.NodeScheduleMode)(nil),                       // 81: aster.common.v1.NodeScheduleMode
-	(*v11.PlanActivityId)(nil),                         // 82: aster.common.v1.PlanActivityId
-	(*v1.RecordPlanPlannedDurationChange)(nil),         // 83: aster.planning.v1.RecordPlanPlannedDurationChange
-	(*v11.WorkItemId)(nil),                             // 84: aster.common.v1.WorkItemId
-	(*v1.RecordPlanBaselineSummary)(nil),               // 85: aster.planning.v1.RecordPlanBaselineSummary
-	(*v12.ProjectCrossProjectDateRuleBindingList)(nil), // 86: aster.common.v1.ProjectCrossProjectDateRuleBindingList
-	(*v12.ProjectCrossProjectDateRuleSlot)(nil),        // 87: aster.common.v1.ProjectCrossProjectDateRuleSlot
-	(*v1.CrossProjectPlanReference)(nil),               // 88: aster.planning.v1.CrossProjectPlanReference
-	(*v1.CrossProjectPlanEndpoint)(nil),                // 89: aster.planning.v1.CrossProjectPlanEndpoint
-	(*v1.RecordPlanScheduleItem)(nil),                  // 90: aster.planning.v1.RecordPlanScheduleItem
-	(structpb.NullValue)(0),                            // 91: google.protobuf.NullValue
-	(*v11.Schedule)(nil),                               // 92: aster.common.v1.Schedule
-	(*v1.RecordPlanDateRule)(nil),                      // 93: aster.planning.v1.RecordPlanDateRule
+	(*MemberWorkTime_Weekday)(nil),                                                  // 77: aster.planning.v1.MemberWorkTime.Weekday
+	(*v11.Id)(nil),                                                                  // 78: aster.common.v1.Id
+	(*v11.PlanningTeamUUID)(nil),                                                    // 79: aster.common.v1.PlanningTeamUUID
+	(*v1.RecordPlanNodeSchedule)(nil),                                               // 80: aster.planning.v1.RecordPlanNodeSchedule
+	(*v1.RecordPlanMilestone)(nil),                                                  // 81: aster.planning.v1.RecordPlanMilestone
+	(*v11.NodeScheduleMode)(nil),                                                    // 82: aster.common.v1.NodeScheduleMode
+	(*v11.PlanActivityId)(nil),                                                      // 83: aster.common.v1.PlanActivityId
+	(*v1.RecordPlanPlannedDurationChange)(nil),                                      // 84: aster.planning.v1.RecordPlanPlannedDurationChange
+	(*v11.WorkItemId)(nil),                                                          // 85: aster.common.v1.WorkItemId
+	(*v1.RecordPlanBaselineSummary)(nil),                                            // 86: aster.planning.v1.RecordPlanBaselineSummary
+	(*v12.ProjectCrossProjectDateRuleBindingList)(nil),                              // 87: aster.common.v1.ProjectCrossProjectDateRuleBindingList
+	(*v12.ProjectCrossProjectDateRuleSlot)(nil),                                     // 88: aster.common.v1.ProjectCrossProjectDateRuleSlot
+	(*v1.CrossProjectPlanReference)(nil),                                            // 89: aster.planning.v1.CrossProjectPlanReference
+	(*v1.CrossProjectPlanEndpoint)(nil),                                             // 90: aster.planning.v1.CrossProjectPlanEndpoint
+	(*v1.RecordPlanScheduleItem)(nil),                                               // 91: aster.planning.v1.RecordPlanScheduleItem
+	(structpb.NullValue)(0),                                                         // 92: google.protobuf.NullValue
+	(*v11.Schedule)(nil),                                                            // 93: aster.common.v1.Schedule
+	(*v1.RecordPlanDateRule)(nil),                                                   // 94: aster.planning.v1.RecordPlanDateRule
 }
 var file_business_planning_v1_models_proto_depIdxs = []int32{
 	8,  // 0: aster.planning.v1.HolidayCalendar.days:type_name -> aster.planning.v1.HolidayCalendarDay
@@ -5941,42 +6021,42 @@ var file_business_planning_v1_models_proto_depIdxs = []int32{
 	14, // 5: aster.planning.v1.PlanningTeam.planningTeamSummary:type_name -> aster.planning.v1.PlanningTeamSummary
 	61, // 6: aster.planning.v1.PlanningTeam.fields2:type_name -> aster.planning.v1.PlanningTeam.Fields2Value
 	13, // 7: aster.planning.v1.PlanningTeamInput.visibility:type_name -> aster.planning.v1.PlanningTeamVisibility
-	77, // 8: aster.planning.v1.PlanningTeamInput.spaceIds:type_name -> aster.common.v1.Id
-	77, // 9: aster.planning.v1.PlanningTeamInput.memberIds:type_name -> aster.common.v1.Id
-	78, // 10: aster.planning.v1.PlanningTeamInput.departmentIds:type_name -> aster.common.v1.PlanningTeamUUID
+	78, // 8: aster.planning.v1.PlanningTeamInput.spaceIds:type_name -> aster.common.v1.Id
+	78, // 9: aster.planning.v1.PlanningTeamInput.memberIds:type_name -> aster.common.v1.Id
+	79, // 10: aster.planning.v1.PlanningTeamInput.departmentIds:type_name -> aster.common.v1.PlanningTeamUUID
 	12, // 11: aster.planning.v1.TenantWorkCalendar.base:type_name -> aster.planning.v1.TenantWorkCalendarSettings
 	12, // 12: aster.planning.v1.TenantWorkCalendarInput.base:type_name -> aster.planning.v1.TenantWorkCalendarSettings
-	79, // 13: aster.planning.v1.RecordPlanSettings.nodeSchedules:type_name -> aster.planning.v1.RecordPlanNodeSchedule
-	80, // 14: aster.planning.v1.RecordPlanSettings.milestones:type_name -> aster.planning.v1.RecordPlanMilestone
-	79, // 15: aster.planning.v1.UpdateRecordPlanInput.nodeSchedules:type_name -> aster.planning.v1.RecordPlanNodeSchedule
-	80, // 16: aster.planning.v1.UpdateRecordPlanInput.milestones:type_name -> aster.planning.v1.RecordPlanMilestone
-	81, // 17: aster.planning.v1.UpdateRecordNodePersonalPlanInput.mode:type_name -> aster.common.v1.NodeScheduleMode
+	80, // 13: aster.planning.v1.RecordPlanSettings.nodeSchedules:type_name -> aster.planning.v1.RecordPlanNodeSchedule
+	81, // 14: aster.planning.v1.RecordPlanSettings.milestones:type_name -> aster.planning.v1.RecordPlanMilestone
+	80, // 15: aster.planning.v1.UpdateRecordPlanInput.nodeSchedules:type_name -> aster.planning.v1.RecordPlanNodeSchedule
+	81, // 16: aster.planning.v1.UpdateRecordPlanInput.milestones:type_name -> aster.planning.v1.RecordPlanMilestone
+	82, // 17: aster.planning.v1.UpdateRecordNodePersonalPlanInput.mode:type_name -> aster.common.v1.NodeScheduleMode
 	62, // 18: aster.planning.v1.UpdateRecordNodePersonalPlanInput.schedule:type_name -> aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue
 	1,  // 19: aster.planning.v1.RecordPlanScheduleOptions.direction:type_name -> aster.planning.v1.RecordPlanScheduleOptions.DirectionKind
 	64, // 20: aster.planning.v1.RecordPlanScheduleOptions.durations:type_name -> aster.planning.v1.RecordPlanScheduleOptions.DurationsItemValue
-	82, // 21: aster.planning.v1.RecordPlanScheduleOptions.fixedRowIds:type_name -> aster.common.v1.PlanActivityId
+	83, // 21: aster.planning.v1.RecordPlanScheduleOptions.fixedRowIds:type_name -> aster.common.v1.PlanActivityId
 	25, // 22: aster.planning.v1.RecordPlanScheduleOptions.change:type_name -> aster.planning.v1.RecordPlanScheduleChange
-	83, // 23: aster.planning.v1.RecordPlanScheduleChange.plannedDuration:type_name -> aster.planning.v1.RecordPlanPlannedDurationChange
-	82, // 24: aster.planning.v1.RecordPlanScheduleChange.keepRowIds:type_name -> aster.common.v1.PlanActivityId
+	84, // 23: aster.planning.v1.RecordPlanScheduleChange.plannedDuration:type_name -> aster.planning.v1.RecordPlanPlannedDurationChange
+	83, // 24: aster.planning.v1.RecordPlanScheduleChange.keepRowIds:type_name -> aster.common.v1.PlanActivityId
 	26, // 25: aster.planning.v1.RecordPlanScheduleChange.schedule:type_name -> aster.planning.v1.RecordPlanScheduleExactSchedule
-	84, // 26: aster.planning.v1.BatchCreateRecordPlanBaselinesInput.recordIds:type_name -> aster.common.v1.WorkItemId
-	85, // 27: aster.planning.v1.BatchCreateRecordPlanBaselineItem.baseline:type_name -> aster.planning.v1.RecordPlanBaselineSummary
+	85, // 26: aster.planning.v1.BatchCreateRecordPlanBaselinesInput.recordIds:type_name -> aster.common.v1.WorkItemId
+	86, // 27: aster.planning.v1.BatchCreateRecordPlanBaselineItem.baseline:type_name -> aster.planning.v1.RecordPlanBaselineSummary
 	29, // 28: aster.planning.v1.BatchCreateRecordPlanBaselinesResult.items:type_name -> aster.planning.v1.BatchCreateRecordPlanBaselineItem
 	24, // 29: aster.planning.v1.RecordPlanScheduleInput.recordPlanScheduleOptions:type_name -> aster.planning.v1.RecordPlanScheduleOptions
 	24, // 30: aster.planning.v1.ApplyRecordPlanScheduleInput.recordPlanScheduleOptions:type_name -> aster.planning.v1.RecordPlanScheduleOptions
 	65, // 31: aster.planning.v1.ApplyRecordPlanScheduleInput.fields2:type_name -> aster.planning.v1.ApplyRecordPlanScheduleInput.Fields2Value
 	66, // 32: aster.planning.v1.UpdateRecordPlanDateRulesInput.rules:type_name -> aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue
-	86, // 33: aster.planning.v1.ProjectCrossProjectDateRuleBindings.bindings:type_name -> aster.common.v1.ProjectCrossProjectDateRuleBindingList
-	87, // 34: aster.planning.v1.ProjectCrossProjectDateRuleBindings.slots:type_name -> aster.common.v1.ProjectCrossProjectDateRuleSlot
-	87, // 35: aster.planning.v1.ProjectCrossProjectDateRuleBindings.unavailable:type_name -> aster.common.v1.ProjectCrossProjectDateRuleSlot
-	86, // 36: aster.planning.v1.ReplaceProjectCrossProjectDateRuleBindingsInput.bindings:type_name -> aster.common.v1.ProjectCrossProjectDateRuleBindingList
-	88, // 37: aster.planning.v1.CrossProjectPlanScheduleOptions.plans:type_name -> aster.planning.v1.CrossProjectPlanReference
+	87, // 33: aster.planning.v1.ProjectCrossProjectDateRuleBindings.bindings:type_name -> aster.common.v1.ProjectCrossProjectDateRuleBindingList
+	88, // 34: aster.planning.v1.ProjectCrossProjectDateRuleBindings.slots:type_name -> aster.common.v1.ProjectCrossProjectDateRuleSlot
+	88, // 35: aster.planning.v1.ProjectCrossProjectDateRuleBindings.unavailable:type_name -> aster.common.v1.ProjectCrossProjectDateRuleSlot
+	87, // 36: aster.planning.v1.ReplaceProjectCrossProjectDateRuleBindingsInput.bindings:type_name -> aster.common.v1.ProjectCrossProjectDateRuleBindingList
+	89, // 37: aster.planning.v1.CrossProjectPlanScheduleOptions.plans:type_name -> aster.planning.v1.CrossProjectPlanReference
 	2,  // 38: aster.planning.v1.CrossProjectPlanScheduleOptions.direction:type_name -> aster.planning.v1.CrossProjectPlanScheduleOptions.DirectionKind
-	89, // 39: aster.planning.v1.CrossProjectPlanScheduleOptions.fixed:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
+	90, // 39: aster.planning.v1.CrossProjectPlanScheduleOptions.fixed:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
 	37, // 40: aster.planning.v1.CrossProjectPlanScheduleOptions.durations:type_name -> aster.planning.v1.CrossProjectPlanScheduleDuration
 	39, // 41: aster.planning.v1.CrossProjectPlanScheduleOptions.change:type_name -> aster.planning.v1.CrossProjectPlanScheduleChange
-	83, // 42: aster.planning.v1.CrossProjectPlanScheduleChange.plannedDuration:type_name -> aster.planning.v1.RecordPlanPlannedDurationChange
-	89, // 43: aster.planning.v1.CrossProjectPlanScheduleChange.keep:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
+	84, // 42: aster.planning.v1.CrossProjectPlanScheduleChange.plannedDuration:type_name -> aster.planning.v1.RecordPlanPlannedDurationChange
+	90, // 43: aster.planning.v1.CrossProjectPlanScheduleChange.keep:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
 	26, // 44: aster.planning.v1.CrossProjectPlanScheduleChange.schedule:type_name -> aster.planning.v1.RecordPlanScheduleExactSchedule
 	38, // 45: aster.planning.v1.CrossProjectPlanScheduleInput.crossProjectPlanScheduleOptions:type_name -> aster.planning.v1.CrossProjectPlanScheduleOptions
 	38, // 46: aster.planning.v1.ApplyCrossProjectPlanScheduleInput.crossProjectPlanScheduleOptions:type_name -> aster.planning.v1.CrossProjectPlanScheduleOptions
@@ -5984,7 +6064,7 @@ var file_business_planning_v1_models_proto_depIdxs = []int32{
 	3,  // 48: aster.planning.v1.RecordPlanScheduleScope.mode:type_name -> aster.planning.v1.RecordPlanScheduleScope.ModeKind
 	69, // 49: aster.planning.v1.RecordPlanScheduleScope.plans:type_name -> aster.planning.v1.RecordPlanScheduleScope.PlansItemValue
 	72, // 50: aster.planning.v1.CrossProjectPlanSchedulePreview.plans:type_name -> aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue
-	90, // 51: aster.planning.v1.CrossProjectPlanScheduleItem.recordPlanScheduleItem:type_name -> aster.planning.v1.RecordPlanScheduleItem
+	91, // 51: aster.planning.v1.CrossProjectPlanScheduleItem.recordPlanScheduleItem:type_name -> aster.planning.v1.RecordPlanScheduleItem
 	74, // 52: aster.planning.v1.CrossProjectPlanScheduleItem.fields2:type_name -> aster.planning.v1.CrossProjectPlanScheduleItem.Fields2Value
 	75, // 53: aster.planning.v1.CrossProjectPlanScheduleApplyResult.plans:type_name -> aster.planning.v1.CrossProjectPlanScheduleApplyResult.PlansItemValue
 	51, // 54: aster.planning.v1.WorkTimeEntry.base:type_name -> aster.planning.v1.WorkTimeEntryFields
@@ -5994,29 +6074,30 @@ var file_business_planning_v1_models_proto_depIdxs = []int32{
 	51, // 58: aster.planning.v1.MyWorkTimeEntry.base:type_name -> aster.planning.v1.WorkTimeEntryFields
 	58, // 59: aster.planning.v1.WorkTimeSummary.groups:type_name -> aster.planning.v1.WorkTimeSummaryGroup
 	60, // 60: aster.planning.v1.MemberWorkTime.absences:type_name -> aster.planning.v1.MemberWorkTimeAbsence
-	77, // 61: aster.planning.v1.PlanningTeam.Fields2Value.memberIds:type_name -> aster.common.v1.Id
-	78, // 62: aster.planning.v1.PlanningTeam.Fields2Value.departmentIds:type_name -> aster.common.v1.PlanningTeamUUID
-	77, // 63: aster.planning.v1.PlanningTeam.Fields2Value.spaceIds:type_name -> aster.common.v1.Id
-	63, // 64: aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue.case1:type_name -> aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue.Case1Value
-	91, // 65: aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue.null:type_name -> google.protobuf.NullValue
-	92, // 66: aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue.Case1Value.schedule:type_name -> aster.common.v1.Schedule
-	91, // 67: aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue.null:type_name -> google.protobuf.NullValue
-	67, // 68: aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue.array:type_name -> aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue.ArrayValue
-	93, // 69: aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue.ArrayValue.value:type_name -> aster.planning.v1.RecordPlanDateRule
-	42, // 70: aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.crossProjectPlanSchedulePlanVersion:type_name -> aster.planning.v1.CrossProjectPlanSchedulePlanVersion
-	70, // 71: aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.fields2:type_name -> aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.Fields2Value
-	71, // 72: aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.Fields2Value.activities:type_name -> aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.Fields2Value.ActivitiesItemValue
-	42, // 73: aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue.crossProjectPlanSchedulePlanVersion:type_name -> aster.planning.v1.CrossProjectPlanSchedulePlanVersion
-	73, // 74: aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue.fields2:type_name -> aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue.Fields2Value
-	45, // 75: aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue.Fields2Value.items:type_name -> aster.planning.v1.CrossProjectPlanScheduleItem
-	89, // 76: aster.planning.v1.CrossProjectPlanScheduleItem.Fields2Value.relatedActivities:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
-	42, // 77: aster.planning.v1.CrossProjectPlanScheduleApplyResult.PlansItemValue.crossProjectPlanSchedulePlanVersion:type_name -> aster.planning.v1.CrossProjectPlanSchedulePlanVersion
-	76, // 78: aster.planning.v1.CrossProjectPlanScheduleApplyResult.PlansItemValue.fields2:type_name -> aster.planning.v1.CrossProjectPlanScheduleApplyResult.PlansItemValue.Fields2Value
-	79, // [79:79] is the sub-list for method output_type
-	79, // [79:79] is the sub-list for method input_type
-	79, // [79:79] is the sub-list for extension type_name
-	79, // [79:79] is the sub-list for extension extendee
-	0,  // [0:79] is the sub-list for field type_name
+	77, // 61: aster.planning.v1.MemberWorkTime.workingWeekdays:type_name -> aster.planning.v1.MemberWorkTime.Weekday
+	78, // 62: aster.planning.v1.PlanningTeam.Fields2Value.memberIds:type_name -> aster.common.v1.Id
+	79, // 63: aster.planning.v1.PlanningTeam.Fields2Value.departmentIds:type_name -> aster.common.v1.PlanningTeamUUID
+	78, // 64: aster.planning.v1.PlanningTeam.Fields2Value.spaceIds:type_name -> aster.common.v1.Id
+	63, // 65: aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue.case1:type_name -> aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue.Case1Value
+	92, // 66: aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue.null:type_name -> google.protobuf.NullValue
+	93, // 67: aster.planning.v1.UpdateRecordNodePersonalPlanInput.ScheduleValue.Case1Value.schedule:type_name -> aster.common.v1.Schedule
+	92, // 68: aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue.null:type_name -> google.protobuf.NullValue
+	67, // 69: aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue.array:type_name -> aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue.ArrayValue
+	94, // 70: aster.planning.v1.UpdateRecordPlanDateRulesInput.RulesValue.ArrayValue.value:type_name -> aster.planning.v1.RecordPlanDateRule
+	42, // 71: aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.crossProjectPlanSchedulePlanVersion:type_name -> aster.planning.v1.CrossProjectPlanSchedulePlanVersion
+	70, // 72: aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.fields2:type_name -> aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.Fields2Value
+	71, // 73: aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.Fields2Value.activities:type_name -> aster.planning.v1.RecordPlanScheduleScope.PlansItemValue.Fields2Value.ActivitiesItemValue
+	42, // 74: aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue.crossProjectPlanSchedulePlanVersion:type_name -> aster.planning.v1.CrossProjectPlanSchedulePlanVersion
+	73, // 75: aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue.fields2:type_name -> aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue.Fields2Value
+	45, // 76: aster.planning.v1.CrossProjectPlanSchedulePreview.PlansItemValue.Fields2Value.items:type_name -> aster.planning.v1.CrossProjectPlanScheduleItem
+	90, // 77: aster.planning.v1.CrossProjectPlanScheduleItem.Fields2Value.relatedActivities:type_name -> aster.planning.v1.CrossProjectPlanEndpoint
+	42, // 78: aster.planning.v1.CrossProjectPlanScheduleApplyResult.PlansItemValue.crossProjectPlanSchedulePlanVersion:type_name -> aster.planning.v1.CrossProjectPlanSchedulePlanVersion
+	76, // 79: aster.planning.v1.CrossProjectPlanScheduleApplyResult.PlansItemValue.fields2:type_name -> aster.planning.v1.CrossProjectPlanScheduleApplyResult.PlansItemValue.Fields2Value
+	80, // [80:80] is the sub-list for method output_type
+	80, // [80:80] is the sub-list for method input_type
+	80, // [80:80] is the sub-list for extension type_name
+	80, // [80:80] is the sub-list for extension extendee
+	0,  // [0:80] is the sub-list for field type_name
 }
 
 func init() { file_business_planning_v1_models_proto_init() }
@@ -6086,13 +6167,14 @@ func file_business_planning_v1_models_proto_init() {
 	file_business_planning_v1_models_proto_msgTypes[66].OneofWrappers = []any{}
 	file_business_planning_v1_models_proto_msgTypes[67].OneofWrappers = []any{}
 	file_business_planning_v1_models_proto_msgTypes[72].OneofWrappers = []any{}
+	file_business_planning_v1_models_proto_msgTypes[73].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_business_planning_v1_models_proto_rawDesc), len(file_business_planning_v1_models_proto_rawDesc)),
 			NumEnums:      4,
-			NumMessages:   73,
+			NumMessages:   74,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

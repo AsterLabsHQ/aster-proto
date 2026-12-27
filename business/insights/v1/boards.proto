@@ -56,6 +56,10 @@ service BusinessBoardsAPI {
     option (google.api.http) = { post: "/open/v1/metric-boards/{boardId}/charts" body: "body" };
     option (aster.common.v1.operation) = { id: "createMetricBoardChart" status: 201 };
   }
+  rpc PreviewMetricBoardChart(CreateMetricBoardChartRequest) returns (MetricBoardChartResult) {
+    option (google.api.http) = { post: "/open/v1/metric-boards/{boardId}/charts:preview" body: "body" };
+    option (aster.common.v1.operation) = { id: "previewMetricBoardChart" status: 200 };
+  }
   rpc ListMetricBoardChartRecycleBin(ListMetricBoardChartRecycleBinRequest) returns (MetricChartRecycleBinPage) {
     option (google.api.http) = { get: "/open/v1/metric-boards/{boardId}/charts/recycle-bin" };
     option (aster.common.v1.operation) = { id: "listMetricBoardChartRecycleBin" status: 200 };

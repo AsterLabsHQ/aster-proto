@@ -695,7 +695,7 @@
       }
     ],
     "summary": "Calculate the current chart on a metric board",
-    "description": "Board filters, source conditions and the saved chart query are applied together. Send no body or an empty JSON object.\nApplications require work_items:read and a current project grant. Only project-wide project boards can be read by applications. Applications must also hold a current grant to every source project. Member-only sources or calculations are unavailable to applications.\nAvailable results only include data the caller can read. Member live charts using a panorama apply its readable sources and applicable defaults. Application and snapshot charts use the configuration fixed when the chart was saved.\nA snapshot-mode chart returns its latest capture and a snapshot summary when the capture matches the current configuration and remains available. Otherwise it returns HTTP 409 with metric_chart_snapshot_missing or metric_chart_snapshot_unavailable.\n",
+    "description": "Board filters, source conditions and the saved chart query are applied together. Send no body or an empty JSON object.\nApplications require work_items:read and a current project grant. Only project-wide project boards can be read by applications. Applications must also hold a current grant to every source project. Member-only sources or calculations are unavailable to applications.\nAvailable results only include data the caller can read. Member live charts using a panorama apply its readable sources and applicable defaults. Application and snapshot charts use the configuration fixed when the chart was saved.\nA snapshot-mode chart returns its latest capture and a snapshot summary when the capture matches the current configuration and remains available. Otherwise it returns HTTP 409 with metric_chart_snapshot_missing or metric_chart_snapshot_unavailable.\nEach work item counts once per distinct combination of dimension values. Missing or empty values use null. An item in multiple buckets can make their counts and sums exceed the ungrouped total.\n",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -744,7 +744,7 @@
       }
     ],
     "summary": "Read contributors to one metric board chart bucket",
-    "description": "Reapplies the board, source, saved query, selected measure and current caller permissions.\nApplications require work_items:read and a current project grant. Only project-wide project boards can be read by applications. Applications must also hold a current grant to every source project. Member-only sources or calculations are unavailable to applications.\nSend the boardRevision, chartRevision and sourceRevision from the aggregate on the first request and again when continuing with nextCursor.\nA change to the effective data source can return HTTP 409 with code stale_metric_board_source on the first page or any continuation. Run the chart query again to obtain a current sourceRevision.\nSnapshot-mode charts return HTTP 409 with code metric_chart_snapshot_drilldown_unsupported.\n",
+    "description": "Reapplies the board, source, saved query, selected measure and current caller permissions.\nApplications require work_items:read and a current project grant. Only project-wide project boards can be read by applications. Applications must also hold a current grant to every source project. Member-only sources or calculations are unavailable to applications.\nSend the boardRevision, chartRevision and sourceRevision from the aggregate on the first request and again when continuing with nextCursor.\nA change to the effective data source can return HTTP 409 with code stale_metric_board_source on the first page or any continuation. Run the chart query again to obtain a current sourceRevision.\nSnapshot-mode charts return HTTP 409 with code metric_chart_snapshot_drilldown_unsupported.\nCopy the exact bucket keys, including null for an empty dimension. Match each nonempty member, assignee, option or tag key by membership. Return a matching work item once, even when it occurs in other buckets.\n",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -780,6 +780,123 @@
     },
     "success": {
       "description": "The authorized work items or metric objects that contribute to the selected bucket."
+    }
+  },
+  "previewMetricBoardChart": {
+    "tags": [
+      "Views"
+    ],
+    "summary": "Preview a chart on a metric board",
+    "description": "Use the create definition without revision or rebindFields. Only members with the same access as creation may preview. Browser sessions require the CSRF header. The body limit is 256 KiB (413 body_too_large).\nRequire edit access to the board and read access to every proposed source. An inaccessible board returns 404 metric_board_not_found and a reader without edit access gets 403 metric_board_edit_forbidden. Apply the board filters, source scope, current source permissions and proposed query together as in queryMetricBoardChart. Sources of a space board must be in that space. An unavailable source returns 409 metric_chart_unavailable. Layout is limited to 8 KiB (400 invalid_metric_chart_layout). The sourceRevision is scoped to the caller, board, proposed definition and readable sources.\nValidate the definition, display and field bindings as for creation. Compute buckets, display ordering and any pivot with current caller permissions in one read-only snapshot. Even for updateMode snapshot, evaluate now without reading or creating a capture. No chart, revision, event or job is created. Repeating the request reads current data. Preview results omit chartRevision and snapshot and cannot be used for saved-chart drilldown.\nMalformed input returns 400 invalid_json. Invalid queries or displays return 400 invalid_panorama_metric_query or invalid_metric_chart_display. The limits are four dimensions, eight measures and 200 buckets (400 panorama_metric_bucket_limit). Each key or measure value is limited to 4096 bytes (400 panorama_metric_key_limit or panorama_metric_value_limit).",
+    "security": [
+      {
+        "bearerAuth": []
+      },
+      {
+        "memberSessionCookie": []
+      }
+    ],
+    "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
+      "415": {
+        "$ref": "#/components/responses/Error"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "Current aggregate result with the same bucket and pivot shapes as queryMetricBoardChart.",
+      "headers": {
+        "Cache-Control": {
+          "schema": {
+            "type": "string",
+            "const": "no-store"
+          }
+        }
+      },
+      "content": {
+        "application/json": {
+          "example": {
+            "boardRevision": 3,
+            "sourceRevision": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "buckets": [
+              {
+                "keys": [
+                  "in_progress",
+                  "High"
+                ],
+                "rowCount": 3,
+                "values": {
+                  "items": "3"
+                }
+              },
+              {
+                "keys": [
+                  "todo",
+                  null
+                ],
+                "rowCount": 1,
+                "values": {
+                  "items": "1"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "example": {
+            "name": "Requirements by category and priority",
+            "source": {
+              "kind": "project",
+              "projectId": "release"
+            },
+            "query": {
+              "dimensions": [
+                {
+                  "kind": "property",
+                  "property": "statusCategory"
+                },
+                {
+                  "kind": "column",
+                  "columnId": "requirement_priority"
+                }
+              ],
+              "measures": [
+                {
+                  "id": "items",
+                  "operation": "count"
+                }
+              ]
+            },
+            "display": {
+              "type": "bar"
+            },
+            "updateMode": "live"
+          }
+        }
+      }
     }
   }
 }

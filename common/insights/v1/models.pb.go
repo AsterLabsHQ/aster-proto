@@ -5862,9 +5862,9 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\x1fcommon/insights/v1/models.proto\x12\x11aster.insights.v1\x1a\x1cgoogle/protobuf/struct.proto\x1a\x16common/v1/models.proto\x1a\x17common/v1/options.proto\"\x90\x02\n" +
 	"\x14PanoramaReadRevision\x12=\n" +
 	"\x05value\x18\x01 \x01(\tB\"\xd2\xf3\x18\x1e\"\x1c{\"pattern\":\"^[0-9a-f]{64}$\"}H\x00R\x05value\x88\x01\x01:\xae\x01\xca\xf3\x18\xa9\x01\b\x01\x10\x01\"\xa2\x01Opaque revision of the effective settings and authorized sources for this read. It is stable across pages of the same query and cannot be used to update settings.B\b\n" +
-	"\x06_value\"\xa1\x02\n" +
+	"\x06_value\"\xc7\x02\n" +
 	"\x1eMetricBoardChartSourceRevision\x12r\n" +
-	"\x05value\x18\x01 \x01(\tBW\xd2\xf3\x18S\"Q{\"minLength\":43,\"maxLength\":43,\"pattern\":\"^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$\"}H\x00R\x05value\x88\x01\x01:\x80\x01\xca\xf3\x18|\b\x01\x10\x01\"vOpaque data source revision from the chart query. Pass it back unchanged with every drilldown request for that result.B\b\n" +
+	"\x05value\x18\x01 \x01(\tBW\xd2\xf3\x18S\"Q{\"minLength\":43,\"maxLength\":43,\"pattern\":\"^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$\"}H\x00R\x05value\x88\x01\x01:\xa6\x01\xca\xf3\x18\xa1\x01\b\x01\x10\x01\"\x9a\x01Opaque revision of the caller's source and chart definition. Only a saved chart result can be used for drilldown. Pass its source revision back unchanged.B\b\n" +
 	"\x06_value\"\xd1\x02\n" +
 	"\x0eSearchCategory\x12F\n" +
 	"\x05value\x18\x01 \x01(\x0e2+.aster.insights.v1.SearchCategory.ValueKindH\x00R\x05value\x88\x01\x01\"\xa4\x01\n" +
@@ -6035,12 +6035,12 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\f_unavailableB\f\n" +
 	"\n" +
 	"_projectIdB\t\n" +
-	"\a_typeId\"\xb6\f\n" +
+	"\a_typeId\"\xfa\f\n" +
 	"\x12PanoramaViewColumn\x12\xa6\x01\n" +
 	"\x02id\x18\x01 \x01(\tB\x90\x01\xd2\xf3\x18\x8b\x01\b\x01\x1a\x82\x01Stable logical column ID. Project and work item type mappings use field IDs. Reusing a field key never replaces a retired mapping.b\x02IdH\x00R\x02id\x88\x01\x01\x12@\n" +
 	"\x04name\x18\x02 \x01(\tB'\xd2\xf3\x18#\b\x02\"\x1f{\"minLength\":1,\"maxLength\":120}H\x01R\x04name\x88\x01\x01\x12\xea\x01\n" +
-	"\vunavailable\x18\x03 \x01(\bB\xc2\x01\xd2\xf3\x18\xbd\x01\x1a\xa7\x01True for an editor administering a source with a broken mapping. Only accessible mappings are returned. Submit a replacement field ID in columns to repair the mapping.\"\x11{\"readOnly\":true}H\x02R\vunavailable\x88\x01\x01\x12\x8a\x02\n" +
-	"\x0eoperationsKind\x18\x04 \x01(\x0e28.aster.insights.v1.PanoramaViewColumn.OperationsKindKindB\xa2\x01\xd2\xf3\x18\x9d\x01\x1a\x87\x01Available in view detail when the column supports reader filter, sort and grouping. Depends on currently accessible source definitions.\"\x11{\"readOnly\":true}H\x03R\x0eoperationsKind\x88\x01\x01\x12\xd1\x01\n" +
+	"\vunavailable\x18\x03 \x01(\bB\xc2\x01\xd2\xf3\x18\xbd\x01\x1a\xa7\x01True for an editor administering a source with a broken mapping. Only accessible mappings are returned. Submit a replacement field ID in columns to repair the mapping.\"\x11{\"readOnly\":true}H\x02R\vunavailable\x88\x01\x01\x12\xce\x02\n" +
+	"\x0eoperationsKind\x18\x04 \x01(\x0e28.aster.insights.v1.PanoramaViewColumn.OperationsKindKindB\xe6\x01\xd2\xf3\x18\xe1\x01\x1a\xcb\x01Available when the column supports reader filtering, sorting and grouping. Metrics may also group by readable member, multi_member, multi_select and tags mappings without enabling those table operations.\"\x11{\"readOnly\":true}H\x03R\x0eoperationsKind\x88\x01\x01\x12\xd1\x01\n" +
 	"\bmappings\x18\x05 \x03(\v27.aster.insights.v1.PanoramaViewColumn.MappingsItemValueB|\xd2\xf3\x18x\x1aWMap at most one field per data source. All mapped fields in a column use the same kind.\"\x1d{\"minItems\":1,\"maxItems\":200}R\bmappings\x1a\xe1\x01\n" +
 	"\x11MappingsItemValue\x12-\n" +
 	"\tprojectId\x18\x01 \x01(\tB\n" +
@@ -6127,20 +6127,21 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\bsnapshot\x18\x06 \x01(\v2+.aster.common.v1.MetricChartSnapshotSummaryR\bsnapshot:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x0f\n" +
 	"\r_viewRevisionB\x10\n" +
 	"\x0e_chartRevisionB\x15\n" +
-	"\x13_permissionFiltered\"\xf8\x06\n" +
+	"\x13_permissionFiltered\"\xf4\x06\n" +
 	"\x17ProjectViewMetricResult\x12H\n" +
 	"\fviewRevision\x18\x01 \x01(\tB\x1f\xd2\xf3\x18\x1b\b\x01b\x17ProjectViewReadRevisionH\x00R\fviewRevision\x88\x01\x01\x12e\n" +
 	"\rchartRevision\x18\x02 \x01(\x03B:\xd2\xf3\x186\x1a*Present when running a saved metric chart.b\bRevisionH\x01R\rchartRevision\x88\x01\x01\x12\xcd\x01\n" +
 	"\x12permissionFiltered\x18\x03 \x01(\bB\x97\x01\xd2\xf3\x18\x92\x01\x1a\x8f\x01True for public snapshots. Live responses report limited row access in the caller-visible source set or an application querying a project view.H\x02R\x12permissionFiltered\x88\x01\x01\x12\xa2\x01\n" +
-	"\abuckets\x18\x04 \x03(\v2'.aster.insights.v1.PanoramaMetricBucketB_\xd2\xf3\x18[\b\x02\x1aEAn ungrouped query returns one total bucket with an empty keys array.\"\x10{\"maxItems\":200}R\abuckets\x12\x8b\x01\n" +
-	"\x05pivot\x18\x05 \x01(\v2).aster.insights.v1.MetricChartPivotResultBJ\xd2\xf3\x18F\x1aDPresent for saved pivot charts alongside the original query buckets.R\x05pivot\x12G\n" +
+	"\abuckets\x18\x04 \x03(\v2'.aster.insights.v1.PanoramaMetricBucketB_\xd2\xf3\x18[\b\x02\x1aEAn ungrouped query returns one total bucket with an empty keys array.\"\x10{\"maxItems\":200}R\abuckets\x12\x87\x01\n" +
+	"\x05pivot\x18\x05 \x01(\v2).aster.insights.v1.MetricChartPivotResultBF\xd2\xf3\x18B\x1a@Present for pivot displays alongside the original query buckets.R\x05pivot\x12G\n" +
 	"\bsnapshot\x18\x06 \x01(\v2+.aster.common.v1.MetricChartSnapshotSummaryR\bsnapshot:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x0f\n" +
 	"\r_viewRevisionB\x10\n" +
 	"\x0e_chartRevisionB\x15\n" +
-	"\x13_permissionFiltered\"\xcc\t\n" +
-	"\x14PanoramaMetricBucket\x12\xdf\x01\n" +
-	"\x04keys\x18\x01 \x03(\v25.aster.insights.v1.PanoramaMetricBucket.KeysItemValueB\x93\x01\xd2\xf3\x18\x8e\x01\b\x01\x1azOne entry per query dimension, in order. A missing grouping value has a null entry. An ungrouped total has an empty array.\"\x0e{\"maxItems\":4}R\x04keys\x12\xb0\x01\n" +
-	"\browCount\x18\x02 \x01(\x03B\x8e\x01\xd2\xf3\x18\x89\x01\b\x02\x1aeNumber of readable objects matching the common query and grouping before any measure-specific filter.\"\x1e{\"format\":\"int64\",\"minimum\":0}H\x00R\browCount\x88\x01\x01\x12\xf4\x02\n" +
+	"\x13_permissionFiltered\"\xb8\n" +
+	"\n" +
+	"\x14PanoramaMetricBucket\x12\x83\x02\n" +
+	"\x04keys\x18\x01 \x03(\v25.aster.insights.v1.PanoramaMetricBucket.KeysItemValueB\xb7\x01\xd2\xf3\x18\xb2\x01\b\x01\x1a\x9d\x01One key per dimension in query order. Missing values and empty lists use null. Pass this tuple unchanged to drilldown. An ungrouped total has an empty array.\"\x0e{\"maxItems\":4}R\x04keys\x12\xf8\x01\n" +
+	"\browCount\x18\x02 \x01(\x03B\xd6\x01\xd2\xf3\x18\xd1\x01\b\x02\x1a\xac\x01Number of readable objects in this bucket before measure filters. A work item counts once per distinct key tuple, so bucket counts may sum to more than the ungrouped total.\"\x1e{\"format\":\"int64\",\"minimum\":0}H\x00R\browCount\x88\x01\x01\x12\xf4\x02\n" +
 	"\x06values\x18\x03 \x03(\v23.aster.insights.v1.PanoramaMetricBucket.ValuesEntryB\xa6\x02\xd2\xf3\x18\xa1\x02\b\x03\x1a\xd4\x01Results keyed by measure ID. Counts and other numeric values are decimal text up to 4096 bytes. A numeric aggregate with no readable numeric values, a formula with a null operand, or division by zero yields null.\"F{\"maxProperties\":8,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}R\x06values\x1aX\n" +
 	"\rKeysItemValue\x125\n" +
 	"\x05value\x18\x01 \x01(\tB\x1a\xd2\xf3\x18\x16\x10\x01\"\x12{\"maxLength\":4096}H\x00R\x05value\x88\x01\x01:\x06\xca\xf3\x18\x02\x10\x01B\b\n" +
@@ -6366,13 +6367,13 @@ const file_common_insights_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"_available\"\x92\x01\n" +
 	"\x14MetricBoardChartList\x12R\n" +
-	"\x05items\x18\x01 \x03(\v2#.aster.insights.v1.MetricBoardChartB\x17\xd2\xf3\x18\x13\b\x01\"\x0f{\"maxItems\":50}R\x05items:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xbf\x05\n" +
+	"\x05items\x18\x01 \x03(\v2#.aster.insights.v1.MetricBoardChartB\x17\xd2\xf3\x18\x13\b\x01\"\x0f{\"maxItems\":50}R\x05items:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}\"\xef\x05\n" +
 	"\x16MetricBoardChartResult\x12;\n" +
-	"\rboardRevision\x18\x01 \x01(\x03B\x10\xd2\xf3\x18\f\b\x01b\bRevisionH\x00R\rboardRevision\x88\x01\x01\x12;\n" +
-	"\rchartRevision\x18\x02 \x01(\x03B\x10\xd2\xf3\x18\f\b\x02b\bRevisionH\x01R\rchartRevision\x88\x01\x01\x12S\n" +
-	"\x0esourceRevision\x18\x03 \x01(\tB&\xd2\xf3\x18\"\b\x03b\x1eMetricBoardChartSourceRevisionH\x02R\x0esourceRevision\x88\x01\x01\x12y\n" +
+	"\rboardRevision\x18\x01 \x01(\x03B\x10\xd2\xf3\x18\f\b\x01b\bRevisionH\x00R\rboardRevision\x88\x01\x01\x12k\n" +
+	"\rchartRevision\x18\x02 \x01(\x03B@\xd2\xf3\x18<\x1a0Required for a saved chart. Absent in a preview.b\bRevisionH\x01R\rchartRevision\x88\x01\x01\x12S\n" +
+	"\x0esourceRevision\x18\x03 \x01(\tB&\xd2\xf3\x18\"\b\x02b\x1eMetricBoardChartSourceRevisionH\x02R\x0esourceRevision\x88\x01\x01\x12y\n" +
 	"\x12permissionFiltered\x18\x04 \x01(\bBD\xd2\xf3\x18@\x1a>Present when current reader permissions can narrow the result.H\x03R\x12permissionFiltered\x88\x01\x01\x12[\n" +
-	"\abuckets\x18\x05 \x03(\v2'.aster.insights.v1.PanoramaMetricBucketB\x18\xd2\xf3\x18\x14\b\x04\"\x10{\"maxItems\":200}R\abuckets\x12?\n" +
+	"\abuckets\x18\x05 \x03(\v2'.aster.insights.v1.PanoramaMetricBucketB\x18\xd2\xf3\x18\x14\b\x03\"\x10{\"maxItems\":200}R\abuckets\x12?\n" +
 	"\x05pivot\x18\x06 \x01(\v2).aster.insights.v1.MetricChartPivotResultR\x05pivot\x12G\n" +
 	"\bsnapshot\x18\a \x01(\v2+.aster.common.v1.MetricChartSnapshotSummaryR\bsnapshot:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\x10\n" +
 	"\x0e_boardRevisionB\x10\n" +
