@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package workitem.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/AsterLabsHQ/aster-proto/events/workitem/v1;workitemv1";
+
+// Creation paths that need additional provenance.
+enum CreationOrigin {
+  CREATION_ORIGIN_UNSPECIFIED = 0;
+  CREATION_ORIGIN_IMPORT = 1;
+  CREATION_ORIGIN_MOVE = 2;
+}
+
+// Initial identifiers. A move exposes only the destination side.
+message WorkItemCreatedV1 {
+  int64 revision = 1;
+  string type_id = 2;
+  optional string owner_id = 3;
+  repeated string assignee_ids = 4;
+  optional string workflow_id = 5;
+  optional string status_id = 6;
+  optional string business_line_id = 7;
+  CreationOrigin origin = 8;
+  optional string import_id = 9;
+}
+
+// A title-only update has no changed field IDs.
+message WorkItemUpdatedV1 {
+  int64 revision = 1;
+  repeated string changed_field_ids = 2;
+  bool title_changed = 3;
+  optional string import_id = 4;
+}
+
+// Workflow state identifiers before and after the transition.
+message WorkItemStatusChangedV1 {
+  int64 revision = 1;
+  string previous_status_id = 2;
+  string status_id = 3;
+}
+
+// The item entered the recycle bin at this revision.
+message WorkItemDeletedV1 {
+  int64 revision = 1;
+  // Stored deletion time, also referenced on recovery.
+  google.protobuf.Timestamp deleted_at = 2;
+}
+
+// Recovery identifies the earlier deletion, distinct from the recovery time.
+message WorkItemRecoveredV1 {
+  int64 revision = 1;
+  google.protobuf.Timestamp previous_deleted_at = 2;
+}

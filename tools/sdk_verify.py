@@ -20,6 +20,15 @@ def run(root, *args):
     return subprocess.check_output(args, cwd=root, text=True).strip()
 
 
+def check_dependencies(pkg, deps, forbidden=()):
+    for dep in deps.splitlines():
+        if any(
+            dep.startswith(MODULE + prefix)
+            for prefix in (*forbidden, "business/support/", "events/")
+        ):
+            raise ValueError(f"{pkg} leaked dependency: {dep}")
+
+
 def consumer(pkg, source, forbidden=()):
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -28,13 +37,8 @@ def consumer(pkg, source, forbidden=()):
             f"require {MODULE[:-1]} v0.0.0\nreplace {MODULE[:-1]} => {ROOT}\n"
         )
         (root / "main.go").write_text(source)
-        deps = run(root, "go", "list", "-mod=mod", "-deps", ".").splitlines()
-        for dep in deps:
-            if any(
-                dep.startswith(MODULE + prefix)
-                for prefix in (*forbidden, "business/support/")
-            ):
-                raise ValueError(f"{pkg} leaked dependency: {dep}")
+        deps = run(root, "go", "list", "-mod=mod", "-deps", ".")
+        check_dependencies(pkg, deps, forbidden)
         return run(root, "go", "run", "-mod=readonly", ".")
 
 
@@ -105,6 +109,9 @@ def exercise(side, sdk, opposite):
 def verify(report):
     rows = []
     for side, sdk in SDKS.items():
+        # Include packages that none of the example consumers import.
+        deps = run(ROOT, "go", "list", "-mod=readonly", "-deps", f"./{sdk}/...")
+        check_dependencies(sdk, deps)
         rows.extend(exercise(side, sdk, next(k for k in SDKS if k != side)))
     print("joint", consumer("both", Path("examples/both/main.go").read_text()))
     if report:
