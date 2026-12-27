@@ -17049,7 +17049,7 @@ const file_business_workitem_v1_models_proto_rawDesc = "" +
 	"candidates\x18\x05 \x03(\v2\x17.aster.common.v1.MemberB5\xd2\xf3\x181\b\x05\x1a-Active project members available for binding.R\n" +
 	"candidates:\x06\xca\xf3\x18\x02\b\x01B\v\n" +
 	"\t_revisionB\x11\n" +
-	"\x0f_configRevision\"\xc6\x03\n" +
+	"\x0f_configRevision\"\xa2\x03\n" +
 	"\x1dProjectCrossSpaceFieldBinding\x12'\n" +
 	"\x06typeId\x18\x01 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x01b\x02IdH\x00R\x06typeId\x88\x01\x01\x12)\n" +
@@ -17058,8 +17058,8 @@ const file_business_workitem_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"relationId\x18\x03 \x01(\tB\n" +
 	"\xd2\xf3\x18\x06\b\x03b\x02IdH\x02R\n" +
-	"relationId\x88\x01\x01\x12\xd1\x01\n" +
-	"\x0ecandidateScope\x18\x04 \x01(\v2+.aster.workitem.v1.CrossSpaceCandidateScopeB|\xd2\xf3\x18x\x1avRestricts new links. On replacement, an omitted or empty candidateScope leaves the binding with no scope restrictions.R\x0ecandidateScope:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\t\n" +
+	"relationId\x88\x01\x01\x12\xad\x01\n" +
+	"\x0ecandidateScope\x18\x04 \x01(\v2+.aster.workitem.v1.CrossSpaceCandidateScopeBX\xd2\xf3\x18T\b\x04\x1aPRestricts new links. An empty object means that the binding has no restrictions.R\x0ecandidateScope:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\t\n" +
 	"\a_typeIdB\n" +
 	"\n" +
 	"\b_fieldIdB\r\n" +

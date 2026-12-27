@@ -8288,7 +8288,7 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\afields2\x18\x02 \x01(\v2..aster.insights.v1.SavedViewInput.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1a\xc8\x04\n" +
 	"\fFields2Value\x12\xb0\x01\n" +
 	"\x06access\x18\x01 \x01(\v2%.aster.insights.v1.ViewAccessSettingsBq\xd2\xf3\x18m\x1akCreate-only access settings for shared views. Omission uses project-wide access with an empty grant roster.R\x06access\x12\xdd\x01\n" +
-	"\trecordIds\x18\x02 \x03(\v2\x1b.aster.common.v1.WorkItemIdB\xa1\x01\xd2\xf3\x18\x9c\x01\x1auCreate-only seed for a fixed view. IDs must identify active readable work items of the selected type in this project.\"#{\"maxItems\":500,\"uniqueItems\":true}R\trecordIds:\xa4\x01\xca\xf3\x18\x9f\x01*\x9c\x01{\"dependentSchemas\":{\"recordIds\":{\"required\":[\"scope\"],\"properties\":{\"scope\":{\"const\":\"fixed\"}}},\"access\":{\"properties\":{\"visibility\":{\"const\":\"shared\"}}}}}:)\xca\xf3\x18%\b\x01\x18\x01*\x1f{\"unevaluatedProperties\":false}\"\xb2\x04\n" +
+	"\trecordIds\x18\x02 \x03(\v2\x1b.aster.common.v1.WorkItemIdB\xa1\x01\xd2\xf3\x18\x9c\x01\x1auCreate-only seed for a fixed view. IDs must identify active readable work items of the selected type in this project.\"#{\"maxItems\":500,\"uniqueItems\":true}R\trecordIds:\xa4\x01\xca\xf3\x18\x9f\x01*\x9c\x01{\"dependentSchemas\":{\"recordIds\":{\"required\":[\"scope\"],\"properties\":{\"scope\":{\"const\":\"fixed\"}}},\"access\":{\"properties\":{\"visibility\":{\"const\":\"shared\"}}}}}:)\xca\xf3\x18%\b\x01\x18\x01*\x1f{\"unevaluatedProperties\":false}\"\x96\x05\n" +
 	"\x14ProjectViewEditInput\x12l\n" +
 	"\x17savedViewWritableFields\x18\x01 \x01(\v2*.aster.insights.v1.SavedViewWritableFieldsB\x06\xd2\xf3\x18\x02(\x01R\x17savedViewWritableFields\x12V\n" +
 	"\afields2\x18\x02 \x01(\v24.aster.insights.v1.ProjectViewEditInput.Fields2ValueB\x06\xd2\xf3\x18\x02(\x02R\afields2\x1a\xa8\x02\n" +
@@ -8296,7 +8296,7 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\brevision\x18\x01 \x01(\tB#\xd2\xf3\x18\x1f\b\x01b\x1bProjectViewSettingsRevisionH\x00R\brevision\x88\x01\x01\x12\xb0\x01\n" +
 	"\x0freplaceCriteria\x18\x02 \x01(\bB\x80\x01\xd2\xf3\x18|\x1azExplicitly replace query criteria or change a shared view audience. A shared view requires a direct project administrator.H\x01R\x0freplaceCriteria\x88\x01\x01B\v\n" +
 	"\t_revisionB\x12\n" +
-	"\x10_replaceCriteria:)\xca\xf3\x18%\b\x01\x18\x01*\x1f{\"unevaluatedProperties\":false}\"\xa8'\n" +
+	"\x10_replaceCriteria:\x8c\x01\xca\xf3\x18\x87\x01\b\x01\x18\x01*\x80\x01{\"unevaluatedProperties\":false,\"if\":{\"required\":[\"mode\"],\"properties\":{\"mode\":{\"const\":\"board\"}}},\"then\":{\"required\":[\"board\"]}}\"\x8c(\n" +
 	"\x17SavedViewWritableFields\x120\n" +
 	"\x04name\x18\x01 \x01(\tB\x17\xd2\xf3\x18\x13\b\x01\"\x0f{\"minLength\":1}H\x00R\x04name\x88\x01\x01\x12f\n" +
 	"\n" +
@@ -8326,8 +8326,8 @@ const file_business_insights_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"fieldSorts\x18\x12 \x03(\v2%.aster.common.v1.RecordQueryFieldSortB\xf5\x01\xd2\xf3\x18\xf0\x01\x1a\xd0\x01Saved ordering for list and board views, not combined with formulaSort. An explicit sort, formulaSort or fieldSorts in a query or query export takes precedence. Tree and schedule queries keep their own order.\"\x1b{\"minItems\":1,\"maxItems\":3}R\n" +
 	"fieldSorts\x12\xd4\x01\n" +
-	"\fquickFilters\x18\x13 \x03(\v2 .aster.common.v1.ViewQuickFilterB\x8d\x01\xd2\xf3\x18\x88\x01\x1auNamed filters that readers of the view switch on and off. A filter on fields that the caller cannot read is left out.\"\x0f{\"maxItems\":10}R\fquickFilters\x12\x88\x03\n" +
-	"\x05board\x18\x14 \x01(\v2+.aster.insights.v1.ProjectBoardViewSettingsB\xc4\x02\xd2\xf3\x18\xbf\x02\x1a\xbc\x02A direct project administrator can replace the entire board or omit it to clear the settings. Set replaceCriteria to true for an administrator-only audience or to replace your own private board as a non-administrator. Other edits must echo the complete visible board. Hidden settings remain unchanged on those edits.R\x05board\x12\xfe\x02\n" +
+	"\fquickFilters\x18\x13 \x03(\v2 .aster.common.v1.ViewQuickFilterB\x8d\x01\xd2\xf3\x18\x88\x01\x1auNamed filters that readers of the view switch on and off. A filter on fields that the caller cannot read is left out.\"\x0f{\"maxItems\":10}R\fquickFilters\x12\xec\x03\n" +
+	"\x05board\x18\x14 \x01(\v2+.aster.insights.v1.ProjectBoardViewSettingsB\xa8\x03\xd2\xf3\x18\xa3\x03\x1a\xa0\x03Required when editing a view with mode board. An empty object means no board settings. A direct project administrator can replace the entire board. Set replaceCriteria to true for an administrator-only audience or to replace your own private board as a non-administrator. Other edits must echo the complete visible board, or send an empty object when none is visible. Hidden settings remain unchanged on those edits.R\x05board\x12\xfe\x02\n" +
 	"\agroupBy\x18\x15 \x01(\v2\x1c.aster.common.v1.ViewGroupByB\xc5\x02\xd2\xf3\x18\xc0\x02\x1a\xbd\x02What the client groups by when the view opens, for list and board views. Pass it to groupRecords. A field has the kind select, multi_select, member, multi_member, boolean or tags. Not combined with groupFieldId. A board with lanes or limits groups by status only. Omission on update follows the rules of groupFieldId.R\agroupBy\"t\n" +
 	"\x0eVisibilityKind\x12\x1a\n" +
 	"\x16VISIBILITY_UNSPECIFIED\x10\x00\x12#\n" +

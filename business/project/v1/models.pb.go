@@ -25253,11 +25253,11 @@ const file_business_project_v1_models_proto_rawDesc = "" +
 	"\n" +
 	"_projectIdB\a\n" +
 	"\x05_nameB\x18\n" +
-	"\x16_accessRequestsEnabled\"\xef\x03\n" +
+	"\x16_accessRequestsEnabled\"\x96\x04\n" +
 	"\x15UpdateProjectSettings\x12@\n" +
 	"\x04name\x18\x01 \x01(\tB'\xd2\xf3\x18#\b\x01\"\x1f{\"minLength\":1,\"maxLength\":120}H\x00R\x04name\x88\x01\x01\x12t\n" +
-	"\fexpectedName\x18\x02 \x01(\tBK\xd2\xf3\x18G\b\x02\x1a\"The name that the caller has read.\"\x1f{\"minLength\":1,\"maxLength\":120}H\x01R\fexpectedName\x88\x01\x01\x12\xc1\x01\n" +
-	"\x15accessRequestsEnabled\x18\x03 \x01(\bB\x85\x01\xd2\xf3\x18\x80\x01\b\x03\x1a|Whether eligible home-space members can submit new project access requests. Disabling requests leaves pending requests open.H\x02R\x15accessRequestsEnabled\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\a\n" +
+	"\fexpectedName\x18\x02 \x01(\tBK\xd2\xf3\x18G\b\x02\x1a\"The name that the caller has read.\"\x1f{\"minLength\":1,\"maxLength\":120}H\x01R\fexpectedName\x88\x01\x01\x12\xe8\x01\n" +
+	"\x15accessRequestsEnabled\x18\x03 \x01(\bB\xac\x01\xd2\xf3\x18\xa7\x01\x1a\xa4\x01Whether eligible home-space members can submit new project access requests. Omit it to leave the setting unchanged. Disabling requests leaves pending requests open.H\x02R\x15accessRequestsEnabled\x88\x01\x01:&\xca\xf3\x18\"\b\x01*\x1e{\"additionalProperties\":false}B\a\n" +
 	"\x05_nameB\x0f\n" +
 	"\r_expectedNameB\x18\n" +
 	"\x16_accessRequestsEnabled\"\xb4\x05\n" +
