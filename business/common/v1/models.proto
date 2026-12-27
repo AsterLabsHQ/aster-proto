@@ -1105,6 +1105,8 @@ message ProjectViewScheduleSettings {
     ZOOM_MONTH = 3 [(aster.common.v1.spelling) = "month"];
     ZOOM_QUARTER = 4 [(aster.common.v1.spelling) = "quarter"];
     ZOOM_YEAR = 5 [(aster.common.v1.spelling) = "year"];
+    ZOOM_TWO_MONTHS = 6 [(aster.common.v1.spelling) = "two_months"];
+    ZOOM_HALF_YEAR = 7 [(aster.common.v1.spelling) = "half_year"];
   }
 
   repeated Id columns = 1 [(aster.common.v1.member) = { description: "Schedule-specific display columns. Omission uses the default eligible columns and an empty array displays title only." rules: "{\"maxItems\":84,\"uniqueItems\":true}" }];

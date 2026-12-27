@@ -324,8 +324,8 @@
     "tags": [
       "Records"
     ],
-    "summary": "Count the work items of each group of a query",
-    "description": "Gives a board its columns and a grouped table its group rows. To read the items of a group, send the same query to queryRecords with the group's status, type, assignee or field value, and with an offset. Grouped by a tags field, it also suggests the tags that are in use: send the typed text as search and a small limit. Without a limit, more than 1000 groups return too_many_record_groups. When using a member session cookie, send its CSRF header.",
+    "summary": "Count grouped work items and read board cells",
+    "description": "Members can group active work items and request windows for status columns in one snapshot. The query uses queryRecords visibility, saved view scope, quick filters, intersections, field access and sort order. The group limit and hasMore apply to the group summaries only. Without a group limit, more than 1000 groups, lanes or nonempty cells return 400 too_many_record_groups. A tags grouping accepts search to suggest labels.\nFor windows, use groupBy.property status. To divide columns into lanes, supply swimlaneBy. Assignees use member IDs and a flat select field uses option IDs. A card with several assignees appears once in each matching lane. A readable empty value goes in the lane without a key. An unreadable value contributes to unreadable and its column but never to a lane or its cards.\nRequest 1 to 25 distinct cells with limits of 1 to 50 each and a sum of at most 200. For example, four lanes by five columns can request ten cards per cell. Invalid combinations, repeated cells and excessive totals return 400 invalid_record_group. Malformed JSON returns 400 invalid_json. The body limit is 256 KiB.\nCounts precede offsets. Pages can shift between requests. Each card includes its caller-bound revision, capabilities and transition targets under the same rules as listRecordCapabilities and listRecordTransitionTargets. A project viewer still gets the readable cards. Their transitionTargets has code project_read_only, batchAllowed false, an empty targets list and no nodeTargets. Other action denials also stay on the card without revealing restricted targets. The read reserves nothing. Commands check permissions and revisions again. Browser sessions require the CSRF header.",
     "security": [
       {
         "bearerAuth": []
@@ -335,12 +335,193 @@
       }
     ],
     "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
+      "415": {
+        "$ref": "#/components/responses/Error"
+      },
       "default": {
         "$ref": "#/components/responses/Error"
       }
     },
     "success": {
-      "description": "Group sizes in display order, counted in one snapshot."
+      "description": "Group counts and requested card windows at the same configuration and view revisions.",
+      "content": {
+        "application/json": {
+          "example": {
+            "configRevision": 7,
+            "viewRevision": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "total": 1,
+            "unreadable": 0,
+            "groups": [
+              {
+                "key": "open",
+                "count": 1,
+                "statusName": "Open",
+                "statusCategory": "todo"
+              }
+            ],
+            "swimlanes": [
+              {
+                "key": "alex",
+                "count": 1
+              }
+            ],
+            "cells": [
+              {
+                "statusId": "open",
+                "laneKey": "alex",
+                "count": 1
+              }
+            ],
+            "windows": [
+              {
+                "statusId": "open",
+                "laneKey": "alex",
+                "count": 1,
+                "offset": 0,
+                "items": [
+                  {
+                    "record": {
+                      "id": "019568c3-d4e5-7011-8a22-000000000001",
+                      "typeId": "task",
+                      "title": "Prepare release",
+                      "status": "open",
+                      "statusName": "Open",
+                      "statusCategory": "todo",
+                      "values": {},
+                      "assigneeIds": [
+                        "alex"
+                      ],
+                      "createdAt": "2026-02-03T09:00:00Z",
+                      "canEdit": true,
+                      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                    },
+                    "capabilities": {
+                      "id": "019568c3-d4e5-7011-8a22-000000000001",
+                      "actions": [
+                        "update",
+                        "batchUpdate",
+                        "transition"
+                      ],
+                      "writableFieldIds": [
+                        "notes"
+                      ]
+                    },
+                    "transitionTargets": {
+                      "id": "019568c3-d4e5-7011-8a22-000000000001",
+                      "status": "open",
+                      "batchAllowed": true,
+                      "targets": [
+                        {
+                          "status": "review",
+                          "allowed": true
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "statusId": "review",
+                "laneKey": "alex",
+                "offset": 10,
+                "count": 0,
+                "items": []
+              },
+              {
+                "statusId": "open",
+                "offset": 0,
+                "count": 0,
+                "items": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "assignees": {
+              "value": {
+                "query": {
+                  "viewId": "release"
+                },
+                "groupBy": {
+                  "property": "status"
+                },
+                "swimlaneBy": {
+                  "property": "assignee"
+                },
+                "windows": [
+                  {
+                    "statusId": "open",
+                    "laneKey": "alex",
+                    "offset": 0,
+                    "limit": 10
+                  },
+                  {
+                    "statusId": "review",
+                    "laneKey": "alex",
+                    "offset": 10,
+                    "limit": 10
+                  },
+                  {
+                    "statusId": "open",
+                    "offset": 0,
+                    "limit": 10
+                  }
+                ]
+              }
+            },
+            "options": {
+              "value": {
+                "query": {
+                  "typeIds": [
+                    "requirement"
+                  ]
+                },
+                "groupBy": {
+                  "property": "status"
+                },
+                "swimlaneBy": {
+                  "fieldId": "requirement_priority"
+                },
+                "windows": [
+                  {
+                    "statusId": "open",
+                    "laneKey": "high",
+                    "limit": 10
+                  },
+                  {
+                    "statusId": "review",
+                    "laneKey": "high",
+                    "limit": 10
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
     }
   },
   "selectRecords": {
@@ -685,7 +866,7 @@
       "Records"
     ],
     "summary": "Change many work items in the background",
-    "description": "Answers at once with a queued batch. Up to 5000 items are then changed with the member's permissions at that moment, in groups of 50. Each item is accepted or rejected by itself with the rules of the direct batch operations; a rejected item does not stop the others. An item whose revision changed since it was read is rejected with a conflict, so a repeated request changes nothing twice. A member can have 3 unfinished batches in a project. When using a member session cookie, send its CSRF header.",
+    "description": "Queue 1 to 5000 distinct items for a member. The body limit is 2 MiB. Each member may have three unfinished batches per project (409 record_batch_busy). Enqueue checks expectedConfigRevision (409 stale_config_revision) and the action's required changes (400 invalid_record_batch). Each submission queues a separate job. Browser sessions require the CSRF header.\nFor update, supply one shared change using the field, tag, assignee, schedule and sprint rules of previewRecordBatchUpdate. Store the requested operations and explicit clears. Resolve each change on that item's current values after locking and checking its scoped revision. An omitted sprintId leaves membership unchanged and null removes it. The other actions reject update properties.\nWorkers process groups of 50 under the project write lock. Each item uses the member's current permissions and the same revision, field, link and sprint checks as a direct edit. Each item's changes succeed or fail together. A stale item is rejected with stale_revision. Rejections do not undo successful items. Progress, effects and events commit together so a worker retry does not apply a completed item again.",
     "security": [
       {
         "bearerAuth": []
@@ -695,12 +876,78 @@
       }
     ],
     "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
+      "401": {
+        "$ref": "#/components/responses/Unauthorized"
+      },
+      "403": {
+        "$ref": "#/components/responses/Error"
+      },
+      "404": {
+        "$ref": "#/components/responses/Error"
+      },
+      "409": {
+        "$ref": "#/components/responses/Error"
+      },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
+      "415": {
+        "$ref": "#/components/responses/Error"
+      },
       "default": {
         "$ref": "#/components/responses/Error"
       }
     },
     "success": {
       "description": "The queued batch."
+    },
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "example": {
+            "action": "update",
+            "expectedConfigRevision": 7,
+            "items": [
+              {
+                "id": "019568c3-d4e5-7011-8a22-000000000001",
+                "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              {
+                "id": "019568c3-d4e5-7011-8a22-000000000002",
+                "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              }
+            ],
+            "values": {
+              "labels": {
+                "add": [
+                  "release"
+                ],
+                "remove": [
+                  "triage"
+                ]
+              },
+              "platforms": {
+                "set": [
+                  "web",
+                  "mobile"
+                ]
+              }
+            },
+            "assigneeIds": {
+              "add": [
+                "alex"
+              ],
+              "remove": [
+                "jo"
+              ]
+            },
+            "sprintId": "019568c3-d4e5-7011-8a22-000000000004"
+          }
+        }
+      }
     }
   },
   "listRecordBatches": {
@@ -920,7 +1167,7 @@
       "Records"
     ],
     "summary": "Read one work item in the accessible project",
-    "description": "Members can also read an archived item, which carries archivedAt and can only be restored or deleted. Applications read active items only. A work item outside the caller's visibility is treated as missing. Field values and work item references use the caller's current permissions. Form visibleWhen rules do not change access rights; stored values for form-hidden fields are still returned to authorized readers.",
+    "description": "Members may read archived work items, which carry archivedAt and permit only restore or delete. Applications need work_items:read and a current project grant and may read active items only. A work item outside the caller's visibility returns 404 record_not_found. References and field values use the caller's current permissions. Form visibleWhen rules do not change access to stored values.\nRead attachments and values in the same snapshot. Only committed files still bound to a readable attachment field and referenced in that field's value appear, including on readable archived items. Match each upload ID to the file with that id and fieldId. Restricted fields contribute neither IDs nor metadata. Download URLs require a separate access check in getWorkItemAttachmentDownload.",
     "security": [
       {
         "bearerAuth": []
@@ -949,6 +1196,44 @@
       },
       "default": {
         "$ref": "#/components/responses/Error"
+      }
+    },
+    "success": {
+      "description": "The visible work item, its scoped revision and its attachment metadata.",
+      "headers": {
+        "X-Request-ID": {
+          "$ref": "#/components/headers/RequestId"
+        }
+      },
+      "content": {
+        "application/json": {
+          "example": {
+            "id": "019568c3-d4e5-7011-8a22-000000000001",
+            "typeId": "task",
+            "title": "Prepare release",
+            "status": "open",
+            "values": {
+              "files": [
+                "019568c3-d4e5-7011-8a22-000000000003"
+              ]
+            },
+            "assigneeIds": [
+              "alex"
+            ],
+            "hasNewWorkflowVersion": false,
+            "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "attachments": [
+              {
+                "id": "019568c3-d4e5-7011-8a22-000000000003",
+                "fieldId": "files",
+                "fileName": "plan.pdf",
+                "sizeBytes": 2048,
+                "contentType": "application/pdf",
+                "uploadedAt": "2026-02-03T09:00:00Z"
+              }
+            ]
+          }
+        }
       }
     }
   },

@@ -159,9 +159,12 @@ message ReplaceMemberWorkTimeRequest {
   message BodyValue {
     option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
 
+    reserved 2;
+    reserved "dailyMinutes";
+
     optional int64 expectedRevision = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minimum\":0}" }];
-    optional int64 dailyMinutes = 2 [(aster.common.v1.member) = { description: "Minutes on each working day of the organization. Omit it to use the standard of the organization." rules: "{\"minimum\":1,\"maximum\":1440}" }];
     repeated MemberWorkTimeAbsence absences = 3 [(aster.common.v1.member) = { required: 2 description: "Periods with other working time, such as leave, in date order. They do not overlap." rules: "{\"maxItems\":200}" }];
+    repeated MemberWorkTime.Weekday workingWeekdays = 4 [(aster.common.v1.member) = { required: 3 description: "Each weekday occurs once at most. An empty list uses the organization calendar. With a nonempty list, unlisted weekdays have zero minutes. Organization days off always have zero minutes." rules: "{\"maxItems\":7,\"uniqueItems\":true}" }];
   }
 
   optional string memberId = 1 [(aster.common.v1.member) = { parameter: { location: PATH required: true } alias: "Id" }];

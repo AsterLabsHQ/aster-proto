@@ -195,7 +195,7 @@
       "Records"
     ],
     "summary": "List visible direct tasks assigned to a workflow node",
-    "description": "Resolves the parent work item's current workflow instance and checks node access. Task visibility is checked before returning a row or calculating truncation. Each visible task carries its current caller-bound binding revision.",
+    "description": "Members may read tasks on an archived parent they can read with getRecord. Applications require an active parent. An invisible parent returns 404 record_not_found. The server checks access to the node in the current workflow instance and checks task visibility before selecting up to 100 tasks and computing truncated. Each visible task carries its caller-bound binding revision. An archived parent permits no binding changes. Its canManage is false and no task has canMove true.",
     "security": [
       {
         "bearerAuth": []
@@ -490,7 +490,7 @@
       "Records"
     ],
     "summary": "Read aggregate team work time for a work item or node",
-    "description": "Members need current access to the work item and the type's teamWorkTime rule. Without that rule, the request returns HTTP 403 with code work_time_summary_forbidden even for project administrators. Archived work items are supported when readable.\nOmitting nodeId summarizes entries logged directly against the specified work item, including a subtask requested through its own ID. A node summary requires current visibility of an eligible manual, non-milestone node and uses this work item's exact workflow pin and epoch. Earlier assignments in that epoch remain in the totals.\nVoided entries are excluded. Only totals and optional grouping keys are returned. A request producing more than 500 groups returns HTTP 400 with code work_time_summary_group_limit.\n",
+    "description": "Members may read totals on an active or archived work item visible through getRecord. An invisible item returns 404 record_not_found. The type's teamWorkTime rule must allow this read, even for administrators. Otherwise the request returns 403 work_time_summary_forbidden. Entry writes require an active item.\nOmitting nodeId summarizes entries logged directly against the specified work item, including a subtask requested through its own ID. A node summary requires current visibility of an eligible manual, non-milestone node and uses this work item's exact workflow pin and epoch. Earlier assignments in that epoch remain in the totals.\nVoided entries are excluded. Only totals and optional grouping keys are returned. A request producing more than 500 groups returns 400 work_time_summary_group_limit.",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"

@@ -237,7 +237,7 @@
   },
   "getMemberWorkTime": {
     "summary": "Get the working time and absences of a member",
-    "description": "A member without own settings is at revision 0 and uses the calendar of the organization. Members use their own id. Administrators of the organization can use the id of any active member. Everybody else gets 404 tenant_member_not_found.",
+    "description": "A member without settings has revision 0, workingWeekdays [] and absences []. Days off in the organization calendar always have zero minutes. On a working date, use the organization standard if workingWeekdays is empty, otherwise the listed minutes for that weekday or zero if unlisted. A matching absence can only reduce this amount. Members use their own id. Administrators of the organization can use the id of any active member. Everybody else gets 404 tenant_member_not_found.",
     "responses": {
       "404": {
         "$ref": "#/components/responses/Error"
@@ -247,12 +247,22 @@
       }
     },
     "success": {
-      "description": "The working time."
+      "description": "The working time.",
+      "content": {
+        "application/json": {
+          "example": {
+            "memberId": "alex",
+            "revision": 0,
+            "workingWeekdays": [],
+            "absences": []
+          }
+        }
+      }
     }
   },
   "replaceMemberWorkTime": {
     "summary": "Replace the working time and absences of a member",
-    "description": "Workload timelines then compare the plans of the member with this time. Days off of the organization stay days off. Members use their own id. Administrators of the organization can use the id of any active member. Everybody else gets 404 tenant_member_not_found. 400 invalid_member_work_time names the first value that cannot be used, and 409 stale_member_work_time_revision means that expectedRevision is not current.",
+    "description": "Members can replace their own settings. Organization administrators may also replace those of an active member. Other targets return 404 tenant_member_not_found. Supply expectedRevision, workingWeekdays and absences. Missing or null lists return 400 invalid_json. The body limit is 64 KiB.\nSend [] for workingWeekdays to use the organization calendar. Otherwise list each working ISO weekday once with 1 to 1440 minutes. Unlisted weekdays and organization days off have zero minutes. Send [] for absences to clear them. Up to 200 nonoverlapping absences of at most 366 inclusive days each may reduce the available minutes. Duplicate weekdays, even with different minutes, and invalid periods return 400 invalid_member_work_time.\nThe server checks expectedRevision under the member lock. A stale value returns 409 stale_member_work_time_revision. An equivalent replacement after sorting keeps the revision. Workload timelines and personal work-time reports use these settings.",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -263,12 +273,47 @@
       "409": {
         "$ref": "#/components/responses/Error"
       },
+      "413": {
+        "$ref": "#/components/responses/Error"
+      },
       "default": {
         "$ref": "#/components/responses/Error"
       }
     },
     "success": {
       "description": "The saved working time."
+    },
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "example": {
+            "expectedRevision": 0,
+            "workingWeekdays": [
+              {
+                "weekday": 1,
+                "minutes": 480
+              },
+              {
+                "weekday": 2,
+                "minutes": 480
+              },
+              {
+                "weekday": 3,
+                "minutes": 240
+              },
+              {
+                "weekday": 4,
+                "minutes": 480
+              },
+              {
+                "weekday": 5,
+                "minutes": 480
+              }
+            ],
+            "absences": []
+          }
+        }
+      }
     }
   }
 }

@@ -25,7 +25,7 @@ service BoardsAPI {
     option (google.api.http) = { get: "/open/v1/metric-boards/{boardId}/charts/{chartId}" };
     option (aster.common.v1.operation) = { id: "getMetricBoardChart" status: 200 };
   }
-  rpc QueryMetricBoardChart(QueryMetricBoardChartRequest) returns (MetricBoardChartResult) {
+  rpc QueryMetricBoardChart(QueryMetricBoardChartRequest) returns (QueryMetricBoardChartReply) {
     option (google.api.http) = { post: "/open/v1/metric-boards/{boardId}/charts/{chartId}:query" body: "body" };
     option (aster.common.v1.operation) = { id: "queryMetricBoardChart" status: 200 optional_body: true };
   }
@@ -61,6 +61,12 @@ message QueryMetricBoardChartRequest {
   optional string boardId = 1 [(aster.common.v1.member) = { parameter: { location: PATH reference: "MetricBoardId" path_item: true required: true } alias: "MetricBoardIdentifier" }];
   optional string chartId = 2 [(aster.common.v1.member) = { parameter: { location: PATH reference: "MetricChartId" path_item: true required: true } alias: "MetricChartIdentifier" }];
   BodyValue body = 3;
+}
+
+message QueryMetricBoardChartReply {
+  option (aster.common.v1.model) = { implicit_object: true rules: "{\"allOf\":[{\"required\":[\"chartRevision\"]}]}" };
+
+  MetricBoardChartResult metricBoardChartResult = 1 [(aster.common.v1.member) = { all_of: 1 }];
 }
 
 message DrilldownMetricBoardChartRequest {

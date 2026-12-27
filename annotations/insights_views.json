@@ -92,7 +92,7 @@
   },
   "createSavedView": {
     "summary": "Save a personal or shared project view",
-    "description": "Project members can save personal views. A shared view requires a project administrator.\nThe default scope is condition, which selects work items from saved criteria. A fixed view requires a work item type and can start empty or be seeded with active, visible work items of that type in the project.\nFilter and formulaSort settings require a selected work item type. Metadata reads project settings using the caller's current field permissions. Each query applies current record and field permissions.\nShared views start with project-wide access unless access settings are supplied at creation. Access settings and the view are committed together.\n",
+    "description": "Project members can save personal views. A shared view requires a project administrator.\nThe default scope is condition, which selects work items from saved criteria. A fixed view requires a work item type and can start empty or be seeded with active, visible work items of that type in the project.\nFilter and formulaSort settings require a selected work item type. Metadata reads project settings using the caller's current field permissions. Each query applies current record and field permissions.\nShared views start with project-wide access unless access settings are supplied at creation. Access settings and the view are committed together.\nFor a list or tree, schedule.zoom sets the initial scale. two_months spans two calendar months and half_year spans six. Invalid scales return HTTP 400.\n",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -118,6 +118,22 @@
           "schema": {
             "type": "string",
             "format": "uri-reference"
+          }
+        }
+      }
+    },
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "example": {
+            "name": "Release schedule",
+            "visibility": "private",
+            "mode": "list",
+            "typeId": "task",
+            "schedule": {
+              "layout": "gantt",
+              "zoom": "two_months"
+            }
           }
         }
       }
@@ -149,7 +165,7 @@
   },
   "updateSavedView": {
     "summary": "Replace saved view settings at a known revision",
-    "description": "Visibility is fixed when saving the view. Create a separate view to use another visibility.\nClear any module bindings before changing the type of a module's default view.\nSubmit the opaque revision from the caller's current view settings.\nCollaborators can save readable settings while retaining stored criteria and protected columns.\nThey can replace visible column slots and may omit query criteria or echo the criteria they can see.\nProject administrators can replace all shared view criteria. A personal view owner can request a full criteria replacement.\nAn edit with mode board supplies the entire board. An empty object clears the settings. Editors without replacement authority must send the board exactly as they see it. A mismatch returns HTTP 403 project_view_criteria_forbidden.\nScope defaults to condition and cannot change. For a fixed view, send scope fixed and its original typeId. A different scope returns HTTP 409 immutable_view_scope. Changing the type of a fixed view returns HTTP 409 immutable_fixed_view_type.\nManage fixed membership and view access through their own endpoints.\n",
+    "description": "Visibility is fixed when saving the view. Create a separate view to use another visibility.\nClear any module bindings before changing the type of a module's default view.\nSubmit the opaque revision from the caller's current view settings.\nCollaborators can save readable settings while retaining stored criteria and protected columns.\nThey can replace visible column slots and may omit query criteria or echo the criteria they can see.\nProject administrators can replace all shared view criteria. A personal view owner can request a full criteria replacement.\nAn edit with mode board supplies the entire board. An empty object clears the settings. Editors without replacement authority must send the board exactly as they see it. A mismatch returns HTTP 403 project_view_criteria_forbidden.\nScope defaults to condition and cannot change. For a fixed view, send scope fixed and its original typeId. A different scope returns HTTP 409 immutable_view_scope. Changing the type of a fixed view returns HTTP 409 immutable_fixed_view_type.\nManage fixed membership and view access through their own endpoints.\nThe schedule accepts the same zoom values as createSavedView, including two_months and half_year. Invalid scales return HTTP 400.\n",
     "requestBody": {
       "content": {
         "application/json": {
@@ -159,7 +175,11 @@
             "scope": "fixed",
             "typeId": "task",
             "mode": "list",
-            "revision": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+            "revision": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+            "schedule": {
+              "layout": "gantt",
+              "zoom": "half_year"
+            }
           }
         }
       }

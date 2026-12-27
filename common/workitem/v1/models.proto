@@ -1024,15 +1024,69 @@ message FileSignedRequest {
 // Every item takes the shared edits, or each item supplies its own edits.
 // An empty values map makes no edits. Empty assigneeIds and schedule clear
 // those properties and count as edits. Every item changes, or none does.
+message RecordBatchFieldChange {
+  option (aster.common.v1.model) = { component: true description: "Use set for a field value, including null to clear an optional field. An attachment field accepts only a clear. Only multi_select, multi_member and tags accept add, remove or both. Each list and the result allow up to 100 distinct IDs or 50 distinct tags. The two lists must be disjoint. Keep the order of retained values and append new values in request order. A missing removal or an existing addition has no effect." layout: ONE_OF };
+
+  message SetValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    aster.common.v1.NullableFieldValue set = 1 [(aster.common.v1.member) = { required: 1 }];
+  }
+
+  message Delta {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false,\"minProperties\":1}" };
+
+    repeated string add = 1 [(aster.common.v1.member) = { item_rules: "{\"minLength\":1,\"maxLength\":128}" rules: "{\"minItems\":1,\"maxItems\":100,\"uniqueItems\":true}" }];
+    repeated string remove = 2 [(aster.common.v1.member) = { item_rules: "{\"minLength\":1,\"maxLength\":128}" rules: "{\"minItems\":1,\"maxItems\":100,\"uniqueItems\":true}" }];
+  }
+
+  oneof variant {
+    SetValue assignment = 1;
+    Delta delta = 2;
+  }
+}
+
+message RecordBatchAssigneeChange {
+  option (aster.common.v1.model) = { component: true description: "Members can replace the list with set (an empty array clears), or supply add, remove or both with disjoint IDs. Adding an existing assignee or removing an absent one has no effect. The result may have up to 50 assignees." layout: ONE_OF };
+
+  message SetValue {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false}" };
+
+    repeated aster.common.v1.Id set = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"maxItems\":50,\"uniqueItems\":true}" }];
+  }
+
+  message Delta {
+    option (aster.common.v1.model) = { rules: "{\"additionalProperties\":false,\"minProperties\":1}" };
+
+    repeated aster.common.v1.Id add = 1 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":50,\"uniqueItems\":true}" }];
+    repeated aster.common.v1.Id remove = 2 [(aster.common.v1.member) = { rules: "{\"minItems\":1,\"maxItems\":50,\"uniqueItems\":true}" }];
+  }
+
+  oneof variant {
+    SetValue assignment = 1;
+    Delta delta = 2;
+  }
+}
+
+message RecordBatchSprint {
+  option (aster.common.v1.model) = { component: true description: "A member can set a readable, mutable sprint in this project with status category todo or in_progress. Send null to remove the sprint. Omit sprintId to leave membership unchanged." layout: ONE_OF };
+
+  oneof variant {
+    string id = 1 [(aster.common.v1.member) = { alias: "WorkItemId" }];
+    google.protobuf.NullValue null = 2 [(aster.common.v1.member) = { null_value: true }];
+  }
+}
+
 message RecordBatchUpdateInput {
-  option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false,\"if\":{\"anyOf\":[{\"required\":[\"values\"],\"properties\":{\"values\":{\"minProperties\":1}}},{\"required\":[\"assigneeIds\"]},{\"required\":[\"schedule\"]}]},\"then\":{\"properties\":{\"items\":{\"items\":{\"properties\":{\"title\":false,\"values\":{\"maxProperties\":0},\"assigneeIds\":false,\"schedule\":false}}}}},\"else\":{\"properties\":{\"items\":{\"items\":{\"anyOf\":[{\"required\":[\"title\"]},{\"required\":[\"values\"],\"properties\":{\"values\":{\"minProperties\":1}}},{\"required\":[\"assigneeIds\"]},{\"required\":[\"schedule\"]}]}}}}}" };
+  option (aster.common.v1.model) = { component: true description: "Use shared changes with only IDs and revisions in items, or give every item its own changes. Each omitted property stays unchanged." rules: "{\"additionalProperties\":false,\"if\":{\"anyOf\":[{\"required\":[\"values\"]},{\"required\":[\"assigneeIds\"]},{\"required\":[\"schedule\"]},{\"required\":[\"sprintId\"]}]},\"then\":{\"properties\":{\"items\":{\"items\":{\"properties\":{\"title\":false,\"values\":false,\"assigneeIds\":false,\"schedule\":false,\"sprintId\":false}}}}},\"else\":{\"properties\":{\"items\":{\"items\":{\"anyOf\":[{\"required\":[\"title\"]},{\"required\":[\"values\"]},{\"required\":[\"assigneeIds\"]},{\"required\":[\"schedule\"]},{\"required\":[\"sprintId\"]}]}}}}}" };
 
   optional int64 expectedConfigRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
   repeated RecordBatchUpdateItem items = 2 [(aster.common.v1.member) = { required: 2 description: "Each record ID may occur only once." rules: "{\"minItems\":1,\"maxItems\":500}" }];
-  map<string, aster.common.v1.NullableFieldValue> values = 3 [(aster.common.v1.member) = { description: "Shared field assignments. A null field value clears an optional field. Attachment updates can only clear existing attachments." rules: "{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
-  repeated aster.common.v1.Id assigneeIds = 4 [(aster.common.v1.member) = { description: "Replace assignees on each record. An empty array clears assignees. Applications may not change assignees." }];
+  map<string, RecordBatchFieldChange> values = 3 [(aster.common.v1.member) = { description: "One change per field ID. Omitted fields keep their values." rules: "{\"minProperties\":1,\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
+  RecordBatchAssigneeChange assigneeIds = 4;
   aster.common.v1.Schedule schedule = 5 [(aster.common.v1.member) = { description: "Replace the schedule on each record. An empty object clears it." }];
   optional string previewHash = 6 [(aster.common.v1.member) = { rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
+  RecordBatchSprint sprintId = 7;
 }
 
 // One work item of a batch update. Without shared changes on the request, every
@@ -1044,9 +1098,10 @@ message RecordBatchUpdateItem {
   optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "WorkItemId" }];
   optional string revision = 2 [(aster.common.v1.member) = { required: 2 alias: "WorkItemRevision" }];
   optional string title = 3 [(aster.common.v1.member) = { description: "1 to 200 characters after trimming. The preview reports an invalid title on this item." }];
-  map<string, aster.common.v1.NullableFieldValue> values = 4 [(aster.common.v1.member) = { description: "Field assignments of this item. A null field value clears an optional field. Attachment updates can only clear existing attachments." rules: "{\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
-  repeated aster.common.v1.Id assigneeIds = 5 [(aster.common.v1.member) = { description: "Replace the assignees. An empty array clears them. Applications may not change assignees." }];
+  map<string, RecordBatchFieldChange> values = 4 [(aster.common.v1.member) = { description: "One change per field ID. Omitted fields keep their values." rules: "{\"minProperties\":1,\"maxProperties\":80,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
+  RecordBatchAssigneeChange assigneeIds = 5;
   aster.common.v1.Schedule schedule = 6 [(aster.common.v1.member) = { description: "Replace the schedule. An empty object clears it." }];
+  RecordBatchSprint sprintId = 7;
 }
 
 message WorkItemBatchItem {
@@ -1072,6 +1127,7 @@ message RecordBatchFieldError {
     PROPERTY_TITLE = 1 [(aster.common.v1.spelling) = "title"];
     PROPERTY_ASSIGNEES = 2 [(aster.common.v1.spelling) = "assignees"];
     PROPERTY_SCHEDULE = 3 [(aster.common.v1.spelling) = "schedule"];
+    PROPERTY_SPRINT = 4 [(aster.common.v1.spelling) = "sprint"];
   }
 
   optional string fieldId = 1 [(aster.common.v1.member) = { alias: "Id" }];
@@ -1282,6 +1338,17 @@ message RecordQueryPage {
   repeated aster.common.v1.WorkItemQuerySnapshot items = 4 [(aster.common.v1.member) = { required: 2 }];
   optional int64 total = 5 [(aster.common.v1.member) = { description: "Present when includeTotal is true. The number of matching work items visible to the caller across all pages, counted in the same snapshot as items." rules: "{\"minimum\":0}" }];
   optional int64 position = 6 [(aster.common.v1.member) = { description: "Where the item named by positionOf stands in the whole result, counted from 0 in the same snapshot as items. Absent when the item does not match the query or the caller cannot see it." rules: "{\"minimum\":0}" }];
+}
+
+message RecordAttachment {
+  option (aster.common.v1.model) = { component: true };
+
+  optional string id = 1 [(aster.common.v1.member) = { required: 1 alias: "FileUploadId" }];
+  optional string fieldId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
+  optional string fileName = 3 [(aster.common.v1.member) = { required: 3 }];
+  optional int64 sizeBytes = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"format\":\"int64\",\"minimum\":1}" }];
+  optional string contentType = 5 [(aster.common.v1.member) = { required: 5 description: "The usual media type of the file name, for an icon or a viewer. It was not checked against the content." }];
+  optional string uploadedAt = 6 [(aster.common.v1.member) = { required: 6 rules: "{\"format\":\"date-time\"}" }];
 }
 
 message WorkItemSnapshot {

@@ -754,7 +754,7 @@ message WorkloadTimelinePage {
 
     optional string date = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"date\"}" }];
     optional bool working = 2 [(aster.common.v1.member) = { required: 2 }];
-    optional int64 availableMinutes = 3 [(aster.common.v1.member) = { required: 3 description: "Minutes that one person can work on this date: the standard daily minutes of the tenant calendar on a workday, otherwise 0. It is the same for everyone, because personal leave is not recorded." rules: "{\"minimum\":0,\"maximum\":1440}" }];
+    optional int64 availableMinutes = 3 [(aster.common.v1.member) = { required: 3 description: "Organization calendar minutes for this date. A member's own availableMinutes accounts for their working weekdays and absences." rules: "{\"minimum\":0,\"maximum\":1440}" }];
   }
 
   optional int64 calendarRevision = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"format\":\"int64\",\"minimum\":0}" }];
@@ -776,7 +776,7 @@ message PanoramaWorkloadTimelineMember {
   optional int64 unscheduledCount = 6 [(aster.common.v1.member) = { required: 6 description: "Count of actionable items with blank plans in the filtered result for this member." rules: "{\"minimum\":0}" }];
   optional string allocatedMinutes = 7 [(aster.common.v1.member) = { description: "Decimal total of known planned minutes in the filtered window. Omitted when no item has a known allocation." }];
   repeated int64 dailyMinutes = 8 [(aster.common.v1.member) = { description: "The same planned minutes for each date of days, in the same order, rounded to whole minutes. Compare them with availableMinutes to find an overload. Omitted when no item has a known allocation." item_rules: "{\"minimum\":0}" rules: "{\"minItems\":1,\"maxItems\":366}" }];
-  repeated int64 availableMinutes = 9 [(aster.common.v1.member) = { description: "The minutes that this member can work on each date of days, in the same order. Omitted when they equal those of the organization." item_rules: "{\"minimum\":0}" rules: "{\"minItems\":1,\"maxItems\":366}" }];
+  repeated int64 availableMinutes = 9 [(aster.common.v1.member) = { description: "Minutes available after applying the member's working weekdays and absences to each date in days, in the same order. Omitted when they equal those of the organization." item_rules: "{\"minimum\":0}" rules: "{\"minItems\":1,\"maxItems\":366}" }];
 }
 
 message PanoramaWorkloadTimelineItem {

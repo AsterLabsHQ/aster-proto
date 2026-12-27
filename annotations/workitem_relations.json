@@ -17,7 +17,7 @@
       }
     ],
     "summary": "Read incoming and outgoing links for a visible active work item",
-    "description": "Both endpoints and the target selector field are subject to current access checks before pagination. An application needs a project grant and work_items:read. A view ID selects the relationship, direction, columns and saved filter of the caller's current detail form. Saved filter conditions apply before pagination and each condition can match only when the caller can read its field on the opposite endpoint. Custom column metadata is returned when the caller may read that field on at least one result on this page.",
+    "description": "The requested work item follows getRecord visibility. Members may read its links while it is archived. Applications require an active item. An invisible item returns 404 record_not_found. Archiving prevents link changes. Both endpoints and the target selector field are subject to current access checks before pagination. An application needs a project grant and work_items:read. A view ID selects the relationship, direction, columns and saved filter of the caller's current detail form. Saved filter conditions apply before pagination and each condition can match only when the caller can read its field on the opposite endpoint. Custom column metadata is returned when the caller may read that field on at least one result on this page.",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"

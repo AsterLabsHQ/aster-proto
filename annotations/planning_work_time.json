@@ -4,7 +4,7 @@
       "Records"
     ],
     "summary": "Read the current member's work-time overview across accessible projects",
-    "description": "Member-only. Includes the caller's non-voided entries for work items they can currently read, including readable archived work items. The start and end dates are inclusive. Dates must be ordered and span at most 366 calendar days, or the request returns HTTP 400 with invalid_my_work_time_range.\nEach page includes the full range's totals and one rollup per date in ascending order, evaluated using the current calendar revision. Entries are paginated by date and entry ID in descending order.\nNonworking dates have zero standard minutes and their recorded minutes still count. Saturation is actual minutes multiplied by 100 and divided by standard minutes. Saturation is omitted when standard minutes are zero.\nWhen enabled, dailyWorkTimeLimitMinutes is returned from the same calendar revision. The displayed totals reflect current access. Registration and correction checks count the member's non-voided minutes across all projects for that work date.\n",
+    "description": "Member-only. Includes the caller's non-voided entries for work items they can currently read, including readable archived work items. The start and end dates are inclusive. Dates must be ordered and span at most 366 calendar days, or the request returns HTTP 400 with invalid_my_work_time_range.\nEach page includes the full range's totals and one rollup per date in ascending order, evaluated using the current calendar revision. Entries are paginated by date and entry ID in descending order.\nNonworking dates have zero standard minutes and their recorded minutes still count. Saturation is actual minutes multiplied by 100 and divided by standard minutes. Saturation is omitted when standard minutes are zero.\nWhen enabled, dailyWorkTimeLimitMinutes is returned from the same calendar revision. The displayed totals reflect current access. Registration and correction checks count the member's non-voided minutes across all projects for that work date.\nEach entry includes the project's spaceId and the work item's displayCode when assigned. The member's working weekdays and absences determine availableMinutes and availableSaturationPercent. Standard minutes and the registration limit still come from the organization calendar.\n",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -28,6 +28,51 @@
             "const": "no-store"
           }
         }
+      },
+      "content": {
+        "application/json": {
+          "example": {
+            "startDate": "2026-02-04",
+            "endDate": "2026-02-04",
+            "calendarRevision": 1,
+            "standardDailyMinutes": 480,
+            "totalActualMinutes": 120,
+            "totalStandardMinutes": 480,
+            "totalAvailableMinutes": 240,
+            "entryCount": 1,
+            "saturationPercent": "25",
+            "availableSaturationPercent": "50",
+            "days": [
+              {
+                "workDate": "2026-02-04",
+                "working": true,
+                "actualMinutes": 120,
+                "standardMinutes": 480,
+                "availableMinutes": 240,
+                "entryCount": 1,
+                "saturationPercent": "25",
+                "availableSaturationPercent": "50"
+              }
+            ],
+            "items": [
+              {
+                "id": "019568c3-d4e5-7011-8a22-000000000001",
+                "spaceId": "engineering",
+                "projectId": "release",
+                "projectName": "Release",
+                "recordId": "019568c3-d4e5-7011-8a22-000000000002",
+                "recordTitle": "Check release notes",
+                "displayCode": "REL-42",
+                "memberId": "alex",
+                "workDate": "2026-02-04",
+                "minutes": 120,
+                "revision": 1,
+                "createdAt": "2026-02-04T11:00:00Z",
+                "updatedAt": "2026-02-04T11:00:00Z"
+              }
+            ]
+          }
+        }
       }
     }
   },
@@ -36,7 +81,7 @@
       "Records"
     ],
     "summary": "List the current member's active daily time entries for a work item",
-    "description": "A member can read their own entries while the work item remains accessible, including after the work item is archived, a node is reassigned, or its workflow changes. Lists exclude voided entries.\nEither date bound may be supplied independently. When both are supplied, the start date must be on or before the end date.\n",
+    "description": "Members may read their own non-voided entries on any work item they can read with getRecord, including archived items. Reassignment of a node or a workflow change does not hide earlier entries. An invisible item returns 404 record_not_found. Logging, correcting and voiding entries require an active item.\nEither date bound may be supplied independently. When both are supplied, the start date must be on or before the end date.",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"

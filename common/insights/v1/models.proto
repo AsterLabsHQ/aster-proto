@@ -15,7 +15,7 @@ message PanoramaReadRevision {
 }
 
 message MetricBoardChartSourceRevision {
-  option (aster.common.v1.model) = { component: true description: "Opaque data source revision from the chart query. Pass it back unchanged with every drilldown request for that result." layout: VALUE };
+  option (aster.common.v1.model) = { component: true description: "Opaque revision of the caller's source and chart definition. Only a saved chart result can be used for drilldown. Pass its source revision back unchanged." layout: VALUE };
 
   optional string value = 1 [(aster.common.v1.member) = { rules: "{\"minLength\":43,\"maxLength\":43,\"pattern\":\"^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$\"}" }];
 }
@@ -194,7 +194,7 @@ message PanoramaViewColumn {
   optional string id = 1 [(aster.common.v1.member) = { required: 1 description: "Stable logical column ID. Project and work item type mappings use field IDs. Reusing a field key never replaces a retired mapping." alias: "Id" }];
   optional string name = 2 [(aster.common.v1.member) = { required: 2 rules: "{\"minLength\":1,\"maxLength\":120}" }];
   optional bool unavailable = 3 [(aster.common.v1.member) = { description: "True for an editor administering a source with a broken mapping. Only accessible mappings are returned. Submit a replacement field ID in columns to repair the mapping." rules: "{\"readOnly\":true}" }];
-  optional OperationsKindKind operationsKind = 4 [(aster.common.v1.member) = { description: "Available in view detail when the column supports reader filter, sort and grouping. Depends on currently accessible source definitions." rules: "{\"readOnly\":true}" }];
+  optional OperationsKindKind operationsKind = 4 [(aster.common.v1.member) = { description: "Available when the column supports reader filtering, sorting and grouping. Metrics may also group by readable member, multi_member, multi_select and tags mappings without enabling those table operations." rules: "{\"readOnly\":true}" }];
   repeated MappingsItemValue mappings = 5 [(aster.common.v1.member) = { description: "Map at most one field per data source. All mapped fields in a column use the same kind." rules: "{\"minItems\":1,\"maxItems\":200}" }];
 }
 
@@ -252,7 +252,7 @@ message ProjectViewMetricResult {
   optional int64 chartRevision = 2 [(aster.common.v1.member) = { description: "Present when running a saved metric chart." alias: "Revision" }];
   optional bool permissionFiltered = 3 [(aster.common.v1.member) = { description: "True for public snapshots. Live responses report limited row access in the caller-visible source set or an application querying a project view." }];
   repeated PanoramaMetricBucket buckets = 4 [(aster.common.v1.member) = { required: 2 description: "An ungrouped query returns one total bucket with an empty keys array." rules: "{\"maxItems\":200}" }];
-  MetricChartPivotResult pivot = 5 [(aster.common.v1.member) = { description: "Present for saved pivot charts alongside the original query buckets." }];
+  MetricChartPivotResult pivot = 5 [(aster.common.v1.member) = { description: "Present for pivot displays alongside the original query buckets." }];
   aster.common.v1.MetricChartSnapshotSummary snapshot = 6;
 }
 
@@ -271,8 +271,8 @@ message PanoramaMetricBucket {
     optional string value = 1 [(aster.common.v1.member) = { nullable: true rules: "{\"maxLength\":4096}" }];
   }
 
-  repeated KeysItemValue keys = 1 [(aster.common.v1.member) = { required: 1 description: "One entry per query dimension, in order. A missing grouping value has a null entry. An ungrouped total has an empty array." rules: "{\"maxItems\":4}" }];
-  optional int64 rowCount = 2 [(aster.common.v1.member) = { required: 2 description: "Number of readable objects matching the common query and grouping before any measure-specific filter." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
+  repeated KeysItemValue keys = 1 [(aster.common.v1.member) = { required: 1 description: "One key per dimension in query order. Missing values and empty lists use null. Pass this tuple unchanged to drilldown. An ungrouped total has an empty array." rules: "{\"maxItems\":4}" }];
+  optional int64 rowCount = 2 [(aster.common.v1.member) = { required: 2 description: "Number of readable objects in this bucket before measure filters. A work item counts once per distinct key tuple, so bucket counts may sum to more than the ungrouped total." rules: "{\"format\":\"int64\",\"minimum\":0}" }];
   map<string, ValuesEntryValueValue> values = 3 [(aster.common.v1.member) = { required: 3 description: "Results keyed by measure ID. Counts and other numeric values are decimal text up to 4096 bytes. A numeric aggregate with no readable numeric values, a formula with a null operand, or division by zero yields null." rules: "{\"maxProperties\":8,\"propertyNames\":{\"$ref\":\"#/components/schemas/Id\"}}" }];
 }
 
@@ -482,10 +482,10 @@ message MetricBoardChartResult {
   option (aster.common.v1.model) = { component: true rules: "{\"additionalProperties\":false}" };
 
   optional int64 boardRevision = 1 [(aster.common.v1.member) = { required: 1 alias: "Revision" }];
-  optional int64 chartRevision = 2 [(aster.common.v1.member) = { required: 2 alias: "Revision" }];
-  optional string sourceRevision = 3 [(aster.common.v1.member) = { required: 3 alias: "MetricBoardChartSourceRevision" }];
+  optional int64 chartRevision = 2 [(aster.common.v1.member) = { description: "Required for a saved chart. Absent in a preview." alias: "Revision" }];
+  optional string sourceRevision = 3 [(aster.common.v1.member) = { required: 2 alias: "MetricBoardChartSourceRevision" }];
   optional bool permissionFiltered = 4 [(aster.common.v1.member) = { description: "Present when current reader permissions can narrow the result." }];
-  repeated PanoramaMetricBucket buckets = 5 [(aster.common.v1.member) = { required: 4 rules: "{\"maxItems\":200}" }];
+  repeated PanoramaMetricBucket buckets = 5 [(aster.common.v1.member) = { required: 3 rules: "{\"maxItems\":200}" }];
   MetricChartPivotResult pivot = 6;
   aster.common.v1.MetricChartSnapshotSummary snapshot = 7;
 }
