@@ -353,7 +353,7 @@ message ProjectCrossSpaceFieldBinding {
   optional string typeId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
   optional string fieldId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
   optional string relationId = 3 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
-  CrossSpaceCandidateScope candidateScope = 4 [(aster.common.v1.member) = { description: "Restricts new links. On replacement, an omitted or empty candidateScope leaves the binding with no scope restrictions." }];
+  CrossSpaceCandidateScope candidateScope = 4 [(aster.common.v1.member) = { required: 4 description: "Restricts new links. An empty object means that the binding has no restrictions." }];
 }
 
 message CrossSpaceCandidateScope {

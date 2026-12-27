@@ -63,7 +63,7 @@ message SavedViewInput {
 }
 
 message ProjectViewEditInput {
-  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"unevaluatedProperties\":false}" };
+  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"unevaluatedProperties\":false,\"if\":{\"required\":[\"mode\"],\"properties\":{\"mode\":{\"const\":\"board\"}}},\"then\":{\"required\":[\"board\"]}}" };
 
   message Fields2Value {
     optional string revision = 1 [(aster.common.v1.member) = { required: 1 alias: "ProjectViewSettingsRevision" }];
@@ -122,7 +122,7 @@ message SavedViewWritableFields {
   optional string groupFieldId = 17 [(aster.common.v1.member) = { description: "Optional select field to group the board of a single work item type." alias: "Id" }];
   repeated aster.common.v1.RecordQueryFieldSort fieldSorts = 18 [(aster.common.v1.member) = { description: "Saved ordering for list and board views, not combined with formulaSort. An explicit sort, formulaSort or fieldSorts in a query or query export takes precedence. Tree and schedule queries keep their own order." rules: "{\"minItems\":1,\"maxItems\":3}" }];
   repeated aster.common.v1.ViewQuickFilter quickFilters = 19 [(aster.common.v1.member) = { description: "Named filters that readers of the view switch on and off. A filter on fields that the caller cannot read is left out." rules: "{\"maxItems\":10}" }];
-  ProjectBoardViewSettings board = 20 [(aster.common.v1.member) = { description: "A direct project administrator can replace the entire board or omit it to clear the settings. Set replaceCriteria to true for an administrator-only audience or to replace your own private board as a non-administrator. Other edits must echo the complete visible board. Hidden settings remain unchanged on those edits." }];
+  ProjectBoardViewSettings board = 20 [(aster.common.v1.member) = { description: "Required when editing a view with mode board. An empty object means no board settings. A direct project administrator can replace the entire board. Set replaceCriteria to true for an administrator-only audience or to replace your own private board as a non-administrator. Other edits must echo the complete visible board, or send an empty object when none is visible. Hidden settings remain unchanged on those edits." }];
   aster.common.v1.ViewGroupBy groupBy = 21 [(aster.common.v1.member) = { description: "What the client groups by when the view opens, for list and board views. Pass it to groupRecords. A field has the kind select, multi_select, member, multi_member, boolean or tags. Not combined with groupFieldId. A board with lanes or limits groups by status only. Omission on update follows the rules of groupFieldId." }];
 }
 

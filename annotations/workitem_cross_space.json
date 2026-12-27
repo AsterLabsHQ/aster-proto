@@ -225,7 +225,7 @@
       "Configuration"
     ],
     "summary": "Replace project mappings from portable fields to active cross-space relations",
-    "description": "Bind relations whose approved local endpoint covers the field's type and workflow scope. Send candidateScope to restrict new links through the bound relation. Omitting candidateScope or sending an empty object removes any saved scope, even when the field and relation stay the same. An empty array clears the project mappings. A binding change does not delete business links.",
+    "description": "Bind relations whose approved local endpoint covers the field's type and workflow scope. Send candidateScope to restrict new links through the bound relation. Every binding carries candidateScope. An empty object means no restriction. An empty array clears the project mappings. A binding change does not delete business links.",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"

@@ -1152,7 +1152,7 @@ message UpdateProjectSettings {
 
   optional string name = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":1,\"maxLength\":120}" }];
   optional string expectedName = 2 [(aster.common.v1.member) = { required: 2 description: "The name that the caller has read." rules: "{\"minLength\":1,\"maxLength\":120}" }];
-  optional bool accessRequestsEnabled = 3 [(aster.common.v1.member) = { required: 3 description: "Whether eligible home-space members can submit new project access requests. Disabling requests leaves pending requests open." }];
+  optional bool accessRequestsEnabled = 3 [(aster.common.v1.member) = { description: "Whether eligible home-space members can submit new project access requests. Omit it to leave the setting unchanged. Disabling requests leaves pending requests open." }];
 }
 
 message ReplaceBusinessLineDirectory {

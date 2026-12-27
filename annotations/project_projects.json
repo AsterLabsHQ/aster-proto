@@ -168,7 +168,7 @@
       "Projects"
     ],
     "summary": "Update project settings",
-    "description": "A human member who administers the project or its home space must supply name, expectedName and accessRequestsEnabled on every update, including a rename. A missing field returns 400 invalid_json. Disabling requests leaves pending requests open. A concurrent name change returns a conflict.",
+    "description": "A human member who administers the project or its home space must supply name and expectedName. A missing field returns 400 invalid_json. Without accessRequestsEnabled the setting stays unchanged, so a rename never changes access. Disabling requests leaves pending requests open. A concurrent name change returns a conflict.",
     "requestBody": {
       "content": {
         "application/json": {

@@ -127,7 +127,7 @@
       "Applications"
     ],
     "summary": "Set the installation's role in a project that the tenant administrator also administers",
-    "description": "Rechecks the caller's current tenant and direct project authority under the write locks. Only an editor may receive automationAssign. Omitting it sets it to false on every write. Send true on each editor grant that should allow assignments. After revocation and regrant, publish a new revision of each rule using set_assignees. This permission does not allow direct application changes to assignees.",
+    "description": "Rechecks the caller's current tenant and direct project authority under the write locks. Only an editor may receive automationAssign. Send role and automationAssign on every write. A missing field returns 400 invalid_json. After revocation and regrant, publish a new revision of each rule using set_assignees. This permission does not allow direct application changes to assignees.",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error",
