@@ -13,7 +13,7 @@
   },
   "updateTenantWorkCalendar": {
     "summary": "Publish a work calendar revision",
-    "description": "Requires a tenant administrator and the current revision. Rule order determines precedence. Equivalent updates return the current revision.\nOmission of standardDailyMinutes or dailyWorkTimeLimitMinutes preserves the corresponding current value. Set dailyWorkTimeLimitMinutes to zero to remove the cap.\n",
+    "description": "Requires a tenant administrator and the current revision. Rule order determines precedence. Equivalent updates return the current revision.\nSend standardDailyMinutes as an integer from 1 to 1440. A missing or invalid value returns 400 invalid_json. Leave out dailyWorkTimeLimitMinutes to retain the current cap or set it to zero to remove the cap.\n",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -25,14 +25,34 @@
         "$ref": "#/components/responses/Error"
       }
     },
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "example": {
+            "revision": 0,
+            "standardDailyMinutes": 420,
+            "workingWeekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      }
+    },
     "success": {
       "description": "Published calendar."
     }
   },
   "previewTenantWorkCalendar": {
     "summary": "Resolve working and nonworking days for a date range",
-    "description": "The inclusive date range may contain up to 366 days. Tenant administrators may preview draft rules.",
+    "description": "The inclusive date range may contain up to 366 days. Tenant administrators may supply a draft calendar. Its standardDailyMinutes must be an integer from 1 to 1440. A missing or invalid value in the draft returns 400 invalid_json.",
     "responses": {
+      "400": {
+        "$ref": "#/components/responses/Error"
+      },
       "default": {
         "$ref": "#/components/responses/Error"
       }

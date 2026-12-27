@@ -48,7 +48,7 @@
       "Views"
     ],
     "summary": "Save changes to visible panorama view settings",
-    "description": "Supply the settings revision from this caller's view detail. The home space, visibility and scope remain fixed.\nOmitted settings retain their current values. A supplied sources or columns array replaces the caller-visible entries in that section and preserves settings the caller cannot read.\nRemoving a source requires complete management authority for that source and prunes its work items from a fixed view. A new column omits its ID and receives a server-generated ID.\nAn empty defaults object clears that section where the caller has the required authority. Use the access and fixed membership endpoints to update those settings.\nThe 1 MiB limit applies to the request. A stale settings revision returns 409 when the caller's visible settings have changed.\n",
+    "description": "Supply the settings revision from this caller's view detail. The home space, visibility and scope remain fixed. Leave scope out of the update body, including for a fixed panorama view.\nOmitted settings retain their current values. A supplied sources or columns array replaces the caller-visible entries in that section and preserves settings the caller cannot read.\nRemoving a source requires complete management authority for that source and prunes its work items from a fixed view. A new column omits its ID and receives a server-generated ID.\nAn empty defaults object clears that section where the caller has the required authority. Use the access and fixed membership endpoints to update those settings.\nThe 1 MiB limit applies to the request. A stale settings revision returns 409 when the caller's visible settings have changed.\n",
     "responses": {
       "409": {
         "$ref": "#/components/responses/Error"
@@ -111,7 +111,21 @@
       "Views"
     ],
     "summary": "Replace access settings of a shared panorama view",
-    "description": "Requires a current home-space administrator and their latest access revision from GET on this resource.\nMember grants name effective home-space members. Permission group grants name tenant-wide groups or groups from the home space.\nOmitting groupGrants keeps the current group grants. Supply an empty array to clear them. The resulting policy permits at most 200 member and group grants combined.\nRestricted access with both rosters empty admits home-space administrators. A collaborator can save view settings subject to current source permissions. Access to each source and its records and fields is evaluated for the current caller.\n",
+    "description": "Requires a current home-space administrator and their latest access revision from GET on this resource.\nMember grants name effective home-space members. Permission group grants name tenant-wide groups or groups from the home space.\nSend both grants and groupGrants in full. An empty groupGrants array clears group grants. A missing groupGrants array returns HTTP 400 invalid_json. The resulting policy permits at most 200 member and group grants combined.\nRestricted access with both rosters empty admits home-space administrators. A collaborator can save view settings subject to current source permissions. Access to each source and its records and fields is evaluated for the current caller.\n",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "example": {
+            "mode": "restricted",
+            "grants": [
+              { "memberId": "reviewer", "role": "viewer" }
+            ],
+            "groupGrants": [],
+            "revision": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+          }
+        }
+      }
+    },
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"

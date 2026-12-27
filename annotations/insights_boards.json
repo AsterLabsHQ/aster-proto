@@ -380,7 +380,21 @@
       "Views"
     ],
     "summary": "Replace metric board sharing and grants",
-    "description": "Requires current owner administrator access and the current board revision. Use space for a space-wide board, project for a project-wide board, or restricted for either owner.",
+    "description": "Requires current owner administrator access and the current board revision. Use space for a space-wide board, project for a project-wide board, or restricted for either owner. Send both grants and groupGrants in full. An empty groupGrants array clears group grants. A missing groupGrants array returns HTTP 400 invalid_json. The policy allows at most 200 member and group grants combined.",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "example": {
+            "mode": "restricted",
+            "grants": [],
+            "groupGrants": [
+              { "groupId": "reviewers", "role": "viewer" }
+            ],
+            "revision": 2
+          }
+        }
+      }
+    },
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"

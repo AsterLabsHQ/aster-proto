@@ -92,7 +92,7 @@
   },
   "createSavedView": {
     "summary": "Save a personal or shared project view",
-    "description": "Project members can save personal views. A shared view requires a project administrator.\nA condition view selects work items from saved criteria. A fixed view requires a work item type and can start empty or be seeded with active, visible work items of that type in the project.\nFilter and formulaSort settings require a selected work item type. Metadata reads project settings using the caller's current field permissions. Each query applies current record and field permissions.\nShared views start with project-wide access unless access settings are supplied at creation. Access settings and the view are committed together.\n",
+    "description": "Project members can save personal views. A shared view requires a project administrator.\nThe default scope is condition, which selects work items from saved criteria. A fixed view requires a work item type and can start empty or be seeded with active, visible work items of that type in the project.\nFilter and formulaSort settings require a selected work item type. Metadata reads project settings using the caller's current field permissions. Each query applies current record and field permissions.\nShared views start with project-wide access unless access settings are supplied at creation. Access settings and the view are committed together.\n",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -149,7 +149,21 @@
   },
   "updateSavedView": {
     "summary": "Replace saved view settings at a known revision",
-    "description": "Visibility is fixed when saving the view. Create a separate view to use another visibility.\nClear any module bindings before changing the type of a module's default view.\nSubmit the opaque revision from the caller's current view settings.\nCollaborators can save readable settings while retaining stored criteria and protected columns.\nThey can replace visible column slots and can omit criteria or echo their visible projection.\nProject administrators can replace all shared view criteria. A personal view owner can request a full criteria replacement.\nOmitting scope preserves the current scope. The scope and the work item type of a fixed view are immutable.\nManage fixed membership and view access through their own endpoints.\n",
+    "description": "Visibility is fixed when saving the view. Create a separate view to use another visibility.\nClear any module bindings before changing the type of a module's default view.\nSubmit the opaque revision from the caller's current view settings.\nCollaborators can save readable settings while retaining stored criteria and protected columns.\nThey can replace visible column slots and may omit query criteria or echo the criteria they can see.\nProject administrators can replace all shared view criteria. A personal view owner can request a full criteria replacement.\nWhen replacing board settings, supply the entire board or omit it to clear the settings. Editors without replacement authority must send the board exactly as they see it. A mismatch returns HTTP 403 project_view_criteria_forbidden.\nScope defaults to condition and cannot change. For a fixed view, send scope fixed and its original typeId. A different scope returns HTTP 409 immutable_view_scope. Changing the type of a fixed view returns HTTP 409 immutable_fixed_view_type.\nManage fixed membership and view access through their own endpoints.\n",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "example": {
+            "name": "Release checklist",
+            "visibility": "shared",
+            "scope": "fixed",
+            "typeId": "task",
+            "mode": "list",
+            "revision": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+          }
+        }
+      }
+    },
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -340,7 +354,21 @@
   },
   "updateProjectViewAccess": {
     "summary": "Replace access settings for a shared project view",
-    "description": "Requires a current project administrator and the current view revision.\nMember grants name distinct active project members. Permission group grants may name a tenant-wide group or a group from the project's space. A group must be active when adding or changing its grant.\nOmitting groupGrants keeps the current group grants. Supply an empty array to clear them. The resulting policy permits at most 200 member and group grants combined.\nRestricted access with both rosters empty admits project administrators.\nAn effective collaborator grant allows saving view settings and removing readable work items from fixed membership, including when a viewer grant also applies. Project administrators keep the authority to delete shared views and manage access.\nView grants work within current project membership, effective permission group membership, and work item, field, and export permissions.\n",
+    "description": "Requires a current project administrator and the current view revision.\nMember grants name distinct active project members. Permission group grants may name a tenant-wide group or a group from the project's space. A group must be active when adding or changing its grant.\nSend both grants and groupGrants in full. An empty groupGrants array clears group grants. A missing groupGrants array returns HTTP 400 invalid_json. The resulting policy permits at most 200 member and group grants combined.\nRestricted access with both rosters empty admits project administrators.\nAn effective collaborator grant allows saving view settings and removing readable work items from fixed membership, including when a viewer grant also applies. Project administrators keep the authority to delete shared views and manage access.\nView grants work within current project membership, effective permission group membership, and work item, field, and export permissions.\n",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "example": {
+            "mode": "restricted",
+            "grants": [],
+            "groupGrants": [
+              { "groupId": "reviewers", "role": "collaborator" }
+            ],
+            "revision": 3
+          }
+        }
+      }
+    },
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"

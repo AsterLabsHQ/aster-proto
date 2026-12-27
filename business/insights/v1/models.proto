@@ -105,8 +105,8 @@ message SavedViewWritableFields {
 
   optional string name = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":1}" }];
   optional VisibilityKind visibility = 2 [(aster.common.v1.member) = { required: 2 }];
-  optional CriteriaAudienceKind criteriaAudience = 3 [(aster.common.v1.member) = { description: "Shared views default to view_readers on create. On update, omission preserves the current audience. A direct project administrator can change it with replaceCriteria. The view_readers audience requires readable criteria and dependencies." }];
-  optional ScopeKind scope = 4 [(aster.common.v1.member) = { description: "Defaults to condition on create. On update, omission preserves the stored scope." }];
+  optional CriteriaAudienceKind criteriaAudience = 3 [(aster.common.v1.member) = { description: "Shared views default to view_readers on create. Updates retain the current audience unless you supply a new one. A direct project administrator can change it with replaceCriteria. The view_readers audience requires readable criteria and dependencies." }];
+  optional ScopeKind scope = 4 [(aster.common.v1.member) = { description: "Defaults to condition on create and update. For a fixed view, send fixed and the original typeId on every update." rules: "{\"default\":\"condition\"}" }];
   optional string typeId = 5 [(aster.common.v1.member) = { alias: "Id" }];
   optional ModeKind mode = 6 [(aster.common.v1.member) = { required: 3 }];
   aster.common.v1.ProjectTreeViewSettings tree = 7;
@@ -122,7 +122,7 @@ message SavedViewWritableFields {
   optional string groupFieldId = 17 [(aster.common.v1.member) = { description: "Optional select field to group the board of a single work item type." alias: "Id" }];
   repeated aster.common.v1.RecordQueryFieldSort fieldSorts = 18 [(aster.common.v1.member) = { description: "Saved ordering for list and board views, not combined with formulaSort. An explicit sort, formulaSort or fieldSorts in a query or query export takes precedence. Tree and schedule queries keep their own order." rules: "{\"minItems\":1,\"maxItems\":3}" }];
   repeated aster.common.v1.ViewQuickFilter quickFilters = 19 [(aster.common.v1.member) = { description: "Named filters that readers of the view switch on and off. A filter on fields that the caller cannot read is left out." rules: "{\"maxItems\":10}" }];
-  ProjectBoardViewSettings board = 20 [(aster.common.v1.member) = { description: "The complete settings. Omission clears them. Changing a shared board requires a direct project administrator. Set replaceCriteria to true for an administrator-only audience or when editing your own private board as a non-administrator." }];
+  ProjectBoardViewSettings board = 20 [(aster.common.v1.member) = { description: "A direct project administrator can replace the entire board or omit it to clear the settings. Set replaceCriteria to true for an administrator-only audience or to replace your own private board as a non-administrator. Other edits must echo the complete visible board. Hidden settings remain unchanged on those edits." }];
   aster.common.v1.ViewGroupBy groupBy = 21 [(aster.common.v1.member) = { description: "What the client groups by when the view opens, for list and board views. Pass it to groupRecords. A field has the kind select, multi_select, member, multi_member, boolean or tags. Not combined with groupFieldId. A board with lanes or limits groups by status only. Omission on update follows the rules of groupFieldId." }];
 }
 
@@ -255,7 +255,7 @@ message SavedViewMetadata {
   optional VisibilityKind visibility = 3 [(aster.common.v1.member) = { required: 3 }];
   optional CriteriaAudienceKind criteriaAudience = 4 [(aster.common.v1.member) = { description: "Visible query audience for a shared view. Private views omit this field." }];
   ViewAccessMode accessMode = 5 [(aster.common.v1.member) = { description: "Access mode for a shared view. The access endpoint returns the roster to project administrators." }];
-  optional ScopeKind scope = 6 [(aster.common.v1.member) = { description: "The fixed value identifies a fixed view. Omitted scope means condition." }];
+  optional ScopeKind scope = 6 [(aster.common.v1.member) = { required: 10 description: "The saved scope is condition or fixed." }];
   optional string typeId = 7 [(aster.common.v1.member) = { alias: "Id" }];
   optional ModeKind mode = 8 [(aster.common.v1.member) = { required: 4 }];
   aster.common.v1.ProjectTreeViewSettings tree = 9;
@@ -343,12 +343,12 @@ message ViewAccessInput {
 
   ViewAccessMode mode = 1 [(aster.common.v1.member) = { required: 1 }];
   ViewAccessGrants grants = 2 [(aster.common.v1.member) = { required: 2 }];
-  ViewAccessGroupGrants groupGrants = 3 [(aster.common.v1.member) = { description: "Omission preserves the current permission group grants. An empty array clears them." }];
-  optional int64 revision = 4 [(aster.common.v1.member) = { required: 3 alias: "Revision" }];
+  ViewAccessGroupGrants groupGrants = 3 [(aster.common.v1.member) = { required: 3 description: "Complete list of permission group grants. Send an empty array to clear all group grants." }];
+  optional int64 revision = 4 [(aster.common.v1.member) = { required: 4 alias: "Revision" }];
 }
 
 message ViewAccessResponse {
-  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"allOf\":[{\"required\":[\"groupGrants\"]}]}" };
+  option (aster.common.v1.model) = { component: true implicit_object: true };
 
   ViewAccessInput viewAccessInput = 1 [(aster.common.v1.member) = { all_of: 1 }];
 }
@@ -401,7 +401,7 @@ message PanoramaViewInput {
   optional string name = 1 [(aster.common.v1.member) = { required: 1 rules: "{\"minLength\":1,\"maxLength\":120}" }];
   optional string spaceId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
   optional VisibilityKind visibility = 3 [(aster.common.v1.member) = { required: 3 }];
-  PanoramaViewScope scope = 4 [(aster.common.v1.member) = { description: "Omission means condition scope." }];
+  PanoramaViewScope scope = 4 [(aster.common.v1.member) = { description: "Defaults to condition. Send fixed to select work items explicitly." rules: "{\"default\":\"condition\"}" }];
   PanoramaViewAccessSettings access = 5 [(aster.common.v1.member) = { description: "Create-only access settings for a shared panorama view. Omission uses space access with empty grant rosters." }];
   repeated PanoramaViewRecordRef records = 6 [(aster.common.v1.member) = { description: "Create-only seed for a fixed panorama view. References must name active, readable work items from configured sources." rules: "{\"maxItems\":500,\"uniqueItems\":true}" }];
   aster.common.v1.RecordQuerySort sort = 7;
@@ -459,7 +459,7 @@ message PanoramaView {
   optional string name = 2 [(aster.common.v1.member) = { required: 2 }];
   optional string spaceId = 3 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
   optional VisibilityKind visibility = 4 [(aster.common.v1.member) = { required: 4 }];
-  PanoramaViewScope scope = 5 [(aster.common.v1.member) = { description: "Fixed scope is explicit. Omitted scope means condition." }];
+  PanoramaViewScope scope = 5 [(aster.common.v1.member) = { required: 9 description: "The saved scope is condition or fixed." }];
   PanoramaViewAccessMode accessMode = 6;
   aster.common.v1.RecordQuerySort sort = 7;
   repeated PanoramaViewSource sources = 8;
@@ -526,12 +526,12 @@ message PanoramaViewAccessInput {
 
   PanoramaViewAccessMode mode = 1 [(aster.common.v1.member) = { required: 1 }];
   ViewAccessGrants grants = 2 [(aster.common.v1.member) = { required: 2 }];
-  ViewAccessGroupGrants groupGrants = 3 [(aster.common.v1.member) = { description: "Omission preserves the current permission group grants. An empty array clears them." }];
-  optional string revision = 4 [(aster.common.v1.member) = { required: 3 rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
+  ViewAccessGroupGrants groupGrants = 3 [(aster.common.v1.member) = { required: 3 description: "Complete list of permission group grants. Send an empty array to clear all group grants." }];
+  optional string revision = 4 [(aster.common.v1.member) = { required: 4 rules: "{\"pattern\":\"^[0-9a-f]{64}$\"}" }];
 }
 
 message PanoramaViewAccessResponse {
-  option (aster.common.v1.model) = { component: true implicit_object: true rules: "{\"allOf\":[{\"required\":[\"groupGrants\"]}]}" };
+  option (aster.common.v1.model) = { component: true implicit_object: true };
 
   PanoramaViewAccessInput panoramaViewAccessInput = 1 [(aster.common.v1.member) = { all_of: 1 }];
 }
@@ -917,8 +917,8 @@ message MetricBoardAccessInput {
 
   optional ModeKind mode = 1 [(aster.common.v1.member) = { required: 1 }];
   ViewAccessGrants grants = 2 [(aster.common.v1.member) = { required: 2 }];
-  ViewAccessGroupGrants groupGrants = 3;
-  optional int64 revision = 4 [(aster.common.v1.member) = { required: 3 alias: "Revision" }];
+  ViewAccessGroupGrants groupGrants = 3 [(aster.common.v1.member) = { required: 3 description: "Complete list of permission group grants. Send an empty array to clear all group grants." }];
+  optional int64 revision = 4 [(aster.common.v1.member) = { required: 4 alias: "Revision" }];
 }
 
 message MetricBoardRecycleBinEntry {

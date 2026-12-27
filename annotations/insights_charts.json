@@ -4,7 +4,7 @@
       "Views"
     ],
     "summary": "Aggregate work items, nodes, subtasks, contributors, personal plans or workloads",
-    "description": "Applies the panorama source filters, fixed membership when configured, and this request's search and filter.\nSaved table defaults are ignored. Panorama, source, type, record and field permissions are evaluated for the caller.\nView scope, source filters, fixed selection and search select work items. Node and subtask modes derive their objects from those parents. Work-item workload modes use the selected records and can include their direct ordinary tasks.\nThese object modes allow at most 500 candidate source records and 5000 authorized node, subtask or workload rows. Exceeding either returns HTTP 400 with panorama_metric_object_limit.\nFor node, subtask and scheduling metrics, an optional dateRange determines the share of estimated minutes allocated to the requested window. An invalid range returns HTTP 400 with invalid_panorama_metric_date_range after its JSON shape is validated. An intersecting estimated schedule longer than 3660 days returns HTTP 400 with panorama_metric_allocation_range_limit.\nThe actualMinutes column for nodes and subtasks sums non-voided daily ledger minutes under current team work-time access. An independent actualDateRange filters by recorded work date. A malformed date or incompatible range returns HTTP 400 with invalid_panorama_metric_actual_date_range after its JSON shape is validated.\nContributor metrics use one row per readable node or direct subtask and member with at least one qualifying entry. A count measures these pairs. An optional actualDateRange selects contributing entries even for count-only queries. More than 5000 authorized pairs returns HTTP 400 with panorama_metric_contributor_limit.\nPersonal plan metrics use only the authenticated member's existing effective manual or dynamic node schedule. Work item and node visibility apply. Saved charts resolve that scope again for each viewer.\nPersonal workload metrics allocate the authenticated member's share of each visible node task over the task's schedule and then allocate the remainder over the member's node plan dates. Saved charts store the query and resolve the current viewer's workload each time.\nNode team workload metrics include rows for current node owners and assignees of visible node tasks, subject to active membership and current project, work item, node and task access.\nWork-item workloads use the published overall schedule of selected status-flow records and the built-in schedule of eligible ordinary tasks. Node-bound tasks are excluded to keep them within node workload metrics.\nTeam workload rows require an explicit teamWorkload rule on the current type of the record contributing the row. The 500-record limit applies to readable source candidates before per-record team authorization. Saved charts re-evaluate these permissions for each viewer.\nThe ordered dimensions array groups by up to four dimensions. Legacy requests with one dimension continue to receive a single key.\nEach base measure can apply its own additional filter. Bucket rowCount and the other measures keep their own record sets.\nFormula measures combine values already aggregated in the same bucket using measure references or exact decimal constants. A query may reference later measures and must have no missing or cyclic dependencies.\nMeasure values are decimal strings. Queries that exceed 200 buckets or the 4096-byte limit for a grouping key or measure value return HTTP 400 with panorama_metric_bucket_limit, panorama_metric_key_limit, or panorama_metric_value_limit.\n",
+    "description": "Applies the panorama source filters, fixed membership when configured, and this request's search and filter.\nSaved table defaults are ignored. Panorama, source, type, record and field permissions are evaluated for the caller.\nView scope, source filters, fixed selection and search select work items. Node and subtask modes derive their objects from those parents. Work-item workload modes use the selected records and can include their direct ordinary tasks.\nThese object modes allow at most 500 candidate source records and 5000 authorized node, subtask or workload rows. Exceeding either returns HTTP 400 with panorama_metric_object_limit.\nFor node, subtask and scheduling metrics, an optional dateRange determines the share of estimated minutes allocated to the requested window. An invalid range returns HTTP 400 with invalid_panorama_metric_date_range after its JSON shape is validated. An intersecting estimated schedule longer than 3660 days returns HTTP 400 with panorama_metric_allocation_range_limit.\nThe actualMinutes column for nodes and subtasks sums non-voided daily ledger minutes under current team work-time access. An independent actualDateRange filters by recorded work date. A malformed date or incompatible range returns HTTP 400 with invalid_panorama_metric_actual_date_range after its JSON shape is validated.\nContributor metrics use one row per readable node or direct subtask and member with at least one qualifying entry. A count measures these pairs. An optional actualDateRange selects contributing entries even for count-only queries. More than 5000 authorized pairs returns HTTP 400 with panorama_metric_contributor_limit.\nPersonal plan metrics use only the authenticated member's existing effective manual or dynamic node schedule. Work item and node visibility apply. Saved charts resolve that scope again for each viewer.\nPersonal workload metrics allocate the authenticated member's share of each visible node task over the task's schedule and then allocate the remainder over the member's node plan dates. Saved charts store the query and resolve the current viewer's workload each time.\nNode team workload metrics include rows for current node owners and assignees of visible node tasks, subject to active membership and current project, work item, node and task access.\nWork-item workloads use the published overall schedule of selected status-flow records and the built-in schedule of eligible ordinary tasks. Node-bound tasks are excluded to keep them within node workload metrics.\nTeam workload rows require an explicit teamWorkload rule on the current type of the record contributing the row. The 500-record limit applies to readable source candidates before per-record team authorization. Saved charts re-evaluate these permissions for each viewer.\nThe default object is work_item. To group results, supply one to four distinct entries in dimensions. Each bucket returns a keys array in the same order, with null for missing values. Omit dimensions for one total bucket with an empty keys array.\nEach base measure can apply its own additional filter. Bucket rowCount and the other measures keep their own record sets.\nFormula measures combine values already aggregated in the same bucket using measure references or exact decimal constants. A query may reference later measures and must have no missing or cyclic dependencies.\nMeasure values are decimal strings. Queries that exceed 200 buckets or the 4096-byte limit for a grouping key or measure value return HTTP 400 with panorama_metric_bucket_limit, panorama_metric_key_limit, or panorama_metric_value_limit.\n",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
@@ -22,8 +22,45 @@
         "$ref": "#/components/responses/Error"
       }
     },
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "example": {
+            "dimensions": [
+              {
+                "kind": "project"
+              }
+            ],
+            "measures": [
+              {
+                "id": "items",
+                "operation": "count"
+              }
+            ]
+          }
+        }
+      }
+    },
     "success": {
-      "description": "Authorized aggregate results."
+      "description": "Authorized aggregate results.",
+      "content": {
+        "application/json": {
+          "example": {
+            "viewRevision": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+            "buckets": [
+              {
+                "keys": [
+                  "project-a"
+                ],
+                "rowCount": 12,
+                "values": {
+                  "items": "12"
+                }
+              }
+            ]
+          }
+        }
+      }
     }
   },
   "drilldownPanoramaMetrics": {
@@ -31,7 +68,7 @@
       "Views"
     ],
     "summary": "Read the objects contributing to one ad hoc metric bucket",
-    "description": "Resubmit the same query and the view revision returned by the aggregate response. Select its measure ID and the full ordered bucket key tuple.\nThe selected measure's filter further narrows the readable objects. A numeric measure returns matching objects with readable numeric contributions. Panorama, source, work item, node and field permissions are evaluated for the caller.\nA formula returns the union of objects that contributed to its referenced base measures. Each item contains its contributions by base measure ID. A formula built entirely from constants returns an empty page.\nContinue with nextCursor and the same query, bucket, measure and revision. A changed view revision or stale cursor returns HTTP 409. An invalid request, invalid cursor, contribution over 4096 bytes, or excessive object scope returns HTTP 400.\nA cursor for date-range allocation also depends on the tenant work calendar revision.\n",
+    "description": "Resubmit the same query and the view revision returned by the aggregate response. Select its measure ID and copy the bucket's keys array unchanged.\nThe selected measure's filter further narrows the readable objects. A numeric measure returns matching objects with readable numeric contributions. Panorama, source, work item, node and field permissions are evaluated for the caller.\nA formula returns the union of objects that contributed to its referenced base measures. Each item contains its contributions by base measure ID. A formula built entirely from constants returns an empty page.\nContinue with nextCursor and the same query, bucket, measure and revision. A changed view revision or stale cursor returns HTTP 409. An invalid request, invalid cursor, contribution over 4096 bytes, or excessive object scope returns HTTP 400.\nA cursor for date-range allocation also depends on the tenant work calendar revision.\n",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"

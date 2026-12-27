@@ -353,7 +353,7 @@ message ProjectCrossSpaceFieldBinding {
   optional string typeId = 1 [(aster.common.v1.member) = { required: 1 alias: "Id" }];
   optional string fieldId = 2 [(aster.common.v1.member) = { required: 2 alias: "Id" }];
   optional string relationId = 3 [(aster.common.v1.member) = { required: 3 alias: "Id" }];
-  CrossSpaceCandidateScope candidateScope = 4;
+  CrossSpaceCandidateScope candidateScope = 4 [(aster.common.v1.member) = { description: "Restricts new links. On replacement, an omitted or empty candidateScope leaves the binding with no scope restrictions." }];
 }
 
 message CrossSpaceCandidateScope {
@@ -1475,7 +1475,7 @@ message UpdateRecordCommentInput {
   optional string body = 1 [(aster.common.v1.member) = { required: 1 alias: "RecordCommentBody" }];
   optional int64 revision = 2 [(aster.common.v1.member) = { required: 2 alias: "Revision" }];
   RecordCommentMentionMemberIds mentionMemberIds = 3 [(aster.common.v1.member) = { description: "Omit to preserve the existing mentions. Supply an empty array to clear them. A supplied list replaces the existing mentions and uses the same eligibility rules as creation." }];
-  RecordCommentFileIds fileIds = 4 [(aster.common.v1.member) = { description: "Omit to keep the files. An array replaces them in order, and an empty array removes them all. Retained files can change position without a new claim. New uploads must meet the same requirements as on creation." }];
+  RecordCommentFileIds fileIds = 4 [(aster.common.v1.member) = { description: "If omitted, the files stay unchanged. An array replaces them in order, and an empty array removes them all. Retained files can change position without a new claim. New uploads must meet the same requirements as on creation." }];
 }
 
 message RecordFollower {

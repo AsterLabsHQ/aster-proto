@@ -43,7 +43,7 @@
       }
     },
     "success": {
-      "description": "The current tenant profile. Historical timestamps can be unknown.",
+      "description": "The current tenant profile, including its slug, creation time and last update time.",
       "headers": {
         "X-Request-ID": {
           "$ref": "#/components/headers/RequestId"
@@ -452,7 +452,7 @@
       "Member Identity"
     ],
     "summary": "Replace a group at its current revision as a tenant administrator",
-    "description": "Submit the name, active flag and full list of direct member IDs. Send departmentIds to replace department bindings. An empty array clears them and omission preserves them. Disable a group by setting active to false. References to the group retain its ID, and it grants no permissions while inactive.\nRoster and directory changes take effect in work item commands without publishing another project definition. An unchanged request at the current revision returns that revision.\n",
+    "description": "Submit the name, active flag and full list of direct member IDs. Send departmentIds to replace department bindings. An empty array clears them. If departmentIds is absent, the bindings stay unchanged. Disable a group by setting active to false. References to the group retain its ID, and it grants no permissions while inactive.\nRoster and directory changes take effect in work item commands without publishing another project definition. An unchanged request at the current revision returns that revision.\n",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"

@@ -1244,7 +1244,7 @@
   },
   "createAccountOrganization": {
     "summary": "Create an organization",
-    "description": "The account becomes the owner. 403 organization_creation_disabled means that only platform administrators may do this. 409 organization_limit_reached means that the account created 3 organizations already. 409 tenant_slug_taken and 400 invalid_tenant_slug concern the slug. 409 single_tenant_limit means that the deployment has one organization only.",
+    "description": "The account becomes the owner. 403 organization_creation_disabled means that only platform administrators may do this. 409 organization_limit_reached means that the account created 3 organizations already. An unavailable system name or a malformed slug returns 400 invalid_tenant_slug. A slug already in use returns 409 tenant_slug_taken. 409 single_tenant_limit means that the deployment has one organization only.",
     "security": [
       {
         "accountSessionCookie": []

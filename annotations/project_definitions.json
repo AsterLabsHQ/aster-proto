@@ -255,10 +255,7 @@
         "$ref": "#/components/responses/Error"
       },
       "404": {
-        "$ref": "#/components/responses/Error"
-      },
-      "409": {
-        "description": "Existing project fields conflict when converted into reusable definitions for the draft.",
+        "description": "The project is missing or inaccessible, or the published configuration for the initial draft is unavailable (project_config_not_found).",
         "headers": {
           "X-Request-ID": {
             "$ref": "#/components/headers/RequestId"
@@ -290,7 +287,7 @@
       "Configuration"
     ],
     "summary": "Save a project business definition draft",
-    "description": "Requires a member who administers the project or its space. Send the complete\ndefinition configuration with the draft revision and the published project\nconfiguration revision it is based on. The first save uses draft revision 0.\nA save changes the draft only. This operation accepts a JSON body of up to 1 MiB.\nActive reused definitions are read-only and changes to them are rejected.\nIf the base is stale, review the current published configuration and use its\nrevision as the base for the reconciled draft.\n",
+    "description": "Requires a member who administers the project or its space. Send the complete\ndefinition configuration with the draft revision and the published project\nconfiguration revision it is based on. The first save uses draft revision 0.\nA save changes the draft only. This operation accepts a JSON body of up to 1 MiB.\nEach workflow node definition returns assigneeMode and defaultScheduleMode.\nOn input they default to role_linked and node_total, respectively. Use the\nexact actionPolicy rule and selector names. Unknown or duplicate properties\nand null rules or selectors return 400 invalid_json.\nActive reused definitions are read-only and changes to them are rejected.\nIf the base is stale, review the current published configuration and use its\nrevision as the base for the reconciled draft.\n",
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"

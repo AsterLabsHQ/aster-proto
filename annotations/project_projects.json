@@ -168,7 +168,18 @@
       "Projects"
     ],
     "summary": "Update project settings",
-    "description": "A project or home-space administrator can rename the project or change whether it accepts new access requests. Omit accessRequestsEnabled to preserve the current setting. Disabling requests leaves pending requests open. A name that changed meanwhile gives a conflict.",
+    "description": "A human member who administers the project or its home space must supply name, expectedName and accessRequestsEnabled on every update, including a rename. A missing field returns 400 invalid_json. Disabling requests leaves pending requests open. A concurrent name change returns a conflict.",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "example": {
+            "name": "Launch",
+            "expectedName": "Launch",
+            "accessRequestsEnabled": false
+          }
+        }
+      }
+    },
     "responses": {
       "400": {
         "$ref": "#/components/responses/Error"
