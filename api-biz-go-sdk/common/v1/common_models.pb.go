@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/v1/models.proto sha256: 1a21f8a53c8cfd45c28820699e269e55a08ced5e590211f95929af753167e960
+// common/v1/models.proto sha256: 7f7e18e0d968b785296a17cf6a1f1e0909b688b44845bd8e359875af5864256e
 // source: api-biz-go-sdk/common/v1/common_models.proto
 
 package commonv1
@@ -355,6 +355,10 @@ const PanoramaMetricDimension_PropertyValue_PROPERTY_CREATED_AT = v1.PanoramaMet
 const PanoramaMetricDimension_PropertyValue_PROPERTY_UPDATED_AT = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_UPDATED_AT
 const PanoramaMetricDimension_PropertyValue_PROPERTY_START_DATE = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_START_DATE
 const PanoramaMetricDimension_PropertyValue_PROPERTY_DUE_DATE = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_DUE_DATE
+const PanoramaMetricDimension_PropertyValue_PROPERTY_STATUS = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_STATUS
+const PanoramaMetricDimension_PropertyValue_PROPERTY_STATUS_CATEGORY = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_STATUS_CATEGORY
+const PanoramaMetricDimension_PropertyValue_PROPERTY_TYPE = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_TYPE
+const PanoramaMetricDimension_PropertyValue_PROPERTY_ASSIGNEE = v1.PanoramaMetricDimension_PropertyValue_PROPERTY_ASSIGNEE
 
 var PanoramaMetricDimension_PropertyValue_PropertyKind_name = v1.PanoramaMetricDimension_PropertyValue_PropertyKind_name
 var PanoramaMetricDimension_PropertyValue_PropertyKind_value = v1.PanoramaMetricDimension_PropertyValue_PropertyKind_value

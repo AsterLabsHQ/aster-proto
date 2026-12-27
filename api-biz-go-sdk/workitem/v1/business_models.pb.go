@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/workitem/v1/models.proto sha256: b49ea2af788de802ffffdc41b5d7b2c90a10e6a5ae18881cd870a6f5d5f1a0ce
+// business/workitem/v1/models.proto sha256: 79de750fe0318852723f20a827abee505a92d7e8c4aa3ccb5c4a1409b568d77f
 // source: api-biz-go-sdk/workitem/v1/business_models.proto
 
 package workitemv1
@@ -605,7 +605,6 @@ type CopyRecordResult = v1.CopyRecordResult
 type RecordCapabilitiesInput = v1.RecordCapabilitiesInput
 type RecordAttachmentsInput = v1.RecordAttachmentsInput
 type RecordAttachments = v1.RecordAttachments
-type RecordAttachment = v1.RecordAttachment
 type RecordCapabilities = v1.RecordCapabilities
 type RecordCapabilityItem = v1.RecordCapabilityItem
 type RecordTransitionTargetsInput = v1.RecordTransitionTargetsInput
@@ -720,6 +719,9 @@ type MyWorkPage_ReasonsItemValue = v1.MyWorkPage_ReasonsItemValue
 type MyWorkPage_DueDatesItemValue = v1.MyWorkPage_DueDatesItemValue
 type MyWorkPage_ItemsItemValue = v1.MyWorkPage_ItemsItemValue
 type MyWorkPage_SummaryValue = v1.MyWorkPage_SummaryValue
+type RecordGroupInput_Window = v1.RecordGroupInput_Window
+type RecordGroupResult_Card = v1.RecordGroupResult_Card
+type RecordGroupResult_Window = v1.RecordGroupResult_Window
 type RecordBatchLifecyclePreview_ItemsItemValue = v1.RecordBatchLifecyclePreview_ItemsItemValue
 type WorkItemBatchLifecycleItem_RevisionValue = v1.WorkItemBatchLifecycleItem_RevisionValue
 type RecordNodeFlow_Fields2Value = v1.RecordNodeFlow_Fields2Value

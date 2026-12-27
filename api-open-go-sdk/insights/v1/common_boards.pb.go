@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/insights/v1/boards.proto sha256: 22f4a7666f6fed5dec2d0e271c17bba47b2431b4b87c99306f2026de76c545a8
+// common/insights/v1/boards.proto sha256: 48b2ad2df51fac293a52aa2b4dbb10920eeee6f01492cddd0fcf1b481293e64d
 // source: api-open-go-sdk/insights/v1/common_boards.proto
 
 package insightsv1
@@ -29,6 +29,7 @@ type GetMetricBoardRequest = v1.GetMetricBoardRequest
 type ListMetricBoardChartsRequest = v1.ListMetricBoardChartsRequest
 type GetMetricBoardChartRequest = v1.GetMetricBoardChartRequest
 type QueryMetricBoardChartRequest = v1.QueryMetricBoardChartRequest
+type QueryMetricBoardChartReply = v1.QueryMetricBoardChartReply
 type DrilldownMetricBoardChartRequest = v1.DrilldownMetricBoardChartRequest
 type QueryMetricBoardChartRequest_BodyValue = v1.QueryMetricBoardChartRequest_BodyValue
 

@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/planning/v1/models.proto sha256: 7684cb5be9cb4ca43f72242645f17ead8aadce5af33fbd22b743942e858c3408
+// business/planning/v1/models.proto sha256: f3cfde8ac47536ca5213efb2011af83fa54b5cd4362e3c8af8bc2972c34ec3e5
 // source: api-biz-go-sdk/planning/v1/business_models.proto
 
 package planningv1
@@ -137,6 +137,7 @@ type CrossProjectPlanSchedulePreview_PlansItemValue_Fields2Value = v1.CrossProje
 type CrossProjectPlanScheduleItem_Fields2Value = v1.CrossProjectPlanScheduleItem_Fields2Value
 type CrossProjectPlanScheduleApplyResult_PlansItemValue = v1.CrossProjectPlanScheduleApplyResult_PlansItemValue
 type CrossProjectPlanScheduleApplyResult_PlansItemValue_Fields2Value = v1.CrossProjectPlanScheduleApplyResult_PlansItemValue_Fields2Value
+type MemberWorkTime_Weekday = v1.MemberWorkTime_Weekday
 
 var File_api_biz_go_sdk_planning_v1_business_models_proto protoreflect.FileDescriptor
 

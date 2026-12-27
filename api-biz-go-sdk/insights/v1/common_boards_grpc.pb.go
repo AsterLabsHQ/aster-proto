@@ -33,7 +33,7 @@ type BoardsAPIClient interface {
 	GetMetricBoard(ctx context.Context, in *GetMetricBoardRequest, opts ...grpc.CallOption) (*MetricBoard, error)
 	ListMetricBoardCharts(ctx context.Context, in *ListMetricBoardChartsRequest, opts ...grpc.CallOption) (*MetricBoardChartList, error)
 	GetMetricBoardChart(ctx context.Context, in *GetMetricBoardChartRequest, opts ...grpc.CallOption) (*MetricBoardChart, error)
-	QueryMetricBoardChart(ctx context.Context, in *QueryMetricBoardChartRequest, opts ...grpc.CallOption) (*MetricBoardChartResult, error)
+	QueryMetricBoardChart(ctx context.Context, in *QueryMetricBoardChartRequest, opts ...grpc.CallOption) (*QueryMetricBoardChartReply, error)
 	DrilldownMetricBoardChart(ctx context.Context, in *DrilldownMetricBoardChartRequest, opts ...grpc.CallOption) (*MetricBoardChartDrilldownPage, error)
 }
 
@@ -85,9 +85,9 @@ func (c *boardsAPIClient) GetMetricBoardChart(ctx context.Context, in *GetMetric
 	return out, nil
 }
 
-func (c *boardsAPIClient) QueryMetricBoardChart(ctx context.Context, in *QueryMetricBoardChartRequest, opts ...grpc.CallOption) (*MetricBoardChartResult, error) {
+func (c *boardsAPIClient) QueryMetricBoardChart(ctx context.Context, in *QueryMetricBoardChartRequest, opts ...grpc.CallOption) (*QueryMetricBoardChartReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(MetricBoardChartResult)
+	out := new(QueryMetricBoardChartReply)
 	err := c.cc.Invoke(ctx, BoardsAPI_QueryMetricBoardChart_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err

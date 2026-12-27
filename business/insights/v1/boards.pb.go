@@ -32,6 +32,7 @@ type GetMetricBoardRequest = v1.GetMetricBoardRequest
 type ListMetricBoardChartsRequest = v1.ListMetricBoardChartsRequest
 type GetMetricBoardChartRequest = v1.GetMetricBoardChartRequest
 type QueryMetricBoardChartRequest = v1.QueryMetricBoardChartRequest
+type QueryMetricBoardChartReply = v1.QueryMetricBoardChartReply
 type DrilldownMetricBoardChartRequest = v1.DrilldownMetricBoardChartRequest
 type QueryMetricBoardChartRequest_BodyValue = v1.QueryMetricBoardChartRequest_BodyValue
 
@@ -944,7 +945,7 @@ const file_business_insights_v1_boards_proto_rawDesc = "" +
 	"\n" +
 	"\b_boardIdB\n" +
 	"\n" +
-	"\b_chartId2\xf2\x18\n" +
+	"\b_chartId2\xca\x1a\n" +
 	"\x11BusinessBoardsAPI\x12\xca\x01\n" +
 	"\x18CreateProjectMetricBoard\x122.aster.insights.v1.CreateProjectMetricBoardRequest\x1a\x1e.aster.insights.v1.MetricBoard\"Z\xe2\xf3\x18\x1d\n" +
 	"\x18createProjectMetricBoard\x10\xc9\x01\x82\xd3\xe4\x93\x023:\x04body\"+/open/v1/projects/{projectId}/metric-boards\x12\xf6\x01\n" +
@@ -967,7 +968,9 @@ const file_business_insights_v1_boards_proto_rawDesc = "" +
 	"\x17UpdateMetricBoardAccess\x121.aster.insights.v1.UpdateMetricBoardAccessRequest\x1a).aster.insights.v1.MetricBoardAccessInput\"U\xe2\xf3\x18\x1c\n" +
 	"\x17updateMetricBoardAccess\x10\xc8\x01\x82\xd3\xe4\x93\x02/:\x04body\x1a'/open/v1/metric-boards/{boardId}/access\x12\xc5\x01\n" +
 	"\x16CreateMetricBoardChart\x120.aster.insights.v1.CreateMetricBoardChartRequest\x1a#.aster.insights.v1.MetricBoardChart\"T\xe2\xf3\x18\x1b\n" +
-	"\x16createMetricBoardChart\x10\xc9\x01\x82\xd3\xe4\x93\x02/:\x04body\"'/open/v1/metric-boards/{boardId}/charts\x12\xec\x01\n" +
+	"\x16createMetricBoardChart\x10\xc9\x01\x82\xd3\xe4\x93\x02/:\x04body\"'/open/v1/metric-boards/{boardId}/charts\x12\xd5\x01\n" +
+	"\x17PreviewMetricBoardChart\x120.aster.insights.v1.CreateMetricBoardChartRequest\x1a).aster.insights.v1.MetricBoardChartResult\"]\xe2\xf3\x18\x1c\n" +
+	"\x17previewMetricBoardChart\x10\xc8\x01\x82\xd3\xe4\x93\x027:\x04body\"//open/v1/metric-boards/{boardId}/charts:preview\x12\xec\x01\n" +
 	"\x1eListMetricBoardChartRecycleBin\x128.aster.insights.v1.ListMetricBoardChartRecycleBinRequest\x1a,.aster.insights.v1.MetricChartRecycleBinPage\"b\xe2\xf3\x18#\n" +
 	"\x1elistMetricBoardChartRecycleBin\x10\xc8\x01\x82\xd3\xe4\x93\x025\x123/open/v1/metric-boards/{boardId}/charts/recycle-bin\x12\xcf\x01\n" +
 	"\x16UpdateMetricBoardChart\x120.aster.insights.v1.UpdateMetricBoardChartRequest\x1a#.aster.insights.v1.MetricBoardChart\"^\xe2\xf3\x18\x1b\n" +
@@ -1019,8 +1022,9 @@ var file_business_insights_v1_boards_proto_goTypes = []any{
 	(*emptypb.Empty)(nil),                                // 25: google.protobuf.Empty
 	(*MetricBoardRecycleBinEntry)(nil),                   // 26: aster.insights.v1.MetricBoardRecycleBinEntry
 	(*v1.MetricBoardChart)(nil),                          // 27: aster.insights.v1.MetricBoardChart
-	(*MetricChartRecycleBinPage)(nil),                    // 28: aster.insights.v1.MetricChartRecycleBinPage
-	(*MetricChartRecycleBinEntry)(nil),                   // 29: aster.insights.v1.MetricChartRecycleBinEntry
+	(*v1.MetricBoardChartResult)(nil),                    // 28: aster.insights.v1.MetricBoardChartResult
+	(*MetricChartRecycleBinPage)(nil),                    // 29: aster.insights.v1.MetricChartRecycleBinPage
+	(*MetricChartRecycleBinEntry)(nil),                   // 30: aster.insights.v1.MetricChartRecycleBinEntry
 }
 var file_business_insights_v1_boards_proto_depIdxs = []int32{
 	15, // 0: aster.insights.v1.CreateProjectMetricBoardRequest.body:type_name -> aster.insights.v1.CreateProjectMetricBoardInput
@@ -1042,27 +1046,29 @@ var file_business_insights_v1_boards_proto_depIdxs = []int32{
 	8,  // 16: aster.insights.v1.BusinessBoardsAPI.GetMetricBoardAccess:input_type -> aster.insights.v1.GetMetricBoardAccessRequest
 	9,  // 17: aster.insights.v1.BusinessBoardsAPI.UpdateMetricBoardAccess:input_type -> aster.insights.v1.UpdateMetricBoardAccessRequest
 	10, // 18: aster.insights.v1.BusinessBoardsAPI.CreateMetricBoardChart:input_type -> aster.insights.v1.CreateMetricBoardChartRequest
-	11, // 19: aster.insights.v1.BusinessBoardsAPI.ListMetricBoardChartRecycleBin:input_type -> aster.insights.v1.ListMetricBoardChartRecycleBinRequest
-	12, // 20: aster.insights.v1.BusinessBoardsAPI.UpdateMetricBoardChart:input_type -> aster.insights.v1.UpdateMetricBoardChartRequest
-	13, // 21: aster.insights.v1.BusinessBoardsAPI.DeleteMetricBoardChart:input_type -> aster.insights.v1.DeleteMetricBoardChartRequest
-	14, // 22: aster.insights.v1.BusinessBoardsAPI.RestoreMetricBoardChartFromRecycleBin:input_type -> aster.insights.v1.RestoreMetricBoardChartFromRecycleBinRequest
-	22, // 23: aster.insights.v1.BusinessBoardsAPI.CreateProjectMetricBoard:output_type -> aster.insights.v1.MetricBoard
-	23, // 24: aster.insights.v1.BusinessBoardsAPI.ListProjectMetricBoardRecycleBin:output_type -> aster.insights.v1.MetricBoardRecycleBinPage
-	24, // 25: aster.insights.v1.BusinessBoardsAPI.ListSpaceMetricBoards:output_type -> aster.insights.v1.MetricBoardList
-	22, // 26: aster.insights.v1.BusinessBoardsAPI.CreateSpaceMetricBoard:output_type -> aster.insights.v1.MetricBoard
-	23, // 27: aster.insights.v1.BusinessBoardsAPI.ListSpaceMetricBoardRecycleBin:output_type -> aster.insights.v1.MetricBoardRecycleBinPage
-	22, // 28: aster.insights.v1.BusinessBoardsAPI.UpdateMetricBoard:output_type -> aster.insights.v1.MetricBoard
-	25, // 29: aster.insights.v1.BusinessBoardsAPI.DeleteMetricBoard:output_type -> google.protobuf.Empty
-	26, // 30: aster.insights.v1.BusinessBoardsAPI.RestoreMetricBoardFromRecycleBin:output_type -> aster.insights.v1.MetricBoardRecycleBinEntry
-	19, // 31: aster.insights.v1.BusinessBoardsAPI.GetMetricBoardAccess:output_type -> aster.insights.v1.MetricBoardAccessInput
-	19, // 32: aster.insights.v1.BusinessBoardsAPI.UpdateMetricBoardAccess:output_type -> aster.insights.v1.MetricBoardAccessInput
-	27, // 33: aster.insights.v1.BusinessBoardsAPI.CreateMetricBoardChart:output_type -> aster.insights.v1.MetricBoardChart
-	28, // 34: aster.insights.v1.BusinessBoardsAPI.ListMetricBoardChartRecycleBin:output_type -> aster.insights.v1.MetricChartRecycleBinPage
-	27, // 35: aster.insights.v1.BusinessBoardsAPI.UpdateMetricBoardChart:output_type -> aster.insights.v1.MetricBoardChart
-	25, // 36: aster.insights.v1.BusinessBoardsAPI.DeleteMetricBoardChart:output_type -> google.protobuf.Empty
-	29, // 37: aster.insights.v1.BusinessBoardsAPI.RestoreMetricBoardChartFromRecycleBin:output_type -> aster.insights.v1.MetricChartRecycleBinEntry
-	23, // [23:38] is the sub-list for method output_type
-	8,  // [8:23] is the sub-list for method input_type
+	10, // 19: aster.insights.v1.BusinessBoardsAPI.PreviewMetricBoardChart:input_type -> aster.insights.v1.CreateMetricBoardChartRequest
+	11, // 20: aster.insights.v1.BusinessBoardsAPI.ListMetricBoardChartRecycleBin:input_type -> aster.insights.v1.ListMetricBoardChartRecycleBinRequest
+	12, // 21: aster.insights.v1.BusinessBoardsAPI.UpdateMetricBoardChart:input_type -> aster.insights.v1.UpdateMetricBoardChartRequest
+	13, // 22: aster.insights.v1.BusinessBoardsAPI.DeleteMetricBoardChart:input_type -> aster.insights.v1.DeleteMetricBoardChartRequest
+	14, // 23: aster.insights.v1.BusinessBoardsAPI.RestoreMetricBoardChartFromRecycleBin:input_type -> aster.insights.v1.RestoreMetricBoardChartFromRecycleBinRequest
+	22, // 24: aster.insights.v1.BusinessBoardsAPI.CreateProjectMetricBoard:output_type -> aster.insights.v1.MetricBoard
+	23, // 25: aster.insights.v1.BusinessBoardsAPI.ListProjectMetricBoardRecycleBin:output_type -> aster.insights.v1.MetricBoardRecycleBinPage
+	24, // 26: aster.insights.v1.BusinessBoardsAPI.ListSpaceMetricBoards:output_type -> aster.insights.v1.MetricBoardList
+	22, // 27: aster.insights.v1.BusinessBoardsAPI.CreateSpaceMetricBoard:output_type -> aster.insights.v1.MetricBoard
+	23, // 28: aster.insights.v1.BusinessBoardsAPI.ListSpaceMetricBoardRecycleBin:output_type -> aster.insights.v1.MetricBoardRecycleBinPage
+	22, // 29: aster.insights.v1.BusinessBoardsAPI.UpdateMetricBoard:output_type -> aster.insights.v1.MetricBoard
+	25, // 30: aster.insights.v1.BusinessBoardsAPI.DeleteMetricBoard:output_type -> google.protobuf.Empty
+	26, // 31: aster.insights.v1.BusinessBoardsAPI.RestoreMetricBoardFromRecycleBin:output_type -> aster.insights.v1.MetricBoardRecycleBinEntry
+	19, // 32: aster.insights.v1.BusinessBoardsAPI.GetMetricBoardAccess:output_type -> aster.insights.v1.MetricBoardAccessInput
+	19, // 33: aster.insights.v1.BusinessBoardsAPI.UpdateMetricBoardAccess:output_type -> aster.insights.v1.MetricBoardAccessInput
+	27, // 34: aster.insights.v1.BusinessBoardsAPI.CreateMetricBoardChart:output_type -> aster.insights.v1.MetricBoardChart
+	28, // 35: aster.insights.v1.BusinessBoardsAPI.PreviewMetricBoardChart:output_type -> aster.insights.v1.MetricBoardChartResult
+	29, // 36: aster.insights.v1.BusinessBoardsAPI.ListMetricBoardChartRecycleBin:output_type -> aster.insights.v1.MetricChartRecycleBinPage
+	27, // 37: aster.insights.v1.BusinessBoardsAPI.UpdateMetricBoardChart:output_type -> aster.insights.v1.MetricBoardChart
+	25, // 38: aster.insights.v1.BusinessBoardsAPI.DeleteMetricBoardChart:output_type -> google.protobuf.Empty
+	30, // 39: aster.insights.v1.BusinessBoardsAPI.RestoreMetricBoardChartFromRecycleBin:output_type -> aster.insights.v1.MetricChartRecycleBinEntry
+	24, // [24:40] is the sub-list for method output_type
+	8,  // [8:24] is the sub-list for method input_type
 	8,  // [8:8] is the sub-list for extension type_name
 	8,  // [8:8] is the sub-list for extension extendee
 	0,  // [0:8] is the sub-list for field type_name

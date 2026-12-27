@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// business/planning/v1/calendars.proto sha256: 5fa556a2caffada57243aefbb82f79c43a20c9ae41d4337385f22d69bcafb74f
+// business/planning/v1/calendars.proto sha256: b31b6bef88f284e4df0e8f356ae36c5a1fbb2a03c1881d0247eaaa72bccb02e6
 // source: api-biz-go-sdk/planning/v1/business_calendars.proto
 
 package planningv1

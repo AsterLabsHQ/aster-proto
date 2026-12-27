@@ -496,6 +496,58 @@ func (x *GetRecordRequest) GetRecordId() string {
 	return ""
 }
 
+type GetRecordReply struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	WorkItemSnapshot *WorkItemSnapshot      `protobuf:"bytes,1,opt,name=workItemSnapshot,proto3" json:"workItemSnapshot,omitempty"`
+	Attachments      []*RecordAttachment    `protobuf:"bytes,2,rep,name=attachments,proto3" json:"attachments,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *GetRecordReply) Reset() {
+	*x = GetRecordReply{}
+	mi := &file_common_workitem_v1_records_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetRecordReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetRecordReply) ProtoMessage() {}
+
+func (x *GetRecordReply) ProtoReflect() protoreflect.Message {
+	mi := &file_common_workitem_v1_records_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetRecordReply.ProtoReflect.Descriptor instead.
+func (*GetRecordReply) Descriptor() ([]byte, []int) {
+	return file_common_workitem_v1_records_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *GetRecordReply) GetWorkItemSnapshot() *WorkItemSnapshot {
+	if x != nil {
+		return x.WorkItemSnapshot
+	}
+	return nil
+}
+
+func (x *GetRecordReply) GetAttachments() []*RecordAttachment {
+	if x != nil {
+		return x.Attachments
+	}
+	return nil
+}
+
 type UpdateRecordRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ProjectId     *string                `protobuf:"bytes,1,opt,name=projectId,proto3,oneof" json:"projectId,omitempty"`
@@ -507,7 +559,7 @@ type UpdateRecordRequest struct {
 
 func (x *UpdateRecordRequest) Reset() {
 	*x = UpdateRecordRequest{}
-	mi := &file_common_workitem_v1_records_proto_msgTypes[8]
+	mi := &file_common_workitem_v1_records_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -519,7 +571,7 @@ func (x *UpdateRecordRequest) String() string {
 func (*UpdateRecordRequest) ProtoMessage() {}
 
 func (x *UpdateRecordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_common_workitem_v1_records_proto_msgTypes[8]
+	mi := &file_common_workitem_v1_records_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -532,7 +584,7 @@ func (x *UpdateRecordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRecordRequest.ProtoReflect.Descriptor instead.
 func (*UpdateRecordRequest) Descriptor() ([]byte, []int) {
-	return file_common_workitem_v1_records_proto_rawDescGZIP(), []int{8}
+	return file_common_workitem_v1_records_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *UpdateRecordRequest) GetProjectId() string {
@@ -566,7 +618,7 @@ type GetRecordDetailFormRequest struct {
 
 func (x *GetRecordDetailFormRequest) Reset() {
 	*x = GetRecordDetailFormRequest{}
-	mi := &file_common_workitem_v1_records_proto_msgTypes[9]
+	mi := &file_common_workitem_v1_records_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -578,7 +630,7 @@ func (x *GetRecordDetailFormRequest) String() string {
 func (*GetRecordDetailFormRequest) ProtoMessage() {}
 
 func (x *GetRecordDetailFormRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_common_workitem_v1_records_proto_msgTypes[9]
+	mi := &file_common_workitem_v1_records_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -591,7 +643,7 @@ func (x *GetRecordDetailFormRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRecordDetailFormRequest.ProtoReflect.Descriptor instead.
 func (*GetRecordDetailFormRequest) Descriptor() ([]byte, []int) {
-	return file_common_workitem_v1_records_proto_rawDescGZIP(), []int{9}
+	return file_common_workitem_v1_records_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *GetRecordDetailFormRequest) GetProjectId() string {
@@ -618,7 +670,7 @@ type GetRecordRollupsRequest struct {
 
 func (x *GetRecordRollupsRequest) Reset() {
 	*x = GetRecordRollupsRequest{}
-	mi := &file_common_workitem_v1_records_proto_msgTypes[10]
+	mi := &file_common_workitem_v1_records_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -630,7 +682,7 @@ func (x *GetRecordRollupsRequest) String() string {
 func (*GetRecordRollupsRequest) ProtoMessage() {}
 
 func (x *GetRecordRollupsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_common_workitem_v1_records_proto_msgTypes[10]
+	mi := &file_common_workitem_v1_records_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -643,7 +695,7 @@ func (x *GetRecordRollupsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRecordRollupsRequest.ProtoReflect.Descriptor instead.
 func (*GetRecordRollupsRequest) Descriptor() ([]byte, []int) {
-	return file_common_workitem_v1_records_proto_rawDescGZIP(), []int{10}
+	return file_common_workitem_v1_records_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *GetRecordRollupsRequest) GetProjectId() string {
@@ -725,7 +777,10 @@ const file_common_workitem_v1_records_proto_rawDesc = "" +
 	"WorkItemIdH\x01R\brecordId\x88\x01\x01B\f\n" +
 	"\n" +
 	"_projectIdB\v\n" +
-	"\t_recordId\"\xdc\x01\n" +
+	"\t_recordId\"\xfd\x02\n" +
+	"\x0eGetRecordReply\x12W\n" +
+	"\x10workItemSnapshot\x18\x01 \x01(\v2#.aster.workitem.v1.WorkItemSnapshotB\x06\xd2\xf3\x18\x02(\x01R\x10workItemSnapshot\x12\x89\x02\n" +
+	"\vattachments\x18\x02 \x03(\v2#.aster.workitem.v1.RecordAttachmentB\xc1\x01\xd2\xf3\x18\xbc\x01\b\x01\x1a\xb7\x01Committed files in readable attachment fields. Match fieldId and id to the upload IDs in values. The order within each field comes from values. Empty when there are no readable files.R\vattachments:\x06\xca\xf3\x18\x02\x18\x01\"\xdc\x01\n" +
 	"\x13UpdateRecordRequest\x12<\n" +
 	"\tprojectId\x18\x01 \x01(\tB\x19\xd2\xf3\x18\x15:\x0f\x12\tProjectId\x18\x01 \x01b\x02IdH\x00R\tprojectId\x88\x01\x01\x127\n" +
 	"\brecordId\x18\x02 \x01(\tB\x16\xd2\xf3\x18\x12:\x04\x18\x01 \x01b\n" +
@@ -747,7 +802,7 @@ const file_common_workitem_v1_records_proto_rawDesc = "" +
 	"WorkItemIdH\x01R\brecordId\x88\x01\x01B\f\n" +
 	"\n" +
 	"_projectIdB\v\n" +
-	"\t_recordId2\x91\x11\n" +
+	"\t_recordId2\xff\x10\n" +
 	"\n" +
 	"RecordsAPI\x12\xc6\x01\n" +
 	"\x16GetProjectRecordSchema\x120.aster.workitem.v1.GetProjectRecordSchemaRequest\x1a&.aster.workitem.v1.ProjectRecordSchema\"R\xe2\xf3\x18\x1b\n" +
@@ -766,9 +821,9 @@ const file_common_workitem_v1_records_proto_rawDesc = "" +
 	"\rexportRecords\x10\xc8\x01\x18\x05B\n" +
 	"\n" +
 	"\btext/csvBE\n" +
-	"Aapplication/vnd.openxmlformats-officedocument.spreadsheetml.sheet\x10\x01\x82\xd3\xe4\x93\x024:\x04body\",/open/v1/projects/{projectId}/records:export\x12\xb1\x01\n" +
-	"\tGetRecord\x12#.aster.workitem.v1.GetRecordRequest\x1a#.aster.workitem.v1.WorkItemSnapshot\"Z\xe2\xf3\x18\x1e\n" +
-	"\tgetRecord\x10\xc8\x012\x0eWorkItemResult\x82\xd3\xe4\x93\x022\x120/open/v1/projects/{projectId}/records/{recordId}\x12\xb0\x01\n" +
+	"Aapplication/vnd.openxmlformats-officedocument.spreadsheetml.sheet\x10\x01\x82\xd3\xe4\x93\x024:\x04body\",/open/v1/projects/{projectId}/records:export\x12\x9f\x01\n" +
+	"\tGetRecord\x12#.aster.workitem.v1.GetRecordRequest\x1a!.aster.workitem.v1.GetRecordReply\"J\xe2\xf3\x18\x0e\n" +
+	"\tgetRecord\x10\xc8\x01\x82\xd3\xe4\x93\x022\x120/open/v1/projects/{projectId}/records/{recordId}\x12\xb0\x01\n" +
 	"\fUpdateRecord\x12&.aster.workitem.v1.UpdateRecordRequest\x1a#.aster.workitem.v1.WorkItemSnapshot\"S\xe2\xf3\x18\x11\n" +
 	"\fupdateRecord\x10\xc8\x01\x82\xd3\xe4\x93\x028:\x04body20/open/v1/projects/{projectId}/records/{recordId}\x12\xd7\x01\n" +
 	"\x13GetRecordDetailForm\x12-.aster.workitem.v1.GetRecordDetailFormRequest\x1a\x1d.aster.workitem.v1.RecordForm\"r\xe2\xf3\x18*\n" +
@@ -788,7 +843,7 @@ func file_common_workitem_v1_records_proto_rawDescGZIP() []byte {
 	return file_common_workitem_v1_records_proto_rawDescData
 }
 
-var file_common_workitem_v1_records_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_common_workitem_v1_records_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_common_workitem_v1_records_proto_goTypes = []any{
 	(*GetProjectRecordSchemaRequest)(nil),     // 0: aster.workitem.v1.GetProjectRecordSchemaRequest
 	(*GetCreateRecordFormRequest)(nil),        // 1: aster.workitem.v1.GetCreateRecordFormRequest
@@ -798,60 +853,64 @@ var file_common_workitem_v1_records_proto_goTypes = []any{
 	(*CreateRecordRequest)(nil),               // 5: aster.workitem.v1.CreateRecordRequest
 	(*ExportRecordsRequest)(nil),              // 6: aster.workitem.v1.ExportRecordsRequest
 	(*GetRecordRequest)(nil),                  // 7: aster.workitem.v1.GetRecordRequest
-	(*UpdateRecordRequest)(nil),               // 8: aster.workitem.v1.UpdateRecordRequest
-	(*GetRecordDetailFormRequest)(nil),        // 9: aster.workitem.v1.GetRecordDetailFormRequest
-	(*GetRecordRollupsRequest)(nil),           // 10: aster.workitem.v1.GetRecordRollupsRequest
-	(*CrossProjectRecordQueryInput)(nil),      // 11: aster.workitem.v1.CrossProjectRecordQueryInput
-	(*RecordQueryInput)(nil),                  // 12: aster.workitem.v1.RecordQueryInput
-	(*v1.Id)(nil),                             // 13: aster.common.v1.Id
-	(*v1.RecordQuerySort)(nil),                // 14: aster.common.v1.RecordQuerySort
-	(*CreateRecord)(nil),                      // 15: aster.workitem.v1.CreateRecord
-	(*RecordExportInput)(nil),                 // 16: aster.workitem.v1.RecordExportInput
-	(*UpdateRecord)(nil),                      // 17: aster.workitem.v1.UpdateRecord
-	(*ProjectRecordSchema)(nil),               // 18: aster.workitem.v1.ProjectRecordSchema
-	(*RecordForm)(nil),                        // 19: aster.workitem.v1.RecordForm
-	(*CrossProjectRecordQueryPage)(nil),       // 20: aster.workitem.v1.CrossProjectRecordQueryPage
-	(*RecordQueryPage)(nil),                   // 21: aster.workitem.v1.RecordQueryPage
-	(*WorkItemSnapshot)(nil),                  // 22: aster.workitem.v1.WorkItemSnapshot
-	(*httpbody.HttpBody)(nil),                 // 23: google.api.HttpBody
-	(*RecordRollups)(nil),                     // 24: aster.workitem.v1.RecordRollups
+	(*GetRecordReply)(nil),                    // 8: aster.workitem.v1.GetRecordReply
+	(*UpdateRecordRequest)(nil),               // 9: aster.workitem.v1.UpdateRecordRequest
+	(*GetRecordDetailFormRequest)(nil),        // 10: aster.workitem.v1.GetRecordDetailFormRequest
+	(*GetRecordRollupsRequest)(nil),           // 11: aster.workitem.v1.GetRecordRollupsRequest
+	(*CrossProjectRecordQueryInput)(nil),      // 12: aster.workitem.v1.CrossProjectRecordQueryInput
+	(*RecordQueryInput)(nil),                  // 13: aster.workitem.v1.RecordQueryInput
+	(*v1.Id)(nil),                             // 14: aster.common.v1.Id
+	(*v1.RecordQuerySort)(nil),                // 15: aster.common.v1.RecordQuerySort
+	(*CreateRecord)(nil),                      // 16: aster.workitem.v1.CreateRecord
+	(*RecordExportInput)(nil),                 // 17: aster.workitem.v1.RecordExportInput
+	(*WorkItemSnapshot)(nil),                  // 18: aster.workitem.v1.WorkItemSnapshot
+	(*RecordAttachment)(nil),                  // 19: aster.workitem.v1.RecordAttachment
+	(*UpdateRecord)(nil),                      // 20: aster.workitem.v1.UpdateRecord
+	(*ProjectRecordSchema)(nil),               // 21: aster.workitem.v1.ProjectRecordSchema
+	(*RecordForm)(nil),                        // 22: aster.workitem.v1.RecordForm
+	(*CrossProjectRecordQueryPage)(nil),       // 23: aster.workitem.v1.CrossProjectRecordQueryPage
+	(*RecordQueryPage)(nil),                   // 24: aster.workitem.v1.RecordQueryPage
+	(*httpbody.HttpBody)(nil),                 // 25: google.api.HttpBody
+	(*RecordRollups)(nil),                     // 26: aster.workitem.v1.RecordRollups
 }
 var file_common_workitem_v1_records_proto_depIdxs = []int32{
-	11, // 0: aster.workitem.v1.QueryRecordsAcrossProjectsRequest.body:type_name -> aster.workitem.v1.CrossProjectRecordQueryInput
-	12, // 1: aster.workitem.v1.QueryRecordsRequest.body:type_name -> aster.workitem.v1.RecordQueryInput
-	13, // 2: aster.workitem.v1.ListRecordsRequest.typeId:type_name -> aster.common.v1.Id
-	13, // 3: aster.workitem.v1.ListRecordsRequest.statusId:type_name -> aster.common.v1.Id
-	14, // 4: aster.workitem.v1.ListRecordsRequest.sort:type_name -> aster.common.v1.RecordQuerySort
-	15, // 5: aster.workitem.v1.CreateRecordRequest.body:type_name -> aster.workitem.v1.CreateRecord
-	16, // 6: aster.workitem.v1.ExportRecordsRequest.body:type_name -> aster.workitem.v1.RecordExportInput
-	17, // 7: aster.workitem.v1.UpdateRecordRequest.body:type_name -> aster.workitem.v1.UpdateRecord
-	0,  // 8: aster.workitem.v1.RecordsAPI.GetProjectRecordSchema:input_type -> aster.workitem.v1.GetProjectRecordSchemaRequest
-	1,  // 9: aster.workitem.v1.RecordsAPI.GetCreateRecordForm:input_type -> aster.workitem.v1.GetCreateRecordFormRequest
-	2,  // 10: aster.workitem.v1.RecordsAPI.QueryRecordsAcrossProjects:input_type -> aster.workitem.v1.QueryRecordsAcrossProjectsRequest
-	3,  // 11: aster.workitem.v1.RecordsAPI.QueryRecords:input_type -> aster.workitem.v1.QueryRecordsRequest
-	4,  // 12: aster.workitem.v1.RecordsAPI.ListRecords:input_type -> aster.workitem.v1.ListRecordsRequest
-	5,  // 13: aster.workitem.v1.RecordsAPI.CreateRecord:input_type -> aster.workitem.v1.CreateRecordRequest
-	6,  // 14: aster.workitem.v1.RecordsAPI.ExportRecords:input_type -> aster.workitem.v1.ExportRecordsRequest
-	7,  // 15: aster.workitem.v1.RecordsAPI.GetRecord:input_type -> aster.workitem.v1.GetRecordRequest
-	8,  // 16: aster.workitem.v1.RecordsAPI.UpdateRecord:input_type -> aster.workitem.v1.UpdateRecordRequest
-	9,  // 17: aster.workitem.v1.RecordsAPI.GetRecordDetailForm:input_type -> aster.workitem.v1.GetRecordDetailFormRequest
-	10, // 18: aster.workitem.v1.RecordsAPI.GetRecordRollups:input_type -> aster.workitem.v1.GetRecordRollupsRequest
-	18, // 19: aster.workitem.v1.RecordsAPI.GetProjectRecordSchema:output_type -> aster.workitem.v1.ProjectRecordSchema
-	19, // 20: aster.workitem.v1.RecordsAPI.GetCreateRecordForm:output_type -> aster.workitem.v1.RecordForm
-	20, // 21: aster.workitem.v1.RecordsAPI.QueryRecordsAcrossProjects:output_type -> aster.workitem.v1.CrossProjectRecordQueryPage
-	21, // 22: aster.workitem.v1.RecordsAPI.QueryRecords:output_type -> aster.workitem.v1.RecordQueryPage
-	21, // 23: aster.workitem.v1.RecordsAPI.ListRecords:output_type -> aster.workitem.v1.RecordQueryPage
-	22, // 24: aster.workitem.v1.RecordsAPI.CreateRecord:output_type -> aster.workitem.v1.WorkItemSnapshot
-	23, // 25: aster.workitem.v1.RecordsAPI.ExportRecords:output_type -> google.api.HttpBody
-	22, // 26: aster.workitem.v1.RecordsAPI.GetRecord:output_type -> aster.workitem.v1.WorkItemSnapshot
-	22, // 27: aster.workitem.v1.RecordsAPI.UpdateRecord:output_type -> aster.workitem.v1.WorkItemSnapshot
-	19, // 28: aster.workitem.v1.RecordsAPI.GetRecordDetailForm:output_type -> aster.workitem.v1.RecordForm
-	24, // 29: aster.workitem.v1.RecordsAPI.GetRecordRollups:output_type -> aster.workitem.v1.RecordRollups
-	19, // [19:30] is the sub-list for method output_type
-	8,  // [8:19] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	12, // 0: aster.workitem.v1.QueryRecordsAcrossProjectsRequest.body:type_name -> aster.workitem.v1.CrossProjectRecordQueryInput
+	13, // 1: aster.workitem.v1.QueryRecordsRequest.body:type_name -> aster.workitem.v1.RecordQueryInput
+	14, // 2: aster.workitem.v1.ListRecordsRequest.typeId:type_name -> aster.common.v1.Id
+	14, // 3: aster.workitem.v1.ListRecordsRequest.statusId:type_name -> aster.common.v1.Id
+	15, // 4: aster.workitem.v1.ListRecordsRequest.sort:type_name -> aster.common.v1.RecordQuerySort
+	16, // 5: aster.workitem.v1.CreateRecordRequest.body:type_name -> aster.workitem.v1.CreateRecord
+	17, // 6: aster.workitem.v1.ExportRecordsRequest.body:type_name -> aster.workitem.v1.RecordExportInput
+	18, // 7: aster.workitem.v1.GetRecordReply.workItemSnapshot:type_name -> aster.workitem.v1.WorkItemSnapshot
+	19, // 8: aster.workitem.v1.GetRecordReply.attachments:type_name -> aster.workitem.v1.RecordAttachment
+	20, // 9: aster.workitem.v1.UpdateRecordRequest.body:type_name -> aster.workitem.v1.UpdateRecord
+	0,  // 10: aster.workitem.v1.RecordsAPI.GetProjectRecordSchema:input_type -> aster.workitem.v1.GetProjectRecordSchemaRequest
+	1,  // 11: aster.workitem.v1.RecordsAPI.GetCreateRecordForm:input_type -> aster.workitem.v1.GetCreateRecordFormRequest
+	2,  // 12: aster.workitem.v1.RecordsAPI.QueryRecordsAcrossProjects:input_type -> aster.workitem.v1.QueryRecordsAcrossProjectsRequest
+	3,  // 13: aster.workitem.v1.RecordsAPI.QueryRecords:input_type -> aster.workitem.v1.QueryRecordsRequest
+	4,  // 14: aster.workitem.v1.RecordsAPI.ListRecords:input_type -> aster.workitem.v1.ListRecordsRequest
+	5,  // 15: aster.workitem.v1.RecordsAPI.CreateRecord:input_type -> aster.workitem.v1.CreateRecordRequest
+	6,  // 16: aster.workitem.v1.RecordsAPI.ExportRecords:input_type -> aster.workitem.v1.ExportRecordsRequest
+	7,  // 17: aster.workitem.v1.RecordsAPI.GetRecord:input_type -> aster.workitem.v1.GetRecordRequest
+	9,  // 18: aster.workitem.v1.RecordsAPI.UpdateRecord:input_type -> aster.workitem.v1.UpdateRecordRequest
+	10, // 19: aster.workitem.v1.RecordsAPI.GetRecordDetailForm:input_type -> aster.workitem.v1.GetRecordDetailFormRequest
+	11, // 20: aster.workitem.v1.RecordsAPI.GetRecordRollups:input_type -> aster.workitem.v1.GetRecordRollupsRequest
+	21, // 21: aster.workitem.v1.RecordsAPI.GetProjectRecordSchema:output_type -> aster.workitem.v1.ProjectRecordSchema
+	22, // 22: aster.workitem.v1.RecordsAPI.GetCreateRecordForm:output_type -> aster.workitem.v1.RecordForm
+	23, // 23: aster.workitem.v1.RecordsAPI.QueryRecordsAcrossProjects:output_type -> aster.workitem.v1.CrossProjectRecordQueryPage
+	24, // 24: aster.workitem.v1.RecordsAPI.QueryRecords:output_type -> aster.workitem.v1.RecordQueryPage
+	24, // 25: aster.workitem.v1.RecordsAPI.ListRecords:output_type -> aster.workitem.v1.RecordQueryPage
+	18, // 26: aster.workitem.v1.RecordsAPI.CreateRecord:output_type -> aster.workitem.v1.WorkItemSnapshot
+	25, // 27: aster.workitem.v1.RecordsAPI.ExportRecords:output_type -> google.api.HttpBody
+	8,  // 28: aster.workitem.v1.RecordsAPI.GetRecord:output_type -> aster.workitem.v1.GetRecordReply
+	18, // 29: aster.workitem.v1.RecordsAPI.UpdateRecord:output_type -> aster.workitem.v1.WorkItemSnapshot
+	22, // 30: aster.workitem.v1.RecordsAPI.GetRecordDetailForm:output_type -> aster.workitem.v1.RecordForm
+	26, // 31: aster.workitem.v1.RecordsAPI.GetRecordRollups:output_type -> aster.workitem.v1.RecordRollups
+	21, // [21:32] is the sub-list for method output_type
+	10, // [10:21] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_common_workitem_v1_records_proto_init() }
@@ -867,16 +926,16 @@ func file_common_workitem_v1_records_proto_init() {
 	file_common_workitem_v1_records_proto_msgTypes[5].OneofWrappers = []any{}
 	file_common_workitem_v1_records_proto_msgTypes[6].OneofWrappers = []any{}
 	file_common_workitem_v1_records_proto_msgTypes[7].OneofWrappers = []any{}
-	file_common_workitem_v1_records_proto_msgTypes[8].OneofWrappers = []any{}
 	file_common_workitem_v1_records_proto_msgTypes[9].OneofWrappers = []any{}
 	file_common_workitem_v1_records_proto_msgTypes[10].OneofWrappers = []any{}
+	file_common_workitem_v1_records_proto_msgTypes[11].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_common_workitem_v1_records_proto_rawDesc), len(file_common_workitem_v1_records_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   11,
+			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

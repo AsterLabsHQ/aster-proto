@@ -42,7 +42,7 @@ type RecordsAPIClient interface {
 	ListRecords(ctx context.Context, in *ListRecordsRequest, opts ...grpc.CallOption) (*RecordQueryPage, error)
 	CreateRecord(ctx context.Context, in *CreateRecordRequest, opts ...grpc.CallOption) (*WorkItemSnapshot, error)
 	ExportRecords(ctx context.Context, in *ExportRecordsRequest, opts ...grpc.CallOption) (*httpbody.HttpBody, error)
-	GetRecord(ctx context.Context, in *GetRecordRequest, opts ...grpc.CallOption) (*WorkItemSnapshot, error)
+	GetRecord(ctx context.Context, in *GetRecordRequest, opts ...grpc.CallOption) (*GetRecordReply, error)
 	UpdateRecord(ctx context.Context, in *UpdateRecordRequest, opts ...grpc.CallOption) (*WorkItemSnapshot, error)
 	GetRecordDetailForm(ctx context.Context, in *GetRecordDetailFormRequest, opts ...grpc.CallOption) (*RecordForm, error)
 	GetRecordRollups(ctx context.Context, in *GetRecordRollupsRequest, opts ...grpc.CallOption) (*RecordRollups, error)
@@ -126,9 +126,9 @@ func (c *recordsAPIClient) ExportRecords(ctx context.Context, in *ExportRecordsR
 	return out, nil
 }
 
-func (c *recordsAPIClient) GetRecord(ctx context.Context, in *GetRecordRequest, opts ...grpc.CallOption) (*WorkItemSnapshot, error) {
+func (c *recordsAPIClient) GetRecord(ctx context.Context, in *GetRecordRequest, opts ...grpc.CallOption) (*GetRecordReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(WorkItemSnapshot)
+	out := new(GetRecordReply)
 	err := c.cc.Invoke(ctx, RecordsAPI_GetRecord_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err

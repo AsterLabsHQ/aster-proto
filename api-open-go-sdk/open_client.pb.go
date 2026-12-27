@@ -277,11 +277,11 @@ func (c *Client) GetMetricBoardChart(ctx context.Context, in *insights.GetMetric
 }
 
 // QueryMetricBoardChart invokes POST /open/v1/metric-boards/{boardId}/charts/{chartId}:query.
-func (c *Client) QueryMetricBoardChart(ctx context.Context, in *insights.QueryMetricBoardChartRequest, opts ...CallOption) (*insights.MetricBoardChartResult, error) {
+func (c *Client) QueryMetricBoardChart(ctx context.Context, in *insights.QueryMetricBoardChartRequest, opts ...CallOption) (*insights.QueryMetricBoardChartReply, error) {
 	if err := in.Validate(); err != nil {
 		return nil, err
 	}
-	out := new(insights.MetricBoardChartResult)
+	out := new(insights.QueryMetricBoardChartReply)
 	err := c.http.Invoke(ctx, sdk.Operation{
 		RPC: insights.OperationBoardsAPIQueryMetricBoardChart, Method: "POST", Path: "/open/v1/metric-boards/{boardId}/charts/{chartId}:query", Status: 200,
 		Credentials: 8, ContentType: "application/json", Accept: "application/json",
@@ -1509,11 +1509,11 @@ func (c *Client) ExportRecords(ctx context.Context, in *workitem.ExportRecordsRe
 }
 
 // GetRecord invokes GET /open/v1/projects/{projectId}/records/{recordId}.
-func (c *Client) GetRecord(ctx context.Context, in *workitem.GetRecordRequest, opts ...CallOption) (*workitem.WorkItemSnapshot, error) {
+func (c *Client) GetRecord(ctx context.Context, in *workitem.GetRecordRequest, opts ...CallOption) (*workitem.GetRecordReply, error) {
 	if err := in.Validate(); err != nil {
 		return nil, err
 	}
-	out := new(workitem.WorkItemSnapshot)
+	out := new(workitem.GetRecordReply)
 	err := c.http.Invoke(ctx, sdk.Operation{
 		RPC: workitem.OperationRecordsAPIGetRecord, Method: "GET", Path: "/open/v1/projects/{projectId}/records/{recordId}", Status: 200,
 		Credentials: 8, ContentType: "application/json", Accept: "application/json",

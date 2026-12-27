@@ -30,7 +30,7 @@ type BoardsAPIHTTPClient interface {
 	GetMetricBoardChart(ctx context.Context, req *GetMetricBoardChartRequest, opts ...http.CallOption) (rsp *MetricBoardChart, err error)
 	ListMetricBoardCharts(ctx context.Context, req *ListMetricBoardChartsRequest, opts ...http.CallOption) (rsp *MetricBoardChartList, err error)
 	ListProjectMetricBoards(ctx context.Context, req *ListProjectMetricBoardsRequest, opts ...http.CallOption) (rsp *MetricBoardList, err error)
-	QueryMetricBoardChart(ctx context.Context, req *QueryMetricBoardChartRequest, opts ...http.CallOption) (rsp *MetricBoardChartResult, err error)
+	QueryMetricBoardChart(ctx context.Context, req *QueryMetricBoardChartRequest, opts ...http.CallOption) (rsp *QueryMetricBoardChartReply, err error)
 }
 
 type BoardsAPIHTTPClientImpl struct {
@@ -122,8 +122,8 @@ func (c *BoardsAPIHTTPClientImpl) ListProjectMetricBoards(ctx context.Context, i
 	return &out, nil
 }
 
-func (c *BoardsAPIHTTPClientImpl) QueryMetricBoardChart(ctx context.Context, in *QueryMetricBoardChartRequest, opts ...http.CallOption) (*MetricBoardChartResult, error) {
-	var out MetricBoardChartResult
+func (c *BoardsAPIHTTPClientImpl) QueryMetricBoardChart(ctx context.Context, in *QueryMetricBoardChartRequest, opts ...http.CallOption) (*QueryMetricBoardChartReply, error) {
+	var out QueryMetricBoardChartReply
 	pattern := "/open/v1/metric-boards/{boardId}/charts/{chartId}:query"
 	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
 	opts = append([]http.CallOption{

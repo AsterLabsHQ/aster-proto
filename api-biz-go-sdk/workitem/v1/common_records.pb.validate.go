@@ -2,6 +2,8 @@
 
 package workitemv1
 
+import sdk "github.com/AsterLabsHQ/aster-proto/internal/sdk"
+
 func ValidateGetProjectRecordSchemaRequest(x *GetProjectRecordSchemaRequest) error {
 	return x.ValidateAll()
 }
@@ -21,6 +23,8 @@ func ValidateCreateRecordRequest(x *CreateRecordRequest) error { return x.Valida
 func ValidateExportRecordsRequest(x *ExportRecordsRequest) error { return x.ValidateAll() }
 
 func ValidateGetRecordRequest(x *GetRecordRequest) error { return x.ValidateAll() }
+
+func ValidateGetRecordReply(x *GetRecordReply) error { return sdk.Validate(x, false, true) }
 
 func ValidateUpdateRecordRequest(x *UpdateRecordRequest) error { return x.ValidateAll() }
 

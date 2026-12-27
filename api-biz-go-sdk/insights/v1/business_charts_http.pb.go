@@ -26,6 +26,7 @@ const OperationBusinessChartsAPIDeleteProjectViewMetricChart = "/aster.insights.
 const OperationBusinessChartsAPIDrilldownPanoramaMetrics = "/aster.insights.v1.ChartsAPI/DrilldownPanoramaMetrics"
 const OperationBusinessChartsAPIListPanoramaMetricChartRecycleBin = "/aster.insights.v1.ChartsAPI/ListPanoramaMetricChartRecycleBin"
 const OperationBusinessChartsAPIListProjectViewMetricChartRecycleBin = "/aster.insights.v1.ChartsAPI/ListProjectViewMetricChartRecycleBin"
+const OperationBusinessChartsAPIPreviewProjectViewMetricChart = "/aster.insights.v1.ChartsAPI/PreviewProjectViewMetricChart"
 const OperationBusinessChartsAPIQueryFlowMetrics = "/aster.insights.v1.ChartsAPI/QueryFlowMetrics"
 const OperationBusinessChartsAPIQueryPanoramaMetrics = "/aster.insights.v1.ChartsAPI/QueryPanoramaMetrics"
 const OperationBusinessChartsAPIRefreshMetricChartSnapshot = "/aster.insights.v1.ChartsAPI/RefreshMetricChartSnapshot"
@@ -42,6 +43,7 @@ type BusinessChartsAPIHTTPClient interface {
 	DrilldownPanoramaMetrics(ctx context.Context, req *DrilldownPanoramaMetricsRequest, opts ...http.CallOption) (rsp *MemberPanoramaMetricDrilldownPage, err error)
 	ListPanoramaMetricChartRecycleBin(ctx context.Context, req *ListPanoramaMetricChartRecycleBinRequest, opts ...http.CallOption) (rsp *MetricChartRecycleBinPage, err error)
 	ListProjectViewMetricChartRecycleBin(ctx context.Context, req *ListProjectViewMetricChartRecycleBinRequest, opts ...http.CallOption) (rsp *MetricChartRecycleBinPage, err error)
+	PreviewProjectViewMetricChart(ctx context.Context, req *CreateProjectViewMetricChartRequest, opts ...http.CallOption) (rsp *v1.ProjectViewMetricResult, err error)
 	QueryFlowMetrics(ctx context.Context, req *QueryFlowMetricsRequest, opts ...http.CallOption) (rsp *FlowMetrics, err error)
 	QueryPanoramaMetrics(ctx context.Context, req *QueryPanoramaMetricsRequest, opts ...http.CallOption) (rsp *QueryPanoramaMetricsReply, err error)
 	RefreshMetricChartSnapshot(ctx context.Context, req *RefreshMetricChartSnapshotRequest, opts ...http.CallOption) (rsp *v1.MetricChartSnapshot, err error)
@@ -168,6 +170,23 @@ func (c *BusinessChartsAPIHTTPClientImpl) ListProjectViewMetricChartRecycleBin(c
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BusinessChartsAPIHTTPClientImpl) PreviewProjectViewMetricChart(ctx context.Context, in *CreateProjectViewMetricChartRequest, opts ...http.CallOption) (*v1.ProjectViewMetricResult, error) {
+	var out v1.ProjectViewMetricResult
+	pattern := "/open/v1/projects/{projectId}/views/{viewId}/charts:preview"
+	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("body"))
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBusinessChartsAPIPreviewProjectViewMetricChart),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in.Body, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

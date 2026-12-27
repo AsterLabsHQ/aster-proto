@@ -1254,7 +1254,7 @@ const file_business_insights_v1_charts_proto_rawDesc = "" +
 	"\n" +
 	"\b_chartId\"k\n" +
 	"!RefreshMetricChartSnapshotRequest\x12F\n" +
-	"\x04body\x18\x01 \x01(\v22.aster.insights.v1.MetricChartSnapshotRefreshInputR\x04body2\xbe\x19\n" +
+	"\x04body\x18\x01 \x01(\v22.aster.insights.v1.MetricChartSnapshotRefreshInputR\x04body2\xb5\x1b\n" +
 	"\x11BusinessChartsAPI\x12\xcf\x01\n" +
 	"\x14QueryPanoramaMetrics\x12..aster.insights.v1.QueryPanoramaMetricsRequest\x1a,.aster.insights.v1.QueryPanoramaMetricsReply\"Y\xe2\xf3\x18\x19\n" +
 	"\x14queryPanoramaMetrics\x10\xc8\x01\x82\xd3\xe4\x93\x026:\x04body\"./open/v1/panorama-views/{viewId}/metrics:query\x12\xe7\x01\n" +
@@ -1273,7 +1273,9 @@ const file_business_insights_v1_charts_proto_rawDesc = "" +
 	"\x10QueryFlowMetrics\x12*.aster.insights.v1.QueryFlowMetricsRequest\x1a\x1e.aster.insights.v1.FlowMetrics\"S\xe2\xf3\x18\x15\n" +
 	"\x10queryFlowMetrics\x10\xc8\x01\x82\xd3\xe4\x93\x024:\x04body\",/open/v1/spaces/{spaceId}/flow-metrics:query\x12\xde\x01\n" +
 	"\x1cCreateProjectViewMetricChart\x126.aster.insights.v1.CreateProjectViewMetricChartRequest\x1a\x1e.aster.insights.v1.MetricChart\"f\xe2\xf3\x18!\n" +
-	"\x1ccreateProjectViewMetricChart\x10\xc9\x01\x82\xd3\xe4\x93\x02;:\x04body\"3/open/v1/projects/{projectId}/views/{viewId}/charts\x12\x8a\x02\n" +
+	"\x1ccreateProjectViewMetricChart\x10\xc9\x01\x82\xd3\xe4\x93\x02;:\x04body\"3/open/v1/projects/{projectId}/views/{viewId}/charts\x12\xf4\x01\n" +
+	"\x1dPreviewProjectViewMetricChart\x126.aster.insights.v1.CreateProjectViewMetricChartRequest\x1a*.aster.insights.v1.ProjectViewMetricResult\"o\xe2\xf3\x18\"\n" +
+	"\x1dpreviewProjectViewMetricChart\x10\xc8\x01\x82\xd3\xe4\x93\x02C:\x04body\";/open/v1/projects/{projectId}/views/{viewId}/charts:preview\x12\x8a\x02\n" +
 	"$ListProjectViewMetricChartRecycleBin\x12>.aster.insights.v1.ListProjectViewMetricChartRecycleBinRequest\x1a,.aster.insights.v1.MetricChartRecycleBinPage\"t\xe2\xf3\x18)\n" +
 	"$listProjectViewMetricChartRecycleBin\x10\xc8\x01\x82\xd3\xe4\x93\x02A\x12?/open/v1/projects/{projectId}/views/{viewId}/charts/recycle-bin\x12\xe8\x01\n" +
 	"\x1cUpdateProjectViewMetricChart\x126.aster.insights.v1.UpdateProjectViewMetricChartRequest\x1a\x1e.aster.insights.v1.MetricChart\"p\xe2\xf3\x18!\n" +
@@ -1332,7 +1334,8 @@ var file_business_insights_v1_charts_proto_goTypes = []any{
 	(*emptypb.Empty)(nil),                                      // 30: google.protobuf.Empty
 	(*MetricChartRecycleBinEntry)(nil),                         // 31: aster.insights.v1.MetricChartRecycleBinEntry
 	(*FlowMetrics)(nil),                                        // 32: aster.insights.v1.FlowMetrics
-	(*v1.MetricChartSnapshot)(nil),                             // 33: aster.insights.v1.MetricChartSnapshot
+	(*v1.ProjectViewMetricResult)(nil),                         // 33: aster.insights.v1.ProjectViewMetricResult
+	(*v1.MetricChartSnapshot)(nil),                             // 34: aster.insights.v1.MetricChartSnapshot
 }
 var file_business_insights_v1_charts_proto_depIdxs = []int32{
 	20, // 0: aster.insights.v1.QueryPanoramaMetricsRequest.body:type_name -> aster.common.v1.PanoramaMetricQueryInput
@@ -1360,27 +1363,29 @@ var file_business_insights_v1_charts_proto_depIdxs = []int32{
 	7,  // 22: aster.insights.v1.BusinessChartsAPI.RestorePanoramaMetricChartFromRecycleBin:input_type -> aster.insights.v1.RestorePanoramaMetricChartFromRecycleBinRequest
 	8,  // 23: aster.insights.v1.BusinessChartsAPI.QueryFlowMetrics:input_type -> aster.insights.v1.QueryFlowMetricsRequest
 	9,  // 24: aster.insights.v1.BusinessChartsAPI.CreateProjectViewMetricChart:input_type -> aster.insights.v1.CreateProjectViewMetricChartRequest
-	10, // 25: aster.insights.v1.BusinessChartsAPI.ListProjectViewMetricChartRecycleBin:input_type -> aster.insights.v1.ListProjectViewMetricChartRecycleBinRequest
-	11, // 26: aster.insights.v1.BusinessChartsAPI.UpdateProjectViewMetricChart:input_type -> aster.insights.v1.UpdateProjectViewMetricChartRequest
-	12, // 27: aster.insights.v1.BusinessChartsAPI.DeleteProjectViewMetricChart:input_type -> aster.insights.v1.DeleteProjectViewMetricChartRequest
-	13, // 28: aster.insights.v1.BusinessChartsAPI.RestoreProjectViewMetricChartFromRecycleBin:input_type -> aster.insights.v1.RestoreProjectViewMetricChartFromRecycleBinRequest
-	14, // 29: aster.insights.v1.BusinessChartsAPI.RefreshMetricChartSnapshot:input_type -> aster.insights.v1.RefreshMetricChartSnapshotRequest
-	1,  // 30: aster.insights.v1.BusinessChartsAPI.QueryPanoramaMetrics:output_type -> aster.insights.v1.QueryPanoramaMetricsReply
-	27, // 31: aster.insights.v1.BusinessChartsAPI.DrilldownPanoramaMetrics:output_type -> aster.insights.v1.MemberPanoramaMetricDrilldownPage
-	28, // 32: aster.insights.v1.BusinessChartsAPI.CreatePanoramaMetricChart:output_type -> aster.insights.v1.MetricChart
-	29, // 33: aster.insights.v1.BusinessChartsAPI.ListPanoramaMetricChartRecycleBin:output_type -> aster.insights.v1.MetricChartRecycleBinPage
-	28, // 34: aster.insights.v1.BusinessChartsAPI.UpdatePanoramaMetricChart:output_type -> aster.insights.v1.MetricChart
-	30, // 35: aster.insights.v1.BusinessChartsAPI.DeletePanoramaMetricChart:output_type -> google.protobuf.Empty
-	31, // 36: aster.insights.v1.BusinessChartsAPI.RestorePanoramaMetricChartFromRecycleBin:output_type -> aster.insights.v1.MetricChartRecycleBinEntry
-	32, // 37: aster.insights.v1.BusinessChartsAPI.QueryFlowMetrics:output_type -> aster.insights.v1.FlowMetrics
-	28, // 38: aster.insights.v1.BusinessChartsAPI.CreateProjectViewMetricChart:output_type -> aster.insights.v1.MetricChart
-	29, // 39: aster.insights.v1.BusinessChartsAPI.ListProjectViewMetricChartRecycleBin:output_type -> aster.insights.v1.MetricChartRecycleBinPage
-	28, // 40: aster.insights.v1.BusinessChartsAPI.UpdateProjectViewMetricChart:output_type -> aster.insights.v1.MetricChart
-	30, // 41: aster.insights.v1.BusinessChartsAPI.DeleteProjectViewMetricChart:output_type -> google.protobuf.Empty
-	31, // 42: aster.insights.v1.BusinessChartsAPI.RestoreProjectViewMetricChartFromRecycleBin:output_type -> aster.insights.v1.MetricChartRecycleBinEntry
-	33, // 43: aster.insights.v1.BusinessChartsAPI.RefreshMetricChartSnapshot:output_type -> aster.insights.v1.MetricChartSnapshot
-	30, // [30:44] is the sub-list for method output_type
-	16, // [16:30] is the sub-list for method input_type
+	9,  // 25: aster.insights.v1.BusinessChartsAPI.PreviewProjectViewMetricChart:input_type -> aster.insights.v1.CreateProjectViewMetricChartRequest
+	10, // 26: aster.insights.v1.BusinessChartsAPI.ListProjectViewMetricChartRecycleBin:input_type -> aster.insights.v1.ListProjectViewMetricChartRecycleBinRequest
+	11, // 27: aster.insights.v1.BusinessChartsAPI.UpdateProjectViewMetricChart:input_type -> aster.insights.v1.UpdateProjectViewMetricChartRequest
+	12, // 28: aster.insights.v1.BusinessChartsAPI.DeleteProjectViewMetricChart:input_type -> aster.insights.v1.DeleteProjectViewMetricChartRequest
+	13, // 29: aster.insights.v1.BusinessChartsAPI.RestoreProjectViewMetricChartFromRecycleBin:input_type -> aster.insights.v1.RestoreProjectViewMetricChartFromRecycleBinRequest
+	14, // 30: aster.insights.v1.BusinessChartsAPI.RefreshMetricChartSnapshot:input_type -> aster.insights.v1.RefreshMetricChartSnapshotRequest
+	1,  // 31: aster.insights.v1.BusinessChartsAPI.QueryPanoramaMetrics:output_type -> aster.insights.v1.QueryPanoramaMetricsReply
+	27, // 32: aster.insights.v1.BusinessChartsAPI.DrilldownPanoramaMetrics:output_type -> aster.insights.v1.MemberPanoramaMetricDrilldownPage
+	28, // 33: aster.insights.v1.BusinessChartsAPI.CreatePanoramaMetricChart:output_type -> aster.insights.v1.MetricChart
+	29, // 34: aster.insights.v1.BusinessChartsAPI.ListPanoramaMetricChartRecycleBin:output_type -> aster.insights.v1.MetricChartRecycleBinPage
+	28, // 35: aster.insights.v1.BusinessChartsAPI.UpdatePanoramaMetricChart:output_type -> aster.insights.v1.MetricChart
+	30, // 36: aster.insights.v1.BusinessChartsAPI.DeletePanoramaMetricChart:output_type -> google.protobuf.Empty
+	31, // 37: aster.insights.v1.BusinessChartsAPI.RestorePanoramaMetricChartFromRecycleBin:output_type -> aster.insights.v1.MetricChartRecycleBinEntry
+	32, // 38: aster.insights.v1.BusinessChartsAPI.QueryFlowMetrics:output_type -> aster.insights.v1.FlowMetrics
+	28, // 39: aster.insights.v1.BusinessChartsAPI.CreateProjectViewMetricChart:output_type -> aster.insights.v1.MetricChart
+	33, // 40: aster.insights.v1.BusinessChartsAPI.PreviewProjectViewMetricChart:output_type -> aster.insights.v1.ProjectViewMetricResult
+	29, // 41: aster.insights.v1.BusinessChartsAPI.ListProjectViewMetricChartRecycleBin:output_type -> aster.insights.v1.MetricChartRecycleBinPage
+	28, // 42: aster.insights.v1.BusinessChartsAPI.UpdateProjectViewMetricChart:output_type -> aster.insights.v1.MetricChart
+	30, // 43: aster.insights.v1.BusinessChartsAPI.DeleteProjectViewMetricChart:output_type -> google.protobuf.Empty
+	31, // 44: aster.insights.v1.BusinessChartsAPI.RestoreProjectViewMetricChartFromRecycleBin:output_type -> aster.insights.v1.MetricChartRecycleBinEntry
+	34, // 45: aster.insights.v1.BusinessChartsAPI.RefreshMetricChartSnapshot:output_type -> aster.insights.v1.MetricChartSnapshot
+	31, // [31:46] is the sub-list for method output_type
+	16, // [16:31] is the sub-list for method input_type
 	16, // [16:16] is the sub-list for extension type_name
 	16, // [16:16] is the sub-list for extension extendee
 	0,  // [0:16] is the sub-list for field type_name

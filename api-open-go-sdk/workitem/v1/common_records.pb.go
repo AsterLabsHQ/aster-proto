@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.1
-// common/workitem/v1/records.proto sha256: 28e7d432b9f7373efe7222224204257950d34e500978156bf0a8968d213d0a6b
+// common/workitem/v1/records.proto sha256: ae37c7530a673dbb239de81696280d7610b30622c52830179086eb032a1d2072
 // source: api-open-go-sdk/workitem/v1/common_records.proto
 
 package workitemv1
@@ -32,6 +32,7 @@ type ListRecordsRequest = v1.ListRecordsRequest
 type CreateRecordRequest = v1.CreateRecordRequest
 type ExportRecordsRequest = v1.ExportRecordsRequest
 type GetRecordRequest = v1.GetRecordRequest
+type GetRecordReply = v1.GetRecordReply
 type UpdateRecordRequest = v1.UpdateRecordRequest
 type GetRecordDetailFormRequest = v1.GetRecordDetailFormRequest
 type GetRecordRollupsRequest = v1.GetRecordRollupsRequest

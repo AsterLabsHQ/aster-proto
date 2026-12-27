@@ -2021,11 +2021,11 @@ func (c *Client) GetMetricBoardChart(ctx context.Context, in *insights.GetMetric
 }
 
 // QueryMetricBoardChart invokes POST /open/v1/metric-boards/{boardId}/charts/{chartId}:query.
-func (c *Client) QueryMetricBoardChart(ctx context.Context, in *insights.QueryMetricBoardChartRequest, opts ...CallOption) (*insights.MetricBoardChartResult, error) {
+func (c *Client) QueryMetricBoardChart(ctx context.Context, in *insights.QueryMetricBoardChartRequest, opts ...CallOption) (*insights.QueryMetricBoardChartReply, error) {
 	if err := in.Validate(); err != nil {
 		return nil, err
 	}
-	out := new(insights.MetricBoardChartResult)
+	out := new(insights.QueryMetricBoardChartReply)
 	err := c.http.Invoke(ctx, sdk.Operation{
 		RPC: insights.OperationBoardsAPIQueryMetricBoardChart, Method: "POST", Path: "/open/v1/metric-boards/{boardId}/charts/{chartId}:query", Status: 200,
 		Credentials: 6, ContentType: "application/json", Accept: "application/json",
@@ -2220,6 +2220,22 @@ func (c *Client) CreateMetricBoardChart(ctx context.Context, in *insights.Create
 	out := new(insights.MetricBoardChart)
 	err := c.http.Invoke(ctx, sdk.Operation{
 		RPC: insights.OperationBusinessBoardsAPICreateMetricBoardChart, Method: "POST", Path: "/open/v1/metric-boards/{boardId}/charts", Status: 201,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// PreviewMetricBoardChart invokes POST /open/v1/metric-boards/{boardId}/charts:preview.
+func (c *Client) PreviewMetricBoardChart(ctx context.Context, in *insights.CreateMetricBoardChartRequest, opts ...CallOption) (*insights.MetricBoardChartResult, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(insights.MetricBoardChartResult)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: insights.OperationBusinessBoardsAPIPreviewMetricBoardChart, Method: "POST", Path: "/open/v1/metric-boards/{boardId}/charts:preview", Status: 200,
 		Credentials: 6, ContentType: "application/json", Accept: "application/json",
 	}, in, out, opts...)
 	if err != nil {
@@ -2652,6 +2668,22 @@ func (c *Client) CreateProjectViewMetricChart(ctx context.Context, in *insights.
 	out := new(insights.MetricChart)
 	err := c.http.Invoke(ctx, sdk.Operation{
 		RPC: insights.OperationBusinessChartsAPICreateProjectViewMetricChart, Method: "POST", Path: "/open/v1/projects/{projectId}/views/{viewId}/charts", Status: 201,
+		Credentials: 6, ContentType: "application/json", Accept: "application/json",
+	}, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// PreviewProjectViewMetricChart invokes POST /open/v1/projects/{projectId}/views/{viewId}/charts:preview.
+func (c *Client) PreviewProjectViewMetricChart(ctx context.Context, in *insights.CreateProjectViewMetricChartRequest, opts ...CallOption) (*insights.ProjectViewMetricResult, error) {
+	if err := in.Validate(); err != nil {
+		return nil, err
+	}
+	out := new(insights.ProjectViewMetricResult)
+	err := c.http.Invoke(ctx, sdk.Operation{
+		RPC: insights.OperationBusinessChartsAPIPreviewProjectViewMetricChart, Method: "POST", Path: "/open/v1/projects/{projectId}/views/{viewId}/charts:preview", Status: 200,
 		Credentials: 6, ContentType: "application/json", Accept: "application/json",
 	}, in, out, opts...)
 	if err != nil {
@@ -7301,11 +7333,11 @@ func (c *Client) ExportRecords(ctx context.Context, in *workitem.ExportRecordsRe
 }
 
 // GetRecord invokes GET /open/v1/projects/{projectId}/records/{recordId}.
-func (c *Client) GetRecord(ctx context.Context, in *workitem.GetRecordRequest, opts ...CallOption) (*workitem.WorkItemSnapshot, error) {
+func (c *Client) GetRecord(ctx context.Context, in *workitem.GetRecordRequest, opts ...CallOption) (*workitem.GetRecordReply, error) {
 	if err := in.Validate(); err != nil {
 		return nil, err
 	}
-	out := new(workitem.WorkItemSnapshot)
+	out := new(workitem.GetRecordReply)
 	err := c.http.Invoke(ctx, sdk.Operation{
 		RPC: workitem.OperationRecordsAPIGetRecord, Method: "GET", Path: "/open/v1/projects/{projectId}/records/{recordId}", Status: 200,
 		Credentials: 6, ContentType: "application/json", Accept: "application/json",
